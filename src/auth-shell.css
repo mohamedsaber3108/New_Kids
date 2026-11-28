@@ -1,0 +1,7 @@
+/* Order 017 kids steps 1-2: sign-in gate and sign-in page. */
+/* A private page shown to a signed-out visitor has no sidebar: use the full width, not the 210px sidebar column. */
+.app-shell:not(:has(> .app-sidebar)){display:block}
+.auth-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:16px}
+.auth-note{font-size:14px;line-height:1.7;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px 14px;margin-block:4px 14px}
+.auth-hint{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.auth-card .form-error:focus{outline:3px solid #ddaa55;outline-offset:2px}
