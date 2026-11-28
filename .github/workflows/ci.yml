@@ -19,18 +19,37 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Blocking: code that ships to browsers (react, react-dom, lucide-react; the API has no npm deps).
+      # Blocking: code that ships to browsers (react, react-dom, lucide-react, fonts; the API has no npm deps).
       - name: Audit shipped dependencies
         run: npm audit --omit=dev --audit-level=high
-      # Informational: build tooling (vite and friends) runs only on the build machine.
+      # Informational: build tooling (vite, eslint and friends) runs only on the build machine.
       - name: Audit build tooling (non-blocking)
         run: npm audit --audit-level=high || echo "::warning::build-tool advisories present; see log (not shipped to production)"
+      # Blocking (T-03): ESLint with jsx-a11y on src, recommended rules on server, scripts and tests.
+      - name: Lint
+        run: npm run lint
       - name: Unit, e2e, entrypoint, production build
         run: npm run verify
       - name: Real-browser gates (headless Chrome)
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: npm run verify:ui
+
+  # Blocking (T-03): secret scan over the full git history. Never paste a found value anywhere.
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks (full history)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   docker:
     runs-on: ubuntu-24.04
