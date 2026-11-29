@@ -1,0 +1,9 @@
+/* USAM logo and shared motion tokens (orders 017, 018). The kit file is an exact copy: never edit it here. */
+@import './kit/motion-tokens.css';
+
+.mark{display:inline-flex;align-items:center;gap:8px;direction:ltr}
+.mark .usam-logo{display:block;height:32px;width:auto;transition:transform var(--usam-motion-duration-hover) var(--usam-motion-easing-standard)}
+.logo-link:hover .mark .usam-logo,.logo-link:focus-visible .mark .usam-logo{transform:translateY(-2px)}
+.mark-kids{font:800 18px/1 'DM Sans',sans-serif;letter-spacing:-.4px;color:#b07c3f}
+[data-theme=dark] .usam-logo{filter:invert(1) hue-rotate(180deg)}
+@media (max-width:640px){.mark .usam-logo{height:26px}.mark-kids{font-size:15px}}
