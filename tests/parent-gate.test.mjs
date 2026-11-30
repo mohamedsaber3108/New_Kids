@@ -35,6 +35,9 @@ test('parent gate: wrong password refused and audited; right password swaps the 
   assert.equal((await call('/api/parents/children',{cookie:right.cookie})).status,200,'the guardian is signed in');
   assert.equal((await call('/api/learner/return-to-guardian',{method:'POST',cookie:right.cookie,body:{password:PASSWORD}})).status,403,'a guardian session cannot use the child gate');
   assert.equal((await call('/api/learner/return-to-guardian',{method:'POST',body:{password:PASSWORD}})).status,401,'signed out is refused');
+  const again=(await call('/api/guardians/learners/'+kid+'/enter',{method:'POST',cookie:right.cookie,body:{}})).cookie;
+  const nullBody=await fetch(base+'/api/learner/return-to-guardian',{method:'POST',headers:{'Content-Type':'application/json',Origin:base,Cookie:again},body:'null'});
+  assert.equal(nullBody.status,403,'a null JSON body is a failed gate, not a server error');
  }finally{await new Promise(r=>app.server.close(()=>{app.db.close();r()}))}
 });
 
@@ -60,7 +63,8 @@ test('child settings: free sign-out replaced by the grown-up password gate (AR a
  const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
  assert.ok(!main.includes("<span>{tr('العودة لحساب ولي الأمر','Return to guardian account')}</span><button onClick={signOut}>"),'no ungated sign-out in child settings');
  assert.ok(main.includes("api('/learner/return-to-guardian',{method:'POST',body:{password:field.value}})"));
- assert.ok(main.includes('name="gatePassword" type="password" dir="ltr" required'));
+ assert.ok(main.includes('name="gatePassword" type="password" dir="ltr" required autoComplete="new-password"'),'no password-manager autofill of the guardian password');
+ assert.ok(!main.includes('name="gatePassword" type="password" dir="ltr" required autoComplete="current-password"'));
  assert.ok(main.includes("tr('كلمة مرور ولي الأمر','Grown-up password')"));
  assert.ok(main.includes("tr('هذه ليست كلمة مرور ولي الأمر.','That is not the grown-up password.')"));
 });
