@@ -12,7 +12,10 @@ import '@fontsource/dm-sans/900.css';
 import React,{useState,useEffect,useMemo,useRef} from 'react';
 import{createRoot}from'react-dom/client';
 import './chat-bidi.css';
+import './brand.css';
+import {UsamLogo} from './ui/UsamLogo.jsx';
 import {textLang} from './text-lang';
+import './auth-shell.css';
 import{ArrowLeft,ArrowRight,Menu,X,Globe2,Sun,Moon,Sparkles,Compass,BookOpen,Code2,Brain,Palette,Lightbulb,ChevronLeft,ChevronRight,Play,Volume2,Mic,ShieldCheck,Users,Check,LockKeyhole,Star,Flame,FolderOpen,BarChart3,Settings,Search,Send,RotateCcw,Heart,Map,Home,ArrowUpRight,Plus,CheckCircle2,Info,Eye,HelpCircle,LogOut}from'lucide-react';
 import{companions,worlds,missions,projectPrompts,initialState,masteryForWorld}from'./data';
 import {CodeLab,AILab,StoryLab} from './labs';
@@ -56,7 +59,7 @@ const title=(obj,lang)=>obj?.[lang==='ar'?'ar':'en']||'';
 const IconButton=({icon:Icon,label,onClick,className=''})=><button className={'icon-button '+className} aria-label={label} title={label} onClick={onClick}><Icon size={19}/></button>;
 function WorldArt({world,large=false}){return <div className={'world-art '+world.scene+(large?' large':'')} style={{'--world':world.color,'--world-dark':world.dark}} aria-hidden="true"><div className="sky-glow"/><i className="orb orb-one"/><i className="orb orb-two"/><i className="orb orb-three"/><div className="world-symbol">{world.icon}</div><div className="horizon h1"/><div className="horizon h2"/><span className="spark s1">✦</span><span className="spark s2">✦</span><span className="spark s3">·</span></div>}
 function Character({person,size='md',onClick}){return <div className={'character '+size} style={{'--character':person.color}} aria-hidden="true"><span className="character-ear left"/><span className="character-ear right"/><span className="character-face"><span className="eyes">● &nbsp; ●</span><span className="mouth">⌣</span></span><span className="character-mark">{person.emoji}</span></div>}
-function Mark(){return <div className="mark"><span className="mark-orbit">✧</span><strong>USAM<span>Kids</span></strong></div>}
+function Mark(){return <div className="mark"><UsamLogo height={32}/><span className="mark-kids">Kids</span></div>}
 function Pill({children,icon:Icon}){return <span className="pill">{Icon&&<Icon size={14}/>} {children}</span>}
 function Progress({value,accent}){return <div className="progress" role="progressbar" aria-valuenow={value} aria-valuemin="0" aria-valuemax="100"><div style={{width:value+'%',background:accent||'var(--green)'}}/></div>}
 function Button({children,onClick,kind='primary',icon:Icon,disabled=false}){return <button className={'btn '+kind} onClick={onClick} disabled={disabled}>{children}{Icon&&<Icon size={17}/>}</button>}
