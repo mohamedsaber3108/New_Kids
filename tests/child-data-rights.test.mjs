@@ -36,10 +36,20 @@ const covered={
   learning_sessions:d=>d.sessions.length>0, // IN_PROGRESS rows only; see exportGaps
   conversations:d=>d.conversations.length>0,
   conversation_messages:d=>d.conversations.some(c=>c.messages.length>0),
+  sessions:d=>d.childData?.signInSessions.length>0,
+  learner_usage_minutes:d=>d.childData?.usageMinutes.some(r=>r.minutes>0),
+  learner_cosmetics:d=>d.childData?.cosmetics.some(c=>c.cosmeticId==='green-trail'),
+  streak_freezes:d=>d.childData?.streakFreezes?.available===1,
+  gamification_wallets:d=>d.childData?.wallet?.spentCoins===5,
+  project_milestones:d=>d.childData?.projectMilestones.some(m=>m.title.includes(MARK)),
+  project_showcase_requests:d=>d.childData?.showcaseRequests.length>0,
+  reports:d=>d.childData?.safetyReports.length>0,
+  hint_events:d=>d.childData?.hintEvents.length>0,
+  ai_usage:d=>d.childData?.aiUsage.length>0,
 };
 // Known export gaps (table holds child rows, export does not return them). Keep in sync: the
 // test fails if a table moves between lists without this file being updated.
-const exportGaps=['sessions','learner_usage_minutes','learner_cosmetics','streak_freezes','gamification_wallets','learning_sessions (COMPLETE rows)','project_milestones','project_showcase_requests','reports','hint_events','ai_usage'];
+const exportGaps=[]; // SEC-04: all 11 former gaps are exported (see the test below).
 // Known deletion leftovers: rows that still exist after DELETE /api/guardian/children/:id.
 const deleteLeftovers=['audit','reports'];
 
@@ -103,10 +113,14 @@ test('export contains the data of each covered table',()=>{
   for(const [t,check] of Object.entries(covered))assert.ok(childTables.includes(t)&&check(exp),'export misses '+t);
 });
 
-test('export gaps are real: a COMPLETE learning session and the listed tables are absent from the export',()=>{
+test('SEC-04: former gaps are exported, completed sessions included; no token hash and no report reason text',()=>{
   const json=JSON.stringify(exp);
-  assert.ok(!json.includes('"COMPLETE"'),'completed sessions now appear: update exportGaps');
-  assert.ok(!json.includes('green-trail')&&!json.includes('showcase')&&!json.includes('Draw the '+MARK),'a gap is now exported: update exportGaps');
+  assert.ok(exp.childData.learningSessions.some(s=>s.status==='COMPLETE'),'completed sessions exported');
+  assert.ok(json.includes('green-trail')&&json.includes('Draw the '+MARK),'cosmetics and milestones exported');
+  const hashes=app.db.prepare('SELECT token_hash FROM sessions').all().map(r=>r.token_hash);
+  assert.ok(hashes.length>0&&hashes.every(x=>!json.includes(x)),'no session token hash in the export');
+  assert.ok(!json.includes('Something felt odd about '+MARK),'the child-written report reason is not exported');
+  assert.ok(exp.childData.safetyReports.every(r=>!('reason' in r)),'reports carry status and dates only');
 });
 for(const t of exportGaps)test.todo('KNOWN EXPORT GAP: guardian export omits '+t);
 

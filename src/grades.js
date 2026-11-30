@@ -15,4 +15,7 @@ export const GRADES=[
 ];
 export const MIN_GRADE=1,MAX_GRADE=10;
 export function validGrade(g){return Number.isInteger(g)&&g>=MIN_GRADE&&g<=MAX_GRADE}
+// Mission level for a school grade: Primary 1-3 -> 1, Primary 4-6 -> 2, Preparatory 1 to Secondary 1 -> 3.
+// Default taken, owner may change.
+export function gradeLevel(g){return validGrade(g)?(g<=3?1:g<=6?2:3):null}
 export function gradeLabel(g,tr){const row=GRADES.find(r=>r[0]===g);return row?tr(row[1],row[2]):''}
