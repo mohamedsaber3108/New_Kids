@@ -99,6 +99,22 @@ export const migrations = [
       `);
     },
   },
+  {
+    version: 5,
+    name: 'learner_grade',
+    // Order 019 6.1: optional school grade per child (1-10, see src/grades.js). Additive and nullable:
+    // existing children keep NULL until a guardian sets it. Guarded so re-runs are safe.
+    up(db) {
+      if (!db.prepare('PRAGMA table_info(learners)').all().some(c => c.name === 'grade'))
+        db.exec('ALTER TABLE learners ADD COLUMN grade INTEGER CHECK(grade BETWEEN 1 AND 10)');
+    },
+    // Down: remove only the grade column; every other learner field and row is kept.
+    // Needs SQLite 3.35+ (node:24-alpine ships 3.5x). Run only through rollbackMigration().
+    down(db) {
+      if (db.prepare('PRAGMA table_info(learners)').all().some(c => c.name === 'grade'))
+        db.exec('ALTER TABLE learners DROP COLUMN grade');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
@@ -139,6 +155,26 @@ export function runMigrations(db, { log = () => {} } = {}) {
     }
   }
   return applied;
+}
+
+/**
+ * Roll back ONE applied migration that has a down step, in a transaction, and remove its
+ * schema_migrations row so the next boot can apply it again. Never called on boot.
+ */
+export function rollbackMigration(db, version) {
+  const migration = migrations.find(m => m.version === version);
+  if (!migration || typeof migration.down !== 'function') throw new Error(`migration ${version} has no down step`);
+  if (!appliedVersions(db).has(version)) return false;
+  db.exec('BEGIN');
+  try {
+    migration.down(db);
+    db.prepare('DELETE FROM schema_migrations WHERE version=?').run(version);
+    db.exec('COMMIT');
+    return true;
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw new Error(`rollback of migration ${version} (${migration.name}) failed: ${err.message}`);
+  }
 }
 
 /** Report current migration state without changing anything. */
