@@ -5,6 +5,7 @@ import {runCodingChallenge} from './coding-content.js';
 import {scoreThinkingCase} from './thinking-content.js';
 import {scoreNarrative} from './narratives.js';
 import {scoreAgeChallenge} from './age-challenges.js';
+import {gradeLevel} from './grades.js';
 
 export const DAY=86_400_000;
 export function scoreMission(missionId,answers){
@@ -41,11 +42,13 @@ export function masteryStatus({attempts=[],projects=[]},worldId,now=new Date()){
   return 'PRACTICING';
 }
 
-export function recommendNext({attempts=[],completed={},projects=[],placement=null},now=new Date()){
+export function recommendNext({attempts=[],completed={},projects=[],placement=null,grade=null},now=new Date()){
   const latest=Object.values(Object.groupBy([...attempts].sort((a,b)=>new Date(b.at)-new Date(a.at)),a=>a.missionId)).map(group=>group[0]);
   const due=latest.filter(a=>a.nextReviewAt&&new Date(a.nextReviewAt)<=now).sort((a,b)=>new Date(a.nextReviewAt)-new Date(b.nextReviewAt))[0];
   if(due)return {type:'REVIEW',missionId:due.missionId,reason:'Review is due to keep the skill strong'};
   if(placement){const world=placement.recommendedWorld,level=placement.byWorld?.[world]?.level||1;const ordered=[level,...[1,2,3].filter(n=>n>level),...[1,2,3].filter(n=>n<level).reverse()];const recommended=ordered.flatMap(n=>missions.filter(m=>m.world===world&&m.level===n)).find(m=>!completed[m.id]);if(recommended)return {type:Object.keys(completed).length===0?'PLACEMENT_START':'NEXT_IN_WORLD',missionId:recommended.id,reason:'Continue the world suggested by your starting assessment'}}
+  const level=gradeLevel(grade);
+  if(level){const order=[level,...[1,2,3].filter(n=>n<level).reverse(),...[1,2,3].filter(n=>n>level)];const pick=order.flatMap(n=>missions.filter(m=>m.level===n)).find(m=>!completed[m.id]);if(pick)return {type:'GRADE_START',missionId:pick.id,reason:'Matches the school grade set by the guardian'}}
   const incomplete=missions.find(m=>!completed[m.id]);
   if(incomplete)return {type:'NEW_MISSION',missionId:incomplete.id,reason:'A new step in your learning path'};
   const withoutProject=worlds.find(w=>!projects.some(p=>p.world===w.id));
