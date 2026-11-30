@@ -29,6 +29,8 @@ test('skip CSS: stops the clip, hides itself after the clip, nothing infinite',(
  assert.match(motion,/\.hero \.hero-skip\{[^}]*usam-skip-hide 200ms linear 3300ms forwards/);
  assert.ok(brand.includes('.hero-skip:focus-visible{outline:3px solid'),'visible keyboard focus');
  assert.ok(!/font:[^;]*inherit/.test(brand),'no invalid font shorthand');
+ assert.ok(brand.includes('font-family:inherit;font-weight:700;font-size:13px;line-height:1;'),'R1 font properties');
+ assert.ok(brand.includes('@media (max-width:850px){.hero .hero-skip.hero-skip{position:static;display:block;margin:12px auto 0}}'),'R2 skip button in the flow on small screens');
 });
 
 test('reduced motion: no skip control, the hero rests on its final frame',()=>{
