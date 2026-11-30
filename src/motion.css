@@ -1,0 +1,38 @@
+/* UI pass 1 (order 017): motion built on the shared kit tokens (src/kit/motion-tokens.css).
+   Every animation is finite. Under prefers-reduced-motion nothing moves (block at the end, and styles.css line 14).
+   Fill mode is "backwards" so a finished entrance never blocks hover transforms. */
+
+@keyframes usam-page-in{from{opacity:0;transform:translateY(var(--usam-motion-distance-rise))}to{opacity:1;transform:none}}
+@keyframes usam-rise{from{opacity:0;transform:translateY(var(--usam-motion-distance-slide))}to{opacity:1;transform:none}}
+@keyframes usam-pop{0%{opacity:0;transform:scale(.6) rotate(-12deg)}70%{opacity:1;transform:scale(1.06) rotate(-12deg)}100%{opacity:1;transform:scale(1) rotate(-12deg)}}
+@keyframes usam-drop{0%{opacity:0;transform:translateY(-40px)}60%{opacity:1;transform:translateY(6px)}80%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes usam-twinkle{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes usam-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* 1. Page change: the new page fades up once. */
+.app-main>*,.site-shell>main>*{animation:usam-page-in var(--usam-motion-duration-page-fade) var(--usam-motion-easing-standard) backwards}
+
+/* 2. World cards rise one after another, then lift on hover. */
+.world-grid>*{animation:usam-rise 420ms var(--usam-motion-easing-standard) backwards}
+.world-grid>*:nth-child(2){animation-delay:calc(var(--usam-motion-duration-stagger)*2)}
+.world-grid>*:nth-child(3){animation-delay:calc(var(--usam-motion-duration-stagger)*4)}
+.world-grid>*:nth-child(4){animation-delay:calc(var(--usam-motion-duration-stagger)*6)}
+.world-grid>*:nth-child(5){animation-delay:calc(var(--usam-motion-duration-stagger)*8)}
+.world-grid>*:nth-child(n+6){animation-delay:calc(var(--usam-motion-duration-stagger)*10)}
+.world-card{transition:transform var(--usam-motion-duration-hover) var(--usam-motion-easing-standard),box-shadow var(--usam-motion-duration-hover) var(--usam-motion-easing-standard)}
+.world-card:hover,.world-card:focus-visible{transform:translateY(-4px)}
+
+/* 3. Home hero: a short clip of about 3 seconds that plays once, then rests. */
+.hero-scene .scene-platform{animation:usam-pop 600ms var(--usam-motion-easing-standard) backwards}
+.hero-scene .platform-a{animation-delay:200ms}
+.hero-scene .platform-b{animation-delay:550ms}
+.hero-scene .platform-c{animation-delay:900ms}
+.hero-scene .scene-character{animation:usam-drop 900ms var(--usam-motion-easing-standard) 1250ms backwards}
+.hero-scene .scene-star{animation:usam-twinkle 1200ms ease-in-out 2}
+.hero-scene .star-b{animation-delay:400ms}
+.hero-scene .star-c{animation-delay:800ms}
+.hero-scene .scene-planet{animation:usam-float 3000ms ease-in-out 1}
+
+@media (prefers-reduced-motion:reduce){
+ .app-main>*,.site-shell>main>*,.world-grid>*,.world-card,.hero-scene *{animation:none!important;transition:none!important}
+}
