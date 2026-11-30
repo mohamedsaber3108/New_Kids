@@ -1,5 +1,5 @@
 // Order 017 / matrix FE-01: signed-out visitors who click a public world card see a public world page,
-// not the sign-in card. Signed-in users and demo mode still open the app world.
+// not the sign-in card, also while the backend check is loading. Signed-in users and demo mode still open the app world.
 // Public cards live on the home page (main.jsx landing) and on /worlds and /learn (public-journey.jsx).
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,11 +8,12 @@ import {readFileSync} from 'node:fs';
 const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
 const pj=readFileSync(new URL('../src/public-journey.jsx',import.meta.url),'utf8');
 const PUBLIC_WORLD={english:'/english',coding:'/coding',ai:'/ai-literacy',creativity:'/creativity'};
-const worldLink=(id,backend,who)=>backend===true&&!who&&PUBLIC_WORLD[id]?PUBLIC_WORLD[id]:'/app/worlds/'+id;
+const worldLink=(id,backend,who)=>backend!==false&&!who&&PUBLIC_WORLD[id]?PUBLIC_WORLD[id]:'/app/worlds/'+id;
 
 test('helper is defined with the four public world pages',()=>{
  assert.ok(main.includes("const PUBLIC_WORLD={english:'/english',coding:'/coding',ai:'/ai-literacy',creativity:'/creativity'};"));
- assert.ok(main.includes("function worldLink(id){return backend===true&&!who&&PUBLIC_WORLD[id]?PUBLIC_WORLD[id]:'/app/worlds/'+id}"));
+ assert.ok(main.includes("function worldLink(id){return backend!==false&&!who&&PUBLIC_WORLD[id]?PUBLIC_WORLD[id]:'/app/worlds/'+id}"));
+ assert.ok(!main.includes("function worldLink(id){return backend===true&&!who"),'old rule that sent loading visitors to sign-in is gone');
 });
 
 test('home-page world cards use the helper; app cards do not',()=>{
@@ -39,8 +40,10 @@ test('each public target is a real public page route',()=>{
 
 test('the rule gives the right target in each state',()=>{
  assert.equal(worldLink('english',true,null),'/english','signed out: public page');
+ assert.equal(worldLink('english',null,null),'/english','loading, signed out: public page');
  assert.equal(worldLink('ai',true,null),'/ai-literacy','signed out: AI public page');
  assert.equal(worldLink('thinking',true,null),'/app/worlds/thinking','no public page: sign-in gate as before');
  assert.equal(worldLink('english',true,'LEARNER'),'/app/worlds/english','signed in: app world');
+ assert.equal(worldLink('english',null,'LEARNER'),'/app/worlds/english','loading, signed in: app world');
  assert.equal(worldLink('coding',false,null),'/app/worlds/coding','demo: app world');
 });
