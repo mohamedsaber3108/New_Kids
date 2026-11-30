@@ -125,3 +125,70 @@ export function hintSummary({events, worlds, now = Date.now()}) {
     windows: {shortDays: 7, longDays: 28, timezone: 'UTC'},
   };
 }
+
+/** Report month: 'YYYY-MM', a real month, not in the future (UTC). */
+export function validReportMonth(month, now = Date.now()) {
+  if (typeof month !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return false;
+  const [y, m] = month.split('-').map(Number);
+  return y >= 2020 && Date.UTC(y, m - 1, 1) <= now;
+}
+
+/**
+ * Monthly guardian report (order 019 6.7, matrix NEW-01) for one UTC calendar month.
+ * Counts and averages from recorded evidence only. No child-written text, no nickname.
+ * Informal summary: never presented as a test score or an IQ measure.
+ *   strengths        = worlds with >= 3 scored items and average >= 0.75 (top 3)
+ *   improvementAreas = worlds with >= 2 scored items and average < 0.6
+ *   notTried         = worlds with no activity in the month
+ *   skills           = worldInsights() status per world, from evidence up to the month end
+ * Thresholds are default taken, owner may change.
+ */
+export function monthlyReport({evidence, projects = [], usageByDay = [], hintEvents = [], worlds, worldOfMission, month, authoritativeMastery = {}, now = Date.now()}) {
+  const [y, m] = month.split('-').map(Number);
+  const start = Date.UTC(y, m - 1, 1), end = Date.UTC(y, m, 1);
+  const inMonth = at => { const t = Date.parse(at); return t >= start && t < end; };
+  const tagged = evidence.map(e => ({...e, world: e.world || worldOfMission(e.missionId)})).filter(e => e.world && e.at);
+  const own = tagged.filter(e => inMonth(e.at));
+  const avg = list => list.length ? Number((list.reduce((s, e) => s + Math.min(1, Math.max(0, e.score / e.total)), 0) / list.length).toFixed(2)) : null;
+  const byWorld = worlds.map(w => {
+    const items = own.filter(e => e.world === w.id), scored = items.filter(e => Number(e.total) > 0);
+    return {worldId: w.id, activities: items.length, scored: scored.length, averageScore: avg(scored)};
+  });
+  const strengths = byWorld.filter(w => w.scored >= 3 && w.averageScore >= 0.75)
+    .sort((a, b) => b.averageScore - a.averageScore || a.worldId.localeCompare(b.worldId)).slice(0, 3).map(w => w.worldId);
+  const improvementAreas = byWorld.filter(w => w.scored >= 2 && w.averageScore < 0.6)
+    .sort((a, b) => a.averageScore - b.averageScore || a.worldId.localeCompare(b.worldId)).map(w => w.worldId);
+  const notTried = byWorld.filter(w => w.activities === 0).map(w => w.worldId);
+  const firstDay = utcDay(start), afterDay = utcDay(end);
+  const days = usageByDay.filter(r => r.day >= firstDay && r.day < afterDay);
+  const projectsTouched = projects.filter(p => inMonth(p.updatedAt || p.at)).length;
+  const isCurrent = end > now;
+  const skillsAt = Math.min(now, end - 1);
+  const skills = worldInsights({
+    evidence: tagged.filter(e => Date.parse(e.at) < end),
+    projects: projects.filter(p => Date.parse(p.updatedAt || p.at) < end),
+    worlds, worldOfMission, authoritativeMastery: isCurrent ? authoritativeMastery : {}, now: skillsAt,
+  });
+  return {
+    month,
+    period: {start: new Date(start).toISOString(), end: new Date(end).toISOString(), timezone: 'UTC', current: isCurrent},
+    hasData: own.length > 0 || projectsTouched > 0 || days.some(d => d.minutes > 0),
+    missionsCompleted: new Set(own.filter(e => e.kind === 'quiz').map(e => e.missionId)).size,
+    activities: own.length,
+    averageScore: avg(own.filter(e => Number(e.total) > 0)),
+    projectsTouched,
+    hintsUsed: hintEvents.filter(e => inMonth(e.at)).length,
+    engagement: {
+      activeDays: days.filter(d => d.minutes > 0).length,
+      totalMinutes: days.reduce((s, d) => s + (d.minutes || 0), 0),
+      learningDays: new Set(own.map(e => utcDay(e.at))).size,
+    },
+    byWorld,
+    strengths,
+    improvementAreas,
+    notTried,
+    skills: worlds.map(w => ({worldId: w.id, status: skills[w.id].status, nextStepCode: skills[w.id].nextStepCode})),
+    note: 'Informal summary of recorded activity. Not a test score and not an IQ measure.',
+    source: 'recorded attempts and activities, server-measured minutes, hint events',
+  };
+}
