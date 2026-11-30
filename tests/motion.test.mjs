@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const css=readFileSync(new URL('../src/motion.css',import.meta.url),'utf8');
+const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
 
 test('motion.css is loaded by the app',()=>{
- assert.ok(readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8').includes("import './motion.css';"));
+ assert.ok(main.includes("import './motion.css';"));
 });
 
 test('no animation repeats forever',()=>{
@@ -27,4 +28,18 @@ test('reduced motion switches every animation and transition off',()=>{
 test('entrances use fill mode backwards so hover still works',()=>{
  assert.ok(/usam-page-in [^;]*backwards/.test(css));
  assert.ok(/usam-rise [^;]*backwards/.test(css));
+});
+
+test('delayed stars use fill mode backwards so they do not show early',()=>{
+ assert.ok(/usam-twinkle [^;}]*backwards/.test(css));
+});
+
+test('world-card hover beats the older styles.css rule that loads later',()=>{
+ const motionAt=main.indexOf("import './motion.css';");
+ const stylesAt=main.indexOf("import './styles.css';");
+ assert.ok(motionAt>-1&&stylesAt>-1);
+ if(motionAt<stylesAt){
+  assert.ok(css.includes('.world-card.world-card{transition:'),'transition rule outranks .world-card');
+  assert.ok(css.includes('.world-card.world-card:hover'),'hover rule outranks .world-card:hover');
+ }
 });
