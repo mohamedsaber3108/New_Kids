@@ -66,5 +66,5 @@ test('guardian child page has the Monthly report tab wired to the component',()=
  assert.ok(ops.includes("import {GuardianMonthly} from './guardian-monthly.jsx';"));
  assert.ok(ops.includes("'activity','monthly','safety'"));
  assert.ok(ops.includes("monthly:tr('التقرير الشهري','Monthly report')"));
- assert.ok(ops.includes("{childTab==='monthly'&&<GuardianMonthly learnerId={selected} tr={tr}/>}"));
+ assert.ok(ops.includes("{childTab==='monthly'&&<GuardianMonthly key={selected} learnerId={selected} tr={tr}/>}"));
 });
