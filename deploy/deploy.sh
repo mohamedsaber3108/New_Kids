@@ -36,14 +36,16 @@ wait_healthy() {
 }
 
 start_release() {
-  git checkout --quiet --detach "$1"
-  docker compose build
+  git checkout --quiet --detach "$1" &&
+  docker compose build &&
   docker compose up -d --remove-orphans
 }
 
 if [ "${1:-}" = "rollback" ]; then
-  [ -s "$STATE_DIR/previous" ] || die "no previous release recorded"
-  target="$(cat "$STATE_DIR/previous")"
+  last_good="$(cat "$STATE_DIR/current" 2>/dev/null || true)"
+  [ -n "$last_good" ] || [ -s "$STATE_DIR/previous" ] || die "no release recorded"
+  # After a failed deploy HEAD is not the last good release: go back to it, not one further.
+  if [ -n "$last_good" ] && [ "$(git rev-parse HEAD)" != "$last_good" ]; then target="$last_good"; else target="$(cat "$STATE_DIR/previous")"; fi
   echo "deploy: rolling back to $target"
   start_release "$target"
   wait_healthy || die "rollback release is not healthy; check: docker compose logs usam-kids-api"
@@ -65,14 +67,14 @@ if [ -n "$(docker compose ps -q usam-kids-api 2>/dev/null)" ]; then
 fi
 
 echo "deploy: $current -> $target"
-start_release "$target"
-if wait_healthy; then
+echo "deploy: starting $target"
+if start_release "$target" && wait_healthy; then
   echo "$current" >"$STATE_DIR/previous"
   echo "$target" >"$STATE_DIR/current"
   echo "deploy: $target is live and healthy"
 else
   echo "deploy: $target failed its health check; rolling back to $current" >&2
-  start_release "$current"
+  start_release "$current" || true
   wait_healthy || die "rollback to $current is ALSO unhealthy; investigate now"
   die "deploy of $target failed; $current restored"
 fi
