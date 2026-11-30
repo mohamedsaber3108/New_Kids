@@ -122,6 +122,18 @@ test('SEC-04: former gaps are exported, completed sessions included; no token ha
   assert.ok(!json.includes('Something felt odd about '+MARK),'the child-written report reason is not exported');
   assert.ok(exp.childData.safetyReports.every(r=>!('reason' in r)),'reports carry status and dates only');
 });
+
+test('audit rows that name the child: exported as action and time; the actor is left out on purpose',async()=>{
+  app.db.prepare('INSERT INTO audit(id,actor_id,action,target_type,target_id,created_at) VALUES(?,?,?,?,?,?)').run(randomUUID(),'staff-actor-id','LEARNER_UPDATED','learner',f.learnerId,new Date().toISOString());
+  const fresh=(await call('/api/guardian/children/'+f.learnerId+'/export',{cookie:f.guardian})).data;
+  const rows=app.db.prepare("SELECT action FROM audit WHERE target_type='learner' AND target_id=?").all(f.learnerId);
+  assert.ok(rows.length>0,'audit rows name the child');
+  assert.equal(fresh.childData.auditEvents.length,rows.length,'every audit row about the child is exported');
+  assert.ok(fresh.childData.auditEvents.some(e=>e.action==='LEARNER_UPDATED'));
+  assert.ok(fresh.childData.auditEvents.every(e=>Object.keys(e).sort().join()==='action,createdAt'),'action and time only');
+  assert.ok(!JSON.stringify(fresh.childData.auditEvents).includes('staff-actor-id'),'actor id left out');
+  assert.match(fresh.childData.notes.auditEvents,/not exported, on purpose/);
+});
 for(const t of exportGaps)test.todo('KNOWN EXPORT GAP: guardian export omits '+t);
 
 test('attempt answers are not in the export list (evidence route has them)',()=>{
