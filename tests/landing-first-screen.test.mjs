@@ -20,7 +20,7 @@ test('skip control: a real button with a label in both languages, after the hero
  assert.ok(landing.includes('<button type="button" className="hero-skip"'));
  assert.ok(landing.includes("tr('تخطَّ الحركة','Skip animation')"));
  assert.ok(landing.indexOf('<HeroScene/>')<landing.indexOf('hero-skip'));
- assert.ok(landing.includes("hero.classList.add('hero-still')"));
+ assert.ok(landing.includes("hero.classList.add('hero-still');hero.querySelector('.hero-buttons button')?.focus()"),'focus moves to the first hero button when the skip button hides');
 });
 
 test('skip CSS: stops the clip, hides itself after the clip, nothing infinite',()=>{
@@ -28,6 +28,7 @@ test('skip CSS: stops the clip, hides itself after the clip, nothing infinite',(
  assert.ok(motion.includes('.hero.hero-still .hero-scene *{animation:none!important}'));
  assert.match(motion,/\.hero \.hero-skip\{[^}]*usam-skip-hide 200ms linear 3300ms forwards/);
  assert.ok(brand.includes('.hero-skip:focus-visible{outline:3px solid'),'visible keyboard focus');
+ assert.ok(!/font:[^;]*inherit/.test(brand),'no invalid font shorthand');
 });
 
 test('reduced motion: no skip control, the hero rests on its final frame',()=>{
