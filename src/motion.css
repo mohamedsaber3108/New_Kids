@@ -1,6 +1,7 @@
 /* UI pass 1 (order 017): motion built on the shared kit tokens (src/kit/motion-tokens.css).
    Every animation is finite. Under prefers-reduced-motion nothing moves (block at the end, and styles.css line 14).
-   Fill mode is "backwards" so a finished entrance never blocks hover transforms. */
+   Fill mode is "backwards" so a finished entrance never blocks hover transforms.
+   styles.css loads after this file, so the world-card rules use a doubled class to win over its older hover. */
 
 @keyframes usam-page-in{from{opacity:0;transform:translateY(var(--usam-motion-distance-rise))}to{opacity:1;transform:none}}
 @keyframes usam-rise{from{opacity:0;transform:translateY(var(--usam-motion-distance-slide))}to{opacity:1;transform:none}}
@@ -19,8 +20,8 @@
 .world-grid>*:nth-child(4){animation-delay:calc(var(--usam-motion-duration-stagger)*6)}
 .world-grid>*:nth-child(5){animation-delay:calc(var(--usam-motion-duration-stagger)*8)}
 .world-grid>*:nth-child(n+6){animation-delay:calc(var(--usam-motion-duration-stagger)*10)}
-.world-card{transition:transform var(--usam-motion-duration-hover) var(--usam-motion-easing-standard),box-shadow var(--usam-motion-duration-hover) var(--usam-motion-easing-standard)}
-.world-card:hover,.world-card:focus-visible{transform:translateY(-4px)}
+.world-card.world-card{transition:transform var(--usam-motion-duration-hover) var(--usam-motion-easing-standard),box-shadow var(--usam-motion-duration-hover) var(--usam-motion-easing-standard)}
+.world-card.world-card:hover,.world-card.world-card:focus-visible{transform:translateY(-4px)}
 
 /* 3. Home hero: a short clip of about 3 seconds that plays once, then rests. */
 .hero-scene .scene-platform{animation:usam-pop 600ms var(--usam-motion-easing-standard) backwards}
@@ -28,7 +29,7 @@
 .hero-scene .platform-b{animation-delay:550ms}
 .hero-scene .platform-c{animation-delay:900ms}
 .hero-scene .scene-character{animation:usam-drop 900ms var(--usam-motion-easing-standard) 1250ms backwards}
-.hero-scene .scene-star{animation:usam-twinkle 1200ms ease-in-out 2}
+.hero-scene .scene-star{animation:usam-twinkle 1200ms ease-in-out 2 backwards}
 .hero-scene .star-b{animation-delay:400ms}
 .hero-scene .star-c{animation-delay:800ms}
 .hero-scene .scene-planet{animation:usam-float 3000ms ease-in-out 1}
