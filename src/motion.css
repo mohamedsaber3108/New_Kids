@@ -53,7 +53,14 @@
 .complete-card .result-dots span:nth-child(n+5){animation-delay:calc(400ms + var(--usam-motion-duration-stagger)*8)}
 .complete-companion{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 18px;font-weight:700;animation:usam-page-in var(--usam-motion-duration-page-fade) var(--usam-motion-easing-standard) 700ms backwards}
 
+/* 5. Landing first screen (FE-08): the hero clip can be skipped; the skip control hides itself after the clip. */
+@keyframes usam-skip-hide{to{opacity:0;visibility:hidden}}
+.hero .hero-skip{position:absolute;inset-inline-end:20px;bottom:20px;z-index:3;animation:usam-skip-hide 200ms linear 3300ms forwards}
+.hero.hero-still .hero-scene *{animation:none!important}
+.hero.hero-still .hero-skip{display:none}
+
 @media (prefers-reduced-motion:reduce){
+ .hero .hero-skip{display:none!important}
  .app-main>*,.site-shell>main>*,.world-grid>*,.world-card,.hero-scene *,.complete-card *,.complete-companion{animation:none!important;transition:none!important}
  .complete-card .cel-spark{display:none!important}
 }
