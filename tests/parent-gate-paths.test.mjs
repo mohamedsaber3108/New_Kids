@@ -38,7 +38,7 @@ test('client: each child sign-out path opens the gate; Cancel, Escape, no autofi
  assert.ok(main.includes('onClick={()=>setGateOpen(true)}'),'child settings');
  assert.ok(main.includes("{gateOpen&&who==='LEARNER'&&<ParentGate tr={tr} onCancel={()=>setGateOpen(false)}/>}"));
  assert.ok(gate.includes('role="dialog" aria-modal="true"'));
- assert.ok(gate.includes("tr('إلغاء','Cancel')")&&gate.includes('onClick={onCancel}'));
+ assert.ok(gate.includes("tr('إلغاء','Cancel')")&&gate.includes('onClick={()=>cancelRef.current()}'));
  assert.ok(gate.includes("e.key==='Escape'"));
  assert.ok(gate.includes('autoComplete="new-password"')&&!gate.includes('current-password'));
 });
