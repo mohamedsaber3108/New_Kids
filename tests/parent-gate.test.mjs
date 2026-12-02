@@ -59,12 +59,8 @@ test('parent gate: guessing is rate limited',async()=>{
  }finally{await new Promise(r=>app.server.close(()=>{app.db.close();r()}))}
 });
 
-test('child settings: free sign-out replaced by the grown-up password gate (AR and EN)',()=>{
+test('child settings: free sign-out replaced by the shared parent gate',()=>{
  const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
- assert.ok(!main.includes("<span>{tr('العودة لحساب ولي الأمر','Return to guardian account')}</span><button onClick={signOut}>"),'no ungated sign-out in child settings');
- assert.ok(main.includes("api('/learner/return-to-guardian',{method:'POST',body:{password:field.value}})"));
- assert.ok(main.includes('name="gatePassword" type="password" dir="ltr" required autoComplete="new-password"'),'no password-manager autofill of the guardian password');
- assert.ok(!main.includes('name="gatePassword" type="password" dir="ltr" required autoComplete="current-password"'));
- assert.ok(main.includes("tr('كلمة مرور ولي الأمر','Grown-up password')"));
- assert.ok(main.includes("tr('هذه ليست كلمة مرور ولي الأمر.','That is not the grown-up password.')"));
+ assert.ok(!main.includes("<span>{tr('العودة لحساب ولي الأمر','Return to guardian account')}</span><button onClick={signOut}>"));
+ assert.ok(main.includes("onClick={()=>setGateOpen(true)}>{tr('لولي الأمر','For grown-ups')}"));
 });

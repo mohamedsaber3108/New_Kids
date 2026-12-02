@@ -124,8 +124,8 @@ try{
  await open('/app');await evaluate("[...document.querySelectorAll('.app-sidebar button')].find(b=>b.textContent.trim()==='Guardian').click()");await settle();s=await state();
  ok('child pressing "Guardian" sees a grown-ups notice, not a login form',s.wrong&&!s.login&&s.path==='/guardian',JSON.stringify(s));
  await clickText('Grown-up: sign in');await settle();s=await state();
- ok('"Grown-up: sign in" ends the child session and opens sign-in for the dashboard',s.path==='/login'&&s.login&&decodeURIComponent(s.search).includes('next=/guardian'),JSON.stringify(s));
- await submitLogin(PARENT);s=await state();
+ ok('"Grown-up: sign in" opens the parent gate and keeps the child signed in',s.path==='/guardian'&&await evaluate("!!document.querySelector('.parent-gate[role=dialog]')"),JSON.stringify(s));
+ await type('.parent-gate input[name=gatePassword]',PARENT.password);await evaluate("document.querySelector('.parent-gate button.btn.primary').click()");await settle();s=await state();
  ok('grown-up lands on the dashboard after signing in',s.path==='/guardian'&&!s.login,JSON.stringify(s));
 
  // ---- Staff wrong-area + open-redirect ----
