@@ -23,9 +23,11 @@ html[data-theme=dark] [data-world=thinking]{--w-tint:#264029;--w-ink:#cee2be}
 .world-hub[data-world] .hub-stats strong{color:var(--w-ink)}
 .world-hub[data-world] .hub-links button,.world-hub[data-world] .hub-lesson-grid button{border-inline-start:5px solid var(--w-accent)}
 .world-hub[data-world] .hub-links button:hover,.world-hub[data-world] .hub-lesson-grid button:hover{border-color:var(--w-accent);background:var(--w-tint)}
+.world-hub[data-world] .hub-links button:hover small,.world-hub[data-world] .hub-lesson-grid button:hover small{color:var(--w-ink)}
 .world-hub[data-world] .hub-links button span,.world-hub[data-world] .hub-links button svg,.world-hub[data-world] .hub-lesson-grid button svg{color:var(--w-ink)}
 .world-hub[data-world] .hub-project{background:var(--w-tint)}
 .world-hub[data-world] .hub-project h2,.world-hub[data-world] .hub-project p{color:var(--w-ink)}
 /* Dark theme: the hero ends on the card colour, so light ink stays readable over the whole gradient. */
 html[data-theme=dark] .world-hub[data-world] .hub-hero{background:linear-gradient(130deg,var(--w-tint),var(--card))}
-html[data-theme=dark] .world-hub[data-world] .hub-hero .hub-symbol{color:var(--w-ink)}
+/* Dark theme: the symbol circle uses the world tint, not the cream circle from styles.css, so the light ink glyph stays readable. */
+html[data-theme=dark] .world-hub[data-world] .hub-hero .hub-symbol{background:radial-gradient(circle,var(--w-tint),transparent 72%);color:var(--w-ink)}

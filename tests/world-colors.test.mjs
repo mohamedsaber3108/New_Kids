@@ -15,7 +15,9 @@ function tokens(prefix,id){
   assert.ok(m,'token rule for '+prefix+id);
   return Object.fromEntries([...m[1].matchAll(/--w-([a-z]+):(#[0-9a-f]{6})/g)].map(x=>[x[1],x[2]]));
 }
-const DARK_CARD='#1b3028';
+const styles=readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+const DARK_CARD=styles.match(/html\[data-theme=dark\]\{[^}]*--card:(#[0-9a-f]{6})/)[1];
+const CREAM_CIRCLE=['#fffaf2','#e2eee1'];
 
 test('every world has light tokens that match src/data.js', ()=>{
   assert.equal(worlds.length,5);
@@ -49,4 +51,24 @@ test('the world page sets data-world and the file loads after styles.css', ()=>{
   assert.match(hubs,/className="app-content world-hub" data-world=\{worldId\}/);
   const a=main.indexOf("import './styles.css';"),b=main.indexOf("import './world-colors.css';");
   assert.ok(a>=0&&b>a,'world-colors.css is imported after styles.css');
+});
+
+test('world symbol stays readable in both themes', ()=>{
+  assert.equal(DARK_CARD,'#1b3028');
+  assert.match(styles,/\.hub-symbol\{[^}]*radial-gradient\(circle,#fffaf2,#e2eee1/);
+  assert.match(css,/html\[data-theme=dark\] \.world-hub\[data-world\] \.hub-hero \.hub-symbol\{background:radial-gradient\(circle,var\(--w-tint\),transparent 72%\);color:var\(--w-ink\)\}/);
+  for(const w of worlds){
+    const t=tokens('',w.id),d=tokens('html[data-theme=dark] ',w.id);
+    for(const bg of CREAM_CIRCLE)assert.ok(ratio(t.strong,bg)>=4.5,w.id+' symbol on cream '+ratio(t.strong,bg).toFixed(2));
+    assert.ok(ratio(t.strong,t.accent)>=3,w.id+' symbol at the circle edge (large glyph) '+ratio(t.strong,t.accent).toFixed(2));
+    assert.ok(ratio(d.ink,d.tint)>=4.5,w.id+' dark symbol on tint '+ratio(d.ink,d.tint).toFixed(2));
+  }
+});
+
+test('hover keeps the small text readable on the tint', ()=>{
+  assert.match(css,/\.hub-links button:hover small,\.world-hub\[data-world\] \.hub-lesson-grid button:hover small\{color:var\(--w-ink\)\}/);
+  for(const w of worlds){
+    for(const t of [tokens('',w.id),tokens('html[data-theme=dark] ',w.id)])
+      assert.ok(ratio(t.ink,t.tint)>=4.5,w.id+' hover small text '+ratio(t.ink,t.tint).toFixed(2));
+  }
 });
