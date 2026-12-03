@@ -1,0 +1,31 @@
+/* FE-07 world colours. One token set per world, set by data-world on the world page.
+   --w-accent: the world colour from src/data.js (art and hero end).
+   --w-tint: light surface made from the accent.
+   --w-ink: text and icons on tint, accent or white (at least 4.5:1, see tests/world-colors.test.mjs).
+   --w-strong: button background under white text (the world dark colour from src/data.js).
+   Loaded after styles.css so these rules win at equal specificity. */
+[data-world=english]{--w-accent:#e4b573;--w-tint:#faf2e6;--w-ink:#513016;--w-strong:#74451f}
+[data-world=coding]{--w-accent:#ac9ced;--w-tint:#f0edfc;--w-ink:#3a2b60;--w-strong:#533d89}
+[data-world=ai]{--w-accent:#94cce5;--w-tint:#ecf6fa;--w-ink:#1a4053;--w-strong:#255c77}
+[data-world=creativity]{--w-accent:#efa6ae;--w-tint:#fceff0;--w-ink:#612937;--w-strong:#8a3b4e}
+[data-world=thinking]{--w-accent:#b4d29b;--w-tint:#f2f7ed;--w-ink:#324a28;--w-strong:#476a39}
+html[data-theme=dark] [data-world=english]{--w-tint:#38311e;--w-ink:#edcfa4}
+html[data-theme=dark] [data-world=coding]{--w-tint:#2b2e49;--w-ink:#c9bff3}
+html[data-theme=dark] [data-world=ai]{--w-tint:#183a42;--w-ink:#b9deee}
+html[data-theme=dark] [data-world=creativity]{--w-tint:#412d31;--w-ink:#f5c5ca}
+html[data-theme=dark] [data-world=thinking]{--w-tint:#264029;--w-ink:#cee2be}
+
+.world-hub[data-world] .hub-hero{background:linear-gradient(130deg,var(--w-tint),var(--w-accent))}
+.world-hub[data-world] .hub-hero .kicker,.world-hub[data-world] .hub-hero h1,.world-hub[data-world] .hub-hero p{color:var(--w-ink)}
+.world-hub[data-world] .hub-hero .btn.primary,.world-hub[data-world] .hub-project .btn.primary{background:var(--w-strong);color:#fff}
+.world-hub[data-world] .hub-hero .btn.outline{color:var(--w-ink);border-color:var(--w-ink)}
+.world-hub[data-world] .hub-hero .hub-symbol{color:var(--w-strong)}
+.world-hub[data-world] .hub-stats strong{color:var(--w-ink)}
+.world-hub[data-world] .hub-links button,.world-hub[data-world] .hub-lesson-grid button{border-inline-start:5px solid var(--w-accent)}
+.world-hub[data-world] .hub-links button:hover,.world-hub[data-world] .hub-lesson-grid button:hover{border-color:var(--w-accent);background:var(--w-tint)}
+.world-hub[data-world] .hub-links button span,.world-hub[data-world] .hub-links button svg,.world-hub[data-world] .hub-lesson-grid button svg{color:var(--w-ink)}
+.world-hub[data-world] .hub-project{background:var(--w-tint)}
+.world-hub[data-world] .hub-project h2,.world-hub[data-world] .hub-project p{color:var(--w-ink)}
+/* Dark theme: the hero ends on the card colour, so light ink stays readable over the whole gradient. */
+html[data-theme=dark] .world-hub[data-world] .hub-hero{background:linear-gradient(130deg,var(--w-tint),var(--card))}
+html[data-theme=dark] .world-hub[data-world] .hub-hero .hub-symbol{color:var(--w-ink)}
