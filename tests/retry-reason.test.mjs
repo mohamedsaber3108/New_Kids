@@ -6,6 +6,8 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 import {missions} from '../src/data.js';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
 
 let ui;
 const src=readFileSync(new URL('../src/session-player.jsx',import.meta.url),'utf8');
@@ -61,4 +63,47 @@ test('every mission question has a clue and an explanation in AR and EN',()=>{
 test('the new labels exist in Arabic and English',()=>{
  for(const pair of [["جرّب مرة أخرى بخيارات أقل","Try again with fewer choices"],["اعرض الإجابة","Show the answer"],["اخترت: ","You chose: "],["الإجابة الصحيحة: ","The right answer: "]])
   assert.ok(src.includes("tr('"+pair[0]+"','"+pair[1]+"')"),pair[1]);
+});
+
+// Follow-up: render the real feedback component in each state (behaviour, not source text).
+const Q={answer:0,hintAr:'فكرة',hintEn:'Think of the morning.',explainAr:'شرح',explainEn:'Good morning is for the morning.'};
+const OPTS=['Good morning!','Good night!','Goodbye!'];
+const en=(a,e)=>e;
+const view=(props)=>renderToStaticMarkup(React.createElement(ui.AnswerFeedback,{q:Q,opts:OPTS,tr:en,setRetry(){},setReveal(){},retry:null,reveal:false,...props}));
+
+test('rendered: right answer shows Well done and the explanation, no retry buttons',()=>{
+ const h=view({selected:0});
+ assert.match(h,/Well done/);assert.match(h,/data-testid="answer-explain"/);
+ assert.doesNotMatch(h,/retry-simpler|show-answer|answer-reason/);
+});
+
+test('rendered: wrong answer shows the pick and the clue, hides the answer, offers both buttons',()=>{
+ const h=view({selected:2});
+ assert.match(h,/You chose: <b><bdi>Goodbye!<\/bdi><\/b>/);assert.match(h,/Think of the morning\./);
+ assert.doesNotMatch(h,/answer-explain|Good morning is for the morning/);
+ assert.match(h,/data-testid="retry-simpler"/);assert.match(h,/data-testid="show-answer"/);
+});
+
+test('rendered: retry panel has the two other choices, a Show the answer button, and the answer still hidden',()=>{
+ const h=view({selected:2,retry:{pick:null}});
+ const panel=h.slice(h.indexOf('data-testid="retry-panel"'));
+ assert.match(panel,/Practice only: your score does not change\./);
+ assert.match(panel,/<bdi>Good morning!<\/bdi>/);assert.match(panel,/<bdi>Good night!<\/bdi>/);assert.doesNotMatch(panel,/<bdi>Goodbye!<\/bdi>/);
+ assert.match(panel,/data-testid="show-answer-retry"/);
+ assert.doesNotMatch(h,/answer-explain/);
+});
+
+test('rendered: second miss is gentle and shows the answer; retry choices lock',()=>{
+ const h=view({selected:2,retry:{pick:1},reveal:true});
+ assert.match(h,/Good try\. The answer is now shown above\./);assert.doesNotMatch(h,/Not this one either/);
+ assert.match(h,/The right answer: <b><bdi>Good morning!<\/bdi><\/b>/);
+ assert.match(h,/data-testid="answer-explain" tabindex="-1"/);
+ const panel=h.slice(h.indexOf('data-testid="retry-panel"'));
+ assert.equal((panel.match(/<button disabled=""/g)||[]).length,2);
+ assert.doesNotMatch(panel,/show-answer-retry/);
+});
+
+test('rendered: right retry says so and shows the explanation',()=>{
+ const h=view({selected:2,retry:{pick:0}});
+ assert.match(h,/Yes, that is it!/);assert.match(h,/Good morning is for the morning\./);
 });
