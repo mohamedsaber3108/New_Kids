@@ -52,6 +52,7 @@ import {CodingChallenges} from './coding-challenges';
 import {ThinkingLab} from './thinking-lab';
 import {localId} from './id';
 import './styles.css';
+import './world-colors.css';
 
 function usePath(){const[path,setPath]=useState(location.pathname);useEffect(()=>{let pop=()=>setPath(location.pathname);window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop)},[]);function go(p){history.pushState({},'',p);setPath(location.pathname);window.scrollTo({top:0,behavior:'smooth'})}return[path,go]}
 function loadState(){try{return {...initialState(),...JSON.parse(localStorage.getItem('usamkids-demo')||'{}')}}catch{return initialState()}}
