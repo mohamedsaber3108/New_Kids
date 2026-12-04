@@ -1,0 +1,83 @@
+// ADM-05: admin overview numbers with definition, period and update time; a failure or no data never shows as 0.
+import {test,before} from 'node:test';
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {mkdtempSync,mkdirSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {overviewKpis} from '../server/analytics.mjs';
+import {createApp} from '../server/app.mjs';
+
+const NOW=Date.parse('2026-12-04T12:00:00Z'),day=n=>new Date(NOW-n*86400000).toISOString();
+const byId=list=>Object.fromEntries(list.map(k=>[k.id,k]));
+
+test('counts only the period, and open reports and guardians as of now',()=>{
+ const k=byId(overviewKpis({
+  guardians:[{guardian_approved_at:day(100)},{guardian_approved_at:null},{guardian_approved_at:day(1)}],
+  activity:[{learner_id:'a',at:day(1)},{learner_id:'a',at:day(2)},{learner_id:'b',at:day(29)},{learner_id:'c',at:day(31)},{learner_id:'d',at:'not a date'},{learner_id:'e',at:new Date(NOW+3600000).toISOString()}],
+  attempts:[{created_at:day(1)},{created_at:day(10)},{created_at:day(40)}],
+  reports:[{status:'OPEN',created_at:day(90)},{status:'OPEN',created_at:day(1)},{status:'RESOLVED',created_at:day(3),resolved_at:day(2)}]
+ },NOW));
+ assert.equal(k.guardians.value,2);assert.equal(k.guardians.scope,'now');assert.equal(k.guardians.period,null);
+ assert.equal(k.activeChildren.value,2);
+ assert.equal(k.missionsFinished.value,2);
+ assert.equal(k.reportsOpen.value,2);
+ assert.equal(k.timeToResolve.value,24);assert.equal(k.timeToResolve.unit,'hours');
+ assert.deepEqual(k.activeChildren.period,{days:30,from:day(30),to:new Date(NOW).toISOString()});
+ for(const x of Object.values(k))assert.equal(x.updatedAt,new Date(NOW).toISOString());
+});
+
+test('time to resolve is null with no closed report in the period, and a median otherwise',()=>{
+ assert.equal(byId(overviewKpis({reports:[{status:'OPEN',created_at:day(1)},{status:'RESOLVED',created_at:day(50),resolved_at:day(40)}]},NOW)).timeToResolve.value,null);
+ const r=(h,closedDaysAgo=1)=>({status:'REJECTED',created_at:new Date(Date.parse(day(closedDaysAgo))-h*3600000).toISOString(),resolved_at:day(closedDaysAgo)});
+ assert.equal(byId(overviewKpis({reports:[r(1),r(5),r(30)]},NOW)).timeToResolve.value,5);
+ assert.equal(byId(overviewKpis({reports:[r(2),r(4),r(6),r(100)]},NOW)).timeToResolve.value,5);
+ assert.equal(byId(overviewKpis({},NOW)).activeChildren.value,0);
+});
+
+let ui;
+before(async()=>{
+ const cache=fileURLToPath(new URL('../node_modules/.cache/',import.meta.url));mkdirSync(cache,{recursive:true});
+ const out=await build({entryPoints:[fileURLToPath(new URL('../src/admin-overview.jsx',import.meta.url))],bundle:true,format:'esm',platform:'node',write:false,external:['react','react-dom'],jsx:'transform',logLevel:'silent'});
+ const file=join(mkdtempSync(join(cache,'usam-kpis-')),'admin-overview.mjs');writeFileSync(file,out.outputFiles[0].text);
+ ui=await import(pathToFileURL(file).href);
+});
+const en=(a,e)=>e,ar=a=>a;
+const view=(props,tr=en)=>renderToStaticMarkup(React.createElement(ui.AdminKpis,{tr,...props}));
+
+test('rendered: loading, error and empty are their own states, never a zero',()=>{
+ assert.match(view({overview:null}),/data-testid="kpi-loading"/);
+ const err=view({overview:null,error:'api_unavailable'});
+ assert.match(err,/Could not load the numbers\. They are not zero\./);assert.doesNotMatch(err,/<strong>0<\/strong>/);
+ assert.match(view({overview:{kpis:[]}}),/data-testid="kpi-empty"/);
+});
+
+test('rendered: each number shows its label, definition, period and update time; null shows No data',()=>{
+ const kpis=overviewKpis({reports:[{status:'OPEN',created_at:day(1)}]},NOW);
+ const h=view({overview:{kpis}});
+ for(const id of ['guardians','activeChildren','missionsFinished','reportsOpen','timeToResolve'])assert.match(h,new RegExp('data-testid="kpi-'+id+'"'));
+ assert.match(h,/Reports open<\/span><small>Reports waiting for a review decision now\.<\/small><small>Right now · Updated <bdi dir="ltr">2026-12-04 12:00 UTC<\/bdi>/);
+ assert.match(h,/<strong>No data<\/strong><span>Time to resolve<\/span>/);
+ assert.match(h,/Last 30 days/);
+ const a=view({overview:{kpis}},ar);
+ assert.match(a,/بلاغات مفتوحة/);assert.match(a,/لا توجد بيانات/);assert.match(a,/آخر 30 يومًا/);
+});
+
+test('API: /api/admin/overview keeps its counts and adds the five numbers; admin only',async()=>{
+ const app=createApp({database:':memory:',adminEmail:'admin@example.test',adminPassword:'An-Example-Admin-Password-123',secureCookies:false});
+ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+app.server.address().port;
+ try{
+  const login=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({email:'admin@example.test',password:'An-Example-Admin-Password-123'})});
+  const cookie=login.headers.get('set-cookie').split(';')[0];
+  const res=await fetch(base+'/api/admin/overview',{headers:{Cookie:cookie}});
+  assert.equal(res.status,200);
+  const data=await res.json();
+  assert.equal(typeof data.reportsOpen,'number');assert.equal(typeof data.attempts,'number');
+  assert.deepEqual(data.kpis.map(k=>k.id),['guardians','activeChildren','missionsFinished','reportsOpen','timeToResolve']);
+  assert.equal(byId(data.kpis).timeToResolve.value,null);
+  assert.equal((await fetch(base+'/api/admin/overview')).status,401);
+ }finally{app.close()}
+});
