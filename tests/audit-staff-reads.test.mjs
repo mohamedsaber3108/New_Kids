@@ -76,7 +76,8 @@ test('a 404 report read logs nothing; the admin audit view read is logged and fi
   await get('/api/moderation/queue');
   const reads=await (await get('/api/admin/audit?kind=reads')).json(),decisions=await (await get('/api/admin/audit?kind=decisions')).json();
   assert.ok(reads.audit.length>=2&&reads.audit.every(a=>/_read$/.test(a.target_type)));
-  assert.deepEqual(decisions.audit.map(a=>a.action),['GUARDIAN_APPROVED']);
+  assert.deepEqual(decisions.audit.map(a=>a.action).sort(),['GUARDIAN_APPROVED','STAFF_ROLE_BOOTSTRAP_SUPER_ADMIN'],'decisions only (the boot SUPER_ADMIN grant is a decision)');
+  assert.ok(decisions.audit.every(a=>!/_read$/.test(a.target_type)));
   assert.equal((await (await get('/api/admin/audit?kind=bogus')).json()).kind,'all');
  }finally{app.close()}
 });
