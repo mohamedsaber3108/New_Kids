@@ -39,11 +39,13 @@ test('/api/auth/me: staffRole defaults from users.role, a staff_roles row wins, 
  const me=async cookie=>(await (await fetch(base+'/api/auth/me',{headers:cookie?{Cookie:cookie}:{}})).json());
  try{
   const admin=await login('admin@x.test','An-Example-Admin-Password-123'),mod=await login('mod@x.test','An-Example-Moderator-Pass-123');
-  assert.equal((await me(admin)).staffRole,'ADMIN');
+  assert.equal((await me(admin)).staffRole,'SUPER_ADMIN','the configured admin is the first SUPER_ADMIN (part B bootstrap)');
   assert.equal((await me(mod)).staffRole,'SAFETY_MODERATOR');
   const adminId=app.db.prepare("SELECT id FROM users WHERE role='ADMIN'").get().id;
-  app.db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN',?,'t')").run(adminId,adminId);
-  assert.equal((await me(admin)).staffRole,'SUPER_ADMIN');
+  app.db.prepare("UPDATE staff_roles SET role='ADMIN' WHERE user_id=?").run(adminId);
+  assert.equal((await me(admin)).staffRole,'ADMIN','a staff_roles row wins');
+  app.db.prepare('DELETE FROM staff_roles WHERE user_id=?').run(adminId);
+  assert.equal((await me(admin)).staffRole,'ADMIN','without a row: the default for users.role');
   const reg=await fetch(base+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({email:'p@x.test',password:'Parent-Password-Long-123',displayName:'Parent'})});
   assert.equal(reg.status,201,JSON.stringify(await reg.clone().json()));
   assert.equal((await me(reg.headers.get('set-cookie').split(';')[0])).staffRole,null);
