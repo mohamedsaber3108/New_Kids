@@ -17,7 +17,7 @@ test('counts only the period, and open reports and guardians as of now',()=>{
  const k=byId(overviewKpis({
   guardians:[{guardian_approved_at:day(100)},{guardian_approved_at:null},{guardian_approved_at:day(1)}],
   activity:[{learner_id:'a',at:day(1)},{learner_id:'a',at:day(2)},{learner_id:'b',at:day(29)},{learner_id:'c',at:day(31)},{learner_id:'d',at:'not a date'},{learner_id:'e',at:new Date(NOW+3600000).toISOString()}],
-  attempts:[{created_at:day(1)},{created_at:day(10)},{created_at:day(40)}],
+  attempts:[{learner_id:'a',mission_id:'m1',created_at:day(1)},{learner_id:'a',mission_id:'m1',created_at:day(2)},{learner_id:'b',mission_id:'m1',created_at:day(10)},{learner_id:'a',mission_id:'m2',created_at:day(40)}],
   reports:[{status:'OPEN',created_at:day(90)},{status:'OPEN',created_at:day(1)},{status:'RESOLVED',created_at:day(3),resolved_at:day(2)}]
  },NOW));
  assert.equal(k.guardians.value,2);assert.equal(k.guardians.scope,'now');assert.equal(k.guardians.period,null);
@@ -58,7 +58,10 @@ test('rendered: each number shows its label, definition, period and update time;
  const kpis=overviewKpis({reports:[{status:'OPEN',created_at:day(1)}]},NOW);
  const h=view({overview:{kpis}});
  for(const id of ['guardians','activeChildren','missionsFinished','reportsOpen','timeToResolve'])assert.match(h,new RegExp('data-testid="kpi-'+id+'"'));
- assert.match(h,/Reports open<\/span><small>Reports waiting for a review decision now\.<\/small><small>Right now · Updated <bdi dir="ltr">2026-12-04 12:00 UTC<\/bdi>/);
+ assert.match(h,/Reports open<\/span><small>Reports waiting for a review decision now\.<\/small><small>Right now · Updated <bdi dir="ltr">2026-12-04 14:00<\/bdi> Cairo time/,'shown in Cairo time (UTC+2 in December)');
+ assert.equal(ui.cairoStamp('2026-07-01T12:00:00Z'),'2026-07-01 15:00','summer time in Cairo');
+ assert.equal(ui.cairoStamp('not a date'),'');
+ assert.equal(ui.cairoStamp(null),'');assert.equal(ui.cairoStamp(undefined),'');assert.equal(ui.cairoStamp(''),'');
  assert.match(h,/<strong>No data<\/strong><span>Time to resolve<\/span>/);
  assert.match(h,/Last 30 days/);
  const a=view({overview:{kpis}},ar);
@@ -94,5 +97,36 @@ test('API: /api/admin/overview keeps its counts and adds the five numbers; admin
   const reg=await fetch(base+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({email:'parent2@example.test',password:'Parent-Password-Long-123',displayName:'Parent Two'})});
   assert.equal((await fetch(base+'/api/admin/overview',{headers:{Cookie:reg.headers.get('set-cookie').split(';')[0]}})).status,403);
   assert.equal((await fetch(base+'/api/admin/overview')).status,401);
+ }finally{app.close()}
+});
+
+test('the period is set in one place and a retry of the same mission counts once',async()=>{
+ const {OVERVIEW_PERIOD_DAYS}=await import('../server/analytics.mjs');
+ assert.equal(OVERVIEW_PERIOD_DAYS,30);
+ const src=(await import('node:fs')).readFileSync(new URL('../server/app.mjs',import.meta.url),'utf8');
+ assert.match(src,/since=new Date\(at-OVERVIEW_PERIOD_DAYS\*86400000\)/);
+ assert.doesNotMatch(src,/at-30\*86400000/);
+ assert.match(src,/julianday\(created_at\)>=julianday\(\?\)/,'dates compared as dates in SQL');
+});
+
+test('API: a child session gets 403 on the admin overview; moderation audit reads are logged',async()=>{
+ const app=createApp({database:':memory:',adminEmail:'admin@example.test',adminPassword:'An-Example-Admin-Password-123',secureCookies:false});
+ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+app.server.address().port;
+ const call=async(path,{method='GET',body,cookie}={})=>{const res=await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(method!=='GET'?{Origin:base}:{}),...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined});let data=null;try{data=await res.json()}catch{}return {status:res.status,data,cookie:res.headers.get('set-cookie')?.split(';')[0]}};
+ try{
+  const admin=(await call('/api/auth/login',{method:'POST',body:{email:'admin@example.test',password:'An-Example-Admin-Password-123'}})).cookie;
+  const guardian=(await call('/api/auth/register',{method:'POST',body:{email:'parent@example.test',password:'Parent-Password-Long-123',displayName:'Parent'}})).cookie;
+  const gid=app.db.prepare("SELECT id FROM users WHERE email='parent@example.test'").get().id;
+  await call('/api/admin/guardians/'+gid+'/approve',{method:'POST',cookie:admin,body:{attestation:true}});
+  app.db.prepare("UPDATE users SET email_verified_at=? WHERE id=?").run(new Date().toISOString(),gid);
+  await call('/api/guardian/consent',{method:'POST',cookie:guardian,body:{attest:true}});
+  const kid=await call('/api/guardians/learners',{method:'POST',cookie:guardian,body:{nickname:'Explorer',ageYear:10}});
+  assert.equal(kid.status,201,JSON.stringify(kid.data));
+  const child=(await call('/api/guardians/learners/'+kid.data.id+'/enter',{method:'POST',cookie:guardian,body:{}})).cookie;
+  assert.equal((await call('/api/auth/me',{cookie:child})).data.role,'LEARNER');
+  assert.equal((await call('/api/admin/overview',{cookie:child})).status,403);
+  assert.equal((await call('/api/moderation/audit',{cookie:admin})).status,200);
+  assert.ok(app.db.prepare("SELECT 1 FROM audit WHERE action='STAFF_READ_AUDIT' AND target_id='moderation'").get(),'moderation audit read is logged');
  }finally{app.close()}
 });

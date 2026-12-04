@@ -25,7 +25,9 @@ export function retentionCohorts(rows,now=Date.now(),minimumSize=5){
 // ADM-05: the admin overview numbers. Each one says what it counts (id and unit), over which
 // period ('now' or the last periodDays days) and when it was computed. A number with no data in
 // the period is null and shows as "No data", never as 0.
-export function overviewKpis({guardians=[],activity=[],attempts=[],reports=[]},now=Date.now(),periodDays=30){
+// The overview period, in one place (default taken, owner may change).
+export const OVERVIEW_PERIOD_DAYS=30;
+export function overviewKpis({guardians=[],activity=[],attempts=[],reports=[]},now=Date.now(),periodDays=OVERVIEW_PERIOD_DAYS){
  const HOUR=3600000,from=now-periodDays*DAY,inPeriod=at=>{const t=Date.parse(at);return Number.isFinite(t)&&t>=from&&t<=now};
  const updatedAt=new Date(now).toISOString(),period={days:periodDays,from:new Date(from).toISOString(),to:updatedAt};
  const hours=reports.filter(r=>r.status!=='OPEN'&&r.resolved_at&&inPeriod(r.resolved_at)).map(r=>(Date.parse(r.resolved_at)-Date.parse(r.created_at))/HOUR).filter(h=>Number.isFinite(h)&&h>=0).sort((a,b)=>a-b);
@@ -34,7 +36,8 @@ export function overviewKpis({guardians=[],activity=[],attempts=[],reports=[]},n
  return [
   kpi('guardians',guardians.filter(g=>g.guardian_approved_at).length,'accounts','now'),
   kpi('activeChildren',new Set(activity.filter(a=>inPeriod(a.at)).map(a=>a.learner_id)).size,'children','period'),
-  kpi('missionsFinished',attempts.filter(a=>inPeriod(a.created_at)).length,'missions','period'),
+  // A retry of the same mission by the same child counts once.
+  kpi('missionsFinished',new Set(attempts.filter(a=>inPeriod(a.created_at)).map(a=>a.learner_id+'\u0000'+a.mission_id)).size,'missions','period'),
   kpi('reportsOpen',reports.filter(r=>r.status==='OPEN').length,'reports','now'),
   kpi('timeToResolve',median===null?null:Math.round(median*10)/10,'hours','period')
  ];
