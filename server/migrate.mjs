@@ -128,7 +128,49 @@ export const migrations = [
       db.exec('DROP INDEX IF EXISTS audit_read_dedupe');
     },
   },
+  {
+    version: 7,
+    name: 'users_staff_roles_check',
+    // ADM-02 step 1: data step only, no feature code. Widens the users.role CHECK so the staff roles
+    // SUPER_ADMIN, CONTENT_EDITOR, SAFETY_MODERATOR and SUPPORT can be stored later.
+    // SQLite cannot change a CHECK with ALTER TABLE. Widening a CHECK does not change the on-disk
+    // format, so the SQLite-documented way is used: edit only the stored CREATE TABLE text (writable
+    // schema), bump schema_version, then run integrity_check. No row is copied or moved: every row,
+    // column, rowid and foreign key stays exactly as it was. Runs in the runner's one transaction.
+    // Idempotent: a table that already has the wide CHECK is left alone.
+    up(db) {
+      swapUsersRoleCheck(db, USERS_ROLE_CHECK_OLD, USERS_ROLE_CHECK_NEW);
+    },
+    // Down: back to the three-role CHECK. Refuses (and changes nothing) if any user already holds
+    // one of the new roles, because that row would break the old CHECK.
+    down(db) {
+      const extra = db.prepare("SELECT count(*) AS n FROM users WHERE role NOT IN ('GUARDIAN','MODERATOR','ADMIN')").get().n;
+      if (extra) throw new Error(`${extra} user(s) hold a role the old CHECK does not allow`);
+      swapUsersRoleCheck(db, USERS_ROLE_CHECK_NEW, USERS_ROLE_CHECK_OLD);
+    },
+  },
 ];
+
+export const USERS_ROLE_CHECK_OLD = "CHECK(role IN ('GUARDIAN','MODERATOR','ADMIN'))";
+export const USERS_ROLE_CHECK_NEW = "CHECK(role IN ('GUARDIAN','MODERATOR','ADMIN','SUPER_ADMIN','CONTENT_EDITOR','SAFETY_MODERATOR','SUPPORT'))";
+
+// Swap one role CHECK for another in the stored users definition. No-op when the target is already there.
+function swapUsersRoleCheck(db, from, to) {
+  const table = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get();
+  if (!table) throw new Error('users table missing');
+  if (table.sql.includes(to)) return;
+  if (table.sql.split(from).length !== 2) throw new Error('users table has an unexpected role CHECK');
+  const version = db.prepare('PRAGMA schema_version').get().schema_version;
+  db.exec('PRAGMA writable_schema=ON');
+  try {
+    db.prepare("UPDATE sqlite_master SET sql=? WHERE type='table' AND name='users'").run(table.sql.replace(from, to));
+    db.exec(`PRAGMA schema_version=${version + 1}`);
+  } finally {
+    db.exec('PRAGMA writable_schema=OFF');
+  }
+  const check = db.prepare('PRAGMA integrity_check').all().map(r => r.integrity_check);
+  if (check.length !== 1 || check[0] !== 'ok') throw new Error('integrity_check failed: ' + check.join('; '));
+}
 
 function ensureMigrationsTable(db) {
   db.exec(`CREATE TABLE IF NOT EXISTS schema_migrations(
