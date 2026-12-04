@@ -41,16 +41,37 @@ test('practice sessions open the practice player; a full session is not offered'
  assert.equal(ui.resumeTarget('english',[run('f1',eng[0],{answers:eng[0].questions.map(()=>0)})]),null);
 });
 
-const en=(a,e)=>e;
+const en=(a,e)=>e,ar=a=>a,esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const page=sessionRuns=>renderToStaticMarkup(React.createElement(ui.WorldHub,{worldId:'english',lang:'en',tr:en,nav(){},state:{completed:{},activities:[],sessionRuns}}));
 
 test('rendered: the world page shows Continue where you stopped when a session is open',()=>{
  const h=page([run('s9',eng[0])]);
  assert.match(h,/data-testid="hub-resume"/);
- assert.match(h,new RegExp('Continue where you stopped: '+eng[0].en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+' \\(1/'+eng[0].questions.length+'\\)'));
+ assert.match(h,new RegExp('Continue where you stopped: '+esc(eng[0].en)+' <bdi dir="ltr">\\(1/'+eng[0].questions.length+'\\)</bdi>'));
 });
 
 test('rendered: without an open session the old Continue a mission button stays',()=>{
  const h=page([]);
  assert.doesNotMatch(h,/hub-resume/);assert.match(h,/Continue a mission/);
+});
+
+test('no updatedAt (local demo, newest first in the list): the newest open session wins',()=>{
+ const r=ui.resumeTarget('english',[run('newest',eng[1]),run('older',eng[0])]);
+ assert.equal(r.run.id,'newest');
+});
+
+test('equal updatedAt: list order (newest first) decides',()=>{
+ const at='2026-12-03T10:00:00Z';
+ assert.equal(ui.resumeTarget('english',[run('first',eng[1],{updatedAt:at}),run('second',eng[0],{updatedAt:at})]).run.id,'first');
+});
+
+test('rendered: the resume button can wrap on small screens',()=>{
+ const h=page([run('s9',eng[0])]);
+ assert.match(h,/data-testid="hub-resume" style="white-space:normal;text-align:start"/);
+});
+
+test('rendered in Arabic: Arabic label and mission name, count kept left to right',()=>{
+ const h=renderToStaticMarkup(React.createElement(ui.WorldHub,{worldId:'english',lang:'ar',tr:ar,nav(){},state:{completed:{},activities:[],sessionRuns:[run('s9',eng[0])]}}));
+ assert.match(h,new RegExp('أكمل من حيث توقفت: '+esc(eng[0].ar)+' <bdi dir="ltr">\\(1/'+eng[0].questions.length+'\\)</bdi>'));
+ assert.doesNotMatch(h,/Continue where you stopped/);
 });
