@@ -128,6 +128,26 @@ export const migrations = [
       db.exec('DROP INDEX IF EXISTS audit_read_dedupe');
     },
   },
+  {
+    version: 7,
+    name: 'staff_roles',
+    // ADM-02 part A: staff roles live in their own additive table, so no existing users row changes
+    // (users.role keeps GUARDIAN, MODERATOR, ADMIN). One row per staff user; a user without a row gets
+    // the default for their users.role (ADMIN -> ADMIN, MODERATOR -> SAFETY_MODERATOR) in server/app.mjs.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS staff_roles(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        role TEXT NOT NULL CHECK(role IN ('SUPER_ADMIN','ADMIN','CONTENT_EDITOR','SAFETY_MODERATOR','SUPPORT')),
+        granted_by TEXT,
+        granted_at TEXT NOT NULL
+      )`);
+    },
+    // Down: removes every staff role row, so every staff user falls back to the default for users.role.
+    // The empty table itself stays (it is never read once the code is rolled back); no users row changes.
+    down(db) {
+      db.exec('DELETE FROM staff_roles');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
