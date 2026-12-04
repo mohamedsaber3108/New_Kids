@@ -78,6 +78,21 @@ test('API: /api/admin/overview keeps its counts and adds the five numbers; admin
   assert.equal(typeof data.reportsOpen,'number');assert.equal(typeof data.attempts,'number');
   assert.deepEqual(data.kpis.map(k=>k.id),['guardians','activeChildren','missionsFinished','reportsOpen','timeToResolve']);
   assert.equal(byId(data.kpis).timeToResolve.value,null);
+  // Seeded rows: one recent attempt, one old attempt, one open and one recently closed report.
+  app.db.prepare("INSERT INTO users(id,role,email,password_hash,display_name,guardian_approved_at,created_at) VALUES('g1','GUARDIAN','g1@example.test','x','G',?,?)").run(new Date().toISOString(),new Date().toISOString());
+  app.db.prepare("INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,created_at) VALUES('l1','g1','Kid','10-12',11,?)").run(new Date().toISOString());
+  const ins=app.db.prepare("INSERT INTO attempts(id,learner_id,mission_id,score,total,answers_json,created_at,next_review_at) VALUES(?,?,?,?,?,?,?,?)");
+  ins.run('a1','l1','coding-square',3,3,'[0,0,0]',new Date(Date.now()-86400000).toISOString(),new Date().toISOString());
+  ins.run('a2','l1','coding-square',3,3,'[0,0,0]',new Date(Date.now()-40*86400000).toISOString(),new Date().toISOString());
+  const rep=app.db.prepare("INSERT INTO reports(id,learner_id,reason,status,created_at,resolved_at) VALUES(?,?,?,?,?,?)");
+  rep.run('r1','l1','x','OPEN',new Date().toISOString(),null);
+  rep.run('r2','l1','x','RESOLVED',new Date(Date.now()-5*3600000).toISOString(),new Date(Date.now()-3600000).toISOString());
+  const seeded=byId((await (await fetch(base+'/api/admin/overview',{headers:{Cookie:cookie}})).json()).kpis);
+  assert.equal(seeded.guardians.value,1);assert.equal(seeded.activeChildren.value,1);assert.equal(seeded.missionsFinished.value,1);
+  assert.equal(seeded.reportsOpen.value,1);assert.equal(seeded.timeToResolve.value,4);
+  // A guardian is refused.
+  const reg=await fetch(base+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({email:'parent2@example.test',password:'Parent-Password-Long-123',displayName:'Parent Two'})});
+  assert.equal((await fetch(base+'/api/admin/overview',{headers:{Cookie:reg.headers.get('set-cookie').split(';')[0]}})).status,403);
   assert.equal((await fetch(base+'/api/admin/overview')).status,401);
  }finally{app.close()}
 });
