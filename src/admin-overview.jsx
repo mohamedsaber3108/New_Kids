@@ -10,7 +10,7 @@ export const KPI_TEXT={
  timeToResolve:{label:['وقت الحل','Time to resolve'],def:['الوسيط بالساعات من البلاغ حتى القرار، للبلاغات المغلقة في الفترة.','Median hours from report to decision, for reports closed in the period.']}
 };
 // Times show in Cairo time (Africa/Cairo), as YYYY-MM-DD HH:MM.
-export function cairoStamp(iso){const d=new Date(iso);if(Number.isNaN(d.getTime()))return '';const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day+' '+parts.hour+':'+parts.minute}
+export function cairoStamp(iso){if(iso===null||iso===undefined||iso==='')return '';const d=new Date(iso);if(Number.isNaN(d.getTime()))return '';const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));return parts.year+'-'+parts.month+'-'+parts.day+' '+parts.hour+':'+parts.minute}
 export function kpiValue(k,tr){
  if(k.value===null||k.value===undefined)return tr('لا توجد بيانات','No data');
  return k.unit==='hours'?k.value+' '+tr('ساعة','h'):String(k.value);

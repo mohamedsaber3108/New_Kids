@@ -61,6 +61,7 @@ test('rendered: each number shows its label, definition, period and update time;
  assert.match(h,/Reports open<\/span><small>Reports waiting for a review decision now\.<\/small><small>Right now · Updated <bdi dir="ltr">2026-12-04 14:00<\/bdi> Cairo time/,'shown in Cairo time (UTC+2 in December)');
  assert.equal(ui.cairoStamp('2026-07-01T12:00:00Z'),'2026-07-01 15:00','summer time in Cairo');
  assert.equal(ui.cairoStamp('not a date'),'');
+ assert.equal(ui.cairoStamp(null),'');assert.equal(ui.cairoStamp(undefined),'');assert.equal(ui.cairoStamp(''),'');
  assert.match(h,/<strong>No data<\/strong><span>Time to resolve<\/span>/);
  assert.match(h,/Last 30 days/);
  const a=view({overview:{kpis}},ar);
