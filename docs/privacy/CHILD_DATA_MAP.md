@@ -43,6 +43,14 @@ Read access: **G** = linked guardian (`linked()` check), **L** = the child's own
 
 Not child data, but linked to the guardian (and so to the child): `users` (email, `display_name`), `password_resets`, `email_verifications`, `guardian_consents`, `subscriptions` (provider reference, no card data per `server/migrate.mjs` v3), `email_deliveries` (hash of the recipient only), `payment_events`, `feature_flags`. [V]
 
+### Staff reads of child data (ADM-03, PR 35)
+
+- Logged reads: the moderation queue, the report list, a single report (child-written text) and the admin learner insights, plus the admin audit view itself. Each read writes an `audit` row: actor, action (`STAFF_READ_*`), target type (`report_read`, `insights_read`, `audit_read`), target id, time. No child text is copied into the row. [V `server/app.mjs` auditRead]
+- Dedupe gap: a repeat of the same read by the same person within 10 minutes is not logged again, so a re-read inside that window leaves no extra row. Default taken, owner may change. [V]
+- Retention: read rows are kept 365 days, then `cleanupExpired` (the hourly sweep) removes them. Decision rows (approvals, report decisions, deletions) are not touched by this rule. Default taken, owner may change (SEC-06). [V]
+- Fail closed: the row is written before the response; if the write fails the API answers 500 `server_error` and sends no child data. [V test `tests/audit-staff-reads.test.mjs`]
+- The admin audit view can show all rows, decisions only, or reads only (`GET /api/admin/audit?kind=decisions|reads`).
+
 ## 3. Who can receive child data outside the app
 
 | Third party | What can leave | When | Evidence |

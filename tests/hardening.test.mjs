@@ -82,10 +82,10 @@ test('cleanupExpired removes only expired sessions and tokens',async()=>{
   app.db.prepare('INSERT INTO password_resets VALUES(?,?,?,?)').run('expired-reset-hash',userId,past,stamp);
   app.db.prepare('INSERT INTO email_verifications VALUES(?,?,?,?)').run('expired-verify-hash',userId,past,stamp);
   const removed=app.cleanupExpired();
-  assert.deepEqual(removed,{sessions:1,resets:1,verifications:1});
+  assert.deepEqual(removed,{sessions:1,resets:1,verifications:1,auditReads:0});
   // The live registration session survives and still authenticates.
   assert.equal((await call('/api/auth/me',{cookie:reg.cookie})).data.authenticated,true);
-  assert.deepEqual(app.cleanupExpired(),{sessions:0,resets:0,verifications:0});
+  assert.deepEqual(app.cleanupExpired(),{sessions:0,resets:0,verifications:0,auditReads:0});
  }finally{await stop()}
 });
 
