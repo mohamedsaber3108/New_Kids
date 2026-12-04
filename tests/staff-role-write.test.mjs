@@ -69,8 +69,12 @@ test('deny by default: narrow staff roles reach only their listed routes',async(
   assert.equal((await call('/api/admin/overview',{cookie:c})).status,200);
   assert.equal((await call('/api/admin/guardians/pending',{cookie:c})).status,200);
   for(const path of ['/api/admin/catalog','/api/admin/audit','/api/moderation/reports'])assert.equal((await call(path,{cookie:c})).status,403,'SUPPORT '+path);
-  const pendingId=app.db.prepare("SELECT id FROM users WHERE role='GUARDIAN' LIMIT 1").get()?.id||'none';
+  const pend=await call('/api/auth/register',{method:'POST',body:{email:'pending@x.test',password:'Parent-Password-Long-123',displayName:'Pending parent'}});
+  assert.equal(pend.status,201);
+  const pendingId=app.db.prepare("SELECT id FROM users WHERE email='pending@x.test' AND guardian_approved_at IS NULL").get().id;
+  assert.ok((await call('/api/admin/guardians/pending',{cookie:c})).data.guardians.some(g=>g.id===pendingId),'SUPPORT sees the real pending guardian');
   assert.equal((await call('/api/admin/guardians/'+pendingId+'/approve',{method:'POST',cookie:c,body:{attestation:true}})).status,403,'SUPPORT cannot approve a guardian');
+  assert.equal(app.db.prepare('SELECT guardian_approved_at FROM users WHERE id=?').get(pendingId).guardian_approved_at,null,'still pending');
   assert.equal((await call('/api/admin/curriculum/drafts',{method:'POST',cookie:c,body:{}})).status,403,'SUPPORT cannot write drafts');
 
   await setRole('SAFETY_MODERATOR');c=await as();
@@ -80,4 +84,74 @@ test('deny by default: narrow staff roles reach only their listed routes',async(
   assert.equal((await call('/api/admin/audit',{cookie:admin})).status,200,'SUPER_ADMIN keeps every admin route');
   assert.equal((await call('/api/moderation/queue',{cookie:admin})).status,200);
  }finally{app.close()}
+});
+
+test('two SUPER_ADMINs demoting each other at the same time: one wins, at least one SUPER_ADMIN stays',async()=>{
+ const {app,call,login}=await start();
+ try{
+  const a=await login('admin@x.test',ADMIN_PW),aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
+  const bId=app.db.prepare("SELECT id FROM users WHERE email='mod@x.test'").get().id;
+  assert.equal((await call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SUPER_ADMIN'}})).status,200);
+  const b=await login('mod@x.test',MOD_PW);
+  for(let round=0;round<5;round++){
+   const [x,y]=await Promise.all([
+    call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SUPPORT'}}),
+    call('/api/admin/staff/'+aId+'/role',{method:'PUT',cookie:b,body:{role:'SUPPORT'}})
+   ]);
+   const supers=app.db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role='SUPER_ADMIN' AND u.role='ADMIN'").get().n;
+   assert.ok(supers>=1,'round '+round+': '+supers+' SUPER_ADMIN left');
+   assert.deepEqual([x.status,y.status].sort(),[200,403],'exactly one demotion wins');
+   // reset: the winner promotes the loser again
+   const win=x.status===200?a:b,loserId=x.status===200?bId:aId;
+   assert.equal((await call('/api/admin/staff/'+loserId+'/role',{method:'PUT',cookie:win,body:{role:'SUPER_ADMIN'}})).status,200);
+  }
+ }finally{app.close()}
+});
+
+test('the in-transaction checks: a caller demoted after the first check is refused; the last SUPER_ADMIN cannot be demoted',async()=>{
+ const {app,call,login}=await start();
+ try{
+  const a=await login('admin@x.test',ADMIN_PW),aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
+  const bId=app.db.prepare("SELECT id FROM users WHERE email='mod@x.test'").get().id;
+  // Force the second SUPER_ADMIN row onto a user whose users.role is MODERATOR: it does not count.
+  app.db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','test','t') ON CONFLICT(user_id) DO UPDATE SET role='SUPER_ADMIN'").run(bId);
+  const b=await login('mod@x.test',MOD_PW);
+  // b is not a coarse ADMIN, so requireRole refuses it before anything else.
+  assert.equal((await call('/api/admin/staff/'+aId+'/role',{method:'PUT',cookie:b,body:{role:'SUPPORT'}})).status,403);
+  assert.equal(app.db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(aId).role,'SUPER_ADMIN');
+  // a demoting b (whose SUPER_ADMIN row does not count): a stays the only real SUPER_ADMIN, which is allowed.
+  assert.equal((await call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SAFETY_MODERATOR'}})).status,200);
+  const src=(await import('node:fs')).readFileSync(new URL('../server/app.mjs',import.meta.url),'utf8');
+  const route=src.slice(src.indexOf("if(method==='PUT'&&staffRoleWrite)"),src.indexOf('return json(res,200,{id:target,staffRole:role'));
+  const tx=route.slice(route.indexOf("db.exec('BEGIN')"));
+  assert.match(tx,/if\(staffRole\(s\)!=='SUPER_ADMIN'\)\{db\.exec\('ROLLBACK'\)/,'caller re-checked inside the transaction');
+  assert.match(tx,/last_super_admin/,'zero-SUPER_ADMIN guard inside the transaction');
+  assert.doesNotMatch(tx,/await /,'no await between the checks and the write');
+ }finally{app.close()}
+});
+
+test('bootstrap recovery: with no SUPER_ADMIN, the configured admin is raised even over a lower row, and it is audited',async()=>{
+ const first=createApp({database:':memory:',secureCookies:false,adminEmail:'admin@x.test',adminPassword:ADMIN_PW});
+ const adminId=first.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
+ assert.equal(first.db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(adminId).role,'SUPER_ADMIN');
+ assert.ok(first.db.prepare("SELECT 1 FROM audit WHERE actor_id='system' AND action='STAFF_ROLE_BOOTSTRAP_SUPER_ADMIN' AND target_id=?").get(adminId));
+ first.close();
+ // Same rule on a database where the admin row was lowered and no SUPER_ADMIN is left.
+ const {openDatabase}=await import('../server/db.mjs');
+ const {mkdtempSync,rmSync}=await import('node:fs');const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+ const dir=mkdtempSync(join(tmpdir(),'usam-boot-')),file=join(dir,'k.db');
+ try{
+  let app=createApp({database:file,secureCookies:false,adminEmail:'admin@x.test',adminPassword:ADMIN_PW});
+  const id=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
+  app.db.prepare("UPDATE staff_roles SET role='SUPPORT' WHERE user_id=?").run(id);app.close();
+  app=createApp({database:file,secureCookies:false,adminEmail:'admin@x.test',adminPassword:ADMIN_PW});
+  assert.equal(app.db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(id).role,'SUPER_ADMIN','raised again');
+  // With a SUPER_ADMIN present, the bootstrap leaves a chosen role alone.
+  const other='u-second';app.db.prepare("INSERT INTO users(id,role,email,password_hash,display_name,created_at) VALUES(?,'ADMIN','b@x.test','h','B','t')").run(other);
+  app.db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','t','t')").run(other);
+  app.db.prepare("UPDATE staff_roles SET role='ADMIN' WHERE user_id=?").run(id);app.close();
+  app=createApp({database:file,secureCookies:false,adminEmail:'admin@x.test',adminPassword:ADMIN_PW});
+  assert.equal(app.db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(id).role,'ADMIN','not overridden while another SUPER_ADMIN exists');
+  app.close();
+ }finally{rmSync(dir,{recursive:true,force:true})}
 });

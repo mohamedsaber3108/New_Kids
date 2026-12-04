@@ -116,7 +116,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   }
   // ADM-02 part B: with no SUPER_ADMIN at all, the configured admin account becomes the first one,
   // so the role write route is usable. It never adds a second one or overrides a chosen role.
-  if(adminEmail&&!db.prepare("SELECT 1 FROM staff_roles WHERE role='SUPER_ADMIN' LIMIT 1").get()){const boot=db.prepare("SELECT id FROM users WHERE email=? AND role='ADMIN'").get(adminEmail.toLowerCase());if(boot)db.prepare("INSERT OR IGNORE INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','system',?)").run(boot.id,now())}
+  if(adminEmail&&!db.prepare("SELECT 1 FROM staff_roles WHERE role='SUPER_ADMIN' LIMIT 1").get()){const boot=db.prepare("SELECT id FROM users WHERE email=? AND role='ADMIN'").get(adminEmail.toLowerCase());if(boot){db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','system',?) ON CONFLICT(user_id) DO UPDATE SET role='SUPER_ADMIN',granted_by='system',granted_at=excluded.granted_at").run(boot.id,now());audit('system','STAFF_ROLE_BOOTSTRAP_SUPER_ADMIN','user',boot.id)}}
   // Staff moderator provisioning (the /moderator desk needs a real MODERATOR account).
   // Idempotent by email: never overwrites an existing account or its password.
   if(moderatorEmail&&moderatorPassword&&!db.prepare('SELECT id FROM users WHERE email=?').get(moderatorEmail.toLowerCase())){
@@ -532,8 +532,16 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(!Object.hasOwn(STAFF_TO_USER_ROLE,role))return fail(res,400,'invalid_staff_role');
           if(target===s.user_id)return fail(res,409,'cannot_change_own_role');
           const u=db.prepare("SELECT id,role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!u)return fail(res,404,'staff_not_found');
-          const before=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role||STAFF_ROLE_DEFAULT[u.role];
-          db.exec('BEGIN');try{db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}
+          // Re-check inside one synchronous transaction (no await between the checks and the write), so two
+          // SUPER_ADMINs demoting each other at the same time cannot both pass: the second finds it is no
+          // longer SUPER_ADMIN. A demotion that would leave no SUPER_ADMIN is refused as well.
+          let before;
+          db.exec('BEGIN');try{
+          if(staffRole(s)!=='SUPER_ADMIN'){db.exec('ROLLBACK');return fail(res,403,'super_admin_required')}
+          const t=db.prepare("SELECT role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!t){db.exec('ROLLBACK');return fail(res,404,'staff_not_found')}
+          before=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role||STAFF_ROLE_DEFAULT[t.role];
+          if(before==='SUPER_ADMIN'&&role!=='SUPER_ADMIN'&&db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role='SUPER_ADMIN' AND u.role='ADMIN' AND r.user_id<>?").get(target).n<1){db.exec('ROLLBACK');return fail(res,409,'last_super_admin')}
+          db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
           return json(res,200,{id:target,staffRole:role,role:STAFF_TO_USER_ROLE[role]});
         }
         if(method==='GET'&&p==='/api/moderation/queue'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;auditRead(s.user_id,'STAFF_READ_REPORTS','report_read','queue');return json(res,200,{reports:db.prepare('SELECT id,reason,status,created_at FROM reports WHERE status=? ORDER BY created_at ASC').all('OPEN')})}
