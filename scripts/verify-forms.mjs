@@ -73,12 +73,15 @@ try{
  await open(guardian,'/guardian');
  await waitFor(bodyHas('Add a child'));
  const before=db.prepare('SELECT count(*) AS n FROM learners WHERE guardian_id=?').get(gid).n;
- const filled=await evaluate(`(()=>{const label=[...document.querySelectorAll('label')].find(l=>l.textContent.startsWith('Nickname only'));const input=label?.querySelector('input')||label?.nextElementSibling;if(!input)return false;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'Star Kid');input.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
- // The button stays disabled until the approval and consent checks load; clicking earlier does nothing (flaky gate seen on 9bd817a and 5318f0a).
+ // Wait until the page has loaded: the child list (an effect copies the selected child nickname into the shared nickname field)
+ // and the approval and consent checks (Create profile stays disabled until then). Filling or clicking earlier was lost on slow runs.
+ const loaded=await waitFor("document.querySelectorAll('.child-row').length>0");
  const enabled=await waitFor("[...document.querySelectorAll('button')].some(b=>b.textContent.trim().startsWith('Create profile')&&!b.disabled)");
- const created=filled&&enabled&&await clickText('Create profile');
+ const filled=await evaluate(`(()=>{const label=[...document.querySelectorAll('label')].find(l=>l.textContent.startsWith('Nickname only'));const input=label?.querySelector('input')||label?.nextElementSibling;if(!input)return false;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'Star Kid');input.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
+ const kept=await waitFor("[...document.querySelectorAll('label')].find(l=>l.textContent.startsWith('Nickname only'))?.querySelector('input')?.value==='Star Kid'",3000);
+ const created=filled&&enabled&&kept&&await clickText('Create profile');
  const after=await poll(()=>db.prepare('SELECT count(*) AS n FROM learners WHERE guardian_id=?').get(gid).n>before&&db.prepare("SELECT nickname FROM learners WHERE guardian_id=? AND nickname='Star Kid'").get(gid));
- ok('guardian "Add a child" form creates the profile',!!after,{filled,enabled,created});
+ ok('guardian "Add a child" form creates the profile',!!after,{loaded,enabled,filled,kept,created});
 
  // ===== Guardian: child controls + time limits forms =====
  await open(guardian,'/guardian/children/'+childId+'/safety');
