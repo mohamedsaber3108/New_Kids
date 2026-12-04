@@ -20,8 +20,8 @@ const en=(a,e)=>e;
 test('each tab has an address and the address opens that tab',()=>{
  assert.deepEqual(ui.ADMIN_TABS,{overview:'/admin',guardians:'/admin/guardians',curriculum:'/admin/curriculum',moderation:'/admin/reports',audit:'/admin/audit'});
  for(const [tab,path] of Object.entries(ui.ADMIN_TABS)){assert.equal(ui.adminTabFromPath(path),tab);assert.equal(ui.adminTabFromPath(path+'/'),tab)}
- assert.equal(ui.adminTabFromPath('/admin/unknown'),'overview');
- assert.equal(ui.adminTabFromPath(undefined),'overview');
+ assert.equal(ui.adminTabFromPath('/admin/unknown'),null,'unknown admin address is not found, not Overview');
+ assert.equal(ui.adminTabFromPath(undefined),null);
 });
 
 test('rendered: /admin/audit opens the audit tab and marks it as the current page',()=>{
@@ -44,7 +44,24 @@ test('the admin side menu leads with the kids groups and has no money or shop it
  const nav=src.slice(src.indexOf('admin:[[Home'),src.indexOf(']]',src.indexOf('admin:[[Home'))+2);
  const paths=[...nav.matchAll(/'(\/[a-z/-]*)'\]/g)].map(m=>m[1]);
  assert.deepEqual(paths.slice(0,6),['/admin','/admin/guardians','/moderator','/admin/missions','/admin/feature-flags','/admin/audit']);
- for(const label of ['Overview','Guardians','Safety and reports','Content','Settings','Audit log'])assert.ok(nav.includes("'"+label+"'"),label);
+ for(const label of ['Overview','Guardians','Safety desk','Content','Settings','Audit log'])assert.ok(nav.includes("'"+label+"'"),label);
  assert.doesNotMatch(nav,/payment|billing|shop|store|price|finance/i);
- assert.match(src,/<StaffConsole key=\{path\} role="ADMIN" path=\{path\}/);
+ assert.match(src,/adminTabFromPath\(path\)\?<StaffConsole role="ADMIN" path=\{path\}[^>]*\/>:notFound\(\)/,'unknown /admin/x shows Not found');
+ assert.doesNotMatch(nav,/Safety and reports|Reports'/,'no label overlap with the Reports tab');
+});
+
+test('no remount on a tab switch: the tab comes from the address, StaffConsole has no key',()=>{
+ const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8'),ops=readFileSync(new URL('../src/operations.jsx',import.meta.url),'utf8');
+ assert.doesNotMatch(main,/<StaffConsole key=/);
+ assert.match(ops,/const tab=role==='ADMIN'\?\(adminTabFromPath\(path\)\|\|'overview'\):modTab;/);
+ assert.match(ops,/onClick=\{\(\)=>role==='ADMIN'\?nav\(ADMIN_TABS\[t\]\):setTab\(t\)\}/);
+ // The browser gate scripts/verify-forms.mjs types a draft, switches tab and back, and checks the draft is kept.
+ assert.match(readFileSync(new URL('../scripts/verify-forms.mjs',import.meta.url),'utf8'),/admin draft survives a tab switch and back/);
+});
+
+test('rendered: the same component shows a different tab when only the address changes',()=>{
+ const one=renderToStaticMarkup(React.createElement(ui.StaffConsole,{role:'ADMIN',path:'/admin/curriculum',tr:en,nav(){},onLogout(){}}));
+ assert.match(one,/New mission draft/);
+ assert.match(renderToStaticMarkup(React.createElement(ui.StaffConsole,{role:'ADMIN',path:'/admin/reports',tr:en,nav(){},onLogout(){}})),/aria-current="page"[^>]*>Reports</);
+ assert.match(one,/أولياء الأمور|Guardians/);
 });
