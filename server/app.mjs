@@ -134,10 +134,11 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   function abortLiveAI(learnerId){const set=aiInflight.get(learnerId);if(set)for(const c of set)c.abort();aiInflight.delete(learnerId)}
   // Removes expired sessions and one-time tokens. Returns counts; safe to run repeatedly.
   function cleanupExpired(at=Date.now()){
+    const auditReads=db.prepare("DELETE FROM audit WHERE target_type IN ('report_read','insights_read','audit_read') AND created_at<?").run(new Date(at-AUDIT_READ_RETENTION_DAYS*86400000).toISOString()).changes;
     const sessions=db.prepare('DELETE FROM sessions WHERE expires_at<=?').run(at).changes;
     const resets=db.prepare('DELETE FROM password_resets WHERE expires_at<=?').run(at).changes;
     const verifications=db.prepare('DELETE FROM email_verifications WHERE expires_at<=?').run(at).changes;
-    return {sessions,resets,verifications};
+    return {sessions,resets,verifications,auditReads};
   }
   const rate=new Map();
   // Behind the bundled Nginx every socket comes from the proxy, so per-IP limits would be shared by
@@ -147,6 +148,14 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   function clientIp(req){const forwarded=trustProxy&&String(req.headers['x-real-ip']||'').trim();return forwarded&&ipPattern.test(forwarded)?forwarded:req.socket.remoteAddress}
   function limited(key,limit=12){const t=Date.now();if(rate.size>20000)for(const [k,v] of rate)if(v.until<t)rate.delete(k);const item=rate.get(key)||{count:0,until:t+60_000};if(item.until<t){item.count=0;item.until=t+60_000}item.count++;rate.set(key,item);return item.count>limit}
   function audit(actor,action,type,target){db.prepare('INSERT INTO audit VALUES(?,?,?,?,?,?)').run(id(),actor,action,type,target,now())}
+  // ADM-03: a staff read of child data is logged. A repeat of the same read (same person, action and
+  // target) within 10 minutes is not logged again, so polling does not bury the decisions. Known gap:
+  // re-reads inside those 10 minutes leave no extra row (docs/privacy/CHILD_DATA_MAP.md).
+  // Fail closed: auditRead runs before the response is sent; if the insert throws, the handler's
+  // catch returns 500 server_error and no child data (tests/audit-staff-reads.test.mjs).
+  // Retention (default taken, owner may change): read rows are kept 365 days, then cleanupExpired removes them.
+  const AUDIT_READ_RETENTION_DAYS=365;
+  function auditRead(actor,action,type,target){const since=new Date(Date.now()-600000).toISOString();if(db.prepare('SELECT 1 FROM audit WHERE actor_id=? AND action=? AND target_type=? AND target_id=? AND created_at>=? LIMIT 1').get(actor,action,type,target,since))return;audit(actor,action,type,target)}
   function session(req){const token=parseCookies(req.headers.cookie).kids_session;if(!token)return null;let row=db.prepare('SELECT s.user_id,s.learner_id,u.role,u.email,u.display_name,u.guardian_approved_at,u.email_verified_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').get(hash(token),Date.now());return row||null}
   function requireRole(res,session,roles){if(!session){fail(res,401,'sign_in_required');return false}let role=session.learner_id?'LEARNER':session.role;if(!roles.includes(role)){fail(res,403,'forbidden');return false}return true}
   function linked(res,s,learnerId){if(!s){fail(res,401,'sign_in_required');return false}if(s.learner_id===learnerId)return true;if(s.role==='GUARDIAN'&&!s.learner_id&&db.prepare('SELECT id FROM learners WHERE id=? AND guardian_id=?').get(learnerId,s.user_id))return true;fail(res,403,'learner_not_linked');return false}
@@ -489,11 +498,11 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         const remove=p.match(/^\/api\/guardian\/children\/([^/]+)$/);
         if(method==='DELETE'&&remove){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,remove[1]))return;const b=await body(req);if(b.confirm!==remove[1])return fail(res,400,'confirmation_required');abortLiveAI(remove[1]);db.prepare('DELETE FROM learners WHERE id=? AND guardian_id=?').run(remove[1],s.user_id);audit(s.user_id,'LEARNER_DELETED','learner',remove[1]);return json(res,200,{deleted:true})}
-        if(method==='GET'&&p==='/api/moderation/queue'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;return json(res,200,{reports:db.prepare('SELECT id,reason,status,created_at FROM reports WHERE status=? ORDER BY created_at ASC').all('OPEN')})}
-        if(method==='GET'&&p==='/api/moderation/reports'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;return json(res,200,{reports:db.prepare('SELECT id,reason,status,resolution,created_at,resolved_at FROM reports ORDER BY created_at DESC LIMIT 100').all()})}
+        if(method==='GET'&&p==='/api/moderation/queue'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;auditRead(s.user_id,'STAFF_READ_REPORTS','report_read','queue');return json(res,200,{reports:db.prepare('SELECT id,reason,status,created_at FROM reports WHERE status=? ORDER BY created_at ASC').all('OPEN')})}
+        if(method==='GET'&&p==='/api/moderation/reports'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;auditRead(s.user_id,'STAFF_READ_REPORTS','report_read','all');return json(res,200,{reports:db.prepare('SELECT id,reason,status,resolution,created_at,resolved_at FROM reports ORDER BY created_at DESC LIMIT 100').all()})}
         if(method==='GET'&&p==='/api/moderation/audit'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;return json(res,200,{audit:db.prepare("SELECT action,target_id,created_at FROM audit WHERE target_type='report' ORDER BY created_at DESC LIMIT 100").all()})}
         const report=p.match(/^\/api\/moderation\/reports\/([^/]+)$/);
-        if(method==='GET'&&report){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;const row=db.prepare('SELECT id,reason,status,resolution,created_at,resolved_at FROM reports WHERE id=?').get(report[1]);if(!row)return fail(res,404,'report_not_found');return json(res,200,{report:row,history:db.prepare("SELECT action,created_at FROM audit WHERE target_type='report' AND target_id=? ORDER BY created_at ASC").all(report[1]),reviewMode:'HUMAN_ONLY'})}
+        if(method==='GET'&&report){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;const row=db.prepare('SELECT id,reason,status,resolution,created_at,resolved_at FROM reports WHERE id=?').get(report[1]);if(!row)return fail(res,404,'report_not_found');auditRead(s.user_id,'STAFF_READ_REPORT','report_read',report[1]);return json(res,200,{report:row,history:db.prepare("SELECT action,created_at FROM audit WHERE target_type='report' AND target_id=? ORDER BY created_at ASC").all(report[1]),reviewMode:'HUMAN_ONLY'})}
         if(method==='PATCH'&&report){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;const b=await body(req);if(!['RESOLVED','REJECTED'].includes(b.status)||typeof b.resolution!=='string'||b.resolution.length<5||b.resolution.length>500)return fail(res,400,'invalid_resolution');const done=db.prepare('UPDATE reports SET status=?,resolution=?,resolved_at=? WHERE id=? AND status=?').run(b.status,b.resolution,now(),report[1],'OPEN');if(!done.changes)return fail(res,404,'report_not_found');audit(s.user_id,'REPORT_RESOLVED','report',report[1]);return json(res,200,{ok:true})}
         if(method==='GET'&&p==='/api/admin/overview'){if(!requireRole(res,s,['ADMIN']))return;let count=t=>db.prepare('SELECT count(*) AS n FROM '+t).get().n;return json(res,200,{guardians:db.prepare('SELECT count(*) AS n FROM users WHERE role=?').get('GUARDIAN').n,moderators:db.prepare('SELECT count(*) AS n FROM users WHERE role=?').get('MODERATOR').n,learners:count('learners'),attempts:count('attempts'),projects:count('projects'),reportsOpen:db.prepare('SELECT count(*) AS n FROM reports WHERE status=?').get('OPEN').n,kpis:(()=>{const at=Date.now(),since=new Date(at-30*86400000).toISOString();/* ADM-05: the database filters by period; one row per active child, closed reports only from the period. */return overviewKpis({guardians:db.prepare('SELECT guardian_approved_at FROM users WHERE role=? AND guardian_approved_at IS NOT NULL').all('GUARDIAN'),activity:db.prepare('SELECT learner_id,max(at) AS at FROM (SELECT learner_id,created_at AS at FROM attempts WHERE created_at>=? UNION ALL SELECT learner_id,created_at AS at FROM activities WHERE created_at>=?) GROUP BY learner_id').all(since,since),attempts:db.prepare('SELECT created_at FROM attempts WHERE created_at>=?').all(since),reports:db.prepare("SELECT status,created_at,resolved_at FROM reports WHERE status='OPEN' OR resolved_at>=?").all(since)},at)})()})}
         if(method==='GET'&&p==='/api/admin/guardians/pending'){if(!requireRole(res,s,['ADMIN']))return;return json(res,200,{guardians:db.prepare('SELECT id,email,display_name,created_at,email_verified_at FROM users WHERE role=? AND guardian_approved_at IS NULL').all('GUARDIAN')})}
@@ -509,6 +518,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='GET'&&p==='/api/admin/insights'){
           if(!requireRole(res,s,['ADMIN']))return;
+          auditRead(s.user_id,'STAFF_READ_LEARNER_INSIGHTS','insights_read','learners');
           const rows=db.prepare('SELECT learner_id,created_at AS at FROM attempts UNION ALL SELECT learner_id,created_at AS at FROM activities').all();
           const uniqueDays=new Map(),daily=new Map();for(const row of rows){const day=row.at.slice(0,10);if(!uniqueDays.has(row.learner_id))uniqueDays.set(row.learner_id,new Set());uniqueDays.get(row.learner_id).add(day);if(!daily.has(day))daily.set(day,new Set());daily.get(day).add(row.learner_id)}
           const today=Date.now(),activeWithin=days=>new Set(rows.filter(row=>new Date(row.at).getTime()>=today-days*86400000).map(row=>row.learner_id)).size;
@@ -542,7 +552,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
             generatedAt:now()
           });
         }
-        if(method==='GET'&&p==='/api/admin/audit'){if(!requireRole(res,s,['ADMIN']))return;return json(res,200,{audit:db.prepare('SELECT action,target_type,target_id,created_at FROM audit ORDER BY created_at DESC LIMIT 100').all()})}
+        if(method==='GET'&&p==='/api/admin/audit'){if(!requireRole(res,s,['ADMIN']))return;auditRead(s.user_id,'STAFF_READ_AUDIT','audit_read','admin');const kind=['decisions','reads'].includes(url.searchParams.get('kind'))?url.searchParams.get('kind'):'all',where=kind==='reads'?"WHERE target_type IN ('report_read','insights_read','audit_read')":kind==='decisions'?"WHERE target_type NOT IN ('report_read','insights_read','audit_read')":'';return json(res,200,{kind,audit:db.prepare('SELECT action,target_type,target_id,created_at FROM audit '+where+' ORDER BY created_at DESC LIMIT 100').all()})}
         return fail(res,404,'api_route_not_found');
       }
       if(method!=='GET'&&method!=='HEAD')return fail(res,405,'method_not_allowed');
@@ -569,7 +579,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   log({level:'info',msg:config.ai?'ai_provider_configured':'ai_live_disabled',provider:config.ai?.provider||null,detail:config.ai?'Live AI answers only for children whose guardian opted in':'Companions use rule-based guidance'});
   log({level:'info',msg:config.payments?'payments_webhook_configured':'payments_disabled',detail:'Billing remains FREE_ACCESS until a provider and plans are approved'});
   // Hourly cleanup of expired sessions and one-time tokens (also once at startup).
-  const sweep=()=>{try{const removed=app.cleanupExpired();if(removed.sessions||removed.resets||removed.verifications)log({level:'info',msg:'expired_records_removed',...removed})}catch(e){log({level:'error',msg:'cleanup_failed',detail:e?.message})}};
+  const sweep=()=>{try{const removed=app.cleanupExpired();if(removed.sessions||removed.resets||removed.verifications||removed.auditReads)log({level:'info',msg:'expired_records_removed',...removed})}catch(e){log({level:'error',msg:'cleanup_failed',detail:e?.message})}};
   sweep();const sweeper=setInterval(sweep,3600_000);sweeper.unref();
   app.server.listen(config.port,'0.0.0.0',()=>log({level:'info',msg:'listening',port:config.port,production:config.production}));
   // Graceful shutdown: stop accepting connections, then close SQLite so the WAL is checkpointed.

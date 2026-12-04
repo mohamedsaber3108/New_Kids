@@ -115,6 +115,19 @@ export const migrations = [
         db.exec('ALTER TABLE learners DROP COLUMN grade');
     },
   },
+  {
+    version: 6,
+    name: 'audit_read_index',
+    // ADM-03: index for the 10-minute repeat check on staff reads (actor, action, target, time).
+    // Additive only; no row changes.
+    up(db) {
+      db.exec('CREATE INDEX IF NOT EXISTS audit_read_dedupe ON audit(actor_id,action,target_type,target_id,created_at)');
+    },
+    // Down: drop only the index; every audit row is kept.
+    down(db) {
+      db.exec('DROP INDEX IF EXISTS audit_read_dedupe');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
