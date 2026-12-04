@@ -105,3 +105,27 @@ test('idempotent: running the up step again changes nothing',()=>{
   assert.equal(sql.split(USERS_ROLE_CHECK_NEW).length,2,'exactly one role CHECK');
  }finally{db.close()}
 });
+
+test('a failure inside the migration transaction leaves the schema exactly as it was',()=>{
+ const db=openDatabase(':memory:');
+ try{
+  assert.equal(rollbackMigration(db,7),true);
+  const before=usersSql(db),m7=migrations.find(m=>m.version===7);
+  db.exec('BEGIN');m7.up(db);
+  assert.ok(usersSql(db).includes(USERS_ROLE_CHECK_NEW),'edited inside the transaction');
+  db.exec('ROLLBACK');// what the runner does when a later step throws
+  assert.equal(usersSql(db),before,'rollback restores the old definition');
+  assert.throws(()=>db.prepare("INSERT INTO users(id,role,email,password_hash,display_name,created_at) VALUES('s','SUPPORT','s@x.test','h','S','t')").run(),/CHECK constraint failed/);
+ }finally{db.close()}
+});
+
+test('only the users definition changes; every other schema object is untouched',()=>{
+ const db=openDatabase(':memory:');
+ try{
+  assert.equal(rollbackMigration(db,7),true);
+  const others=()=>db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE NOT (type='table' AND name='users') ORDER BY type,name").all().map(r=>({...r}));
+  const before=others();
+  runMigrations(db);
+  assert.deepEqual(others(),before);
+ }finally{db.close()}
+});
