@@ -529,7 +529,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           // children); nobody changes their own role, so the last SUPER_ADMIN cannot lock everyone out.
           if(!requireRole(res,s,['ADMIN']))return;if(staffRole(s)!=='SUPER_ADMIN')return fail(res,403,'super_admin_required');
           const target=staffRoleWrite[1],b=(await body(req))||{},role=String(b.role||'');
-          if(!STAFF_TO_USER_ROLE[role])return fail(res,400,'invalid_staff_role');
+          if(!Object.hasOwn(STAFF_TO_USER_ROLE,role))return fail(res,400,'invalid_staff_role');
           if(target===s.user_id)return fail(res,409,'cannot_change_own_role');
           const u=db.prepare("SELECT id,role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!u)return fail(res,404,'staff_not_found');
           const before=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role||STAFF_ROLE_DEFAULT[u.role];

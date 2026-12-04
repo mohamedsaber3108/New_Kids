@@ -34,6 +34,7 @@ test('only a SUPER_ADMIN sets a staff role; both tables change together; the cha
   // Refusals.
   assert.equal((await call('/api/admin/staff/'+adminId+'/role',{method:'PUT',cookie:admin,body:{role:'ADMIN'}})).status,409,'no change to your own role');
   assert.equal((await call('/api/admin/staff/'+modId+'/role',{method:'PUT',cookie:admin,body:{role:'ROOT'}})).status,400);
+  for(const role of ['constructor','__proto__','toString','hasOwnProperty'])assert.equal((await call('/api/admin/staff/'+modId+'/role',{method:'PUT',cookie:admin,body:{role}})).status,400,role);
   assert.equal((await call('/api/admin/staff/nobody/role',{method:'PUT',cookie:admin,body:{role:'SUPPORT'}})).status,404);
   const reg=await call('/api/auth/register',{method:'POST',body:{email:'p@x.test',password:'Parent-Password-Long-123',displayName:'Parent'}});
   const gid=app.db.prepare("SELECT id FROM users WHERE email='p@x.test'").get().id;
@@ -61,11 +62,16 @@ test('deny by default: narrow staff roles reach only their listed routes',async(
   assert.equal((await call('/api/admin/curriculum',{cookie:c})).status,200);
   for(const path of ['/api/admin/audit','/api/admin/overview','/api/admin/insights','/api/admin/guardians/pending','/api/moderation/queue','/api/admin/staff'])assert.equal((await call(path,{cookie:c})).status,403,'CONTENT_EDITOR '+path);
   assert.equal((await call('/api/admin/staff/'+modId+'/role',{method:'PUT',cookie:c,body:{role:'SUPER_ADMIN'}})).status,403,'cannot raise itself');
+  assert.equal((await call('/api/admin/experiments',{method:'POST',cookie:c,body:{}})).status,403,'CONTENT_EDITOR cannot write experiments');
+  assert.equal((await call('/api/admin/feature-flags/VOICE_PLAYBACK',{method:'PATCH',cookie:c,body:{enabled:false}})).status,403,'CONTENT_EDITOR cannot flip flags');
 
   await setRole('SUPPORT');c=await as();
   assert.equal((await call('/api/admin/overview',{cookie:c})).status,200);
   assert.equal((await call('/api/admin/guardians/pending',{cookie:c})).status,200);
   for(const path of ['/api/admin/catalog','/api/admin/audit','/api/moderation/reports'])assert.equal((await call(path,{cookie:c})).status,403,'SUPPORT '+path);
+  const pendingId=app.db.prepare("SELECT id FROM users WHERE role='GUARDIAN' LIMIT 1").get()?.id||'none';
+  assert.equal((await call('/api/admin/guardians/'+pendingId+'/approve',{method:'POST',cookie:c,body:{attestation:true}})).status,403,'SUPPORT cannot approve a guardian');
+  assert.equal((await call('/api/admin/curriculum/drafts',{method:'POST',cookie:c,body:{}})).status,403,'SUPPORT cannot write drafts');
 
   await setRole('SAFETY_MODERATOR');c=await as();
   assert.equal((await call('/api/moderation/queue',{cookie:c})).status,200);
