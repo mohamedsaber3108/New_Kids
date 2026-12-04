@@ -47,6 +47,10 @@ test('/api/auth/me: staffRole defaults from users.role, a staff_roles row wins, 
   const reg=await fetch(base+'/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json',Origin:base},body:JSON.stringify({email:'p@x.test',password:'Parent-Password-Long-123',displayName:'Parent'})});
   assert.equal(reg.status,201,JSON.stringify(await reg.clone().json()));
   assert.equal((await me(reg.headers.get('set-cookie').split(';')[0])).staffRole,null);
+  // A staff_roles row on a guardian account never gives that guardian a staff role.
+  const gid=app.db.prepare("SELECT id FROM users WHERE email='p@x.test'").get().id;
+  app.db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPPORT',?,'t')").run(gid,adminId);
+  assert.equal((await me(reg.headers.get('set-cookie').split(';')[0])).staffRole,null);
   assert.equal((await me()).staffRole,undefined,'signed out: no staff field');
   assert.equal((await me(admin)).role,'ADMIN','the coarse role is unchanged');
  }finally{app.close()}
