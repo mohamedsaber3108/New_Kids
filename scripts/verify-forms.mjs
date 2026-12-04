@@ -107,6 +107,23 @@ try{
  ok('moderator sees the saved decision',await waitFor(bodyHas('Decision saved in the audit log.')));
  const rep=db.prepare('SELECT status,resolution FROM reports WHERE id=?').get(reportId);
  ok('report RESOLVED with the typed reason, and audited',rep.status==='RESOLVED'&&/with care/.test(rep.resolution)&&!!db.prepare("SELECT 1 FROM audit WHERE action='REPORT_RESOLVED' AND target_id=?").get(reportId),JSON.stringify(rep));
+ // ===== Admin (ADM-01): a typed draft survives a tab switch and back; a side-menu click opens the tab address; 320 px has no sideways scroll =====
+ await open(admin,'/admin/curriculum');
+ await waitFor(`!!document.querySelector('input[placeholder="English title"]')`);
+ await setValue('input[placeholder="English title"]','Draft admKept across tabs');
+ const admToAudit=await clickText('Audit log',`document.querySelector('.staff-tabs')`);
+ const admOnAudit=await waitFor("location.pathname==='/admin/audit'");
+ const back=await clickText('Curriculum',`document.querySelector('.staff-tabs')`);
+ const admOnCurriculum=await waitFor("location.pathname==='/admin/curriculum'");
+ const admKept=await waitFor(`document.querySelector('input[placeholder="English title"]')?.value==='Draft admKept across tabs'`,3000);
+ ok('admin draft survives a tab switch and back',admToAudit&&admOnAudit&&back&&admOnCurriculum&&admKept,{admToAudit,admOnAudit,back,admOnCurriculum,admKept});
+ const admMenu=await clickText('Guardians',`document.querySelector('.app-sidebar')`);
+ ok('admin side menu click opens /admin/guardians',admMenu&&await waitFor("location.pathname==='/admin/guardians'&&document.body.innerText.includes('Guardian verification queue')"),{admMenu,path:await evaluate('location.pathname')});
+ await b.viewport(320);
+ await open(admin,'/admin');
+ await waitFor(bodyHas('Learning operations'));
+ ok('admin console at 320 px has no sideways scroll',await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),await evaluate('[document.documentElement.scrollWidth,window.innerWidth]'));
+ await b.viewport(1280);
 }catch(e){ok('form verification aborted',false,e.stack||e.message)}
 finally{await b.close();await new Promise(r=>app.server.close(r));db.close()}
 const failed=results.filter(x=>!x).length;
