@@ -34,6 +34,8 @@ Nothing here was built in this closeout. Main is f0d16a1. Live is f125614 (see C
 | NEW-02 Blockly, NEW-03 mini game, NEW-04 mastery, NEW-07 FAQ | not built | P3 | L | |
 | AI-01..AI-06 | not built | P3 | L | Stay behind the kill switch. |
 | TST-03..TST-08 | not built | P2 | L | |
+| K19-14 points apart from money (test and note); TST-05 extra: another guardian cannot read a child grade | not built | P3 | S | Added in pass 2. |
+| FE-01 rest: Back button on every case, Thinking public page | not built | P2 | S | Added in pass 2. Menu and cards are merged (#13-#16); the rest is not confirmed. |
 | Unlock chain, badges, certificates, more missions | not built | P3 | L | |
 
 ## Not merged
@@ -47,7 +49,7 @@ Nothing here was built in this closeout. Main is f0d16a1. Live is f125614 (see C
 
 | Item | Kind | Priority | Size | What it needs |
 |---|---|---|---|---|
-| PRS.md header in the plan folder says live 7b234b4 | not built | P3 | S | Update to f125614 live, f0d16a1 main. |
-| Queued follow-ups for PRs 34-40 have no PR | not built | P3 | M | Judges' lows are listed in the PR notes. |
+| PRS.md header in the plan folder says live 7b234b4 and main f125614 | not built | P3 | S | Update to f125614 live (last read 2026-12-04), f0d16a1 main. |
+| Queued follow-ups for PRs 34-40 have no PR | not built | P3 | M | From PRS.md: PR 36 (loading text, focus on tab change); PR 39 (last_super_admin test, unused import, behaviour tests, audit refused writes, Arabic error messages); PR 40 (source-regex test, mixed-date test, empty-time label, future max(at), moderator 403 tests, PR 35 index and retention). |
 
-Count: 10 + 14 + 2 + 2 = 28 items.
+Count: 10 + 16 + 2 + 2 = 30 items.
