@@ -50,3 +50,9 @@ Nothing here was built in this closeout. Main and live are f0d16a1 (live since 2
 | Queued follow-ups for PRs 34-40 have no PR | not built | P3 | M | From PRS.md: PR 36 (loading text, focus on tab change); PR 39 (last_super_admin test, unused import, behaviour tests, audit refused writes, Arabic error messages); PR 40 (source-regex test, mixed-date test, empty-time label, future max(at), moderator 403 tests, PR 35 index and retention). |
 
 Count: 8 + 16 + 2 + 2 = 28 items. The SUPER_ADMIN bootstrap is verified live (owner check about 14:30 UTC on 2026-12-05: migrations 1-7, integrity ok, foreign_keys 0, SUPER_ADMIN), so it is no longer listed.
+
+## Frozen work in flight (owner freeze)
+
+- Branch `kids/migration-users-roles` (2 commits not in main, head 0876a95): an older design that widens the users role check in place. The staff_roles table design on main (migration 7) supersedes it. Keep the branch, do not merge. Left: nothing, unless the owner wants its rollback test ported (see the Not merged table).
+- Open pull requests on GitHub: none (read live with the GitHub API, read-only).
+- Other unmerged branches with real work: none found. Only the branch above is not merged into main.
