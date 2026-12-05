@@ -7,7 +7,6 @@ Nothing here was built in this closeout. Main and live are f0d16a1 (live since 2
 | Item | Kind | Priority | Size | What it needs |
 |---|---|---|---|---|
 | Owner browser checks from DEPLOY_NOW_f0d16a1.part3.md on the live site, for #25-#40 and the 11 older groups | waiting on owner | P2 | S | Only the staff roles route, health and the home page are verified live. Every other row stays ❓ until the owner runs these checks and sends the result. |
-| SUPER_ADMIN bootstrap: confirm a real SUPER_ADMIN exists | waiting on owner | P2 | S | The copy test showed SUPER_ADMIN 1 on 2026-12-04. ADMIN_EMAIL must match a live ADMIN user at server boot. Open the staff roles screen once and confirm. |
 | Money: plans, prices, payments | owner decision | P3 | L | Provider, prices, legal entity. PAYMENTS_ENABLED stays off. |
 | Live AI for children | owner decision | P3 | L | Provider, data agreement, cost cap, safety signer (Q-13). |
 | Which agents are active, which four tracks | owner decision | P2 | S | Owner answers K19-03 and K19-04. |
@@ -50,4 +49,4 @@ Nothing here was built in this closeout. Main and live are f0d16a1 (live since 2
 | PRS.md header in the plan folder says live 7b234b4 and main f125614 | not built | P3 | S | Update to f0d16a1 live and main (2026-12-05). |
 | Queued follow-ups for PRs 34-40 have no PR | not built | P3 | M | From PRS.md: PR 36 (loading text, focus on tab change); PR 39 (last_super_admin test, unused import, behaviour tests, audit refused writes, Arabic error messages); PR 40 (source-regex test, mixed-date test, empty-time label, future max(at), moderator 403 tests, PR 35 index and retention). |
 
-Count: 9 + 16 + 2 + 2 = 29 items.
+Count: 8 + 16 + 2 + 2 = 28 items. The SUPER_ADMIN bootstrap is verified live (owner check about 14:30 UTC on 2026-12-05: migrations 1-7, integrity ok, foreign_keys 0, SUPER_ADMIN), so it is no longer listed.

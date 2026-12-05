@@ -42,7 +42,7 @@ Verified live ✅ only where the checks above prove it: the staff roles route (P
 | Admin overview: five numbers with definitions (ADM-05) and follow-ups Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #34 aa02971, #40 f0d16a1. `/api/admin/overview` gives 401, but that route is older, so it does not prove the page. Browser check needed. |
 | Audit: staff reads of child data logged, migration 6 (ADM-03 first part) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #35 39c1a71. |
 | Kids-only admin menu, address per tab (ADM-01 first part) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #36 b745e59. |
-| Staff roles table, staffRole on `/api/auth/me`, SUPER_ADMIN-only role write, migration 7 (ADM-02 parts A and B) Wk | ✅ | ✅ | ✅ | ✅ | ✅ | #38 11ff916, #39 85b017b. `/api/admin/staff` gave 404 before the deploy and 401 after (chat-3, 2026-12-05). New code is live. Role changes by a real SUPER_ADMIN not yet clicked through. |
+| Staff roles table, staffRole on `/api/auth/me`, SUPER_ADMIN-only role write, migration 7 (ADM-02 parts A and B) Wk | ✅ | ✅ | ✅ | ✅ | ✅ | #38 11ff916, #39 85b017b. `/api/admin/staff` gave 404 before the deploy and 401 after (chat-3, 2026-12-05). New code is live. Owner check on live at about 14:30 UTC: migrations 1-7 present, integrity ok, foreign_keys 0, admin role SUPER_ADMIN. So migration 7 (staff_roles) and the SUPER_ADMIN bootstrap are verified live. Role changes by a click-through are not yet checked. |
 
 ## C. Requested, not built
 
@@ -136,4 +136,6 @@ What changed in this file:
 - Verified live ✅: the staff roles route (PRs 38/39). Health and the home page are also verified, but they are not feature rows.
 - All other rows stay ❓ until the owner does the browser checks in `DEPLOY_NOW_f0d16a1.part3.md`.
 
-Not checked: any feature in a browser. The 2026-12-04 "not live" wording in the pass 2 notes below is out of date.
+Added later (about 14:30 UTC): the owner ran a check on live kids. It shows migrations 1,2,3,4,5,6,7, integrity ok, foreign_keys 0, and the admin role SUPER_ADMIN. Verified live ✅ now covers the staff_roles migration (7) and the SUPER_ADMIN bootstrap, as well as the staff roles route.
+
+Not checked: any other feature in a browser. The 2026-12-04 "not live" wording in the pass 2 notes below is out of date.
