@@ -1,0 +1,99 @@
+# kids closeout checklist, 2026-12-05
+
+- Site: kids.usamif.com. Repo: New_Kids.
+- Main: `f0d16a1bc90a40d5db131203410228e7fd9c545e` (after PR #40). Checked with `git log origin/main`.
+- Live: **f125614e016980e1454ccaf2b57658f8b1791219** (PR #26). Evidence: server output on 2026-12-04 about 22:00 UTC showed git HEAD and `.deploy/current` both f125614, Node v24.23.0, both services healthy.
+- The owner started `deploy/deploy.sh f0d16a1...` at about 22:16 UTC on 2026-12-04 and never sent the result.
+- Public check by chat-3 on 2026-12-05 14:07 UTC: `/api/health/ready` 200 ready:true. `/api/admin/overview` 401. `/api/admin/staff` 404 (same as an unknown route). The staff route is new in PR 38/39, so f0d16a1 is most likely NOT live. The deploy did not finish or it rolled back.
+- **kids is NOT deployed at main. ❌** 14 PRs are not live: #25, #27-#36, #38-#40.
+- Date: 2026-12-05.
+
+Marks: ✅ with evidence, ❌, ❓ with the reason. "Wk" = requested or built since 2026-11-27.
+
+Deployed check: `git merge-base --is-ancestor <merge> f125614` was run for a9869a5 (exit 0, yes) and 2523604 (exit 1, no). The other merges are placed by first-parent order in `git log --merges --first-parent origin/main`: everything at or below f125614 is in the live sha.
+
+Verified live: no per-feature live check was given. Only health (200 ready:true on 2026-12-05) is verified. So every "Verified live" cell for a feature is ❓ (deployed, but no one has checked the feature on the live site).
+
+## A. Merged and in the live sha (f125614)
+
+| Feature | Requested | Built | Merged to main | Deployed | Verified live | Notes |
+|---|---|---|---|---|---|---|
+| Child data map, export and delete test; chat privacy filter; guardian export covers 11 missing tables and audit events (SEC-01, SEC-02, SEC-04) | ✅ | ✅ | ✅ | ✅ | ❓ | #4 be43ca8, #2 4d2679b, #22 63f04c2, #24 d2f404c. No live check of export given. |
+| Baseline CI, lint gate, secret scan (TST-01, SEC-03) | ✅ | ✅ | ✅ | ✅ | ❓ | #1 6daabb5, #11 020f5ee (replaces #7). CI is not a live feature. GitHub Actions disabled, CI runs locally. |
+| Self-hosted fonts, no Google font requests (FE-02) | ✅ | ✅ | ✅ | ✅ | ❓ | #3 cc7d525. |
+| Frontend spec, performance baseline (FE-03, TST-02) | ✅ | ✅ | ✅ | ✅ | ❓ | Docs. #6 31331a3, #5 9ecabe9. |
+| USAM logo on every page, shared motion tokens; sign-in gate full width | ✅ | ✅ | ✅ | ✅ | ❓ | #9 b84f9a7, #8 fc1f494. |
+| UI pass 1: CSS motion with kit tokens, reduced motion, hover and star fixes (FE-04, FE-05) | ✅ | ✅ | ✅ | ✅ | ❓ | #10 9bf68d6, #12 2826646. Dialog and drawer motion not done. |
+| Navigation: Back and public menu, no learner menu flash, public world cards (FE-01) | ✅ | ✅ | ✅ | ✅ | ❓ | #13 a0c35b2, #14 8cb6bc0, #15 7b234b4, #16 cbd882a. Thinking public page and Back button for every case: not confirmed. |
+| Lesson-complete celebration and companion reaction (FE-06) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #21 e8c3755. |
+| Guardian monthly report, server and tab; school grade per child; grade-based first mission (NEW-01, K19-02) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #17 1d6375c, #18 6c8d045, #19 9da4f77, #20 e02dc1b. Grades 11-12 not covered (default taken, owner may change). |
+| Parent gate before a child leaves to the guardian account (SEC-07) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #23 a9869a5 (ancestor of f125614: exit 0). |
+| Deploy fix: API image copies `src/grades.js`; deploy.sh rolls back on a failed start Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #26 f125614. Live HEAD is this sha. |
+
+## B. Merged to main, NOT live
+
+| Feature | Requested | Built | Merged to main | Deployed | Verified live | Notes |
+|---|---|---|---|---|---|---|
+| Landing first screen: three facts, Skip animation (FE-08) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #25 2523604. Not an ancestor of f125614 (exit 1). |
+| Parent gate follow-ups: every sign-out path, focus trap, Cancel, network message (SEC-07) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #27 301dab2, #28 f50b7cd. |
+| Per-world colours on the world page (FE-07) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #29 9bd817a. |
+| Reason after a wrong answer and simpler retry (NEW-05) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #30 4d405af, #31 48b7696. |
+| World page continues the unfinished session (NEW-06 free part) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #32 efe59c4. Unlock chain still open. |
+| CI forms gate waits for Create profile Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #33 6be2744. Test only, no live effect. |
+| Admin overview: five numbers with definitions (ADM-05) and follow-ups Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #34 aa02971, #40 f0d16a1. `/api/admin/overview` gives 401 on live, but that route may exist in older code, so it does not prove #34 is live. Deployed stays ❌. |
+| Audit: staff reads of child data logged, migration 6 (ADM-03 first part) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #35 39c1a71. |
+| Kids-only admin menu, address per tab (ADM-01 first part) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #36 b745e59. |
+| Staff roles table, staffRole on `/api/auth/me`, SUPER_ADMIN-only role write, migration 7 (ADM-02 parts A and B) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #38 11ff916, #39 85b017b. `/api/admin/staff` returns 404 on live on 2026-12-05 14:07 UTC, so this code is not live. |
+
+## C. Requested, not built
+
+| Feature | Requested | Built | Merged to main | Deployed | Verified live | Notes |
+|---|---|---|---|---|---|---|
+| ADM-02 part C: second approver, password again for sensitive actions | ✅ | ❌ | ❌ | ❌ | ❌ | Matrix says part C open. |
+| ADM-03 rest: role, reason, result, IP hash, tamper checks | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| ADM-04 guardian directory, privacy requests | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| ADM-06 child-safety desk | ✅ | ❌ | ❌ | ❌ | ❌ | Needs contact person (Q-19). |
+| ADM-07 content workflow (draft, review, approved, published) | ✅ | ❌ | ❌ | ❌ | ❌ | Missions stay in code (Q-21 default). |
+| ADM-08 settings and feature flags | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| ADM-09 staff inbox, ADM-11 health page | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| ADM-10 Cmd+K, ADM-12 split `server/app.mjs` | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| SHR-01..SHR-09 shared components (tokens, primitives, toast, states, dictionary, charts, events, consent catalogue, PR template) | ✅ | ❌ | ❌ | ❌ | ❌ | All not started in the matrix. |
+| FE-09 typography, FE-10 a11y baseline, FE-11 age-fit layouts | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| FE-12 3D lesson, FE-14 guardian tour, FE-15 letters, FE-16 performance, FE-17 SEO, FE-20 dark theme | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| NEW-02 Blockly lesson, NEW-03 mini game | ✅ | ❌ | ❌ | ❌ | ❌ | K19-07, K19-13. |
+| NEW-04 mastery view, NEW-07 guardian FAQ | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| AI-01..AI-06 output guard, safety harness, admin agent, provider adapter, tutor, remedial | ✅ | ❌ | ❌ | ❌ | ❌ | Live AI for children is off (Q-13). |
+| SEC-05 staff MFA | ✅ | ❌ | ❌ | ❌ | ❌ | Part of the pilot gate (Q-22). |
+| SEC-06 retention job, SEC-08 consent records, SEC-09 same-origin test | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| TST-03..TST-08 axe, feature truth test, role cases, route smoke, screenshots, DoD template | ✅ | ❌ | ❌ | ❌ | ❌ | |
+| K19-05, K19-06, K19-10: hundreds of missions, unlock chain, badges and certificates | ✅ | ❌ | ❌ | ❌ | ❌ | Partial only. Missions are 11 records plus age challenges. |
+| K19-09 English journey with AI coach | ✅ | ❌ | ❌ | ❌ | ❌ | Coach is rule-based, not a live AI model. |
+
+## D. Requested, waiting on an owner decision
+
+| Feature | Requested | Built | Merged to main | Deployed | Verified live | Notes |
+|---|---|---|---|---|---|---|
+| Money: plans, prices, coupons, payments (NEW-17, ADM-20, K19-15, SEC-14, TST-09) | ✅ | ❓ | ❌ | ❌ | ❌ | Owner decision. PAYMENTS_ENABLED stays off. Stub only. |
+| Live classes, K-12 scope, offline and native app (NEW-18, NEW-19, NEW-20, ADM-14, Q-01, Q-05) | ✅ | ❌ | ❌ | ❌ | ❌ | Owner decision on scope. |
+| Live AI for children, paid models, 3D, voice (Q-13, AI-07, AI-08, NEW-15, NEW-16) | ✅ | ❌ | ❌ | ❌ | ❌ | Owner decision: cost, licences, safety signer. |
+| Which agents and which four tracks (K19-03, K19-04) | ✅ | ❓ | ❌ | ❌ | ❌ | 15 companions in code, five worlds. Owner picks. |
+| Pilot gate and infra: staging, restore drill, branch protection, monitoring, legal text (SEC-10..SEC-16, Q-22, Q-09) | ✅ | ❌ | ❌ | ❌ | ❌ | Owner decision or owner credentials. |
+| Shared repos, USAM ID, notifications, win-back (SHR-10..SHR-12, SHR-14, ADM-15) | ✅ | ❌ | ❌ | ❌ | ❌ | Owner decision. |
+| Grades 11-12 | ✅ | ❓ | ❌ | ❌ | ❌ | Code covers grades 1-10 (default taken, owner may change). |
+
+## Row counts
+
+- Merged, deployed (in f125614), live feature check not done: 11 (section A).
+- Merged, not deployed: 10 (section B).
+- Not built: 19 (section C).
+- Owner decision: 7 (section D).
+- Deployed and verified live on a feature: 0. Only the health URL is verified.
+- Total rows: 47. ❌ rows (not deployed or not built): 29. ❓ rows (deployed but unverified, or owner decision): 18.
+
+## Branches
+
+Remote branches not merged into origin/main (`git branch -r --no-merged origin/main`): 1.
+
+| Branch | Last commit | State |
+|---|---|---|
+| origin/kids/migration-users-roles | 0876a95, 2026-12-04 11:06:48 +0000, test(db): migration 7 rollback inside the transaction restores the schema; other schema objects untouched (PR 37 review) | Superseded. PR 37 was closed and replaced by #38 (11ff916). `git merge-base --is-ancestor 0876a95 origin/main` gives exit 1: this commit is not in main. Not checked: whether main has an equal migration 7 rollback test. Do not delete. |
