@@ -22,8 +22,7 @@ sudo docker compose ps
 sudo docker compose logs --tail 80 usam-kids-api
 ```
 
-Expected if the deploy worked: HEAD and `.deploy/current` are f0d16a1bc90a40d5db131203410228e7fd9c545e, previous is f125614e016980e1454ccaf2b57658f8b1791219.
-Last seen on 2026-12-04 about 22:00: f125614e016980e1454ccaf2b57658f8b1791219. If you still see f125614, the deploy of f0d16a1 did not finish or it rolled back. Send the output to chat-3 (P1).
+Seen on 2026-12-05 (owner output): `.deploy/current` is f0d16a1bc90a40d5db131203410228e7fd9c545e, the deploy log says "live and healthy", previous is f125614e016980e1454ccaf2b57658f8b1791219. If you see another sha, send the output to chat-3.
 
 Compare with main on a laptop:
 
@@ -44,15 +43,15 @@ curl -s -o /dev/null -w "%{http_code}\n" https://kids.usamif.com/api/admin/staff
 curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/json" -H "Origin: https://kids.usamif.com" -d '{}' https://kids.usamif.com/api/learner/return-to-guardian
 ```
 
-| Check | Now (2026-12-05 14:07 UTC, chat-3) | After f0d16a1 is live |
+| Check | Before deploy (2026-12-05 14:07 UTC) | After deploy (2026-12-05, chat-3 and server) |
 |---|---|---|
-| health ready | 200, ready true | 200, ready true |
+| health ready | 200, ready true | ready true |
 | home page | not recorded | 200 |
-| /api/admin/overview | 401 | 401 |
+| /api/admin/overview | 401 | not re-run |
 | /api/admin/staff | 404 | 401 |
 | return-to-guardian POST | not recorded | 401 |
 
-The staff row is the proof: 404 means old code, 401 means new code.
+The staff row is the proof: 404 means old code, 401 means new code. It now gives 401, so f0d16a1 is live. Browser checks are still open (part 3 of DEPLOY_NOW_f0d16a1).
 
 ## 4. Build and test (repo root, Node 24 or later)
 
@@ -99,4 +98,4 @@ curl -fsS http://127.0.0.1:8080/api/health/ready
 
 You should see f125614e016980e1454ccaf2b57658f8b1791219 and `"ready":true`. The data restore (loses everything after the backup) is in part 3 of the sheet under "Data too". Use it only if the data itself is wrong.
 
-Note: a backup `pre-20261204T220814Z` and a passed copy test exist from 2026-12-04. Take a new backup before a new run.
+Note: this redeploy section is history. f0d16a1 went live on 2026-12-05 after backup `pre-20261205T141601Z` (backup-20261205T141601Z.sqlite, 360448 bytes). Take a new backup before any new run.

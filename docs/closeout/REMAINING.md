@@ -1,15 +1,13 @@
 # kids remaining work, 2026-12-05
 
-Nothing here was built in this closeout. Main is f0d16a1. Live is f125614 (see CHECKLIST.md).
+Nothing here was built in this closeout. Main and live are f0d16a1 (live since 2026-12-05, see CHECKLIST.md).
 
-## Not deployed, blocked, or waiting on the owner
+## Waiting on the owner
 
 | Item | Kind | Priority | Size | What it needs |
 |---|---|---|---|---|
-| Owner reads `.deploy/current` and `git rev-parse HEAD` on the server (/opt/usam-new) | blocked | P1 | S | The deploy of f0d16a1 started 2026-12-04 about 22:16 UTC with no result sent. Public check on 2026-12-05 14:07 UTC: `/api/admin/staff` gives 404, so f0d16a1 is most likely not live. The owner sends the output of Step 7 in DEPLOY_NOW_f0d16a1 part 3, and the output of `sudo docker compose logs --tail 80 usam-kids-api`. |
-| Deploy f0d16a1 (14 PRs: #25, #27-#36, #38-#40) | not deployed | P1 | S | Fix or confirm the cause of the failed or rolled-back run, then run DEPLOY_NOW_f0d16a1 again. Backup `pre-20261204T220814Z` and the copy test (migrations 1-7, integrity ok, SUPER_ADMIN 1) already passed on 2026-12-04. |
-| Live check of the first 11 merged groups (section A) and of #25-#40 after deploy | not deployed | P2 | S | Owner or chat-3 runs the browser checks in the sheet. Only health is verified today. |
-| SUPER_ADMIN bootstrap | blocked | P1 | S | ADMIN_EMAIL must match a live ADMIN user at server boot. Otherwise nobody can change staff roles. |
+| Owner browser checks from DEPLOY_NOW_f0d16a1.part3.md on the live site, for #25-#40 and the 11 older groups | waiting on owner | P2 | S | Only the staff roles route, health and the home page are verified live. Every other row stays ❓ until the owner runs these checks and sends the result. |
+| SUPER_ADMIN bootstrap: confirm a real SUPER_ADMIN exists | waiting on owner | P2 | S | The copy test showed SUPER_ADMIN 1 on 2026-12-04. ADMIN_EMAIL must match a live ADMIN user at server boot. Open the staff roles screen once and confirm. |
 | Money: plans, prices, payments | owner decision | P3 | L | Provider, prices, legal entity. PAYMENTS_ENABLED stays off. |
 | Live AI for children | owner decision | P3 | L | Provider, data agreement, cost cap, safety signer (Q-13). |
 | Which agents are active, which four tracks | owner decision | P2 | S | Owner answers K19-03 and K19-04. |
@@ -49,7 +47,7 @@ Nothing here was built in this closeout. Main is f0d16a1. Live is f125614 (see C
 
 | Item | Kind | Priority | Size | What it needs |
 |---|---|---|---|---|
-| PRS.md header in the plan folder says live 7b234b4 and main f125614 | not built | P3 | S | Update to f125614 live (last read 2026-12-04), f0d16a1 main. |
+| PRS.md header in the plan folder says live 7b234b4 and main f125614 | not built | P3 | S | Update to f0d16a1 live and main (2026-12-05). |
 | Queued follow-ups for PRs 34-40 have no PR | not built | P3 | M | From PRS.md: PR 36 (loading text, focus on tab change); PR 39 (last_super_admin test, unused import, behaviour tests, audit refused writes, Arabic error messages); PR 40 (source-regex test, mixed-date test, empty-time label, future max(at), moderator 403 tests, PR 35 index and retention). |
 
-Count: 10 + 16 + 2 + 2 = 30 items.
+Count: 9 + 16 + 2 + 2 = 29 items.

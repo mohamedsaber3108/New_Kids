@@ -2,50 +2,47 @@
 
 - Site: kids.usamif.com. Repo: New_Kids.
 - Main: `f0d16a1bc90a40d5db131203410228e7fd9c545e` (after PR #40). Checked with `git log origin/main`.
-- Live: **f125614e016980e1454ccaf2b57658f8b1791219** (PR #26). Evidence: server output on 2026-12-04 about 22:00 UTC showed git HEAD and `.deploy/current` both f125614, Node v24.23.0, both services healthy.
-- The owner started `deploy/deploy.sh f0d16a1...` at about 22:16 UTC on 2026-12-04 and never sent the result.
-- Public check by chat-3 on 2026-12-05 14:07 UTC: `/api/health/ready` 200 ready:true. `/api/admin/overview` 401. `/api/admin/staff` 404 (same as an unknown route). The staff route is new in PR 38/39, so f0d16a1 is most likely NOT live. The deploy did not finish or it rolled back.
-- **kids is NOT deployed at main. ❌** 14 PRs are not live: #25, #27-#36, #38-#40.
+- Live: **f0d16a1bc90a40d5db131203410228e7fd9c545e** (PR #40). Evidence, 2026-12-05: backup `pre-20261205T141601Z` written at 14:16 UTC (backup-20261205T141601Z.sqlite, 360448 bytes). Deploy log: "deploy: f0d16a1bc90a40d5db131203410228e7fd9c545e is live and healthy". `.deploy/current` is f0d16a1. `/api/health/ready` gives ready:true. Locally `/api/admin/staff` gives 401. chat-3 public checks after the deploy: `https://kids.usamif.com/` 200, POST `/api/learner/return-to-guardian` 401, `/api/admin/staff` 401 (404 before the deploy). Copy test on 2026-12-04: migrations 1-7 ran, integrity ok, foreign_keys 0, SUPER_ADMIN 1.
+- Before: f125614e016980e1454ccaf2b57658f8b1791219 (PR #26), read from the server on 2026-12-04 about 22:00 UTC.
+- **kids is deployed at main f0d16a1 (before the closeout docs PR). ✅** The 14 PRs #25, #27-#36, #38-#40 are now live. Only the staff roles route, health and the home page are verified live. Other features wait for the owner's browser checks.
 - Date: 2026-12-05.
 
 Marks: ✅ with evidence, ❌, ❓ with the reason. "Wk" = requested or built since 2026-11-27.
 
-Deployed check: `git merge-base --is-ancestor <merge> f125614` was run for a9869a5 (exit 0, yes) and 2523604 (exit 1, no). The other merges are placed by first-parent order in `git log --merges --first-parent origin/main`: everything at or below f125614 is in the live sha.
+Deployed check (2026-12-05): every merge sha in sections A and B appears in `git log --merges --first-parent f0d16a1`, so each is an ancestor of f0d16a1 (same result as `git merge-base --is-ancestor <sha> f0d16a1bc90a40d5db131203410228e7fd9c545e`, exit 0). All rows are Deployed ✅.
 
-Pass 2 rule: the live sha was last read from the server on 2026-12-04 22:00 UTC. The 22:16 deploy attempt has no result, and no server read exists for 2026-12-05. So section A "Deployed" is ❓ (in the sha last read, not re-proven today), not ✅.
+Verified live ✅ only where the checks above prove it: the staff roles route (PRs 38/39), health, and the home page. Every other feature stays ❓ until the owner does the browser checks in DEPLOY_NOW_f0d16a1.part3.md.
 
-Verified live: no per-feature live check was given. Only health (200 ready:true on 2026-12-05) is verified. So every "Verified live" cell for a feature is ❓ (deployed, but no one has checked the feature on the live site).
-
-## A. Merged and in the live sha (f125614)
+## A. Merged, live since f125614 and in f0d16a1
 
 | Feature | Requested | Built | Merged to main | Deployed | Verified live | Notes |
 |---|---|---|---|---|---|---|
-| Child data map, export and delete test; chat privacy filter; guardian export covers 11 missing tables and audit events (SEC-01, SEC-02, SEC-04) | ✅ | ✅ | ✅ | ❓ | ❓ | #4 be43ca8, #2 4d2679b, #22 63f04c2, #24 d2f404c. No live check of export given. |
-| Baseline CI, lint gate, secret scan (TST-01, SEC-03) | ✅ | ✅ | ✅ | ❓ | ❓ | #1 6daabb5, #11 020f5ee (replaces #7). CI is not a live feature. GitHub Actions disabled, CI runs locally. |
-| Self-hosted fonts, no Google font requests (FE-02) | ✅ | ✅ | ✅ | ❓ | ❓ | #3 cc7d525. |
-| Frontend spec, performance baseline (FE-03, TST-02) | ✅ | ✅ | ✅ | ❓ | ❓ | Docs. #6 31331a3, #5 9ecabe9. |
-| USAM logo on every page, shared motion tokens; sign-in gate full width | ✅ | ✅ | ✅ | ❓ | ❓ | #9 b84f9a7, #8 fc1f494. |
-| UI pass 1: CSS motion with kit tokens, reduced motion, hover and star fixes (FE-04, FE-05) | ✅ | ✅ | ✅ | ❓ | ❓ | #10 9bf68d6, #12 2826646. Dialog and drawer motion not done. |
-| Navigation: Back and public menu, no learner menu flash, public world cards (FE-01) | ✅ | ✅ | ✅ | ❓ | ❓ | #13 a0c35b2, #14 8cb6bc0, #15 7b234b4, #16 cbd882a. Thinking public page and Back button for every case: not confirmed. |
-| Lesson-complete celebration and companion reaction (FE-06) Wk | ✅ | ✅ | ✅ | ❓ | ❓ | #21 e8c3755. |
-| Guardian monthly report, server and tab; school grade per child; grade-based first mission (NEW-01, K19-02) Wk | ✅ | ✅ | ✅ | ❓ | ❓ | #17 1d6375c, #18 6c8d045, #19 9da4f77, #20 e02dc1b. Grades 11-12 not covered (default taken, owner may change). |
-| Parent gate before a child leaves to the guardian account (SEC-07) Wk | ✅ | ✅ | ✅ | ❓ | ❓ | #23 a9869a5 (ancestor of f125614: exit 0). |
-| Deploy fix: API image copies `src/grades.js`; deploy.sh rolls back on a failed start Wk | ✅ | ✅ | ✅ | ❓ | ❓ | #26 f125614. Live HEAD is this sha. |
+| Child data map, export and delete test; chat privacy filter; guardian export covers 11 missing tables and audit events (SEC-01, SEC-02, SEC-04) | ✅ | ✅ | ✅ | ✅ | ❓ | #4 be43ca8, #2 4d2679b, #22 63f04c2, #24 d2f404c. No live check of export given. |
+| Baseline CI, lint gate, secret scan (TST-01, SEC-03) | ✅ | ✅ | ✅ | ✅ | ❓ | #1 6daabb5, #11 020f5ee (replaces #7). CI is not a live feature. GitHub Actions disabled, CI runs locally. |
+| Self-hosted fonts, no Google font requests (FE-02) | ✅ | ✅ | ✅ | ✅ | ❓ | #3 cc7d525. |
+| Frontend spec, performance baseline (FE-03, TST-02) | ✅ | ✅ | ✅ | ✅ | ❓ | Docs. #6 31331a3, #5 9ecabe9. |
+| USAM logo on every page, shared motion tokens; sign-in gate full width | ✅ | ✅ | ✅ | ✅ | ❓ | #9 b84f9a7, #8 fc1f494. |
+| UI pass 1: CSS motion with kit tokens, reduced motion, hover and star fixes (FE-04, FE-05) | ✅ | ✅ | ✅ | ✅ | ❓ | #10 9bf68d6, #12 2826646. Dialog and drawer motion not done. |
+| Navigation: Back and public menu, no learner menu flash, public world cards (FE-01) | ✅ | ✅ | ✅ | ✅ | ❓ | #13 a0c35b2, #14 8cb6bc0, #15 7b234b4, #16 cbd882a. Thinking public page and Back button for every case: not confirmed. |
+| Lesson-complete celebration and companion reaction (FE-06) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #21 e8c3755. |
+| Guardian monthly report, server and tab; school grade per child; grade-based first mission (NEW-01, K19-02) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #17 1d6375c, #18 6c8d045, #19 9da4f77, #20 e02dc1b. Grades 11-12 not covered (default taken, owner may change). |
+| Parent gate before a child leaves to the guardian account (SEC-07) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #23 a9869a5 (ancestor of f125614: exit 0). |
+| Deploy fix: API image copies `src/grades.js`; deploy.sh rolls back on a failed start Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #26 f125614. Live HEAD is this sha. |
 
-## B. Merged to main, NOT live
+## B. Merged, deployed in f0d16a1 (2026-12-05)
 
 | Feature | Requested | Built | Merged to main | Deployed | Verified live | Notes |
 |---|---|---|---|---|---|---|
-| Landing first screen: three facts, Skip animation (FE-08) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #25 2523604. Not an ancestor of f125614 (exit 1). |
-| Parent gate follow-ups: every sign-out path, focus trap, Cancel, network message (SEC-07) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #27 301dab2, #28 f50b7cd. |
-| Per-world colours on the world page (FE-07) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #29 9bd817a. |
-| Reason after a wrong answer and simpler retry (NEW-05) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #30 4d405af, #31 48b7696. |
-| World page continues the unfinished session (NEW-06 free part) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #32 efe59c4. Unlock chain still open. |
-| CI forms gate waits for Create profile Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #33 6be2744. Test only, no live effect. |
-| Admin overview: five numbers with definitions (ADM-05) and follow-ups Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #34 aa02971, #40 f0d16a1. `/api/admin/overview` gives 401 on live, but that route may exist in older code, so it does not prove #34 is live. Deployed stays ❌. |
-| Audit: staff reads of child data logged, migration 6 (ADM-03 first part) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #35 39c1a71. |
-| Kids-only admin menu, address per tab (ADM-01 first part) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #36 b745e59. |
-| Staff roles table, staffRole on `/api/auth/me`, SUPER_ADMIN-only role write, migration 7 (ADM-02 parts A and B) Wk | ✅ | ✅ | ✅ | ❌ | ❌ | #38 11ff916, #39 85b017b. `/api/admin/staff` returns 404 on live on 2026-12-05 14:07 UTC, so this code is not live. |
+| Landing first screen: three facts, Skip animation (FE-08) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #25 2523604. Not in f125614 (exit 1), in f0d16a1. |
+| Parent gate follow-ups: every sign-out path, focus trap, Cancel, network message (SEC-07) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #27 301dab2, #28 f50b7cd. |
+| Per-world colours on the world page (FE-07) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #29 9bd817a. |
+| Reason after a wrong answer and simpler retry (NEW-05) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #30 4d405af, #31 48b7696. |
+| World page continues the unfinished session (NEW-06 free part) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #32 efe59c4. Unlock chain still open. |
+| CI forms gate waits for Create profile Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #33 6be2744. Test only, no live effect. |
+| Admin overview: five numbers with definitions (ADM-05) and follow-ups Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #34 aa02971, #40 f0d16a1. `/api/admin/overview` gives 401, but that route is older, so it does not prove the page. Browser check needed. |
+| Audit: staff reads of child data logged, migration 6 (ADM-03 first part) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #35 39c1a71. |
+| Kids-only admin menu, address per tab (ADM-01 first part) Wk | ✅ | ✅ | ✅ | ✅ | ❓ | #36 b745e59. |
+| Staff roles table, staffRole on `/api/auth/me`, SUPER_ADMIN-only role write, migration 7 (ADM-02 parts A and B) Wk | ✅ | ✅ | ✅ | ✅ | ✅ | #38 11ff916, #39 85b017b. `/api/admin/staff` gave 404 before the deploy and 401 after (chat-3, 2026-12-05). New code is live. Role changes by a real SUPER_ADMIN not yet clicked through. |
 
 ## C. Requested, not built
 
@@ -86,12 +83,11 @@ Verified live: no per-feature live check was given. Only health (200 ready:true 
 
 ## Row counts
 
-- Merged, deployed (in f125614), live feature check not done: 11 (section A).
-- Merged, not deployed: 10 (section B).
+- Merged, deployed, browser check not done: 20 (section A 11, section B 9).
+- Merged, deployed, verified live: 1 (section B, staff roles route). Health and home page are also verified.
 - Not built: 20 (section C).
 - Owner decision: 7 (section D).
-- Deployed and verified live on a feature: 0. Only the health URL is verified.
-- Total rows: 48. ❌ rows (not deployed or not built): 30. ❓ rows (deployed but unverified, or owner decision): 18.
+- Total rows: 48. ❌ rows (not built): 20 in C plus the D rows that are not built. Deployed and verified: 1.
 
 ## Branches
 
@@ -122,3 +118,22 @@ Fixes:
 Also changed (counted in the fixes above): row counts now 48 rows, 30 ❌, 18 ❓, section C 20. REMAINING.md: added K19-14, TST-05 extra and FE-01 rest (Back button, Thinking public page); the PR 36, 39 and 40 follow-ups are now named; count is 30. VERIFY_COMMANDS.md: no change.
 
 Not checked: any live server state, open PRs (no gh), whether main has a test equal to the one on kids/migration-users-roles.
+
+## Update 2026-12-05 kids live
+
+f0d16a1bc90a40d5db131203410228e7fd9c545e is live.
+
+Evidence:
+- 14:16 UTC: backup `pre-20261205T141601Z` written (backup-20261205T141601Z.sqlite, 360448 bytes).
+- Deploy log: "deploy: f0d16a1bc90a40d5db131203410228e7fd9c545e is live and healthy".
+- `.deploy/current` is f0d16a1. `/api/health/ready` gives ready:true. Locally `/api/admin/staff` gives 401.
+- chat-3 public checks after the deploy: `https://kids.usamif.com/` 200, POST `/api/learner/return-to-guardian` 401, `/api/admin/staff` 401 (404 before the deploy, so the new code is live).
+- Copy test on 2026-12-04: migrations 1-7 ran, integrity ok, foreign_keys 0, SUPER_ADMIN 1.
+
+What changed in this file:
+- Header: live is f0d16a1.
+- Sections A and B: all 20 rows are Deployed ✅ (each merge is an ancestor of f0d16a1).
+- Verified live ✅: the staff roles route (PRs 38/39). Health and the home page are also verified, but they are not feature rows.
+- All other rows stay ❓ until the owner does the browser checks in `DEPLOY_NOW_f0d16a1.part3.md`.
+
+Not checked: any feature in a browser. The 2026-12-04 "not live" wording in the pass 2 notes below is out of date.
