@@ -1,0 +1,118 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "template_id": "tpl.block_puzzle.practice",
+  "activity_type": "block_puzzle",
+  "archetype": "A4_assemble",
+  "slot": "practice",
+  "payload_schema": "04_MISSION_ENGINE/schemas/payload/block_puzzle.schema.json",
+  "keys_schema": "04_MISSION_ENGINE/schemas/keys/A4_assemble.keys.schema.json",
+  "step_skeleton": [
+    {
+      "n": 1,
+      "step": "hook",
+      "activity": null,
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say"
+      ]
+    },
+    {
+      "n": 2,
+      "step": "try",
+      "activity": "block_puzzle",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 3,
+      "step": "try",
+      "activity": "block_puzzle",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 4,
+      "step": "try",
+      "activity": "block_puzzle",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 5,
+      "step": "reflect",
+      "activity": "reflect",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt"
+      ]
+    }
+  ],
+  "model_fills_only": "text leaves inside the skeleton; the model never adds/removes steps, options, fields or ids",
+  "misconceptions": "distractors must map to a misconception id from the skill misconception list (P-46 seeds mc.<skill>.<n>)",
+  "banned": [
+    "answer revealed in prompt/hints/say",
+    "option length tell (correct option longest)",
+    "all/none of the above",
+    "negative stems at bands A/B",
+    "names outside names.json",
+    "Arabic-Indic digits"
+  ],
+  "gold_refs": "09_DATA/gold/block_puzzle.practice.*.json (2 per band pair, frozen by hash; selected deterministically)"
+}

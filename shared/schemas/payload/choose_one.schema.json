@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/choose_one",
+  "title": "Public payload for activity type choose_one (archetype A1_pick)",
+  "x-archetype": "A1_pick",
+  "x-keys-schema": "../keys/A1_pick.keys.schema.json",
+  "x-bands": "ABCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "options",
+    "multi"
+  ],
+  "properties": {
+    "type": {
+      "const": "choose_one"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^o[0-9]{1,2}$"
+          },
+          "text": {
+            "$ref": "#/$defs/bi"
+          },
+          "media_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "multi": {
+      "type": "boolean"
+    },
+    "audio_only": {
+      "type": "boolean"
+    },
+    "why_options": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^o[0-9]{1,2}$"
+          },
+          "text": {
+            "$ref": "#/$defs/bi"
+          },
+          "media_ref": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

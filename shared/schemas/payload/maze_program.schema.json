@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/maze_program",
+  "title": "Public payload for activity type maze_program (archetype A6_code_run)",
+  "x-archetype": "A6_code_run",
+  "x-keys-schema": "../keys/A6_code_run.keys.schema.json",
+  "x-bands": "ABC",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "surface"
+  ],
+  "properties": {
+    "type": {
+      "const": "maze_program"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "surface": {
+      "enum": [
+        "maze_blocks",
+        "blocks",
+        "blocks_plus_code",
+        "python",
+        "pseudo",
+        "math_expr"
+      ]
+    },
+    "starter": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "world_ref": {
+      "type": "string"
+    },
+    "visible_tests": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "toolbox_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

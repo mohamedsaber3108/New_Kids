@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/situation.schema.json",
+  "title": "Decision situation (state machine)",
+  "type": "object",
+  "required": ["id", "template", "domain", "band", "skill_ids", "variables", "start", "nodes", "endings", "debrief", "safety"],
+  "properties": {
+    "id": { "type": "string" },
+    "template": { "enum": ["market_day", "startup_week", "money_choice", "online_safety", "friend_conflict", "ai_deploy", "claim_check", "trickster", "team_decision", "math_decision"] },
+    "domain": { "enum": ["ai", "code", "eng", "ent", "ct", "math", "life"] },
+    "band": { "enum": ["A", "B", "C", "D"] },
+    "skill_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "variables": {
+      "type": "array", "minItems": 2, "maxItems": 5,
+      "items": { "type": "object", "required": ["key", "start", "min", "max", "label"],
+        "properties": { "key": { "enum": ["money", "trust", "time", "wellbeing", "quality", "safety", "planet", "knowledge"] }, "start": { "type": "number" }, "min": { "type": "number" }, "max": { "type": "number" }, "label": { "$ref": "mission.schema.json#/$defs/bi" } } }
+    },
+    "start": { "type": "string" },
+    "nodes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "required": ["scene", "choices"],
+        "properties": {
+          "scene": { "$ref": "mission.schema.json#/$defs/bi" },
+          "companion": { "type": "string" },
+          "new_evidence": { "type": "boolean", "description": "node reveals information that should change a careful decision" },
+          "choices": {
+            "type": "array", "minItems": 2, "maxItems": 4,
+            "items": { "type": "object", "required": ["label", "next", "reasons"],
+              "properties": {
+                "label": { "$ref": "mission.schema.json#/$defs/bi" },
+                "effects": { "type": "object", "additionalProperties": { "type": "number" } },
+                "delayed": { "type": "object", "properties": { "after_nodes": { "type": "integer", "minimum": 1, "maximum": 3 }, "effects": { "type": "object" }, "reveal": { "$ref": "mission.schema.json#/$defs/bi" } } },
+                "next": { "type": "string" },
+                "principle": { "type": "string" },
+                "reasons": { "type": "array", "minItems": 2, "maxItems": 3, "description": "choose_with_reason options; at most one strong per choice; every node must have at least one choice that has a strong reason (a risky choice may have only weak reasons)",
+                  "items": { "type": "object", "required": ["text", "quality"], "properties": { "text": { "$ref": "mission.schema.json#/$defs/bi" }, "quality": { "enum": ["strong", "weak", "irrelevant"] } } } }
+              } }
+          }
+        }
+      }
+    },
+    "endings": { "type": "object", "additionalProperties": { "type": "object", "required": ["summary", "lesson"], "properties": { "summary": { "$ref": "mission.schema.json#/$defs/bi" }, "lesson": { "$ref": "mission.schema.json#/$defs/bi" } } } },
+    "debrief": { "type": "object", "required": ["principles", "correct_principle"], "properties": { "principles": { "type": "array", "minItems": 3, "maxItems": 3 }, "correct_principle": { "type": "integer", "minimum": 0, "maximum": 2 }, "rethink_prompt": { "$ref": "mission.schema.json#/$defs/bi" } } },
+    "safety": { "type": "object", "required": ["moral_domain", "intensity", "culture_reviewed"], "properties": { "moral_domain": { "enum": ["moral", "social_convention", "personal", "financial", "safety"] }, "intensity": { "type": "integer", "minimum": 1, "maximum": 4 }, "culture_reviewed": { "type": "boolean" }, "ends_with_trusted_adult": { "type": "boolean" } } }
+  }
+}

@@ -1,0 +1,169 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "usam/voice_line.schema.json",
+ "title": "Voice line (pre-rendered audio asset)",
+ "type": "object",
+ "required": [
+  "id",
+  "character_id",
+  "lang",
+  "text",
+  "text_hash",
+  "source_ref",
+  "audio",
+  "qa",
+  "license"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^vl\\.[a-z]+\\.[a-z0-9._-]+$"
+  },
+  "character_id": {
+   "type": "string"
+  },
+  "lang": {
+   "enum": [
+    "ar-EG",
+    "ar",
+    "en"
+   ]
+  },
+  "band": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "all"
+   ]
+  },
+  "emotion": {
+   "type": "string"
+  },
+  "text": {
+   "type": "string",
+   "maxLength": 400
+  },
+  "normalized_text": {
+   "type": "string"
+  },
+  "text_hash": {
+   "type": "string"
+  },
+  "source_ref": {
+   "type": "string",
+   "description": "mission/situation/sim/bank id the line belongs to"
+  },
+  "audio": {
+   "type": "object",
+   "required": [
+    "url",
+    "codec",
+    "duration_ms"
+   ],
+   "properties": {
+    "url": {
+     "type": "string"
+    },
+    "codec": {
+     "enum": [
+      "opus",
+      "mp3"
+     ]
+    },
+    "duration_ms": {
+     "type": "integer",
+     "minimum": 200,
+     "maximum": 30000
+    },
+    "word_timings": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "w",
+       "s",
+       "e"
+      ],
+      "properties": {
+       "w": {
+        "type": "string"
+       },
+       "s": {
+        "type": "integer"
+       },
+       "e": {
+        "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "qa": {
+   "type": "object",
+   "required": [
+    "cer",
+    "lufs",
+    "true_peak",
+    "speaker_similarity",
+    "passed",
+    "checker_version"
+   ],
+   "properties": {
+    "cer": {
+     "type": "number",
+     "maximum": 0.12
+    },
+    "lufs": {
+     "type": "number"
+    },
+    "true_peak": {
+     "type": "number",
+     "maximum": -1
+    },
+    "speaker_similarity": {
+     "type": "number",
+     "minimum": 0.75
+    },
+    "passed": {
+     "const": true
+    },
+    "checker_version": {
+     "type": "string"
+    }
+   }
+  },
+  "license": {
+   "type": "object",
+   "required": [
+    "model",
+    "model_version",
+    "model_license",
+    "rendered_at"
+   ],
+   "properties": {
+    "model": {
+     "type": "string"
+    },
+    "model_version": {
+     "type": "string"
+    },
+    "model_license": {
+     "enum": [
+      "MIT",
+      "Apache-2.0",
+      "BSD",
+      "CC0",
+      "commercial-contract"
+     ]
+    },
+    "rendered_at": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

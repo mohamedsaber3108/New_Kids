@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/batch_manifest.schema.json",
+  "title": "Batch manifest (quality certificate of one production batch)",
+  "type": "object",
+  "required": ["batch_id", "type", "target", "state", "versions", "layers", "acceptance", "cost"],
+  "properties": {
+    "batch_id": { "type": "string" },
+    "type": { "enum": ["level", "generator", "grand_quest"] },
+    "target": { "type": "string", "description": "level id, generator id or quest id" },
+    "state": { "enum": ["ordered", "drafting", "gated", "judged", "simulated", "redteamed", "batch_checked", "sampling", "rework", "rejected", "canary", "published"] },
+    "versions": { "type": "object", "required": ["spec", "writer_model", "judge_models", "prompts"],
+      "properties": { "spec": { "type": "string" }, "writer_model": { "type": "string" }, "judge_models": { "type": "array", "minItems": 3, "items": { "type": "string" } }, "redteam_model": { "type": "string" }, "safety_classifier": { "type": "string" }, "prompts": { "type": "object" } } },
+    "items": { "type": "array", "items": { "type": "object", "required": ["item_id", "status"],
+      "properties": { "item_id": { "type": "string" }, "status": { "enum": ["passed", "failed", "escalated", "withdrawn"] }, "failed_layer": { "enum": ["L1", "L2", "L3", "L4", "L5", "L6", "L7"] }, "reasons": { "type": "array", "items": { "type": "string" } }, "rework_count": { "type": "integer", "maximum": 2 }, "quality_record_ref": { "type": "string" } } } },
+    "layers": { "type": "object", "properties": {
+      "L1": { "type": "object", "properties": { "passed": { "type": "integer" }, "failed": { "type": "integer" }, "top_rules": { "type": "array" } } },
+      "L2": { "type": "object", "properties": { "rubric_median_by_criterion": { "type": "array", "minItems": 12, "maxItems": 12 }, "disagreements": { "type": "integer" }, "vetoes": { "type": "integer" } } },
+      "L3": { "type": "object", "properties": { "ability_success_corr_median": { "type": "number" }, "ambiguity_flags": { "type": "integer" }, "guessable_flags": { "type": "integer" } } },
+      "L4": { "type": "object", "properties": { "safety_flags": { "type": "integer" }, "culture_flags": { "type": "integer" }, "human_reviewed": { "type": "integer" } } },
+      "L5": { "type": "object", "properties": { "coverage_ok": { "type": "boolean" }, "max_activity_share": { "type": "number" }, "difficulty_monotonic": { "type": "boolean" } } },
+      "L6": { "type": "object", "properties": { "regime": { "enum": ["normal", "tightened", "reduced"] }, "sample_size": { "type": "integer" }, "defects": { "type": "integer" }, "accept_limit": { "type": "integer" }, "reviewer": { "type": "string" } } },
+      "L7": { "type": "object", "properties": { "canary_share": { "type": "number" }, "items_within_thresholds_pct": { "type": "number" }, "withdrawn": { "type": "integer" } } }
+    } },
+    "acceptance": { "type": "object", "required": ["accepted"], "properties": { "accepted": { "type": "boolean" }, "first_pass_rate": { "type": "number" }, "notes": { "type": "string" } } },
+    "cost": { "type": "object", "properties": { "cap_usd": { "type": "number", "exclusiveMinimum": 0 }, "spent_usd": { "type": "number" }, "calls": { "type": "integer" } } }
+  }
+}

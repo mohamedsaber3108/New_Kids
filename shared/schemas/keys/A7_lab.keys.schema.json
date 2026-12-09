@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/keys/A7_lab",
+  "title": "Server-only answer key for archetype A7_lab. NEVER sent to the browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "success_rule"
+  ],
+  "properties": {
+    "success_rule": {
+      "type": "string",
+      "description": "deterministic predicate id from the sim registry"
+    },
+    "observables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

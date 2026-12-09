@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/keys/A1_pick",
+  "title": "Server-only answer key for archetype A1_pick. NEVER sent to the browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "correct_ids",
+    "distractor_misconceptions"
+  ],
+  "properties": {
+    "correct_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "correct_why_id": {
+      "type": "string"
+    },
+    "distractor_misconceptions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^mc\\."
+      }
+    }
+  }
+}
