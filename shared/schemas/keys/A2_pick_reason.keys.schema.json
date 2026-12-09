@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/keys/A2_pick_reason",
+  "title": "Server-only answer key for archetype A2_pick_reason. NEVER sent to the browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "correct_id",
+    "reason_quality"
+  ],
+  "properties": {
+    "correct_id": {
+      "type": "string"
+    },
+    "reason_quality": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "strong",
+          "weak",
+          "wrong"
+        ]
+      }
+    }
+  }
+}

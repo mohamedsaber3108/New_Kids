@@ -1,0 +1,118 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "template_id": "tpl.venture_sim.learn",
+  "activity_type": "venture_sim",
+  "archetype": "A8_scene",
+  "slot": "learn",
+  "payload_schema": "04_MISSION_ENGINE/schemas/payload/venture_sim.schema.json",
+  "keys_schema": "04_MISSION_ENGINE/schemas/keys/A8_scene.keys.schema.json",
+  "step_skeleton": [
+    {
+      "n": 1,
+      "step": "hook",
+      "activity": null,
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say"
+      ]
+    },
+    {
+      "n": 2,
+      "step": "explore",
+      "activity": "venture_sim",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 3,
+      "step": "try",
+      "activity": "venture_sim",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 4,
+      "step": "explain_why",
+      "activity": null,
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 5,
+      "step": "reflect",
+      "activity": "reflect",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt"
+      ]
+    }
+  ],
+  "model_fills_only": "text leaves inside the skeleton; the model never adds/removes steps, options, fields or ids",
+  "misconceptions": "distractors must map to a misconception id from the skill misconception list (P-46 seeds mc.<skill>.<n>)",
+  "banned": [
+    "answer revealed in prompt/hints/say",
+    "option length tell (correct option longest)",
+    "all/none of the above",
+    "negative stems at bands A/B",
+    "names outside names.json",
+    "Arabic-Indic digits"
+  ],
+  "gold_refs": "09_DATA/gold/venture_sim.learn.*.json (2 per band pair, frozen by hash; selected deterministically)"
+}

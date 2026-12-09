@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/mission.schema.json",
+  "title": "USAM Kids mission (authored or generated)",
+  "type": "object",
+  "required": ["id", "version", "domain", "level", "band", "kind", "skill_ids", "objective", "title", "steps", "provenance", "review"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^(ai|code|eng|ent|ct|math|life|quest)\\.L\\d{2}\\.[a-z0-9-]+$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "domain": { "enum": ["ai", "code", "eng", "ent", "ct", "math", "life", "quest"] },
+    "level": { "type": "integer", "minimum": 1, "maximum": 24 },
+    "band": { "enum": ["A", "B", "C", "D"] },
+    "kind": { "enum": ["learn", "practice", "apply", "challenge", "project", "situation", "grand_quest"] },
+    "skill_ids": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z]+\\.L\\d{2}\\.s[1-3]$" } },
+    "objective": { "$ref": "#/$defs/bi" },
+    "title": { "$ref": "#/$defs/bi" },
+    "companion": { "type": "string", "description": "companion id from app/src/data.js" },
+    "teaching_mode": { "enum": ["worked_example", "productive_failure", "guided_explore", "practice", "interleaved", "project"], "description": "default; engine E30 may override" },
+    "estimated_minutes": { "type": "number", "minimum": 2, "maximum": 40 },
+    "steps": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["step", "activity"],
+        "additionalProperties": false,
+        "properties": {
+          "step": { "enum": ["hook", "predict", "explore", "try", "apply", "explain_why", "make_submit", "reflect"] },
+          "say": { "$ref": "#/$defs/bi", "description": "companion line; word limit per band enforced by validator" },
+          "activity": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "type": "string", "description": "one id from 02_activity_catalog.md" },
+              "prompt": { "$ref": "#/$defs/bi" },
+              "payload": { "type": "object", "description": "type-specific public data sent to the browser. MUST validate against payload/<activity.type>.schema.json (amendment B4); the validator enforces it." },
+              "keys": { "type": "object", "description": "server-only, never sent to the browser; MUST validate against keys/<archetype>.keys.schema.json (B4). Stored apart from the public item." },
+              "answer_key_ref": { "type": "string", "description": "server-only key id; NEVER inline answers in client payload" },
+              "generator": { "type": "object", "properties": { "id": { "type": "string" }, "params": { "type": "object" } } },
+              "hints": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/bi" } },
+              "a11y": { "type": "object", "description": "alt text, keyboard alternative, transcript" },
+              "evidence_weight": { "enum": ["strong", "medium", "none"] }
+            }
+          }
+        }
+      }
+    },
+    "rewards": { "type": "object", "properties": { "collectible": { "type": "string" }, "reason": { "$ref": "#/$defs/bi" } }, "description": "reward must name the skill evidence that earned it" },
+    "provenance": {
+      "type": "object", "required": ["source", "license"],
+      "properties": {
+        "source": { "enum": ["authored", "ai_drafted", "generated", "imported"] },
+        "license": { "type": "string" },
+        "attribution": { "type": "string" },
+        "generator_seed": { "type": "string" },
+        "drafted_by_model": { "type": "string" }
+      }
+    },
+    "review": {
+      "type": "object", "required": ["status"],
+      "properties": {
+        "status": { "enum": ["draft", "auto_validated", "council_passed", "frozen", "canary", "published", "pending", "rejected", "retired"] },
+        "gates_passed": { "type": "array", "items": { "type": "string" }, "description": "check ids (yes/no/not_applicable model, amendment B9)" },
+        "content_hash": { "type": "string" },
+        "provider_tuple": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "bi": { "type": "object", "required": ["ar", "en"], "properties": { "ar": { "type": "string", "minLength": 1 }, "en": { "type": "string", "minLength": 1 } }, "additionalProperties": false }
+  }
+}
