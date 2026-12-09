@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/keys/A4_assemble",
+  "title": "Server-only answer key for archetype A4_assemble. NEVER sent to the browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "solution"
+  ],
+  "properties": {
+    "solution": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accepted_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "distractor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

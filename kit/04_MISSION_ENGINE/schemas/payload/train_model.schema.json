@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/train_model",
+  "title": "Public payload for activity type train_model (archetype A7_lab)",
+  "x-archetype": "A7_lab",
+  "x-keys-schema": "../keys/A7_lab.keys.schema.json",
+  "x-bands": "ABCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "controls",
+    "goal"
+  ],
+  "properties": {
+    "type": {
+      "const": "train_model"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "dataset_ref": {
+      "type": "string"
+    },
+    "sim_ref": {
+      "type": "string"
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/$defs/bi"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "goal": {
+      "$ref": "#/$defs/bi"
+    },
+    "seed": {
+      "type": "integer"
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

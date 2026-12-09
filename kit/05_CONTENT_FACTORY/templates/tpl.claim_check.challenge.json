@@ -1,0 +1,97 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "template_id": "tpl.claim_check.challenge",
+  "activity_type": "claim_check",
+  "archetype": "A2_pick_reason",
+  "slot": "challenge",
+  "payload_schema": "04_MISSION_ENGINE/schemas/payload/claim_check.schema.json",
+  "keys_schema": "04_MISSION_ENGINE/schemas/keys/A2_pick_reason.keys.schema.json",
+  "step_skeleton": [
+    {
+      "n": 1,
+      "step": "hook",
+      "activity": null,
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say"
+      ]
+    },
+    {
+      "n": 2,
+      "step": "apply",
+      "activity": "claim_check",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 3,
+      "step": "explain_why",
+      "activity": null,
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt",
+        "payload text leaves",
+        "keys",
+        "hints[]",
+        "feedback{correct,near_miss,try_again}"
+      ]
+    },
+    {
+      "n": 4,
+      "step": "reflect",
+      "activity": "reflect",
+      "code_fixed": [
+        "step order",
+        "activity type",
+        "option count = spec.constraints.max_choices clamp",
+        "ids",
+        "hint ladder length",
+        "word caps"
+      ],
+      "model_fills": [
+        "say",
+        "prompt"
+      ]
+    }
+  ],
+  "model_fills_only": "text leaves inside the skeleton; the model never adds/removes steps, options, fields or ids",
+  "misconceptions": "distractors must map to a misconception id from the skill misconception list (P-46 seeds mc.<skill>.<n>)",
+  "banned": [
+    "answer revealed in prompt/hints/say",
+    "option length tell (correct option longest)",
+    "all/none of the above",
+    "negative stems at bands A/B",
+    "names outside names.json",
+    "Arabic-Indic digits"
+  ],
+  "gold_refs": "09_DATA/gold/claim_check.challenge.*.json (2 per band pair, frozen by hash; selected deterministically)"
+}

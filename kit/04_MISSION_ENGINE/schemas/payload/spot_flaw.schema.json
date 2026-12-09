@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/spot_flaw",
+  "title": "Public payload for activity type spot_flaw (archetype A2_pick_reason)",
+  "x-archetype": "A2_pick_reason",
+  "x-keys-schema": "../keys/A2_pick_reason.keys.schema.json",
+  "x-bands": "BCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "options",
+    "reasons"
+  ],
+  "properties": {
+    "type": {
+      "const": "spot_flaw"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^o[0-9]{1,2}$"
+          },
+          "text": {
+            "$ref": "#/$defs/bi"
+          },
+          "media_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^o[0-9]{1,2}$"
+          },
+          "text": {
+            "$ref": "#/$defs/bi"
+          },
+          "media_ref": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

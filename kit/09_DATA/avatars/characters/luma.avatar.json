@@ -1,0 +1,278 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "luma",
+  "names": {
+    "ar": "لوما",
+    "en": "Luma"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مرشدة الإنجليزية",
+      "roleEn": "English coach",
+      "emoji": "L",
+      "color": "#8ddfd2",
+      "tone": "patient"
+    },
+    "character_file": "09_DATA/characters/luma.json",
+    "archetype": "coach",
+    "role_per_band": {
+      "A": "host",
+      "B": "host",
+      "C": "host",
+      "D": "host"
+    },
+    "voice_timbre": "female-adult-warm",
+    "signature_quirk_nonverbal": "mimes words with hands"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "female",
+      "build": "average, upright posture, expressive hands (mimes words)",
+      "height_m": 1.64,
+      "fit": "f",
+      "head_to_height_ratio": "1:6.5"
+    },
+    "face": "heart-shaped face, bright almond eyes, clear expressive brows, gentle wide mouth that articulates well (good for English lip-reading), light freckles across the nose",
+    "skin_tone_id": "ST2",
+    "eye_color": "#3B2A1E",
+    "default_hair": {
+      "style": "f_high_ponytail",
+      "color": "HC3"
+    },
+    "default_headwear": "none",
+    "signature_outfit": "signature_luma: aqua long cardigan over a white long-sleeve top, navy wide trousers, white sneakers; small speech-bubble badge",
+    "palette": {
+      "primary": "#8DDFD2",
+      "secondary": "#578A82",
+      "light": "#DDF5F2",
+      "accent": "#2E9C8E",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "word_cards",
+      "ar": "بطاقات كلمات",
+      "en": "Word flash cards",
+      "attach_bone": "SignatureProp",
+      "description": "small stack of colourful word cards held with a clip",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/word_cards.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "ponytail + long cardigan + word cards"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "f_long_braid",
+      "f_low_bun",
+      "f_shoulder_wavy",
+      "f_high_ponytail",
+      "f_curly_puff",
+      "f_side_braid"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "long_tunic_trousers",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak",
+      "headband"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*",
+    "headwear": [
+      "none",
+      "hijab_wrap",
+      "hijab_sport",
+      "hijab_shayla"
+    ],
+    "headwear_color": [
+      "signature_primary",
+      "signature_secondary",
+      "cream",
+      "navy",
+      "olive",
+      "dusty_rose",
+      "charcoal"
+    ]
+  },
+  "default_customization": {
+    "characterId": "luma",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "f_high_ponytail",
+      "hair_color": "HC3",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "none",
+      "background": "bg_world",
+      "headwear": "none",
+      "headwear_color": "signature_primary"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Luma (لوما), English coach. Fictional Egyptian girl, age impression 17 (never younger-looking than 12, never adult), build: average, upright posture, expressive hands (mimes words); height 1.64 m. Face: heart-shaped face, bright almond eyes, clear expressive brows, gentle wide mouth that articulates well (good for English lip-reading), light freckles across the nose. Skin tone ST2 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #3B2A1E. Signature outfit: signature_luma: aqua long cardigan over a white long-sleeve top, navy wide trousers, white sneakers; small speech-bubble badge. Signature item: Word flash cards - small stack of colourful word cards held with a clip. Silhouette key: ponytail + long cardigan + word cards. Palette: primary #8DDFD2, secondary #578A82, accent #2E9C8E. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "patient, playful, clear; patient tone",
+    "wink": {
+      "side": "Right",
+      "multiplier": 0.8,
+      "style": "playful right wink while pointing at a word card"
+    },
+    "celebrate": {
+      "style": "fans the word cards out like a winning hand and does a tiny shoulder dance",
+      "clip": "SIG_luma_celebrate"
+    },
+    "think": "taps a card on her chin, eyes up",
+    "encourage": "mimes the word with both hands, exaggerated clear mouth shape",
+    "calm": "holds cards to chest, slow nod",
+    "surprised": "cards up to cheeks, eyebrows high, open smile",
+    "signature_quirk": {
+      "style": "mimes words with hands",
+      "clip": "SIG_luma_quirk"
+    },
+    "idle_flavour": "shuffles word cards, mouths a word silently",
+    "emotion_bias": {
+      "happy": 0.9,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 1.1,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 0.85,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "luma_n1",
+      "ar": "مس لوما",
+      "en": "Miss Luma"
+    },
+    {
+      "id": "luma_n2",
+      "ar": "لولو",
+      "en": "Lulu"
+    },
+    {
+      "id": "luma_n3",
+      "ar": "كوتش لوما",
+      "en": "Coach Luma"
+    },
+    {
+      "id": "luma_n4",
+      "ar": "لوما الكلمات",
+      "en": "Word Luma"
+    },
+    {
+      "id": "luma_n5",
+      "ar": "صديقتي لوما",
+      "en": "Luma my coach"
+    },
+    {
+      "id": "luma_n6",
+      "ar": "لومي",
+      "en": "Lumi"
+    }
+  ],
+  "roles_on_screens": [
+    "English world host",
+    "pronunciation practice (lip-sync visible close-up, LOD0 preferred)",
+    "English conversation role-play",
+    "vocabulary cards"
+  ],
+  "bands_visible": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

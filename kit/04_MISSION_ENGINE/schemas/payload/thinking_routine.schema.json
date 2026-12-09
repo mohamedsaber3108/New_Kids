@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/thinking_routine",
+  "title": "Public payload for activity type thinking_routine (archetype A10_submit_reflect)",
+  "x-archetype": "A10_submit_reflect",
+  "x-keys-schema": "../keys/A10_submit_reflect.keys.schema.json",
+  "x-bands": "ABCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "mode"
+  ],
+  "properties": {
+    "type": {
+      "const": "thinking_routine"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "mode": {
+      "enum": [
+        "upload",
+        "project",
+        "record",
+        "read_aloud",
+        "reflect_faces",
+        "reflect_text",
+        "routine",
+        "family"
+      ]
+    },
+    "prompts": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/bi"
+      }
+    },
+    "rubric_ref": {
+      "type": "string"
+    },
+    "passage": {
+      "$ref": "#/$defs/bi"
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

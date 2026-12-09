@@ -1,0 +1,47 @@
+# Tasks — Learning engines
+
+- [ ] T006 P-04 — إتقان على مستوى المهارة (BKT + قواعد حتمية)
+  - [ ] plan → docs/execution/plans/T006.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T006.md + PR
+- [ ] T007 P-57 — التقييم المبني على الأدلة (ECD) والقياس الخفي
+  - [ ] plan → docs/execution/plans/T007.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T007.md + PR
+- [ ] T008 P-05 — المراجعة المتباعدة FSRS
+  - [ ] plan → docs/execution/plans/T008.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T008.md + PR
+- [ ] T009 P-06 — التوصية v2 "الخطوة التالية الأفضل"
+  - [ ] plan → docs/execution/plans/T009.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T009.md + PR
+- [ ] T010 P-07 — سجل أنواع الأنشطة ومكافحة التلاعب
+  - [ ] plan → docs/execution/plans/T010.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T010.md + PR
+- [ ] T011 P-41 — الصعوبة التكيفية (Elo) وتحليل البنود
+  - [ ] plan → docs/execution/plans/T011.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T011.md + PR
+- [ ] T012 P-42 — منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات)
+  - [ ] plan → docs/execution/plans/T012.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T012.md + PR
+- [ ] T013 P-33 — خريطة المستويات والتقدم والتسكين لكل محور
+  - [ ] plan → docs/execution/plans/T013.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T013.md + PR
+- [ ] T014 P-34 — سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات)
+  - [ ] plan → docs/execution/plans/T014.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-backend-architect, academic-psychologist, testing-reality-checker
+  - [ ] finalize: evidence/T014.md + PR

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/geometry_construct",
+  "title": "Public payload for activity type geometry_construct (archetype A5_manipulate)",
+  "x-archetype": "A5_manipulate",
+  "x-keys-schema": "../keys/A5_manipulate.keys.schema.json",
+  "x-bands": "BCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "tool"
+  ],
+  "properties": {
+    "type": {
+      "const": "geometry_construct"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "base_ten",
+            "fraction_bars",
+            "number_line",
+            "bar_model",
+            "area_model",
+            "estimate_slider",
+            "graph",
+            "geometry"
+          ]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number"
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

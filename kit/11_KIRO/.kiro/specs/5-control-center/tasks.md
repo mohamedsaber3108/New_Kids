@@ -1,0 +1,32 @@
+# Tasks — Control center sections
+
+- [ ] T035 P-64 — مركز التحكم (2): المستخدمون، والدعوات، والإيميلات والقوالب (E35)
+  - [ ] plan → docs/execution/plans/T035.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers design-ux-architect, engineering-payments-billing-engineer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T035.md + PR
+- [ ] T036 P-65 — مركز التحكم (3): الباقات، والأسعار، والكوبونات، والدخول، وإعداد الدفع (E35)
+  - [ ] plan → docs/execution/plans/T036.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers design-ux-architect, engineering-payments-billing-engineer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T036.md + PR
+- [ ] T037 P-66 — مركز التحكم (4): استوديو التوليد (AI ويدوي ومختلط)، وسجل المولّدات، والعناصر، والصوت (E35)
+  - [ ] plan → docs/execution/plans/T037.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers design-ux-architect, engineering-payments-billing-engineer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T037.md + PR
+- [ ] T038 P-23 — بنّاء المهمات والتوليد بمساعدة AI
+  - [ ] plan → docs/execution/plans/T038.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers design-ux-architect, engineering-payments-billing-engineer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T038.md + PR
+- [ ] T039 P-24 — التحليلات بثلاث طبقات + تكلفة الـ AI
+  - [ ] plan → docs/execution/plans/T039.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers design-ux-architect, engineering-payments-billing-engineer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T039.md + PR
+- [ ] T040 P-25 — أعلام الميزات حسب الفئة والتجارب
+  - [ ] plan → docs/execution/plans/T040.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers design-ux-architect, engineering-payments-billing-engineer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T040.md + PR

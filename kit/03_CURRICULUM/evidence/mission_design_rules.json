@@ -1,0 +1,1729 @@
+{
+  "version": "mission_design_rules@1.0 (2026-12-09)",
+  "companion_doc": "03_CURRICULUM/evidence/learning_science_basis.md",
+  "bands": {
+    "A": "7-8",
+    "B": "9-10",
+    "C": "11-12",
+    "D": "13-15"
+  },
+  "param_basis_legend": {
+    "evidence": "number taken from cited research",
+    "design_default": "engineering choice within evidence limits; tune via E23/E24"
+  },
+  "evidence_grade_legend": {
+    "A": "multiple concordant meta-analyses/large RCTs",
+    "B": "one meta-analysis or several consistent studies",
+    "C": "few/observational/lab-only",
+    "D": "framework/consensus/policy"
+  },
+  "rules": [
+    {
+      "id": "MDR-01",
+      "principle": "retrieval practice",
+      "rule": "Every session opens with retrieval of due items before new content; retrieval items never cost stars/progress; >=25% of a level's scored items are retrieval of earlier content.",
+      "params": {
+        "A": {
+          "opening_items": 2,
+          "min_retrieval_share": 0.25
+        },
+        "B": {
+          "opening_items": 3,
+          "min_retrieval_share": 0.25
+        },
+        "C": {
+          "opening_items": 3,
+          "min_retrieval_share": 0.25
+        },
+        "D": {
+          "opening_items": 4,
+          "min_retrieval_share": 0.25
+        }
+      },
+      "param_basis": "design_default (direction: evidence)",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E06",
+        "E05",
+        "E10"
+      ],
+      "source_ids": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "id": "MDR-02",
+      "principle": "retrieval format",
+      "rule": "Once a skill is 'learned', its retrieval items shift from recognition to production; every retrieval item gets feedback.",
+      "params": {
+        "A": {
+          "min_production_share": 0.0
+        },
+        "B": {
+          "min_production_share": 0.33
+        },
+        "C": {
+          "min_production_share": 0.5
+        },
+        "D": {
+          "min_production_share": 0.6
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E11",
+        "E14",
+        "E15"
+      ],
+      "source_ids": [
+        "S02",
+        "S05"
+      ]
+    },
+    {
+      "id": "MDR-03",
+      "principle": "spacing",
+      "rule": "No mastery from a single session; first review >=1 day after learning; FSRS desired retention 0.90 with band interval caps.",
+      "params": {
+        "A": {
+          "first_review_min_days": 1,
+          "desired_retention": 0.9,
+          "max_interval_days": 30,
+          "mastery_min_sessions": 2,
+          "mastery_min_gap_hours": 24
+        },
+        "B": {
+          "first_review_min_days": 1,
+          "desired_retention": 0.9,
+          "max_interval_days": 45,
+          "mastery_min_sessions": 2,
+          "mastery_min_gap_hours": 24
+        },
+        "C": {
+          "first_review_min_days": 1,
+          "desired_retention": 0.9,
+          "max_interval_days": 60,
+          "mastery_min_sessions": 2,
+          "mastery_min_gap_hours": 24
+        },
+        "D": {
+          "first_review_min_days": 1,
+          "desired_retention": 0.9,
+          "max_interval_days": 90,
+          "mastery_min_sessions": 2,
+          "mastery_min_gap_hours": 24
+        }
+      },
+      "param_basis": "design_default (gap>=1d and multi-session: evidence)",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E05",
+        "E04"
+      ],
+      "source_ids": [
+        "S06",
+        "S07",
+        "S08",
+        "S120"
+      ]
+    },
+    {
+      "id": "MDR-03b",
+      "principle": "spacing across levels",
+      "rule": "Concepts flagged revisit:true reappear inside later levels' missions >=3 times spread over >=8 weeks.",
+      "params": {
+        "A": {
+          "min_revisits": 3,
+          "min_span_weeks": 8
+        },
+        "B": {
+          "min_revisits": 3,
+          "min_span_weeks": 8
+        },
+        "C": {
+          "min_revisits": 3,
+          "min_span_weeks": 8
+        },
+        "D": {
+          "min_revisits": 3,
+          "min_span_weeks": 8
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E05",
+        "E06"
+      ],
+      "source_ids": [
+        "S06",
+        "S07",
+        "S84"
+      ]
+    },
+    {
+      "id": "MDR-04",
+      "principle": "interleaving",
+      "rule": "Interleave only after >=2 related skills are 'learned'; never in Learn steps or for vocabulary/reading; mixed sets draw >=3 skills with <=2 consecutive same-skill items.",
+      "params": {
+        "A": {
+          "interleaved_review_share": 0.3,
+          "min_skills_in_set": 3,
+          "max_consecutive_same_skill": 2
+        },
+        "B": {
+          "interleaved_review_share": 0.5,
+          "min_skills_in_set": 3,
+          "max_consecutive_same_skill": 2
+        },
+        "C": {
+          "interleaved_review_share": 0.6,
+          "min_skills_in_set": 3,
+          "max_consecutive_same_skill": 2
+        },
+        "D": {
+          "interleaved_review_share": 0.6,
+          "min_skills_in_set": 3,
+          "max_consecutive_same_skill": 2
+        }
+      },
+      "param_basis": "design_default (eligibility conditions: evidence)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E30",
+        "E06",
+        "E14"
+      ],
+      "source_ids": [
+        "S09",
+        "S10"
+      ]
+    },
+    {
+      "id": "MDR-05",
+      "principle": "worked examples + backward fading",
+      "rule": "New procedural skills start with example-problem pairs, then backward fading (last step blanked first); Learn uses only correct examples.",
+      "params": {
+        "A": {
+          "fade_stages": [
+            "full",
+            "full",
+            "fade-1",
+            "fade-2",
+            "solo"
+          ]
+        },
+        "B": {
+          "fade_stages": [
+            "full",
+            "fade-1",
+            "fade-2",
+            "solo"
+          ]
+        },
+        "C": {
+          "fade_stages": [
+            "full",
+            "fade-1",
+            "solo"
+          ]
+        },
+        "D": {
+          "fade_stages": [
+            "full_skippable",
+            "solo"
+          ]
+        }
+      },
+      "param_basis": "design_default (fading/pairing: evidence)",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E30",
+        "E10",
+        "E14"
+      ],
+      "source_ids": [
+        "S12",
+        "S13",
+        "S15"
+      ]
+    },
+    {
+      "id": "MDR-05b",
+      "principle": "expertise reversal",
+      "rule": "Skip worked-example stages when BKT p(L)>=0.60 or the first 2 items are correct first-try without hints.",
+      "params": {
+        "A": {
+          "skip_if_pL_gte": 0.6,
+          "or_first_try_correct": 2
+        },
+        "B": {
+          "skip_if_pL_gte": 0.6,
+          "or_first_try_correct": 2
+        },
+        "C": {
+          "skip_if_pL_gte": 0.6,
+          "or_first_try_correct": 2
+        },
+        "D": {
+          "skip_if_pL_gte": 0.6,
+          "or_first_try_correct": 2
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E04",
+        "E30"
+      ],
+      "source_ids": [
+        "S14"
+      ]
+    },
+    {
+      "id": "MDR-06",
+      "principle": "productive failure",
+      "rule": "Allowed only in C/D for skills tagged pf_ok (conceptual); max 2 attempts then consolidation comparing learner attempts with canonical solution.",
+      "params": {
+        "A": {
+          "allowed": false
+        },
+        "B": {
+          "allowed": false
+        },
+        "C": {
+          "allowed": true,
+          "max_attempts": 2
+        },
+        "D": {
+          "allowed": true,
+          "max_attempts": 2
+        }
+      },
+      "param_basis": "design_default (band restriction reflects evidence base age)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E30"
+      ],
+      "source_ids": [
+        "S118"
+      ]
+    },
+    {
+      "id": "MDR-07",
+      "principle": "cognitive load",
+      "rule": "Cap new interacting elements per step; one new concept per step; visible interactive targets <= max_choices + 2.",
+      "params": {
+        "A": {
+          "max_new_elements": 2,
+          "max_choices": 3,
+          "max_interactive_targets": 5
+        },
+        "B": {
+          "max_new_elements": 3,
+          "max_choices": 4,
+          "max_interactive_targets": 6
+        },
+        "C": {
+          "max_new_elements": 4,
+          "max_choices": 5,
+          "max_interactive_targets": 7
+        },
+        "D": {
+          "max_new_elements": 4,
+          "max_choices": 6,
+          "max_interactive_targets": 8
+        }
+      },
+      "param_basis": "design_default inside evidence limits (corrects blueprint D 5-7)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E15",
+        "E01"
+      ],
+      "source_ids": [
+        "S11",
+        "S12",
+        "S16",
+        "S17",
+        "S18",
+        "S112"
+      ]
+    },
+    {
+      "id": "MDR-07b",
+      "principle": "split attention / coherence",
+      "rule": "Labels adjacent to referents; no cross-screen information needed within a step; decorative animation off during explanation.",
+      "params": {
+        "A": {},
+        "B": {},
+        "C": {},
+        "D": {}
+      },
+      "param_basis": "evidence",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E15",
+        "E01"
+      ],
+      "source_ids": [
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "MDR-08",
+      "principle": "segmenting",
+      "rule": "Learner-paced explanations (no auto-advance in A/B); caps on narrated segment and continuous video length.",
+      "params": {
+        "A": {
+          "max_segment_sec": 45,
+          "max_video_sec": 180,
+          "auto_advance": false
+        },
+        "B": {
+          "max_segment_sec": 60,
+          "max_video_sec": 180,
+          "auto_advance": false
+        },
+        "C": {
+          "max_segment_sec": 90,
+          "max_video_sec": 360,
+          "auto_advance": true
+        },
+        "D": {
+          "max_segment_sec": 120,
+          "max_video_sec": 360,
+          "auto_advance": true
+        }
+      },
+      "param_basis": "design_default (segmenting: evidence)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E10",
+        "E33",
+        "E15"
+      ],
+      "source_ids": [
+        "S19",
+        "S20",
+        "S21"
+      ]
+    },
+    {
+      "id": "MDR-09",
+      "principle": "multimedia (coherence, redundancy, signalling, personalisation, voice)",
+      "rule": "During narration show label-length text only; no music under narration; highlight referent; conversational second person; natural voice. Exceptions: reading-practice shows full text with synced highlight; English L2 video shows English captions.",
+      "params": {
+        "A": {
+          "max_label_words": 3
+        },
+        "B": {
+          "max_label_words": 5
+        },
+        "C": {
+          "max_label_words": 7
+        },
+        "D": {
+          "max_label_words": 7
+        }
+      },
+      "param_basis": "design_default (principles: evidence)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E01",
+        "E26",
+        "E33",
+        "E15"
+      ],
+      "source_ids": [
+        "S19",
+        "S20"
+      ]
+    },
+    {
+      "id": "MDR-09b",
+      "principle": "pre-training",
+      "rule": "Before a complex simulation give a 'meet the parts' step naming components.",
+      "params": {
+        "A": {
+          "max_sec": 30
+        },
+        "B": {
+          "max_sec": 30
+        },
+        "C": {
+          "max_sec": 30
+        },
+        "D": {
+          "max_sec": 30
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E10",
+        "E33"
+      ],
+      "source_ids": [
+        "S19"
+      ]
+    },
+    {
+      "id": "MDR-10",
+      "principle": "small steps + checks for understanding",
+      "rule": "After every 1-2 presentation/modelling steps insert a scored check item.",
+      "params": {
+        "A": {
+          "max_steps_between_checks": 2
+        },
+        "B": {
+          "max_steps_between_checks": 2
+        },
+        "C": {
+          "max_steps_between_checks": 2
+        },
+        "D": {
+          "max_steps_between_checks": 2
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E10",
+        "E15"
+      ],
+      "source_ids": [
+        "S22"
+      ]
+    },
+    {
+      "id": "MDR-11",
+      "principle": "target success rate",
+      "rule": "E07 selects items for predicted first-attempt success; challenge band lower; insert re-teach if rolling success (last 10) < 0.60.",
+      "params": {
+        "A": {
+          "practice_target_p": 0.8,
+          "challenge_target_p": [
+            0.6,
+            0.7
+          ],
+          "reteach_if_rolling_lt": 0.6
+        },
+        "B": {
+          "practice_target_p": 0.8,
+          "challenge_target_p": [
+            0.6,
+            0.7
+          ],
+          "reteach_if_rolling_lt": 0.6
+        },
+        "C": {
+          "practice_target_p": 0.75,
+          "challenge_target_p": [
+            0.6,
+            0.7
+          ],
+          "reteach_if_rolling_lt": 0.6
+        },
+        "D": {
+          "practice_target_p": 0.75,
+          "challenge_target_p": [
+            0.6,
+            0.7
+          ],
+          "reteach_if_rolling_lt": 0.6
+        }
+      },
+      "param_basis": "design_default inside evidence range 0.75-0.85",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E07",
+        "E06"
+      ],
+      "source_ids": [
+        "S22",
+        "S113",
+        "S114",
+        "S115"
+      ]
+    },
+    {
+      "id": "MDR-12",
+      "principle": "feedback timing",
+      "rule": "Immediate correctness feedback on practice; elaborated why+next-step feedback after first error; C/D challenge and projects get feedback after whole attempt (safety stop after same error x3).",
+      "params": {
+        "A": {
+          "practice": "immediate",
+          "elaborate_after_errors": 1,
+          "challenge": "immediate"
+        },
+        "B": {
+          "practice": "immediate",
+          "elaborate_after_errors": 1,
+          "challenge": "immediate"
+        },
+        "C": {
+          "practice": "immediate",
+          "elaborate_after_errors": 1,
+          "challenge": "after_attempt",
+          "safety_stop_same_error": 3
+        },
+        "D": {
+          "practice": "immediate",
+          "elaborate_after_errors": 1,
+          "challenge": "after_attempt",
+          "safety_stop_same_error": 3
+        }
+      },
+      "param_basis": "design_default (immediate+elaborated for novices: evidence)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E10",
+        "E08"
+      ],
+      "source_ids": [
+        "S29",
+        "S27"
+      ]
+    },
+    {
+      "id": "MDR-13",
+      "principle": "feedback content",
+      "rule": "Tag every feedback string task|process|self_regulation; ban ability/person praise; praise strategy or effort; no shaming sounds (no buzzer A/B).",
+      "params": {
+        "A": {
+          "buzzer": false
+        },
+        "B": {
+          "buzzer": false
+        },
+        "C": {
+          "buzzer": false
+        },
+        "D": {
+          "buzzer": false
+        }
+      },
+      "param_basis": "evidence",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E15",
+        "E16",
+        "E26"
+      ],
+      "source_ids": [
+        "S26",
+        "S27",
+        "S28",
+        "S30"
+      ]
+    },
+    {
+      "id": "MDR-14",
+      "principle": "mastery evidence rule",
+      "rule": "mastered = BKT p(L)>=0.95 AND >=3 independent correct across >=2 activity kinds AND >=2 sessions >=24h apart AND >=1 success on unseen variant; hinted responses are not independent.",
+      "params": {
+        "A": {
+          "pL": 0.95,
+          "independent_correct": 3,
+          "activity_kinds": 2,
+          "sessions": 2,
+          "gap_hours": 24,
+          "unseen_variant": 1
+        },
+        "B": {
+          "pL": 0.95,
+          "independent_correct": 3,
+          "activity_kinds": 2,
+          "sessions": 2,
+          "gap_hours": 24,
+          "unseen_variant": 1
+        },
+        "C": {
+          "pL": 0.95,
+          "independent_correct": 3,
+          "activity_kinds": 2,
+          "sessions": 2,
+          "gap_hours": 24,
+          "unseen_variant": 1
+        },
+        "D": {
+          "pL": 0.95,
+          "independent_correct": 3,
+          "activity_kinds": 2,
+          "sessions": 2,
+          "gap_hours": 24,
+          "unseen_variant": 1
+        }
+      },
+      "param_basis": "design_default (existing kit rule)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E04"
+      ],
+      "source_ids": [
+        "S31a",
+        "S32",
+        "S33",
+        "S34",
+        "S37"
+      ]
+    },
+    {
+      "id": "MDR-15",
+      "principle": "BKT parameter guards",
+      "rule": "Clamp/flag BKT parameters: guess <= min(0.30, 1/max_choices) for selection items; slip <= 0.10; P(L0) 0.05-0.40; P(T) 0.02-0.30; flag degenerate fits in item analysis.",
+      "params": {
+        "A": {
+          "max_guess": 0.3,
+          "max_slip": 0.1,
+          "pL0_range": [
+            0.05,
+            0.4
+          ],
+          "pT_range": [
+            0.02,
+            0.3
+          ]
+        },
+        "B": {
+          "max_guess": 0.25,
+          "max_slip": 0.1,
+          "pL0_range": [
+            0.05,
+            0.4
+          ],
+          "pT_range": [
+            0.02,
+            0.3
+          ]
+        },
+        "C": {
+          "max_guess": 0.2,
+          "max_slip": 0.1,
+          "pL0_range": [
+            0.05,
+            0.4
+          ],
+          "pT_range": [
+            0.02,
+            0.3
+          ]
+        },
+        "D": {
+          "max_guess": 0.17,
+          "max_slip": 0.1,
+          "pL0_range": [
+            0.05,
+            0.4
+          ],
+          "pT_range": [
+            0.02,
+            0.3
+          ]
+        }
+      },
+      "param_basis": "design_default (need for guards: evidence)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E04",
+        "E23"
+      ],
+      "source_ids": [
+        "S34",
+        "S35",
+        "S36"
+      ]
+    },
+    {
+      "id": "MDR-16",
+      "principle": "mastery correctives",
+      "rule": "After a failed mastery gate or 2 failed challenge attempts, the next attempt must use a different activity kind, a different representation, and a new variant; level gate = 2 of 3 skills mastered or passed project.",
+      "params": {
+        "A": {
+          "level_gate_skills": 2
+        },
+        "B": {
+          "level_gate_skills": 2
+        },
+        "C": {
+          "level_gate_skills": 2
+        },
+        "D": {
+          "level_gate_skills": 2
+        }
+      },
+      "param_basis": "evidence (correctives) + existing kit gate",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E06",
+        "E30",
+        "E14"
+      ],
+      "source_ids": [
+        "S31a",
+        "S32"
+      ]
+    },
+    {
+      "id": "MDR-17",
+      "principle": "hint ladder",
+      "rule": "4 rungs (attention cue, strategy, worked step, bottom-out with explanation); rung 1 offered after inactivity delay or wrong attempt; rungs 2-4 need extra click >=5 s apart; any hint makes the response non-independent.",
+      "params": {
+        "A": {
+          "hint_delay_sec": 10,
+          "min_gap_between_rungs_sec": 5
+        },
+        "B": {
+          "hint_delay_sec": 15,
+          "min_gap_between_rungs_sec": 5
+        },
+        "C": {
+          "hint_delay_sec": 20,
+          "min_gap_between_rungs_sec": 5
+        },
+        "D": {
+          "hint_delay_sec": 30,
+          "min_gap_between_rungs_sec": 5
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E08"
+      ],
+      "source_ids": [
+        "S116",
+        "S37"
+      ]
+    },
+    {
+      "id": "MDR-17b",
+      "principle": "gaming detection",
+      "rule": "If >=3 consecutive answers faster than the item's 5th-percentile RT, or bottom-out hints on >50% of session items: lower evidence weight and insert an explain-it item; never punish or shame.",
+      "params": {
+        "A": {
+          "fast_streak": 3,
+          "bottom_out_share": 0.5
+        },
+        "B": {
+          "fast_streak": 3,
+          "bottom_out_share": 0.5
+        },
+        "C": {
+          "fast_streak": 3,
+          "bottom_out_share": 0.5
+        },
+        "D": {
+          "fast_streak": 3,
+          "bottom_out_share": 0.5
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E09"
+      ],
+      "source_ids": [
+        "S117",
+        "S116"
+      ]
+    },
+    {
+      "id": "MDR-18x",
+      "principle": "self-explanation dose",
+      "rule": "One self-explanation prompt per mission, placed after the worked-example/solo stage, not on every example step; A uses choose_with_reason.",
+      "params": {
+        "A": {
+          "prompts_per_mission": 1,
+          "format": "choose_with_reason"
+        },
+        "B": {
+          "prompts_per_mission": 1,
+          "format": "choose_with_reason|stem"
+        },
+        "C": {
+          "prompts_per_mission": 1,
+          "format": "stem"
+        },
+        "D": {
+          "prompts_per_mission": 1,
+          "format": "stem"
+        }
+      },
+      "param_basis": "design_default (S15 shows stacking prompts on examples reduces benefit)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E11",
+        "E15"
+      ],
+      "source_ids": [
+        "S45",
+        "S15"
+      ]
+    },
+    {
+      "id": "MDR-19",
+      "principle": "growth mindset (no standalone)",
+      "rule": "No standalone mindset modules and no parent-facing claims that mindset raises grades; keep process praise, error-normalising, 'not yet' labels; never label ability as fixed or talent.",
+      "params": {
+        "A": {
+          "mindset_modules": false
+        },
+        "B": {
+          "mindset_modules": false
+        },
+        "C": {
+          "mindset_modules": false
+        },
+        "D": {
+          "mindset_modules": false
+        }
+      },
+      "param_basis": "evidence (small/null effects)",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E16",
+        "E22",
+        "E15"
+      ],
+      "source_ids": [
+        "S38",
+        "S39",
+        "S40",
+        "S41",
+        "S42",
+        "S30"
+      ]
+    },
+    {
+      "id": "MDR-20",
+      "principle": "metacognition (plan-monitor-evaluate)",
+      "rule": "Plan: C/D 1-tap goal/strategy choice, A/B companion think-aloud; Monitor: C/D confidence rating before feedback on challenge items; Evaluate: end-of-mission reflection <=60 s.",
+      "params": {
+        "A": {
+          "plan": "companion_think_aloud",
+          "confidence_rating": false,
+          "reflection": "emoji+tap_or_voice",
+          "reflection_max_sec": 60
+        },
+        "B": {
+          "plan": "companion_think_aloud",
+          "confidence_rating": false,
+          "reflection": "sentence_stem_choice",
+          "reflection_max_sec": 60
+        },
+        "C": {
+          "plan": "learner_choice",
+          "confidence_rating": true,
+          "reflection": "stem+short_text",
+          "reflection_max_sec": 60
+        },
+        "D": {
+          "plan": "learner_choice",
+          "confidence_rating": true,
+          "reflection": "stem+short_text",
+          "reflection_max_sec": 60
+        }
+      },
+      "param_basis": "design_default (approach: evidence for classrooms)",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E10",
+        "E30",
+        "E16"
+      ],
+      "source_ids": [
+        "S43",
+        "S44"
+      ]
+    },
+    {
+      "id": "MDR-21",
+      "principle": "CRA / concreteness fading (math L1-18)",
+      "rule": "Concrete -> representational -> abstract per new concept; advance after 2 consecutive first-try correct at stage; step back after 2 consecutive errors at a new stage; show both representations at transitions; plain manipulatives.",
+      "params": {
+        "A": {
+          "advance_after_correct": 2,
+          "step_back_after_errors": 2,
+          "applies_levels": "1-18"
+        },
+        "B": {
+          "advance_after_correct": 2,
+          "step_back_after_errors": 2,
+          "applies_levels": "1-18"
+        },
+        "C": {
+          "advance_after_correct": 2,
+          "step_back_after_errors": 2,
+          "applies_levels": "1-18"
+        },
+        "D": {
+          "applies_levels": "none (abstract default; CRA on remediation only)"
+        }
+      },
+      "param_basis": "design_default (sequence: evidence)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E30",
+        "E01"
+      ],
+      "source_ids": [
+        "S46",
+        "S47",
+        "S48",
+        "S49",
+        "S123"
+      ]
+    },
+    {
+      "id": "MDR-22",
+      "principle": "mathematical reasoning",
+      "rule": "Every math mission includes >=1 compare/explain/justify item (choose_with_reason, true_false_why, odd_one_out).",
+      "params": {
+        "A": {
+          "min_reasoning_items": 1
+        },
+        "B": {
+          "min_reasoning_items": 1
+        },
+        "C": {
+          "min_reasoning_items": 1
+        },
+        "D": {
+          "min_reasoning_items": 1
+        }
+      },
+      "param_basis": "design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E15"
+      ],
+      "source_ids": [
+        "S50"
+      ]
+    },
+    {
+      "id": "MDR-23",
+      "principle": "systematic phonics (eng L5 + remediation)",
+      "rule": "Explicit GPCs in fixed sequence; practise blends of taught GPCs only; decodable texts mostly from taught GPCs + taught tricky words; decodable words must already be in oral vocabulary.",
+      "params": {
+        "A": {
+          "min_decodable_share": 0.9,
+          "min_prior_oral_exposures": 3,
+          "max_daily_phonics_min": 8
+        },
+        "B": {
+          "min_decodable_share": 0.9,
+          "min_prior_oral_exposures": 3,
+          "max_daily_phonics_min": 10
+        },
+        "C": {
+          "applies": "remediation_only"
+        },
+        "D": {
+          "applies": "remediation_only"
+        }
+      },
+      "param_basis": "design_default (systematic phonics: evidence for L1)",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E14",
+        "E15",
+        "E05"
+      ],
+      "source_ids": [
+        "S51",
+        "S52",
+        "S53",
+        "S54",
+        "S55"
+      ]
+    },
+    {
+      "id": "MDR-24",
+      "principle": "Arabic diglossia & tashkeel",
+      "rule": "Reading text in MSA with band-based tashkeel; spoken instructions Egyptian Arabic in A/B; story read-alouds in MSA; colloquial gloss for lexically distant MSA words on first use; explicit practice of MSA phonemes absent/merged in Egyptian speech; tashkeel validator required.",
+      "params": {
+        "A": {
+          "tashkeel": "full",
+          "instruction_voice": "egyptian",
+          "story_voice": "msa"
+        },
+        "B": {
+          "tashkeel": "full",
+          "instruction_voice": "egyptian",
+          "story_voice": "msa"
+        },
+        "C": {
+          "tashkeel": "partial_ambiguous_and_new_words+tap_all",
+          "instruction_voice": "egyptian_or_simplified_msa",
+          "story_voice": "msa"
+        },
+        "D": {
+          "tashkeel": "none_default+tap_to_vowel",
+          "instruction_voice": "egyptian_or_msa",
+          "story_voice": "msa"
+        }
+      },
+      "param_basis": "design_default (direction: evidence; Egyptian-specific: gap)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E15",
+        "E26",
+        "E01",
+        "E14"
+      ],
+      "source_ids": [
+        "S56",
+        "S57",
+        "S58",
+        "S59",
+        "S60",
+        "S61",
+        "S62"
+      ]
+    },
+    {
+      "id": "MDR-25",
+      "principle": "L2 lexical coverage & vocabulary",
+      "rule": "Fluency texts >=98% known words, instructional >=95%; cap new words per mission; each new word needs >=8 spaced encounters over >=3 sessions and >=2 production uses before 'known'.",
+      "params": {
+        "A": {
+          "new_words_per_mission": 5,
+          "coverage_fluency": 0.98,
+          "coverage_instructional": 0.95,
+          "min_encounters": 8,
+          "min_sessions": 3,
+          "min_production_uses": 2
+        },
+        "B": {
+          "new_words_per_mission": 6,
+          "coverage_fluency": 0.98,
+          "coverage_instructional": 0.95,
+          "min_encounters": 8,
+          "min_sessions": 3,
+          "min_production_uses": 2
+        },
+        "C": {
+          "new_words_per_mission": 8,
+          "coverage_fluency": 0.98,
+          "coverage_instructional": 0.95,
+          "min_encounters": 8,
+          "min_sessions": 3,
+          "min_production_uses": 2
+        },
+        "D": {
+          "new_words_per_mission": 10,
+          "coverage_fluency": 0.98,
+          "coverage_instructional": 0.95,
+          "min_encounters": 8,
+          "min_sessions": 3,
+          "min_production_uses": 2
+        }
+      },
+      "param_basis": "coverage: evidence; counts: design_default",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E14",
+        "E15",
+        "E05"
+      ],
+      "source_ids": [
+        "S64",
+        "S65",
+        "S67"
+      ]
+    },
+    {
+      "id": "MDR-26",
+      "principle": "four strands",
+      "rule": "Per level, mission time split ~25% each across meaning-focused input, meaning-focused output, language-focused learning and fluency (+/-10 pp); CEFR levels are design targets and not shown to parents until externally validated.",
+      "params": {
+        "A": {
+          "strand_share": 0.25,
+          "tolerance_pp": 10
+        },
+        "B": {
+          "strand_share": 0.25,
+          "tolerance_pp": 10
+        },
+        "C": {
+          "strand_share": 0.25,
+          "tolerance_pp": 10
+        },
+        "D": {
+          "strand_share": 0.25,
+          "tolerance_pp": 10
+        }
+      },
+      "param_basis": "design_default (balance principle: S66)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E15",
+        "E30",
+        "E22"
+      ],
+      "source_ids": [
+        "S66",
+        "S68",
+        "S63"
+      ]
+    },
+    {
+      "id": "MDR-27",
+      "principle": "PRIMM + use-modify-create (code)",
+      "rule": "Each new construct: predict before run, run, investigate (trace), modify, make; blocks L1-12, blocks+text L13-18, text-first L19-24; >=1 debug_fix per level.",
+      "params": {
+        "A": {
+          "predict_items": 1,
+          "representation": "blocks",
+          "min_debug_per_level": 1
+        },
+        "B": {
+          "predict_items": 1,
+          "representation": "blocks",
+          "min_debug_per_level": 1
+        },
+        "C": {
+          "predict_items": 2,
+          "representation": "blocks+text",
+          "min_debug_per_level": 1
+        },
+        "D": {
+          "predict_items": 2,
+          "representation": "text",
+          "min_debug_per_level": 1
+        }
+      },
+      "param_basis": "design_default (sequence: evidence B/C)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E10",
+        "E11",
+        "E30"
+      ],
+      "source_ids": [
+        "S74",
+        "S75",
+        "S77",
+        "S72"
+      ]
+    },
+    {
+      "id": "MDR-28",
+      "principle": "AI literacy + LLM guardrails",
+      "rule": "Each AI level maps to >=1 AI4K12 big idea and includes >=1 'AI can be wrong/biased' check; hands-on train/test from L7; no open LLM chat in A/B; live tutor Socratic, no full solution before learner's 2nd attempt.",
+      "params": {
+        "A": {
+          "open_llm_chat": false,
+          "train_test_activity": false
+        },
+        "B": {
+          "open_llm_chat": false,
+          "train_test_activity": true
+        },
+        "C": {
+          "open_llm_chat": "tutor_only",
+          "train_test_activity": true,
+          "min_attempts_before_solution": 2
+        },
+        "D": {
+          "open_llm_chat": "tutor_only",
+          "train_test_activity": true,
+          "min_attempts_before_solution": 2
+        }
+      },
+      "param_basis": "frameworks: consensus; guardrails: single RCT",
+      "evidence_grade": "C",
+      "enforced_by_engine": [
+        "E17",
+        "E18",
+        "E08",
+        "E12"
+      ],
+      "source_ids": [
+        "S78",
+        "S79",
+        "S80",
+        "S81"
+      ]
+    },
+    {
+      "id": "MDR-29",
+      "principle": "financial literacy",
+      "rule": "Simulated currency only; every concept practised in a learner decision (simulation/situation); spaced cross-level revisits; parent reports claim knowledge gains only.",
+      "params": {
+        "A": {
+          "real_money": false
+        },
+        "B": {
+          "real_money": false
+        },
+        "C": {
+          "real_money": false
+        },
+        "D": {
+          "real_money": false
+        }
+      },
+      "param_basis": "evidence (decay, knowledge>behaviour)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E12",
+        "E05",
+        "E22"
+      ],
+      "source_ids": [
+        "S82",
+        "S83",
+        "S84",
+        "S85",
+        "S86"
+      ]
+    },
+    {
+      "id": "MDR-30",
+      "principle": "SEL (SAFE)",
+      "rule": "Each life level is sequenced, active (>=1 role-play situation + >=1 family mission), focused, explicit (companion models the skill); no mental-health screening/diagnosis; distress keywords route to trusted-adult content.",
+      "params": {
+        "A": {
+          "min_situations": 1,
+          "min_family_missions": 1
+        },
+        "B": {
+          "min_situations": 1,
+          "min_family_missions": 1
+        },
+        "C": {
+          "min_situations": 1,
+          "min_family_missions": 1
+        },
+        "D": {
+          "min_situations": 1,
+          "min_family_missions": 1
+        }
+      },
+      "param_basis": "evidence for school programmes; app transfer: gap",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E12",
+        "E18",
+        "E30"
+      ],
+      "source_ids": [
+        "S87",
+        "S88",
+        "S89",
+        "S90"
+      ]
+    },
+    {
+      "id": "MDR-31",
+      "principle": "critical thinking",
+      "rule": "Teach each ct skill explicitly, then practise in >=2 other domains; >=1 inquiry_circle per ct level; lateral reading and prebunking from band C.",
+      "params": {
+        "A": {
+          "cross_domain_min": 2,
+          "inquiry_circle_per_level": 1,
+          "lateral_reading": false,
+          "prebunking": false
+        },
+        "B": {
+          "cross_domain_min": 2,
+          "inquiry_circle_per_level": 1,
+          "lateral_reading": false,
+          "prebunking": false
+        },
+        "C": {
+          "cross_domain_min": 2,
+          "inquiry_circle_per_level": 1,
+          "lateral_reading": true,
+          "prebunking": true
+        },
+        "D": {
+          "cross_domain_min": 2,
+          "inquiry_circle_per_level": 1,
+          "lateral_reading": true,
+          "prebunking": true
+        }
+      },
+      "param_basis": "design_default (components: evidence)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E30",
+        "E12",
+        "E15"
+      ],
+      "source_ids": [
+        "S91",
+        "S92",
+        "S93",
+        "S95",
+        "S96",
+        "S97",
+        "S122"
+      ]
+    },
+    {
+      "id": "MDR-32",
+      "principle": "self-determination (autonomy, competence, relatedness)",
+      "rule": "Home offers 3 recommended missions to choose from; progress visuals tied to mastery not time; companions and family missions, no peer chat; rewards informational and often unexpected, never promised for mere participation.",
+      "params": {
+        "A": {
+          "choice_count": 3
+        },
+        "B": {
+          "choice_count": 3
+        },
+        "C": {
+          "choice_count": 3
+        },
+        "D": {
+          "choice_count": 3
+        }
+      },
+      "param_basis": "evidence (choice count: design_default)",
+      "evidence_grade": "A",
+      "enforced_by_engine": [
+        "E06",
+        "E19",
+        "E30"
+      ],
+      "source_ids": [
+        "S98",
+        "S99",
+        "S100"
+      ]
+    },
+    {
+      "id": "MDR-33",
+      "principle": "ethical gamification",
+      "rule": "Ban child-vs-child leaderboards, loss-framed streaks, variable-ratio/loot rewards, purchasable advantage, pressure prompts, time-based rewards; countdown timers banned A/B and optional-off in C/D; streak rest days per week.",
+      "params": {
+        "A": {
+          "leaderboards": false,
+          "countdown_timers": false,
+          "streak_rest_days_per_week": 2
+        },
+        "B": {
+          "leaderboards": false,
+          "countdown_timers": false,
+          "streak_rest_days_per_week": 2
+        },
+        "C": {
+          "leaderboards": false,
+          "countdown_timers": "optional_default_off",
+          "streak_rest_days_per_week": 1
+        },
+        "D": {
+          "leaderboards": false,
+          "countdown_timers": "optional_default_off",
+          "streak_rest_days_per_week": 1
+        }
+      },
+      "param_basis": "evidence + ethics (rest days: design_default)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E19",
+        "E29",
+        "E24"
+      ],
+      "source_ids": [
+        "S101",
+        "S102",
+        "S103",
+        "S104",
+        "S105"
+      ]
+    },
+    {
+      "id": "MDR-34",
+      "principle": "session and daily limits",
+      "rule": "Break prompt after continuous use; parent-set daily cap with suggested default; mission length per band; prefer several short sessions.",
+      "params": {
+        "A": {
+          "break_prompt_min": 25,
+          "suggested_daily_cap_min": 30,
+          "mission_min": [
+            5,
+            8
+          ]
+        },
+        "B": {
+          "break_prompt_min": 25,
+          "suggested_daily_cap_min": 40,
+          "mission_min": [
+            8,
+            12
+          ]
+        },
+        "C": {
+          "break_prompt_min": 40,
+          "suggested_daily_cap_min": 50,
+          "mission_min": [
+            12,
+            18
+          ]
+        },
+        "D": {
+          "break_prompt_min": 40,
+          "suggested_daily_cap_min": 60,
+          "mission_min": [
+            15,
+            25
+          ]
+        }
+      },
+      "param_basis": "design_default (no evidence-based minute limit exists for 7-15)",
+      "evidence_grade": "C",
+      "enforced_by_engine": [
+        "E29",
+        "E10"
+      ],
+      "source_ids": [
+        "S106",
+        "S107",
+        "S108",
+        "S109",
+        "S124"
+      ]
+    },
+    {
+      "id": "MDR-35",
+      "principle": "sleep protection",
+      "rule": "No notifications/streak reminders in quiet hours; optional wind-down lock 60 min before parent-set bedtime.",
+      "params": {
+        "A": {
+          "quiet_hours": [
+            "20:00",
+            "07:00"
+          ],
+          "wind_down_min": 60
+        },
+        "B": {
+          "quiet_hours": [
+            "20:00",
+            "07:00"
+          ],
+          "wind_down_min": 60
+        },
+        "C": {
+          "quiet_hours": [
+            "21:00",
+            "07:00"
+          ],
+          "wind_down_min": 60
+        },
+        "D": {
+          "quiet_hours": [
+            "21:00",
+            "07:00"
+          ],
+          "wind_down_min": 60
+        }
+      },
+      "param_basis": "design_default (direction: evidence B)",
+      "evidence_grade": "B",
+      "enforced_by_engine": [
+        "E29"
+      ],
+      "source_ids": [
+        "S110",
+        "S111"
+      ]
+    },
+    {
+      "id": "MDR-36",
+      "principle": "item quality",
+      "rule": "Flag items with first-attempt p<0.20 or >0.95 at intended level, point-biserial <0.20, or one distractor >50% of responses; distractors must map to named misconceptions.",
+      "params": {
+        "A": {
+          "p_min": 0.2,
+          "p_max": 0.95,
+          "min_discrimination": 0.2,
+          "max_single_distractor_share": 0.5
+        },
+        "B": {
+          "p_min": 0.2,
+          "p_max": 0.95,
+          "min_discrimination": 0.2,
+          "max_single_distractor_share": 0.5
+        },
+        "C": {
+          "p_min": 0.2,
+          "p_max": 0.95,
+          "min_discrimination": 0.2,
+          "max_single_distractor_share": 0.5
+        },
+        "D": {
+          "p_min": 0.2,
+          "p_max": 0.95,
+          "min_discrimination": 0.2,
+          "max_single_distractor_share": 0.5
+        }
+      },
+      "param_basis": "conventional thresholds",
+      "evidence_grade": "C",
+      "enforced_by_engine": [
+        "E23",
+        "E15"
+      ],
+      "source_ids": [
+        "KIT:R098",
+        "KIT:R123"
+      ]
+    },
+    {
+      "id": "MDR-37",
+      "principle": "experiment ethics",
+      "rule": "E24 may only compare variants that all satisfy MDR-01..36; each experiment needs an ethics note and cannot vary MDR-33 bans.",
+      "params": {
+        "A": {},
+        "B": {},
+        "C": {},
+        "D": {}
+      },
+      "param_basis": "policy",
+      "evidence_grade": "D",
+      "enforced_by_engine": [
+        "E24"
+      ],
+      "source_ids": [
+        "KIT:R124"
+      ]
+    }
+  ],
+  "sources": {
+    "S01": "Roediger & Karpicke 2006, Psychological Science 17(3):249-255, doi:10.1111/j.1467-9280.2006.01693.x",
+    "S02": "Adesope, Trevisan & Sundararajan 2017, Review of Educational Research 87(3):659-701, doi:10.3102/0034654316689306",
+    "S03": "Rowland 2014, Psychological Bulletin 140(6):1432-1463, doi:10.1037/a0037559",
+    "S04": "Agarwal, Nunes & Blunt 2021, Educational Psychology Review 33:1409-1453, doi:10.1007/s10648-021-09595-9",
+    "S05": "Dunlosky et al. 2013, Psychological Science in the Public Interest 14(1):4-58, doi:10.1177/1529100612453266",
+    "S06": "Cepeda et al. 2006, Psychological Bulletin 132(3):354-380, doi:10.1037/0033-2909.132.3.354",
+    "S07": "Cepeda, Vul, Rohrer, Wixted & Pashler 2008, Psychological Science 19(11):1095-1102, doi:10.1111/j.1467-9280.2008.02209.x",
+    "S08": "Ye, Su & Cao 2022, KDD 2022, doi:10.1145/3534678.3539081",
+    "S09": "Rohrer, Dedrick, Hartwig & Cheung 2020, Journal of Educational Psychology 112(1):40-52, doi:10.1037/edu0000367",
+    "S10": "Brunmair & Richter 2019, Psychological Bulletin 145(11):1029-1052, doi:10.1037/bul0000209",
+    "S11": "Sweller 1988, Cognitive Science 12(2):257-285, doi:10.1207/s15516709cog1202_4",
+    "S12": "Sweller, van Merrienboer & Paas 2019, Educational Psychology Review 31:261-292, doi:10.1007/s10648-019-09465-5",
+    "S13": "Renkl & Atkinson 2003, Educational Psychologist 38(1):15-22, doi:10.1207/S15326985EP3801_3",
+    "S14": "Kalyuga, Ayres, Chandler & Sweller 2003, Educational Psychologist 38(1):23-31, doi:10.1207/S15326985EP3801_4",
+    "S15": "Barbieri, Miller-Cotto, Clerjuste & Chawla 2023, Educational Psychology Review, doi:10.1007/s10648-023-09745-1",
+    "S16": "Cowan 2001, Behavioral and Brain Sciences 24(1):87-114, doi:10.1017/S0140525X01003922",
+    "S17": "Gathercole, Pickering, Ambridge & Wearing 2004, Developmental Psychology 40(2):177-190, doi:10.1037/0012-1649.40.2.177",
+    "S18": "de Jong 2010, Instructional Science 38:105-134, doi:10.1007/s11251-009-9110-0",
+    "S19": "Mayer 2021, Multimedia Learning 3rd ed., Cambridge University Press, doi:10.1017/9781316941355",
+    "S20": "Noetel et al. 2022, Review of Educational Research 92(3):413-454, doi:10.3102/00346543211052329",
+    "S21": "Guo, Kim & Rubin 2014, ACM Learning@Scale, doi:10.1145/2556325.2566239",
+    "S22": "Rosenshine 2012, American Educator 36(1):12-19,39, https://www.aft.org/ae/spring2012/rosenshine",
+    "S23": "Black & Wiliam 1998, Assessment in Education 5(1):7-74, doi:10.1080/0969595980050102",
+    "S24": "Kingston & Nash 2011, Educational Measurement: Issues and Practice 30(4):28-37, doi:10.1111/j.1745-3992.2011.00220.x",
+    "S25": "Bennett 2011, Assessment in Education 18(1):5-25, doi:10.1080/0969594X.2010.513678",
+    "S26": "Hattie & Timperley 2007, Review of Educational Research 77(1):81-112, doi:10.3102/003465430298487",
+    "S27": "Wisniewski, Zierer & Hattie 2020, Frontiers in Psychology 10:3087, doi:10.3389/fpsyg.2019.03087",
+    "S28": "Kluger & DeNisi 1996, Psychological Bulletin 119(2):254-284, doi:10.1037/0033-2909.119.2.254",
+    "S29": "Shute 2008, Review of Educational Research 78(1):153-189, doi:10.3102/0034654307313795",
+    "S30": "Kamins & Dweck 1999, Developmental Psychology 35(3):835-847, doi:10.1037/0012-1649.35.3.835",
+    "S31a": "Bloom 1968, Learning for mastery, Evaluation Comment 1(2), UCLA CSEIP",
+    "S31b": "Bloom 1984, Educational Researcher 13(6):4-16, doi:10.3102/0013189X013006004",
+    "S32": "Kulik, Kulik & Bangert-Drowns 1990, Review of Educational Research 60(2):265-299, doi:10.3102/00346543060002265",
+    "S33": "Slavin 1987, Review of Educational Research 57(2):175-213, doi:10.3102/00346543057002175",
+    "S34": "Corbett & Anderson 1994, User Modeling and User-Adapted Interaction 4:253-278, doi:10.1007/BF01099821",
+    "S35": "Baker, Corbett & Aleven 2008, ITS 2008 LNCS 5091:406-415, doi:10.1007/978-3-540-69132-7_44",
+    "S36": "Pelanek 2017, User Modeling and User-Adapted Interaction 27:313-350, doi:10.1007/s11257-017-9193-2",
+    "S37": "VanLehn 2011, Educational Psychologist 46(4):197-221, doi:10.1080/00461520.2011.611369",
+    "S38": "Sisk et al. 2018, Psychological Science 29(4):549-571, doi:10.1177/0956797617739704",
+    "S39": "Yeager et al. 2019, Nature 573:364-369, doi:10.1038/s41586-019-1466-y",
+    "S40": "Macnamara & Burgoyne 2023, Psychological Bulletin 149(3-4):133-173, doi:10.1037/bul0000352",
+    "S41": "Burnette et al. 2023, Psychological Bulletin 149(3-4):174-205, doi:10.1037/bul0000368",
+    "S42": "Foliano et al. 2019, Changing Mindsets effectiveness trial, EEF/NIESR",
+    "S43": "EEF 2021, Metacognition and Self-Regulated Learning guidance report 2nd ed.",
+    "S44": "EEF Teaching and Learning Toolkit: Metacognition and self-regulation (+7 months after May 2025 update)",
+    "S45": "Bisra et al. 2018, Educational Psychology Review 30:703-725, doi:10.1007/s10648-018-9434-x",
+    "S46": "Witzel, Mercer & Miller 2003, Learning Disabilities Research & Practice 18(2):121-131, doi:10.1111/1540-5826.00068",
+    "S47": "Bouck, Satsangi & Park 2018, Remedial and Special Education 39(4):211-228, doi:10.1177/0741932517721712",
+    "S48": "Carbonneau, Marley & Selig 2013, Journal of Educational Psychology 105(2):380-400, doi:10.1037/a0031084",
+    "S49": "Fyfe, McNeil, Son & Goldstone 2014, Educational Psychology Review 26:9-25, doi:10.1007/s10648-014-9249-3",
+    "S50": "Nunes, Bryant, Barros & Sylva 2012 (Oxford), British Journal of Educational Psychology 82(1):136-156, doi:10.1111/j.2044-8279.2011.02033.x",
+    "S51": "National Reading Panel 2000, NICHD",
+    "S52": "Ehri, Nunes, Stahl & Willows 2001, Review of Educational Research 71(3):393-447, doi:10.3102/00346543071003393",
+    "S53": "Castles, Rastle & Nation 2018, Psychological Science in the Public Interest 19(1):5-51, doi:10.1177/1529100618772271",
+    "S54": "Torgerson, Brooks, Gascoine & Higgins 2019, Research Papers in Education 34(2):208-238, doi:10.1080/02671522.2017.1420816",
+    "S55": "DfE England 2023, The reading framework (OGL)",
+    "S56": "Ferguson 1959, Word 15(2):325-340, doi:10.1080/00437956.1959.11659702",
+    "S57": "Saiegh-Haddad 2003, Applied Psycholinguistics 24(3):431-451, doi:10.1017/S0142716403000225",
+    "S58": "Saiegh-Haddad 2004, Applied Psycholinguistics 25(4):495-512, doi:10.1017/S0142716404001249",
+    "S59": "Saiegh-Haddad & Schiff 2016, Scientific Studies of Reading 20(4):311-324, doi:10.1080/10888438.2016.1180526",
+    "S60": "Abu-Rabia 2000, Reading and Writing 13:147-157, doi:10.1023/A:1008133701024",
+    "S61": "Abu-Rabia 2001, Reading and Writing 14:39-59, doi:10.1023/A:1008147606320",
+    "S62": "Saiegh-Haddad & Joshi (eds) 2014, Handbook of Arabic Literacy, Springer, doi:10.1007/978-94-017-8545-7",
+    "S63": "Council of Europe 2020, CEFR Companion Volume",
+    "S64": "Hu & Nation 2000, Reading in a Foreign Language 13(1):403-430",
+    "S65": "Laufer & Ravenhorst-Kalovski 2010, Reading in a Foreign Language 22(1):15-30",
+    "S66": "Nation 2007, Innovation in Language Learning and Teaching 1(1):2-13, doi:10.2167/illt039.0",
+    "S67": "Webb 2007, Applied Linguistics 28(1):46-65, doi:10.1093/applin/aml048",
+    "S68": "Norris & Ortega 2000, Language Learning 50(3):417-528, doi:10.1111/0023-8333.00136",
+    "S69": "Munoz (ed.) 2006, Age and the Rate of Foreign Language Learning, Multilingual Matters",
+    "S70": "Murphy 2014 (Oxford), Second Language Learning in the Early School Years, Oxford University Press",
+    "S71": "Wing 2006, Communications of the ACM 49(3):33-35, doi:10.1145/1118178.1118215",
+    "S72": "CSTA 2017, K-12 Computer Science Standards (Revised 2017)",
+    "S73": "Brennan & Resnick 2012, AERA paper",
+    "S74": "Lee et al. 2011, ACM Inroads 2(1):32-37, doi:10.1145/1929887.1929902",
+    "S75": "Sentance, Waite & Kallia 2019, Computer Science Education 29(2-3):136-176, doi:10.1080/08993408.2019.1608781",
+    "S76": "Scherer, Siddiq & Sanchez Viveros 2019, Journal of Educational Psychology 111(5):764-792, doi:10.1037/edu0000314",
+    "S77": "Weintrop & Wilensky 2017, ACM TOCE 18(1) Art.3, doi:10.1145/3089799",
+    "S78": "Touretzky, Gardner-McCune, Martin & Seehorn 2019, AAAI 33(01):9795-9799, doi:10.1609/aaai.v33i01.33019795",
+    "S79": "Long & Magerko 2020, CHI 2020, doi:10.1145/3313831.3376727",
+    "S80": "UNESCO 2024, AI competency framework for students, doi:10.54675/JKJB9835",
+    "S81": "Bastani et al. 2025, PNAS 122(26), doi:10.1073/pnas.2422633122",
+    "S82": "OECD 2023, PISA 2022 Assessment and Analytical Framework (financial literacy)",
+    "S83": "Kaiser, Lusardi, Menkhoff & Urban 2022, Journal of Financial Economics 145(2):255-272, doi:10.1016/j.jfineco.2021.09.022",
+    "S84": "Fernandes, Lynch & Netemeyer 2014, Management Science 60(8):1861-1883, doi:10.1287/mnsc.2013.1849",
+    "S85": "Amagir, Groot, Maassen van den Brink & Wilschut 2018, Citizenship, Social and Economics Education 17(1):56-80, doi:10.1177/2047173417719555",
+    "S86": "Bacigalupo et al. 2016, EntreComp, Publications Office of the EU, doi:10.2791/593884",
+    "S87": "CASEL, The CASEL 5, https://casel.org/fundamentals-of-sel/",
+    "S88": "Durlak et al. 2011, Child Development 82(1):405-432, doi:10.1111/j.1467-8624.2010.01564.x",
+    "S89": "Taylor, Oberle, Durlak & Weissberg 2017, Child Development 88(4):1156-1171, doi:10.1111/cdev.12864",
+    "S90": "Cipriano et al. 2023, Child Development 94(5):1181-1204, doi:10.1111/cdev.13968",
+    "S91": "Abrami et al. 2015, Review of Educational Research 85(2):275-314, doi:10.3102/0034654314551063",
+    "S92": "Willingham 2007, American Educator 31(2):8-19",
+    "S93": "Paul & Elder, The Miniature Guide to Critical Thinking, Foundation for Critical Thinking",
+    "S95": "Wineburg et al. 2022, Journal of Educational Psychology 114(5):893-909, doi:10.1037/edu0000740",
+    "S96": "Roozenbeek & van der Linden 2019, Palgrave Communications 5:65, doi:10.1057/s41599-019-0279-9",
+    "S97": "Jeong, Cho & Hwang 2012, Journal of Communication 62(3):454-472, doi:10.1111/j.1460-2466.2012.01643.x",
+    "S98": "Ryan & Deci 2000, American Psychologist 55(1):68-78, doi:10.1037/0003-066X.55.1.68",
+    "S99": "Deci, Koestner & Ryan 1999, Psychological Bulletin 125(6):627-668, doi:10.1037/0033-2909.125.6.627",
+    "S100": "Patall, Cooper & Robinson 2008, Psychological Bulletin 134(2):270-300, doi:10.1037/0033-2909.134.2.270",
+    "S101": "Sailer & Homner 2020, Educational Psychology Review 32:77-112, doi:10.1007/s10648-019-09498-w",
+    "S102": "Hanus & Fox 2015, Computers & Education 80:152-161, doi:10.1016/j.compedu.2014.08.019",
+    "S103": "Zendle & Cairns 2018, PLOS ONE 13(11):e0206767, doi:10.1371/journal.pone.0206767",
+    "S104": "Radesky et al. 2022, JAMA Network Open 5(6):e2217641, doi:10.1001/jamanetworkopen.2022.17641",
+    "S105": "UK ICO 2020, Age appropriate design code",
+    "S106": "Przybylski & Weinstein 2017 (Oxford), Psychological Science 28(2):204-215, doi:10.1177/0956797616678438",
+    "S107": "Orben & Przybylski 2019 (Oxford), Nature Human Behaviour 3:173-182, doi:10.1038/s41562-018-0506-1",
+    "S108": "Orben & Przybylski 2019 (Oxford), Psychological Science 30(5):682-696, doi:10.1177/0956797619830329",
+    "S109": "AAP Council on Communications and Media 2016, Pediatrics 138(5):e20162592, doi:10.1542/peds.2016-2592",
+    "S110": "Hale & Guan 2015, Sleep Medicine Reviews 21:50-58, doi:10.1016/j.smrv.2014.07.007",
+    "S111": "Paruthi et al. 2016, Journal of Clinical Sleep Medicine 12(6):785-786, doi:10.5664/jcsm.5866",
+    "S112": "Center on the Developing Child at Harvard University 2011, Working Paper No. 11",
+    "S113": "Klinkenberg, Straatemeier & van der Maas 2011, Computers & Education 57(2):1813-1824, doi:10.1016/j.compedu.2011.02.003",
+    "S114": "Pelanek 2016, Computers & Education 98:169-179, doi:10.1016/j.compedu.2016.03.017",
+    "S115": "Wilson, Shenhav, Straccia & Cohen 2019, Nature Communications 10:4646, doi:10.1038/s41467-019-12552-4",
+    "S116": "Aleven, Roll, McLaren & Koedinger 2016, IJAIED 26:205-223, doi:10.1007/s40593-015-0089-1",
+    "S117": "Baker, Corbett, Koedinger & Wagner 2004, CHI 2004:383-390, doi:10.1145/985692.985741",
+    "S118": "Sinha & Kapur 2021, Review of Educational Research 91(5):761-798, doi:10.3102/00346543211019105",
+    "S119": "Kulik & Fletcher 2016, Review of Educational Research 86(1):42-78, doi:10.3102/0034654315581420",
+    "S120": "Kang 2016, Policy Insights from the Behavioral and Brain Sciences 3(1):12-19, doi:10.1177/2372732215624708",
+    "S121": "Grover & Pea 2013, Educational Researcher 42(1):38-43, doi:10.3102/0013189X12463051",
+    "S122": "Ritchhart, Church & Morrison 2011, Making Thinking Visible, Jossey-Bass",
+    "S123": "EEF 2017, Improving Mathematics in Key Stages Two and Three guidance report",
+    "S124": "Canadian Paediatric Society 2019, Paediatrics & Child Health 24(6):402-408, doi:10.1093/pch/pxz095"
+  }
+}

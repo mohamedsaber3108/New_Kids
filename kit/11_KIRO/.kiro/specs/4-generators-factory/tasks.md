@@ -1,0 +1,87 @@
+# Tasks — Generators and server content factory
+
+- [ ] T018 P-69 — المولّدات أولًا: سجل المولّدات وبوابة التغطية قبل أي محتوى (E14 توسعة)
+  - [ ] plan → docs/execution/plans/T018.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T018.md + PR
+- [ ] T019 P-37 — إطار المولّدات + مولّدات الرياضيات
+  - [ ] plan → docs/execution/plans/T019.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T019.md + PR
+- [ ] T020 P-38 — مولّدات البرمجة: متاهات بمفهوم مطلوب + توقع الناتج + الإصلاح
+  - [ ] plan → docs/execution/plans/T020.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T020.md + PR
+- [ ] T021 P-39 — مولّدات التفكير والإنجليزية والذكاء الاصطناعي
+  - [ ] plan → docs/execution/plans/T021.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T021.md + PR
+- [ ] T022 P-40 — مصنع المحتوى: المدقق + مسودات الذكاء + مراحل المراجعة
+  - [ ] plan → docs/execution/plans/T022.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T022.md + PR
+- [ ] T023 P-50 — محرك الدستور وقوائم الفحص (Checklist Engine)
+  - [ ] plan → docs/execution/plans/T023.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T023.md + PR
+- [ ] T024 P-46 — المجموعة الذهبية وبوابة المعايرة
+  - [ ] plan → docs/execution/plans/T024.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T024.md + PR
+- [ ] T025 P-47 — لجنة المحكّمين + الأطفال المحاكون + الفريق الأحمر (L2–L4)
+  - [ ] plan → docs/execution/plans/T025.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T025.md + PR
+- [ ] T026 P-51 — مجلس الجودة: المحقق، والمراجعون، والداعم، والحَكَم، والنقاش
+  - [ ] plan → docs/execution/plans/T026.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T026.md + PR
+- [ ] T027 P-71 — عامل المصنع على السيرفر + بوابة الموديلات + الدفعات من المواصفات الثابتة
+  - [ ] plan → docs/execution/plans/T027.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T027.md + PR
+- [ ] T028 P-72 — كروت المعرفة ووصف المهمات الكامل داخل المصنع (لا محتوى من غير أساس)
+  - [ ] plan → docs/execution/plans/T028.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T028.md + PR
+- [ ] T029 P-52 — مدقق المدققين: معايرة آلية، وقنابل اختبار، واختبارات انحدار
+  - [ ] plan → docs/execution/plans/T029.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T029.md + PR
+- [ ] T030 P-48 — منسّق الدفعات + عينة القبول + شهادة الدفعة
+  - [ ] plan → docs/execution/plans/T030.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T030.md + PR
+- [ ] T031 P-53 — لوحة "صحة المصنع" للمالك (نظرة سريعة، بلا تعطيل)
+  - [ ] plan → docs/execution/plans/T031.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T031.md + PR
+- [ ] T032 P-56 — عائلات المهمات والنسخ المتكافئة ومخطط السعة
+  - [ ] plan → docs/execution/plans/T032.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T032.md + PR
+- [ ] T033 P-58 — مصنع الصوت: تصنيع جمل الشخصيات والسرد وفحصها آليًا (E34 · V0)
+  - [ ] plan → docs/execution/plans/T033.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T033.md + PR
+- [ ] T034 P-73 — أصوات الشخصيات: اختيار الأصوات، تسجيل المؤدين، طبقة تحويل الصوت، واختبار المقارنة
+  - [ ] plan → docs/execution/plans/T034.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-ai-engineer, specialized-model-qa, engineering-multi-agent-systems-architect, testing-reality-checker
+  - [ ] finalize: evidence/T034.md + PR

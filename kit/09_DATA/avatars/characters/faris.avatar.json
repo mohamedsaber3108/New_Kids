@@ -1,0 +1,260 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "faris",
+  "names": {
+    "ar": "فارس",
+    "en": "Faris"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مرشد حل المشكلات",
+      "roleEn": "Problem-solving coach",
+      "emoji": "🧩",
+      "color": "#a7c778",
+      "tone": "methodical"
+    },
+    "character_file": "09_DATA/characters/faris.json",
+    "archetype": "coach",
+    "role_per_band": {
+      "A": "host",
+      "B": "host",
+      "C": "host",
+      "D": "host"
+    },
+    "voice_timbre": "male-adult-warm",
+    "signature_quirk_nonverbal": "draws a quick diagram"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "male",
+      "build": "average, grounded, still (calm presence)",
+      "height_m": 1.71,
+      "fit": "m",
+      "head_to_height_ratio": "1:6.5"
+    },
+    "face": "oval face, deep-set calm eyes, strong straight brows, patient half-smile, short neat sideburns",
+    "skin_tone_id": "ST8",
+    "eye_color": "#2A1A10",
+    "default_hair": {
+      "style": "m_buzz",
+      "color": "HC1"
+    },
+    "default_headwear": null,
+    "signature_outfit": "signature_faris: lime-olive overshirt over a grey long-sleeve tee, dark trousers, trail sneakers; marker clipped on the pocket",
+    "palette": {
+      "primary": "#A7C778",
+      "secondary": "#687B4A",
+      "light": "#E5EED6",
+      "accent": "#6F9640",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "sketch_pad",
+      "ar": "كراسة رسم بياني",
+      "en": "Mini whiteboard",
+      "attach_bone": "SignatureProp",
+      "description": "small whiteboard with a quick diagram (arrows and boxes); marker in other hand",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/sketch_pad.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "mini whiteboard + buzz cut + overshirt"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color",
+    "headwear",
+    "headwear_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "m_short_crop",
+      "m_side_part",
+      "m_curly_short",
+      "m_wavy_medium",
+      "m_buzz",
+      "m_textured_top"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*"
+  },
+  "default_customization": {
+    "characterId": "faris",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "m_buzz",
+      "hair_color": "HC1",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "none",
+      "background": "bg_world"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Faris (فارس), Problem-solving coach. Fictional Egyptian boy, age impression 17 (never younger-looking than 12, never adult), build: average, grounded, still (calm presence); height 1.71 m. Face: oval face, deep-set calm eyes, strong straight brows, patient half-smile, short neat sideburns. Skin tone ST8 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #2A1A10. Signature outfit: signature_faris: lime-olive overshirt over a grey long-sleeve tee, dark trousers, trail sneakers; marker clipped on the pocket. Signature item: Mini whiteboard - small whiteboard with a quick diagram (arrows and boxes); marker in other hand. Silhouette key: mini whiteboard + buzz cut + overshirt. Palette: primary #A7C778, secondary #687B4A, accent #6F9640. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "methodical, calm, fair; methodical tone",
+    "wink": {
+      "side": "Right",
+      "multiplier": 0.4,
+      "style": "rare, calm right wink after a reasoned answer"
+    },
+    "celebrate": {
+      "style": "draws a check mark on the whiteboard, turns it to the child, firm nod and small fist",
+      "clip": "SIG_faris_celebrate"
+    },
+    "think": "sketches a quick diagram, pauses, marker to lip",
+    "encourage": "points to one box on the diagram: 'this step'",
+    "calm": "lowers whiteboard, steady slow nod",
+    "surprised": "eyebrows up, half-smile, taps the diagram",
+    "signature_quirk": {
+      "style": "draws a quick diagram",
+      "clip": "SIG_faris_quirk"
+    },
+    "idle_flavour": "doodles arrows on the whiteboard",
+    "emotion_bias": {
+      "happy": 0.9,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 1.1,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 0.85,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "faris_n1",
+      "ar": "كابتن فارس",
+      "en": "Captain Faris"
+    },
+    {
+      "id": "faris_n2",
+      "ar": "فارس المفكر",
+      "en": "Thinker Faris"
+    },
+    {
+      "id": "faris_n3",
+      "ar": "فرفور",
+      "en": "Farfour"
+    },
+    {
+      "id": "faris_n4",
+      "ar": "فارس الألغاز",
+      "en": "Puzzle Faris"
+    },
+    {
+      "id": "faris_n5",
+      "ar": "مدربي فارس",
+      "en": "Coach Faris"
+    },
+    {
+      "id": "faris_n6",
+      "ar": "أبو الحلول",
+      "en": "Solution Finder"
+    }
+  ],
+  "roles_on_screens": [
+    "thinking and math host",
+    "problem-solving missions",
+    "claim checks with evidence (orchestrator rule 3)"
+  ],
+  "bands_visible": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

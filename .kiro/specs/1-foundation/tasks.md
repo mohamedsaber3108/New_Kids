@@ -1,0 +1,27 @@
+# Tasks — Foundation
+
+- [ ] T001 P-01 — الفئات الأربع وعقد العرض
+  - [ ] plan → docs/execution/plans/T001.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-software-architect, engineering-code-reviewer, testing-reality-checker
+  - [ ] finalize: evidence/T001.md + PR
+- [ ] T002 P-02 — سجل أحداث التعلّم الموحد
+  - [ ] plan → docs/execution/plans/T002.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-software-architect, engineering-code-reviewer, testing-reality-checker
+  - [ ] finalize: evidence/T002.md + PR
+- [ ] T003 P-03 — خريطة المهارات وربط المحتوى الحالي
+  - [ ] plan → docs/execution/plans/T003.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-software-architect, engineering-code-reviewer, testing-reality-checker
+  - [ ] finalize: evidence/T003.md + PR
+- [ ] T004 P-32 — استيراد المنهج: 504 مهارة، 168 مستوى، 3 عوالم جديدة
+  - [ ] plan → docs/execution/plans/T004.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-software-architect, engineering-code-reviewer, testing-reality-checker
+  - [ ] finalize: evidence/T004.md + PR
+- [ ] T005 P-74 — بوابة جودة الواجهة وأدوات التصميم وأول إصلاحات الصفحة الرئيسية
+  - [ ] plan → docs/execution/plans/T005.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers engineering-software-architect, engineering-code-reviewer, testing-reality-checker
+  - [ ] finalize: evidence/T005.md + PR

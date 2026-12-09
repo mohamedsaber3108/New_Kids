@@ -1,0 +1,47 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "praise_strategy": {
+    "rule": "Praise effort/strategy, never intelligence or speed",
+    "ar_examples": [
+      "جربت طريقة ذكية!",
+      "صلّحتها بنفسك",
+      "رجعت وحاولت تاني، برافو"
+    ],
+    "en_examples": [
+      "You tried a smart way!",
+      "You fixed it yourself."
+    ]
+  },
+  "banned_ar": [
+    "غيرك سبقك",
+    "هتخسر",
+    "بسرعة وإلا",
+    "آخر فرصة",
+    "متكسرش السلسلة",
+    "وحشتني",
+    "زعلان إنك ماشي",
+    "أنا دايمًا هنا عشانك",
+    "إنت ذكي",
+    "غلط!",
+    "فاشل",
+    "لا، أنا مش عايز أتعلم"
+  ],
+  "banned_en": [
+    "you will lose",
+    "don't break your streak",
+    "last chance",
+    "hurry",
+    "I missed you",
+    "I am sad you are leaving",
+    "you are so smart",
+    "wrong!",
+    "others are ahead",
+    "No, I don't want to learn"
+  ],
+  "banned_patterns_regex": [
+    "\\b(only|just) \\d+ (left|remaining)\\b",
+    "ثواني? فاضلة",
+    "limited time"
+  ],
+  "rule": "Factory gate U-copy: any banned phrase or pattern in any child-facing field -> reject. Applies to UI strings too (lint)."
+}

@@ -1,0 +1,57 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "domain": "ent",
+  "rule": "Concept named in a spec must use ar_msa (MSA fields) or ar_eg (ar-EG fields) exactly; forbidden_synonyms -> fail. Extend only by adding entries (P-46).",
+  "entries": [
+    {
+      "concept_id": "ent.profit",
+      "ar_msa": "ربح",
+      "ar_eg": "مكسب",
+      "en": "profit",
+      "forbidden_synonyms": [
+        "فايدة"
+      ]
+    },
+    {
+      "concept_id": "ent.cost",
+      "ar_msa": "تكلفة",
+      "ar_eg": "تكلفة",
+      "en": "cost",
+      "forbidden_synonyms": [
+        "مصاريف"
+      ]
+    },
+    {
+      "concept_id": "ent.price",
+      "ar_msa": "سعر",
+      "ar_eg": "سعر",
+      "en": "price",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "ent.customer",
+      "ar_msa": "عميل",
+      "ar_eg": "زبون",
+      "en": "customer",
+      "forbidden_synonyms": [
+        "مشتري"
+      ]
+    },
+    {
+      "concept_id": "ent.budget",
+      "ar_msa": "ميزانية",
+      "ar_eg": "ميزانية",
+      "en": "budget",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "ent.saving",
+      "ar_msa": "ادخار",
+      "ar_eg": "تحويش",
+      "en": "saving",
+      "forbidden_synonyms": [
+        "توفير"
+      ]
+    }
+  ]
+}
