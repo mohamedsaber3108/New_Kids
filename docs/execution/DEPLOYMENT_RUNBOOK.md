@@ -136,6 +136,10 @@ deploy/deploy.sh <tag-or-commit>   # checks .env is 600, backs up, checks out, b
                                    # waits for /api/health/ready; auto-rolls back on failure
 deploy/deploy.sh rollback          # return to the release that was live before the last deploy
 ```
+Before each deploy after the first, `deploy.sh` takes an EBS snapshot of `SNAPSHOT_VOLUME_ID` (needs the aws CLI and
+`ec2:CreateSnapshot` on the instance role) and writes the id to `.deploy/snapshots.log`. It stops if the snapshot fails.
+Copy the id into `docs/execution/DEPLOY_LOG.md`.
+
 Manual equivalent:
 ```bash
 git pull

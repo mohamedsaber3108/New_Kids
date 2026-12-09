@@ -66,6 +66,18 @@ if [ -n "$(docker compose ps -q usam-kids-api 2>/dev/null)" ]; then
   BACKUP_DIR="${BACKUP_DIR:-./backups}" deploy/backup.sh
 fi
 
+# Fresh EBS snapshot of the data volume before every deploy after the first (kit runbook rule).
+# Set SNAPSHOT_VOLUME_ID in the host environment. Fails closed: no snapshot, no deploy.
+if [ -n "$(docker compose ps -q usam-kids-api 2>/dev/null)" ] && [ "${SKIP_SNAPSHOT:-}" != "I_ACCEPT_NO_SNAPSHOT" ]; then
+  [ -n "${SNAPSHOT_VOLUME_ID:-}" ] || die "SNAPSHOT_VOLUME_ID is not set; refusing to deploy without a snapshot"
+  command -v aws >/dev/null 2>&1 || die "aws CLI is missing; cannot take the snapshot"
+  snap="$(aws ec2 create-snapshot --volume-id "$SNAPSHOT_VOLUME_ID" \
+    --description "usam-kids pre-deploy $(date -u +%Y%m%dT%H%M%SZ) $target" \
+    --query SnapshotId --output text)" || die "snapshot failed; refusing to deploy"
+  echo "deploy: snapshot $snap"
+  echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $target $snap" >>"$STATE_DIR/snapshots.log"
+fi
+
 echo "deploy: $current -> $target"
 echo "deploy: starting $target"
 if start_release "$target" && wait_healthy; then
