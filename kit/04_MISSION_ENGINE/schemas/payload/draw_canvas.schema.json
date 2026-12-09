@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/draw_canvas",
+  "title": "Public payload for activity type draw_canvas (archetype A9_make)",
+  "x-archetype": "A9_make",
+  "x-keys-schema": "../keys/A9_make.keys.schema.json",
+  "x-bands": "ABCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "fields"
+  ],
+  "properties": {
+    "type": {
+      "const": "draw_canvas"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/$defs/bi"
+          },
+          "kind": {
+            "enum": [
+              "text",
+              "number",
+              "choice",
+              "blank",
+              "canvas",
+              "table"
+            ]
+          },
+          "max_words": {
+            "type": "integer"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^o[0-9]{1,2}$"
+                },
+                "text": {
+                  "$ref": "#/$defs/bi"
+                },
+                "media_ref": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "checklist": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/$defs/bi"
+      }
+    },
+    "rubric_ref": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

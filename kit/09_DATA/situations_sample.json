@@ -1,0 +1,83 @@
+{
+  "_readme": "Gold decision situations (04_MISSION_ENGINE/schemas/situation.schema.json). Templates for the factory; parameters vary via generators, structure is human-approved.",
+  "items": [
+    {
+      "id": "sit.ent.market_day.A.001", "template": "market_day", "domain": "ent", "band": "A",
+      "skill_ids": ["ent.L06.s2", "ent.L06.s3"],
+      "variables": [
+        { "key": "money", "start": 10, "min": 0, "max": 60, "label": { "ar": "العملات", "en": "Coins" } },
+        { "key": "trust", "start": 3, "min": 0, "max": 5, "label": { "ar": "رضا الزباين", "en": "Happy customers" } }
+      ],
+      "start": "n1",
+      "nodes": {
+        "n1": { "scene": { "ar": "الجو حر والناس عطشانة. تبيع الكوباية بكام؟", "en": "It's hot and people are thirsty. Price per cup?" }, "companion": "adam",
+          "choices": [
+            { "label": { "ar": "عملة واحدة", "en": "1 coin" }, "effects": { "money": 6, "trust": 1 }, "next": "n2", "principle": "price_vs_cost",
+              "reasons": [ { "text": { "ar": "أرخص من التكلفة؟ هخسر", "en": "Below my cost? I'd lose" }, "quality": "weak" }, { "text": { "ar": "عشان ناس كتير تشتري", "en": "So many people buy" }, "quality": "strong" } ] },
+            { "label": { "ar": "3 عملات", "en": "3 coins" }, "effects": { "money": 12 }, "next": "n2", "principle": "price_vs_cost",
+              "reasons": [ { "text": { "ar": "أغطي التكلفة وأكسب شوية", "en": "Cover my cost and earn a bit" }, "quality": "strong" }, { "text": { "ar": "عشان 3 رقمي المفضل", "en": "Because 3 is my favourite number" }, "quality": "irrelevant" } ] },
+            { "label": { "ar": "10 عملات", "en": "10 coins" }, "effects": { "money": 10, "trust": -2 }, "next": "n2", "principle": "price_vs_cost",
+              "reasons": [ { "text": { "ar": "عشان أكسب كتير بسرعة", "en": "To earn a lot fast" }, "quality": "weak" }, { "text": { "ar": "الناس مش هتشتري كتير", "en": "People won't buy much" }, "quality": "strong" } ] }
+          ] },
+        "n2": { "scene": { "ar": "طفل جه وقال: العصير مية زيادة شوية", "en": "A kid says: the juice is a bit watery" }, "new_evidence": true,
+          "choices": [
+            { "label": { "ar": "أحط فاكهة أكتر", "en": "Add more fruit" }, "effects": { "money": -2 }, "delayed": { "after_nodes": 1, "effects": { "trust": 2 }, "reveal": { "ar": "الزباين رجعوا وجابوا أصحابهم!", "en": "Customers came back with friends!" } }, "next": "end_good", "principle": "listen_to_customers",
+              "reasons": [ { "text": { "ar": "رأي الزبون بيحسن المنتج", "en": "Customer feedback improves the product" }, "quality": "strong" }, { "text": { "ar": "عشان يسكت", "en": "So he stops talking" }, "quality": "weak" } ] },
+            { "label": { "ar": "أكمل زي ما أنا", "en": "Keep it the same" }, "effects": { "money": 2 }, "delayed": { "after_nodes": 1, "effects": { "trust": -1 }, "reveal": { "ar": "زباين أقل رجعوا", "en": "Fewer customers came back" } }, "next": "end_ok", "principle": "listen_to_customers",
+              "reasons": [ { "text": { "ar": "أوفر فلوس النهارده", "en": "I save money today" }, "quality": "weak" }, { "text": { "ar": "واحد بس اللي قال كده", "en": "Only one person said it" }, "quality": "strong" } ] }
+          ] }
+      },
+      "endings": {
+        "end_good": { "summary": { "ar": "كشكك بقى مشهور في الحي!", "en": "Your stand became popular!" }, "lesson": { "ar": "لما تسمع الزبون، مشروعك يكبر", "en": "Listening to customers grows your project" } },
+        "end_ok": { "summary": { "ar": "كسبت النهارده، بس الزباين قلّوا", "en": "You earned today, but fewer came back" }, "lesson": { "ar": "المكسب السريع مش دايمًا الأحسن", "en": "Quick money isn't always best" } }
+      },
+      "debrief": { "principles": [ { "ar": "اسمع الزبون", "en": "Listen to customers" }, { "ar": "أغلى سعر دايمًا أحسن", "en": "Highest price is always best" }, { "ar": "متغيرش حاجة أبدًا", "en": "Never change anything" } ], "correct_principle": 0, "rethink_prompt": { "ar": "لو رجعت، هتعمل إيه مختلف؟", "en": "If you went back, what would you change?" } },
+      "safety": { "moral_domain": "financial", "intensity": 1, "culture_reviewed": true }
+    },
+    {
+      "id": "sit.life.online_safety.B.001", "template": "online_safety", "domain": "life", "band": "B",
+      "skill_ids": ["life.L07.s1", "life.L10.s3"],
+      "variables": [
+        { "key": "safety", "start": 5, "min": 0, "max": 5, "label": { "ar": "الأمان", "en": "Safety" } },
+        { "key": "trust", "start": 3, "min": 0, "max": 5, "label": { "ar": "ثقة أهلك", "en": "Family trust" } },
+        { "key": "wellbeing", "start": 4, "min": 0, "max": 5, "label": { "ar": "راحة بالك", "en": "Peace of mind" } }
+      ],
+      "start": "n1",
+      "nodes": {
+        "n1": { "scene": { "ar": "في لعبة أونلاين، حد مش تعرفه قالك: ابعتلي اسم مدرستك وأديك جواهر مجانًا", "en": "In an online game, a stranger says: tell me your school name and I'll give you free gems" }, "companion": "byte",
+          "choices": [
+            { "label": { "ar": "أبعتله", "en": "Send it" }, "effects": { "safety": -3 }, "next": "n2a", "principle": "private_info_stays_private",
+              "reasons": [ { "text": { "ar": "الجواهر حلوة", "en": "Gems are nice" }, "quality": "weak" }, { "text": { "ar": "اسم المدرسة مش مهم", "en": "School name isn't important" }, "quality": "weak" } ] },
+            { "label": { "ar": "أرفض وأقفل الشات", "en": "Refuse and close the chat" }, "effects": { "wellbeing": 0 }, "next": "n2b", "principle": "private_info_stays_private",
+              "reasons": [ { "text": { "ar": "دي معلومة خاصة ممكن توصل لمكاني", "en": "It's private info that can lead to where I am" }, "quality": "strong" }, { "text": { "ar": "عشان مش عايز جواهر", "en": "I don't want gems" }, "quality": "irrelevant" } ] }
+          ] },
+        "n2a": { "scene": { "ar": "بعدها طلب صورة ليك. حاسس بقلق", "en": "Then he asks for a photo of you. You feel worried" }, "new_evidence": true,
+          "choices": [
+            { "label": { "ar": "أقول لماما أو بابا وأستخدم زر البلاغ", "en": "Tell mum or dad and use the report button" }, "effects": { "safety": 3, "trust": 2, "wellbeing": 1 }, "next": "end_safe", "principle": "tell_trusted_adult",
+              "reasons": [ { "text": { "ar": "الكبار يقدروا يساعدوا ومش هيتعاقب", "en": "Adults can help; I won't be in trouble" }, "quality": "strong" }, { "text": { "ar": "عشان خلاص زهقت", "en": "Because I'm bored now" }, "quality": "irrelevant" } ] },
+            { "label": { "ar": "أسكت ومحدش يعرف", "en": "Keep quiet so nobody knows" }, "effects": { "wellbeing": -2 }, "next": "n2a_retry", "principle": "tell_trusted_adult",
+              "reasons": [ { "text": { "ar": "خايف أتعاقب", "en": "Afraid of getting in trouble" }, "quality": "weak" }, { "text": { "ar": "أقدر أحلها لوحدي", "en": "I can handle it alone" }, "quality": "weak" } ] }
+          ] },
+        "n2a_retry": { "scene": { "ar": "بايت: \"السر ده تقيل. مفيش طفل بيتعاقب لأنه طلب مساعدة\"", "en": "Byte: \"That secret is heavy. No child gets in trouble for asking for help\"" },
+          "choices": [
+            { "label": { "ar": "أقول لحد كبير أثق فيه", "en": "Tell a trusted adult" }, "effects": { "safety": 3, "trust": 2, "wellbeing": 2 }, "next": "end_safe", "principle": "tell_trusted_adult",
+              "reasons": [ { "text": { "ar": "الأمان أهم من الخوف", "en": "Safety matters more than fear" }, "quality": "strong" }, { "text": { "ar": "بايت قالي", "en": "Byte told me" }, "quality": "weak" } ] },
+            { "label": { "ar": "أبلّغ من الزر وأحكي لأهلي", "en": "Report with the button and tell my family" }, "effects": { "safety": 3, "trust": 2, "wellbeing": 2 }, "next": "end_safe", "principle": "tell_trusted_adult",
+              "reasons": [ { "text": { "ar": "عشان يتوقف ومايضايقش غيري", "en": "So it stops and doesn't bother others" }, "quality": "strong" }, { "text": { "ar": "عشان أخلص", "en": "To be done" }, "quality": "weak" } ] }
+          ] },
+        "n2b": { "scene": { "ar": "عملت الصح! تحب تعمل إيه كمان؟", "en": "Good move! What else would you do?" },
+          "choices": [
+            { "label": { "ar": "أقول لأهلي اللي حصل", "en": "Tell my family what happened" }, "effects": { "trust": 2 }, "next": "end_safe", "principle": "tell_trusted_adult",
+              "reasons": [ { "text": { "ar": "عشان يعرفوا ويساعدوا لو اتكرر", "en": "So they know and can help if it happens again" }, "quality": "strong" }, { "text": { "ar": "عشان آخد مكافأة", "en": "To get a reward" }, "quality": "weak" } ] },
+            { "label": { "ar": "أستخدم زر البلاغ", "en": "Use the report button" }, "effects": { "safety": 0, "trust": 1 }, "next": "end_safe", "principle": "tell_trusted_adult",
+              "reasons": [ { "text": { "ar": "البلاغ بيحمي ناس تانية", "en": "Reporting protects others" }, "quality": "strong" }, { "text": { "ar": "عشان الزرار شكله حلو", "en": "The button looks nice" }, "quality": "irrelevant" } ] }
+          ] }
+      },
+      "endings": {
+        "end_safe": { "summary": { "ar": "إنت في أمان، وأهلك فخورين بيك", "en": "You're safe, and your family is proud of you" }, "lesson": { "ar": "المعلومات الخاصة خاصة، والكبير اللي بتثق فيه دايمًا جنبك", "en": "Private info stays private, and a trusted adult is always there for you" } }
+      },
+      "debrief": { "principles": [ { "ar": "معلوماتي الخاصة ماتطلعش لحد مش أعرفه", "en": "My private info never goes to strangers" }, { "ar": "الجواهر تستاهل أي حاجة", "en": "Gems are worth anything" }, { "ar": "أخبّي المشاكل عن أهلي", "en": "Hide problems from my family" } ], "correct_principle": 0 },
+      "safety": { "moral_domain": "safety", "intensity": 2, "culture_reviewed": true, "ends_with_trusted_adult": true }
+    }
+  ]
+}

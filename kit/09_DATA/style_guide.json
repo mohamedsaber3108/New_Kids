@@ -1,0 +1,107 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "register_by_field": {
+    "say": {
+      "A": "ar-EG",
+      "B": "ar-EG",
+      "C": "simplified-MSA",
+      "D": "simplified-MSA"
+    },
+    "prompt": {
+      "A": "ar-EG",
+      "B": "ar-EG",
+      "C": "MSA",
+      "D": "MSA"
+    },
+    "options": {
+      "A": "simple-MSA",
+      "B": "simple-MSA",
+      "C": "MSA",
+      "D": "MSA"
+    },
+    "hints": {
+      "A": "simple-MSA",
+      "B": "simple-MSA",
+      "C": "MSA",
+      "D": "MSA"
+    },
+    "feedback": {
+      "A": "ar-EG",
+      "B": "ar-EG",
+      "C": "simplified-MSA",
+      "D": "simplified-MSA"
+    },
+    "objective": "MSA",
+    "title": "MSA",
+    "parent_report": "MSA",
+    "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+  },
+  "egyptian_markers": [
+    "مش",
+    "عشان",
+    "ازاي",
+    "إزاي",
+    "دلوقتي",
+    "إيه",
+    "كده",
+    "بتاع",
+    "يلا",
+    "خلّينا",
+    "هـ(future prefix)",
+    "بـ(present prefix)"
+  ],
+  "register_checks": [
+    "MSA field containing >=1 Egyptian marker -> fail",
+    "ar-EG say/feedback at bands A/B with 0 markers and > 6 words -> fail"
+  ],
+  "numerals": "Western digits 0-9 in both languages; Arabic-Indic digits (٠-٩) rejected by regex. Numbers in ar and en versions must match exactly.",
+  "punctuation_ar": [
+    "،",
+    "؟",
+    "؛"
+  ],
+  "diacritics": "On-screen Arabic without tashkeel except whitelist (ambiguous words). Voiced text uses a separate tts_ar field diacritized by a deterministic diacritizer (CATT via the voice service), never by the LLM.",
+  "normalization": "Normalize hamza forms, alef maqsura and taa marbuta with one shared normalizer before any comparison/check.",
+  "readability": {
+    "A": {
+      "max_words_per_sentence": 8,
+      "max_say_words": 12,
+      "max_prompt_words": 12,
+      "offlist_word_share_max": 0.08,
+      "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+    },
+    "B": {
+      "max_words_per_sentence": 12,
+      "max_say_words": 20,
+      "max_prompt_words": 20,
+      "offlist_word_share_max": 0.08,
+      "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+    },
+    "C": {
+      "max_words_per_sentence": 18,
+      "max_say_words": 35,
+      "max_prompt_words": 35,
+      "offlist_word_share_max": 0.12,
+      "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+    },
+    "D": {
+      "max_words_per_sentence": 25,
+      "max_say_words": 60,
+      "max_prompt_words": 60,
+      "offlist_word_share_max": 0.15,
+      "word_list": "09_DATA/wordlists/ar_D.txt + en_D.txt (seeded in P-46, frozen by hash)"
+    }
+  },
+  "parity_ar_en": {
+    "length_ratio": [
+      0.6,
+      1.7
+    ],
+    "same_numbers": true,
+    "same_option_count": true,
+    "same_blank_count": true,
+    "back_translation_similarity_min": 0.85
+  },
+  "names": "Only ids from 09_DATA/names.json. Models output name ids, code renders names.",
+  "gender": "Alternate gender per item family; never stereotype roles (checked by C6 Guardian)."
+}

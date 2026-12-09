@@ -1,0 +1,258 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "atlas",
+  "names": {
+    "ar": "أطلس",
+    "en": "Atlas"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مستكشف العالم والمشروعات",
+      "roleEn": "World and projects guide",
+      "emoji": "🌍",
+      "color": "#6fb3a7",
+      "tone": "adventurous"
+    },
+    "character_file": "09_DATA/characters/atlas.json",
+    "archetype": "mentor",
+    "role_per_band": {
+      "A": "none",
+      "B": "none",
+      "C": "co",
+      "D": "co"
+    },
+    "voice_timbre": "male-adult-warm",
+    "signature_quirk_nonverbal": "spins a small globe"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "male",
+      "build": "tall, broad-shouldered, relaxed explorer stance",
+      "height_m": 1.74,
+      "fit": "m",
+      "head_to_height_ratio": "1:6.5"
+    },
+    "face": "long-oval face, warm wise eyes, thick brows, easy wide smile, strong nose",
+    "skin_tone_id": "ST7",
+    "eye_color": "#2E1D12",
+    "default_hair": {
+      "style": "m_wavy_medium",
+      "color": "HC1"
+    },
+    "default_headwear": null,
+    "signature_outfit": "signature_atlas: teal-green field jacket with patches (abstract shapes only, no flags), cream henley long-sleeve, brown trousers, hiking shoes; small backpack",
+    "palette": {
+      "primary": "#6FB3A7",
+      "secondary": "#456F68",
+      "light": "#D4E8E5",
+      "accent": "#3C8A7E",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "pocket_globe",
+      "ar": "كرة أرضية صغيرة",
+      "en": "Pocket globe",
+      "attach_bone": "SignatureProp",
+      "description": "palm-sized globe he spins; continents stylised, no political borders or labels",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/pocket_globe.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "field jacket + globe in palm + backpack"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color",
+    "headwear",
+    "headwear_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "m_short_crop",
+      "m_side_part",
+      "m_curly_short",
+      "m_wavy_medium",
+      "m_buzz",
+      "m_textured_top"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*"
+  },
+  "default_customization": {
+    "characterId": "atlas",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "m_wavy_medium",
+      "hair_color": "HC1",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "backpack",
+      "background": "bg_world"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Atlas (أطلس), World and projects guide. Fictional Egyptian boy, age impression 18 (never younger-looking than 12, never adult), build: tall, broad-shouldered, relaxed explorer stance; height 1.74 m. Face: long-oval face, warm wise eyes, thick brows, easy wide smile, strong nose. Skin tone ST7 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #2E1D12. Signature outfit: signature_atlas: teal-green field jacket with patches (abstract shapes only, no flags), cream henley long-sleeve, brown trousers, hiking shoes; small backpack. Signature item: Pocket globe - palm-sized globe he spins; continents stylised, no political borders or labels. Silhouette key: field jacket + globe in palm + backpack. Palette: primary #6FB3A7, secondary #456F68, accent #3C8A7E. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "worldly, calm, practical; adventurous tone",
+    "wink": {
+      "side": "Left",
+      "multiplier": 0.6,
+      "style": "easy left wink while the globe spins"
+    },
+    "celebrate": {
+      "style": "spins the globe, stops it with a finger, points to 'here', proud nod",
+      "clip": "SIG_atlas_celebrate"
+    },
+    "think": "slowly turns the globe, eyes following",
+    "encourage": "holds globe toward the child, open smile",
+    "calm": "globe still in palm, slow nod",
+    "surprised": "globe wobbles, eyebrows up, laughs",
+    "signature_quirk": {
+      "style": "spins a small globe",
+      "clip": "SIG_atlas_quirk"
+    },
+    "idle_flavour": "spins the globe, looks into the distance",
+    "emotion_bias": {
+      "happy": 1.1,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 0.9,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 1.1,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "atlas_n1",
+      "ar": "أطلس المسافر",
+      "en": "Traveller Atlas"
+    },
+    {
+      "id": "atlas_n2",
+      "ar": "أطلوس",
+      "en": "Atlou"
+    },
+    {
+      "id": "atlas_n3",
+      "ar": "كابتن أطلس",
+      "en": "Captain Atlas"
+    },
+    {
+      "id": "atlas_n4",
+      "ar": "أطلس العالم",
+      "en": "World Atlas"
+    },
+    {
+      "id": "atlas_n5",
+      "ar": "دليلي أطلس",
+      "en": "Guide Atlas"
+    },
+    {
+      "id": "atlas_n6",
+      "ar": "أبو الكرة",
+      "en": "Globe Keeper"
+    }
+  ],
+  "roles_on_screens": [
+    "real-world projects co-host (bands C/D)",
+    "portfolio review",
+    "world connections"
+  ],
+  "bands_visible": [
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

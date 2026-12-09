@@ -1,0 +1,1228 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "count": 76,
+  "tasks": [
+    {
+      "id": "T001",
+      "prompt": "P-01",
+      "phase": "1-foundation",
+      "phase_name": "Foundation",
+      "title": "الفئات الأربع وعقد العرض",
+      "requires": [],
+      "reviewers": [
+        "engineering-software-architect",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T002",
+      "prompt": "P-02",
+      "phase": "1-foundation",
+      "phase_name": "Foundation",
+      "title": "سجل أحداث التعلّم الموحد",
+      "requires": [
+        "P-01"
+      ],
+      "reviewers": [
+        "engineering-software-architect",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T003",
+      "prompt": "P-03",
+      "phase": "1-foundation",
+      "phase_name": "Foundation",
+      "title": "خريطة المهارات وربط المحتوى الحالي",
+      "requires": [
+        "P-02"
+      ],
+      "reviewers": [
+        "engineering-software-architect",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T004",
+      "prompt": "P-32",
+      "phase": "1-foundation",
+      "phase_name": "Foundation",
+      "title": "استيراد المنهج: 504 مهارة، 168 مستوى، 3 عوالم جديدة",
+      "requires": [
+        "P-03"
+      ],
+      "reviewers": [
+        "engineering-software-architect",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T005",
+      "prompt": "P-74",
+      "phase": "1-foundation",
+      "phase_name": "Foundation",
+      "title": "بوابة جودة الواجهة وأدوات التصميم وأول إصلاحات الصفحة الرئيسية",
+      "requires": [
+        "P-32"
+      ],
+      "reviewers": [
+        "engineering-software-architect",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T006",
+      "prompt": "P-04",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "إتقان على مستوى المهارة (BKT + قواعد حتمية)",
+      "requires": [
+        "P-74"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T007",
+      "prompt": "P-57",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "التقييم المبني على الأدلة (ECD) والقياس الخفي",
+      "requires": [
+        "P-04"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T008",
+      "prompt": "P-05",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "المراجعة المتباعدة FSRS",
+      "requires": [
+        "P-57"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T009",
+      "prompt": "P-06",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "التوصية v2 \"الخطوة التالية الأفضل\"",
+      "requires": [
+        "P-05"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T010",
+      "prompt": "P-07",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "سجل أنواع الأنشطة ومكافحة التلاعب",
+      "requires": [
+        "P-06"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T011",
+      "prompt": "P-41",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "الصعوبة التكيفية (Elo) وتحليل البنود",
+      "requires": [
+        "P-07"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T012",
+      "prompt": "P-42",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات)",
+      "requires": [
+        "P-41"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T013",
+      "prompt": "P-33",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "خريطة المستويات والتقدم والتسكين لكل محور",
+      "requires": [
+        "P-42"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T014",
+      "prompt": "P-34",
+      "phase": "2-engines",
+      "phase_name": "Learning engines",
+      "title": "سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات)",
+      "requires": [
+        "P-33"
+      ],
+      "reviewers": [
+        "engineering-backend-architect",
+        "academic-psychologist",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T015",
+      "prompt": "P-22",
+      "phase": "3-control-base",
+      "phase_name": "Admin base: CMS, roles, vault, bindings (moved before the factory)",
+      "title": "CMS بالنسخ والمصدر",
+      "requires": [
+        "P-34"
+      ],
+      "reviewers": [
+        "security-architect",
+        "security-secrets-credential-engineer",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T016",
+      "prompt": "P-63",
+      "phase": "3-control-base",
+      "phase_name": "Admin base: CMS, roles, vault, bindings (moved before the factory)",
+      "title": "مركز التحكم الإداري (1): الهيكل، والأدوار، والمصادقة الثنائية، والسجل، وخزنة الأسرار (E35)",
+      "requires": [
+        "P-22"
+      ],
+      "reviewers": [
+        "security-architect",
+        "security-secrets-credential-engineer",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T017",
+      "prompt": "P-67",
+      "phase": "3-control-base",
+      "phase_name": "Admin base: CMS, roles, vault, bindings (moved before the factory)",
+      "title": "مركز التحكم (5): غرفة المحركات، والأتمتة، والتنبيهات، والنظرة الحية (E35)",
+      "requires": [
+        "P-63"
+      ],
+      "reviewers": [
+        "security-architect",
+        "security-secrets-credential-engineer",
+        "engineering-code-reviewer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T018",
+      "prompt": "P-69",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "المولّدات أولًا: سجل المولّدات وبوابة التغطية قبل أي محتوى (E14 توسعة)",
+      "requires": [
+        "P-67"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T019",
+      "prompt": "P-37",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "إطار المولّدات + مولّدات الرياضيات",
+      "requires": [
+        "P-69"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T020",
+      "prompt": "P-38",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "مولّدات البرمجة: متاهات بمفهوم مطلوب + توقع الناتج + الإصلاح",
+      "requires": [
+        "P-37"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T021",
+      "prompt": "P-39",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "مولّدات التفكير والإنجليزية والذكاء الاصطناعي",
+      "requires": [
+        "P-38"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T022",
+      "prompt": "P-40",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "مصنع المحتوى: المدقق + مسودات الذكاء + مراحل المراجعة",
+      "requires": [
+        "P-39",
+        "P-22"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T023",
+      "prompt": "P-50",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "محرك الدستور وقوائم الفحص (Checklist Engine)",
+      "requires": [
+        "P-40"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T024",
+      "prompt": "P-46",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "المجموعة الذهبية وبوابة المعايرة",
+      "requires": [
+        "P-50"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T025",
+      "prompt": "P-47",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "لجنة المحكّمين + الأطفال المحاكون + الفريق الأحمر (L2–L4)",
+      "requires": [
+        "P-46"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T026",
+      "prompt": "P-51",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "مجلس الجودة: المحقق، والمراجعون، والداعم، والحَكَم، والنقاش",
+      "requires": [
+        "P-47"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T027",
+      "prompt": "P-71",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "عامل المصنع على السيرفر + بوابة الموديلات + الدفعات من المواصفات الثابتة",
+      "requires": [
+        "P-51",
+        "P-63",
+        "P-67"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T028",
+      "prompt": "P-72",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "كروت المعرفة ووصف المهمات الكامل داخل المصنع (لا محتوى من غير أساس)",
+      "requires": [
+        "P-71"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T029",
+      "prompt": "P-52",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "مدقق المدققين: معايرة آلية، وقنابل اختبار، واختبارات انحدار",
+      "requires": [
+        "P-72"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T030",
+      "prompt": "P-48",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "منسّق الدفعات + عينة القبول + شهادة الدفعة",
+      "requires": [
+        "P-52"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T031",
+      "prompt": "P-53",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "لوحة \"صحة المصنع\" للمالك (نظرة سريعة، بلا تعطيل)",
+      "requires": [
+        "P-48"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T032",
+      "prompt": "P-56",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "عائلات المهمات والنسخ المتكافئة ومخطط السعة",
+      "requires": [
+        "P-53"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T033",
+      "prompt": "P-58",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "مصنع الصوت: تصنيع جمل الشخصيات والسرد وفحصها آليًا (E34 · V0)",
+      "requires": [
+        "P-56",
+        "P-63"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T034",
+      "prompt": "P-73",
+      "phase": "4-generators-factory",
+      "phase_name": "Generators and server content factory",
+      "title": "أصوات الشخصيات: اختيار الأصوات، تسجيل المؤدين، طبقة تحويل الصوت، واختبار المقارنة",
+      "requires": [
+        "P-58",
+        "P-63"
+      ],
+      "reviewers": [
+        "engineering-ai-engineer",
+        "specialized-model-qa",
+        "engineering-multi-agent-systems-architect",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T035",
+      "prompt": "P-64",
+      "phase": "5-control-center",
+      "phase_name": "Control center sections",
+      "title": "مركز التحكم (2): المستخدمون، والدعوات، والإيميلات والقوالب (E35)",
+      "requires": [
+        "P-73"
+      ],
+      "reviewers": [
+        "design-ux-architect",
+        "engineering-payments-billing-engineer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T036",
+      "prompt": "P-65",
+      "phase": "5-control-center",
+      "phase_name": "Control center sections",
+      "title": "مركز التحكم (3): الباقات، والأسعار، والكوبونات، والدخول، وإعداد الدفع (E35)",
+      "requires": [
+        "P-64"
+      ],
+      "reviewers": [
+        "design-ux-architect",
+        "engineering-payments-billing-engineer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T037",
+      "prompt": "P-66",
+      "phase": "5-control-center",
+      "phase_name": "Control center sections",
+      "title": "مركز التحكم (4): استوديو التوليد (AI ويدوي ومختلط)، وسجل المولّدات، والعناصر، والصوت (E35)",
+      "requires": [
+        "P-65",
+        "P-71"
+      ],
+      "reviewers": [
+        "design-ux-architect",
+        "engineering-payments-billing-engineer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T038",
+      "prompt": "P-23",
+      "phase": "5-control-center",
+      "phase_name": "Control center sections",
+      "title": "بنّاء المهمات والتوليد بمساعدة AI",
+      "requires": [
+        "P-66",
+        "P-40"
+      ],
+      "reviewers": [
+        "design-ux-architect",
+        "engineering-payments-billing-engineer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T039",
+      "prompt": "P-24",
+      "phase": "5-control-center",
+      "phase_name": "Control center sections",
+      "title": "التحليلات بثلاث طبقات + تكلفة الـ AI",
+      "requires": [
+        "P-23"
+      ],
+      "reviewers": [
+        "design-ux-architect",
+        "engineering-payments-billing-engineer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T040",
+      "prompt": "P-25",
+      "phase": "5-control-center",
+      "phase_name": "Control center sections",
+      "title": "أعلام الميزات حسب الفئة والتجارب",
+      "requires": [
+        "P-24"
+      ],
+      "reviewers": [
+        "design-ux-architect",
+        "engineering-payments-billing-engineer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T041",
+      "prompt": "P-30",
+      "phase": "6-safety",
+      "phase_name": "Safety before any child sees new content",
+      "title": "وحدة السلامة للمشرف",
+      "requires": [
+        "P-25"
+      ],
+      "reviewers": [
+        "data-privacy-officer",
+        "security-appsec-engineer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T042",
+      "prompt": "P-36",
+      "phase": "6-safety",
+      "phase_name": "Safety before any child sees new content",
+      "title": "التسليمات والرفع الآمن",
+      "requires": [
+        "P-30"
+      ],
+      "reviewers": [
+        "data-privacy-officer",
+        "security-appsec-engineer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T043",
+      "prompt": "P-45",
+      "phase": "6-safety",
+      "phase_name": "Safety before any child sees new content",
+      "title": "حارس الرفاه ووقت الجلسة",
+      "requires": [
+        "P-36"
+      ],
+      "reviewers": [
+        "data-privacy-officer",
+        "security-appsec-engineer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T044",
+      "prompt": "P-49",
+      "phase": "6-safety",
+      "phase_name": "Safety before any child sees new content",
+      "title": "النشر التجريبي التلقائي والسحب الآلي (L7)",
+      "requires": [
+        "P-45",
+        "P-30"
+      ],
+      "reviewers": [
+        "data-privacy-officer",
+        "security-appsec-engineer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T045",
+      "prompt": "P-08",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "بازل البرمجة (الفئتان A و B)",
+      "requires": [
+        "P-49"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T046",
+      "prompt": "P-09",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "بازل + كود مقابل (الفئة C)",
+      "requires": [
+        "P-08"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T047",
+      "prompt": "P-10",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "مختبر Python (الفئة D)",
+      "requires": [
+        "P-09"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T048",
+      "prompt": "P-31",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "عالم الرياضيات ومحرك CPA (محسوس ← مصور ← مجرد)",
+      "requires": [
+        "P-10"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T049",
+      "prompt": "P-11",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "بازل الجملة الإنجليزية",
+      "requires": [
+        "P-31"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T050",
+      "prompt": "P-12",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "المفردات المتباعدة والكتابة المصححة",
+      "requires": [
+        "P-11"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T051",
+      "prompt": "P-13",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "مختبر \"درّب الروبوت\" (AI)",
+      "requires": [
+        "P-12"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T052",
+      "prompt": "P-14",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "عالم الريادة \"سوق الأفكار\"",
+      "requires": [
+        "P-13"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T053",
+      "prompt": "P-15",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "التفكير النقدي: بازل الحجة وصائد المغالطات",
+      "requires": [
+        "P-14"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T054",
+      "prompt": "P-28",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "استيراد قصص مفتوحة الترخيص",
+      "requires": [
+        "P-15"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T055",
+      "prompt": "P-35",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "محرك المواقف والقرارات",
+      "requires": [
+        "P-28"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T056",
+      "prompt": "P-43",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "عالم الحياة والرفاه والمواطنة الرقمية",
+      "requires": [
+        "P-35"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T057",
+      "prompt": "P-54",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "محرك المحاكاة E33 (1): المواقف المتحركة بـ ink + Rive",
+      "requires": [
+        "P-43"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T058",
+      "prompt": "P-55",
+      "phase": "7-domains",
+      "phase_name": "Domain experiences",
+      "title": "محرك المحاكاة E33 (2): أنظمة وفيزياء وبيانات حقيقية",
+      "requires": [
+        "P-54"
+      ],
+      "reviewers": [
+        "game-designer",
+        "level-designer",
+        "design-ui-designer",
+        "testing-accessibility-auditor",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T059",
+      "prompt": "P-26",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "طبقة الصوت المجردة",
+      "requires": [
+        "P-55"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T060",
+      "prompt": "P-59",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "صوت الشخصيات وقت التشغيل: المشغّل والكابشن والتظليل والتحكم (E34 · V0/V1)",
+      "requires": [
+        "P-26",
+        "P-58"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T061",
+      "prompt": "P-60",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "الريأكشنز والمؤثرات الصوتية (E34 · V2)",
+      "requires": [
+        "P-59"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T062",
+      "prompt": "P-61",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "صوت الطفل: إدخال صوتي اختياري على الجهاز، مقيد، ويُحذف فورًا (E34 · V3)",
+      "requires": [
+        "P-60"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T063",
+      "prompt": "P-62",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "المحاكاة الصوتية والأدوار والمكالمات التمثيلية (E34 + E33 + E12)",
+      "requires": [
+        "P-61",
+        "P-54"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T064",
+      "prompt": "P-16",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "إطار الشخصيات v2 والمنسّق",
+      "requires": [
+        "P-62"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T065",
+      "prompt": "P-76",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "الشخصيات الحية: نظام الأفاتار والتخصيص والتعبيرات ومزامنة الشفايف",
+      "requires": [
+        "P-16",
+        "P-73"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T066",
+      "prompt": "P-18",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "صانع الأفاتار",
+      "requires": [
+        "P-76"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T067",
+      "prompt": "P-19",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "\"جزيرتي\"",
+      "requires": [
+        "P-18"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T068",
+      "prompt": "P-20",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "التلعيب v2",
+      "requires": [
+        "P-19"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T069",
+      "prompt": "P-44",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "المهمات الكبرى العابرة للمحاور (Grand Quests)",
+      "requires": [
+        "P-20"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T070",
+      "prompt": "P-75",
+      "phase": "8-voice-identity",
+      "phase_name": "Voice, characters, identity",
+      "title": "تحسين كل صفحات الموقع صفحة صفحة (UI-06 إلى UI-24)",
+      "requires": [
+        "P-44",
+        "P-74"
+      ],
+      "reviewers": [
+        "narrative-designer",
+        "game-audio-engineer",
+        "design-whimsy-injector",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T071",
+      "prompt": "P-68",
+      "phase": "9-self-start-parents",
+      "phase_name": "Child self-start, parents, live tutor",
+      "title": "الطفل يبدأ بنفسه: أول 5 دقائق، ودخول صوتي لمن لا يقرأ، وسد النواقص (E01 + E16 + E34)",
+      "requires": [
+        "P-75"
+      ],
+      "reviewers": [
+        "design-ux-researcher",
+        "product-behavioral-nudge-engine",
+        "data-privacy-officer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T072",
+      "prompt": "P-17",
+      "phase": "9-self-start-parents",
+      "phase_name": "Child self-start, parents, live tutor",
+      "title": "الذكاء الحي بحواجز سقراطية وتقييمات حمراء",
+      "requires": [
+        "P-68",
+        "P-30",
+        "P-16"
+      ],
+      "reviewers": [
+        "design-ux-researcher",
+        "product-behavioral-nudge-engine",
+        "data-privacy-officer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T073",
+      "prompt": "P-21",
+      "phase": "9-self-start-parents",
+      "phase_name": "Child self-start, parents, live tutor",
+      "title": "لوحة ولي الأمر v2",
+      "requires": [
+        "P-17"
+      ],
+      "reviewers": [
+        "design-ux-researcher",
+        "product-behavioral-nudge-engine",
+        "data-privacy-officer",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T074",
+      "prompt": "P-27",
+      "phase": "10-launch",
+      "phase_name": "Offline, certificates, launch gate",
+      "title": "PWA وعمل بدون إنترنت",
+      "requires": [
+        "P-21"
+      ],
+      "reviewers": [
+        "testing-performance-benchmarker",
+        "engineering-sre",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T075",
+      "prompt": "P-29",
+      "phase": "10-launch",
+      "phase_name": "Offline, certificates, launch gate",
+      "title": "الشهادات القائمة على الأدلة",
+      "requires": [
+        "P-27"
+      ],
+      "reviewers": [
+        "testing-performance-benchmarker",
+        "engineering-sre",
+        "testing-reality-checker"
+      ]
+    },
+    {
+      "id": "T076",
+      "prompt": "P-70",
+      "phase": "10-launch",
+      "phase_name": "Offline, certificates, launch gate",
+      "title": "بوابة الإطلاق النهائية: اختبار الرحلة كاملة لكل فئة",
+      "requires": [
+        "P-29",
+        "ALL"
+      ],
+      "reviewers": [
+        "testing-performance-benchmarker",
+        "engineering-sre",
+        "testing-reality-checker"
+      ]
+    }
+  ]
+}

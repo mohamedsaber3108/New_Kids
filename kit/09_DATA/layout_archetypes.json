@@ -1,0 +1,286 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "rule": "Every activity renders inside FRAME + exactly one archetype. No custom layouts. RTL mirrors horizontally; math/code canvases stay LTR inside an RTL frame.",
+  "frame": {
+    "header": [
+      "exit",
+      "progress_dots",
+      "mute"
+    ],
+    "companion_dock": {
+      "A": "full_body",
+      "B": "side_panel",
+      "C": "button",
+      "D": "button",
+      "side": "inline-start (right in RTL)"
+    },
+    "instruction_bar": [
+      "caption",
+      "replay_voice"
+    ],
+    "action_bar": [
+      "check",
+      "im_stuck",
+      "undo"
+    ],
+    "feedback_toast": "above action_bar",
+    "safe_area": "all zones inside 16px safe padding"
+  },
+  "per_band": {
+    "A": {
+      "min_touch_px": 64,
+      "max_choices": 3,
+      "max_prompt_words": 12
+    },
+    "B": {
+      "min_touch_px": 56,
+      "max_choices": 4,
+      "max_prompt_words": 20
+    },
+    "C": {
+      "min_touch_px": 48,
+      "max_choices": 5,
+      "max_prompt_words": 35
+    },
+    "D": {
+      "min_touch_px": 44,
+      "max_choices": 6,
+      "max_prompt_words": 60
+    }
+  },
+  "archetypes": {
+    "A1_pick": {
+      "name": "Pick",
+      "zones": [
+        "prompt_card",
+        "tile_grid(2-6)"
+      ],
+      "types": [
+        "choose_one",
+        "choose_many",
+        "odd_one_out",
+        "true_false_why",
+        "listen_choose",
+        "voice_choice",
+        "spot_ai_error"
+      ]
+    },
+    "A2_pick_reason": {
+      "name": "Pick + Reason",
+      "zones": [
+        "prompt_card",
+        "pick_row",
+        "reason_row(3)"
+      ],
+      "types": [
+        "choose_with_reason",
+        "spot_flaw",
+        "claim_check"
+      ]
+    },
+    "A3_arrange": {
+      "name": "Arrange",
+      "zones": [
+        "card_tray",
+        "targets(bins|slots|line|pairs)"
+      ],
+      "types": [
+        "order",
+        "sort",
+        "match",
+        "rank",
+        "timeline",
+        "categorize_table",
+        "parsons"
+      ]
+    },
+    "A4_assemble": {
+      "name": "Assemble",
+      "zones": [
+        "piece_palette",
+        "snap_canvas",
+        "live_preview"
+      ],
+      "types": [
+        "block_puzzle",
+        "sentence_puzzle",
+        "argument_puzzle",
+        "equation_build",
+        "pattern_build",
+        "circuit_logic",
+        "decision_tree_build",
+        "logic_grid"
+      ]
+    },
+    "A5_manipulate": {
+      "name": "Manipulate",
+      "zones": [
+        "tool_stage",
+        "value_readout"
+      ],
+      "types": [
+        "base_ten_blocks",
+        "fraction_bars",
+        "number_line",
+        "bar_model",
+        "area_model",
+        "estimate",
+        "graph_plot",
+        "geometry_construct"
+      ]
+    },
+    "A6_code_run": {
+      "name": "Code Run",
+      "zones": [
+        "editor_or_puzzle",
+        "run_button",
+        "world_or_output",
+        "tests_panel"
+      ],
+      "types": [
+        "run_code",
+        "debug_fix",
+        "predict_output",
+        "maze_program",
+        "math_input"
+      ]
+    },
+    "A7_lab": {
+      "name": "Lab",
+      "zones": [
+        "data_tray",
+        "controls_panel",
+        "results_chart"
+      ],
+      "types": [
+        "train_model",
+        "test_model",
+        "explore_sim",
+        "data_explore",
+        "physics_sim",
+        "prompt_lab"
+      ]
+    },
+    "A8_scene": {
+      "name": "Scene",
+      "zones": [
+        "full_bleed_scene",
+        "dialogue_strip",
+        "choice_cards(2-4)",
+        "state_meters"
+      ],
+      "types": [
+        "situation",
+        "story_sim",
+        "venture_sim",
+        "voice_roleplay",
+        "trickster_mode",
+        "socratic_dialogue",
+        "inquiry_circle"
+      ]
+    },
+    "A9_make": {
+      "name": "Make",
+      "zones": [
+        "template_rail",
+        "work_canvas_or_form",
+        "checklist"
+      ],
+      "types": [
+        "write_short",
+        "cloze",
+        "plan_builder",
+        "budget_build",
+        "survey_build",
+        "pitch_build",
+        "draw_canvas",
+        "create_artifact"
+      ]
+    },
+    "A10_submit_reflect": {
+      "name": "Submit / Reflect",
+      "zones": [
+        "single_focus_card",
+        "record_or_upload",
+        "confirm"
+      ],
+      "types": [
+        "upload_artifact",
+        "submit_project",
+        "speak_record",
+        "read_aloud",
+        "reflect",
+        "thinking_routine",
+        "family_mission"
+      ]
+    }
+  },
+  "type_to_archetype": {
+    "choose_one": "A1_pick",
+    "choose_many": "A1_pick",
+    "odd_one_out": "A1_pick",
+    "true_false_why": "A1_pick",
+    "listen_choose": "A1_pick",
+    "voice_choice": "A1_pick",
+    "spot_ai_error": "A1_pick",
+    "choose_with_reason": "A2_pick_reason",
+    "spot_flaw": "A2_pick_reason",
+    "claim_check": "A2_pick_reason",
+    "order": "A3_arrange",
+    "sort": "A3_arrange",
+    "match": "A3_arrange",
+    "rank": "A3_arrange",
+    "timeline": "A3_arrange",
+    "categorize_table": "A3_arrange",
+    "parsons": "A3_arrange",
+    "block_puzzle": "A4_assemble",
+    "sentence_puzzle": "A4_assemble",
+    "argument_puzzle": "A4_assemble",
+    "equation_build": "A4_assemble",
+    "pattern_build": "A4_assemble",
+    "circuit_logic": "A4_assemble",
+    "decision_tree_build": "A4_assemble",
+    "logic_grid": "A4_assemble",
+    "base_ten_blocks": "A5_manipulate",
+    "fraction_bars": "A5_manipulate",
+    "number_line": "A5_manipulate",
+    "bar_model": "A5_manipulate",
+    "area_model": "A5_manipulate",
+    "estimate": "A5_manipulate",
+    "graph_plot": "A5_manipulate",
+    "geometry_construct": "A5_manipulate",
+    "run_code": "A6_code_run",
+    "debug_fix": "A6_code_run",
+    "predict_output": "A6_code_run",
+    "maze_program": "A6_code_run",
+    "math_input": "A6_code_run",
+    "train_model": "A7_lab",
+    "test_model": "A7_lab",
+    "explore_sim": "A7_lab",
+    "data_explore": "A7_lab",
+    "physics_sim": "A7_lab",
+    "prompt_lab": "A7_lab",
+    "situation": "A8_scene",
+    "story_sim": "A8_scene",
+    "venture_sim": "A8_scene",
+    "voice_roleplay": "A8_scene",
+    "trickster_mode": "A8_scene",
+    "socratic_dialogue": "A8_scene",
+    "inquiry_circle": "A8_scene",
+    "write_short": "A9_make",
+    "cloze": "A9_make",
+    "plan_builder": "A9_make",
+    "budget_build": "A9_make",
+    "survey_build": "A9_make",
+    "pitch_build": "A9_make",
+    "draw_canvas": "A9_make",
+    "create_artifact": "A9_make",
+    "upload_artifact": "A10_submit_reflect",
+    "submit_project": "A10_submit_reflect",
+    "speak_record": "A10_submit_reflect",
+    "read_aloud": "A10_submit_reflect",
+    "reflect": "A10_submit_reflect",
+    "thinking_routine": "A10_submit_reflect",
+    "family_mission": "A10_submit_reflect"
+  }
+}

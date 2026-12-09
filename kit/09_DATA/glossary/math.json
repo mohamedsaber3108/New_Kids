@@ -1,0 +1,51 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "domain": "math",
+  "rule": "Concept named in a spec must use ar_msa (MSA fields) or ar_eg (ar-EG fields) exactly; forbidden_synonyms -> fail. Extend only by adding entries (P-46).",
+  "entries": [
+    {
+      "concept_id": "math.fraction",
+      "ar_msa": "كسر",
+      "ar_eg": "كسر",
+      "en": "fraction",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "math.numerator",
+      "ar_msa": "بسط",
+      "ar_eg": "بسط",
+      "en": "numerator",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "math.denominator",
+      "ar_msa": "مقام",
+      "ar_eg": "مقام",
+      "en": "denominator",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "math.equation",
+      "ar_msa": "معادلة",
+      "ar_eg": "معادلة",
+      "en": "equation",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "math.estimate",
+      "ar_msa": "تقدير",
+      "ar_eg": "تقدير",
+      "en": "estimate",
+      "forbidden_synonyms": [
+        "تخمين"
+      ]
+    },
+    {
+      "concept_id": "math.area",
+      "ar_msa": "مساحة",
+      "ar_eg": "مساحة",
+      "en": "area",
+      "forbidden_synonyms": []
+    }
+  ]
+}

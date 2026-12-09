@@ -1,0 +1,188 @@
+{
+  "_readme": "Gold examples for the content factory (P-40) and runtime tests (P-34). Each entry = { mission (matches 04_MISSION_ENGINE/schemas/mission.schema.json), keys (SERVER ONLY, never sent to the browser) }. Copy the pattern, not the text.",
+  "items": [
+    {
+      "mission": {
+        "id": "code.L02.repeat-garden", "version": 1, "domain": "code", "level": 2, "band": "A", "kind": "learn",
+        "skill_ids": ["code.L02.s1", "code.L02.s2"],
+        "title": { "ar": "جنينة التكرار", "en": "The repeat garden" },
+        "objective": { "ar": "يستخدم قطعة التكرار بدل تكرار نفس الخطوة", "en": "Use a repeat block instead of copying the same step" },
+        "companion": "codey", "teaching_mode": "worked_example", "estimated_minutes": 6,
+        "steps": [
+          { "step": "hook", "say": { "ar": "الوردة عطشانة! نسقيها بأقل قطع؟", "en": "The flower is thirsty! Fewest blocks?" },
+            "activity": { "type": "choose_one", "prompt": { "ar": "كام خطوة للوردة؟", "en": "How many steps to the flower?" },
+              "payload": { "options": [{ "id": "a", "label": "3" }, { "id": "b", "label": "4" }, { "id": "c", "label": "5" }], "image": "garden_grid_4.svg" },
+              "answer_key_ref": "k1", "evidence_weight": "medium",
+              "a11y": { "alt": { "ar": "شبكة فيها روبوت وعلى بعد 4 مربعات وردة", "en": "Grid with a robot 4 squares from a flower" } } } },
+          { "step": "explore", "say": { "ar": "شوف: قطعة كرّر 4 بتعمل نفس الشغل!", "en": "Look: repeat 4 does the same job!" },
+            "activity": { "type": "block_puzzle", "prompt": { "ar": "شغّل المثال", "en": "Run the example" },
+              "payload": { "mode": "worked_example", "workspace": "repeat4_forward", "toolbox": ["forward", "repeat"] }, "evidence_weight": "none" } },
+          { "step": "try", "activity": { "type": "maze_program", "prompt": { "ar": "وصّل الروبوت للوردة بقطعتين بس", "en": "Reach the flower with only 2 blocks" },
+              "generator": { "id": "gen.code.maze", "params": { "concept": "repeat", "maxBlocks": 2, "grid": 5 } },
+              "hints": [ { "ar": "بتعيد نفس الخطوة كام مرة؟", "en": "How many times do you repeat the same step?" },
+                         { "ar": "القطعة اللي فيها رقم بتكرر اللي جواها", "en": "The block with a number repeats what is inside it" },
+                         { "ar": "حط امشِ جوه كرّر", "en": "Put forward inside repeat" } ],
+              "answer_key_ref": "k2", "evidence_weight": "strong",
+              "a11y": { "keyboard": "blockly-keyboard-nav" } } },
+          { "step": "apply", "activity": { "type": "maze_program", "prompt": { "ar": "وردة أبعد! نفس الفكرة", "en": "A farther flower! Same idea" },
+              "generator": { "id": "gen.code.maze", "params": { "concept": "repeat", "maxBlocks": 2, "grid": 7 } }, "answer_key_ref": "k3", "evidence_weight": "strong" } },
+          { "step": "reflect", "say": { "ar": "إيه أسهل: 6 قطع ولا قطعتين؟", "en": "Easier: 6 blocks or 2?" },
+            "activity": { "type": "reflect", "payload": { "faces": ["😀", "🙂", "🤔"] }, "evidence_weight": "none" } }
+        ],
+        "rewards": { "collectible": "golden_repeat_block", "reason": { "ar": "استخدمت التكرار في متاهتين", "en": "You used repeat in two mazes" } },
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 21 }
+      },
+      "keys": { "k1": { "answer": "b" }, "k2": { "solver": "maze_sim", "requireConcept": "repeat" }, "k3": { "solver": "maze_sim", "requireConcept": "repeat" } }
+    },
+    {
+      "mission": {
+        "id": "math.L09.fraction-feast", "version": 1, "domain": "math", "level": 9, "band": "B", "kind": "practice",
+        "skill_ids": ["math.L09.s2"],
+        "title": { "ar": "عزومة الكسور", "en": "The fraction feast" },
+        "objective": { "ar": "يقارن كسورًا مختلفة المقام بالنماذج ثم بالرموز", "en": "Compare fractions with different denominators using models then symbols" },
+        "companion": "rex", "teaching_mode": "practice", "estimated_minutes": 10,
+        "steps": [
+          { "step": "hook", "say": { "ar": "قطعة من بيتزا مقسومة 3 ولا من بيتزا مقسومة 8؟", "en": "A slice from a pizza cut in 3 or one cut in 8?" },
+            "activity": { "type": "choose_one", "payload": { "options": [{ "id": "a", "label": "1/3" }, { "id": "b", "label": "1/8" }] }, "answer_key_ref": "k1", "evidence_weight": "medium" } },
+          { "step": "explore", "activity": { "type": "fraction_bars", "prompt": { "ar": "حط 2/3 و 3/4 جنب بعض", "en": "Place 2/3 and 3/4 side by side" },
+              "payload": { "targets": ["2/3", "3/4"], "cpa": "pictorial" }, "answer_key_ref": "k2", "evidence_weight": "strong" } },
+          { "step": "try", "activity": { "type": "choose_with_reason", "prompt": { "ar": "أيهما أكبر: 3/5 أم 4/7؟", "en": "Which is bigger: 3/5 or 4/7?" },
+              "generator": { "id": "gen.math.fraction_compare", "params": { "maxDen": 10 } },
+              "hints": [ { "ar": "نخلي المقامات زي بعض", "en": "Make the denominators the same" }, { "ar": "جرّب مقام 35", "en": "Try denominator 35" } ],
+              "answer_key_ref": "k3", "evidence_weight": "strong" } },
+          { "step": "explain_why", "activity": { "type": "true_false_why", "prompt": { "ar": "سمير قال: 1/9 أكبر من 1/5 لأن 9 أكبر. صح؟", "en": "Samir says 1/9 > 1/5 because 9 is bigger. True?" },
+              "payload": { "reasons": [ { "id": "r1", "text": { "ar": "المقام الأكبر يعني قطع أصغر", "en": "A bigger denominator means smaller pieces" } }, { "id": "r2", "text": { "ar": "9 رقم أكبر", "en": "9 is a bigger number" } } ] },
+              "answer_key_ref": "k4", "evidence_weight": "strong" } },
+          { "step": "reflect", "activity": { "type": "reflect", "evidence_weight": "none" } }
+        ],
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 20 }
+      },
+      "keys": { "k1": { "answer": "a" }, "k2": { "solver": "fraction_bars", "expect": "3/4>2/3" }, "k3": { "solver": "fraction_compare", "misconceptions": { "bigger_denominator_bigger": "M-FR-01" } }, "k4": { "answer": false, "reason": "r1", "misconception_id": "M-FR-01" } }
+    },
+    {
+      "mission": {
+        "id": "eng.L09.yesterday-adventure", "version": 1, "domain": "eng", "level": 9, "band": "B", "kind": "apply",
+        "skill_ids": ["eng.L09.s1", "eng.L09.s3"],
+        "title": { "ar": "مغامرة امبارح", "en": "Yesterday's adventure" },
+        "objective": { "ar": "يحكي قصة قصيرة بالماضي البسيط بترتيب أول/ثم/أخيرًا", "en": "Tell a short story in the past simple with first/then/finally" },
+        "companion": "luma", "estimated_minutes": 9,
+        "steps": [
+          { "step": "hook", "say": { "ar": "لوما ضيّعت شنطتها امبارح! تساعدها تحكي؟", "en": "Luma lost her bag yesterday! Help her tell it?" },
+            "activity": { "type": "listen_choose", "payload": { "audio": "luma_lost_bag.mp3", "transcript": "Yesterday I walked to the park.", "options": ["park.svg", "school.svg", "beach.svg"] }, "answer_key_ref": "k1", "evidence_weight": "strong" } },
+          { "step": "try", "activity": { "type": "sentence_puzzle", "prompt": { "ar": "ركّب الجملة", "en": "Build the sentence" },
+              "payload": { "tiles": [ { "t": "Then", "pos": "connector" }, { "t": "I", "pos": "subject" }, { "t": "looked", "pos": "verb" }, { "t": "under the bench", "pos": "place" } ] },
+              "answer_key_ref": "k2", "evidence_weight": "strong" } },
+          { "step": "apply", "activity": { "type": "order", "prompt": { "ar": "رتّب القصة", "en": "Order the story" },
+              "payload": { "cards": ["Finally, I found it in my room!", "First, I walked to the park.", "Then, I looked under the bench."] }, "answer_key_ref": "k3", "evidence_weight": "strong" } },
+          { "step": "make_submit", "activity": { "type": "write_short", "prompt": { "ar": "اكتب جملة عن حاجة عملتها امبارح", "en": "Write one sentence about something you did yesterday" },
+              "payload": { "minWords": 4, "maxWords": 15, "checks": ["past_tense_verb"] }, "evidence_weight": "medium" } },
+          { "step": "reflect", "activity": { "type": "reflect", "evidence_weight": "none" } }
+        ],
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 20 }
+      },
+      "keys": { "k1": { "answer": "park.svg" }, "k2": { "accepted": [["Then", "I", "looked", "under the bench"]] }, "k3": { "order": [1, 2, 0] } }
+    },
+    {
+      "mission": {
+        "id": "ai.L10.the-white-cat-problem", "version": 1, "domain": "ai", "level": 10, "band": "B", "kind": "apply",
+        "skill_ids": ["ai.L10.s1", "ai.L10.s2"],
+        "title": { "ar": "مشكلة القطط البيضا", "en": "The white-cat problem" },
+        "objective": { "ar": "يكتشف أن البيانات الناقصة تسبب أخطاء ويصلحها بالموازنة", "en": "Discover missing data causes errors and fix it by balancing" },
+        "companion": "nova", "teaching_mode": "guided_explore", "estimated_minutes": 11,
+        "steps": [
+          { "step": "predict", "activity": { "type": "choose_one", "prompt": { "ar": "دربنا الروبوت على قطط بيضا بس. هيعرف القطة السودا؟", "en": "We trained only on white cats. Will it know a black cat?" },
+              "payload": { "options": [{ "id": "y", "label": { "ar": "أيوه", "en": "Yes" } }, { "id": "n", "label": { "ar": "لأ", "en": "No" } }, { "id": "m", "label": { "ar": "مش متأكد", "en": "Not sure" } }] }, "evidence_weight": "none" } },
+          { "step": "explore", "activity": { "type": "train_model", "payload": { "dataset": { "generator": "gen.ai.dataset_sort", "bias": { "cat_color_white": 0.9 } }, "classes": ["cat", "dog"] }, "evidence_weight": "medium" } },
+          { "step": "try", "activity": { "type": "test_model", "prompt": { "ar": "اختبره! مين غلط؟", "en": "Test it! Which ones are wrong?" }, "payload": { "testSet": "mixed_colors_12" }, "answer_key_ref": "k1", "evidence_weight": "strong" } },
+          { "step": "apply", "activity": { "type": "choose_with_reason", "prompt": { "ar": "نصلحها إزاي؟", "en": "How do we fix it?" },
+              "payload": { "options": [ { "id": "a", "label": { "ar": "نضيف قطط بألوان مختلفة", "en": "Add cats of many colors" } }, { "id": "b", "label": { "ar": "ندرّب أكتر على نفس الصور", "en": "Train longer on the same pictures" } }, { "id": "c", "label": { "ar": "نشيل القطط السودا من الاختبار", "en": "Remove black cats from the test" } } ] },
+              "answer_key_ref": "k2", "evidence_weight": "strong" } },
+          { "step": "reflect", "say": { "ar": "فين ممكن يحصل ده في الحقيقة؟", "en": "Where could this happen in real life?" }, "activity": { "type": "reflect", "evidence_weight": "none" } }
+        ],
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 22 }
+      },
+      "keys": { "k1": { "solver": "identify_misclassified" }, "k2": { "answer": "a", "weak": ["b"], "irrelevant": ["c"] } }
+    },
+    {
+      "mission": {
+        "id": "ent.L06.juice-stand-day", "version": 1, "domain": "ent", "level": 6, "band": "A", "kind": "project",
+        "skill_ids": ["ent.L06.s1", "ent.L06.s2", "ent.L06.s3"],
+        "title": { "ar": "يوم في كشك العصير", "en": "A day at the juice stand" },
+        "objective": { "ar": "يحسب التكلفة والسعر والربح بعملات المحاكاة", "en": "Work out cost, price and profit with sim coins" },
+        "companion": "adam", "teaching_mode": "project", "estimated_minutes": 12,
+        "steps": [
+          { "step": "hook", "say": { "ar": "عندك 20 عملة. هنفتح كشك عصير!", "en": "You have 20 coins. Let's open a juice stand!" }, "activity": { "type": "choose_one", "payload": { "options": [ { "id": "o", "label": { "ar": "برتقان", "en": "Orange" } }, { "id": "m", "label": { "ar": "مانجا", "en": "Mango" } } ] }, "evidence_weight": "none" } },
+          { "step": "try", "activity": { "type": "budget_build", "prompt": { "ar": "اشتري الحاجات بـ 20 عملة", "en": "Buy supplies with 20 coins" }, "payload": { "budget": 20, "items": [ { "id": "fruit", "price": 2 }, { "id": "cups", "price": 1 }, { "id": "sign", "price": 3 } ] }, "answer_key_ref": "k1", "evidence_weight": "strong" } },
+          { "step": "apply", "activity": { "type": "situation", "payload": { "situation_id": "sit.ent.market_day.A.001" }, "evidence_weight": "strong" } },
+          { "step": "make_submit", "activity": { "type": "draw_canvas", "prompt": { "ar": "ارسم لافتة الكشك", "en": "Draw your stand's sign" }, "evidence_weight": "none" } },
+          { "step": "reflect", "activity": { "type": "reflect", "evidence_weight": "none" } }
+        ],
+        "rewards": { "collectible": "island_juice_stand", "reason": { "ar": "حسبت ربحك بنفسك", "en": "You worked out your own profit" } },
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 21 }
+      },
+      "keys": { "k1": { "solver": "budget_constraints", "maxSpend": 20, "mustInclude": ["fruit", "cups"] } }
+    },
+    {
+      "mission": {
+        "id": "ct.L14.who-said-it", "version": 1, "domain": "ct", "level": 14, "band": "C", "kind": "practice",
+        "skill_ids": ["ct.L14.s1", "ct.L14.s2"],
+        "title": { "ar": "الهجوم على الشخص", "en": "Attacking the person" },
+        "objective": { "ar": "يميز مغالطة الشخصنة ويعيد صياغة الحجة بإنصاف", "en": "Spot ad hominem and rewrite the argument fairly" },
+        "companion": "faris", "teaching_mode": "productive_failure", "estimated_minutes": 14,
+        "steps": [
+          { "step": "hook", "activity": { "type": "rank", "prompt": { "ar": "رتّب الردود من الأقوى للأضعف", "en": "Rank the replies strongest to weakest" }, "payload": { "claim": { "ar": "لازم الفسحة تبقى أطول", "en": "Break time should be longer" }, "replies": ["data_reply", "insult_reply", "experience_reply"] }, "evidence_weight": "none" } },
+          { "step": "explore", "activity": { "type": "thinking_routine", "payload": { "routine": "claim_support_question" }, "evidence_weight": "medium" } },
+          { "step": "try", "activity": { "type": "spot_flaw", "prompt": { "ar": "فين الغلطة في الحجة دي؟", "en": "Where is the flaw in this argument?" }, "payload": { "argumentCards": ["c1", "c2", "c3"] }, "answer_key_ref": "k1", "evidence_weight": "strong" } },
+          { "step": "apply", "activity": { "type": "argument_puzzle", "prompt": { "ar": "ركّب ردًا منصفًا", "en": "Build a fair reply" }, "payload": { "slots": ["claim", "evidence", "link", "objection"], "pieces": ["p1", "p2", "p3", "p4", "p5", "p6"] }, "answer_key_ref": "k2", "evidence_weight": "strong" } },
+          { "step": "explain_why", "activity": { "type": "write_short", "payload": { "minWords": 8, "maxWords": 40 }, "evidence_weight": "medium" } },
+          { "step": "reflect", "activity": { "type": "reflect", "evidence_weight": "none" } }
+        ],
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 20 }
+      },
+      "keys": { "k1": { "answer": "c2", "fallacy": "ad_hominem" }, "k2": { "slots": { "claim": ["p1"], "evidence": ["p3", "p4"], "link": ["p5"], "objection": ["p6"] } } }
+    },
+    {
+      "mission": {
+        "id": "life.L07.forever-post", "version": 1, "domain": "life", "level": 7, "band": "B", "kind": "learn",
+        "skill_ids": ["life.L07.s1"],
+        "title": { "ar": "المنشور اللي ما بيتمسحش", "en": "The post that never disappears" },
+        "objective": { "ar": "يعرف أن ما يُنشر قد يبقى ويختار قبل النشر", "en": "Know that posts can stay and choose before posting" },
+        "companion": "byte", "estimated_minutes": 8,
+        "steps": [
+          { "step": "hook", "say": { "ar": "لو مسحت صورة، بتختفي فعلًا؟", "en": "If you delete a photo, is it really gone?" }, "activity": { "type": "choose_one", "payload": { "options": [ { "id": "y", "label": { "ar": "أيوه", "en": "Yes" } }, { "id": "n", "label": { "ar": "مش دايمًا", "en": "Not always" } } ] }, "answer_key_ref": "k1", "evidence_weight": "medium" } },
+          { "step": "explore", "activity": { "type": "explore_sim", "payload": { "sim": "share_ripple", "note": "shows copies spreading after a share" }, "evidence_weight": "none" } },
+          { "step": "try", "activity": { "type": "sort", "prompt": { "ar": "انشر ولا لأ؟", "en": "Post it or not?" }, "payload": { "cards": ["drawing", "home_address", "school_uniform_photo", "pet_without_name"], "bins": ["ok", "not_ok"] }, "answer_key_ref": "k2", "evidence_weight": "strong" } },
+          { "step": "apply", "activity": { "type": "situation", "payload": { "situation_id": "sit.life.online_safety.B.001" }, "evidence_weight": "strong" } },
+          { "step": "reflect", "activity": { "type": "reflect", "evidence_weight": "none" } }
+        ],
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 21 }
+      },
+      "keys": { "k1": { "answer": "n" }, "k2": { "bins": { "ok": ["drawing", "pet_without_name"], "not_ok": ["home_address", "school_uniform_photo"] } } }
+    },
+    {
+      "mission": {
+        "id": "code.L19.grade-helper", "version": 1, "domain": "code", "level": 19, "band": "D", "kind": "challenge",
+        "skill_ids": ["code.L19.s2", "code.L19.s3"],
+        "title": { "ar": "مساعد المذاكرة", "en": "Study helper" },
+        "objective": { "ar": "يكتب دالة بايثون تعيد قيمة وتجتاز الاختبارات", "en": "Write a Python function that returns a value and passes tests" },
+        "companion": "codey", "teaching_mode": "practice", "estimated_minutes": 18,
+        "steps": [
+          { "step": "hook", "activity": { "type": "predict_output", "payload": { "lang": "python", "code": "print(sum([3, 4, 5]) / 3)" }, "answer_key_ref": "k1", "evidence_weight": "strong" } },
+          { "step": "try", "activity": { "type": "run_code", "prompt": { "ar": "اكتب average(scores) ترجع المتوسط، و0 لو القائمة فاضية", "en": "Write average(scores) returning the mean, or 0 for an empty list" }, "payload": { "lang": "python", "starter": "def average(scores):\n    pass\n", "publicTests": ["average([2, 4]) == 3"] }, "answer_key_ref": "k2", "evidence_weight": "strong" } },
+          { "step": "apply", "activity": { "type": "debug_fix", "payload": { "lang": "python", "generator": "gen.code.debug_fix" }, "answer_key_ref": "k3", "evidence_weight": "strong" } },
+          { "step": "reflect", "activity": { "type": "reflect", "evidence_weight": "none" } }
+        ],
+        "provenance": { "source": "authored", "license": "proprietary-usam" },
+        "review": { "status": "approved", "rubric_score": 20 }
+      },
+      "keys": { "k1": { "answer": "4.0" }, "k2": { "hiddenTests": ["average([]) == 0", "average([5]) == 5", "abs(average([1, 2]) - 1.5) < 1e-9"] }, "k3": { "solver": "tests_pass_after_fix" } }
+    }
+  ]
+}

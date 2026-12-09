@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/rank",
+  "title": "Public payload for activity type rank (archetype A3_arrange)",
+  "x-archetype": "A3_arrange",
+  "x-keys-schema": "../keys/A3_arrange.keys.schema.json",
+  "x-bands": "BCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "stem",
+    "items",
+    "mode"
+  ],
+  "properties": {
+    "type": {
+      "const": "rank"
+    },
+    "stem": {
+      "$ref": "#/$defs/bi"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^i[0-9]{1,2}$"
+          },
+          "text": {
+            "$ref": "#/$defs/bi"
+          },
+          "media_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mode": {
+      "enum": [
+        "order",
+        "bins",
+        "pairs",
+        "rank",
+        "table"
+      ]
+    },
+    "targets": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^i[0-9]{1,2}$"
+          },
+          "text": {
+            "$ref": "#/$defs/bi"
+          },
+          "media_ref": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

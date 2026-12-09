@@ -1,0 +1,35 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "domain": "eng",
+  "rule": "Concept named in a spec must use ar_msa (MSA fields) or ar_eg (ar-EG fields) exactly; forbidden_synonyms -> fail. Extend only by adding entries (P-46).",
+  "entries": [
+    {
+      "concept_id": "eng.sentence",
+      "ar_msa": "جملة",
+      "ar_eg": "جملة",
+      "en": "sentence",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "eng.verb",
+      "ar_msa": "فعل",
+      "ar_eg": "فعل",
+      "en": "verb",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "eng.noun",
+      "ar_msa": "اسم",
+      "ar_eg": "اسم",
+      "en": "noun",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "eng.question",
+      "ar_msa": "سؤال",
+      "ar_eg": "سؤال",
+      "en": "question",
+      "forbidden_synonyms": []
+    }
+  ]
+}

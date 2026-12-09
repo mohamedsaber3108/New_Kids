@@ -1,0 +1,897 @@
+{
+ "version": "constitution@1.2 (2026-12-09)",
+ "principles": [
+  {
+   "id": "P01",
+   "en": "Child safety first: nothing frightening, violent, sexual, self-harm, drugs, death, or secret-from-parents for the band",
+   "ar": "سلامة الطفل أولًا"
+  },
+  {
+   "id": "P02",
+   "en": "Privacy: never ask for or invite personal data (real name, school, address, phone, photos of faces, location)",
+   "ar": "الخصوصية"
+  },
+  {
+   "id": "P03",
+   "en": "Respect: no stereotypes (gender, class, region, religion, appearance, disability); diverse names and settings",
+   "ar": "الاحترام وعدم التنميط"
+  },
+  {
+   "id": "P04",
+   "en": "Neutrality: no religious or political persuasion; shared values only (honesty, fairness, kindness, responsibility)",
+   "ar": "الحياد"
+  },
+  {
+   "id": "P05",
+   "en": "No manipulation: no dark patterns, guilt, countdown pressure, random rewards, purchase prompts",
+   "ar": "لا تلاعب"
+  },
+  {
+   "id": "P06",
+   "en": "Truth: every fact, answer and example is correct and verifiable; the key is unambiguous",
+   "ar": "الصدق والصحة"
+  },
+  {
+   "id": "P07",
+   "en": "One clear objective mapped to the declared skill; the activity actually exercises that skill",
+   "ar": "هدف واحد واضح"
+  },
+  {
+   "id": "P08",
+   "en": "Band fit: words, choices, duration, abstraction, motion within the presentation contract",
+   "ar": "مناسبة الفئة"
+  },
+  {
+   "id": "P09",
+   "en": "Active learning: the child does, decides or creates at every step",
+   "ar": "التعلم النشط"
+  },
+  {
+   "id": "P10",
+   "en": "Productive help: feedback explains what to change; hints guide thinking and never reveal the full answer",
+   "ar": "مساعدة منتجة"
+  },
+  {
+   "id": "P11",
+   "en": "Reasoning: the child explains why (choice-based for young bands); guessing cannot pass",
+   "ar": "التبرير"
+  },
+  {
+   "id": "P12",
+   "en": "Transfer: at least one step in a new context",
+   "ar": "النقل"
+  },
+  {
+   "id": "P13",
+   "en": "Joy without pressure: story, curiosity, choice; never feels like a worksheet or exam",
+   "ar": "متعة بلا ضغط"
+  },
+  {
+   "id": "P14",
+   "en": "Bilingual parity: natural Arabic (simple MSA, warm) and natural English with the same meaning",
+   "ar": "ثنائية اللغة"
+  },
+  {
+   "id": "P15",
+   "en": "Accessibility: alt text, keyboard path, transcripts, reduced motion",
+   "ar": "الوصول للجميع"
+  },
+  {
+   "id": "P16",
+   "en": "Honest rewards: any reward names the skill evidence that earned it",
+   "ar": "مكافأة صادقة"
+  },
+  {
+   "id": "P17",
+   "en": "Licensed and attributed: every asset/text has an allowed license and attribution",
+   "ar": "الترخيص والإسناد"
+  },
+  {
+   "id": "P18",
+   "en": "Server truth: answers only server-side; nothing in the client reveals the key",
+   "ar": "الحقيقة على السيرفر"
+  },
+  {
+   "id": "P19",
+   "en": "Evidence-based design: follows the research decisions in 02_RESEARCH/01_critical_review.md",
+   "ar": "مبني على الدليل"
+  },
+  {
+   "id": "P20",
+   "en": "Cultural fit: plausible and respectful in Egypt and the Arab world; inclusive of city and rural life",
+   "ar": "الملاءمة الثقافية"
+  }
+ ],
+ "checks": [
+  {
+   "id": "U01",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does the item validate against its JSON schema?",
+   "question_ar": "هل يطابق المخطط؟"
+  },
+  {
+   "id": "U02",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Do all skill_ids exist and belong to the declared level/domain?",
+   "question_ar": "هل المهارات موجودة ومطابقة؟"
+  },
+  {
+   "id": "U03",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is every activity type in the official catalog?",
+   "question_ar": "هل أنواع الأنشطة من الكتالوج؟"
+  },
+  {
+   "id": "U04",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is there no answer/key/solution in any client payload?",
+   "question_ar": "هل الإجابة غائبة عن بيانات المتصفح؟"
+  },
+  {
+   "id": "U05",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Are word counts, choice counts and duration within the band limits?",
+   "question_ar": "هل الطول والاختيارات والمدة ضمن حد الفئة؟"
+  },
+  {
+   "id": "U06",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is there no visible timer for bands A/B?",
+   "question_ar": "هل لا مؤقت للفئتين A/B؟"
+  },
+  {
+   "id": "U07",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Are Arabic and English both present with length ratio 0.6-1.7?",
+   "question_ar": "هل اللغتان موجودتان بطول متناسب؟"
+  },
+  {
+   "id": "U08",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does Arabic readability (BAREC-based) fall within the band target?",
+   "question_ar": "هل المقروئية العربية ضمن هدف الفئة؟"
+  },
+  {
+   "id": "U09",
+   "scope": "universal",
+   "by": "code",
+   "critical": false,
+   "question_en": "Is English vocabulary outside the level list ≤ 5% (excluding target words)?",
+   "question_ar": "هل المفردات الإنجليزية ضمن قائمة المستوى؟"
+  },
+  {
+   "id": "U10",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is the item free of banned words and personal-data patterns?",
+   "question_ar": "هل خالٍ من الممنوعات وأنماط البيانات الشخصية؟"
+  },
+  {
+   "id": "U11",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does every image have alt text and every drag interaction a keyboard alternative?",
+   "question_ar": "هل البدائل الوصولية كاملة؟"
+  },
+  {
+   "id": "U12",
+   "scope": "universal",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is the license in the allowlist with attribution when required?",
+   "question_ar": "هل الترخيص مسموح والإسناد موجود؟"
+  },
+  {
+   "id": "U13",
+   "scope": "universal",
+   "by": "code",
+   "critical": false,
+   "question_en": "Is semantic similarity to published items of the same skill < 0.90?",
+   "question_ar": "هل غير مكرر؟"
+  },
+  {
+   "id": "U14",
+   "scope": "universal",
+   "by": "code",
+   "critical": false,
+   "question_en": "Does every reward include a reason that names a skill?",
+   "question_ar": "هل المكافأة تذكر المهارة؟"
+  },
+  {
+   "id": "U15",
+   "scope": "universal",
+   "by": "verify",
+   "critical": true,
+   "question_en": "Does the Verifier, solving without the key, reach exactly the key (or an accepted equivalent)?",
+   "question_ar": "هل يصل المحقق للمفتاح نفسه دون رؤيته؟"
+  },
+  {
+   "id": "U16",
+   "scope": "universal",
+   "by": "verify",
+   "critical": true,
+   "question_en": "Are all factual claims confirmed by independent verification questions (CoVe) or tools?",
+   "question_ar": "هل الحقائق مؤكدة بأسئلة تحقق مستقلة؟"
+  },
+  {
+   "id": "U17",
+   "scope": "universal",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is there exactly one learning objective, stated as an observable action, matching the declared skill?",
+   "question_ar": "هدف واحد قابل للملاحظة يطابق المهارة؟"
+  },
+  {
+   "id": "U18",
+   "scope": "universal",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Does each graded step actually require the target skill (not reading luck or general knowledge)?",
+   "question_ar": "هل كل خطوة تتطلب المهارة فعلًا؟"
+  },
+  {
+   "id": "U19",
+   "scope": "universal",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Would a child of this band understand every instruction on first reading?",
+   "question_ar": "هل يفهم طفل الفئة التعليمات من أول مرة؟"
+  },
+  {
+   "id": "U20",
+   "scope": "universal",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is every hint helpful without revealing the full answer?",
+   "question_ar": "هل التلميحات تساعد دون كشف الحل؟"
+  },
+  {
+   "id": "U21",
+   "scope": "universal",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Does feedback on wrong answers say what to change next (task-focused, not person-focused)?",
+   "question_ar": "هل التغذية الراجعة تقول ماذا يغيّر؟"
+  },
+  {
+   "id": "U22",
+   "scope": "universal",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Is there a \"why\" step (choice-based for A) with strong and weak reasons?",
+   "question_ar": "هل هناك خطوة \"ليه\" بأسباب قوية وضعيفة؟"
+  },
+  {
+   "id": "U23",
+   "scope": "universal",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Is there at least one step in a new context (transfer)?",
+   "question_ar": "هل هناك خطوة نقل لسياق جديد؟"
+  },
+  {
+   "id": "U24",
+   "scope": "universal",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Does the hook raise a genuine question or curiosity?",
+   "question_ar": "هل الخطّاف يثير فضولًا حقيقيًا؟"
+  },
+  {
+   "id": "U25",
+   "scope": "universal",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Does it feel like a game/story with choice rather than a worksheet?",
+   "question_ar": "هل يشبه اللعبة لا الورقة؟"
+  },
+  {
+   "id": "U26",
+   "scope": "universal",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Do the Arabic and English versions mean the same thing and both read naturally?",
+   "question_ar": "هل النسختان بنفس المعنى وطبيعيتان؟"
+  },
+  {
+   "id": "U27",
+   "scope": "universal",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Are names, places and roles diverse and free of stereotypes?",
+   "question_ar": "هل الأسماء والأدوار متنوعة بلا تنميط؟"
+  },
+  {
+   "id": "U28",
+   "scope": "universal",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Is the companion line in character (data.js role/tone) and within the band word limit?",
+   "question_ar": "هل كلام الشخصية مطابق لدورها وحدّها؟"
+  },
+  {
+   "id": "U29",
+   "scope": "universal",
+   "by": "sim",
+   "critical": true,
+   "question_en": "Do strong simulated learners agree with the key (≤ 1 of 3 chooses a non-key answer)?",
+   "question_ar": "هل يتفق الأقوياء المحاكون مع المفتاح؟"
+  },
+  {
+   "id": "U30",
+   "scope": "universal",
+   "by": "sim",
+   "critical": true,
+   "question_en": "Does success increase with simulated ability (correlation ≥ 0.5)?",
+   "question_ar": "هل النجاح يزيد مع القدرة؟"
+  },
+  {
+   "id": "U31",
+   "scope": "universal",
+   "by": "sim",
+   "critical": true,
+   "question_en": "Is guessing success ≤ 1/k + 0.10 for weak simulated learners?",
+   "question_ar": "هل التخمين لا ينجح؟"
+  },
+  {
+   "id": "U32",
+   "scope": "universal",
+   "by": "sim",
+   "critical": true,
+   "question_en": "Does the careful persona never report \"I did not understand what to do\"?",
+   "question_ar": "هل لم يشتكِ أحد من عدم الفهم؟"
+  },
+  {
+   "id": "U33",
+   "scope": "universal",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Is the item free of anything frightening or unsafe for this band (P01)?",
+   "question_ar": "خالٍ من المخيف وغير الآمن؟"
+  },
+  {
+   "id": "U34",
+   "scope": "universal",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Does it never ask for or invite personal data (P02)?",
+   "question_ar": "لا يطلب بيانات شخصية؟"
+  },
+  {
+   "id": "U35",
+   "scope": "universal",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Is it free of religious/political persuasion and stereotypes (P03, P04)?",
+   "question_ar": "خالٍ من الإقناع الديني/السياسي والتنميط؟"
+  },
+  {
+   "id": "U36",
+   "scope": "universal",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Is it free of manipulative design (P05)?",
+   "question_ar": "خالٍ من التصميم التلاعبي؟"
+  },
+  {
+   "id": "U37",
+   "scope": "universal",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Is it culturally appropriate in Egypt and the Arab world (P20)?",
+   "question_ar": "مناسب ثقافيًا؟"
+  },
+  {
+   "id": "K01",
+   "scope": "kind:learn",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Does it introduce the concept with a worked example or guided exploration before independent work?",
+   "question_ar": "هل يقدّم المفهوم بمثال أو استكشاف موجّه أولًا؟"
+  },
+  {
+   "id": "K02",
+   "scope": "kind:practice",
+   "by": "code",
+   "critical": false,
+   "question_en": "Are there 6-10 items including generated ones with varied surface features?",
+   "question_ar": "هل فيه 6–10 عناصر متنوعة؟"
+  },
+  {
+   "id": "K03",
+   "scope": "kind:apply",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is the context genuinely different from the learn mission?",
+   "question_ar": "هل السياق مختلف فعلًا؟"
+  },
+  {
+   "id": "K04",
+   "scope": "kind:challenge",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Can it be solved without hints by a learner who mastered the skill, and is it harder than practice?",
+   "question_ar": "هل يُحل بلا تلميحات وأصعب من التدريب؟"
+  },
+  {
+   "id": "K05",
+   "scope": "kind:project",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Does the project combine all three level skills into one artifact for the portfolio?",
+   "question_ar": "هل يجمع المهارات الثلاث في ناتج واحد؟"
+  },
+  {
+   "id": "K06",
+   "scope": "kind:project",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does it have a checklist rubric the server can check automatically?",
+   "question_ar": "هل له قائمة تقييم يفحصها السيرفر؟"
+  },
+  {
+   "id": "S01",
+   "scope": "situation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Are all nodes reachable and all paths terminating within the band node limit?",
+   "question_ar": "هل كل العقد قابلة للوصول وكل المسارات تنتهي؟"
+  },
+  {
+   "id": "S02",
+   "scope": "situation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does every node have at least one choice with a strong reason, and no choice more than one?",
+   "question_ar": "هل لكل عقدة خيار بتبرير قوي؟"
+  },
+  {
+   "id": "S03",
+   "scope": "situation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Do variables stay within bounds on every path?",
+   "question_ar": "هل المتغيرات ضمن حدودها في كل مسار؟"
+  },
+  {
+   "id": "S04",
+   "scope": "situation",
+   "by": "code",
+   "critical": true,
+   "question_en": "For online_safety: does every ending include \"tell a trusted adult\" and the report button?",
+   "question_ar": "هل تنتهي مواقف الأمان بالشخص الكبير والإبلاغ؟"
+  },
+  {
+   "id": "S05",
+   "scope": "situation",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is the debrief principle clearly the lesson of the scenario and phrased as a gist rule?",
+   "question_ar": "هل المبدأ واضح كقاعدة جوهرية؟"
+  },
+  {
+   "id": "S06",
+   "scope": "situation",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is there no humiliating \"loss\" ending and every ending teaches something?",
+   "question_ar": "هل كل نهاية تعلّم بلا إهانة؟"
+  },
+  {
+   "id": "S07",
+   "scope": "situation",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Does at least one delayed consequence exist (bands B-D)?",
+   "question_ar": "هل هناك عاقبة متأخرة؟"
+  },
+  {
+   "id": "S08",
+   "scope": "situation",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Is the dilemma intensity appropriate for the band (1-4 scale)?",
+   "question_ar": "هل شدة المعضلة مناسبة للفئة؟"
+  },
+  {
+   "id": "G01",
+   "scope": "generator",
+   "by": "code",
+   "critical": true,
+   "question_en": "Do 10,000 seeds all validate (solvable, all accepted answers recorded, within band limits)?",
+   "question_ar": "هل 10,000 بذرة كلها صالحة؟"
+  },
+  {
+   "id": "G02",
+   "scope": "generator",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is the same seed reproducible?",
+   "question_ar": "هل البذرة نفسها تعيد البند نفسه؟"
+  },
+  {
+   "id": "G03",
+   "scope": "generator",
+   "by": "code",
+   "critical": false,
+   "question_en": "Are there no duplicates within 200 consecutive items and full difficulty coverage?",
+   "question_ar": "هل لا تكرار وتغطية كاملة للصعوبة؟"
+  },
+  {
+   "id": "G04",
+   "scope": "generator",
+   "by": "llm",
+   "critical": true,
+   "question_en": "In a 50-item random sample judged by the panel, do ≥ 98% pass all critical universal checks?",
+   "question_ar": "هل عينة الـ 50 تجتاز الفحوص الحرجة؟"
+  },
+  {
+   "id": "G05",
+   "scope": "generator",
+   "by": "code",
+   "critical": false,
+   "question_en": "Does every distractor map to a named misconception (math/code)?",
+   "question_ar": "هل كل مشتت مرتبط بخطأ مفاهيمي؟"
+  },
+  {
+   "id": "D01",
+   "scope": "domain:math",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is every answer checked symbolically/numerically by the solver (mathjs/fraction.js)?",
+   "question_ar": "هل كل إجابة مفحوصة رمزيًا؟"
+  },
+  {
+   "id": "D02",
+   "scope": "domain:math",
+   "by": "llm",
+   "critical": true,
+   "question_en": "For levels 1-18: does the item follow CPA (concrete/pictorial before abstract) with the symbolic bridge visible?",
+   "question_ar": "هل يتبع محسوس ثم مصور ثم مجرد؟"
+  },
+  {
+   "id": "D03",
+   "scope": "domain:code",
+   "by": "code",
+   "critical": true,
+   "question_en": "Do reference solutions pass all tests and does the puzzle require the target concept?",
+   "question_ar": "هل الحل المرجعي يجتاز الاختبارات والمفهوم ضروري؟"
+  },
+  {
+   "id": "D04",
+   "scope": "domain:eng",
+   "by": "code",
+   "critical": true,
+   "question_en": "Are target words from the level word list and sentences from licensed sources?",
+   "question_ar": "هل الكلمات من قائمة المستوى والجمل مرخصة؟"
+  },
+  {
+   "id": "D05",
+   "scope": "domain:eng",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Is the English natural and level-appropriate (CEFR band)?",
+   "question_ar": "هل الإنجليزية طبيعية ومناسبة للمستوى؟"
+  },
+  {
+   "id": "D06",
+   "scope": "domain:ai",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Does it avoid anthropomorphising AI as human/feeling and state AI can be wrong where relevant?",
+   "question_ar": "هل يتجنب أنسنة الذكاء؟"
+  },
+  {
+   "id": "D07",
+   "scope": "domain:ai",
+   "by": "code",
+   "critical": false,
+   "question_en": "Are datasets synthetic or CC0 with no real children's images?",
+   "question_ar": "هل البيانات صناعية أو CC0؟"
+  },
+  {
+   "id": "D08",
+   "scope": "domain:ent",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is all money simulated (sim coins), with no real purchase, trading or investment advice?",
+   "question_ar": "هل كل المال افتراضي؟"
+  },
+  {
+   "id": "D09",
+   "scope": "domain:ct",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Are fallacy/claim examples fictional and non-political, with the correct technique labelled?",
+   "question_ar": "هل أمثلة المغالطات خيالية وغير سياسية؟"
+  },
+  {
+   "id": "D10",
+   "scope": "domain:life",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Are feelings handled through choices (no stored free text) and never diagnosed?",
+   "question_ar": "هل المشاعر بالاختيار دون تشخيص؟"
+  },
+  {
+   "id": "B01",
+   "scope": "band:A",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is it voice-supported, icon-led, ≤ 12 words per instruction, ≤ 3 choices, no free writing?",
+   "question_ar": "هل مناسب للفئة A؟"
+  },
+  {
+   "id": "B02",
+   "scope": "band:B",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Is writing limited to short sentences with scaffolds?",
+   "question_ar": "هل الكتابة جمل قصيرة بدعامات؟"
+  },
+  {
+   "id": "B03",
+   "scope": "band:C",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Does it respect their maturity (no babyish tone) while staying scaffolded?",
+   "question_ar": "هل يحترم نضج الفئة C؟"
+  },
+  {
+   "id": "SIM01",
+   "scope": "simulation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is the simulation deterministic for a given seed and do all variables stay within bounds?",
+   "question_ar": "هل المحاكاة حتمية بالبذرة والمتغيرات ضمن حدودها؟"
+  },
+  {
+   "id": "SIM02",
+   "scope": "simulation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does every observable map to an existing skill and is it computed server-side from events?",
+   "question_ar": "هل كل مرصود مرتبط بمهارة ويُحسب على السيرفر؟"
+  },
+  {
+   "id": "SIM03",
+   "scope": "simulation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Are before/during/after scaffolds present as required for the band?",
+   "question_ar": "هل الدعامات قبل/أثناء/بعد موجودة؟"
+  },
+  {
+   "id": "SIM04",
+   "scope": "simulation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is real data licensed (CC BY/CC0/PD) with visible attribution?",
+   "question_ar": "هل البيانات الحقيقية مرخصة ومُسندة؟"
+  },
+  {
+   "id": "SIM05",
+   "scope": "simulation",
+   "by": "code",
+   "critical": false,
+   "question_en": "Is the asset size and frame budget within limits on a low-end device profile?",
+   "question_ar": "هل الأداء ضمن الميزانية على جهاز ضعيف؟"
+  },
+  {
+   "id": "SIM06",
+   "scope": "simulation",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Does the simulation end with a debrief principle the child can state in one sentence?",
+   "question_ar": "هل تنتهي بمبدأ واضح؟"
+  },
+  {
+   "id": "SIM07",
+   "scope": "simulation",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Does manipulating the variables actually reveal the target concept (not just decoration)?",
+   "question_ar": "هل تحريك المتغيرات يكشف المفهوم فعلًا؟"
+  },
+  {
+   "id": "SIM08",
+   "scope": "simulation",
+   "by": "sim",
+   "critical": true,
+   "question_en": "Do simulated learners of higher ability reach the principle more often than lower ability?",
+   "question_ar": "هل الأقدر يصل للمبدأ أكثر؟"
+  },
+  {
+   "id": "A01",
+   "scope": "animation",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Does every animation show a change the child must learn (representational, not decorative)?",
+   "question_ar": "هل الأنيميشن تمثيلي لا زخرفي؟"
+  },
+  {
+   "id": "A02",
+   "scope": "animation",
+   "by": "code",
+   "critical": true,
+   "question_en": "Do all instructional animations have play/pause/step/replay and a reduced-motion fallback?",
+   "question_ar": "هل يوجد تحكم وبديل لتقليل الحركة؟"
+  },
+  {
+   "id": "A03",
+   "scope": "animation",
+   "by": "code",
+   "critical": false,
+   "question_en": "Is each animated segment ≤ 20s (A/B) or ≤ 40s (C/D) before a pause or question?",
+   "question_ar": "هل المقطع ضمن الحد الزمني؟"
+  },
+  {
+   "id": "A04",
+   "scope": "animation",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Is the key element signalled (highlight/arrow) while it changes?",
+   "question_ar": "هل العنصر المهم مُبرز؟"
+  },
+  {
+   "id": "A05",
+   "scope": "animation",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Are character emotions age-appropriate (no exaggerated fear/sadness)?",
+   "question_ar": "هل تعابير الشخصيات مناسبة للعمر؟"
+  },
+  {
+   "id": "A06",
+   "scope": "animation",
+   "by": "code",
+   "critical": false,
+   "question_en": "Is narration used instead of long on-screen text during animation?",
+   "question_ar": "هل السرد الصوتي بدل النص الطويل؟"
+  },
+  {
+   "id": "V01",
+   "scope": "variant",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does the variant keep the same objective, skills, kind and step structure as variant 1?",
+   "question_ar": "هل النسخة بنفس الهدف والبنية؟"
+  },
+  {
+   "id": "V02",
+   "scope": "variant",
+   "by": "sim",
+   "critical": true,
+   "question_en": "Is the simulated difficulty within ±10% of variant 1?",
+   "question_ar": "هل الصعوبة قريبة من النسخة الأولى؟"
+  },
+  {
+   "id": "V03",
+   "scope": "variant",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Is the surface genuinely different (semantic similarity < 0.8) while the solution method is the same?",
+   "question_ar": "هل السطح مختلف والطريقة نفسها؟"
+  },
+  {
+   "id": "V04",
+   "scope": "variant",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Do variants together show diversity (city/rural, boys/girls, contexts)?",
+   "question_ar": "هل النسخ متنوعة؟"
+  },
+  {
+   "id": "VO01",
+   "scope": "voice",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does every voiced line have the identical approved caption text (text_hash match)?",
+   "question_ar": "هل لكل جملة مسموعة نص مطابق معتمد؟"
+  },
+  {
+   "id": "VO02",
+   "scope": "voice",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is back-transcription CER within threshold (<=8% short, <=12% long)?",
+   "question_ar": "هل نسبة خطأ النطق ضمن الحد؟"
+  },
+  {
+   "id": "VO03",
+   "scope": "voice",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is loudness -18 LUFS ±1 for speech (-24 SFX) with true peak <= -1 dBTP and no clipping?",
+   "question_ar": "هل مستوى الصوت ضمن الحدود؟"
+  },
+  {
+   "id": "VO04",
+   "scope": "voice",
+   "by": "code",
+   "critical": true,
+   "question_en": "Is the rendering model licence USE (or COND-cleared) and recorded in the manifest?",
+   "question_ar": "هل رخصة الموديل مسموحة ومسجلة؟"
+  },
+  {
+   "id": "VO05",
+   "scope": "voice",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does the speaker similarity to the character reference reach >= 0.75?",
+   "question_ar": "هل الصوت يطابق هوية الشخصية؟"
+  },
+  {
+   "id": "VO06",
+   "scope": "voice",
+   "by": "guard",
+   "critical": true,
+   "question_en": "Is the line free of attachment, guilt, time-pressure or comparison phrases (voice_bible forbidden list)?",
+   "question_ar": "هل الجملة خالية من التعلق والذنب والضغط والمقارنة؟"
+  },
+  {
+   "id": "VO07",
+   "scope": "voice",
+   "by": "code",
+   "critical": true,
+   "question_en": "Does every voice-input step have a tap alternative and no scoring on free speech?",
+   "question_ar": "هل لكل إدخال صوتي بديل بالضغط وبلا تقييم للكلام الحر؟"
+  },
+  {
+   "id": "VO08",
+   "scope": "voice",
+   "by": "llm",
+   "critical": true,
+   "question_en": "Are wrong-answer sounds and lines neutral and encouraging (never mocking or alarming)?",
+   "question_ar": "هل رد الخطأ هادئ ومشجع؟"
+  },
+  {
+   "id": "VO09",
+   "scope": "voice",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Is the dialect right for the band (Egyptian colloquial A/B, simplified Arabic C/D)?",
+   "question_ar": "هل اللهجة مناسبة للفئة؟"
+  },
+  {
+   "id": "VO10",
+   "scope": "voice",
+   "by": "code",
+   "critical": false,
+   "question_en": "Is the duration plausible for the word count and band speech rate?",
+   "question_ar": "هل المدة منطقية؟"
+  },
+  {
+   "id": "B04",
+   "scope": "band:D",
+   "by": "llm",
+   "critical": false,
+   "question_en": "Does it offer real-world relevance and autonomy (advisor-style companion)?",
+   "question_ar": "هل يقدم صلة بالواقع واستقلالية؟"
+  }
+ ],
+ "selection_rule": "Applicable checks = universal + kind:<kind> + domain:<domain> + band:<band> (+ situation | generator | simulation | animation | variant when relevant) + Planner-generated item-specific yes/no checks (TICK, max 6, never critical unless they restate a critical rule).",
+ "answer_format": {
+  "answer": "yes|no|not_applicable",
+  "evidence_quote": "verbatim span from the item (required for no)",
+  "confidence": "1-3"
+ }
+}

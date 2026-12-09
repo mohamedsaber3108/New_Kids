@@ -1,0 +1,493 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "rule": "Admin > Engine Room lists every engine. Each engine has: enabled toggle, run/stop (if it has jobs), schedule, budget cap, health, last run, and — if it needs an external service — its OWN binding slot (provider + model + secret from the vault). Unbound external engines fall back to their safe behaviour (never crash, never call a default provider).",
+  "binding_table": "engine_bindings(engine_id TEXT, role TEXT, provider_id TEXT, model_id TEXT, secret_id TEXT, enabled INTEGER, daily_cap_usd REAL, params_json TEXT, updated_by, updated_at, PRIMARY KEY(engine_id, role))",
+  "engines": [
+    {
+      "id": "E01",
+      "name": "Presentation contract",
+      "owner_prompt": "P-01",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "Learning event log",
+      "owner_prompt": "P-02",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E03",
+      "name": "Skill map",
+      "owner_prompt": "P-03",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E04",
+      "name": "Mastery (BKT)",
+      "owner_prompt": "P-04",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E05",
+      "name": "Memory (FSRS)",
+      "owner_prompt": "P-05",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E06",
+      "name": "Next best step",
+      "owner_prompt": "P-06",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E07",
+      "name": "Difficulty (Elo)",
+      "owner_prompt": "P-41",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E08",
+      "name": "Hint ladder",
+      "owner_prompt": "P-34",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E09",
+      "name": "Gaming detection",
+      "owner_prompt": "P-07",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E10",
+      "name": "Mission player",
+      "owner_prompt": "P-34",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E11",
+      "name": "Activity type registry",
+      "owner_prompt": "P-34",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E12",
+      "name": "Situations & decisions",
+      "owner_prompt": "P-35",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E13",
+      "name": "Submissions & uploads",
+      "owner_prompt": "P-36",
+      "external_service": "moderation",
+      "binding_slots": [
+        {
+          "role": "moderation",
+          "fallback": "hold uploads in quarantine"
+        }
+      ],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E14",
+      "name": "Generators",
+      "owner_prompt": "P-69",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "run_now",
+        "stop",
+        "schedule",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E15",
+      "name": "Validator",
+      "owner_prompt": "P-40",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "run_now",
+        "stop",
+        "schedule",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E16",
+      "name": "Character orchestrator",
+      "owner_prompt": "P-16",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E17",
+      "name": "Live Socratic tutor",
+      "owner_prompt": "P-17",
+      "external_service": "tutor",
+      "binding_slots": [
+        {
+          "role": "tutor",
+          "fallback": "disable live tutor; show approved hint ladder"
+        }
+      ],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E18",
+      "name": "Safety & moderation",
+      "owner_prompt": "P-30",
+      "external_service": "guardian",
+      "binding_slots": [
+        {
+          "role": "guardian",
+          "fallback": "block publish of new user content; queue for later"
+        }
+      ],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E19",
+      "name": "Gamification economy",
+      "owner_prompt": "P-20",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E20",
+      "name": "Avatar & My Island",
+      "owner_prompt": "P-18",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E21",
+      "name": "Portfolio & certificates",
+      "owner_prompt": "P-29",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E22",
+      "name": "Parent reports",
+      "owner_prompt": "P-21",
+      "external_service": "email",
+      "binding_slots": [
+        {
+          "role": "email",
+          "fallback": "queue email; show in admin outbox"
+        }
+      ],
+      "controls": [
+        "enabled",
+        "run_now",
+        "stop",
+        "schedule",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E23",
+      "name": "Item analysis",
+      "owner_prompt": "P-41",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "run_now",
+        "stop",
+        "schedule",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E24",
+      "name": "Experiments & flags",
+      "owner_prompt": "P-25",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E25",
+      "name": "CMS",
+      "owner_prompt": "P-22",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E26",
+      "name": "Voice abstraction",
+      "owner_prompt": "P-26",
+      "external_service": "tts",
+      "binding_slots": [
+        {
+          "role": "tts",
+          "fallback": "play pre-rendered V0 clip; else captions only"
+        }
+      ],
+      "controls": [
+        "enabled",
+        "run_now",
+        "stop",
+        "schedule",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E27",
+      "name": "Offline PWA",
+      "owner_prompt": "P-27",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E28",
+      "name": "Accessibility",
+      "owner_prompt": "P-01",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E29",
+      "name": "Wellbeing guard",
+      "owner_prompt": "P-45",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E30",
+      "name": "Teaching modes",
+      "owner_prompt": "P-42",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E31",
+      "name": "AI cost",
+      "owner_prompt": "P-24",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E32",
+      "name": "Grand quests",
+      "owner_prompt": "P-44",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E33",
+      "name": "Simulation & animation",
+      "owner_prompt": "P-54",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "run_now",
+        "stop",
+        "schedule",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E34",
+      "name": "Interactive voice",
+      "owner_prompt": "P-58",
+      "external_service": "tts+stt",
+      "binding_slots": [
+        {
+          "role": "tts",
+          "fallback": "play pre-rendered V0 clip; else captions only"
+        },
+        {
+          "role": "stt",
+          "fallback": "tap alternative only"
+        }
+      ],
+      "controls": [
+        "enabled",
+        "run_now",
+        "stop",
+        "schedule",
+        "view_health"
+      ]
+    },
+    {
+      "id": "E35",
+      "name": "Admin control center",
+      "owner_prompt": "P-63",
+      "external_service": null,
+      "binding_slots": [],
+      "controls": [
+        "enabled",
+        "view_health"
+      ]
+    }
+  ],
+  "factory": {
+    "id": "F00",
+    "name": "Content factory worker",
+    "binding_slots": [
+      {
+        "role": "writer",
+        "qualification_required": true
+      },
+      {
+        "role": "verifier",
+        "qualification_required": true
+      },
+      {
+        "role": "reviewer",
+        "qualification_required": true
+      },
+      {
+        "role": "critic",
+        "qualification_required": true
+      },
+      {
+        "role": "sim_learner",
+        "qualification_required": true
+      },
+      {
+        "role": "guardian",
+        "qualification_required": true
+      },
+      {
+        "role": "enhancer",
+        "qualification_required": true
+      },
+      {
+        "role": "variant_deriver",
+        "qualification_required": true
+      }
+    ],
+    "controls": [
+      "start_batch(spec_ids)",
+      "pause",
+      "resume",
+      "cancel",
+      "budget_cap",
+      "view_queue"
+    ]
+  }
+}

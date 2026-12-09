@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/keys/A3_arrange",
+  "title": "Server-only answer key for archetype A3_arrange. NEVER sent to the browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "solution"
+  ],
+  "properties": {
+    "solution": {
+      "type": "object"
+    },
+    "accepted_alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

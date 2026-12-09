@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/keys/A10_submit_reflect",
+  "title": "Server-only answer key for archetype A10_submit_reflect. NEVER sent to the browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rubric"
+  ],
+  "properties": {
+    "rubric": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "auto_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

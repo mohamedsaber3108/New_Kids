@@ -1,0 +1,62 @@
+# Tasks — Voice, characters, identity
+
+- [ ] T059 P-26 — طبقة الصوت المجردة
+  - [ ] plan → docs/execution/plans/T059.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T059.md + PR
+- [ ] T060 P-59 — صوت الشخصيات وقت التشغيل: المشغّل والكابشن والتظليل والتحكم (E34 · V0/V1)
+  - [ ] plan → docs/execution/plans/T060.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T060.md + PR
+- [ ] T061 P-60 — الريأكشنز والمؤثرات الصوتية (E34 · V2)
+  - [ ] plan → docs/execution/plans/T061.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T061.md + PR
+- [ ] T062 P-61 — صوت الطفل: إدخال صوتي اختياري على الجهاز، مقيد، ويُحذف فورًا (E34 · V3)
+  - [ ] plan → docs/execution/plans/T062.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T062.md + PR
+- [ ] T063 P-62 — المحاكاة الصوتية والأدوار والمكالمات التمثيلية (E34 + E33 + E12)
+  - [ ] plan → docs/execution/plans/T063.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T063.md + PR
+- [ ] T064 P-16 — إطار الشخصيات v2 والمنسّق
+  - [ ] plan → docs/execution/plans/T064.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T064.md + PR
+- [ ] T065 P-76 — الشخصيات الحية: نظام الأفاتار والتخصيص والتعبيرات ومزامنة الشفايف
+  - [ ] plan → docs/execution/plans/T065.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T065.md + PR
+- [ ] T066 P-18 — صانع الأفاتار
+  - [ ] plan → docs/execution/plans/T066.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T066.md + PR
+- [ ] T067 P-19 — "جزيرتي"
+  - [ ] plan → docs/execution/plans/T067.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T067.md + PR
+- [ ] T068 P-20 — التلعيب v2
+  - [ ] plan → docs/execution/plans/T068.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T068.md + PR
+- [ ] T069 P-44 — المهمات الكبرى العابرة للمحاور (Grand Quests)
+  - [ ] plan → docs/execution/plans/T069.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T069.md + PR
+- [ ] T070 P-75 — تحسين كل صفحات الموقع صفحة صفحة (UI-06 إلى UI-24)
+  - [ ] plan → docs/execution/plans/T070.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers narrative-designer, game-audio-engineer, design-whimsy-injector, testing-reality-checker
+  - [ ] finalize: evidence/T070.md + PR

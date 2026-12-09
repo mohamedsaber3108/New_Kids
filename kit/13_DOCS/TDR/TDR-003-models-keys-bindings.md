@@ -1,0 +1,6 @@
+# TDR-003 — Model gateway, engine bindings, secrets vault
+**Decision:**
+- Providers are rows (`providers(id, base_url, kind='openai-compatible', headers_json)`); models are rows (`models(id, provider_id, name, quantization, ctx, price_in, price_out, supports_json_schema)`). Owner adds both in Admin; code never contains model names.
+- `engine_bindings(engine_id, role, provider_id, model_id, secret_id, enabled, daily_cap_usd, params_json)` gives **every engine role its own slot** (06_ENGINES/engine_registry.json lists them: E13 moderation, E17 tutor, E18 guardian, E22 email, E26/E34 tts+stt, F00 factory roles writer/verifier/reviewer/critic/sim_learner/guardian/enhancer/variant_deriver). Unbound → documented fallback.
+- Qualification: a binding for a factory role can be enabled only after the role exam passes on the tuple (provider, model, quantization), see `05_CONTENT_FACTORY/10_prompt_contracts.md` + v4 amendments B7/B11.
+- Vault: AES-256-GCM, per-secret DEK wrapped by a KEK fetched from AWS Secrets Manager at boot (IAM role, no keys on disk). Secrets are write-only in UI (show last 4 chars), step-up 2FA to add/rotate. KEK rotation: create new KEK version → re-wrap DEKs → retire old; runbook in deploy_runbook.md.

@@ -1,0 +1,44 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "domain": "life",
+  "rule": "Concept named in a spec must use ar_msa (MSA fields) or ar_eg (ar-EG fields) exactly; forbidden_synonyms -> fail. Extend only by adding entries (P-46).",
+  "entries": [
+    {
+      "concept_id": "life.goal",
+      "ar_msa": "هدف",
+      "ar_eg": "هدف",
+      "en": "goal",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "life.habit",
+      "ar_msa": "عادة",
+      "ar_eg": "عادة",
+      "en": "habit",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "life.privacy",
+      "ar_msa": "خصوصية",
+      "ar_eg": "خصوصية",
+      "en": "privacy",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "life.password",
+      "ar_msa": "كلمة مرور",
+      "ar_eg": "باسورد",
+      "en": "password",
+      "forbidden_synonyms": [
+        "كلمة سر"
+      ]
+    },
+    {
+      "concept_id": "life.feeling",
+      "ar_msa": "شعور",
+      "ar_eg": "إحساس",
+      "en": "feeling",
+      "forbidden_synonyms": []
+    }
+  ]
+}

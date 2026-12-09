@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/generated_item.schema.json",
+  "title": "Generated practice item (server side). Output of ConstructiveGenerator.generate (14_CONTRACTS/contracts.d.ts). public validates against payload/<type>.schema.json, key against keys/<archetype>.keys.schema.json.",
+  "type": "object",
+  "required": ["generator_id", "generator_version", "seed", "skill_id", "difficulty", "public", "key", "checks"],
+  "properties": {
+    "generator_id": { "type": "string", "pattern": "^gen\\.(ai|code|eng|ent|ct|math|life)\\.[a-z_]+$" },
+    "generator_version": { "type": "integer" },
+    "seed": { "type": "string" },
+    "skill_id": { "type": "string" },
+    "activity_type": { "type": "string" },
+    "solver_proof": { "type": "object", "description": "solver trace proving the key (solvable, unique or all accepted listed)" },
+    "difficulty": { "type": "number", "description": "initial Elo-scale difficulty; updated from responses by E07" },
+    "public": { "type": "object", "description": "what the browser receives (prompt, options, board) — no answers" },
+    "key": { "type": "object", "description": "server-only: answer, accepted equivalents, solver params" },
+    "distractors": { "type": "array", "items": { "type": "object", "properties": { "value": {}, "misconception_id": { "type": "string" } } } },
+    "checks": { "type": "object", "required": ["solvable", "unique_or_all_accepted", "within_band_limits"], "properties": { "solvable": { "const": true }, "unique_or_all_accepted": { "const": true }, "within_band_limits": { "const": true } } }
+  }
+}

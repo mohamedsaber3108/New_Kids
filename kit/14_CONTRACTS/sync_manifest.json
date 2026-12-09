@@ -1,0 +1,106 @@
+{
+  "version": "sync@5.0",
+  "rule": "scripts/sync-kit-data.mjs copies these kit files byte-for-byte into the app repo (first written in T001). kiro_checker fails if a synced copy differs from the kit (no retyping, no local edits). Directories are copied recursively.",
+  "entries": [
+    {
+      "from": "04_MISSION_ENGINE/02_activity_catalog.md",
+      "to": "shared/data/activity_catalog.md"
+    },
+    {
+      "from": "04_MISSION_ENGINE/schemas",
+      "to": "shared/schemas"
+    },
+    {
+      "from": "09_DATA/layout_archetypes.json",
+      "to": "shared/data/layout_archetypes.json"
+    },
+    {
+      "from": "09_DATA/design_tokens.json",
+      "to": "shared/data/design_tokens.json"
+    },
+    {
+      "from": "09_DATA/feedback_states.json",
+      "to": "shared/data/feedback_states.json"
+    },
+    {
+      "from": "09_DATA/style_guide.json",
+      "to": "shared/data/style_guide.json"
+    },
+    {
+      "from": "09_DATA/copy_lexicon.json",
+      "to": "shared/data/copy_lexicon.json"
+    },
+    {
+      "from": "09_DATA/names.json",
+      "to": "shared/data/names.json"
+    },
+    {
+      "from": "09_DATA/glossary",
+      "to": "shared/data/glossary"
+    },
+    {
+      "from": "09_DATA/characters",
+      "to": "shared/data/characters"
+    },
+    {
+      "from": "09_DATA/voice_bible.json",
+      "to": "shared/data/voice_bible.json"
+    },
+    {
+      "from": "09_DATA/sfx_event_map.json",
+      "to": "shared/data/sfx_event_map.json"
+    },
+    {
+      "from": "09_DATA/constitution.json",
+      "to": "shared/data/constitution.json"
+    },
+    {
+      "from": "06_ENGINES/engine_registry.json",
+      "to": "shared/data/engine_registry.json"
+    },
+    {
+      "from": "03_CURRICULUM/skills.json",
+      "to": "shared/data/skills.json"
+    },
+    {
+      "from": "03_CURRICULUM/specs",
+      "to": "factory/specs"
+    },
+    {
+      "from": "05_CONTENT_FACTORY/templates",
+      "to": "factory/templates"
+    },
+    {
+      "from": "05_CONTENT_FACTORY/10_prompt_contracts.md",
+      "to": "factory/contracts/prompt_contracts.md"
+    },
+    {
+      "from": "03_CURRICULUM/knowledge",
+      "to": "factory/data/knowledge"
+    },
+    {
+      "from": "03_CURRICULUM/briefs/briefs.jsonl",
+      "to": "factory/data/briefs.jsonl"
+    },
+    {
+      "from": "03_CURRICULUM/evidence/mission_design_rules.json",
+      "to": "shared/data/mission_design_rules.json"
+    },
+    {
+      "from": "03_CURRICULUM/evidence/standards_alignment.csv",
+      "to": "shared/data/standards_alignment.csv"
+    },
+    {
+      "from": "09_DATA/voice_casting.json",
+      "to": "shared/data/voice_casting.json"
+    },
+    {
+      "from": "09_DATA/avatars/avatar_tokens.json",
+      "to": "shared/data/avatar_tokens.json"
+    },
+    {
+      "from": "09_DATA/avatars/characters",
+      "to": "shared/data/avatars"
+    }
+  ]
+}

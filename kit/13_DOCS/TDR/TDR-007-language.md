@@ -1,0 +1,2 @@
+# TDR-007 — Language consistency (Arabic/English) enforced by data + code
+**Decision:** `09_DATA/style_guide.json` (register per field and band, Egyptian markers, numerals, punctuation, diacritics, normalisation, readability caps, ar↔en parity), `09_DATA/glossary/<domain>.json` (locked terms + forbidden synonyms), `09_DATA/names.json` (closed list, model outputs ids), `09_DATA/copy_lexicon.json` (praise patterns, banned phrases). Gates run in code in the factory and as a lint on UI strings. The LLM is only asked "is it natural?" (yes/no with quote).

@@ -1,0 +1,22 @@
+# Tasks — Safety before any child sees new content
+
+- [ ] T041 P-30 — وحدة السلامة للمشرف
+  - [ ] plan → docs/execution/plans/T041.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers data-privacy-officer, security-appsec-engineer, testing-reality-checker
+  - [ ] finalize: evidence/T041.md + PR
+- [ ] T042 P-36 — التسليمات والرفع الآمن
+  - [ ] plan → docs/execution/plans/T042.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers data-privacy-officer, security-appsec-engineer, testing-reality-checker
+  - [ ] finalize: evidence/T042.md + PR
+- [ ] T043 P-45 — حارس الرفاه ووقت الجلسة
+  - [ ] plan → docs/execution/plans/T043.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers data-privacy-officer, security-appsec-engineer, testing-reality-checker
+  - [ ] finalize: evidence/T043.md + PR
+- [ ] T044 P-49 — النشر التجريبي التلقائي والسحب الآلي (L7)
+  - [ ] plan → docs/execution/plans/T044.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers data-privacy-officer, security-appsec-engineer, testing-reality-checker
+  - [ ] finalize: evidence/T044.md + PR

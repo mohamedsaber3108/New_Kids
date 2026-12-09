@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/keys/A5_manipulate",
+  "title": "Server-only answer key for archetype A5_manipulate. NEVER sent to the browser.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target"
+  ],
+  "properties": {
+    "target": {
+      "type": "number"
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "equivalents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

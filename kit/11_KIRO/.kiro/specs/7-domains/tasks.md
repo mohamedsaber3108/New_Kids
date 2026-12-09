@@ -1,0 +1,72 @@
+# Tasks — Domain experiences
+
+- [ ] T045 P-08 — بازل البرمجة (الفئتان A و B)
+  - [ ] plan → docs/execution/plans/T045.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T045.md + PR
+- [ ] T046 P-09 — بازل + كود مقابل (الفئة C)
+  - [ ] plan → docs/execution/plans/T046.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T046.md + PR
+- [ ] T047 P-10 — مختبر Python (الفئة D)
+  - [ ] plan → docs/execution/plans/T047.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T047.md + PR
+- [ ] T048 P-31 — عالم الرياضيات ومحرك CPA (محسوس ← مصور ← مجرد)
+  - [ ] plan → docs/execution/plans/T048.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T048.md + PR
+- [ ] T049 P-11 — بازل الجملة الإنجليزية
+  - [ ] plan → docs/execution/plans/T049.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T049.md + PR
+- [ ] T050 P-12 — المفردات المتباعدة والكتابة المصححة
+  - [ ] plan → docs/execution/plans/T050.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T050.md + PR
+- [ ] T051 P-13 — مختبر "درّب الروبوت" (AI)
+  - [ ] plan → docs/execution/plans/T051.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T051.md + PR
+- [ ] T052 P-14 — عالم الريادة "سوق الأفكار"
+  - [ ] plan → docs/execution/plans/T052.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T052.md + PR
+- [ ] T053 P-15 — التفكير النقدي: بازل الحجة وصائد المغالطات
+  - [ ] plan → docs/execution/plans/T053.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T053.md + PR
+- [ ] T054 P-28 — استيراد قصص مفتوحة الترخيص
+  - [ ] plan → docs/execution/plans/T054.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T054.md + PR
+- [ ] T055 P-35 — محرك المواقف والقرارات
+  - [ ] plan → docs/execution/plans/T055.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T055.md + PR
+- [ ] T056 P-43 — عالم الحياة والرفاه والمواطنة الرقمية
+  - [ ] plan → docs/execution/plans/T056.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T056.md + PR
+- [ ] T057 P-54 — محرك المحاكاة E33 (1): المواقف المتحركة بـ ink + Rive
+  - [ ] plan → docs/execution/plans/T057.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T057.md + PR
+- [ ] T058 P-55 — محرك المحاكاة E33 (2): أنظمة وفيزياء وبيانات حقيقية
+  - [ ] plan → docs/execution/plans/T058.md
+  - [ ] implement (flagged, additive)
+  - [ ] review: kiro_checker PASS + reviewers game-designer, level-designer, design-ui-designer, testing-accessibility-auditor, testing-reality-checker
+  - [ ] finalize: evidence/T058.md + PR

@@ -1,0 +1,3 @@
+# TDR-006 — Deploy on EC2 with Docker Compose
+**Decision:** one production instance to start: **m7i.xlarge (4 vCPU, 16 GB)** or equivalent. Services and limits: `web-blue`, `web-green` (cpus 1.0, mem 1.5g each; nginx points to one), `factory` (cpus 1.0, mem 2g, nice 10), `voice` (cpus 1.5, mem 4g; runs batches 01:00–06:00 Cairo by default, owner can start/stop from Admin), `nginx`. Health checks on `/healthz`; `restart: unless-stopped`. Heavy GPU voice models (lahgtna, voxcpm2) only on an optional spot g5/g6 worker writing to S3, started from Admin.
+Release: snapshot (AMI/EBS) → build image → start idle colour → smoke → switch nginx → keep old colour 24 h. Rollback = switch back (≤ 2 min) or snapshot restore. Runbook: `10_GUARDRAILS/deploy_runbook.md`.

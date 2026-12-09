@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/payload/situation",
+  "title": "Public payload for activity type situation (archetype A8_scene)",
+  "x-archetype": "A8_scene",
+  "x-keys-schema": "../keys/A8_scene.keys.schema.json",
+  "x-bands": "ABCD",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "scene_ref",
+    "nodes"
+  ],
+  "properties": {
+    "type": {
+      "const": "situation"
+    },
+    "scene_ref": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "speaker",
+          "line",
+          "choices"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^n[0-9]{1,2}$"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "line": {
+            "$ref": "#/$defs/bi"
+          },
+          "choices": {
+            "type": "array",
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "text",
+                "next"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "text": {
+                  "$ref": "#/$defs/bi"
+                },
+                "next": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "meters": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "bi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ar",
+        "en"
+      ],
+      "properties": {
+        "ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "zein",
+  "names": {
+    "ar": "زين",
+    "en": "Zein"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مرشد العادات والتخطيط",
+      "roleEn": "Planning coach",
+      "emoji": "🧭",
+      "color": "#72b7a5",
+      "tone": "steady"
+    },
+    "character_file": "09_DATA/characters/zein.json",
+    "archetype": "coach",
+    "role_per_band": {
+      "A": "none",
+      "B": "none",
+      "C": "host",
+      "D": "host"
+    },
+    "voice_timbre": "male-adult-warm",
+    "signature_quirk_nonverbal": "checks a checklist"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "male",
+      "build": "average, tidy, calm stance",
+      "height_m": 1.7,
+      "fit": "m",
+      "head_to_height_ratio": "1:6.5"
+    },
+    "face": "long-oval face, calm kind eyes, straight brows, closed-mouth steady smile",
+    "skin_tone_id": "ST5",
+    "eye_color": "#342216",
+    "default_hair": {
+      "style": "m_short_crop",
+      "color": "HC1"
+    },
+    "default_headwear": null,
+    "signature_outfit": "signature_zein: teal quarter-zip pullover over a white collar, navy trousers, clean white sneakers; watch-free wrist (no time-pressure props)",
+    "palette": {
+      "primary": "#72B7A5",
+      "secondary": "#477166",
+      "light": "#D5E9E4",
+      "accent": "#3F8C79",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "checklist_board",
+      "ar": "لوحة مهام",
+      "en": "Checklist clipboard",
+      "attach_bone": "SignatureProp",
+      "description": "small clipboard with three ticked boxes and one empty box",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/checklist_board.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "clipboard + quarter-zip + neat crop"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color",
+    "headwear",
+    "headwear_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "m_short_crop",
+      "m_side_part",
+      "m_curly_short",
+      "m_wavy_medium",
+      "m_buzz",
+      "m_textured_top"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*"
+  },
+  "default_customization": {
+    "characterId": "zein",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "m_short_crop",
+      "hair_color": "HC1",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "none",
+      "background": "bg_world"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Zein (زين), Planning coach. Fictional Egyptian boy, age impression 17 (never younger-looking than 12, never adult), build: average, tidy, calm stance; height 1.7 m. Face: long-oval face, calm kind eyes, straight brows, closed-mouth steady smile. Skin tone ST5 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #342216. Signature outfit: signature_zein: teal quarter-zip pullover over a white collar, navy trousers, clean white sneakers; watch-free wrist (no time-pressure props). Signature item: Checklist clipboard - small clipboard with three ticked boxes and one empty box. Silhouette key: clipboard + quarter-zip + neat crop. Palette: primary #72B7A5, secondary #477166, accent #3F8C79. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "organized, steady, encouraging; steady tone",
+    "wink": {
+      "side": "Left",
+      "multiplier": 0.5,
+      "style": "small left wink with a tick on the clipboard"
+    },
+    "celebrate": {
+      "style": "ticks the last box with a flourish, holds clipboard up proudly",
+      "clip": "SIG_zein_celebrate"
+    },
+    "think": "pen on clipboard edge, reads, small hmm",
+    "encourage": "shows the next single box, points, nods",
+    "calm": "clipboard to chest, slow breath, kind smile",
+    "surprised": "eyebrows up, adds a new box with a smile",
+    "signature_quirk": {
+      "style": "checks a checklist",
+      "clip": "SIG_zein_quirk"
+    },
+    "idle_flavour": "reviews clipboard, taps pen",
+    "emotion_bias": {
+      "happy": 0.9,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 1.1,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 0.85,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "zein_n1",
+      "ar": "كابتن زين",
+      "en": "Captain Zein"
+    },
+    {
+      "id": "zein_n2",
+      "ar": "زيزو المنظم",
+      "en": "Organized Zein"
+    },
+    {
+      "id": "zein_n3",
+      "ar": "زين الخطة",
+      "en": "Plan Zein"
+    },
+    {
+      "id": "zein_n4",
+      "ar": "زنزن",
+      "en": "Zenzen"
+    },
+    {
+      "id": "zein_n5",
+      "ar": "مدربي زين",
+      "en": "Coach Zein"
+    },
+    {
+      "id": "zein_n6",
+      "ar": "زين الخطوات",
+      "en": "Step Zein"
+    }
+  ],
+  "roles_on_screens": [
+    "Life House planning host (bands C/D only, per band matrix)",
+    "goal setting",
+    "weekly plan and habit check-ins"
+  ],
+  "bands_visible": [
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}
