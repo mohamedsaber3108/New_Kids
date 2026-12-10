@@ -41,11 +41,11 @@ const validNickname=s=>typeof s==='string'&&s.trim().length>=2&&s.trim().length<
 const validPassword=s=>typeof s==='string'&&s.length>=12&&s.length<=128;
 // Child-privacy filter for free text (projects, notes, milestones, reflections, goals, chat).
 // Detects emails and phone numbers in the formats children in the primary market actually
-// type: Egyptian mobiles (01012345678, 010-1234-5678, 010 1234 5678), Arabic-Indic digits
-// (٠١٠١٢٣٤٥٦٧٨ / ۰۱۰...), +country codes and (555) 123-4567 styles. Rule: after normalizing
+// type: Egyptian mobiles (01012345678, 010-1234-5678, 010 1234 5678), Arabic-Indic and Persian digits
+// (the same numbers written in those scripts), +country codes and (555) 123-4567 styles. Rule: after normalizing
 // digits and joining digit groups (2+ digits) split by space/dash/dot/brackets, any run of
 // 9+ digits is treated as a phone/ID number. Short numbers (scores, years, levels) pass.
-const latinDigits=value=>String(value??'').replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6F0));
+const latinDigits=value=>String(value??'').replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6F0));
 // Chat only (T-07): a child telling the companion their name, school or address. Cue-based on purpose
 // (a name alone cannot be told from a normal word), so "I go to school" and "اسم القطة مشمش" pass.
 // shortcut: cue patterns, not name recognition; upgrade when the AI-safety harness (T-09) shows misses.
