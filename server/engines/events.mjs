@@ -102,13 +102,17 @@ export function exportEvents(db, learnerId) {
  * The shape of kit/14_CONTRACTS/contracts.d.ts LearningEvent, built from a stored row, so the engines of
  * later tasks (mastery, review, difficulty) can read the store through the binding contract.
  * The contract's `type` is derived from the verb and object type; `payload_hash` is not stored (null).
+ * Rows with no matching contract type (a session start, a companion ask, a placement) return null.
  */
 export function toContractEvent(row) {
-  const type = row.verb === 'hinted' ? 'hint'
-    : row.verb === 'reflected' ? 'reflect'
-      : row.verb === 'answered' ? 'attempt'
-        : row.verb === 'completed' ? (row.object_type === 'activity' ? 'attempt' : 'complete')
-          : row.verb === 'created' ? 'submit' : 'attempt';
+  let type = null;
+  if (row.verb === 'hinted') type = 'hint';
+  else if (row.verb === 'reflected') type = 'reflect';
+  else if (row.verb === 'answered') type = 'attempt';
+  else if (row.verb === 'completed' && row.object_type === 'activity') type = 'attempt';
+  else if (row.verb === 'completed' && row.object_type === 'mission') type = 'complete';
+  else if (row.verb === 'created' && (row.object_type === 'project' || row.object_type === 'project_update')) type = 'submit';
+  if (!type) return null; // started, asked_companion, placement and the like have no contract type; callers skip them
   return {
     id: row.id, child_id: row.learner_id, ts: row.at, type,
     mission_id: row.object_type === 'mission' ? row.object_id : undefined,

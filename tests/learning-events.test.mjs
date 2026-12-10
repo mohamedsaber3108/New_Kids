@@ -115,7 +115,7 @@ async function start(){
   g=(await call('/api/auth/login',{method:'POST',body:{email,password:PASSWORD}})).cookie;
   return {id,cookie,guardian:g};
  }
- const events=(learnerId,where='1=1')=>app.db.prepare('SELECT * FROM learning_events WHERE learner_id=? AND '+where+' ORDER BY at,id').all(learnerId);
+ const events=(learnerId,where='1=1')=>app.db.prepare('SELECT * FROM learning_events WHERE learner_id=? AND '+where+' ORDER BY rowid').all(learnerId);
  return {app,call,admin,guardian,child,events,stop:()=>new Promise(r=>app.server.close(()=>{app.db.close();r()}))};
 }
 
@@ -291,7 +291,7 @@ test('http: an activity solved after a hint is not independent; notes and edits 
   for(let i=0;i<2;i++)assert.equal((await t.call('/api/projects/'+pid+'/research-notes',{method:'POST',cookie:k.cookie,body:{body:'Robots follow a list of steps one by one.'}})).status,201);
   const notes=t.events(k.id,"object_type='project_note'");
   assert.deepEqual(notes.map(n=>n.source).sort(),['note_reflection','note_research'],'one event per distinct note, none for a repeat');
-  assert.ok(notes.every(n=>/^note:/.test(n.dedupe_key)&&!/robot|Robot|steps/.test(n.dedupe_key)),'the key holds a hash, not the text');
+  assert.ok(notes.every(n=>new RegExp('^note:'+pid+':(RESEARCH|REFLECTION):[0-9a-f]{24}$').test(n.dedupe_key)),'the key holds a hash, not the text');
  }finally{await t.stop()}
 });
 
@@ -304,6 +304,7 @@ test('toContractEvent: a stored row reads as the binding LearningEvent shape',()
  assert.equal(toContractEvent({...row,verb:'answered'}).type,'attempt');
  assert.equal(toContractEvent({...row,verb:'completed',object_type:'activity',source:'activity_ai_truth'}).activity_type,'activity_ai_truth');
  assert.equal(toContractEvent({...row,success:null}).correct,undefined);
+ for(const [verb,object_type] of [['started','session'],['asked_companion','companion'],['completed','placement'],['unlocked','mission']])assert.equal(toContractEvent({...row,verb,object_type}),null,verb+' has no contract type');
 });
 
 test('http: narrow staff roles are refused by the events summary',async()=>{
@@ -317,5 +318,26 @@ test('http: narrow staff roles are refused by the events summary',async()=>{
   }
   t.app.db.prepare('INSERT OR REPLACE INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?)').run(adminId,'SUPER_ADMIN',adminId,'t');
   assert.equal((await t.call('/api/admin/analytics/events-summary',{cookie:t.admin})).status,200,'a super admin sees it');
+ }finally{await t.stop()}
+});
+
+test('http: events stay one to one with evidence rows, even when a client posts the same activity twice',async()=>{
+ const t=await start();
+ try{
+  const k=await t.child('ev8@example.test');
+  const body={kind:'THINKING_CASE',payload:{caseId:'critical-2',choice:0}};
+  for(let i=0;i<2;i++)assert.equal((await t.call('/api/activities',{method:'POST',cookie:k.cookie,body})).status,201);
+  assert.equal(t.app.db.prepare('SELECT count(*) n FROM activities WHERE learner_id=?').get(k.id).n,2);
+  assert.equal(t.events(k.id,"object_type='activity'").length,2,'two evidence rows, two events');
+  assert.equal((await t.call('/api/placement',{method:'POST',cookie:k.cookie,body:{answers:[1,2,0,1,2,0,1,2,0,1]}})).status,201);
+  await t.call('/api/placement',{method:'POST',cookie:k.cookie,body:{answers:[1,2,0,1,2,0,1,2,0,1]}});
+  assert.equal(t.events(k.id,"object_type='placement'").length,1,'a placement repeated is still one event');
+  // an age challenge solved after its hint is not independent
+  const hint=await t.call('/api/hints',{method:'POST',cookie:k.cookie,body:{source:'AGE_CHALLENGE',itemId:'age-10-english-1'}});
+  assert.equal(hint.status,201);
+  assert.equal((await t.call('/api/activities',{method:'POST',cookie:k.cookie,body:{kind:'AGE_CHALLENGE',payload:{id:'age-10-english-1',choice:0}}})).status,201);
+  const age=t.events(k.id,"source='activity_age_challenge'")[0];
+  assert.equal(age.hints_used,1);assert.equal(age.independent,0);
+  assert.equal(t.events(k.id,"verb='asked_companion'").length,0);
  }finally{await t.stop()}
 });
