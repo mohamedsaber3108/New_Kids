@@ -283,3 +283,8 @@ docker 52/52 · load PASS (893 req/s, p95 86 ms, 0 errors; workstation hardware)
 ### Gate results (this pass, all executed)
 unit 110/110 · journey 18 · comprehensive 50 · parity 457 · roles 75 · entrypoint 7 · build OK ·
 navigation 24/24 · browser 50/50 · forms 15/15 · routes 338/338 · docker 52/52.
+
+## Kit v5 execution log
+- T001 (P-01) merged as 6817a31 (PR 50): four experience bands, flag EXPERIENCE_BANDS (off). Migration 8.
+  272 tests, 270 pass (before 248); verify:bands 87/87; CHECKER PASS. Evidence: docs/execution/evidence/T001.md.
+  Not deployed: no deploy path from the Kiro host (see DEPLOY_LOG.md).

@@ -26,3 +26,8 @@ Changing this needs a decision (shared Postgres, or a short maintenance step). D
 Where deploys can run: this Kiro host (`ip-172-31-43-214`) has no Docker, no `/opt/usam-new`, and its role cannot call
 `ec2:DescribeInstances`. It cannot reach production or take snapshots. A deploy needs the production host, with the aws CLI,
 an instance role allowed `ec2:CreateSnapshot`, and `SNAPSHOT_VOLUME_ID` set. Until then each merged task is queued here.
+
+## Merged, not deployed
+| task | merged sha | flag | migrations | note |
+|---|---|---|---|---|
+| T001 | 6817a31 | EXPERIENCE_BANDS (off) | 8 | needs the production host: snapshot, deploy.sh, then admin turns the flag on after checks |
