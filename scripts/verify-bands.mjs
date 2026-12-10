@@ -115,6 +115,8 @@ try{
   const still=await b.evaluate("/Level saved/.test(document.querySelector('[data-testid=band-override] [role=status]')?.textContent||'')");
   ok('guardian save: confirmation appears and stays after refresh',saved&&still,JSON.stringify({saved,still}));
   ok('guardian save: stored override is +1',app.db.prepare('SELECT band_override o FROM learners WHERE id=?').get(kid).o===1);
+  await b.evaluate("document.querySelector('[data-testid=band-override]').scrollIntoView({block:'center'})");
+  await new Promise(r=>setTimeout(r,300));
   await shot('guardian-band-control-en-1280.png');
  }
 }finally{await b.close();await new Promise(r=>app.server.close(r));app.db.close()}
