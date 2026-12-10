@@ -1,5 +1,6 @@
 /* Presentation contract (T001). Active only when the shell carries data-band, which needs the
-   EXPERIENCE_BANDS flag on. Values mirror src/presentation.js; --usam-target comes from the contract. */
+   EXPERIENCE_BANDS flag on and a learner session. Values mirror src/presentation.js;
+   --usam-target comes from the contract. */
 [data-band="A"] { --usam-motion-scale: 1.2; }
 [data-band="B"] { --usam-motion-scale: 1; }
 [data-band="C"] { --usam-motion-scale: 0.8; }
@@ -9,6 +10,14 @@
   [data-band] { --usam-motion-scale: 0; }
 }
 
+/* The shared motion tokens (src/kit/motion-tokens.css) scale with the band. */
+[data-band] {
+  --usam-motion-duration-hover: calc(160ms * var(--usam-motion-scale));
+  --usam-motion-duration-page-fade: calc(250ms * var(--usam-motion-scale));
+  --usam-motion-duration-stagger: calc(40ms * var(--usam-motion-scale));
+}
+
+/* Touch targets: the band minimum for choices and buttons in the learner area. */
 [data-band] .options .option,
 [data-band] .narrative-choices button,
 [data-band] .app-content .btn {
@@ -18,4 +27,15 @@
 [data-band] .options .option,
 [data-band] .narrative-choices button {
   min-inline-size: var(--usam-target);
+}
+
+/* Companion presence: hero and sidekick keep the labelled guide button; on-call and mentor
+   keep it as a compact icon button. The label stays available to screen readers. */
+.floating-guide.compact > span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

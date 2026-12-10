@@ -67,6 +67,47 @@ export function exceedsChoiceLimit(count, presentation) {
   return !!presentation && Number.isInteger(count) && count > presentation.maxChoices;
 }
 
+/** The shell attributes for a contract (null gives none, so flag OFF changes nothing). */
+export function shellAttributes(presentation) {
+  if (!presentation) return {};
+  return {
+    'data-band': presentation.band,
+    'data-character-mode': presentation.characterMode,
+    'data-copy-budget': presentation.copyBudget,
+    style: { '--usam-target': presentation.minTargetPx + 'px' },
+  };
+}
+
+/**
+ * Choices to show: at most `max`, always including the answer, in the original order.
+ * Each entry keeps its original index, so answers are still checked against the full list.
+ * Without a contract (flag off) every choice is shown.
+ */
+export function choiceView(options, presentation, answerIndex = -1) {
+  const all = (options || []).map((text, index) => ({ text, index }));
+  const max = presentation?.maxChoices;
+  if (!max || all.length <= max) return all;
+  const others = all.filter((o) => o.index !== answerIndex).slice(0, answerIndex >= 0 ? max - 1 : max);
+  const keep = answerIndex >= 0 ? [...others, all[answerIndex]].filter(Boolean) : others;
+  return keep.sort((a, b) => a.index - b.index);
+}
+
+/**
+ * Copy for the band: whole sentences up to the budget, never cut mid-sentence, never empty.
+ * The first sentence is always kept, even when it is longer than the budget.
+ */
+export function fitCopy(text, presentation) {
+  const budget = presentation?.copyBudget;
+  if (!budget || typeof text !== 'string' || text.length <= budget) return text;
+  const parts = text.match(/[^.!?\u061F\u06D4]+[.!?\u061F\u06D4]*\s*/g) || [text];
+  let out = '';
+  for (const part of parts) {
+    if (out && (out + part).trim().length > budget) break;
+    out += part;
+  }
+  return out.trim();
+}
+
 /** Whether the day streak counter is shown. Only the daily-optional band shows it. */
 export function showsDayStreak(presentation) {
   return presentation?.streak === 'daily-optional';

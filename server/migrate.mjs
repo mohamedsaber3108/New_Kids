@@ -12,7 +12,18 @@
 // truth for the baseline tables. This runner layers versioned changes on top and,
 // going forward, is the ONLY place new schema changes should be added.
 
-import { effectiveBand } from '../src/presentation.js';
+// Frozen copy of the band rules as of migration 8 (T001). Later rule changes must not change what this
+// migration backfills, so it does not import src/presentation.js. Needs SQLite 3.35+ for the down step.
+const BANDS_AT_8 = ['explorer', 'maker', 'inventor', 'pioneer'];
+function bandAt8({ ageYear, ageBand, override }) {
+  const exact = Number.isInteger(ageYear) && ageYear >= 7 && ageYear <= 15
+    ? (ageYear <= 8 ? 'explorer' : ageYear <= 10 ? 'maker' : ageYear <= 12 ? 'inventor' : 'pioneer') : null;
+  const legacy = ageBand === '7-9' ? 'explorer' : ageBand === '10-12' ? 'maker' : ageBand === '13-15' ? 'pioneer' : null;
+  const base = exact || legacy;
+  if (!base) return null;
+  const step = override === -1 || override === 1 ? override : 0;
+  return BANDS_AT_8[Math.min(3, Math.max(0, BANDS_AT_8.indexOf(base) + step))];
+}
 
 /**
  * Ordered list of migrations. To add a schema change, append a new object with the
@@ -162,7 +173,7 @@ export const migrations = [
       if (!cols.includes('band_override')) db.exec('ALTER TABLE learners ADD COLUMN band_override INTEGER NOT NULL DEFAULT 0 CHECK(band_override IN (-1,0,1))');
       const rows = db.prepare('SELECT id,age_year,age_band,band_override FROM learners').all();
       const set = db.prepare('UPDATE learners SET experience_band=? WHERE id=?');
-      for (const row of rows) set.run(effectiveBand({ ageYear: row.age_year, ageBand: row.age_band, override: row.band_override }), row.id);
+      for (const row of rows) set.run(bandAt8({ ageYear: row.age_year, ageBand: row.age_band, override: row.band_override }), row.id);
     },
     // Down: removes both columns. Older code never reads them.
     down(db) {

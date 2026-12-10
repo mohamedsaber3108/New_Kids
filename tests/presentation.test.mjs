@@ -63,6 +63,40 @@ test('existing content never shows more choices than the smallest band allows',(
  for(const m of missions)for(const q of m.questions)assert.ok(q.optionsAr.length<=smallest&&q.optionsEn.length<=smallest,m.id);
 });
 
+test('http: override route is rate limited, and denied calls leave no audit row',async()=>{
+ const t=await start();
+ try{
+  const owner=await t.guardian('rl@example.test');
+  const other=await t.guardian('rl2@example.test');
+  const kid=(await t.call('/api/guardians/learners',{method:'POST',cookie:owner,body:{nickname:'Kid One',ageYear:9}})).data.id;
+  const n=()=>t.app.db.prepare("SELECT COUNT(*) n FROM audit WHERE action='LEARNER_BAND_OVERRIDE'").get().n;
+  await t.call('/api/guardians/learners/'+kid+'/band-override',{method:'PUT',cookie:other,body:{override:1}});
+  await t.call('/api/guardians/learners/'+kid+'/band-override',{method:'PUT',cookie:owner,body:{override:2}});
+  assert.equal(n(),0,'denied and invalid calls are not audited');
+  let last;for(let i=0;i<21;i++)last=await t.call('/api/guardians/learners/'+kid+'/band-override',{method:'PUT',cookie:owner,body:{override:i%2?1:0}});
+  assert.equal(last.status,429,'the 21st call in a minute is refused');
+ }finally{await t.stop()}
+});
+
+test('http: the learner presentation follows the guardian override, and getPresentation agrees',async()=>{
+ const t=await start();
+ try{
+  let owner=await t.guardian('follow@example.test');
+  const kid=(await t.call('/api/guardians/learners',{method:'POST',cookie:owner,body:{nickname:'Kid One',ageYear:8}})).data.id;
+  await t.call('/api/guardians/learners/'+kid+'/band-override',{method:'PUT',cookie:owner,body:{override:1}});
+  await t.call('/api/admin/feature-flags/EXPERIENCE_BANDS',{method:'PATCH',cookie:t.admin,body:{enabled:true}});
+  const learner=(await t.call('/api/guardians/learners/'+kid+'/enter',{method:'POST',cookie:owner,body:{}})).cookie;
+  const r=await t.call('/api/learner/presentation',{cookie:learner});
+  assert.equal(r.data.enabled,true);assert.equal(r.data.experienceBand,'maker');assert.equal(r.data.presentation.maxChoices,4);
+  assert.ok(!('override' in r.data),'the learner is not told the guardian override');
+  const {getPresentation}=await import('../server/routes/band.mjs');
+  assert.equal(getPresentation(t.app.db,kid).band,'maker');
+  assert.equal(getPresentation(t.app.db,'nope'),null);
+  const snap=(await t.call('/api/learners/'+kid+'/snapshot',{cookie:learner})).data;
+  assert.equal(snap.learner.experience_band,'maker');assert.ok(!('band_override' in snap.learner),'snapshot does not carry the override');
+ }finally{await t.stop()}
+});
+
 test('migration 8 adds both columns, backfills old rows, keeps age_band, and rolls back',()=>{
  assert.ok(migrations.some(m=>m.version===8&&m.name==='learner_experience_band'&&typeof m.down==='function'));
  const db=openDatabase(':memory:');
