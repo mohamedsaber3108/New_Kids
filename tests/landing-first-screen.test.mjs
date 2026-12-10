@@ -11,7 +11,7 @@ const landing=main.slice(main.indexOf(' function landing(){'),main.indexOf(' fun
 
 test('first screen: three plain facts under the buttons, in both languages',()=>{
  assert.ok(landing.includes('<ul className="hero-points"'));
- for(const [ar,en] of [['من ٧ إلى ١٥ سنة','Ages 7–15'],['بالعربية والإنجليزية','Arabic and English'],['بلا إعلانات ولا دردشة عامة','No ads, no public chat']])
+ for(const [ar,en] of [['من 7 إلى 15 سنة','Ages 7–15'],['بالعربية والإنجليزية','Arabic and English'],['بلا إعلانات ولا دردشة عامة','No ads, no public chat']])
   assert.ok(landing.includes("tr('"+ar+"','"+en+"')"),en);
  assert.ok(landing.indexOf('hero-points')<landing.indexOf('hero-footnote'),'facts sit above the footnote');
 });

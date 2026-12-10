@@ -12,6 +12,19 @@
 // truth for the baseline tables. This runner layers versioned changes on top and,
 // going forward, is the ONLY place new schema changes should be added.
 
+// Frozen copy of the band rules as of migration 8 (T001). Later rule changes must not change what this
+// migration backfills, so it does not import src/presentation.js. Needs SQLite 3.35+ for the down step.
+const BANDS_AT_8 = ['explorer', 'maker', 'inventor', 'pioneer'];
+function bandAt8({ ageYear, ageBand, override }) {
+  const exact = Number.isInteger(ageYear) && ageYear >= 7 && ageYear <= 15
+    ? (ageYear <= 8 ? 'explorer' : ageYear <= 10 ? 'maker' : ageYear <= 12 ? 'inventor' : 'pioneer') : null;
+  const legacy = ageBand === '7-9' ? 'explorer' : ageBand === '10-12' ? 'maker' : ageBand === '13-15' ? 'pioneer' : null;
+  const base = exact || legacy;
+  if (!base) return null;
+  const step = override === -1 || override === 1 ? override : 0;
+  return BANDS_AT_8[Math.min(3, Math.max(0, BANDS_AT_8.indexOf(base) + step))];
+}
+
 /**
  * Ordered list of migrations. To add a schema change, append a new object with the
  * next integer version. Keep `up` idempotent where practical (IF NOT EXISTS, guards)
@@ -146,6 +159,27 @@ export const migrations = [
     // The empty table itself stays (it is never read once the code is rolled back); no users row changes.
     down(db) {
       db.exec('DELETE FROM staff_roles');
+    },
+  },
+  {
+    version: 8,
+    name: 'learner_experience_band',
+    // T001 (P-01): four experience bands. experience_band is the band the child sees (derived from the exact
+    // age, or the legacy age_band when no exact age is stored, then moved by the guardian's band_override).
+    // learners.age_band and its CHECK stay untouched. Both columns are additive.
+    up(db) {
+      const cols = db.prepare('PRAGMA table_info(learners)').all().map(c => c.name);
+      if (!cols.includes('experience_band')) db.exec("ALTER TABLE learners ADD COLUMN experience_band TEXT CHECK(experience_band IS NULL OR experience_band IN ('explorer','maker','inventor','pioneer'))");
+      if (!cols.includes('band_override')) db.exec('ALTER TABLE learners ADD COLUMN band_override INTEGER NOT NULL DEFAULT 0 CHECK(band_override IN (-1,0,1))');
+      const rows = db.prepare('SELECT id,age_year,age_band,band_override FROM learners').all();
+      const set = db.prepare('UPDATE learners SET experience_band=? WHERE id=?');
+      for (const row of rows) set.run(bandAt8({ ageYear: row.age_year, ageBand: row.age_band, override: row.band_override }), row.id);
+    },
+    // Down: removes both columns. Older code never reads them.
+    down(db) {
+      const cols = db.prepare('PRAGMA table_info(learners)').all().map(c => c.name);
+      if (cols.includes('experience_band')) db.exec('ALTER TABLE learners DROP COLUMN experience_band');
+      if (cols.includes('band_override')) db.exec('ALTER TABLE learners DROP COLUMN band_override');
     },
   },
 ];

@@ -7,7 +7,7 @@ COPY src/ai-content.js ./src/
 COPY src/coding-content.js ./src/
 COPY src/thinking-content.js ./src/
 COPY src/narratives.js ./src/
-COPY src/age-challenges.js src/platform-engines.js src/grades.js ./src/
+COPY src/age-challenges.js src/platform-engines.js src/grades.js src/presentation.js ./src/
 COPY server ./server
 RUN mkdir /data && chown node:node /data
 USER node
