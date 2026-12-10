@@ -1,0 +1,21 @@
+/* Presentation contract (T001). Active only when the shell carries data-band, which needs the
+   EXPERIENCE_BANDS flag on. Values mirror src/presentation.js; --usam-target comes from the contract. */
+[data-band="A"] { --usam-motion-scale: 1.2; }
+[data-band="B"] { --usam-motion-scale: 1; }
+[data-band="C"] { --usam-motion-scale: 0.8; }
+[data-band="D"] { --usam-motion-scale: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-band] { --usam-motion-scale: 0; }
+}
+
+[data-band] .options .option,
+[data-band] .narrative-choices button,
+[data-band] .app-content .btn {
+  min-block-size: var(--usam-target);
+}
+
+[data-band] .options .option,
+[data-band] .narrative-choices button {
+  min-inline-size: var(--usam-target);
+}
