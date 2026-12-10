@@ -93,7 +93,10 @@ if (!existsSync(evP)) F(`evidence missing: docs/execution/evidence/${TASK}.md`);
   const ev = read(evP);
   for (const h of ['## Tests', '## Acceptance', '## Reviewers', '## Rollback', '## Checker']) if (!ev.includes(h)) F(`evidence missing section "${h}"`);
   // G7: any UI change needs the UI gate result
-  if (changed.some((f) => /^src\/.*\.(jsx|tsx|js|ts|css)$/.test(f) || /^public\//.test(f) || /^index\.html$/.test(f))) { const m = ev.match(/## UI gate[\s\S]*?(?=\n## |$)/); if (!m) F('UI files changed but evidence has no "## UI gate" section (G7: run npm run ui:gate)'); else if (!/ui:gate[^\n]*\b(PASS|exit 0)\b/i.test(m[0]) || /\bFAIL\b/.test(m[0])) F('"## UI gate" section does not show a passing npm run ui:gate run'); else OK('UI gate recorded'); }
+  let hasUiGate = false; try { hasUiGate = !!JSON.parse(read(join(REPO, 'package.json'))).scripts?.['ui:gate']; } catch {}
+  const uiTouched = changed.some((f) => /^src\/.*\.(jsx|tsx|js|ts|css)$/.test(f) || /^public\//.test(f) || /^index\.html$/.test(f));
+  if (uiTouched && !hasUiGate) Wn('UI files changed before the ui:gate script exists (it is created by P-74): attach 375/1280 ar/en screenshots in the evidence');
+  if (uiTouched && hasUiGate) { const m = ev.match(/## UI gate[\s\S]*?(?=\n## |$)/); if (!m) F('UI files changed but evidence has no "## UI gate" section (G7: run npm run ui:gate)'); else if (!/ui:gate[^\n]*\b(PASS|exit 0)\b/i.test(m[0]) || /\bFAIL\b/.test(m[0])) F('"## UI gate" section does not show a passing npm run ui:gate run'); else OK('UI gate recorded'); }
   if (!/(#\s*pass\s+\d+|\b\d+\s+(passing|passed)\b|\btests?\s+\d+\b[^\n]*\bpass\s+\d+)/i.test(ev)) F('evidence has no real test-runner output (expected e.g. "# pass 42" or "42 passing")');
   for (const r of task.reviewers) if (!new RegExp(`###\\s*${r}\\s*[—-]\\s*(PASS|NEEDS WORK)`).test(ev)) F(`reviewer ${r} has no "### ${r} — PASS|NEEDS WORK" verdict`);
   if (/NEEDS WORK/.test(ev) && !/NEEDS WORK[^\n]*(fixed|resolved)/i.test(ev)) F('a reviewer verdict is NEEDS WORK and not resolved');
