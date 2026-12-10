@@ -1,0 +1,94 @@
+// T002 (P-02): the unified learning event store (blueprint 10.2).
+// One row per learner action, written next to the existing evidence tables (dual-write).
+// Rules: the verb and object type come from fixed lists; every other field is a reference, a number or
+// a short identifier. No free text from a child is accepted or stored, so a message, a title or an
+// answer can never end up here.
+
+export const VERBS = Object.freeze(['started', 'answered', 'hinted', 'completed', 'reviewed', 'created', 'reflected', 'abandoned', 'asked_companion', 'unlocked']);
+export const OBJECT_TYPES = Object.freeze(['mission', 'session', 'activity', 'hint', 'project', 'project_update', 'project_note', 'companion', 'placement']);
+
+const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/;
+const SKILL = /^[a-z0-9][a-z0-9_.-]{0,59}$/;
+const BANDS = new Set(['explorer', 'maker', 'inventor', 'pioneer']);
+
+export class EventError extends Error {
+  constructor(code) { super(code); this.name = 'EventError'; this.code = code; }
+}
+
+const int = (value, code, { min = 0, max = 1e9 } = {}) => {
+  if (value === undefined || value === null) return null;
+  if (!Number.isInteger(value) || value < min || value > max) throw new EventError(code);
+  return value;
+};
+
+/** Validate one event. Returns the clean row values or throws EventError. Never returns free text. */
+export function cleanEvent(evt) {
+  if (!evt || typeof evt !== 'object') throw new EventError('event_required');
+  if (!VERBS.includes(evt.verb)) throw new EventError('invalid_verb');
+  if (!OBJECT_TYPES.includes(evt.objectType)) throw new EventError('invalid_object_type');
+  if (typeof evt.learnerId !== 'string' || !ID.test(evt.learnerId)) throw new EventError('invalid_learner');
+  if (typeof evt.objectId !== 'string' || !ID.test(evt.objectId)) throw new EventError('invalid_object_id');
+  if (typeof evt.dedupeKey !== 'string' || !ID.test(evt.dedupeKey)) throw new EventError('invalid_dedupe_key');
+  for (const key of ['sessionId', 'source', 'contentVersion']) {
+    if (evt[key] !== undefined && evt[key] !== null && !(typeof evt[key] === 'string' && ID.test(evt[key]))) throw new EventError('invalid_' + key);
+  }
+  const skills = evt.skillIds ?? [];
+  if (!Array.isArray(skills) || skills.length > 8 || skills.some((s) => typeof s !== 'string' || !SKILL.test(s))) throw new EventError('invalid_skill_ids');
+  if (evt.band !== undefined && evt.band !== null && !BANDS.has(evt.band)) throw new EventError('invalid_band');
+  if (evt.success !== undefined && evt.success !== null && evt.success !== 0 && evt.success !== 1) throw new EventError('invalid_success');
+  const hints = int(evt.hintsUsed, 'invalid_hints_used', { max: 1000 }) ?? 0;
+  // Independent means: the child finished this item with no hint (blueprint 10.2). A claim of
+  // independence together with a hint is refused, so the flag cannot drift from the hint count.
+  const independent = evt.independent === undefined || evt.independent === null ? (hints === 0 ? 1 : 0) : evt.independent ? 1 : 0;
+  if (independent === 1 && hints > 0) throw new EventError('independent_with_hint');
+  return {
+    verb: evt.verb, objectType: evt.objectType, objectId: evt.objectId, learnerId: evt.learnerId,
+    skillIds: skills.length ? JSON.stringify(skills) : null,
+    score: int(evt.score, 'invalid_score', { max: 1e6 }), total: int(evt.total, 'invalid_total', { max: 1e6 }),
+    success: evt.success ?? null, hints, durationMs: int(evt.durationMs, 'invalid_duration', { max: 864e5 }),
+    attemptNo: int(evt.attemptNo, 'invalid_attempt_no', { min: 1, max: 1e6 }), independent,
+    band: evt.band ?? null, contentVersion: evt.contentVersion ?? null, sessionId: evt.sessionId ?? null,
+    source: evt.source ?? null, dedupeKey: evt.dedupeKey,
+  };
+}
+
+/**
+ * Record one event. Safe to call twice for the same action: the second call finds the same
+ * (learner, dedupe key) and changes nothing. Returns { id, duplicate }.
+ */
+export function recordEvent(db, evt, { id = () => crypto.randomUUID(), now = () => new Date().toISOString() } = {}) {
+  const row = cleanEvent(evt);
+  const eventId = id();
+  const result = db.prepare(`INSERT OR IGNORE INTO learning_events(id,learner_id,at,verb,object_type,object_id,skill_ids,score,total,success,hints_used,duration_ms,attempt_no,independent,band,content_version,session_id,source,dedupe_key)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+    eventId, row.learnerId, now(), row.verb, row.objectType, row.objectId, row.skillIds, row.score, row.total, row.success,
+    row.hints, row.durationMs, row.attemptNo, row.independent, row.band, row.contentVersion, row.sessionId, row.source, row.dedupeKey);
+  if (result.changes) return { id: eventId, duplicate: false };
+  const existing = db.prepare('SELECT id FROM learning_events WHERE learner_id=? AND dedupe_key=?').get(row.learnerId, row.dedupeKey);
+  return { id: existing?.id ?? null, duplicate: true };
+}
+
+/** The learner's events for the guardian export. Reference fields only. */
+export function exportEvents(db, learnerId) {
+  return db.prepare('SELECT at,verb,object_type AS objectType,object_id AS objectId,skill_ids AS skillIds,score,total,success,hints_used AS hintsUsed,duration_ms AS durationMs,attempt_no AS attemptNo,independent,band,content_version AS contentVersion,session_id AS sessionId,source FROM learning_events WHERE learner_id=? ORDER BY at,id').all(learnerId)
+    .map((r) => ({ ...r, skillIds: r.skillIds ? JSON.parse(r.skillIds) : [] }));
+}
+
+/**
+ * Aggregate counts for the admin summary. A row is shown only when at least `minimumLearners` different
+ * children are behind it (the same privacy threshold as the retention cohorts); smaller groups are
+ * counted together as `suppressed`. No learner id, object id or text is returned.
+ */
+export function eventsSummary(db, minimumLearners) {
+  const groups = db.prepare('SELECT verb,object_type AS objectType,count(*) AS events,count(DISTINCT learner_id) AS learners,sum(independent) AS independentEvents FROM learning_events GROUP BY verb,object_type ORDER BY verb,object_type').all();
+  const shown = groups.filter((g) => g.learners >= minimumLearners).map((g) => ({ verb: g.verb, objectType: g.objectType, events: g.events, learners: g.learners, independentEvents: g.independentEvents }));
+  const hidden = groups.filter((g) => g.learners < minimumLearners);
+  const totalLearners = db.prepare('SELECT count(DISTINCT learner_id) AS n FROM learning_events').get().n;
+  return {
+    minimumLearners,
+    totalEvents: totalLearners >= minimumLearners ? db.prepare('SELECT count(*) AS n FROM learning_events').get().n : null,
+    totalLearners: totalLearners >= minimumLearners ? totalLearners : null,
+    groups: shown,
+    suppressed: { groups: hidden.length },
+  };
+}
