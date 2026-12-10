@@ -87,8 +87,9 @@ export function choiceView(options, presentation, answerIndex = -1) {
   const all = (options || []).map((text, index) => ({ text, index }));
   const max = presentation?.maxChoices;
   if (!max || all.length <= max) return all;
-  const others = all.filter((o) => o.index !== answerIndex).slice(0, answerIndex >= 0 ? max - 1 : max);
-  const keep = answerIndex >= 0 ? [...others, all[answerIndex]].filter(Boolean) : others;
+  const hasAnswer = Number.isInteger(answerIndex) && answerIndex >= 0 && answerIndex < all.length;
+  const others = all.filter((o) => o.index !== answerIndex).slice(0, hasAnswer ? max - 1 : max);
+  const keep = hasAnswer ? [...others, all[answerIndex]] : others;
   return keep.sort((a, b) => a.index - b.index);
 }
 
