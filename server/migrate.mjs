@@ -182,6 +182,39 @@ export const migrations = [
       if (cols.includes('band_override')) db.exec('ALTER TABLE learners DROP COLUMN band_override');
     },
   },
+  {
+    version: 9,
+    name: 'learning_events',
+    // T002 (P-02): the unified learning event store (blueprint 10.2, 14.2). Written next to the existing
+    // evidence tables; nothing existing is changed. Reference fields only, never free text. A child's
+    // events go with the child (ON DELETE CASCADE). One event per action: UNIQUE(learner_id, dedupe_key).
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS learning_events(
+        id TEXT PRIMARY KEY,
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        at TEXT NOT NULL,
+        verb TEXT NOT NULL CHECK(verb IN ('started','answered','hinted','completed','reviewed','created','reflected','abandoned','asked_companion','unlocked')),
+        object_type TEXT NOT NULL,
+        object_id TEXT NOT NULL,
+        skill_ids TEXT,
+        score REAL, total REAL,
+        success INTEGER CHECK(success IS NULL OR success IN (0,1)),
+        hints_used INTEGER NOT NULL DEFAULT 0,
+        duration_ms INTEGER, attempt_no INTEGER, step INTEGER,
+        independent INTEGER NOT NULL DEFAULT 0 CHECK(independent IN (0,1)),
+        band TEXT, content_version TEXT, session_id TEXT, source TEXT,
+        dedupe_key TEXT NOT NULL,
+        UNIQUE(learner_id, dedupe_key)
+      );
+      CREATE INDEX IF NOT EXISTS idx_le_learner_at ON learning_events(learner_id, at);`);
+    },
+    // The object type list is kept in server/engines/events.mjs, not here, so a new type needs no table rebuild.
+    // Down: drops the table. The existing evidence tables are untouched, but the events also hold facts they do not
+    // (the band at that time, hint counts per step), so those are lost; the snapshot is the full rollback.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS learning_events');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

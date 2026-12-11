@@ -3,7 +3,9 @@ const utcDay=value=>new Date(value).toISOString().slice(0,10);
 
 // A cohort is a learner's first recorded UTC day. Only mature, sufficiently
 // populated cohorts are shown; rates use distinct learners, not event counts.
-export function retentionCohorts(rows,now=Date.now(),minimumSize=5){
+// The smallest group the admin analytics will show (default taken, owner may change).
+export const PRIVACY_MIN_COHORT=5;
+export function retentionCohorts(rows,now=Date.now(),minimumSize=PRIVACY_MIN_COHORT){
  const perLearner=new Map();
  for(const row of rows){
   const instant=Date.parse(row.at);
