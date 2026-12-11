@@ -1,0 +1,2057 @@
+{
+  "version": "voice_casting@1.0 (2026-12-09)",
+  "source_doc": "04_MISSION_ENGINE/08_character_voices.md",
+  "licences_verified": "2026-12-09 (Hugging Face API tags + README, GitHub API); pin revision hashes in the factory allowlist",
+  "ethics": {
+    "identity_source": "consenting adult voice actor with signed release (preferred) or synthetic voice design; never a real child's voice without verifiable guardian consent + child assent + signed licence + owner approval",
+    "no_scraping_children_speech": true,
+    "disclosure_lines": {
+      "ar": "أنا شخصية كمبيوتر في USAM، بساعدك تتعلم وتلعب.",
+      "en": "I am a computer character in USAM. I help you learn and play."
+    },
+    "watermark": "Perth (resemble-ai/Perth, MIT) on every rendered file",
+    "model_load_requires_contract_id": true,
+    "actors": false,
+    "real_person_cloning": false
+  },
+  "pipeline": {
+    "ar_eg": [
+      "normalize + numbers to Egyptian words",
+      "USAM pronunciation lexicon",
+      "egy_chatterbox_d14 (3 takes)",
+      "rvc-applio character model",
+      "QA: CER (Cohere Transcribe Arabic + Jais-ASR), speaker similarity, loudness"
+    ],
+    "ar_msa": [
+      "normalize + numbers to MSA words",
+      "CATT diacritics",
+      "chatterbox-ml-v3 (3 takes)",
+      "rvc-applio",
+      "QA"
+    ],
+    "en": [
+      "normalize",
+      "chatterbox-en (3 takes)",
+      "rvc-applio",
+      "QA: WER faster-whisper"
+    ],
+    "runtime_v1": [
+      "tiny-voca-neural-egyptian | tiny-voca-ar-v2 | kokoro-82m on CPU",
+      "rvc-applio on CPU",
+      "fallback browser-speech",
+      "caption always shown"
+    ]
+  },
+  "emotion_render": {
+    "source": "voice_bible.rules.emotions",
+    "sheet_alias": {
+      "calm": "calm_concern",
+      "helpful": "neutral"
+    },
+    "chatterbox_exaggeration": {
+      "neutral": 0.35,
+      "thinking": 0.35,
+      "calm_concern": 0.35,
+      "encouraging": 0.5,
+      "happy": 0.5,
+      "proud": 0.65,
+      "surprised": 0.65
+    },
+    "chatterbox_cfg": [
+      0.3,
+      0.5
+    ]
+  },
+  "qa_thresholds": {
+    "ar_eg_cer": "<= human baseline + 5 pts and <= 0.15",
+    "ar_msa_cer": 0.06,
+    "en_wer": 0.05,
+    "speaker_similarity_same": 0.75,
+    "speaker_similarity_between_characters_max": 0.6,
+    "cross_language_similarity": 0.7,
+    "loudness_lufs": -16,
+    "true_peak_dbtp": -1.5,
+    "mos_naturalness": 3.8,
+    "mos_dialect_ab": 4,
+    "picture_match": 0.8,
+    "abx_distinct": 0.9
+  },
+  "engines": {
+    "egy_chatterbox_d14": {
+      "desc": "Winner of D14 between NAMAA-Egyptian-TTS and lahgtna-chatterbox-v1 (Chatterbox ML fine-tunes)",
+      "candidates": [
+        "namaa-egyptian-tts",
+        "lahgtna-chatterbox-v1"
+      ],
+      "lane": "ar-EG"
+    },
+    "namaa-egyptian-tts": {
+      "repo": "https://huggingface.co/NAMAA-Space/NAMAA-Egyptian-TTS",
+      "code": "MIT",
+      "weights": "MIT",
+      "status": "green",
+      "note": "training data undisclosed; q and numbers sometimes wrong (card)"
+    },
+    "lahgtna-chatterbox-v1": {
+      "repo": "https://huggingface.co/oddadmix/lahgtna-chatterbox-v1",
+      "code": "MIT",
+      "weights": "MIT",
+      "status": "green",
+      "note": "do NOT use lahgtna-omnivoice-v2 (OmniVoice CC-BY-NC base)"
+    },
+    "tiny-voca-neural-egyptian": {
+      "repo": "https://huggingface.co/oddadmix/tiny-voca-neural-egyptian-code-switching",
+      "code": "Apache-2.0 (espeak-ng arz fork GPL-3.0, server-side only)",
+      "weights": "Apache-2.0",
+      "status": "green",
+      "note": "2 fixed voices, needs VC; trained on synthetic speech of unstated origin; ~92x real time 1 CPU thread"
+    },
+    "chatterbox-ml-v3": {
+      "repo": "https://huggingface.co/ResembleAI/chatterbox",
+      "code": "MIT",
+      "weights": "MIT",
+      "status": "green",
+      "lane": "ar (simplified MSA)"
+    },
+    "chatterbox-en": {
+      "repo": "https://huggingface.co/ResembleAI/chatterbox",
+      "code": "MIT",
+      "weights": "MIT",
+      "status": "green",
+      "lane": "en",
+      "variants": [
+        "chatterbox",
+        "chatterbox-turbo"
+      ]
+    },
+    "voxcpm2": {
+      "repo": "https://huggingface.co/openbmb/VoxCPM2",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "status": "green",
+      "note": "GPU ~8 GB; voice design"
+    },
+    "qwen3-tts": {
+      "repo": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "status": "green",
+      "note": "no Arabic; English + voice design"
+    },
+    "tiny-voca-ar-v2": {
+      "repo": "https://huggingface.co/oddadmix/tiny-voca-arabic-v2.1",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "status": "green",
+      "lane": "ar MSA runtime"
+    },
+    "kokoro-82m": {
+      "repo": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "status": "green",
+      "lane": "en runtime"
+    },
+    "habibi-egy": {
+      "repo": "https://huggingface.co/SWivid/Habibi-TTS",
+      "code": "MIT",
+      "weights": "README: Apache-2.0 for EGY; repo tag CC-BY-NC-SA-4.0; base F5-TTS CC-BY-NC-4.0",
+      "status": "amber",
+      "note": "bake-off only until written licence confirmation"
+    },
+    "egy-qwen3-tts": {
+      "repo": "https://huggingface.co/itshamdi404/Egy_Arabic_Qwen3-TTS-12Hz-1.7B-Base",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "status": "amber",
+      "note": "data provenance unclear"
+    },
+    "rvc-applio": {
+      "repo": "https://github.com/IAHispano/Applio",
+      "code": "MIT",
+      "weights": "MIT (RVC pretrained bases lj1995/VoiceConversionWebUI)",
+      "status": "green",
+      "lane": "VC"
+    },
+    "openvoice-v2": {
+      "repo": "https://huggingface.co/myshell-ai/OpenVoiceV2",
+      "code": "MIT",
+      "weights": "MIT",
+      "status": "green",
+      "lane": "VC fallback"
+    },
+    "knn-vc": {
+      "repo": "https://github.com/bshall/knn-vc",
+      "code": "MIT",
+      "weights": "MIT (WavLM, HiFi-GAN)",
+      "status": "green",
+      "lane": "VC fallback"
+    },
+    "catt": {
+      "repo": "https://github.com/abjadai/catt",
+      "code": "Apache-2.0",
+      "weights": "Apache-2.0",
+      "status": "green",
+      "lane": "MSA diacritizer"
+    },
+    "browser-speech": {
+      "desc": "browser speechSynthesis, last fallback",
+      "status": "green"
+    }
+  },
+  "characters": [
+    {
+      "id": "azouz",
+      "name_ar": "عزوز",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "boy-12-warm",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        190,
+        290
+      ],
+      "rate": {
+        "multiplier": 1,
+        "by_band": {
+          "A": 0.85,
+          "B": 0.92,
+          "C": 1,
+          "D": 1
+        }
+      },
+      "energy": "medium-high",
+      "texture": "warm, smiling, slightly husky",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.azouz.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 0,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "luma",
+      "name_ar": "لوما",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "young-woman-20-bright",
+      "timbre_previous": "female-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "female",
+      "pitch_hz_range": [
+        200,
+        300
+      ],
+      "rate": {
+        "multiplier": 0.95,
+        "by_band": {
+          "A": 0.807,
+          "B": 0.874,
+          "C": 0.95,
+          "D": 0.95
+        }
+      },
+      "energy": "medium",
+      "texture": "bright, patient, crisp consonants",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature; reference model for correct English pronunciation, slow and repeated"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.luma.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 0,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "codey",
+      "name_ar": "كودي",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "boy-10-bouncy",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        240,
+        340
+      ],
+      "rate": {
+        "multiplier": 1.08,
+        "by_band": {
+          "A": 0.918,
+          "B": 0.994,
+          "C": 1.08,
+          "D": 1.08
+        }
+      },
+      "energy": "high",
+      "texture": "bouncy, light, small giggles",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.codey.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 2,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "nova",
+      "name_ar": "نوفا",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "girl-14-precise",
+      "timbre_previous": "female-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "female",
+      "pitch_hz_range": [
+        210,
+        300
+      ],
+      "rate": {
+        "multiplier": 0.97,
+        "by_band": {
+          "A": 0.825,
+          "B": 0.892,
+          "C": 0.97,
+          "D": 0.97
+        }
+      },
+      "energy": "medium-low",
+      "texture": "cool, precise, questioning",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.nova.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 0,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "adam",
+      "name_ar": "آدم",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "young-man-19-upbeat",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        110,
+        180
+      ],
+      "rate": {
+        "multiplier": 1.03,
+        "by_band": {
+          "A": 0.875,
+          "B": 0.948,
+          "C": 1.03,
+          "D": 1.03
+        }
+      },
+      "energy": "high",
+      "texture": "optimistic, friendly, honest",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.adam.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 0,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "zein",
+      "name_ar": "زين",
+      "bands_active": [
+        "C",
+        "D"
+      ],
+      "timbre": "young-man-22-steady",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        100,
+        160
+      ],
+      "rate": {
+        "multiplier": 0.97,
+        "by_band": {
+          "C": 0.97,
+          "D": 0.97
+        }
+      },
+      "energy": "medium-low",
+      "texture": "grounded, organised, short sentences",
+      "ar": {
+        "engine_primary": {
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.zein.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 0,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "faris",
+      "name_ar": "فارس",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "teen-boy-15-calm",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        130,
+        210
+      ],
+      "rate": {
+        "multiplier": 0.95,
+        "by_band": {
+          "A": 0.807,
+          "B": 0.874,
+          "C": 0.95,
+          "D": 0.95
+        }
+      },
+      "energy": "medium",
+      "texture": "calm, fair, thinking pauses",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.faris.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "tala",
+      "name_ar": "تالا",
+      "bands_active": [
+        "A",
+        "B",
+        "C"
+      ],
+      "timbre": "girl-10-soft",
+      "timbre_previous": "female-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "female",
+      "pitch_hz_range": [
+        240,
+        330
+      ],
+      "rate": {
+        "multiplier": 0.92,
+        "by_band": {
+          "A": 0.782,
+          "B": 0.846,
+          "C": 0.92
+        }
+      },
+      "energy": "low-medium",
+      "texture": "soft, airy, storyteller",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.tala.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "byte",
+      "name_ar": "بايت",
+      "bands_active": [
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "robot-small-friendly",
+      "timbre_previous": "synthetic-friendly",
+      "age_impression": "robot, small and friendly (ageless)",
+      "gender_presentation": "neutral",
+      "pitch_hz_range": [
+        220,
+        280
+      ],
+      "rate": {
+        "multiplier": 1,
+        "by_band": {
+          "B": 0.92,
+          "C": 1,
+          "D": 1
+        }
+      },
+      "energy": "medium",
+      "texture": "narrow flat contour, light metallic FX, dry humour",
+      "ar": {
+        "engine_primary": {
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.byte.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 5,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": "ring-mod 30 Hz mix 15%, band-pass 300-5000 Hz, short metallic reverb"
+      },
+      "reference_clips": {
+        "format": "WAV 48 kHz 24-bit mono, unprocessed, peaks -12..-6 dBFS, noise floor <= -60 dBFS",
+        "sets": {
+          "R1_egyptian_min": 30,
+          "R2_msa_min": 15,
+          "R3_english_min": 15
+        },
+        "emotion_refs": {
+          "per_emotion": 3,
+          "seconds_each": [
+            8,
+            12
+          ],
+          "emotions": [
+            "neutral",
+            "happy",
+            "encouraging",
+            "thinking",
+            "calm_concern",
+            "proud",
+            "surprised"
+          ]
+        },
+        "performer": "adult actor A5 (casting slot, see 08 §3.4)",
+        "consent_required": [
+          "signed voice release + synthetic-use licence",
+          "ID 18+",
+          "recorded verbal consent",
+          "data-protection notice (Law 151/2020)",
+          "contract id in model registry"
+        ]
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "nour",
+      "name_ar": "نور",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "young-woman-22-calm",
+      "timbre_previous": "female-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "female",
+      "pitch_hz_range": [
+        170,
+        240
+      ],
+      "rate": {
+        "multiplier": 0.88,
+        "by_band": {
+          "A": 0.748,
+          "B": 0.81,
+          "C": 0.88,
+          "D": 0.88
+        }
+      },
+      "energy": "low",
+      "texture": "warm, breathy-calm, breathing pauses",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.nour.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": -1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "rex",
+      "name_ar": "ريكس",
+      "bands_active": [
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "teen-boy-16-sporty",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        140,
+        230
+      ],
+      "rate": {
+        "multiplier": 1.1,
+        "by_band": {
+          "B": 1.012,
+          "C": 1.1,
+          "D": 1.1
+        }
+      },
+      "energy": "very high (never shouting)",
+      "texture": "sporty coach, punchy stresses",
+      "ar": {
+        "engine_primary": {
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.rex.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "zara",
+      "name_ar": "زارا",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "teen-girl-15-thoughtful",
+      "timbre_previous": "female-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "female",
+      "pitch_hz_range": [
+        200,
+        290
+      ],
+      "rate": {
+        "multiplier": 0.98,
+        "by_band": {
+          "A": 0.833,
+          "B": 0.902,
+          "C": 0.98,
+          "D": 0.98
+        }
+      },
+      "energy": "medium",
+      "texture": "thoughtful, detail-loving, gentle emphasis",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.zara.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": -1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "mira",
+      "name_ar": "ميرا",
+      "bands_active": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "young-woman-19-bold",
+      "timbre_previous": "female-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "female",
+      "pitch_hz_range": [
+        190,
+        310
+      ],
+      "rate": {
+        "multiplier": 1.03,
+        "by_band": {
+          "A": 0.875,
+          "B": 0.948,
+          "C": 1.03,
+          "D": 1.03
+        }
+      },
+      "energy": "high",
+      "texture": "bold, playful, sing-song",
+      "ar": {
+        "engine_primary": {
+          "A": "egy_chatterbox_d14",
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "A": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "A": "ar-EG colloquial (Cairene)",
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "A": "lexicon overrides only",
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.mira.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "atlas",
+      "name_ar": "أطلس",
+      "bands_active": [
+        "C",
+        "D"
+      ],
+      "timbre": "man-28-resonant",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        95,
+        150
+      ],
+      "rate": {
+        "multiplier": 0.95,
+        "by_band": {
+          "C": 0.95,
+          "D": 0.95
+        }
+      },
+      "energy": "medium-low",
+      "texture": "worldly, resonant, calm authority",
+      "ar": {
+        "engine_primary": {
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.atlas.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": -1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    },
+    {
+      "id": "rami",
+      "name_ar": "رامي",
+      "bands_active": [
+        "B",
+        "C",
+        "D"
+      ],
+      "timbre": "boy-11-wonder",
+      "timbre_previous": "male-adult-warm",
+      "age_impression": "child 6-15 (follows avatar age_look)",
+      "gender_presentation": "male",
+      "pitch_hz_range": [
+        220,
+        310
+      ],
+      "rate": {
+        "multiplier": 0.97,
+        "by_band": {
+          "B": 0.892,
+          "C": 0.97,
+          "D": 0.97
+        }
+      },
+      "energy": "medium",
+      "texture": "wonder-filled, slightly breathy, precise on numbers",
+      "ar": {
+        "engine_primary": {
+          "B": "egy_chatterbox_d14",
+          "C": "chatterbox-ml-v3",
+          "D": "chatterbox-ml-v3"
+        },
+        "engine_alt": {
+          "B": [
+            "tiny-voca-neural-egyptian",
+            "habibi-egy (amber, test only)",
+            "egy-qwen3-tts (amber, test only)"
+          ],
+          "C": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ],
+          "D": [
+            "voxcpm2",
+            "tiny-voca-ar-v2"
+          ]
+        },
+        "dialect_by_band": {
+          "B": "ar-EG colloquial (Cairene)",
+          "C": "simplified Arabic near-MSA",
+          "D": "simplified Arabic near-MSA"
+        },
+        "diacritizer": {
+          "B": "lexicon overrides only",
+          "C": "catt",
+          "D": "catt"
+        }
+      },
+      "en": {
+        "engine_primary": "chatterbox-en",
+        "engine_alt": [
+          "qwen3-tts",
+          "kokoro-82m"
+        ],
+        "accent": "clear neutral international English, General-American-leaning; no caricature"
+      },
+      "vc_layer": {
+        "engine": "rvc-applio",
+        "model_id": "rvc.rami.v1",
+        "train_minutes": 30,
+        "pitch_shift_semitones": 1,
+        "formant_shift": "tune in bake-off (0 to +1.5)",
+        "fallback": [
+          "openvoice-v2",
+          "knn-vc"
+        ],
+        "post_fx": null
+      },
+      "reference_clips": {
+        "source": "synthetic voice design (strategy.identity_method)",
+        "actors": false
+      },
+      "emotions": [
+        "neutral",
+        "happy",
+        "encouraging",
+        "thinking",
+        "calm_concern",
+        "proud",
+        "surprised"
+      ],
+      "never": [
+        "sad",
+        "guilty",
+        "lonely",
+        "jealous",
+        "sarcastic",
+        "scary"
+      ],
+      "licence_refs": [
+        "catt",
+        "chatterbox-en",
+        "chatterbox-ml-v3",
+        "knn-vc",
+        "kokoro-82m",
+        "lahgtna-chatterbox-v1",
+        "namaa-egyptian-tts",
+        "openvoice-v2",
+        "qwen3-tts",
+        "rvc-applio",
+        "tiny-voca-ar-v2",
+        "tiny-voca-neural-egyptian",
+        "voxcpm2"
+      ],
+      "engine_choice_status": "pending D14 bake-off"
+    }
+  ],
+  "strategy": {
+    "decision": "D34 answered 2026-12-09: voices come from existing open-source pretrained models running on the EC2 server. No voice actors, no model trained from scratch, no cloning of any real person.",
+    "identity_method": [
+      "1. Design each character voice once with a text voice-design model (e.g. Qwen3-TTS VoiceDesign, Apache-2.0) from the casting description (child, age look, energy, texture), or pick a built-in preset speaker of a commercially licensed model.",
+      "2. Save the designed sample as the character reference (synthetic, owned by USAM).",
+      "3. Render all lines with the primary engines using that synthetic reference (Chatterbox / Chatterbox Multilingual zero-shot, MIT), so the voice is the same in ar-EG, MSA and en.",
+      "4. Age look: pitch inside pitch_hz_range follows the avatar age_look slider (6 = top, 15 = bottom)."
+    ],
+    "allowed_reference_sources": [
+      "synthetic voices designed by an open model (Apache/MIT)",
+      "built-in speakers of commercially licensed models",
+      "commercially licensed open datasets only if a licence row exists in 08_character_voices.md"
+    ],
+    "forbidden": [
+      "recordings of real children",
+      "cloning any real person",
+      "non-commercial weights on production",
+      "local PC rendering"
+    ]
+  }
+}

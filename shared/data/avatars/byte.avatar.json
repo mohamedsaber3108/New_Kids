@@ -1,0 +1,220 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "byte",
+  "names": {
+    "ar": "بايت",
+    "en": "Byte"
+  },
+  "is_human": false,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مساعد تصحيح الأكواد",
+      "roleEn": "Debugging helper",
+      "emoji": "🛠",
+      "color": "#9587db",
+      "tone": "precise"
+    },
+    "character_file": "09_DATA/characters/byte.json",
+    "archetype": "peer",
+    "role_per_band": {
+      "A": "none",
+      "B": "co",
+      "C": "co",
+      "D": "co"
+    },
+    "voice_timbre": "synthetic-friendly",
+    "signature_quirk_nonverbal": "beeps twice"
+  },
+  "look": {
+    "age_impression": "robot",
+    "age_band": "robot_byte",
+    "body": {
+      "presentation": "robot",
+      "build": "small rounded robot, capsule body, short arms with 3-finger mitten hands, hovering-free (walks on two short legs)",
+      "height_m": 1.1,
+      "fit": "robot",
+      "head_to_height_ratio": "1:5.5"
+    },
+    "face": "face is an emissive screen inside a rounded visor; eyes and mouth are screen graphics driven by the same ARKit/Oculus morph targets on a flat face mesh (AV_Head = screen mesh)",
+    "skin_tone_id": null,
+    "eye_color": "#6FE3F2",
+    "default_hair": null,
+    "default_headwear": null,
+    "signature_outfit": "shell: lavender-violet rounded panels with white seams, a small antenna with a soft light, a tool belt",
+    "palette": {
+      "primary": "#9587DB",
+      "secondary": "#5C5488",
+      "light": "#DFDBF4",
+      "accent": "#5B48B8",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "debug_wrench",
+      "ar": "مفتاح تصليح",
+      "en": "Debug wrench",
+      "attach_bone": "SignatureProp",
+      "description": "friendly rounded wrench with a bug-shaped head (cute ladybug, not a scary insect)",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/debug_wrench.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "capsule robot + antenna + wrench"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "hair_style",
+    "hair_color",
+    "headwear",
+    "headwear_color",
+    "outfit_set",
+    "outfit_palette",
+    "accessory_face",
+    "accessory_ear"
+  ],
+  "customizable_slots": {
+    "shell_palette": [
+      "signature",
+      "mint",
+      "sand",
+      "sky"
+    ],
+    "screen_face_color": [
+      "cyan",
+      "mint",
+      "amber",
+      "lilac"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*"
+  },
+  "default_customization": {
+    "characterId": "byte",
+    "schemaVersion": 1,
+    "slots": {
+      "shell_palette": "signature",
+      "screen_face_color": "cyan",
+      "accessory_head": "none",
+      "accessory_body": "none",
+      "background": "bg_world"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Byte (بايت), Debugging helper. Friendly small robot, not humanoid-realistic. build: small rounded robot, capsule body, short arms with 3-finger mitten hands, hovering-free (walks on two short legs); height 1.1 m. Face: face is an emissive screen inside a rounded visor; eyes and mouth are screen graphics driven by the same ARKit/Oculus morph targets on a flat face mesh (AV_Head = screen mesh). Signature outfit: shell: lavender-violet rounded panels with white seams, a small antenna with a soft light, a tool belt. Signature item: Debug wrench - friendly rounded wrench with a bug-shaped head (cute ladybug, not a scary insect). Silhouette key: capsule robot + antenna + wrench. Palette: primary #9587DB, secondary #5C5488, accent #5B48B8. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2.",
+  "reaction": {
+    "personality_summary": "precise, funny, honest; precise tone",
+    "wink": {
+      "side": "Left",
+      "multiplier": 1.0,
+      "style": "screen eye turns into a ^ shape (eyeBlinkLeft 1.0 + cheekSquint) with a two-beep SFX"
+    },
+    "celebrate": {
+      "style": "antenna light pulses slowly (<= 1 Hz), spins once in place, arms up",
+      "clip": "SIG_byte_celebrate"
+    },
+    "think": "screen shows scanning dots (2D overlay on the screen texture), head tilt",
+    "encourage": "taps the bug-wrench on the code line, nods",
+    "calm": "screen eyes soften (eyeSquint 0.2), slow nod",
+    "surprised": "antenna springs up, screen eyes wide",
+    "signature_quirk": {
+      "style": "beeps twice",
+      "clip": "SIG_byte_quirk"
+    },
+    "idle_flavour": "scans the code panel, small hover-free bob",
+    "emotion_bias": {
+      "happy": 1.0,
+      "proud": 1.0,
+      "encouraging": 1.0,
+      "thinking": 1.1,
+      "calm": 1.0,
+      "calm_concern": 1.0,
+      "helpful": 1.0,
+      "surprised": 0.9,
+      "neutral": 1.0
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "byte_n1",
+      "ar": "بايتو",
+      "en": "Bytey"
+    },
+    {
+      "id": "byte_n2",
+      "ar": "روبو بايت",
+      "en": "Robo Byte"
+    },
+    {
+      "id": "byte_n3",
+      "ar": "بايت المصلّح",
+      "en": "Fixer Byte"
+    },
+    {
+      "id": "byte_n4",
+      "ar": "بيب بيب",
+      "en": "Beep Beep"
+    },
+    {
+      "id": "byte_n5",
+      "ar": "صاحبي بايت",
+      "en": "Buddy Byte"
+    },
+    {
+      "id": "byte_n6",
+      "ar": "بايت الذكي",
+      "en": "Smart Byte"
+    }
+  ],
+  "roles_on_screens": [
+    "debugging co-host (bands B-D)",
+    "digital safety tips (life.safety)",
+    "repeated-bug handoff from Codey"
+  ],
+  "bands_visible": [
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "states": {
+    "correct": {
+      "color": "feedback.correct",
+      "sfx": "correct",
+      "emotion": "happy",
+      "copy_pool": "praise_strategy",
+      "motion": "celebrate_small"
+    },
+    "near_miss": {
+      "color": "feedback.near_miss",
+      "sfx": "near_miss",
+      "emotion": "encouraging",
+      "copy_pool": "near_miss",
+      "motion": "nudge"
+    },
+    "incorrect": {
+      "color": "feedback.try_again",
+      "sfx": "try_again_soft",
+      "emotion": "calm",
+      "copy_pool": "try_again",
+      "motion": "none"
+    },
+    "hint_1": {
+      "emotion": "thinking",
+      "copy_pool": "hint_question",
+      "reveals": "focus question"
+    },
+    "hint_2": {
+      "emotion": "thinking",
+      "copy_pool": "hint_strategy",
+      "reveals": "strategy"
+    },
+    "hint_3": {
+      "emotion": "helpful",
+      "copy_pool": "hint_worked_step",
+      "reveals": "one worked step"
+    },
+    "hint_4": {
+      "emotion": "helpful",
+      "copy_pool": "hint_bottom_out",
+      "reveals": "worked example of a sibling item, never this answer"
+    },
+    "stuck": {
+      "emotion": "calm",
+      "copy_pool": "stuck_offer",
+      "offers": [
+        "hint",
+        "easier_sibling",
+        "stop_here"
+      ]
+    },
+    "done": {
+      "sfx": "mission_complete",
+      "emotion": "proud",
+      "copy_pool": "done_offramp",
+      "offers": [
+        "stop_here (shown first)",
+        "one_more"
+      ],
+      "rule": "never autostart the next mission"
+    }
+  }
+}

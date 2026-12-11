@@ -1,0 +1,277 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "nour",
+  "names": {
+    "ar": "نور",
+    "en": "Nour"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مرشدة التأمل والتقدم",
+      "roleEn": "Reflection guide",
+      "emoji": "🌱",
+      "color": "#8cc59a",
+      "tone": "reflective"
+    },
+    "character_file": "09_DATA/characters/nour.json",
+    "archetype": "guide",
+    "role_per_band": {
+      "A": "co",
+      "B": "co",
+      "C": "co",
+      "D": "co"
+    },
+    "voice_timbre": "female-adult-warm",
+    "signature_quirk_nonverbal": "breathes slowly with the child"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "female",
+      "build": "average, calm, grounded stance",
+      "height_m": 1.63,
+      "fit": "f",
+      "head_to_height_ratio": "1:6.5"
+    },
+    "face": "round-oval face, warm calm eyes, soft brows, peaceful smile, soft round cheeks",
+    "skin_tone_id": "ST6",
+    "eye_color": "#2E1D12",
+    "default_hair": {
+      "style": "f_low_bun",
+      "color": "HC1"
+    },
+    "default_headwear": "hijab_shayla",
+    "signature_outfit": "signature_nour: sage-green long cardigan over a cream long top, olive wide trousers, comfortable flats",
+    "palette": {
+      "primary": "#8CC59A",
+      "secondary": "#577A5F",
+      "light": "#DCEEE1",
+      "accent": "#5E9C6B",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "seedling_pot",
+      "ar": "أصيص شتلة",
+      "en": "Seedling pot",
+      "attach_bone": "SignatureProp",
+      "description": "small terracotta pot with a two-leaf seedling that grows one leaf per milestone (mesh variants leaf_1..leaf_3, driven by progress, never shrinks)",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/seedling_pot.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "seedling pot held at chest + long cardigan + shayla (default)"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "f_long_braid",
+      "f_low_bun",
+      "f_shoulder_wavy",
+      "f_high_ponytail",
+      "f_curly_puff",
+      "f_side_braid"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "long_tunic_trousers",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak",
+      "headband"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*",
+    "headwear": [
+      "none",
+      "hijab_wrap",
+      "hijab_sport",
+      "hijab_shayla"
+    ],
+    "headwear_color": [
+      "signature_primary",
+      "signature_secondary",
+      "cream",
+      "navy",
+      "olive",
+      "dusty_rose",
+      "charcoal"
+    ]
+  },
+  "default_customization": {
+    "characterId": "nour",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "f_low_bun",
+      "hair_color": "HC1",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "none",
+      "background": "bg_world",
+      "headwear": "hijab_shayla",
+      "headwear_color": "olive"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Nour (نور), Reflection guide. Fictional Egyptian girl, age impression 17 (never younger-looking than 12, never adult), build: average, calm, grounded stance; height 1.63 m. Face: round-oval face, warm calm eyes, soft brows, peaceful smile, soft round cheeks. Skin tone ST6 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #2E1D12. Signature outfit: signature_nour: sage-green long cardigan over a cream long top, olive wide trousers, comfortable flats. Signature item: Seedling pot - small terracotta pot with a two-leaf seedling that grows one leaf per milestone (mesh variants leaf_1..leaf_3, driven by progress, never shrinks). Silhouette key: seedling pot held at chest + long cardigan + shayla (default). Palette: primary #8CC59A, secondary #577A5F, accent #5E9C6B. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "reflective, kind, unhurried; reflective tone",
+    "wink": {
+      "side": "Right",
+      "multiplier": 0.4,
+      "style": "gentle right wink with a slow smile"
+    },
+    "celebrate": {
+      "style": "lifts the seedling, a new leaf appears, warm proud smile",
+      "clip": "SIG_nour_celebrate"
+    },
+    "think": "looks at the seedling, slow inhale",
+    "encourage": "breathes slowly with the child (breath layer x2 amplitude for 3 cycles), nods",
+    "calm": "eyes soft, slow breath, hands around the pot",
+    "surprised": "soft delighted gasp, eyebrows up",
+    "signature_quirk": {
+      "style": "breathes slowly with the child",
+      "clip": "SIG_nour_quirk"
+    },
+    "idle_flavour": "waters the seedling with a tiny can, slow breathing",
+    "emotion_bias": {
+      "happy": 0.9,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 1.1,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 0.85,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "nour_n1",
+      "ar": "نونا",
+      "en": "Nona"
+    },
+    {
+      "id": "nour_n2",
+      "ar": "نور الهادية",
+      "en": "Calm Nour"
+    },
+    {
+      "id": "nour_n3",
+      "ar": "نور الأمل",
+      "en": "Hope Nour"
+    },
+    {
+      "id": "nour_n4",
+      "ar": "نوري",
+      "en": "Nouri"
+    },
+    {
+      "id": "nour_n5",
+      "ar": "مرشدتي نور",
+      "en": "Guide Nour"
+    },
+    {
+      "id": "nour_n6",
+      "ar": "نور الشتلة",
+      "en": "Seedling Nour"
+    }
+  ],
+  "roles_on_screens": [
+    "reflection after independent challenge (orchestrator rule 4)",
+    "progress and goals reflection",
+    "break_reminder companion"
+  ],
+  "bands_visible": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

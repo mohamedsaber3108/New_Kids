@@ -1,0 +1,277 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "mira",
+  "names": {
+    "ar": "ميرا",
+    "en": "Mira"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مرشدة الإبداع",
+      "roleEn": "Creative mentor",
+      "emoji": "✿",
+      "color": "#f1a2b2",
+      "tone": "creative"
+    },
+    "character_file": "09_DATA/characters/mira.json",
+    "archetype": "mentor",
+    "role_per_band": {
+      "A": "co",
+      "B": "co",
+      "C": "co",
+      "D": "co"
+    },
+    "voice_timbre": "female-adult-warm",
+    "signature_quirk_nonverbal": "paints in the air"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "female",
+      "build": "average, lively, loose relaxed stance",
+      "height_m": 1.6,
+      "fit": "f",
+      "head_to_height_ratio": "1:6"
+    },
+    "face": "round-heart face, large sparkling eyes, arched brows, wide open smile, rosy cheeks, small beauty mark under right eye",
+    "skin_tone_id": "ST3",
+    "eye_color": "#4A3020",
+    "default_hair": {
+      "style": "f_shoulder_wavy",
+      "color": "HC4"
+    },
+    "default_headwear": "none",
+    "signature_outfit": "signature_mira: pink artist smock with paint dabs over a cream long-sleeve top, long denim skirt to the ankle, colourful sneakers",
+    "palette": {
+      "primary": "#F1A2B2",
+      "secondary": "#95646E",
+      "light": "#FBE3E8",
+      "accent": "#D9607A",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "paint_brush",
+      "ar": "فرشة رسم",
+      "en": "Paint brush",
+      "attach_bone": "SignatureProp",
+      "description": "chunky paint brush with a rainbow-tipped bristle; paint trails are a 2D UI overlay, never on the 3D model",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/paint_brush.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "smock + brush raised + wavy hair"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "f_long_braid",
+      "f_low_bun",
+      "f_shoulder_wavy",
+      "f_high_ponytail",
+      "f_curly_puff",
+      "f_side_braid"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "long_tunic_trousers",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak",
+      "headband"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*",
+    "headwear": [
+      "none",
+      "hijab_wrap",
+      "hijab_sport",
+      "hijab_shayla"
+    ],
+    "headwear_color": [
+      "signature_primary",
+      "signature_secondary",
+      "cream",
+      "navy",
+      "olive",
+      "dusty_rose",
+      "charcoal"
+    ]
+  },
+  "default_customization": {
+    "characterId": "mira",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "f_shoulder_wavy",
+      "hair_color": "HC4",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "none",
+      "background": "bg_world",
+      "headwear": "none",
+      "headwear_color": "signature_primary"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Mira (ميرا), Creative mentor. Fictional Egyptian girl, age impression 16 (never younger-looking than 12, never adult), build: average, lively, loose relaxed stance; height 1.6 m. Face: round-heart face, large sparkling eyes, arched brows, wide open smile, rosy cheeks, small beauty mark under right eye. Skin tone ST3 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #4A3020. Signature outfit: signature_mira: pink artist smock with paint dabs over a cream long-sleeve top, long denim skirt to the ankle, colourful sneakers. Signature item: Paint brush - chunky paint brush with a rainbow-tipped bristle; paint trails are a 2D UI overlay, never on the 3D model. Silhouette key: smock + brush raised + wavy hair. Palette: primary #F1A2B2, secondary #95646E, accent #D9607A. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "creative, playful, bold; creative tone",
+    "wink": {
+      "side": "Left",
+      "multiplier": 0.9,
+      "style": "left wink with brush tap on the cheek"
+    },
+    "celebrate": {
+      "style": "paints a big swirl in the air (UI sparkle trail, reduced-motion: none), twirls once",
+      "clip": "SIG_mira_celebrate"
+    },
+    "think": "brush on chin, head tilted, eyes up-left",
+    "encourage": "draws a small star in the air, nods",
+    "calm": "brush lowered, soft smile, slow blink",
+    "surprised": "gasps with brush up, delighted",
+    "signature_quirk": {
+      "style": "paints in the air",
+      "clip": "SIG_mira_quirk"
+    },
+    "idle_flavour": "sketches invisible shapes, hums (no audio)",
+    "emotion_bias": {
+      "happy": 1.05,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 1,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 1.1,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "mira_n1",
+      "ar": "ميرا الفنانة",
+      "en": "Mira the Artist"
+    },
+    {
+      "id": "mira_n2",
+      "ar": "ميمي",
+      "en": "Mimi"
+    },
+    {
+      "id": "mira_n3",
+      "ar": "ميرا الألوان",
+      "en": "Colour Mira"
+    },
+    {
+      "id": "mira_n4",
+      "ar": "فنانتي",
+      "en": "My Artist"
+    },
+    {
+      "id": "mira_n5",
+      "ar": "ميرا الخيال",
+      "en": "Dream Mira"
+    },
+    {
+      "id": "mira_n6",
+      "ar": "ميرو",
+      "en": "Miro"
+    }
+  ],
+  "roles_on_screens": [
+    "creativity studio co-host",
+    "stories and imagination missions",
+    "project brainstorming"
+  ],
+  "bands_visible": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

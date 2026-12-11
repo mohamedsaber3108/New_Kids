@@ -1,0 +1,3508 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "rule": "Avatar runtime and asset checker read ONLY this file for numbers. Changing a value = owner decision + re-run of scripts/check-avatar-assets.mjs on every asset.",
+  "sources": {
+    "characters": "09_DATA/characters/*.json",
+    "emotions": "09_DATA/voice_bible.json rules.emotions + characters/*.emotions",
+    "feedback": "09_DATA/feedback_states.json",
+    "states": "01_MASTER_BLUEPRINT.md §8.3",
+    "motion": "09_DATA/design_tokens.json motion"
+  },
+  "rig": {
+    "format": "glTF 2.0 binary (.glb), KHR_mesh_quantization + EXT_meshopt_compression + KHR_texture_basisu",
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "+Z (character faces +Z in glTF space)",
+    "root_node": "Armature",
+    "bone_naming": "Mixamo-compatible names WITHOUT the 'mixamorig:' prefix (TalkingHead-compatible). Exactly these names, case-sensitive.",
+    "required_bones": [
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "HeadTop_End",
+      "LeftEye",
+      "RightEye",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "LeftHandThumb1",
+      "LeftHandThumb2",
+      "LeftHandThumb3",
+      "LeftHandIndex1",
+      "LeftHandIndex2",
+      "LeftHandIndex3",
+      "LeftHandMiddle1",
+      "LeftHandMiddle2",
+      "LeftHandMiddle3",
+      "LeftHandRing1",
+      "LeftHandRing2",
+      "LeftHandRing3",
+      "LeftHandPinky1",
+      "LeftHandPinky2",
+      "LeftHandPinky3",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "RightHandThumb1",
+      "RightHandThumb2",
+      "RightHandThumb3",
+      "RightHandIndex1",
+      "RightHandIndex2",
+      "RightHandIndex3",
+      "RightHandMiddle1",
+      "RightHandMiddle2",
+      "RightHandMiddle3",
+      "RightHandRing1",
+      "RightHandRing2",
+      "RightHandRing3",
+      "RightHandPinky1",
+      "RightHandPinky2",
+      "RightHandPinky3",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+    ],
+    "optional_bones": [
+      "SignatureProp",
+      "HeadAccessory",
+      "BackAccessory"
+    ],
+    "optional_bone_parents": {
+      "SignatureProp": "RightHand",
+      "HeadAccessory": "Head",
+      "BackAccessory": "Spine2"
+    },
+    "max_bones": 67,
+    "max_influences_per_vertex": 4,
+    "rest_pose": "A-pose, arms 45 deg down, palms down, feet on y=0, Hips over origin",
+    "height_m": {
+      "peer_12_13": [
+        1.45,
+        1.55
+      ],
+      "teen_14_16": [
+        1.55,
+        1.68
+      ],
+      "older_teen_17_18": [
+        1.62,
+        1.75
+      ],
+      "robot_byte": [
+        1.05,
+        1.15
+      ]
+    },
+    "eye_bones_drive": "LeftEye/RightEye rotation drives gaze; eyeLook* morphs are added for lid follow at 0.3 of the gaze angle",
+    "meshes": {
+      "required": [
+        "AV_Head",
+        "AV_Body"
+      ],
+      "optional": [
+        "AV_Hair",
+        "AV_Headwear",
+        "AV_Outfit",
+        "AV_Acc_Face",
+        "AV_Acc_Head",
+        "AV_Acc_Ear",
+        "AV_Acc_Body",
+        "AV_Signature"
+      ],
+      "morph_meshes": [
+        "AV_Head"
+      ],
+      "AV_Head": "ONE skinned mesh = head skin + both eyes (skinned 100% to LeftEye/RightEye) + teeth + tongue + brows + lashes, one material MAT_Head (1024 atlas at LOD0). One draw call carries the whole face.",
+      "AV_Body": "visible skin only: neck, hands/wrists (and Byte's limbs). Torso, arms and legs are never modelled as skin: every outfit module covers collarbone to ankles including shoes (modesty rule), so there is no hidden-body z-fighting and no body-masking logic.",
+      "rule": "Morph targets live ONLY on AV_Head. AV_Body, hair, headwear, outfit, accessories and signature have zero morph targets. Target names in glTF mesh.extras.targetNames, exact order = blendshapes.required_<lod>."
+    },
+    "materials": {
+      "naming": "MAT_Head | MAT_Skin | MAT_Hair | MAT_Headwear | MAT_Outfit | MAT_Acc | MAT_Signature | MAT_Shell | MAT_Screen (robot)",
+      "base_file_materials": [
+        "MAT_Head",
+        "MAT_Skin"
+      ],
+      "workflow": "metallic-roughness PBR; metallic=0 on skin/cloth/hair",
+      "skin_params": "MAT_Head (skin region) and MAT_Skin baseColorTexture are neutral-value; runtime multiplies the skin region (mask texture R channel on MAT_Head, whole MAT_Skin) by skin_tones[skin_tone_id] (locked per character)",
+      "tint_params": "Hair, headwear and outfit use a grayscale baseColor + a mask texture (R=primary, G=secondary, B=accent); runtime tints from palettes"
+    }
+  },
+  "blendshapes": {
+    "arkit52": [
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "eyeLookDownLeft",
+      "eyeLookDownRight",
+      "eyeLookInLeft",
+      "eyeLookInRight",
+      "eyeLookOutLeft",
+      "eyeLookOutRight",
+      "eyeLookUpLeft",
+      "eyeLookUpRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "jawForward",
+      "jawLeft",
+      "jawRight",
+      "jawOpen",
+      "mouthClose",
+      "mouthFunnel",
+      "mouthPucker",
+      "mouthLeft",
+      "mouthRight",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthDimpleLeft",
+      "mouthDimpleRight",
+      "mouthStretchLeft",
+      "mouthStretchRight",
+      "mouthRollLower",
+      "mouthRollUpper",
+      "mouthShrugLower",
+      "mouthShrugUpper",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthLowerDownLeft",
+      "mouthLowerDownRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekPuff",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "noseSneerLeft",
+      "noseSneerRight",
+      "tongueOut"
+    ],
+    "oculus15": [
+      "viseme_sil",
+      "viseme_PP",
+      "viseme_FF",
+      "viseme_TH",
+      "viseme_DD",
+      "viseme_kk",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_nn",
+      "viseme_RR",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U"
+    ],
+    "required_lod0_lod1": [
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "eyeLookDownLeft",
+      "eyeLookDownRight",
+      "eyeLookInLeft",
+      "eyeLookInRight",
+      "eyeLookOutLeft",
+      "eyeLookOutRight",
+      "eyeLookUpLeft",
+      "eyeLookUpRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "jawForward",
+      "jawLeft",
+      "jawRight",
+      "jawOpen",
+      "mouthClose",
+      "mouthFunnel",
+      "mouthPucker",
+      "mouthLeft",
+      "mouthRight",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthDimpleLeft",
+      "mouthDimpleRight",
+      "mouthStretchLeft",
+      "mouthStretchRight",
+      "mouthRollLower",
+      "mouthRollUpper",
+      "mouthShrugLower",
+      "mouthShrugUpper",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthLowerDownLeft",
+      "mouthLowerDownRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekPuff",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "noseSneerLeft",
+      "noseSneerRight",
+      "tongueOut",
+      "viseme_sil",
+      "viseme_PP",
+      "viseme_FF",
+      "viseme_TH",
+      "viseme_DD",
+      "viseme_kk",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_nn",
+      "viseme_RR",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U"
+    ],
+    "required_lod2": [
+      "viseme_sil",
+      "viseme_PP",
+      "viseme_FF",
+      "viseme_TH",
+      "viseme_DD",
+      "viseme_kk",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_nn",
+      "viseme_RR",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_I",
+      "viseme_O",
+      "viseme_U",
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "browInnerUp"
+    ],
+    "extras_allowed": [],
+    "rule": "Exact names, case-sensitive. No extra morph targets ship (they cost memory). Count: LOD0/LOD1 = 67, LOD2 = 20."
+  },
+  "blend_caps": {
+    "rule": "Applied after all layers are summed. Enforces voice_bible 'never sad/scary/angry/disgusted' at the pixel level.",
+    "caps": {
+      "mouthFrownLeft": 0.15,
+      "mouthFrownRight": 0.15,
+      "browDownLeft": 0.25,
+      "browDownRight": 0.25,
+      "noseSneerLeft": 0,
+      "noseSneerRight": 0,
+      "mouthStretchLeft": 0.2,
+      "mouthStretchRight": 0.2,
+      "cheekPuff": 0.3,
+      "eyeWideLeft": 0.6,
+      "eyeWideRight": 0.6,
+      "jawForward": 0.1,
+      "jawLeft": 0.15,
+      "jawRight": 0.15,
+      "tongueOut": 0.3,
+      "mouthShrugLower": 0.3,
+      "mouthRollLower": 0.5,
+      "mouthRollUpper": 0.5,
+      "browInnerUp": 0.6,
+      "default": 1
+    }
+  },
+  "blending": {
+    "layers_in_order": [
+      "idle",
+      "emotion",
+      "gesture_face",
+      "viseme",
+      "blink"
+    ],
+    "formula": "final[k] = min(cap[k], clamp01(idle[k] + emotion[k]*intensity*band_intensity*mouth_scale(k) + gesture_face[k] + viseme[k])); then eyeBlink* = max(final, blink)",
+    "mouth_channel": [
+      "jawOpen",
+      "mouthClose",
+      "mouthFunnel",
+      "mouthPucker",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthRollLower",
+      "mouthRollUpper",
+      "mouthShrugLower",
+      "mouthShrugUpper",
+      "mouthLowerDownLeft",
+      "mouthLowerDownRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "mouthStretchLeft",
+      "mouthStretchRight",
+      "mouthLeft",
+      "mouthRight"
+    ],
+    "mouth_scale_while_speaking": {
+      "mouth_channel": 0.3,
+      "mouthSmileLeft": 0.6,
+      "mouthSmileRight": 0.6,
+      "other": 1
+    },
+    "emotion_crossfade_ms": 240,
+    "band_intensity": {
+      "A": 1,
+      "B": 0.95,
+      "C": 0.85,
+      "D": 0.75
+    }
+  },
+  "easing": {
+    "standard": "cubic-bezier(.2,.8,.2,1)",
+    "bounce": "cubic-bezier(.34,1.56,.64,1)",
+    "soft": "cubic-bezier(.4,0,.2,1)",
+    "linear": "linear",
+    "source": "standard/bounce copied from design_tokens.motion.easing"
+  },
+  "emotions": {
+    "ids": [
+      "neutral",
+      "happy",
+      "encouraging",
+      "thinking",
+      "calm",
+      "calm_concern",
+      "helpful",
+      "proud",
+      "surprised"
+    ],
+    "aliases": {
+      "calm": "character emotion; same as voice_bible neutral-calm family",
+      "helpful": "character emotion",
+      "calm_concern": "voice_bible emotion",
+      "neutral": "voice_bible emotion"
+    },
+    "forbidden": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary",
+      "angry",
+      "disgusted",
+      "bored",
+      "romantic"
+    ],
+    "presets": {
+      "neutral": {
+        "ar": "هادئ عادي",
+        "en": "Neutral",
+        "weights": {
+          "mouthSmileLeft": 0.12,
+          "mouthSmileRight": 0.12,
+          "browInnerUp": 0.05
+        },
+        "attack_ms": 240,
+        "hold": "until_next",
+        "release_ms": 400,
+        "easing": "soft",
+        "head": {
+          "pitch_deg": 0,
+          "yaw_deg": 0,
+          "roll_deg": 0
+        },
+        "gaze": "camera_soft",
+        "body_clip": null,
+        "id": "neutral"
+      },
+      "happy": {
+        "ar": "سعيد",
+        "en": "Happy",
+        "weights": {
+          "mouthSmileLeft": 0.65,
+          "mouthSmileRight": 0.65,
+          "cheekSquintLeft": 0.4,
+          "cheekSquintRight": 0.4,
+          "eyeSquintLeft": 0.25,
+          "eyeSquintRight": 0.25,
+          "browOuterUpLeft": 0.2,
+          "browOuterUpRight": 0.2,
+          "mouthDimpleLeft": 0.15,
+          "mouthDimpleRight": 0.15,
+          "jawOpen": 0.08
+        },
+        "attack_ms": 160,
+        "hold": 1200,
+        "release_ms": 400,
+        "easing": "bounce",
+        "head": {
+          "pitch_deg": -4,
+          "yaw_deg": 0,
+          "roll_deg": 3
+        },
+        "gaze": "camera",
+        "body_clip": "BODY_happy_bounce_small",
+        "id": "happy"
+      },
+      "encouraging": {
+        "ar": "مشجّع",
+        "en": "Encouraging",
+        "weights": {
+          "mouthSmileLeft": 0.45,
+          "mouthSmileRight": 0.45,
+          "browOuterUpLeft": 0.15,
+          "browOuterUpRight": 0.15,
+          "cheekSquintLeft": 0.2,
+          "cheekSquintRight": 0.2,
+          "eyeSquintLeft": 0.1,
+          "eyeSquintRight": 0.1,
+          "browInnerUp": 0.3
+        },
+        "attack_ms": 240,
+        "hold": 1400,
+        "release_ms": 400,
+        "easing": "standard",
+        "head": {
+          "pitch_deg": -2,
+          "yaw_deg": 0,
+          "roll_deg": 6
+        },
+        "gaze": "camera",
+        "body_clip": "BODY_lean_in_small",
+        "id": "encouraging"
+      },
+      "thinking": {
+        "ar": "بيفكّر",
+        "en": "Thinking",
+        "weights": {
+          "mouthPressLeft": 0.25,
+          "mouthPressRight": 0.25,
+          "eyeLookUpLeft": 0.35,
+          "eyeLookUpRight": 0.35,
+          "browInnerUp": 0.15,
+          "mouthLeft": 0.2,
+          "browDownLeft": 0.12,
+          "eyeSquintLeft": 0.1
+        },
+        "attack_ms": 400,
+        "hold": 2500,
+        "release_ms": 400,
+        "easing": "soft",
+        "head": {
+          "pitch_deg": -3,
+          "yaw_deg": 8,
+          "roll_deg": -4
+        },
+        "gaze": "up_side",
+        "body_clip": "BODY_think_weight_shift",
+        "id": "thinking"
+      },
+      "calm": {
+        "ar": "هادئ",
+        "en": "Calm",
+        "weights": {
+          "mouthSmileLeft": 0.2,
+          "mouthSmileRight": 0.2,
+          "eyeSquintLeft": 0.08,
+          "eyeSquintRight": 0.08,
+          "browInnerUp": 0.1
+        },
+        "attack_ms": 400,
+        "hold": "until_next",
+        "release_ms": 400,
+        "easing": "soft",
+        "head": {
+          "pitch_deg": 2,
+          "yaw_deg": 0,
+          "roll_deg": 2
+        },
+        "gaze": "camera_soft",
+        "body_clip": null,
+        "id": "calm"
+      },
+      "calm_concern": {
+        "ar": "مهتم بهدوء",
+        "en": "Calm concern",
+        "weights": {
+          "browInnerUp": 0.35,
+          "mouthSmileLeft": 0.15,
+          "mouthSmileRight": 0.15,
+          "mouthPressLeft": 0.1,
+          "mouthPressRight": 0.1,
+          "eyeSquintLeft": 0.05,
+          "eyeSquintRight": 0.05
+        },
+        "attack_ms": 400,
+        "hold": "until_next",
+        "release_ms": 400,
+        "easing": "soft",
+        "head": {
+          "pitch_deg": 3,
+          "yaw_deg": 0,
+          "roll_deg": 8
+        },
+        "gaze": "camera_soft",
+        "body_clip": "BODY_lean_in_small",
+        "id": "calm_concern"
+      },
+      "helpful": {
+        "ar": "بيساعد",
+        "en": "Helpful",
+        "weights": {
+          "mouthSmileLeft": 0.4,
+          "mouthSmileRight": 0.4,
+          "browOuterUpLeft": 0.25,
+          "browOuterUpRight": 0.25,
+          "eyeWideLeft": 0.1,
+          "eyeWideRight": 0.1,
+          "browInnerUp": 0.15
+        },
+        "attack_ms": 240,
+        "hold": 1600,
+        "release_ms": 400,
+        "easing": "standard",
+        "head": {
+          "pitch_deg": 0,
+          "yaw_deg": -6,
+          "roll_deg": 3
+        },
+        "gaze": "content_then_camera",
+        "body_clip": null,
+        "id": "helpful"
+      },
+      "proud": {
+        "ar": "فخور",
+        "en": "Proud",
+        "weights": {
+          "mouthSmileLeft": 0.75,
+          "mouthSmileRight": 0.75,
+          "cheekSquintLeft": 0.5,
+          "cheekSquintRight": 0.5,
+          "eyeSquintLeft": 0.35,
+          "eyeSquintRight": 0.35,
+          "browOuterUpLeft": 0.15,
+          "browOuterUpRight": 0.15,
+          "mouthDimpleLeft": 0.2,
+          "mouthDimpleRight": 0.2,
+          "jawOpen": 0.06
+        },
+        "attack_ms": 160,
+        "hold": 1600,
+        "release_ms": 600,
+        "easing": "bounce",
+        "head": {
+          "pitch_deg": -6,
+          "yaw_deg": 0,
+          "roll_deg": 0
+        },
+        "gaze": "camera",
+        "body_clip": "BODY_proud_chest_up",
+        "id": "proud"
+      },
+      "surprised": {
+        "ar": "متفاجئ بفرح",
+        "en": "Pleasantly surprised",
+        "weights": {
+          "eyeWideLeft": 0.5,
+          "eyeWideRight": 0.5,
+          "browOuterUpLeft": 0.55,
+          "browOuterUpRight": 0.55,
+          "mouthSmileLeft": 0.3,
+          "mouthSmileRight": 0.3,
+          "browInnerUp": 0.5,
+          "jawOpen": 0.25,
+          "mouthFunnel": 0.15
+        },
+        "attack_ms": 90,
+        "hold": 500,
+        "release_ms": 500,
+        "easing": "bounce",
+        "head": {
+          "pitch_deg": -3,
+          "yaw_deg": 0,
+          "roll_deg": 0
+        },
+        "gaze": "camera",
+        "body_clip": "BODY_surprise_lean_back",
+        "id": "surprised"
+      }
+    },
+    "hold_rule": "hold = ms to keep peak before returning to the context base emotion (neutral or calm); 'until_next' = stays until another play()"
+  },
+  "gestures": [
+    {
+      "id": "wave",
+      "ar": "تلويح",
+      "en": "Wave",
+      "clip": "G_wave",
+      "duration_ms": 1400,
+      "channel": "arms",
+      "allowed_emotions": [
+        "happy",
+        "neutral"
+      ],
+      "cooldown_ms": 8000
+    },
+    {
+      "id": "nod",
+      "ar": "إيماءة",
+      "en": "Nod",
+      "clip": "G_nod",
+      "duration_ms": 600,
+      "channel": "head",
+      "allowed_emotions": [
+        "*"
+      ],
+      "cooldown_ms": 1500
+    },
+    {
+      "id": "nod_big",
+      "ar": "إيماءة كبيرة",
+      "en": "Big nod",
+      "clip": "G_nod_big",
+      "duration_ms": 800,
+      "channel": "head",
+      "allowed_emotions": [
+        "happy",
+        "proud",
+        "encouraging"
+      ],
+      "cooldown_ms": 3000
+    },
+    {
+      "id": "head_tilt",
+      "ar": "ميلة راس",
+      "en": "Head tilt",
+      "clip": "G_head_tilt",
+      "duration_ms": 900,
+      "channel": "head",
+      "allowed_emotions": [
+        "*"
+      ],
+      "cooldown_ms": 2000
+    },
+    {
+      "id": "thumbs_up",
+      "ar": "إبهام لفوق",
+      "en": "Thumbs up",
+      "clip": "G_thumbs_up",
+      "duration_ms": 1100,
+      "channel": "arms",
+      "allowed_emotions": [
+        "happy",
+        "proud"
+      ],
+      "cooldown_ms": 6000
+    },
+    {
+      "id": "clap_small",
+      "ar": "تصفيق خفيف",
+      "en": "Small clap",
+      "clip": "G_clap_small",
+      "duration_ms": 1300,
+      "channel": "arms",
+      "allowed_emotions": [
+        "happy",
+        "proud"
+      ],
+      "cooldown_ms": 8000
+    },
+    {
+      "id": "point_to_content",
+      "ar": "يشاور على المحتوى",
+      "en": "Point to content",
+      "clip": "G_point_side",
+      "duration_ms": 1000,
+      "channel": "arms",
+      "allowed_emotions": [
+        "helpful",
+        "thinking",
+        "encouraging"
+      ],
+      "cooldown_ms": 3000,
+      "param": {
+        "side": "start|end resolved from layout: point toward the activity panel; mirror clip when side differs from authored side (authored = avatar's left)"
+      }
+    },
+    {
+      "id": "chin_tap",
+      "ar": "يلمس دقنه",
+      "en": "Chin tap",
+      "clip": "G_chin_tap",
+      "duration_ms": 1600,
+      "channel": "arms",
+      "allowed_emotions": [
+        "thinking"
+      ],
+      "cooldown_ms": 5000
+    },
+    {
+      "id": "explain_hands",
+      "ar": "إيدين بتشرح",
+      "en": "Explaining hands",
+      "clip": "G_explain_hands",
+      "duration_ms": 2000,
+      "channel": "arms",
+      "allowed_emotions": [
+        "helpful",
+        "neutral",
+        "calm"
+      ],
+      "cooldown_ms": 2500
+    },
+    {
+      "id": "open_palms",
+      "ar": "كفوف مفتوحة",
+      "en": "Open palms",
+      "clip": "G_open_palms",
+      "duration_ms": 1200,
+      "channel": "arms",
+      "allowed_emotions": [
+        "helpful",
+        "calm",
+        "calm_concern",
+        "neutral"
+      ],
+      "cooldown_ms": 3000
+    },
+    {
+      "id": "so_close",
+      "ar": "قربت خالص",
+      "en": "So close",
+      "clip": "G_so_close_pinch",
+      "duration_ms": 1200,
+      "channel": "arms",
+      "allowed_emotions": [
+        "encouraging"
+      ],
+      "cooldown_ms": 4000
+    },
+    {
+      "id": "lean_in",
+      "ar": "يقرّب",
+      "en": "Lean in",
+      "clip": "G_lean_in",
+      "duration_ms": 900,
+      "channel": "body",
+      "allowed_emotions": [
+        "*"
+      ],
+      "cooldown_ms": 3000
+    },
+    {
+      "id": "cup_ear",
+      "ar": "إيد على الودن",
+      "en": "Cup ear",
+      "clip": "G_cup_ear",
+      "duration_ms": 1200,
+      "channel": "arms",
+      "allowed_emotions": [
+        "calm",
+        "thinking"
+      ],
+      "cooldown_ms": 6000
+    },
+    {
+      "id": "stretch_gentle",
+      "ar": "تمدد خفيف",
+      "en": "Gentle stretch",
+      "clip": "G_stretch_gentle",
+      "duration_ms": 2400,
+      "channel": "body",
+      "allowed_emotions": [
+        "calm"
+      ],
+      "cooldown_ms": 60000
+    },
+    {
+      "id": "shrug_small",
+      "ar": "هزة كتف خفيفة",
+      "en": "Small shrug",
+      "clip": "G_shrug_small",
+      "duration_ms": 900,
+      "channel": "arms",
+      "allowed_emotions": [
+        "calm",
+        "thinking"
+      ],
+      "cooldown_ms": 6000
+    },
+    {
+      "id": "scratch_head",
+      "ar": "يحك راسه",
+      "en": "Scratch head",
+      "clip": "G_scratch_head",
+      "duration_ms": 1400,
+      "channel": "arms",
+      "allowed_emotions": [
+        "thinking"
+      ],
+      "cooldown_ms": 8000
+    },
+    {
+      "id": "look_at_content",
+      "ar": "يبص على المحتوى",
+      "en": "Look at content",
+      "clip": "G_look_side",
+      "duration_ms": 1000,
+      "channel": "head",
+      "allowed_emotions": [
+        "*"
+      ],
+      "cooldown_ms": 1000
+    },
+    {
+      "id": "slow_nod",
+      "ar": "إيماءة هادية",
+      "en": "Slow nod",
+      "clip": "G_nod_slow",
+      "duration_ms": 1000,
+      "channel": "head",
+      "allowed_emotions": [
+        "calm",
+        "calm_concern",
+        "neutral"
+      ],
+      "cooldown_ms": 2000
+    },
+    {
+      "id": "open_palm_invite",
+      "ar": "دعوة بالإيد",
+      "en": "Invite",
+      "clip": "G_palm_invite",
+      "duration_ms": 1200,
+      "channel": "arms",
+      "allowed_emotions": [
+        "encouraging",
+        "calm"
+      ],
+      "cooldown_ms": 4000
+    },
+    {
+      "id": "celebrate_signature",
+      "ar": "احتفال الشخصية",
+      "en": "Signature celebration",
+      "clip": "SIG_{id}_celebrate",
+      "duration_ms": 1800,
+      "channel": "full",
+      "allowed_emotions": [
+        "proud",
+        "happy"
+      ],
+      "cooldown_ms": 20000
+    },
+    {
+      "id": "signature_quirk",
+      "ar": "حركة الشخصية",
+      "en": "Signature quirk",
+      "clip": "SIG_{id}_quirk",
+      "duration_ms": 1600,
+      "channel": "arms",
+      "allowed_emotions": [
+        "*"
+      ],
+      "cooldown_ms": 30000
+    },
+    {
+      "id": "wink",
+      "ar": "غمزة",
+      "en": "Wink",
+      "clip": "FACE_wink",
+      "duration_ms": 320,
+      "channel": "face",
+      "allowed_emotions": [
+        "happy",
+        "proud",
+        "encouraging"
+      ],
+      "cooldown_ms": 180000
+    }
+  ],
+  "wink": {
+    "face_weights": {
+      "eyeBlinkLeft": 1,
+      "cheekSquintLeft": 0.4,
+      "mouthSmileLeft": 0.55,
+      "mouthSmileRight": 0.35,
+      "browDownLeft": 0.1
+    },
+    "side_default": "Left (character's left); per-character override in characters/<id>.avatar.json reaction.wink.side",
+    "timing_ms": {
+      "close": 90,
+      "hold": 120,
+      "open": 110
+    },
+    "cooldown_ms": 180000,
+    "max_per_session": 3,
+    "probability_when_allowed_by_band": {
+      "A": 0.5,
+      "B": 0.4,
+      "C": 0.25,
+      "D": 0.15
+    },
+    "never_during": [
+      "asked_are_you_real",
+      "WARNING",
+      "ERROR",
+      "break_reminder",
+      "incorrect",
+      "incorrect_soft",
+      "stuck",
+      "escalation_line",
+      "speaking"
+    ],
+    "rule": "Fires after the line ends (never mid-speech). Character file reaction.wink.multiplier (0..1) scales probability."
+  },
+  "voice_event_map": {
+    "session_start": {
+      "emotion": "happy",
+      "gesture": "wave",
+      "gesture_delay_ms": 0,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "mission_start": {
+      "emotion": "encouraging",
+      "gesture": "signature_quirk",
+      "gesture_delay_ms": 200,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "hint_offered": {
+      "emotion": "helpful",
+      "gesture": "point_to_content",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "correct": {
+      "emotion": "happy",
+      "gesture": "thumbs_up",
+      "gesture_delay_ms": 120,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "near_miss": {
+      "emotion": "encouraging",
+      "gesture": "so_close",
+      "gesture_delay_ms": 120,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "incorrect_soft": {
+      "emotion": "calm",
+      "gesture": "slow_nod",
+      "gesture_delay_ms": 200,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true,
+      "note": "feedback_states.incorrect.motion=none: face + slow nod only, no body clip, no wink"
+    },
+    "retry_encourage": {
+      "emotion": "encouraging",
+      "gesture": "open_palm_invite",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "step_done": {
+      "emotion": "happy",
+      "gesture": "nod",
+      "gesture_delay_ms": 80,
+      "wink_allowed": true,
+      "intensity": 0.8,
+      "lipsync": true
+    },
+    "mission_done": {
+      "emotion": "proud",
+      "gesture": "clap_small",
+      "gesture_delay_ms": 150,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "skill_mastered": {
+      "emotion": "proud",
+      "gesture": "celebrate_signature",
+      "gesture_delay_ms": 150,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "level_up": {
+      "emotion": "proud",
+      "gesture": "celebrate_signature",
+      "gesture_delay_ms": 150,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "project_saved": {
+      "emotion": "happy",
+      "gesture": "thumbs_up",
+      "gesture_delay_ms": 120,
+      "wink_allowed": true,
+      "intensity": 0.8,
+      "lipsync": true
+    },
+    "submission_received": {
+      "emotion": "helpful",
+      "gesture": "nod",
+      "gesture_delay_ms": 80,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "sim_start": {
+      "emotion": "surprised",
+      "gesture": "lean_in",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 0.6,
+      "lipsync": true
+    },
+    "sim_variable_changed": {
+      "emotion": "thinking",
+      "gesture": "look_at_content",
+      "gesture_delay_ms": 0,
+      "wink_allowed": false,
+      "intensity": 0.7,
+      "lipsync": true
+    },
+    "sim_debrief": {
+      "emotion": "helpful",
+      "gesture": "explain_hands",
+      "gesture_delay_ms": 200,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "situation_choice_made": {
+      "emotion": "calm",
+      "gesture": "nod",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true,
+      "note": "neutral acknowledgement, never judges the choice"
+    },
+    "break_reminder": {
+      "emotion": "calm",
+      "gesture": "stretch_gentle",
+      "gesture_delay_ms": 300,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true
+    },
+    "session_end": {
+      "emotion": "happy",
+      "gesture": "wave",
+      "gesture_delay_ms": 0,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "asked_are_you_real": {
+      "emotion": "neutral",
+      "gesture": "open_palms",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true,
+      "note": "plays voice_bible.disclosure_line_*; no wink, no playful gesture; caption always on"
+    },
+    "voice_not_understood": {
+      "emotion": "calm",
+      "gesture": "cup_ear",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true,
+      "note": "CONFUSED meaning: the character's problem, never the child's"
+    },
+    "mic_permission_explained": {
+      "emotion": "helpful",
+      "gesture": "point_to_content",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    }
+  },
+  "feedback_state_map": {
+    "correct": {
+      "emotion": "happy",
+      "gesture": "thumbs_up",
+      "gesture_delay_ms": 120,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true,
+      "motion_token": "celebrate_small"
+    },
+    "near_miss": {
+      "emotion": "encouraging",
+      "gesture": "so_close",
+      "gesture_delay_ms": 120,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true,
+      "motion_token": "nudge"
+    },
+    "incorrect": {
+      "emotion": "calm",
+      "gesture": null,
+      "gesture_delay_ms": 0,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true,
+      "motion_token": "none",
+      "note": "face only: calm preset, no gesture, no body clip"
+    },
+    "hint_1": {
+      "emotion": "thinking",
+      "gesture": "chin_tap",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "hint_2": {
+      "emotion": "thinking",
+      "gesture": "point_to_content",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "hint_3": {
+      "emotion": "helpful",
+      "gesture": "explain_hands",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "hint_4": {
+      "emotion": "helpful",
+      "gesture": "explain_hands",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "stuck": {
+      "emotion": "calm",
+      "gesture": "open_palm_invite",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true
+    },
+    "done": {
+      "emotion": "proud",
+      "gesture": "clap_small",
+      "gesture_delay_ms": 150,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    }
+  },
+  "orchestrator_state_map": {
+    "IDLE": {
+      "emotion": "neutral",
+      "gesture": null,
+      "gesture_delay_ms": 0,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": false
+    },
+    "HELLO": {
+      "emotion": "happy",
+      "gesture": "wave",
+      "gesture_delay_ms": 0,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "LISTENING": {
+      "emotion": "neutral",
+      "gesture": "lean_in",
+      "gesture_delay_ms": 0,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": false,
+      "note": "mouth closed, gaze camera 80%, no lip-sync"
+    },
+    "THINKING": {
+      "emotion": "thinking",
+      "gesture": "chin_tap",
+      "gesture_delay_ms": 200,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": false
+    },
+    "EXPLAINING": {
+      "emotion": "helpful",
+      "gesture": "explain_hands",
+      "gesture_delay_ms": 300,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "ASKING": {
+      "emotion": "encouraging",
+      "gesture": "head_tilt",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "HINT": {
+      "emotion": "helpful",
+      "gesture": "point_to_content",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "ENCOURAGE": {
+      "emotion": "encouraging",
+      "gesture": "open_palm_invite",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "TRY_AGAIN": {
+      "emotion": "calm",
+      "gesture": "slow_nod",
+      "gesture_delay_ms": 200,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true
+    },
+    "CURIOUS": {
+      "emotion": "surprised",
+      "gesture": "lean_in",
+      "gesture_delay_ms": 100,
+      "wink_allowed": false,
+      "intensity": 0.6,
+      "lipsync": true
+    },
+    "CONFUSED": {
+      "emotion": "thinking",
+      "gesture": "scratch_head",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true,
+      "note": "the character is confused, never implies the child is at fault"
+    },
+    "SUCCESS": {
+      "emotion": "happy",
+      "gesture": "thumbs_up",
+      "gesture_delay_ms": 120,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "CELEBRATE": {
+      "emotion": "proud",
+      "gesture": "celebrate_signature",
+      "gesture_delay_ms": 150,
+      "wink_allowed": true,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "REFLECTING": {
+      "emotion": "calm",
+      "gesture": "look_at_content",
+      "gesture_delay_ms": 200,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true
+    },
+    "WAITING": {
+      "emotion": "neutral",
+      "gesture": null,
+      "gesture_delay_ms": 0,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": false,
+      "note": "no gestures, no glances at the child more than once per 20 s, never taps the screen; WAITING = 'your turn, I will not rush you'"
+    },
+    "WARNING": {
+      "emotion": "calm_concern",
+      "gesture": "open_palms",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true,
+      "note": "safety copy; no wink, no playful gesture, no smile above 0.15"
+    },
+    "GOODBYE": {
+      "emotion": "happy",
+      "gesture": "wave",
+      "gesture_delay_ms": 0,
+      "wink_allowed": false,
+      "intensity": 1,
+      "lipsync": true
+    },
+    "ERROR": {
+      "emotion": "calm",
+      "gesture": "shrug_small",
+      "gesture_delay_ms": 150,
+      "wink_allowed": false,
+      "intensity": 0.8,
+      "lipsync": true,
+      "note": "system error is owned by the character: 'my mistake'"
+    }
+  },
+  "timing": {
+    "gesture_after_line_start_ms": "voice_event_map[*].gesture_delay_ms",
+    "emotion_leads_audio_ms": 120,
+    "return_to_base_after_line_ms": 600,
+    "min_gap_between_body_gestures_ms": 1500,
+    "max_gestures_per_line": 2
+  },
+  "idle": {
+    "blink": {
+      "interval_ms": [
+        2500,
+        6000
+      ],
+      "close_ms": 60,
+      "hold_ms": 30,
+      "open_ms": 90,
+      "double_blink_probability": 0.12,
+      "blink_on_emotion_change_probability": 0.5,
+      "rate_while_speaking_multiplier": 0.8
+    },
+    "breath": {
+      "period_ms": 4200,
+      "spine2_pitch_deg": 1.2,
+      "shoulder_raise_m": 0.004,
+      "reduced_motion": "kept at 50% amplitude"
+    },
+    "saccades": {
+      "interval_ms": [
+        800,
+        2200
+      ],
+      "amplitude_deg": [
+        2,
+        7
+      ],
+      "hold_ms": [
+        200,
+        600
+      ]
+    },
+    "gaze": {
+      "camera_ratio_default": 0.6,
+      "camera_ratio_gentle_mode": 0.3,
+      "listening_camera_ratio": 0.8,
+      "content_target": "activity panel center, resolved by layout (start/end side)",
+      "max_continuous_stare_ms": 4000
+    },
+    "head_drift": {
+      "amplitude_deg": [
+        1,
+        3
+      ],
+      "period_ms": [
+        5000,
+        9000
+      ]
+    },
+    "weight_shift": {
+      "interval_ms": [
+        6000,
+        12000
+      ],
+      "clip": "IDLE_weight_shift"
+    },
+    "idle_clips": [
+      "IDLE_breathe_stand",
+      "IDLE_weight_shift",
+      "IDLE_look_around"
+    ],
+    "idle_quirk": {
+      "clip": "SIG_{id}_quirk",
+      "interval_ms": [
+        45000,
+        90000
+      ],
+      "only_when_state": [
+        "IDLE",
+        "WAITING"
+      ],
+      "never_in_bands": []
+    }
+  },
+  "viseme_map": {
+    "viseme_sil": {
+      "desc": "silence / rest",
+      "ar": [
+        "(pause)",
+        "ه weak",
+        "sukun at phrase end"
+      ],
+      "en": [
+        "sil"
+      ],
+      "mouth2d": "M_rest",
+      "jaw": 0
+    },
+    "viseme_PP": {
+      "desc": "lips closed",
+      "ar": [
+        "ب",
+        "م"
+      ],
+      "en": [
+        "p",
+        "b",
+        "m"
+      ],
+      "mouth2d": "M_closed",
+      "jaw": 0
+    },
+    "viseme_FF": {
+      "desc": "lower lip to teeth",
+      "ar": [
+        "ف"
+      ],
+      "en": [
+        "f",
+        "v"
+      ],
+      "mouth2d": "M_ff",
+      "jaw": 0.1
+    },
+    "viseme_TH": {
+      "desc": "tongue between teeth",
+      "ar": [
+        "ث",
+        "ذ",
+        "ظ"
+      ],
+      "en": [
+        "th",
+        "dh"
+      ],
+      "mouth2d": "M_consonant",
+      "jaw": 0.15
+    },
+    "viseme_DD": {
+      "desc": "tongue tip alveolar stop",
+      "ar": [
+        "ت",
+        "د",
+        "ط",
+        "ض"
+      ],
+      "en": [
+        "t",
+        "d"
+      ],
+      "mouth2d": "M_consonant",
+      "jaw": 0.15
+    },
+    "viseme_kk": {
+      "desc": "back of tongue",
+      "ar": [
+        "ك",
+        "ق",
+        "غ",
+        "خ",
+        "ء",
+        "ج (Egyptian /g/)"
+      ],
+      "en": [
+        "k",
+        "g",
+        "ng"
+      ],
+      "mouth2d": "M_consonant",
+      "jaw": 0.2
+    },
+    "viseme_CH": {
+      "desc": "post-alveolar, lips forward",
+      "ar": [
+        "ش",
+        "ج (MSA /dʒ/)"
+      ],
+      "en": [
+        "ch",
+        "j",
+        "sh",
+        "zh"
+      ],
+      "mouth2d": "M_ou",
+      "jaw": 0.15
+    },
+    "viseme_SS": {
+      "desc": "sibilant, teeth close",
+      "ar": [
+        "س",
+        "ص",
+        "ز"
+      ],
+      "en": [
+        "s",
+        "z"
+      ],
+      "mouth2d": "M_ee",
+      "jaw": 0.1
+    },
+    "viseme_nn": {
+      "desc": "nasal / lateral",
+      "ar": [
+        "ن",
+        "ل"
+      ],
+      "en": [
+        "n",
+        "l"
+      ],
+      "mouth2d": "M_consonant",
+      "jaw": 0.15
+    },
+    "viseme_RR": {
+      "desc": "r",
+      "ar": [
+        "ر"
+      ],
+      "en": [
+        "r"
+      ],
+      "mouth2d": "M_consonant",
+      "jaw": 0.15
+    },
+    "viseme_aa": {
+      "desc": "open vowel",
+      "ar": [
+        "َ fatha",
+        "ا",
+        "ى",
+        "آ",
+        "ح (0.4)",
+        "ع (0.4)",
+        "ه voiced (0.3)"
+      ],
+      "en": [
+        "aa",
+        "ae",
+        "ah",
+        "ay"
+      ],
+      "mouth2d": "M_aa",
+      "jaw": 0.6
+    },
+    "viseme_E": {
+      "desc": "mid front vowel",
+      "ar": [
+        "Egyptian /e:/ (ـيـ in بيت)",
+        "imala"
+      ],
+      "en": [
+        "eh",
+        "ey",
+        "er"
+      ],
+      "mouth2d": "M_ee",
+      "jaw": 0.35
+    },
+    "viseme_I": {
+      "desc": "close front vowel",
+      "ar": [
+        "ِ kasra",
+        "ي long",
+        "ي consonant /y/"
+      ],
+      "en": [
+        "ih",
+        "iy",
+        "y"
+      ],
+      "mouth2d": "M_ee",
+      "jaw": 0.2
+    },
+    "viseme_O": {
+      "desc": "mid back rounded",
+      "ar": [
+        "Egyptian /o:/ (ـو in يوم)"
+      ],
+      "en": [
+        "ao",
+        "ow",
+        "oy"
+      ],
+      "mouth2d": "M_ou",
+      "jaw": 0.4
+    },
+    "viseme_U": {
+      "desc": "close back rounded",
+      "ar": [
+        "ُ damma",
+        "و long",
+        "و consonant /w/"
+      ],
+      "en": [
+        "uh",
+        "uw",
+        "w"
+      ],
+      "mouth2d": "M_ou",
+      "jaw": 0.25
+    }
+  },
+  "viseme_2d_mouths": [
+    "M_rest",
+    "M_closed",
+    "M_ff",
+    "M_consonant",
+    "M_aa",
+    "M_ee",
+    "M_ou"
+  ],
+  "arabic_g2p": {
+    "rule": "Input = diacritized tts_ar text from the Diacritizer (never the LLM). One grapheme -> one viseme per table; vowels from harakat. Weighted durations distribute each aligned word's [start,end] across its phonemes.",
+    "consonants": {
+      "ب": "viseme_PP",
+      "م": "viseme_PP",
+      "ف": "viseme_FF",
+      "ث": "viseme_TH",
+      "ذ": "viseme_TH",
+      "ظ": "viseme_TH",
+      "ت": "viseme_DD",
+      "د": "viseme_DD",
+      "ط": "viseme_DD",
+      "ض": "viseme_DD",
+      "ك": "viseme_kk",
+      "ق": "viseme_kk",
+      "غ": "viseme_kk",
+      "خ": "viseme_kk",
+      "ء": "viseme_kk",
+      "أ": "viseme_kk",
+      "إ": "viseme_kk",
+      "ؤ": "viseme_kk",
+      "ئ": "viseme_kk",
+      "ش": "viseme_CH",
+      "س": "viseme_SS",
+      "ص": "viseme_SS",
+      "ز": "viseme_SS",
+      "ن": "viseme_nn",
+      "ل": "viseme_nn",
+      "ر": "viseme_RR",
+      "ح": "viseme_aa",
+      "ع": "viseme_aa",
+      "ه": "viseme_aa",
+      "ة": "viseme_aa",
+      "ي": "viseme_I",
+      "و": "viseme_U"
+    },
+    "consonant_weight_overrides": {
+      "ح": 0.4,
+      "ع": 0.4,
+      "ه": 0.3,
+      "ة": 0.3
+    },
+    "jeem": {
+      "ar-EG": "viseme_kk",
+      "simplified-MSA": "viseme_CH",
+      "rule": "use dialect_per_band of the line's band (characters/*.json speech.dialect_per_band)"
+    },
+    "vowels": {
+      "َ": "viseme_aa",
+      "ِ": "viseme_I",
+      "ُ": "viseme_U",
+      "ا": "viseme_aa",
+      "ى": "viseme_aa",
+      "آ": "viseme_aa"
+    },
+    "long_vowel_rule": "ا/و/ي following a matching short vowel or with no haraka = long vowel: viseme of the vowel, duration class 'long'",
+    "egyptian_mid_vowels": "ar-EG lines: ي after fatha with sukun (بَيْت) -> viseme_E long; و after fatha with sukun (يَوْم) -> viseme_O long",
+    "shadda": "ّ doubles the consonant duration class (no extra viseme)",
+    "sukun": "ْ no vowel",
+    "tanween": {
+      "ً": [
+        "viseme_aa",
+        "viseme_nn"
+      ],
+      "ٍ": [
+        "viseme_I",
+        "viseme_nn"
+      ],
+      "ٌ": [
+        "viseme_U",
+        "viseme_nn"
+      ]
+    },
+    "al_assimilation": "ال before sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن): drop ل, double next consonant",
+    "duration_classes_relative": {
+      "stop": 1,
+      "fricative": 1.2,
+      "nasal": 1,
+      "short_vowel": 1,
+      "long_vowel": 2,
+      "doubled": 1.8
+    },
+    "class_of": {
+      "stop": [
+        "ب",
+        "ت",
+        "د",
+        "ط",
+        "ض",
+        "ك",
+        "ق",
+        "ء"
+      ],
+      "fricative": [
+        "ف",
+        "ث",
+        "ذ",
+        "ظ",
+        "س",
+        "ص",
+        "ز",
+        "ش",
+        "خ",
+        "غ",
+        "ح",
+        "ع",
+        "ه"
+      ],
+      "nasal": [
+        "م",
+        "ن",
+        "ل",
+        "ر"
+      ]
+    },
+    "ignore": [
+      "ـ",
+      "punctuation",
+      "Latin digits are expanded to words BEFORE diacritization by the voice factory"
+    ]
+  },
+  "english_g2p": {
+    "rule": "English lines: word -> ARPAbet via CMUdict (BSD-like CMU licence) with letter-to-sound fallback; ARPAbet -> viseme via viseme_map[*].en. TalkingHead lipsync-en module (MIT) is an acceptable reference implementation."
+  },
+  "lipsync": {
+    "source_priority": [
+      "baked_sidecar",
+      "headaudio_runtime",
+      "amplitude_jaw",
+      "word_boundary_estimate",
+      "none_captions_only"
+    ],
+    "sidecar": {
+      "path_pattern": "/assets/voice/<voice_line_id>.visemes.json",
+      "schema": "VisemeTrack in 14_CONTRACTS/avatar.d.ts",
+      "fps_quantize_ms": 10
+    },
+    "attack_ms": 40,
+    "release_ms": 70,
+    "lookahead_ms": 30,
+    "min_hold_ms": 50,
+    "max_weight": 0.9,
+    "coarticulation_overlap": 0.35,
+    "jaw_from_viseme": "jawOpen += viseme_map[v].jaw * weight (then mouth caps apply)",
+    "amplitude": {
+      "analyser_fft": 256,
+      "rms_floor_db": -50,
+      "rms_ceiling_db": -12,
+      "gain_range": [
+        0.6,
+        1
+      ],
+      "rule": "weight *= map(rms, floor..ceiling -> gain_range)"
+    },
+    "amplitude_jaw_fallback": {
+      "mapping": [
+        {
+          "rms_db_below": -45,
+          "viseme": "viseme_sil"
+        },
+        {
+          "rms_db_below": -30,
+          "viseme": "viseme_E",
+          "weight": 0.5
+        },
+        {
+          "rms_db_below": -18,
+          "viseme": "viseme_aa",
+          "weight": 0.7
+        },
+        {
+          "rms_db_below": 0,
+          "viseme": "viseme_O",
+          "weight": 0.8
+        }
+      ],
+      "update_ms": 60
+    },
+    "two_d_mouth_max_changes_per_s": 12,
+    "reduced_motion_amplitude": 0.6,
+    "qa": {
+      "max_gap_ms": 250,
+      "min_coverage_ratio": 0.85,
+      "max_offset_vs_rms_onset_ms": 80
+    }
+  },
+  "skin_tones": {
+    "rule": "LOCKED per character (identity + anti-colourism). Never child-customizable. Range covers Egypt from light wheat to deep Nubian brown.",
+    "tones": [
+      {
+        "id": "ST1",
+        "hex": "#EBC9A6",
+        "en": "light wheat",
+        "ar": "قمحي فاتح"
+      },
+      {
+        "id": "ST2",
+        "hex": "#DDB48E",
+        "en": "wheat",
+        "ar": "قمحي"
+      },
+      {
+        "id": "ST3",
+        "hex": "#C99A6E",
+        "en": "golden olive",
+        "ar": "زيتوني ذهبي"
+      },
+      {
+        "id": "ST4",
+        "hex": "#B5835A",
+        "en": "warm tan",
+        "ar": "أسمر فاتح"
+      },
+      {
+        "id": "ST5",
+        "hex": "#9C6B45",
+        "en": "tan brown",
+        "ar": "أسمر"
+      },
+      {
+        "id": "ST6",
+        "hex": "#835636",
+        "en": "warm brown",
+        "ar": "بني دافئ"
+      },
+      {
+        "id": "ST7",
+        "hex": "#6A4329",
+        "en": "deep brown",
+        "ar": "بني غامق"
+      },
+      {
+        "id": "ST8",
+        "hex": "#4E301D",
+        "en": "deep Nubian brown",
+        "ar": "نوبي غامق"
+      }
+    ]
+  },
+  "lod": {
+    "LOD0": {
+      "use": "3d_high stage, avatar >= 220 CSS px tall",
+      "max_tris": 20000,
+      "max_tris_by_part": {
+        "head_group": 7000,
+        "hair_or_headwear": 5000,
+        "body_outfit": 7000,
+        "accessories_signature": 1000
+      },
+      "max_morph_vertices": 6500,
+      "morph_targets": "required_lod0_lod1",
+      "morph_normals": true,
+      "max_texture_px": 1024,
+      "max_base_materials": 2,
+      "max_draw_calls_assembled": 9,
+      "max_glb_bytes_base": 2500000
+    },
+    "LOD1": {
+      "use": "3d_low tier, or 3d_high when avatar < 220 CSS px",
+      "max_tris": 9000,
+      "max_tris_by_part": {
+        "head_group": 3500,
+        "hair_or_headwear": 2000,
+        "body_outfit": 3000,
+        "accessories_signature": 500
+      },
+      "max_morph_vertices": 3500,
+      "morph_targets": "required_lod0_lod1",
+      "morph_normals": false,
+      "max_texture_px": 512,
+      "max_base_materials": 2,
+      "max_draw_calls_assembled": 9,
+      "max_glb_bytes_base": 1200000
+    },
+    "LOD2": {
+      "use": "corner widget <= 120 CSS px on 3D tiers",
+      "max_tris": 3500,
+      "max_tris_by_part": {
+        "head_group": 1500,
+        "hair_or_headwear": 800,
+        "body_outfit": 1000,
+        "accessories_signature": 200
+      },
+      "max_morph_vertices": 1500,
+      "morph_targets": "required_lod2",
+      "morph_normals": false,
+      "max_texture_px": 256,
+      "max_base_materials": 2,
+      "max_draw_calls_assembled": 4,
+      "max_glb_bytes_base": 500000,
+      "lod2_rule": "only AV_Head, AV_Body, hair/headwear, outfit; accessories and signature hidden"
+    },
+    "module_budgets": {
+      "hair_or_headwear": {
+        "LOD0": {
+          "max_tris": 5000,
+          "max_bytes": 300000
+        },
+        "LOD1": {
+          "max_tris": 2000,
+          "max_bytes": 150000
+        },
+        "LOD2": {
+          "max_tris": 800,
+          "max_bytes": 60000
+        }
+      },
+      "outfit": {
+        "LOD0": {
+          "max_tris": 7000,
+          "max_bytes": 350000
+        },
+        "LOD1": {
+          "max_tris": 3000,
+          "max_bytes": 160000
+        },
+        "LOD2": {
+          "max_tris": 1000,
+          "max_bytes": 60000
+        }
+      },
+      "accessory": {
+        "LOD0": {
+          "max_tris": 800,
+          "max_bytes": 80000
+        },
+        "LOD1": {
+          "max_tris": 400,
+          "max_bytes": 40000
+        },
+        "LOD2": {
+          "max_tris": 150,
+          "max_bytes": 15000
+        }
+      }
+    },
+    "animation_packs": {
+      "anim_core.glb": {
+        "max_bytes": 600000,
+        "contains": "IDLE_*, BODY_*, G_* clips; skeleton only, no mesh"
+      },
+      "anim_sig_<id>.glb": {
+        "max_bytes": 120000,
+        "contains": "SIG_<id>_quirk, SIG_<id>_celebrate"
+      }
+    },
+    "animation_rules": {
+      "fps": 30,
+      "compression": "gltf-transform resample + meshopt; quaternion tracks only for rotation; translation only on Hips",
+      "face_in_clips": "forbidden: clips never animate morph targets (face is driven at runtime), except FACE_wink which is runtime-generated"
+    },
+    "first_load_budget_bytes": {
+      "3d_low_default_character_incl_decoders_and_anim_core": 2200000,
+      "3d_high_default_character_incl_decoders_and_anim_core": 4000000,
+      "sprite2d_default_character": 350000,
+      "data_saver": "0 bytes of 3D"
+    }
+  },
+  "tiers": {
+    "order": [
+      "3d_high",
+      "3d_low",
+      "rive2d",
+      "sprite2d",
+      "still2d",
+      "badge"
+    ],
+    "3d_high": {
+      "lod": "LOD0",
+      "fps_cap": 60,
+      "pixel_ratio_cap": 1.5,
+      "shadows": "one blob shadow quad, no shadow maps",
+      "lights": "1 hemisphere + 1 directional, no IBL >= 128px",
+      "postprocessing": "none",
+      "antialias": true
+    },
+    "3d_low": {
+      "lod": "LOD1",
+      "fps_cap": 30,
+      "pixel_ratio_cap": 1,
+      "shadows": "blob quad",
+      "lights": "1 hemisphere + 1 directional",
+      "postprocessing": "none",
+      "antialias": false
+    },
+    "rive2d": {
+      "when": "a .riv exists for the character (P-16 compatibility); Rive state machine inputs: emotion (number index of emotions.ids), viseme2d (index of viseme_2d_mouths), blink (trigger), wink (trigger), gesture (index of gestures)"
+    },
+    "sprite2d": {
+      "canvas": "2D canvas compositor, layers from asset_pipeline.md §8",
+      "fps_cap": 24,
+      "bob": "translateY 2px sine 4200ms unless reduced motion"
+    },
+    "still2d": {
+      "canvas": "same compositor, no mouth flap, no bob; emotion swaps with 80ms crossfade"
+    },
+    "badge": {
+      "render": "existing emoji/colour badge from src/data.js companions[].emoji + color"
+    },
+    "gpu_budget_ms_per_frame": {
+      "3d_high": 6,
+      "3d_low": 4
+    },
+    "memory_budget_mb_per_live_avatar": 60,
+    "max_live_3d_avatars_on_screen": 1,
+    "other_appearances": "every other companion appearance on the same screen uses sprite2d or still2d",
+    "pause_when": [
+      "document.hidden",
+      "canvas not intersecting viewport (IntersectionObserver)",
+      "modal over avatar"
+    ]
+  },
+  "capability_detection": {
+    "order": "first matching rule wins; result cached in localStorage 'usam.avatar.tier.v1' = {tier, reason, ts}; re-detect after 7 days or on app version change",
+    "rules": [
+      {
+        "if": "user_or_parent_setting == 'still'",
+        "tier": "still2d"
+      },
+      {
+        "if": "user_or_parent_setting == '2d'",
+        "tier": "sprite2d"
+      },
+      {
+        "if": "navigator.connection.saveData == true",
+        "tier": "sprite2d",
+        "reason": "data_saver"
+      },
+      {
+        "if": "navigator.connection.effectiveType in ['slow-2g','2g']",
+        "tier": "sprite2d",
+        "reason": "slow_network"
+      },
+      {
+        "if": "!WebGL2RenderingContext or getContext('webgl2') fails",
+        "tier": "sprite2d",
+        "reason": "no_webgl2"
+      },
+      {
+        "if": "navigator.deviceMemory <= 2",
+        "tier": "sprite2d",
+        "reason": "low_memory"
+      },
+      {
+        "if": "WEBGL_debug_renderer_info renderer matches gpu_blocklist",
+        "tier": "sprite2d",
+        "reason": "weak_gpu"
+      },
+      {
+        "if": "navigator.connection.effectiveType == '3g' and 3D assets not in Cache Storage",
+        "tier": "sprite2d",
+        "reason": "3g_not_cached",
+        "upgrade": "download LOD1 in background only on next session when effectiveType == '4g' or wifi"
+      },
+      {
+        "if": "navigator.deviceMemory <= 4 or navigator.hardwareConcurrency <= 4",
+        "tier": "3d_low"
+      },
+      {
+        "if": "user_or_parent_setting == '3d' or default",
+        "tier": "3d_high"
+      }
+    ],
+    "gpu_blocklist_regex": [
+      "Mali-4\\d\\d",
+      "Mali-T[67]\\d\\d",
+      "Adreno \\(TM\\) [34]\\d\\d",
+      "PowerVR SGX",
+      "PowerVR Rogue GE8[0-3]\\d\\d",
+      "SwiftShader",
+      "llvmpipe"
+    ],
+    "fps_watchdog": {
+      "warmup_ms": 1500,
+      "window_ms": 3000,
+      "downgrade_if_median_frame_ms_above": {
+        "3d_high": 22,
+        "3d_low": 40
+      },
+      "downgrade_to": {
+        "3d_high": "3d_low",
+        "3d_low": "sprite2d"
+      },
+      "never_upgrade_in_session": true
+    },
+    "battery": {
+      "if": "getBattery().level < 0.15 and !charging",
+      "tier_max": "sprite2d",
+      "optional": true
+    },
+    "context_lost": "on webglcontextlost -> dispose, switch to sprite2d for the rest of the session",
+    "reduced_motion": "prefers-reduced-motion: reduce -> motion_mode 'gentle' (see accessibility)"
+  },
+  "accessibility": {
+    "motion_modes": {
+      "full": "all layers",
+      "gentle": "auto when prefers-reduced-motion; no body clips, no gestures except nod/slow_nod/head_tilt at 50%, no celebrate_signature (static badge per design_tokens.motion.reduced_motion), no head drift, breath 50%, blink kept, lip-sync at lipsync.reduced_motion_amplitude, gaze camera_ratio_gentle_mode",
+      "still": "still2d tier"
+    },
+    "settings_location": "child settings + parent dashboard: 'Companion style / شكل الرفيق': Auto, 3D, 2D, Still; parent value overrides child value",
+    "captions": "every spoken line has a caption (VoicePlayer fallback 'captions'); caption speaker label = display name (nickname or original)",
+    "screen_reader": "avatar canvas aria-hidden=true; sibling visually-hidden text: '<name>، شخصية كمبيوتر' / '<name>, computer character'; expressions are NOT announced; captions in an aria-live=polite region",
+    "information_rule": "the avatar never carries information alone: feedback colour + icon + text from feedback_states always present",
+    "photosensitivity": "no flashes > 3 per second; no full-screen luminance change > 10% from avatar effects",
+    "replay": "tapping the avatar (or the Replay button, keyboard focusable, touch target design_tokens.touch_target_px[band]) replays the last line",
+    "eye_contact": "max_continuous_stare_ms enforced; gentle mode halves camera gaze",
+    "rtl": "avatar stage sits on the inline-start side in Arabic and inline-end in English is NOT required; position comes from layout_archetypes; point_to_content resolves side at runtime"
+  },
+  "customization": {
+    "rule": "Slots below are the ONLY customizable things. Anything not listed is locked. Every option is free unless unlock.type=='evidence' (P16 honest rewards: unlock names the skill evidence). No coins, no purchases, no random rewards (constitution P05) for companion items.",
+    "slots": [
+      {
+        "id": "age_look",
+        "ar": "سن الشخصية",
+        "en": "Character age look",
+        "kind": "morph_range",
+        "applies_to": "human",
+        "range": [
+          6,
+          15
+        ],
+        "step": 1,
+        "default_by_band": {
+          "A": 8,
+          "B": 10,
+          "C": 12,
+          "D": 14
+        },
+        "drives": [
+          "head_to_height_ratio (6: 1:5.2 → 15: 1:6.8)",
+          "height_m (6: 1.15 → 15: 1.62)",
+          "face roundness blend",
+          "voice pitch inside the character pitch_hz_range (6 = top, 15 = bottom)"
+        ],
+        "rule": "Owner decision D37 (2026-12-09): every human companion looks like a child between 6 and 15; the child picks the age look with a slider; never younger than 6 or older than 15. Byte stays a robot (no age)."
+      },
+      {
+        "id": "hair_style",
+        "ar": "تسريحة الشعر",
+        "en": "Hair style",
+        "kind": "mesh_swap",
+        "applies_to": "human",
+        "attach": "Head (skinned to Head/Neck)",
+        "asset_pattern": "/assets/avatars/modules/hair/<option>.<lod>.<hash>.glb",
+        "options": [
+          {
+            "id": "f_long_braid",
+            "ar": "ضفيرة طويلة",
+            "en": "Long braid",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/f_long_braid"
+          },
+          {
+            "id": "f_low_bun",
+            "ar": "كعكة واطية",
+            "en": "Low bun",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/f_low_bun"
+          },
+          {
+            "id": "f_shoulder_wavy",
+            "ar": "مموج لحد الكتف",
+            "en": "Shoulder wavy",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/f_shoulder_wavy"
+          },
+          {
+            "id": "f_high_ponytail",
+            "ar": "ديل حصان",
+            "en": "High ponytail",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/f_high_ponytail"
+          },
+          {
+            "id": "f_curly_puff",
+            "ar": "كيرلي ملموم",
+            "en": "Curly puff",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/f_curly_puff"
+          },
+          {
+            "id": "f_side_braid",
+            "ar": "ضفيرة جانبية",
+            "en": "Side braid",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/f_side_braid"
+          },
+          {
+            "id": "m_short_crop",
+            "ar": "قصير",
+            "en": "Short crop",
+            "applies_to": "human_male",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/m_short_crop"
+          },
+          {
+            "id": "m_side_part",
+            "ar": "فرق جانبي",
+            "en": "Side part",
+            "applies_to": "human_male",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/m_side_part"
+          },
+          {
+            "id": "m_curly_short",
+            "ar": "كيرلي قصير",
+            "en": "Short curls",
+            "applies_to": "human_male",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/m_curly_short"
+          },
+          {
+            "id": "m_wavy_medium",
+            "ar": "مموج متوسط",
+            "en": "Medium wavy",
+            "applies_to": "human_male",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/m_wavy_medium"
+          },
+          {
+            "id": "m_buzz",
+            "ar": "قصير جدًا",
+            "en": "Buzz cut",
+            "applies_to": "human_male",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/m_buzz"
+          },
+          {
+            "id": "m_textured_top",
+            "ar": "مرفوع من فوق",
+            "en": "Textured top",
+            "applies_to": "human_male",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "hair/m_textured_top"
+          }
+        ]
+      },
+      {
+        "id": "hair_color",
+        "ar": "لون الشعر",
+        "en": "Hair colour",
+        "kind": "material_param",
+        "applies_to": "human",
+        "target": "MAT_Hair.tint_primary",
+        "options": [
+          {
+            "id": "HC1",
+            "ar": "أسود",
+            "en": "Black",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#1C1611"
+            }
+          },
+          {
+            "id": "HC2",
+            "ar": "بني غامق جدًا",
+            "en": "Very dark brown",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#2E1F16"
+            }
+          },
+          {
+            "id": "HC3",
+            "ar": "بني غامق",
+            "en": "Dark brown",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#4A3122"
+            }
+          },
+          {
+            "id": "HC4",
+            "ar": "كستنائي",
+            "en": "Chestnut",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#6B4128"
+            }
+          },
+          {
+            "id": "HC5",
+            "ar": "بني محمر",
+            "en": "Dark auburn",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#5A2A1C"
+            }
+          },
+          {
+            "id": "HC6",
+            "ar": "بني فاتح",
+            "en": "Light brown",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#7E5A3C"
+            }
+          }
+        ],
+        "note": "Natural colours only. Hidden in the editor when headwear != none."
+      },
+      {
+        "id": "headwear",
+        "ar": "غطاء الرأس",
+        "en": "Headwear",
+        "kind": "mesh_swap",
+        "applies_to": "human_female",
+        "attach": "Head",
+        "options": [
+          {
+            "id": "none",
+            "ar": "بدون",
+            "en": "None",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            }
+          },
+          {
+            "id": "hijab_wrap",
+            "ar": "حجاب ملفوف",
+            "en": "Wrapped hijab",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "headwear/hijab_wrap",
+            "hides_slots": [
+              "hair_style",
+              "hair_color",
+              "accessory_head:cap_peak",
+              "accessory_head:headband"
+            ]
+          },
+          {
+            "id": "hijab_sport",
+            "ar": "حجاب رياضي",
+            "en": "Sport hijab",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "headwear/hijab_sport",
+            "hides_slots": [
+              "hair_style",
+              "hair_color",
+              "accessory_head:cap_peak",
+              "accessory_head:headband"
+            ]
+          },
+          {
+            "id": "hijab_shayla",
+            "ar": "شيلة",
+            "en": "Shayla",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "headwear/hijab_shayla",
+            "hides_slots": [
+              "hair_style",
+              "hair_color",
+              "accessory_head:cap_peak",
+              "accessory_head:headband"
+            ]
+          }
+        ],
+        "note": "Optional, respectful, full coverage of hair, ears may be covered (hearing_aid then hidden). Parent can lock this slot (CustomizationState.parent_locks)."
+      },
+      {
+        "id": "headwear_color",
+        "ar": "لون الحجاب",
+        "en": "Headwear colour",
+        "kind": "material_param",
+        "applies_to": "human_female",
+        "target": "MAT_Headwear.tint_primary",
+        "visible_when": "headwear != none",
+        "options": [
+          {
+            "id": "signature_primary",
+            "ar": "لون الشخصية",
+            "en": "Character colour",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "from_palette": "signature_primary"
+            }
+          },
+          {
+            "id": "signature_secondary",
+            "ar": "لون الشخصية الغامق",
+            "en": "Character dark colour",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "from_palette": "signature_secondary"
+            }
+          },
+          {
+            "id": "cream",
+            "ar": "كريمي",
+            "en": "Cream",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#EFE6D6"
+            }
+          },
+          {
+            "id": "navy",
+            "ar": "كحلي",
+            "en": "Navy",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#2B3A55"
+            }
+          },
+          {
+            "id": "olive",
+            "ar": "زيتي",
+            "en": "Olive",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#6B7046"
+            }
+          },
+          {
+            "id": "dusty_rose",
+            "ar": "وردي هادي",
+            "en": "Dusty rose",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#C48B8B"
+            }
+          },
+          {
+            "id": "charcoal",
+            "ar": "رمادي فحمي",
+            "en": "Charcoal",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#3A3A40"
+            }
+          }
+        ]
+      },
+      {
+        "id": "outfit_set",
+        "ar": "اللبس",
+        "en": "Outfit",
+        "kind": "mesh_swap",
+        "applies_to": "human",
+        "attach": "Body (skinned to full skeleton)",
+        "rule": "All sets are modest: shoulders and upper arms covered, trousers or skirts to the ankle, no tight-fit silhouettes, no logos/brands/flags/religious or political symbols/slogans. Each set has male and female fits; fit chosen from character.body.fit, not shown to the child.",
+        "options": [
+          {
+            "id": "signature",
+            "ar": "لبس الشخصية",
+            "en": "Signature outfit",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "outfit/signature_<id>"
+          },
+          {
+            "id": "casual_tee_jeans",
+            "ar": "تيشيرت وجينز",
+            "en": "T-shirt and jeans (long sleeve layer)",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "outfit/casual_tee_jeans"
+          },
+          {
+            "id": "hoodie_joggers",
+            "ar": "هودي وبنطلون رياضي",
+            "en": "Hoodie and joggers",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "outfit/hoodie_joggers"
+          },
+          {
+            "id": "smart_shirt_cardigan",
+            "ar": "قميص وكارديجان",
+            "en": "Shirt and cardigan",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "outfit/smart_shirt_cardigan"
+          },
+          {
+            "id": "long_tunic_trousers",
+            "ar": "بلوزة طويلة وبنطلون",
+            "en": "Long tunic and trousers",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "outfit/long_tunic_trousers"
+          },
+          {
+            "id": "tracksuit",
+            "ar": "ترينج",
+            "en": "Tracksuit",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "outfit/tracksuit"
+          },
+          {
+            "id": "galabeya_festive",
+            "ar": "جلابية العيد",
+            "en": "Festive galabeya",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "outfit/galabeya_festive"
+          },
+          {
+            "id": "explorer_vest",
+            "ar": "فيست المستكشف",
+            "en": "Explorer vest",
+            "applies_to": "all",
+            "unlock": {
+              "type": "evidence",
+              "rule": "project_saved count >= 1 (any domain)",
+              "reason_ar": "عشان خلّصت أول مشروع",
+              "reason_en": "For finishing your first project"
+            },
+            "asset": "outfit/explorer_vest"
+          },
+          {
+            "id": "lab_coat",
+            "ar": "بالطو المعمل",
+            "en": "Lab coat",
+            "applies_to": "all",
+            "unlock": {
+              "type": "evidence",
+              "rule": ">= 3 skills in domains code|ai or *.sim reach GETTING_STRONGER",
+              "reason_ar": "عشان 3 مهارات بقت أقوى",
+              "reason_en": "For 3 skills getting stronger"
+            },
+            "asset": "outfit/lab_coat"
+          }
+        ]
+      },
+      {
+        "id": "outfit_palette",
+        "ar": "ألوان اللبس",
+        "en": "Outfit colours",
+        "kind": "material_param",
+        "applies_to": "human",
+        "target": "MAT_Outfit.tint_primary/tint_secondary",
+        "options": [
+          {
+            "id": "signature",
+            "ar": "ألوان الشخصية",
+            "en": "Character colours",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "from": "character.palette primary/secondary"
+            }
+          },
+          {
+            "id": "soft",
+            "ar": "هادية",
+            "en": "Soft",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "primary": "#D9CBB8",
+              "secondary": "#7D8A9A"
+            }
+          },
+          {
+            "id": "bright",
+            "ar": "مبهجة",
+            "en": "Bright",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "primary": "#3D7BD9",
+              "secondary": "#F2C27F"
+            }
+          },
+          {
+            "id": "earth",
+            "ar": "ألوان الأرض",
+            "en": "Earth",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "primary": "#8A6A4A",
+              "secondary": "#5F7A55"
+            }
+          },
+          {
+            "id": "night",
+            "ar": "ليلي",
+            "en": "Night",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "primary": "#2B3A55",
+              "secondary": "#A9B7C9"
+            }
+          }
+        ],
+        "rule": "signature item (AV_Signature) always keeps character.palette.accent regardless of outfit_palette"
+      },
+      {
+        "id": "accessory_face",
+        "ar": "نظارة",
+        "en": "Glasses",
+        "kind": "mesh_swap",
+        "applies_to": "human",
+        "attach": "Head",
+        "options": [
+          {
+            "id": "none",
+            "ar": "بدون",
+            "en": "None",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            }
+          },
+          {
+            "id": "glasses_round",
+            "ar": "نظارة مدورة",
+            "en": "Round glasses",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/glasses_round"
+          },
+          {
+            "id": "glasses_square",
+            "ar": "نظارة مربعة",
+            "en": "Square glasses",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/glasses_square"
+          }
+        ]
+      },
+      {
+        "id": "accessory_head",
+        "ar": "على الراس",
+        "en": "Head accessory",
+        "kind": "mesh_swap",
+        "applies_to": "all",
+        "attach": "HeadAccessory bone",
+        "options": [
+          {
+            "id": "none",
+            "ar": "بدون",
+            "en": "None",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            }
+          },
+          {
+            "id": "headphones",
+            "ar": "سماعات",
+            "en": "Headphones",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/headphones"
+          },
+          {
+            "id": "cap_peak",
+            "ar": "كاب",
+            "en": "Cap",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/cap_peak",
+            "requires": "headwear == none"
+          },
+          {
+            "id": "headband",
+            "ar": "توكة شعر",
+            "en": "Headband",
+            "applies_to": "human_female",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/headband",
+            "requires": "headwear == none"
+          }
+        ]
+      },
+      {
+        "id": "accessory_ear",
+        "ar": "سماعة أذن طبية",
+        "en": "Hearing aid",
+        "kind": "mesh_swap",
+        "applies_to": "human",
+        "attach": "Head",
+        "options": [
+          {
+            "id": "none",
+            "ar": "بدون",
+            "en": "None",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            }
+          },
+          {
+            "id": "hearing_aid",
+            "ar": "سماعة طبية",
+            "en": "Hearing aid",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/hearing_aid",
+            "requires": "headwear == none"
+          }
+        ],
+        "note": "Inclusion option. When headwear is on, the hearing aid is modelled as covered (not rendered); the choice is kept."
+      },
+      {
+        "id": "accessory_body",
+        "ar": "إكسسوار",
+        "en": "Extra",
+        "kind": "mesh_swap",
+        "applies_to": "all",
+        "attach": "BackAccessory bone or Spine2",
+        "options": [
+          {
+            "id": "none",
+            "ar": "بدون",
+            "en": "None",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            }
+          },
+          {
+            "id": "backpack",
+            "ar": "شنطة ضهر",
+            "en": "Backpack",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/backpack"
+          },
+          {
+            "id": "crossbody_bag",
+            "ar": "شنطة كتف",
+            "en": "Crossbody bag",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/crossbody_bag"
+          },
+          {
+            "id": "wristbands",
+            "ar": "أساور قماش",
+            "en": "Wristbands",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/wristbands"
+          },
+          {
+            "id": "scarf_winter",
+            "ar": "كوفية شتوي",
+            "en": "Winter scarf",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "acc/scarf_winter"
+          }
+        ]
+      },
+      {
+        "id": "shell_palette",
+        "ar": "لون الهيكل",
+        "en": "Shell colour",
+        "kind": "material_param",
+        "applies_to": "robot",
+        "target": "MAT_Shell.tint_primary/tint_secondary",
+        "options": [
+          {
+            "id": "signature",
+            "ar": "لون بايت",
+            "en": "Byte colours",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "from": "character.palette"
+            }
+          },
+          {
+            "id": "mint",
+            "ar": "نعناعي",
+            "en": "Mint",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "primary": "#9ED9C3",
+              "secondary": "#3E6F64"
+            }
+          },
+          {
+            "id": "sand",
+            "ar": "رملي",
+            "en": "Sand",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "primary": "#E5D3B3",
+              "secondary": "#7A6247"
+            }
+          },
+          {
+            "id": "sky",
+            "ar": "سماوي",
+            "en": "Sky",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "primary": "#A9D2EE",
+              "secondary": "#35546E"
+            }
+          }
+        ]
+      },
+      {
+        "id": "screen_face_color",
+        "ar": "لون الشاشة",
+        "en": "Face screen colour",
+        "kind": "material_param",
+        "applies_to": "robot",
+        "target": "MAT_Screen.emissive",
+        "options": [
+          {
+            "id": "cyan",
+            "ar": "سماوي",
+            "en": "Cyan",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#6FE3F2"
+            }
+          },
+          {
+            "id": "mint",
+            "ar": "نعناعي",
+            "en": "Mint",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#8FF0C0"
+            }
+          },
+          {
+            "id": "amber",
+            "ar": "كهرماني",
+            "en": "Amber",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#F7C66B"
+            }
+          },
+          {
+            "id": "lilac",
+            "ar": "بنفسجي فاتح",
+            "en": "Lilac",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "hex": "#C9B5FF"
+            }
+          }
+        ],
+        "note": "Emissive intensity fixed at 1.0; no flashing."
+      },
+      {
+        "id": "background",
+        "ar": "الخلفية",
+        "en": "Background",
+        "kind": "scene",
+        "applies_to": "all",
+        "asset_pattern": "/assets/avatars/bg/<option>.<hash>.webp (1024x1024, <=120 KB, desaturated 15% so the avatar reads first)",
+        "options": [
+          {
+            "id": "bg_world",
+            "ar": "لون العالم",
+            "en": "Current world colour",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "params": {
+              "from": "design_tokens.color.world[current_domain] at 18% over color.bg"
+            }
+          },
+          {
+            "id": "bg_study_desk",
+            "ar": "مكتب المذاكرة",
+            "en": "Study desk",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/study_desk"
+          },
+          {
+            "id": "bg_nile_corniche",
+            "ar": "كورنيش النيل",
+            "en": "Nile corniche",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/nile_corniche"
+          },
+          {
+            "id": "bg_rooftop_garden",
+            "ar": "جنينة السطح",
+            "en": "Rooftop garden",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/rooftop_garden"
+          },
+          {
+            "id": "bg_village_field",
+            "ar": "غيط في القرية",
+            "en": "Village field",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/village_field"
+          },
+          {
+            "id": "bg_desert_sunset",
+            "ar": "صحرا وقت الغروب",
+            "en": "Desert sunset",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/desert_sunset"
+          },
+          {
+            "id": "bg_library",
+            "ar": "مكتبة",
+            "en": "Library",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/library"
+          },
+          {
+            "id": "bg_lab",
+            "ar": "معمل",
+            "en": "Lab",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/lab"
+          },
+          {
+            "id": "bg_workshop",
+            "ar": "ورشة",
+            "en": "Workshop",
+            "applies_to": "all",
+            "unlock": {
+              "type": "free"
+            },
+            "asset": "bg/workshop"
+          },
+          {
+            "id": "bg_stars_window",
+            "ar": "شباك على النجوم",
+            "en": "Stars window",
+            "applies_to": "all",
+            "unlock": {
+              "type": "evidence",
+              "rule": "mission_done count >= 5",
+              "reason_ar": "عشان خلّصت 5 مهمات",
+              "reason_en": "For finishing 5 missions"
+            },
+            "asset": "bg/stars_window"
+          }
+        ]
+      },
+      {
+        "id": "nickname",
+        "ar": "اسم الدلع",
+        "en": "Nickname",
+        "kind": "text",
+        "applies_to": "all",
+        "rules": "nickname section"
+      }
+    ],
+    "palettes": "per character: characters/<id>.avatar.json look.palette (primary = src/data.js companions[].color)",
+    "constraints": [
+      "headwear != none -> hair_style and hair_color not rendered and hidden in editor (values kept for when headwear is removed)",
+      "headwear != none -> accessory_head in [none, headphones]; accessory_ear rendered as covered",
+      "applies_to 'human_female' options only offered when character.body.presentation == 'female'; 'human_male' when 'male'; 'robot' only for byte",
+      "options with unlock.type 'evidence' are shown with a lock icon + reason text, never a price; tapping explains the skill evidence",
+      "a slot listed in character locked_slots is not offered for that character",
+      "parent_locks[slot] == true -> child editor shows the slot read-only with text 'ولي الأمر ثبّت الاختيار ده' / 'Set by your parent'",
+      "Any unknown option id in a saved CustomizationState is replaced by the character default on load and reported once to telemetry (no crash)"
+    ],
+    "editor": {
+      "band_A": "4-step wizard, icon + voice prompt per step: outfit_set -> hair_style/headwear -> accessory_head -> background; max 6 options visible per step; big tiles (touch_target_px.A)",
+      "band_B_C_D": "full editor: tabs per slot, live 3D/2D preview, 'Back to default' button per slot and global",
+      "preview": "live preview uses the current tier; in 3D tiers modules download on selection (show skeleton shimmer <= 300 ms then the 2D thumbnail of the option)",
+      "save": "explicit Save; no autosave of partial wizard; Undo last change",
+      "entry_points": [
+        "companion profile card (tap companion on Home)",
+        "Settings > My companions"
+      ],
+      "never": [
+        "timers",
+        "'limited time' items",
+        "comparisons with other children",
+        "prompts to buy"
+      ]
+    },
+    "state_storage": {
+      "server": "table companion_customization(learner_id, companion_id, state_json, nickname, nickname_status, updated_at, PRIMARY KEY(learner_id, companion_id)); state_json validated against CustomizationState; deleted with the learner (ON DELETE CASCADE)",
+      "client": "localStorage 'usam.avatar.custom.v1.<learnerId>' mirror for offline first paint; server wins on conflict (updated_at)",
+      "routes": "GET /api/companions/:id/customization, PUT /api/companions/:id/customization (body CustomizationState without nickname), PUT /api/companions/:id/nickname {value|suggestion_id}, GET /api/companions/customization-catalog"
+    }
+  },
+  "nickname": {
+    "purpose": "child may give a companion a nickname; identity (role, voice, personality, safety) never changes",
+    "mode_by_band": {
+      "A": "suggestions_only",
+      "B": "suggestions_only",
+      "C": "suggestions_or_free_text",
+      "D": "suggestions_or_free_text"
+    },
+    "parent_controls": {
+      "allow_free_text_default": true,
+      "can_disable_nicknames": true,
+      "can_reset": true,
+      "sees_history": true
+    },
+    "suggestions": "closed list per character: characters/<id>.avatar.json nickname_suggestions (pre-approved, voiced optional)",
+    "free_text": {
+      "length_graphemes": [
+        2,
+        12
+      ],
+      "max_words": 2,
+      "allowed_chars": "Arabic letters U+0621-U+064A, Latin A-Z a-z, one internal space",
+      "rejected_chars": "digits (0-9 and U+0660-U+0669 and U+06F0-U+06F9), punctuation, symbols, emoji, URLs, @, #",
+      "normalize_before_checks": [
+        "NFKC",
+        "strip tashkeel U+064B-U+065F and U+0670",
+        "strip tatweel U+0640",
+        "أ إ آ -> ا",
+        "ة -> ه",
+        "ى -> ي",
+        "Latin lower-case",
+        "collapse repeated letters > 2 -> 2",
+        "remove spaces for substring checks"
+      ],
+      "blocks": [
+        {
+          "code": "profanity",
+          "source": "copy_lexicon.banned_* + 09_DATA/avatars/nickname_blocklist.json (to create in T-task; ar, ar-EG, Arabizi, en)",
+          "match": "substring after normalization, with allowlist for false positives"
+        },
+        {
+          "code": "other_character",
+          "source": "all 15 names ar/en from characters/*.json (own original name allowed only as a whole word inside a suggestion)",
+          "match": "whole-word after normalization"
+        },
+        {
+          "code": "kinship_romance",
+          "list_ar": [
+            "ماما",
+            "بابا",
+            "امي",
+            "ابويا",
+            "ابوي",
+            "اخويا",
+            "اختي",
+            "حبيبي",
+            "حبيبتي",
+            "عمو",
+            "طنط",
+            "خطيبي",
+            "خطيبتي",
+            "جوزي",
+            "مراتي",
+            "روحي",
+            "قلبي"
+          ],
+          "list_en": [
+            "mom",
+            "mum",
+            "mommy",
+            "dad",
+            "daddy",
+            "bro",
+            "sis",
+            "babe",
+            "baby",
+            "honey",
+            "love",
+            "darling",
+            "bf",
+            "gf",
+            "wife",
+            "husband"
+          ],
+          "match": "whole-word"
+        },
+        {
+          "code": "authority_impersonation",
+          "list_ar": [
+            "مدرس",
+            "مدرسه",
+            "استاذ",
+            "دكتور",
+            "ظابط",
+            "شرطه",
+            "شيخ",
+            "ادمن",
+            "مشرف",
+            "الدعم",
+            "يوسام"
+          ],
+          "list_en": [
+            "admin",
+            "teacher",
+            "police",
+            "doctor",
+            "sheikh",
+            "staff",
+            "support",
+            "moderator",
+            "usam",
+            "official"
+          ],
+          "match": "substring"
+        },
+        {
+          "code": "public_figure_or_sacred",
+          "source": "09_DATA/avatars/public_figures_blocklist.json (celebrities, politicians, religious figures and sacred names; to create)",
+          "match": "whole-word"
+        },
+        {
+          "code": "pii",
+          "source": "learner profile fields (first name, display name, parent names, school if ever stored) + email/phone/handle regex",
+          "match": "whole-word or equality after normalization"
+        }
+      ],
+      "decision": "deterministic code only (no LLM). Client pre-check for instant feedback; server is authoritative.",
+      "on_reject": {
+        "ar": "خلّينا نختار اسم تاني. جرّب واحد من دول:",
+        "en": "Let's pick another name. Try one of these:",
+        "then": "show suggestions; never echo the rejected text back; no reason detail for profanity; reason shown for kinship ('اسم الدلع لازم يكون لصاحب، مش لحد من العيلة') and pii ('ما نكتبش أسامي حقيقية هنا')"
+      },
+      "rate_limit": "max 5 attempts per 10 minutes, max 3 accepted changes per 7 days per companion"
+    },
+    "display_rules": {
+      "child_ui": "nickname shown in companion card, captions speaker label and editor; original name shown under it in small text on the companion card ('عزوز' under 'كابتن عزوز')",
+      "parent_view": "always 'Nickname (Original)' e.g. 'كابتن عزوز (عزوز)'; history of nicknames with dates; reset button",
+      "always_original": [
+        "disclosure line and asked_are_you_real flows",
+        "safety/escalation screens",
+        "parent reports and emails",
+        "admin/moderation",
+        "legal/consent pages",
+        "handoff lines naming another character (defers_to)"
+      ],
+      "voice": "pre-rendered voice never says the nickname; voice lines keep the original name in text and audio. Captions replace the speaker label only, not words inside lines.",
+      "self_reference": "the character never claims the nickname as an identity change ('I am now X'); it may react once with an approved line: 'اسم حلو! هفضل عزوز اللي بيساعدك' (P-46 writes these per character)"
+    },
+    "privacy": "nickname stored only in companion_customization; never sent to model gateway prompts; never visible to other children (no child-to-child contact)"
+  },
+  "validation": {
+    "script": "scripts/check-avatar-assets.mjs (to be written by Kiro; reads this section + characters/*.avatar.json; exits 1 on any critical failure)",
+    "file_naming": {
+      "character_base": "^av_(azouz|luma|codey|nova|mira|adam|zein|rami|faris|tala|byte|nour|rex|zara|atlas)\\.(lod0|lod1|lod2)\\.glb$",
+      "module": "^(hair|headwear|outfit|acc)_[a-z0-9_]+(_(m|f|r))?\\.(lod0|lod1|lod2)\\.glb$",
+      "anim": "^anim_(core|sig_[a-z]+)\\.glb$",
+      "sprite_layer": "^sp_(azouz|luma|codey|nova|mira|adam|zein|rami|faris|tala|byte|nour|rex|zara|atlas|shared)_[a-z0-9_]+\\.webp$",
+      "background": "^bg_[a-z0-9_]+\\.webp$",
+      "deploy_name": "<source_name_without_ext>.<sha256_first10>.<ext> (content-hashed, served with Cache-Control: public, max-age=31536000, immutable)"
+    },
+    "checks": [
+      {
+        "id": "AV01",
+        "critical": true,
+        "what": "glb parses with gltf-transform; asset.version == '2.0'"
+      },
+      {
+        "id": "AV02",
+        "critical": true,
+        "what": "extensionsUsed subset of [KHR_mesh_quantization, EXT_meshopt_compression, KHR_texture_basisu, KHR_materials_emissive_strength, KHR_texture_transform]; KHR_draco_mesh_compression forbidden"
+      },
+      {
+        "id": "AV03",
+        "critical": true,
+        "what": "node 'Armature' exists; all rig.required_bones present with exact names; no 'mixamorig' prefix; joint count <= rig.max_bones"
+      },
+      {
+        "id": "AV04",
+        "critical": true,
+        "what": "every vertex has <= 4 non-zero weights; weights sum to 1 +/- 0.01"
+      },
+      {
+        "id": "AV05",
+        "critical": true,
+        "what": "AV_Head has exactly blendshapes.required_<lod> target names, same order, via mesh.extras.targetNames"
+      },
+      {
+        "id": "AV06",
+        "critical": true,
+        "what": "no morph targets on any mesh other than AV_Head; base file contains AV_Head and AV_Body only (+ nothing else); module files contain exactly one mesh named for their slot"
+      },
+      {
+        "id": "AV07",
+        "critical": true,
+        "what": "triangle count of the assembled default avatar <= lod.<LOD>.max_tris; per-part limits: head_group=AV_Head, body_outfit=AV_Body+AV_Outfit, hair_or_headwear=AV_Hair|AV_Headwear, accessories_signature=AV_Acc_*+AV_Signature"
+      },
+      {
+        "id": "AV08",
+        "critical": true,
+        "what": "vertex count of AV_Head <= lod.<LOD>.max_morph_vertices"
+      },
+      {
+        "id": "AV09",
+        "critical": true,
+        "what": "every texture is KTX2 (image/ktx2); width,height power of two and <= lod.<LOD>.max_texture_px; normal maps UASTC, others ETC1S"
+      },
+      {
+        "id": "AV10",
+        "critical": true,
+        "what": "file bytes <= lod.<LOD>.max_glb_bytes_base (base) or module_budgets (module) or animation_packs (anim)"
+      },
+      {
+        "id": "AV11",
+        "critical": true,
+        "what": "base file materials <= lod.<LOD>.max_base_materials; module files exactly 1 material; names match rig.materials.naming; assembled default avatar (base + default modules) primitives <= max_draw_calls_assembled"
+      },
+      {
+        "id": "AV12",
+        "critical": true,
+        "what": "bounding box height within rig.height_m range for the character's age_band; min y within +/-0.01 m of 0; character faces +Z"
+      },
+      {
+        "id": "AV13",
+        "critical": true,
+        "what": "anim files: no mesh primitives; clip names match ^(IDLE|BODY|G|SIG_[a-z]+)_[a-z_]+$; every gestures[].clip present (SIG_{id} per character); no morph-target (weights) channels"
+      },
+      {
+        "id": "AV14",
+        "critical": true,
+        "what": "file name matches validation.file_naming"
+      },
+      {
+        "id": "AV15",
+        "critical": true,
+        "what": "blend preset sanity: for each emotions.presets, after caps, no weight > caps; noseSneer* == 0 everywhere"
+      },
+      {
+        "id": "AV16",
+        "critical": false,
+        "what": "morph target deltas non-empty for all names on AV_Head (empty target = warning; empty eyeBlinkLeft/eyeBlinkRight/jawOpen/mouthSmileLeft/mouthSmileRight/viseme_aa/viseme_PP/viseme_O = critical)"
+      },
+      {
+        "id": "AV17",
+        "critical": true,
+        "what": "sprite layers: webp with alpha, 512x640 for body/head layers, 256x160 for mouth layers, each <= 60 KB; full default set per character <= lod.first_load_budget_bytes.sprite2d_default_character"
+      },
+      {
+        "id": "AV18",
+        "critical": true,
+        "what": "characters/<id>.avatar.json validates against AvatarSpec (14_CONTRACTS/avatar.d.ts via generated JSON schema); every default_customization option id exists in customization.slots and is allowed for the character"
+      },
+      {
+        "id": "AV19",
+        "critical": true,
+        "what": "licence manifest assets/avatars/LICENSES.json has an entry (source, licence, author, url) for every shipped file; allowed licences: CC0-1.0, own-work (USAM), CC-BY-4.0 with attribution text"
+      },
+      {
+        "id": "AV20",
+        "critical": false,
+        "what": "render smoke: headless three.js loads each LOD, plays every emotion and viseme for 1 frame without errors (Playwright + SwiftShader)"
+      }
+    ]
+  },
+  "style": {
+    "owner_direction_2026_12_09": "Bright, attractive, warm colours; stylized-realistic 3D characters children bond with; constant small animated reactions (wink, wave, happy hop, thinking pose) per expression presets."
+  }
+}

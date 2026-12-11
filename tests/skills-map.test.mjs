@@ -2,6 +2,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {createApp} from '../server/app.mjs';
 import {openDatabase} from '../server/db.mjs';
 import {migrations,rollbackMigration,runMigrations} from '../server/migrate.mjs';
@@ -313,4 +314,13 @@ test('reach: how many skills the content touches (a number the plan states)',()=
  const all=new Set([...age,...hand]);
  assert.deepEqual([age.size,hand.size,all.size],[20,REACH_HAND,REACH_ALL],'update docs/execution/plans/T003.md when this changes');
  assert.ok(all.size<SKILLS.length/2,'most skills have no content yet, and the API says so');
+});
+
+test('git: the synced kit data is tracked, not ignored (a clean checkout must have it)',()=>{
+ const root=new URL('../',import.meta.url).pathname;
+ for(const f of ['shared/data/skills.json','shared/data/design_tokens.json','factory/data/briefs.jsonl','factory/data/knowledge/ai.json']){
+  let ignored=true;
+  try{execFileSync('git',['-C',root,'check-ignore','-q',f]);}catch(e){ignored=e.status===0;}
+  assert.equal(ignored,false,f+' is ignored by .gitignore');
+ }
 });

@@ -1,0 +1,48 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "domain": "ct",
+  "rule": "Concept named in a spec must use ar_msa (MSA fields) or ar_eg (ar-EG fields) exactly; forbidden_synonyms -> fail. Extend only by adding entries (P-46).",
+  "entries": [
+    {
+      "concept_id": "ct.claim",
+      "ar_msa": "ادعاء",
+      "ar_eg": "كلام بيقول",
+      "en": "claim",
+      "forbidden_synonyms": []
+    },
+    {
+      "concept_id": "ct.evidence",
+      "ar_msa": "دليل",
+      "ar_eg": "دليل",
+      "en": "evidence",
+      "forbidden_synonyms": [
+        "برهان"
+      ]
+    },
+    {
+      "concept_id": "ct.reason",
+      "ar_msa": "سبب",
+      "ar_eg": "سبب",
+      "en": "reason",
+      "forbidden_synonyms": [
+        "مبرر"
+      ]
+    },
+    {
+      "concept_id": "ct.pattern",
+      "ar_msa": "نمط",
+      "ar_eg": "نمط",
+      "en": "pattern",
+      "forbidden_synonyms": [
+        "باترن"
+      ]
+    },
+    {
+      "concept_id": "ct.fallacy",
+      "ar_msa": "مغالطة",
+      "ar_eg": "غلطة في التفكير",
+      "en": "fallacy",
+      "forbidden_synonyms": []
+    }
+  ]
+}

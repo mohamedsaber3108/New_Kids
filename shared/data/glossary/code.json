@@ -1,0 +1,62 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "domain": "code",
+  "rule": "Concept named in a spec must use ar_msa (MSA fields) or ar_eg (ar-EG fields) exactly; forbidden_synonyms -> fail. Extend only by adding entries (P-46).",
+  "entries": [
+    {
+      "concept_id": "code.algorithm",
+      "ar_msa": "خوارزمية",
+      "ar_eg": "خطوات",
+      "en": "algorithm",
+      "forbidden_synonyms": [
+        "ألجوريزم"
+      ]
+    },
+    {
+      "concept_id": "code.loop",
+      "ar_msa": "تكرار",
+      "ar_eg": "تكرار",
+      "en": "loop",
+      "forbidden_synonyms": [
+        "لوب",
+        "حلقة"
+      ]
+    },
+    {
+      "concept_id": "code.condition",
+      "ar_msa": "شرط",
+      "ar_eg": "شرط",
+      "en": "condition",
+      "forbidden_synonyms": [
+        "إف"
+      ]
+    },
+    {
+      "concept_id": "code.variable",
+      "ar_msa": "متغير",
+      "ar_eg": "متغير",
+      "en": "variable",
+      "forbidden_synonyms": [
+        "فاريبل"
+      ]
+    },
+    {
+      "concept_id": "code.bug",
+      "ar_msa": "خطأ برمجي",
+      "ar_eg": "غلطة في الكود",
+      "en": "bug",
+      "forbidden_synonyms": [
+        "باج"
+      ]
+    },
+    {
+      "concept_id": "code.function",
+      "ar_msa": "دالة",
+      "ar_eg": "دالة",
+      "en": "function",
+      "forbidden_synonyms": [
+        "فانكشن"
+      ]
+    }
+  ]
+}

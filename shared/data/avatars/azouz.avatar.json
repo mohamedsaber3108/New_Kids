@@ -1,0 +1,262 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "azouz",
+  "names": {
+    "ar": "عزوز",
+    "en": "Azouz"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "رفيق الرحلة",
+      "roleEn": "Journey guide",
+      "emoji": "✦",
+      "color": "#f7b84b",
+      "tone": "warm"
+    },
+    "character_file": "09_DATA/characters/azouz.json",
+    "archetype": "guide",
+    "role_per_band": {
+      "A": "hero",
+      "B": "host",
+      "C": "host",
+      "D": "cameo"
+    },
+    "voice_timbre": "male-adult-warm",
+    "signature_quirk_nonverbal": "taps his map"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "male",
+      "build": "slim-average, relaxed shoulders, slightly long arms (welcoming gestures read well)",
+      "height_m": 1.58,
+      "fit": "m",
+      "head_to_height_ratio": "1:6"
+    },
+    "face": "round-oval face, soft jaw, warm wide smile with a small dimple (left), thick straight brows, slightly large hazel-brown eyes (1.2x human ratio), small rounded nose",
+    "skin_tone_id": "ST4",
+    "eye_color": "#4A2E1C",
+    "default_hair": {
+      "style": "m_curly_short",
+      "color": "HC2"
+    },
+    "default_headwear": null,
+    "signature_outfit": "signature_azouz: mustard-yellow zip jacket over a cream long-sleeve tee, dark olive cargo trousers, worn canvas sneakers; small compass pin on the jacket",
+    "palette": {
+      "primary": "#F7B84B",
+      "secondary": "#99722F",
+      "light": "#FDEAC9",
+      "accent": "#C9772B",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "folded_map",
+      "ar": "خريطة مطوية",
+      "en": "Folded paper map",
+      "attach_bone": "SignatureProp",
+      "description": "hand-drawn folded paper map with the USAM islands, slightly worn corners; he taps it with two fingers",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/folded_map.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "jacket collar up + folded map in right hand; curly top"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color",
+    "headwear",
+    "headwear_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "m_short_crop",
+      "m_side_part",
+      "m_curly_short",
+      "m_wavy_medium",
+      "m_buzz",
+      "m_textured_top"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*"
+  },
+  "default_customization": {
+    "characterId": "azouz",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "m_curly_short",
+      "hair_color": "HC2",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "none",
+      "background": "bg_world"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Azouz (عزوز), Journey guide. Fictional Egyptian boy, age impression 13-14 (never younger-looking than 12, never adult), build: slim-average, relaxed shoulders, slightly long arms (welcoming gestures read well); height 1.58 m. Face: round-oval face, soft jaw, warm wide smile with a small dimple (left), thick straight brows, slightly large hazel-brown eyes (1.2x human ratio), small rounded nose. Skin tone ST4 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #4A2E1C. Signature outfit: signature_azouz: mustard-yellow zip jacket over a cream long-sleeve tee, dark olive cargo trousers, worn canvas sneakers; small compass pin on the jacket. Signature item: Folded paper map - hand-drawn folded paper map with the USAM islands, slightly worn corners; he taps it with two fingers. Silhouette key: jacket collar up + folded map in right hand; curly top. Palette: primary #F7B84B, secondary #99722F, accent #C9772B. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "warm, curious, steady; warm tone",
+    "wink": {
+      "side": "Left",
+      "multiplier": 1,
+      "style": "quick friendly left wink with a half-smile, head bob"
+    },
+    "celebrate": {
+      "style": "unfolds the map, taps the spot where the child is, small hop with both heels",
+      "clip": "SIG_azouz_celebrate"
+    },
+    "think": "looks at the map, finger tracing a route, lips pressed",
+    "encourage": "leans in, map tucked under arm, open palm toward the child",
+    "calm": "slow nod, map lowered, soft smile",
+    "surprised": "eyebrows up, map lifts to chest, delighted 'oh!' mouth",
+    "signature_quirk": {
+      "style": "taps his map twice",
+      "clip": "SIG_azouz_quirk"
+    },
+    "idle_flavour": "checks the map, glances around like a tour guide, smiles at the child",
+    "emotion_bias": {
+      "happy": 1,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 1,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 1,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "azouz_n1",
+      "ar": "كابتن عزوز",
+      "en": "Captain Azouz"
+    },
+    {
+      "id": "azouz_n2",
+      "ar": "عزوز المستكشف",
+      "en": "Azouz the Explorer"
+    },
+    {
+      "id": "azouz_n3",
+      "ar": "زيزو",
+      "en": "Zizo"
+    },
+    {
+      "id": "azouz_n4",
+      "ar": "دليلي",
+      "en": "My Guide"
+    },
+    {
+      "id": "azouz_n5",
+      "ar": "عزوز الخرايط",
+      "en": "Map Azouz"
+    },
+    {
+      "id": "azouz_n6",
+      "ar": "أبو خريطة",
+      "en": "Map Keeper"
+    }
+  ],
+  "roles_on_screens": [
+    "home host (band A hero, B/C host, D cameo)",
+    "world map guide",
+    "onboarding and first-run tour",
+    "session_start / session_end greetings",
+    "off-domain handoff announcer"
+  ],
+  "bands_visible": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

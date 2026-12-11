@@ -1,0 +1,65 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "domain": "ai",
+  "rule": "Concept named in a spec must use ar_msa (MSA fields) or ar_eg (ar-EG fields) exactly; forbidden_synonyms -> fail. Extend only by adding entries (P-46).",
+  "entries": [
+    {
+      "concept_id": "ai.model",
+      "ar_msa": "نموذج",
+      "ar_eg": "نموذج",
+      "en": "model",
+      "forbidden_synonyms": [
+        "موديل",
+        "برنامج ذكي"
+      ]
+    },
+    {
+      "concept_id": "ai.data",
+      "ar_msa": "بيانات",
+      "ar_eg": "بيانات",
+      "en": "data",
+      "forbidden_synonyms": [
+        "داتا",
+        "معلومات"
+      ]
+    },
+    {
+      "concept_id": "ai.training",
+      "ar_msa": "تدريب",
+      "ar_eg": "تدريب",
+      "en": "training",
+      "forbidden_synonyms": [
+        "تعليم الآلة"
+      ]
+    },
+    {
+      "concept_id": "ai.label",
+      "ar_msa": "تصنيف",
+      "ar_eg": "تصنيف",
+      "en": "label",
+      "forbidden_synonyms": [
+        "ليبل",
+        "وسم"
+      ]
+    },
+    {
+      "concept_id": "ai.bias",
+      "ar_msa": "تحيز",
+      "ar_eg": "تحيز",
+      "en": "bias",
+      "forbidden_synonyms": [
+        "انحياز"
+      ]
+    },
+    {
+      "concept_id": "ai.prompt",
+      "ar_msa": "طلب",
+      "ar_eg": "طلب",
+      "en": "prompt",
+      "forbidden_synonyms": [
+        "برومبت",
+        "أمر"
+      ]
+    }
+  ]
+}
