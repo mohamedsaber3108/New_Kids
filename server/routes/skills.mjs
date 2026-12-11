@@ -1,17 +1,26 @@
 // T003 (P-03): GET /api/skills/map. The skill graph with the learner's state.
 // Until the mastery engine (T006) fills the state, a skill is LEARNING when the child has at least one
-// learning event for it, and NOT_STARTED otherwise. Nothing here claims a skill is mastered.
+// answered or completed event for it, and NOT_STARTED otherwise (a hint alone does not count). Nothing here claims
+// a skill is mastered.
+//
+// The links from content to skills are coarse (see docs/execution/plans/T003.md): the response says so.
 
-/** Skill ids that the child has events for, with how many events each. */
+/** Skill ids that the child has worked on (answered or completed events), with how many events each. */
+// shortcut: reads every such event of the child on each call; add an index or a summary table when children have thousands of events.
 export function skillEvidence(db, learnerId) {
   const counts = new Map();
-  for (const row of db.prepare('SELECT skill_ids FROM learning_events WHERE learner_id=? AND skill_ids IS NOT NULL').all(learnerId)) {
+  for (const row of db.prepare('SELECT skill_ids FROM learning_events WHERE learner_id=? AND skill_ids IS NOT NULL AND verb IN (\'answered\',\'completed\')').all(learnerId)) {
     let ids = [];
     try { ids = JSON.parse(row.skill_ids); } catch { ids = []; }
-    for (const id of ids) counts.set(id, (counts.get(id) || 0) + 1);
+    if (!Array.isArray(ids)) ids = [];
+    for (const id of new Set(ids)) counts.set(id, (counts.get(id) || 0) + 1);
   }
   return counts;
 }
+
+const bandOf = text => { try { const list = JSON.parse(text); return Array.isArray(list) ? list[0] ?? null : null; } catch { return null; } };
+
+export const MAPPING_NOTE = 'The links from content to skills are approximate. Content made for all ages shares one template per band, so a skill shown as LEARNING means the child worked on an item linked to it, not that the child learned it. Most skills have no content yet.';
 
 export function skillMap(db, learnerId) {
   const prerequisites = new Map();
@@ -21,7 +30,7 @@ export function skillMap(db, learnerId) {
   }
   const evidence = learnerId ? skillEvidence(db, learnerId) : null;
   const skills = db.prepare('SELECT id,pillar,world,name_ar,name_en,bands,level,framework_ref FROM skills ORDER BY pillar,level,id').all().map(s => ({
-    id: s.id, pillar: s.pillar, world: s.world, band: JSON.parse(s.bands)[0], level: s.level,
+    id: s.id, pillar: s.pillar, world: s.world, band: bandOf(s.bands), level: s.level,
     nameAr: s.name_ar, nameEn: s.name_en, frameworkRef: s.framework_ref, prerequisites: prerequisites.get(s.id) || [],
     ...(evidence ? {state: evidence.has(s.id) ? 'LEARNING' : 'NOT_STARTED', evidenceCount: evidence.get(s.id) || 0} : {}),
   }));
@@ -30,7 +39,7 @@ export function skillMap(db, learnerId) {
     notStarted: skills.filter(s => s.state === 'NOT_STARTED').length,
     total: skills.length,
   } : {total: skills.length};
-  return {skills, summary, stateSource: evidence ? 'events' : null};
+  return {skills, summary, stateSource: evidence ? 'events' : null, mapping: {quality: 'approximate', note: MAPPING_NOTE}};
 }
 
 /** Returns true when the request was handled. `h` carries the shared helpers from server/app.mjs. */

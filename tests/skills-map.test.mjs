@@ -14,6 +14,7 @@ import {englishSkillContent} from '../src/english-content.js';
 import {aiTopics} from '../src/ai-content.js';
 import {thinkingCases} from '../src/thinking-content.js';
 import {stories,simulations} from '../src/narratives.js';
+import {skillMap,MAPPING_NOTE} from '../server/routes/skills.mjs';
 
 const PASSWORD='Guardian-Password-123';
 
@@ -46,7 +47,6 @@ test('skills: 360 skills for the five pillars, four bands, every one with Arabic
  }
  const frameworks={ai:/AI4K12|UNESCO/,code:/Brennan|Resnick|CSTA|Bers/i,eng:/CEFR/,ent:/EntreComp/,ct:/Project Zero|Paul|Facione|Thinking/i};
  for(const p of PILLAR_DOMAINS)assert.ok(SKILLS.filter(s=>s.pillar===p).every(s=>frameworks[p].test(s.frameworkRef)),p+' frameworks: '+SKILLS.find(s=>s.pillar===p).frameworkRef);
- assert.equal(JSON.stringify(readFileSync(new URL('../shared/data/skills.json',import.meta.url),'utf8')).length>1000,true);
 });
 
 test('prerequisite graph: no cycles, no self links, only known skills, same pillar, never a later level',()=>{
@@ -57,7 +57,7 @@ test('prerequisite graph: no cycles, no self links, only known skills, same pill
   assert.ok(byId.has(r),s.id+' requires an unknown skill '+r);
   assert.notEqual(r,s.id,'self link');
   assert.equal(byId.get(r).pillar,s.pillar,'a prerequisite stays in its pillar');
-  assert.ok(byId.get(r).level<s.level,s.id+' requires a skill of the same or a later level');
+  assert.ok(byId.get(r).level<s.level,s.id+' must require a skill of an earlier level, not the same or a later one');
  }
  assert.ok(edges>300,'the graph has real edges: '+edges);
  // Kahn's algorithm: all nodes must be removable.
@@ -89,6 +89,11 @@ test('migration 10 and the seed: tables, idempotent seed, nothing deleted, rollb
   assert.equal(db.prepare('PRAGMA foreign_key_check').all().length,0);
   const s1=db.prepare("SELECT * FROM skills WHERE id='ai.L02.s1'").get();
   assert.equal(s1.bands,'["A"]');assert.equal(s1.world,'ai');assert.equal(s1.level,2);assert.equal(s1.bkt_params,null);
+  // links between seeded skills follow the file exactly: a stray link is removed, a stray skill is not
+  db.prepare("INSERT INTO skill_prerequisites(skill_id,requires_id) VALUES('ai.L03.s1','ai.L01.s1')").run();
+  seedSkills(db);
+  assert.equal(db.prepare("SELECT count(*) n FROM skill_prerequisites WHERE skill_id='ai.L03.s1' AND requires_id='ai.L01.s1'").get().n,0,'a link the file does not have is removed');
+  assert.equal(snap().includes('extra.x'),true);
   assert.equal(rollbackMigration(db,10),true);
   assert.ok(!db.prepare("SELECT name FROM sqlite_master WHERE name IN ('skills','skill_prerequisites')").get());
   assert.deepEqual(runMigrations(db),[10]);
@@ -98,7 +103,7 @@ test('migration 10 and the seed: tables, idempotent seed, nothing deleted, rollb
 test('content map: every existing content item maps to at least one existing skill (100%)',()=>{
  const map=JSON.parse(readFileSync(new URL('../server/content/skills.map.json',import.meta.url),'utf8')).items;
  const keys=liveItemKeys();
- assert.equal(keys.length,996);
+ assert.ok(keys.length>=996,'the content the map was built for is still there: '+keys.length);
  assert.equal(new Set(keys).size,keys.length,'item keys are unique');
  const unmapped=keys.filter(k=>!map[k]||!map[k].length);
  assert.deepEqual(unmapped,[],'items without a skill');
@@ -114,24 +119,37 @@ test('content map: the committed file is what the build script makes, and the co
  assert.equal(committed,JSON.stringify(buildMap(),null,1)+'\n','run node scripts/build-skill-map.mjs');
 });
 
-test('content map: a mission maps to its own pillar; an age challenge to its pillar and its age band',()=>{
+test('content map: a mission maps to its own pillar; an age challenge to the skill its template tests',()=>{
  const skill=id=>SKILLS.find(s=>s.id===id);
  for(const m of missions){
   const ids=skillsForKey('mission:'+m.id);
   assert.ok(ids.every(id=>skill(id).world===m.world),m.id+' stays in the '+m.world+' pillar: '+ids);
  }
- const bandOf=age=>age<=8?'A':age<=10?'B':age<=12?'C':'D';
+ // The generator builds every age from the same four templates, so the skill depends on (world, mode), not on the age.
  for(const a of ageChallenges){
   const ids=skillsForKey('age:'+a.id);
   assert.equal(ids.length,1);
   assert.equal(skill(ids[0]).world,a.world,a.id);
-  assert.equal(skill(ids[0]).band,bandOf(a.age),a.id+' is in the band of its age');
  }
- // the four modes of a world use four different skills in a band (no collapse to one skill)
- for(const w of Object.keys(DOMAIN_WORLD).map(d=>DOMAIN_WORLD[d]))for(const age of [7,9,11,13]){
-  const used=new Set(ageChallenges.filter(a=>a.age===age&&a.world===w).map(a=>skillsForKey('age:'+a.id)[0]));
-  assert.ok(used.size>=3,w+' age '+age+' uses '+used.size+' skills');
+ for(const w of Object.values(DOMAIN_WORLD))for(let mode=0;mode<4;mode++){
+  const used=new Set(ageChallenges.filter(a=>a.world===w&&(a.sequence-1)%4===mode).map(a=>skillsForKey('age:'+a.id)[0]));
+  assert.equal(used.size,1,w+' mode '+mode+' is one template, so one skill: '+[...used]);
  }
+ for(const w of Object.values(DOMAIN_WORLD))assert.equal(new Set(ageChallenges.filter(a=>a.world===w).map(a=>skillsForKey('age:'+a.id)[0])).size,4,w+': the four templates use four different skills');
+ // spot checks of what the templates really ask (these were wrong in a first version)
+ const at=(age,world,seq)=>skillsForKey('age:'+ageChallenges.find(a=>a.age===age&&a.world===world&&a.sequence===seq).id)[0];
+ assert.equal(at(10,'thinking',2),'ct.L04.s1','"continue the pattern" is pattern skill, at every age');
+ assert.equal(at(15,'thinking',2),'ct.L04.s1');
+ assert.equal(at(11,'coding',3),'code.L08.s1','if / otherwise is the if-else skill, not syntax');
+ assert.equal(at(8,'english',3),'eng.L02.s3','one / many / two is plurals');
+ assert.equal(at(12,'ai',3),'ai.L10.s3','a fairness question');
+ assert.equal(at(7,'creativity',3),'ent.L05.s3','improve after feedback');
+ // stories and simulations stay in a pillar that fits them
+ for(const sid of ['robot-garden'])assert.ok(skillsForKey('story:'+sid).every(id=>skill(id).pillar==='code'));
+ for(const sid of ['garden-sensor','fair-robot','paper-waste'])assert.ok(skillsForKey('simulation:'+sid).length>=2);
+ assert.deepEqual(skillsForKey('thinking:problem-1'),['ct.L12.s1']);
+ assert.ok(skillsForKey('ai:ethics:2').includes('ai.L06.s2'),'consent for an image touches privacy');
+ assert.ok(skillsForKey('english:grammar:1').includes('eng.L07.s1'),'present simple');
 });
 
 test('item keys: activity and hint keys point at mapped items',()=>{
@@ -150,11 +168,12 @@ test('image: the API image copies the skills file that the seed reads',()=>{
 });
 
 async function start(){
- const app=createApp({database:':memory:',secureCookies:false,publicOrigin:'',adminEmail:'admin@example.test',adminPassword:'Admin-Password-Long-123'});
+ const app=createApp({database:':memory:',secureCookies:false,publicOrigin:'',adminEmail:'admin@example.test',adminPassword:'Admin-Password-Long-123',moderatorEmail:'mod@example.test',moderatorPassword:'Moderator-Password-123'});
  await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+app.server.address().port;
  const call=async(path,{method='GET',body,cookie}={})=>{const res=await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(method!=='GET'?{Origin:base}:{}),...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined});let data=null;try{data=await res.json()}catch{}return {status:res.status,data,cookie:res.headers.get('set-cookie')?.split(';')[0]}};
  const admin=(await call('/api/auth/login',{method:'POST',body:{email:'admin@example.test',password:'Admin-Password-Long-123'}})).cookie;
+ const moderator=(await call('/api/auth/login',{method:'POST',body:{email:'mod@example.test',password:'Moderator-Password-123'}})).cookie;
  async function child(email,nickname='Kid One',ageYear=10){
   const reg=await call('/api/auth/register',{method:'POST',body:{email,password:PASSWORD,displayName:'Parent'}});
   const gid=(await call('/api/admin/guardians/pending',{cookie:admin})).data.guardians.find(g=>g.email===email).id;
@@ -165,7 +184,7 @@ async function start(){
   g=(await call('/api/auth/login',{method:'POST',body:{email,password:PASSWORD}})).cookie;
   return {id,cookie,guardian:g};
  }
- return {app,call,admin,child,stop:()=>new Promise(r=>app.server.close(()=>{app.db.close();r()}))};
+ return {app,call,admin,moderator,child,stop:()=>new Promise(r=>app.server.close(()=>{app.db.close();r()}))};
 }
 
 test('http: events carry the skill ids of the item',async()=>{
@@ -175,7 +194,7 @@ test('http: events carry the skill ids of the item',async()=>{
   const q=missions.find(m=>m.id==='coding-square');
   await t.call('/api/attempts',{method:'POST',cookie:k.cookie,body:{missionId:'coding-square',answers:q.questions.map(x=>x.answer)}});
   const skillsOf=where=>t.app.db.prepare('SELECT skill_ids FROM learning_events WHERE learner_id=? AND '+where).all(k.id).map(r=>JSON.parse(r.skill_ids));
-  assert.deepEqual(skillsOf("verb='completed'")[0],['code.L01.s1','code.L01.s3']);
+  assert.deepEqual(skillsOf("verb='completed'")[0],['code.L01.s1','code.L01.s3','code.L02.s2']);
   const acts=[['AGE_CHALLENGE',{id:'age-10-english-1',choice:0}],['ENGLISH_SKILL',{track:'dictation',level:1,answers:['sun','star','book']}],['AI_TOPIC',{topic:'privacy-mission',level:1,choice:0}],['CODE_CHALLENGE',{challengeId:'corner-turn',steps:['move','move','left','move','move']}],['THINKING_CASE',{caseId:'critical-2',choice:0}],['AI_TRUTH',{choices:[0,1,0]}]];
   for(const [kind,payload] of acts)assert.equal((await t.call('/api/activities',{method:'POST',cookie:k.cookie,body:{kind,payload}})).status,201,kind);
   const rows=t.app.db.prepare("SELECT source,skill_ids FROM learning_events WHERE learner_id=? AND object_type='activity'").all(k.id);
@@ -186,9 +205,28 @@ test('http: events carry the skill ids of the item',async()=>{
   assert.deepEqual(bySource.activity_code_challenge,skillsForKey('coding:corner-turn'));
   assert.deepEqual(bySource.activity_thinking_case,skillsForKey('thinking:critical-2'));
   assert.deepEqual(bySource.activity_ai_truth,['ai.L06.s1']);
+  const story=stories.find(x=>x.id==='robot-garden'),sim=simulations.find(x=>x.id==='fair-robot');
+  const more=[['STORY_PATH',{id:story.id,choices:story.scenes.map(()=>0),reflection:'I learned to plan the route.',comprehension:0}],['SIMULATION_CASE',{id:sim.id,choices:sim.scenes.map(()=>0),reflection:'I learned to ask first.'}],['CODE_LAB',{steps:['move']}],['SIMULATION',{choices:[0,0,0]}],['STORY',{choices:[0,1,0]}]];
+  for(const [kind,payload] of more)assert.equal((await t.call('/api/activities',{method:'POST',cookie:k.cookie,body:{kind,payload}})).status,201,kind);
+  const rows2=Object.fromEntries(t.app.db.prepare("SELECT source,skill_ids FROM learning_events WHERE learner_id=? AND object_type='activity'").all(k.id).map(r=>[r.source,JSON.parse(r.skill_ids)]));
+  assert.deepEqual(rows2.activity_story_path,skillsForKey('story:robot-garden'));
+  assert.deepEqual(rows2.activity_simulation_case,skillsForKey('simulation:fair-robot'));
+  assert.deepEqual(rows2.activity_code_lab,['code.L01.s3']);assert.deepEqual(rows2.activity_simulation,['ct.L12.s2']);assert.deepEqual(rows2.activity_story,['ent.L02.s2']);
+  // a learning session: start, hint, answers, complete
   const sid=(await t.call('/api/learning-sessions',{method:'POST',cookie:k.cookie,body:{mode:'PRACTICE',missionId:'ai-truth'}})).data.session.id;
   await t.call('/api/hints',{method:'POST',cookie:k.cookie,body:{source:'MISSION',sessionId:sid,step:0}});
   assert.deepEqual(skillsOf("verb='hinted'")[0],['ai.L06.s1']);
+  const m=missions.find(x=>x.id==='ai-truth');
+  for(const x of m.questions)await t.call('/api/learning-sessions/'+sid,{method:'PATCH',cookie:k.cookie,body:{choice:x.answer}});
+  assert.equal((await t.call('/api/learning-sessions/'+sid+'/complete',{method:'POST',cookie:k.cookie,body:{}})).status,201);
+  assert.ok(skillsOf("verb='answered'").length===m.questions.length&&skillsOf("verb='answered'").every(x=>x.join()==='ai.L06.s1'),'every answer is tagged');
+  assert.deepEqual(skillsOf("verb='completed' AND session_id IS NOT NULL")[0],['ai.L06.s1']);
+  // hints of age and code challenges
+  assert.equal((await t.call('/api/hints',{method:'POST',cookie:k.cookie,body:{source:'AGE_CHALLENGE',itemId:'age-10-coding-3'}})).status,201);
+  assert.equal((await t.call('/api/hints',{method:'POST',cookie:k.cookie,body:{source:'CODE_CHALLENGE',itemId:'corner-turn'}})).status,201);
+  const hinted=skillsOf("verb='hinted'");
+  assert.ok(hinted.some(x=>x.join()===skillsForKey('age:age-10-coding-3').join()),'age challenge hint');
+  assert.ok(hinted.some(x=>x.join()===skillsForKey('coding:corner-turn').join()),'code challenge hint');
  }finally{await t.stop()}
 });
 
@@ -211,8 +249,8 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   const q=missions.find(m=>m.id==='coding-square');
   await t.call('/api/attempts',{method:'POST',cookie:a.cookie,body:{missionId:'coding-square',answers:q.questions.map(x=>x.answer)}});
   const after=(await t.call('/api/skills/map',{cookie:a.cookie})).data;
-  assert.deepEqual(after.skills.filter(x=>x.state==='LEARNING').map(x=>x.id).sort(),['code.L01.s1','code.L01.s3']);
-  assert.equal(after.summary.learning,2);assert.equal(after.summary.notStarted,358);
+  assert.deepEqual(after.skills.filter(x=>x.state==='LEARNING').map(x=>x.id).sort(),['code.L01.s1','code.L01.s3','code.L02.s2']);
+  assert.equal(after.summary.learning,3);assert.equal(after.summary.notStarted,357);
   assert.ok(after.skills.every(x=>['LEARNING','NOT_STARTED'].includes(x.state)),'only the two honest states');
   assert.equal(after.skills.find(x=>x.id==='code.L01.s1').evidenceCount,1);
   // another child has no state from it
@@ -223,14 +261,40 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   // guardian: needs a learner, only a linked one
   assert.equal((await t.call('/api/skills/map',{cookie:a.guardian})).status,400);
   const own=await t.call('/api/skills/map?learnerId='+a.id,{cookie:a.guardian});
-  assert.equal(own.status,200);assert.equal(own.data.summary.learning,2);
+  assert.equal(own.status,200);assert.equal(own.data.summary.learning,3);
   assert.equal((await t.call('/api/skills/map?learnerId='+a.id,{cookie:b.guardian})).status,403,'another guardian');
   assert.equal((await t.call('/api/skills/map?learnerId=nope',{cookie:a.guardian})).status,403);
   // admin: the graph only
   const adm=await t.call('/api/skills/map',{cookie:t.admin});
   assert.equal(adm.status,200);assert.equal(adm.data.skills.length,360);assert.equal(adm.data.stateSource,null);
   assert.ok(adm.data.skills.every(x=>!('state' in x)),'no child state for an admin');
+  // a moderator is not allowed, and an admin asking for a child still gets no state
+  assert.equal((await t.call('/api/skills/map',{cookie:t.moderator})).status,403,'moderator');
+  const admWith=await t.call('/api/skills/map?learnerId='+a.id,{cookie:t.admin});
+  assert.equal(admWith.status,200);assert.ok(admWith.data.skills.every(x=>!('state' in x)),'the learnerId query does not unlock state for an admin');
+  assert.equal(admWith.data.mapping.quality,'approximate');assert.equal(admWith.data.mapping.note,MAPPING_NOTE);
+  assert.equal(after.mapping.quality,'approximate','the child view carries the caveat too');
   // writes are not allowed
   assert.notEqual((await t.call('/api/skills/map',{method:'POST',cookie:a.cookie,body:{}})).status,200);
  }finally{await t.stop()}
+});
+
+test('state: a hint alone is not learning; work on the item is; a repeated id in one event counts once',()=>{
+ const db=openDatabase(':memory:');
+ try{
+  seedSkills(db);
+  db.prepare('INSERT INTO users(id,role,email,password_hash,display_name,created_at) VALUES(?,?,?,?,?,?)').run('g1','GUARDIAN','g@example.test','h','G','2025-01-01');
+  db.prepare("INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,created_at) VALUES('k1','g1','Kid','7-9',8,'2025-01-01')").run();
+  const ins=db.prepare("INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,skill_ids,dedupe_key) VALUES(?,?,?,?,?,?,?,?)");
+  ins.run('e1','k1','2026','hinted','hint','m','["code.L01.s1"]','d1');
+  assert.equal(skillMap(db,'k1').summary.learning,0,'a hint alone');
+  ins.run('e2','k1','2026','answered','mission','m','["code.L01.s1","code.L01.s1","code.L01.s2"]','d2');
+  const map=skillMap(db,'k1');
+  assert.equal(map.summary.learning,2);
+  assert.equal(map.skills.find(x=>x.id==='code.L01.s1').evidenceCount,1,'a repeated id in one event counts once');
+  ins.run('e3','k1','2026','completed','mission','m','not json','d3');
+  ins.run('e4','k1','2026','completed','mission','m','{"a":1}','d4');
+  assert.equal(skillMap(db,'k1').summary.learning,2,'a damaged value is ignored, not a crash');
+  assert.equal(skillMap(db,null).stateSource,null);
+ }finally{db.close()}
 });

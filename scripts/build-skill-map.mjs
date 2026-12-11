@@ -1,6 +1,6 @@
 // T003 (P-03): builds server/content/skills.map.json, the map from every existing content item to skill ids.
 // The content files are never edited. Hand-made items are listed here one by one; the 900 generated age
-// challenges are mapped by (world, mode, band) because the generator builds them from four modes per world.
+// challenges are mapped by (world, mode) because the generator builds them from four templates per world.
 // Run: node scripts/build-skill-map.mjs        (writes the file)
 //      node scripts/build-skill-map.mjs --check (exits 1 when the committed file is out of date)
 import {readFileSync, writeFileSync} from 'node:fs';
@@ -15,15 +15,15 @@ import {stories, simulations} from '../src/narratives.js';
 
 const root = new URL('../', import.meta.url);
 const skillsFile = JSON.parse(readFileSync(new URL('shared/data/skills.json', root), 'utf8'));
-export const PILLAR_DOMAINS = ['ai', 'code', 'eng', 'ent', 'ct'];
+import {PILLAR_DOMAINS} from '../server/content/pillars.mjs';
 const known = new Set(skillsFile.skills.filter(s => PILLAR_DOMAINS.includes(s.domain)).map(s => s.id));
 
 // ---- hand-mapped items (each line is a decision a reviewer can read) ----
 const MISSIONS = {
-  'english-hello': ['eng.L01.s1'], 'english-story': ['eng.L11.s1'], 'coding-square': ['code.L01.s1', 'code.L01.s3'],
+  'english-hello': ['eng.L01.s1'], 'english-story': ['eng.L11.s2', 'eng.L11.s1'], 'coding-square': ['code.L01.s1', 'code.L01.s3', 'code.L02.s2'],
   'coding-debug': ['code.L03.s1', 'code.L03.s2'], 'ai-truth': ['ai.L06.s1'], 'ai-prompt': ['ai.L16.s1'],
   'creativity-story': ['ent.L02.s1', 'ent.L02.s2'], 'thinking-evidence': ['ct.L01.s3', 'ct.L05.s2'],
-  'english-colors': ['eng.L01.s3'], 'english-daily': ['eng.L07.s1', 'eng.L12.s1'], 'english-evidence': ['eng.L11.s3'],
+  'english-colors': ['eng.L01.s3'], 'english-daily': ['eng.L07.s1', 'eng.L12.s1'], 'english-evidence': ['eng.L11.s2', 'eng.L11.s3'],
   'coding-pattern': ['code.L02.s1', 'code.L02.s2'], 'coding-condition': ['code.L04.s2', 'code.L08.s1'],
   'coding-data': ['code.L09.s1', 'code.L09.s2'], 'ai-private': ['ai.L06.s2'], 'ai-bias': ['ai.L10.s1', 'ai.L10.s3'],
   'ai-evaluate': ['ai.L16.s3', 'ai.L11.s2'], 'creativity-ideas': ['ent.L02.s1'], 'creativity-prototype': ['ent.L05.s1', 'ent.L09.s1'],
@@ -33,10 +33,10 @@ const MISSIONS = {
 const CODING = {'straight-path': ['code.L01.s3'], 'corner-turn': ['code.L01.s1', 'code.L01.s3'], 'route-plan': ['code.L15.s3']};
 // English tracks: three levels each.
 const ENGLISH = {
-  vocabulary: [['eng.L02.s1'], ['eng.L08.s3'], ['eng.L16.s3']],
-  grammar: [['eng.L03.s2'], ['eng.L09.s1'], ['eng.L14.s1']],
+  vocabulary: [['eng.L02.s1'], ['eng.L02.s1', 'eng.L08.s3'], ['eng.L16.s3']],
+  grammar: [['eng.L07.s1'], ['eng.L09.s1'], ['eng.L14.s1']],
   reading: [['eng.L05.s3'], ['eng.L11.s2'], ['eng.L11.s3']],
-  listening: [['eng.L06.s1'], ['eng.L04.s3'], ['eng.L17.s1']],
+  listening: [['eng.L06.s1', 'eng.L02.s1'], ['eng.L04.s3'], ['eng.L17.s1']],
   speaking: [['eng.L01.s1'], ['eng.L10.s3'], ['eng.L14.s1']],
   pronunciation: [['eng.L05.s1'], ['eng.L05.s2'], ['eng.L17.s2']],
   writing: [['eng.L12.s2'], ['eng.L12.s1'], ['eng.L18.s2']],
@@ -47,31 +47,32 @@ const ENGLISH = {
 };
 const AI = {
   'prompt-lab': [['ai.L05.s3'], ['ai.L16.s1'], ['ai.L16.s2']],
-  'bias-detective': [['ai.L04.s3'], ['ai.L10.s1'], ['ai.L10.s3']],
+  'bias-detective': [['ai.L10.s3'], ['ai.L10.s1'], ['ai.L10.s3']],
   'privacy-mission': [['ai.L06.s2'], ['ai.L06.s2'], ['ai.L17.s2']],
-  ethics: [['ai.L06.s3'], ['ai.L12.s3'], ['ai.L17.s3']],
+  ethics: [['ai.L06.s3'], ['ai.L06.s2', 'ai.L12.s3'], ['ai.L10.s3']],
   evaluation: [['ai.L06.s1'], ['ai.L11.s3'], ['ai.L16.s3']],
-  'human-oversight': [['ai.L06.s3'], ['ai.L12.s3'], ['ai.L22.s2']],
+  'human-oversight': [['ai.L06.s3'], ['ai.L12.s3'], ['ai.L23.s1']],
 };
 const THINKING = {
   'critical-1': ['ct.L05.s2'], 'critical-2': ['ct.L12.s1'], 'critical-3': ['ct.L20.s3'],
-  'problem-1': ['ct.L11.s2'], 'problem-2': ['ct.L11.s3'], 'problem-3': ['ct.L22.s3'],
+  'problem-1': ['ct.L12.s1'], 'problem-2': ['ct.L12.s2'], 'problem-3': ['ct.L12.s3'],
   'computational-1': ['ct.L02.s2'], 'computational-2': ['code.L02.s2'], 'computational-3': ['code.L08.s1'],
 };
-const STORIES = {'box-and-star': ['ct.L06.s2', 'eng.L06.s2'], 'map-of-questions': ['eng.L11.s1', 'ct.L05.s2'], 'robot-garden': ['code.L06.s1', 'code.L03.s1']};
-const SIMULATIONS = {'paper-waste': ['ct.L12.s3', 'ent.L08.s2'], 'fair-robot': ['ai.L10.s3', 'ai.L06.s2'], 'garden-sensor': ['ct.L12.s2', 'ai.L02.s1']};
+const STORIES = {'box-and-star': ['ct.L06.s2', 'ent.L03.s1'], 'map-of-questions': ['eng.L11.s1', 'ct.L05.s2'], 'robot-garden': ['code.L03.s1', 'code.L01.s3']};
+const SIMULATIONS = {'paper-waste': ['ct.L12.s3', 'ent.L08.s2'], 'fair-robot': ['ai.L10.s3', 'ai.L06.s2'], 'garden-sensor': ['code.L04.s2', 'ct.L12.s2']};
 // Activity kinds whose payload names no item (fixed-shape legacy kinds).
 const KINDS = {CODE_LAB: ['code.L01.s3'], AI_TRUTH: ['ai.L06.s1'], SIMULATION: ['ct.L12.s2'], STORY: ['ent.L02.s2']};
 
-// ---- generated age challenges: (world, mode, band) -> skill. Mode = (sequence - 1) % 4: explore, apply, check, improve.
+// ---- generated age challenges: (world, mode) -> the one skill the question template tests. Mode = (sequence - 1) % 4.
+// The generator uses the same four templates for every age (only the numbers, the place and a one-line prefix change),
+// so the skill does not change with the child's age. These links are coarse: T004 remaps content to levels.
 const AGE_RULES = {
-  english: {A: ['eng.L02.s1', 'eng.L03.s2', 'eng.L06.s3', 'eng.L05.s3'], B: ['eng.L08.s1', 'eng.L07.s1', 'eng.L11.s3', 'eng.L11.s2'], C: ['eng.L16.s3', 'eng.L13.s1', 'eng.L16.s3', 'eng.L15.s1'], D: ['eng.L22.s1', 'eng.L22.s2', 'eng.L22.s3', 'eng.L22.s1']},
-  coding: {A: ['code.L01.s1', 'code.L02.s3', 'code.L04.s3', 'code.L03.s1'], B: ['code.L07.s3', 'code.L07.s1', 'code.L08.s1', 'code.L10.s2'], C: ['code.L13.s3', 'code.L14.s2', 'code.L13.s2', 'code.L16.s2'], D: ['code.L19.s1', 'code.L19.s2', 'code.L19.s2', 'code.L23.s2']},
-  ai: {A: ['ai.L06.s1', 'ai.L06.s2', 'ai.L06.s3', 'ai.L06.s3'], B: ['ai.L11.s3', 'ai.L07.s1', 'ai.L10.s3', 'ai.L12.s3'], C: ['ai.L15.s3', 'ai.L17.s2', 'ai.L17.s1', 'ai.L16.s3'], D: ['ai.L22.s1', 'ai.L23.s1', 'ai.L23.s2', 'ai.L22.s2']},
-  creativity: {A: ['ent.L02.s1', 'ent.L02.s2', 'ent.L05.s3', 'ent.L05.s3'], B: ['ent.L08.s3', 'ent.L08.s3', 'ent.L09.s3', 'ent.L12.s3'], C: ['ent.L18.s1', 'ent.L18.s1', 'ent.L18.s2', 'ent.L18.s3'], D: ['ent.L21.s1', 'ent.L21.s3', 'ent.L19.s3', 'ent.L22.s3']},
-  thinking: {A: ['ct.L02.s1', 'ct.L04.s1', 'ct.L05.s2', 'ct.L04.s3'], B: ['ct.L09.s1', 'ct.L11.s3', 'ct.L12.s3', 'ct.L12.s2'], C: ['ct.L13.s2', 'ct.L17.s1', 'ct.L18.s2', 'ct.L18.s1'], D: ['ct.L19.s1', 'ct.L19.s3', 'ct.L24.s1', 'ct.L22.s3']},
+  english: ['eng.L02.s1', 'eng.L04.s2', 'eng.L02.s3', 'eng.L05.s3'],       // word meaning, "I can see a ___", one/many/two, read and match a word
+  coding: ['code.L01.s1', 'code.L02.s3', 'code.L08.s1', 'code.L03.s3'],    // add steps, count a repeat, if/otherwise, edit the steps
+  ai: ['ai.L06.s1', 'ai.L06.s2', 'ai.L10.s3', 'ai.L06.s3'],               // check an AI claim, privacy, a fairness question, who decides
+  creativity: ['ent.L02.s1', 'ent.L02.s2', 'ent.L05.s3', 'ent.L09.s3'],   // opening idea, develop a step, improve after feedback, reflect for the next version
+  thinking: ['ct.L04.s2', 'ct.L04.s1', 'ct.L05.s2', 'ct.L12.s2'],         // predict a result (arithmetic stand-in until T004), continue a pattern, best evidence, first experiment
 };
-const bandOfAge = age => (age <= 8 ? 'A' : age <= 10 ? 'B' : age <= 12 ? 'C' : 'D');
 
 export function buildMap() {
   const items = {};
@@ -85,8 +86,7 @@ export function buildMap() {
   for (const s of simulations) add('simulation:' + s.id, SIMULATIONS[s.id] ?? []);
   for (const [kind, ids] of Object.entries(KINDS)) add('activity:' + kind, ids);
   for (const a of ageChallenges) {
-    const mode = (a.sequence - 1) % 4;
-    add('age:' + a.id, [AGE_RULES[a.world]?.[bandOfAge(a.age)]?.[mode]].filter(Boolean));
+    add('age:' + a.id, [AGE_RULES[a.world]?.[(a.sequence - 1) % 4]].filter(Boolean));
   }
   const bad = Object.entries(items).flatMap(([k, ids]) => (ids.length ? ids : ['(none)']).filter(id => !known.has(id)).map(id => `${k} -> ${id}`));
   if (bad.length) throw new Error('unmapped or unknown skills: ' + bad.slice(0, 10).join('; '));

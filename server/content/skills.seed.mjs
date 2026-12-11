@@ -3,13 +3,15 @@
 // into shared/data/skills.json by scripts/sync-kit-data.mjs (never retyped here). T004 adds the other
 // domains (math, life), the levels table and the coverage view.
 import {readFileSync} from 'node:fs';
+import {PILLAR_DOMAINS, DOMAIN_WORLD} from './pillars.mjs';
 
-const file = JSON.parse(readFileSync(new URL('../../shared/data/skills.json', import.meta.url), 'utf8'));
-const map = JSON.parse(readFileSync(new URL('./skills.map.json', import.meta.url), 'utf8'));
+export {PILLAR_DOMAINS, DOMAIN_WORLD};
 
-export const PILLAR_DOMAINS = Object.freeze(['ai', 'code', 'eng', 'ent', 'ct']);
-// The skill domain of the kit and the world id the app already uses for that pillar.
-export const DOMAIN_WORLD = Object.freeze({ai: 'ai', code: 'coding', eng: 'english', ent: 'creativity', ct: 'thinking'});
+function readJson(url, how) {
+  try { return JSON.parse(readFileSync(url, 'utf8')); } catch (err) { throw new Error(`${how}: ${err.message}`); }
+}
+const file = readJson(new URL('../../shared/data/skills.json', import.meta.url), 'skills file missing or broken (run node scripts/sync-kit-data.mjs)');
+const map = readJson(new URL('./skills.map.json', import.meta.url), 'skills map missing or broken (run node scripts/build-skill-map.mjs)');
 
 export const SKILLS = Object.freeze(file.skills
   .filter(s => PILLAR_DOMAINS.includes(s.domain))
@@ -49,17 +51,23 @@ export function hintItemKey(source, itemId) {
 
 /**
  * Write the skills and their prerequisites. Safe to run on every boot: the same file gives the same rows.
- * Nothing is ever deleted here (a skill that learners have evidence for must stay).
+ * A skill is never deleted here (a skill that learners have evidence for must stay). The links between
+ * seeded skills follow the file exactly: a link the file no longer has is removed, because it is derived data.
  */
 export function seedSkills(db) {
   const upsert = db.prepare(`INSERT INTO skills(id,pillar,world,name_ar,name_en,bands,level,framework_ref,bkt_params,version)
     VALUES(?,?,?,?,?,?,?,?,NULL,1)
     ON CONFLICT(id) DO UPDATE SET pillar=excluded.pillar,world=excluded.world,name_ar=excluded.name_ar,name_en=excluded.name_en,bands=excluded.bands,level=excluded.level,framework_ref=excluded.framework_ref`);
   const link = db.prepare('INSERT OR IGNORE INTO skill_prerequisites(skill_id,requires_id) VALUES(?,?)');
-  db.exec('BEGIN');
+  const existing = db.prepare('SELECT requires_id FROM skill_prerequisites WHERE skill_id=?');
+  const unlink = db.prepare('DELETE FROM skill_prerequisites WHERE skill_id=? AND requires_id=?');
+  db.exec('BEGIN IMMEDIATE');
   try {
     for (const s of SKILLS) upsert.run(s.id, s.pillar, s.world, s.nameAr, s.nameEn, JSON.stringify([s.band]), s.level, s.frameworkRef);
-    for (const s of SKILLS) for (const req of s.prerequisites) link.run(s.id, req);
+    for (const s of SKILLS) {
+      for (const req of s.prerequisites) link.run(s.id, req);
+      for (const row of existing.all(s.id)) if (!s.prerequisites.includes(row.requires_id)) unlink.run(s.id, row.requires_id);
+    }
     db.exec('COMMIT');
   } catch (err) {
     db.exec('ROLLBACK');
