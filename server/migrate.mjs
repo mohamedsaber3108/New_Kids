@@ -215,6 +215,39 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS learning_events');
     },
   },
+  {
+    version: 10,
+    name: 'skills_and_prerequisites',
+    // T003 (P-03): the skill map (blueprint 14.2). skills holds one row per skill; skill_prerequisites is the graph.
+    // The rows are written at boot by server/content/skills.seed.mjs (idempotent). `level` is added to the blueprint
+    // columns because the kit's skills carry a level (T004 reuses it). No existing table changes.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS skills(
+        id TEXT PRIMARY KEY,
+        pillar TEXT NOT NULL,
+        world TEXT NOT NULL,
+        name_ar TEXT NOT NULL,
+        name_en TEXT NOT NULL,
+        bands TEXT NOT NULL,
+        level INTEGER,
+        framework_ref TEXT,
+        bkt_params TEXT,
+        version INTEGER NOT NULL DEFAULT 1
+      );
+      CREATE TABLE IF NOT EXISTS skill_prerequisites(
+        skill_id TEXT NOT NULL REFERENCES skills(id),
+        requires_id TEXT NOT NULL REFERENCES skills(id),
+        PRIMARY KEY(skill_id, requires_id),
+        CHECK(skill_id <> requires_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_skills_world ON skills(world, level);`);
+    },
+    // Down: drops both tables. Nothing else reads them yet (events keep skill ids as plain text).
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS skill_prerequisites');
+      db.exec('DROP TABLE IF EXISTS skills');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

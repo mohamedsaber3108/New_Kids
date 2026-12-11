@@ -11,7 +11,7 @@ export const OBJECT_TYPES = Object.freeze(['mission', 'session', 'activity', 'hi
 const WORK_VERBS = new Set(['answered', 'completed']);
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/;
-const SKILL = /^[a-z0-9][a-z0-9_.-]{0,59}$/;
+const SKILL = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,59}$/;
 const BANDS = new Set(['explorer', 'maker', 'inventor', 'pioneer']);
 
 export class EventError extends Error {

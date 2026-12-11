@@ -8,6 +8,7 @@ COPY src/coding-content.js ./src/
 COPY src/thinking-content.js ./src/
 COPY src/narratives.js ./src/
 COPY src/age-challenges.js src/platform-engines.js src/grades.js src/presentation.js ./src/
+COPY shared/data/skills.json ./shared/data/skills.json
 COPY server ./server
 RUN mkdir /data && chown node:node /data
 USER node
