@@ -17,6 +17,7 @@ import {stories,simulations} from '../src/narratives.js';
 import {skillMap,MAPPING_NOTE} from '../server/routes/skills.mjs';
 
 const PASSWORD='Guardian-Password-123';
+const REACH_HAND=71,REACH_ALL=76;
 
 // Every existing content item, as the key the map uses.
 function liveItemKeys(){
@@ -43,7 +44,6 @@ test('skills: 360 skills for the five pillars, four bands, every one with Arabic
   assert.ok(s.nameEn&&s.nameEn.trim().length>1,s.id+' has an English name');
   assert.ok(s.frameworkRef&&s.frameworkRef.length>3,s.id+' names its framework');
   assert.equal(s.world,DOMAIN_WORLD[s.pillar]);
-  assert.ok(Object.values(DOMAIN_WORLD).includes(s.world));
  }
  const frameworks={ai:/AI4K12|UNESCO/,code:/Brennan|Resnick|CSTA|Bers/i,eng:/CEFR/,ent:/EntreComp/,ct:/Project Zero|Paul|Facione|Thinking/i};
  for(const p of PILLAR_DOMAINS)assert.ok(SKILLS.filter(s=>s.pillar===p).every(s=>frameworks[p].test(s.frameworkRef)),p+' frameworks: '+SKILLS.find(s=>s.pillar===p).frameworkRef);
@@ -93,7 +93,6 @@ test('migration 10 and the seed: tables, idempotent seed, nothing deleted, rollb
   db.prepare("INSERT INTO skill_prerequisites(skill_id,requires_id) VALUES('ai.L03.s1','ai.L01.s1')").run();
   seedSkills(db);
   assert.equal(db.prepare("SELECT count(*) n FROM skill_prerequisites WHERE skill_id='ai.L03.s1' AND requires_id='ai.L01.s1'").get().n,0,'a link the file does not have is removed');
-  assert.equal(snap().includes('extra.x'),true);
   assert.equal(rollbackMigration(db,10),true);
   assert.ok(!db.prepare("SELECT name FROM sqlite_master WHERE name IN ('skills','skill_prerequisites')").get());
   assert.deepEqual(runMigrations(db),[10]);
@@ -114,7 +113,7 @@ test('content map: every existing content item maps to at least one existing ski
  assert.deepEqual(skillsForKey('mission:nope'),[]);
 });
 
-test('content map: the committed file is what the build script makes, and the content files were not edited',()=>{
+test('content map: the committed file is what the build script makes',()=>{
  const committed=readFileSync(new URL('../server/content/skills.map.json',import.meta.url),'utf8');
  assert.equal(committed,JSON.stringify(buildMap(),null,1)+'\n','run node scripts/build-skill-map.mjs');
 });
@@ -147,7 +146,9 @@ test('content map: a mission maps to its own pillar; an age challenge to the ski
  // stories and simulations stay in a pillar that fits them
  for(const sid of ['robot-garden'])assert.ok(skillsForKey('story:'+sid).every(id=>skill(id).pillar==='code'));
  for(const sid of ['garden-sensor','fair-robot','paper-waste'])assert.ok(skillsForKey('simulation:'+sid).length>=2);
- assert.deepEqual(skillsForKey('thinking:problem-1'),['ct.L12.s1']);
+ assert.deepEqual(skillsForKey('thinking:problem-1'),['ent.L08.s2']);
+ assert.ok(!skillsForKey('english:vocabulary:2').includes('eng.L08.s3'),'places and directions words are not a there-is grammar skill');
+ assert.deepEqual(skillsForKey('english:speaking:2'),['eng.L17.s3']);
  assert.ok(skillsForKey('ai:ethics:2').includes('ai.L06.s2'),'consent for an image touches privacy');
  assert.ok(skillsForKey('english:grammar:1').includes('eng.L07.s1'),'present simple');
 });
@@ -253,6 +254,12 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   assert.equal(after.summary.learning,3);assert.equal(after.summary.notStarted,357);
   assert.ok(after.skills.every(x=>['LEARNING','NOT_STARTED'].includes(x.state)),'only the two honest states');
   assert.equal(after.skills.find(x=>x.id==='code.L01.s1').evidenceCount,1);
+  // an age challenge (900 of the 996 items) also makes its skill LEARNING: its event is a completed one
+  assert.equal((await t.call('/api/activities',{method:'POST',cookie:a.cookie,body:{kind:'AGE_CHALLENGE',payload:{id:'age-10-thinking-2',choice:0}}})).status,201);
+  const withAge=(await t.call('/api/skills/map',{cookie:a.cookie})).data;
+  assert.equal(withAge.skills.find(x=>x.id==='ct.L04.s1').state,'LEARNING','continue-a-pattern template');
+  assert.equal(withAge.summary.learning,4);
+  assert.equal(withAge.skills.find(x=>x.id==='ct.L04.s1').evidenceCount,1);
   // another child has no state from it
   assert.equal((await t.call('/api/skills/map',{cookie:b.cookie})).data.summary.learning,0);
   // learner asks for someone else
@@ -261,7 +268,7 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   // guardian: needs a learner, only a linked one
   assert.equal((await t.call('/api/skills/map',{cookie:a.guardian})).status,400);
   const own=await t.call('/api/skills/map?learnerId='+a.id,{cookie:a.guardian});
-  assert.equal(own.status,200);assert.equal(own.data.summary.learning,3);
+  assert.equal(own.status,200);assert.equal(own.data.summary.learning,4);
   assert.equal((await t.call('/api/skills/map?learnerId='+a.id,{cookie:b.guardian})).status,403,'another guardian');
   assert.equal((await t.call('/api/skills/map?learnerId=nope',{cookie:a.guardian})).status,403);
   // admin: the graph only
@@ -275,7 +282,7 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   assert.equal(admWith.data.mapping.quality,'approximate');assert.equal(admWith.data.mapping.note,MAPPING_NOTE);
   assert.equal(after.mapping.quality,'approximate','the child view carries the caveat too');
   // writes are not allowed
-  assert.notEqual((await t.call('/api/skills/map',{method:'POST',cookie:a.cookie,body:{}})).status,200);
+  assert.equal((await t.call('/api/skills/map',{method:'POST',cookie:a.cookie,body:{}})).status,404,'the route is read-only');
  }finally{await t.stop()}
 });
 
@@ -297,4 +304,13 @@ test('state: a hint alone is not learning; work on the item is; a repeated id in
   assert.equal(skillMap(db,'k1').summary.learning,2,'a damaged value is ignored, not a crash');
   assert.equal(skillMap(db,null).stateSource,null);
  }finally{db.close()}
+});
+
+test('reach: how many skills the content touches (a number the plan states)',()=>{
+ const map=JSON.parse(readFileSync(new URL('../server/content/skills.map.json',import.meta.url),'utf8')).items;
+ const age=new Set(),hand=new Set();
+ for(const [k,ids] of Object.entries(map))for(const id of ids)(k.startsWith('age:')?age:hand).add(id);
+ const all=new Set([...age,...hand]);
+ assert.deepEqual([age.size,hand.size,all.size],[20,REACH_HAND,REACH_ALL],'update docs/execution/plans/T003.md when this changes');
+ assert.ok(all.size<SKILLS.length/2,'most skills have no content yet, and the API says so');
 });

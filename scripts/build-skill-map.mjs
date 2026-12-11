@@ -12,15 +12,15 @@ import {englishSkillContent} from '../src/english-content.js';
 import {aiTopics} from '../src/ai-content.js';
 import {thinkingCases} from '../src/thinking-content.js';
 import {stories, simulations} from '../src/narratives.js';
+import {PILLAR_DOMAINS} from '../server/content/pillars.mjs';
 
 const root = new URL('../', import.meta.url);
 const skillsFile = JSON.parse(readFileSync(new URL('shared/data/skills.json', root), 'utf8'));
-import {PILLAR_DOMAINS} from '../server/content/pillars.mjs';
 const known = new Set(skillsFile.skills.filter(s => PILLAR_DOMAINS.includes(s.domain)).map(s => s.id));
 
 // ---- hand-mapped items (each line is a decision a reviewer can read) ----
 const MISSIONS = {
-  'english-hello': ['eng.L01.s1'], 'english-story': ['eng.L11.s2', 'eng.L11.s1'], 'coding-square': ['code.L01.s1', 'code.L01.s3', 'code.L02.s2'],
+  'english-hello': ['eng.L01.s1'], 'english-story': ['eng.L11.s2'], 'coding-square': ['code.L01.s1', 'code.L01.s3', 'code.L02.s2'],
   'coding-debug': ['code.L03.s1', 'code.L03.s2'], 'ai-truth': ['ai.L06.s1'], 'ai-prompt': ['ai.L16.s1'],
   'creativity-story': ['ent.L02.s1', 'ent.L02.s2'], 'thinking-evidence': ['ct.L01.s3', 'ct.L05.s2'],
   'english-colors': ['eng.L01.s3'], 'english-daily': ['eng.L07.s1', 'eng.L12.s1'], 'english-evidence': ['eng.L11.s2', 'eng.L11.s3'],
@@ -33,12 +33,12 @@ const MISSIONS = {
 const CODING = {'straight-path': ['code.L01.s3'], 'corner-turn': ['code.L01.s1', 'code.L01.s3'], 'route-plan': ['code.L15.s3']};
 // English tracks: three levels each.
 const ENGLISH = {
-  vocabulary: [['eng.L02.s1'], ['eng.L02.s1', 'eng.L08.s3'], ['eng.L16.s3']],
+  vocabulary: [['eng.L02.s1'], ['eng.L02.s1'], ['eng.L16.s3']],
   grammar: [['eng.L07.s1'], ['eng.L09.s1'], ['eng.L14.s1']],
   reading: [['eng.L05.s3'], ['eng.L11.s2'], ['eng.L11.s3']],
   listening: [['eng.L06.s1', 'eng.L02.s1'], ['eng.L04.s3'], ['eng.L17.s1']],
-  speaking: [['eng.L01.s1'], ['eng.L10.s3'], ['eng.L14.s1']],
-  pronunciation: [['eng.L05.s1'], ['eng.L05.s2'], ['eng.L17.s2']],
+  speaking: [['eng.L01.s1'], ['eng.L17.s3'], ['eng.L14.s1']],
+  pronunciation: [['eng.L05.s1'], ['eng.L17.s2'], ['eng.L17.s2']],
   writing: [['eng.L12.s2'], ['eng.L12.s1'], ['eng.L18.s2']],
   conversation: [['eng.L01.s1'], ['eng.L10.s1'], ['eng.L14.s2']],
   dictation: [['eng.L05.s2'], ['eng.L12.s2'], ['eng.L12.s2']],
@@ -48,14 +48,14 @@ const ENGLISH = {
 const AI = {
   'prompt-lab': [['ai.L05.s3'], ['ai.L16.s1'], ['ai.L16.s2']],
   'bias-detective': [['ai.L10.s3'], ['ai.L10.s1'], ['ai.L10.s3']],
-  'privacy-mission': [['ai.L06.s2'], ['ai.L06.s2'], ['ai.L17.s2']],
-  ethics: [['ai.L06.s3'], ['ai.L06.s2', 'ai.L12.s3'], ['ai.L10.s3']],
+  'privacy-mission': [['ai.L06.s2'], ['ai.L06.s2'], ['ai.L06.s2']],
+  ethics: [['ai.L12.s3'], ['ai.L06.s2', 'ai.L17.s3'], ['ai.L10.s3']],
   evaluation: [['ai.L06.s1'], ['ai.L11.s3'], ['ai.L16.s3']],
   'human-oversight': [['ai.L06.s3'], ['ai.L12.s3'], ['ai.L23.s1']],
 };
 const THINKING = {
-  'critical-1': ['ct.L05.s2'], 'critical-2': ['ct.L12.s1'], 'critical-3': ['ct.L20.s3'],
-  'problem-1': ['ct.L12.s1'], 'problem-2': ['ct.L12.s2'], 'problem-3': ['ct.L12.s3'],
+  'critical-1': ['ct.L05.s2'], 'critical-2': ['ct.L05.s2'], 'critical-3': ['ct.L20.s3'],
+  'problem-1': ['ent.L08.s2'], 'problem-2': ['ct.L12.s2'], 'problem-3': ['ent.L12.s2'],
   'computational-1': ['ct.L02.s2'], 'computational-2': ['code.L02.s2'], 'computational-3': ['code.L08.s1'],
 };
 const STORIES = {'box-and-star': ['ct.L06.s2', 'ent.L03.s1'], 'map-of-questions': ['eng.L11.s1', 'ct.L05.s2'], 'robot-garden': ['code.L03.s1', 'code.L01.s3']};
@@ -67,8 +67,8 @@ const KINDS = {CODE_LAB: ['code.L01.s3'], AI_TRUTH: ['ai.L06.s1'], SIMULATION: [
 // The generator uses the same four templates for every age (only the numbers, the place and a one-line prefix change),
 // so the skill does not change with the child's age. These links are coarse: T004 remaps content to levels.
 const AGE_RULES = {
-  english: ['eng.L02.s1', 'eng.L04.s2', 'eng.L02.s3', 'eng.L05.s3'],       // word meaning, "I can see a ___", one/many/two, read and match a word
-  coding: ['code.L01.s1', 'code.L02.s3', 'code.L08.s1', 'code.L03.s3'],    // add steps, count a repeat, if/otherwise, edit the steps
+  english: ['eng.L02.s1', 'eng.L04.s2', 'eng.L02.s3', 'eng.L05.s3'],       // word meaning (nearest vocabulary skill), "I can see a ___" (nearest sentence skill), one/many/two, read and match a word
+  coding: ['code.L01.s1', 'code.L02.s3', 'code.L08.s1', 'code.L02.s2'],    // add steps (arithmetic stand-in), count a repeat, if/otherwise, repeat block with a turn
   ai: ['ai.L06.s1', 'ai.L06.s2', 'ai.L10.s3', 'ai.L06.s3'],               // check an AI claim, privacy, a fairness question, who decides
   creativity: ['ent.L02.s1', 'ent.L02.s2', 'ent.L05.s3', 'ent.L09.s3'],   // opening idea, develop a step, improve after feedback, reflect for the next version
   thinking: ['ct.L04.s2', 'ct.L04.s1', 'ct.L05.s2', 'ct.L12.s2'],         // predict a result (arithmetic stand-in until T004), continue a pattern, best evidence, first experiment

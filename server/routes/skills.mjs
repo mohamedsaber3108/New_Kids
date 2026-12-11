@@ -20,7 +20,7 @@ export function skillEvidence(db, learnerId) {
 
 const bandOf = text => { try { const list = JSON.parse(text); return Array.isArray(list) ? list[0] ?? null : null; } catch { return null; } };
 
-export const MAPPING_NOTE = 'The links from content to skills are approximate. Content made for all ages shares one template per band, so a skill shown as LEARNING means the child worked on an item linked to it, not that the child learned it. Most skills have no content yet.';
+export const MAPPING_NOTE = 'The links from content to skills are approximate. Content made for all ages uses the same few question templates at every age, so a skill shown as LEARNING means the child worked on an item linked to it, not that the child learned it. evidenceCount counts answered and completed events, so a mission played in a session counts once per answer plus once for the end. Most skills have no content yet.';
 
 export function skillMap(db, learnerId) {
   const prerequisites = new Map();
