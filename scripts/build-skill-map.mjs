@@ -1,4 +1,5 @@
-// T003 (P-03): builds server/content/skills.map.json, the map from every existing content item to skill ids.
+// T003 (P-03) and T004 (P-32): builds server/content/skills.map.json, the map from every existing content item to skill ids,
+// and server/content/curriculum/legacy-map.json, the same map with the level of each item (the level of its first skill).
 // The content files are never edited. Hand-made items are listed here one by one; the 900 generated age
 // challenges are mapped by (world, mode) because the generator builds them from four templates per world.
 // Run: node scripts/build-skill-map.mjs        (writes the file)
@@ -71,7 +72,7 @@ const AGE_RULES = {
   coding: ['code.L01.s1', 'code.L02.s3', 'code.L08.s1', 'code.L02.s2'],    // add steps (arithmetic stand-in), count a repeat, if/otherwise, repeat block with a turn
   ai: ['ai.L06.s1', 'ai.L06.s2', 'ai.L10.s3', 'ai.L06.s3'],               // check an AI claim, privacy, a fairness question, who decides
   creativity: ['ent.L02.s1', 'ent.L02.s2', 'ent.L05.s3', 'ent.L09.s3'],   // opening idea, develop a step, improve after feedback, reflect for the next version
-  thinking: ['ct.L04.s2', 'ct.L04.s1', 'ct.L05.s2', 'ct.L12.s2'],         // predict a result (arithmetic stand-in until T004), continue a pattern, best evidence, first experiment
+  thinking: ['math.L02.s1', 'math.L06.s3', 'ct.L05.s2', 'ct.L12.s2'],     // add (math, since T004), number pattern (math), best evidence, first experiment
 };
 
 export function buildMap() {
@@ -94,15 +95,26 @@ export function buildMap() {
   return {version: 1, skillsVersion: skillsFile.version, note: 'Built by scripts/build-skill-map.mjs. Do not edit by hand.', items: sorted};
 }
 
+/** Skill id 'ai.L02.s1' -> level id 'ai.L02'. */
+export const levelOfSkill = id => id.split('.').slice(0, 2).join('.');
+
+export function buildLegacyMap(map = buildMap()) {
+  const items = Object.fromEntries(Object.entries(map.items).map(([k, ids]) => [k, {level: levelOfSkill(ids[0]), skills: ids}]));
+  return {version: 1, note: 'Built by scripts/build-skill-map.mjs. Do not edit by hand. level = the level of the first skill of the item.', items};
+}
+
 export const MAP_PATH = fileURLToPath(new URL('server/content/skills.map.json', root));
+export const LEGACY_PATH = fileURLToPath(new URL('server/content/curriculum/legacy-map.json', root));
 const text = () => JSON.stringify(buildMap(), null, 1) + '\n';
+const legacyText = () => JSON.stringify(buildLegacyMap(), null, 1) + '\n';
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (process.argv.includes('--check')) {
-    const same = readFileSync(MAP_PATH, 'utf8') === text();
-    console.log(same ? 'skills.map.json is up to date' : 'skills.map.json is OUT OF DATE: run node scripts/build-skill-map.mjs');
+    const same = readFileSync(MAP_PATH, 'utf8') === text() && readFileSync(LEGACY_PATH, 'utf8') === legacyText();
+    console.log(same ? 'skills.map.json and legacy-map.json are up to date' : 'the skill map files are OUT OF DATE: run node scripts/build-skill-map.mjs');
     process.exit(same ? 0 : 1);
   }
   writeFileSync(MAP_PATH, text());
-  console.log('wrote', MAP_PATH, Object.keys(buildMap().items).length, 'items');
+  writeFileSync(LEGACY_PATH, legacyText());
+  console.log('wrote', MAP_PATH, 'and', LEGACY_PATH, Object.keys(buildMap().items).length, 'items');
 }

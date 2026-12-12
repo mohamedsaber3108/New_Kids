@@ -8,3 +8,4 @@ Existing migrations live in `server/migrate.mjs` and are never edited.
 | 8 | T001 | learners.experience_band (TEXT, CHECK), learners.band_override (INTEGER -1/0/1, default 0) | down drops both columns; flag off keeps old behaviour; or restore the snapshot |
 | 9 | T002 | new table learning_events (+ index idx_le_learner_at), UNIQUE(learner_id,dedupe_key), ON DELETE CASCADE | down drops the table (events also hold facts not stored elsewhere, so the snapshot is the full rollback); existing evidence tables untouched |
 | 10 | T003 | new tables skills (+ idx_skills_world) and skill_prerequisites; rows written at boot from shared/data/skills.json | down drops both tables; nothing else reads them yet; or restore the snapshot |
+| 11 | T004 | new table levels (+ idx_levels_domain); skills.retired_at added; rows written at boot from server/content/curriculum/generated | down drops levels and skills.retired_at; skills stay; or restore the snapshot |

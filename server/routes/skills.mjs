@@ -29,7 +29,7 @@ export function skillMap(db, learnerId) {
     prerequisites.get(r.skill_id).push(r.requires_id);
   }
   const evidence = learnerId ? skillEvidence(db, learnerId) : null;
-  const skills = db.prepare('SELECT id,pillar,world,name_ar,name_en,bands,level,framework_ref FROM skills ORDER BY pillar,level,id').all().map(s => ({
+  const skills = db.prepare('SELECT id,pillar,world,name_ar,name_en,bands,level,framework_ref FROM skills WHERE retired_at IS NULL ORDER BY pillar,level,id').all().map(s => ({
     id: s.id, pillar: s.pillar, world: s.world, band: bandOf(s.bands), level: s.level,
     nameAr: s.name_ar, nameEn: s.name_en, frameworkRef: s.framework_ref, prerequisites: prerequisites.get(s.id) || [],
     ...(evidence ? {state: evidence.has(s.id) ? 'LEARNING' : 'NOT_STARTED', evidenceCount: evidence.get(s.id) || 0} : {}),
