@@ -28,6 +28,11 @@ Where deploys can run: this Kiro host (`ip-172-31-43-214`) has no Docker, no `/o
 an instance role allowed `ec2:CreateSnapshot`, and `SNAPSHOT_VOLUME_ID` set. Until then each merged task is queued here.
 
 ## Merged, not deployed
+Release 2026-12-12 (`docs/execution/RELEASE_2026-12-12.md`) deploys all rows below in one go with `deploy/release.sh`.
 | task | merged sha | flag | migrations | note |
 |---|---|---|---|---|
-| T001 | 6817a31 | EXPERIENCE_BANDS (off) | 8 | needs the production host: snapshot, deploy.sh, then admin turns the flag on after checks |
+| T001 | 6817a31 | EXPERIENCE_BANDS (off) | 8 | the owner turns the flag on only after looking at the site |
+| T002 | a0c3d6c | none | 9 | learning event table, new writes, admin summary |
+| T003 | 517e186 | none | 10 | skill map, content map, `GET /api/skills/map` |
+| T004 | 91596e9 | none | 11 | levels, legacy map, two read-only routes, staff gate fix |
+| release tools | see the release report | none | none | `deploy/release.sh`, `server/upgrade-check.mjs`, `server/verify-release.mjs` |
