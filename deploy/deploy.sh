@@ -59,7 +59,8 @@ ref="${1:-}"
 git fetch --quiet --tags origin
 target="$(git rev-parse --verify "$ref^{commit}" 2>/dev/null || git rev-parse --verify "origin/$ref^{commit}")" \
   || die "unknown ref: $ref"
-current="$(git rev-parse HEAD)"
+# RELEASE_FROM names the release that is live when the checkout was already moved to the new version (deploy/release.sh does this).
+current="${RELEASE_FROM:-$(git rev-parse HEAD)}"
 
 # Pre-deploy backup (skipped on the very first deploy, when the API is not running yet).
 if [ -n "$(docker compose ps -q usam-kids-api 2>/dev/null)" ]; then

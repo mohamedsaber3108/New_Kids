@@ -288,3 +288,7 @@ navigation 24/24 · browser 50/50 · forms 15/15 · routes 338/338 · docker 52/
 - T001 (P-01) merged as 6817a31 (PR 50): four experience bands, flag EXPERIENCE_BANDS (off). Migration 8.
   272 tests, 270 pass (before 248); verify:bands 87/87; CHECKER PASS. Evidence: docs/execution/evidence/T001.md.
   Not deployed: no deploy path from the Kiro host (see DEPLOY_LOG.md).
+- T002 (P-02) merged as a0c3d6c (PR 52): learning event store, migration 9. 286 tests. Evidence: docs/execution/evidence/T002.md.
+- T003 (P-03) merged as 517e186 (PR 53): skill map and content map, migration 10. 299 tests. Evidence: docs/execution/evidence/T003.md.
+- T004 (P-32) merged as 91596e9 (PR 54): levels, worlds registry, legacy map, coverage view, migration 11, staff gate fix. 314 tests. Step 3 partial (D-UI-2). Evidence: docs/execution/evidence/T004.md.
+- Release 2026-12-12 prepared: deploy/release.sh, server/upgrade-check.mjs, server/verify-release.mjs, tests, docs/execution/RELEASE_2026-12-12.md, docs/execution/DECISIONS_TAKEN_2026-12-12.md. Not deployed: the owner runs the block.

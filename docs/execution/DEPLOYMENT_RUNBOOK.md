@@ -129,6 +129,7 @@ curl -fsS http://127.0.0.1:8080/api/health/ready
 before restoring, so a restore can itself be undone. Rehearse on a separate instance quarterly.
 
 ## 7. Upgrades and rollback
+For a release of several tasks use `deploy/release.sh <sha>` (see `docs/execution/RELEASE_2026-12-12.md`): it takes a backup, builds, tests the migrations on a copy of the backup, snapshots, deploys, verifies with `server/verify-release.mjs`, and rolls back by itself if a step fails.
 CI (`.github/workflows/ci.yml`) runs `npm audit`, `npm run verify`, `npm run verify:ui` and
 `npm run verify:docker` on every push; deploy only commits that passed.
 ```bash
