@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createApp} from '../server/app.mjs';
 import {openDatabase} from '../server/db.mjs';
 import {migrations,rollbackMigration,runMigrations} from '../server/migrate.mjs';
-import {LEVELS,LEVEL_IDS,WORLDS,parseCsv,seedLevels} from '../server/content/curriculum/levels.mjs';
+import {LEVELS,LEVEL_IDS,WORLDS,parseCsv,seedLevels,validateLevels} from '../server/content/curriculum/levels.mjs';
 import {SKILLS,SKILL_IDS,PILLAR_DOMAINS,DOMAIN_WORLD,seedSkills} from '../server/content/skills.seed.mjs';
 import {runKitScript} from '../scripts/curriculum-build.mjs';
 import {levelsView,coverageView} from '../server/routes/curriculum.mjs';
@@ -58,6 +58,23 @@ test('csv reader: quotes, doubled quotes, commas, newlines in quotes, a byte ord
  assert.throws(()=>parseCsv('\n\n'),/empty/);
  assert.throws(()=>parseCsv('a,b\n1,"never closed\n2,3'),/never closed/);
  assert.deepEqual(parseCsv('a,b\n'),[],'a header only has no rows (the level count check stops the boot)');
+});
+
+test('boot check: a short, damaged or inconsistent level list is refused',()=>{
+ const good=[...LEVELS];
+ assert.equal(validateLevels(good).length,168);
+ const bad=(levels,message)=>assert.throws(()=>validateLevels(levels),message);
+ bad(good.slice(0,100),/expected 168 levels, found 100/);
+ bad([],/expected 168/);
+ bad([...good.slice(1),good[1]],/appears twice/);
+ bad([{...good[0],level:0},...good.slice(1)],/damaged row/);
+ bad([{...good[0],level:25},...good.slice(1)],/damaged row/);
+ bad([{...good[0],level:1.5},...good.slice(1)],/damaged row/);
+ bad([{...good[0],band:'Z'},...good.slice(1)],/damaged row/);
+ bad([{...good[0],titleEn:''},...good.slice(1)],/damaged row/);
+ bad([{...good[0],domain:'nope'},...good.slice(1)],/damaged row/);
+ bad([{...good[0],skillIds:['nope.L01.s1',...good[0].skillIds.slice(1)]},...good.slice(1)],/unknown skill/);
+ bad([{...good[0],skillIds:['ai.L02.s1',...good[0].skillIds.slice(1)]},...good.slice(1)],/another level/);
 });
 
 test('worlds: the five existing ids are kept; math, entrepreneurship and life are registered with rex, adam, zein',()=>{
@@ -186,6 +203,7 @@ test('views: levels with progress counts, and coverage numbers',()=>{
   const row=cov.rows.find(r=>r.id==='code.L01');
   assert.equal(row.target.coreMissions,12);assert.ok(row.authored.missions>=1);assert.equal(row.missionsMissing,12-row.authored.missions);
   assert.ok(row.generators.length>=1&&row.generators.every(g=>/^gen\.[a-z0-9_.*]*[a-z0-9_*]$/.test(g.id)&&g.available===false),'ids end without a dot');
+  for(const r of cov.rows)assert.ok(r.generators.length>=1&&r.generators.every(g=>/^gen\.[a-z0-9_.*]*[a-z0-9_*]$/.test(g.id)),r.id+' generator ids are clean');
   assert.ok(cov.rows.every(r=>r.authored.projects===0&&r.authored.situations===0),'projects and situations are not counted yet');
   assert.ok(/not counted/.test(cov.note));
  }finally{db.close()}

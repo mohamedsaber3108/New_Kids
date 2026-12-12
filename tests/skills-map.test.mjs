@@ -272,6 +272,7 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   // learner asks for someone else
   assert.equal((await t.call('/api/skills/map?learnerId='+b.id,{cookie:a.cookie})).status,403);
   assert.equal((await t.call('/api/skills/map?learnerId='+a.id,{cookie:a.cookie})).status,200,'asking for yourself is fine');
+  assert.equal((await t.call('/api/skills/map?learnerId='+a.id+'&learnerId='+b.id,{cookie:a.guardian})).status,400,'a repeated parameter is refused');
   // guardian: needs a learner, only a linked one
   assert.equal((await t.call('/api/skills/map',{cookie:a.guardian})).status,400);
   const own=await t.call('/api/skills/map?learnerId='+a.id,{cookie:a.guardian});

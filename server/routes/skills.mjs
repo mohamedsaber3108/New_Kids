@@ -47,7 +47,9 @@ export async function handleSkillRoutes(h) {
   const {db, s, method, p, url, res, json, fail, requireRole, linked} = h;
   if (method === 'GET' && p === '/api/skills/map') {
     if (!requireRole(res, s, ['LEARNER', 'GUARDIAN', 'ADMIN'])) return true;
-    const asked = url.searchParams.get('learnerId');
+    const askedAll = url.searchParams.getAll('learnerId');
+    if (askedAll.length > 1) return fail(res, 400, 'repeated_parameter'), true;
+    const asked = askedAll.length ? askedAll[0] : null;
     if (s.learner_id) {
       if (asked && asked !== s.learner_id) return fail(res, 403, 'learner_not_linked'), true;
       return json(res, 200, skillMap(db, s.learner_id)), true;

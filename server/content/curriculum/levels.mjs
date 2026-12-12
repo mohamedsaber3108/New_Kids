@@ -38,6 +38,22 @@ export function parseCsv(input) {
 
 const csv = parseCsv(readText(new URL('./generated/curriculum_matrix.csv', import.meta.url), 'curriculum matrix missing (run npm run curriculum:build)'));
 
+/** Stop the boot on a damaged level list: wrong count, bad ids or levels, unknown skills. Exported so a test can feed it bad data. */
+export function validateLevels(levels, {domains = PILLAR_DOMAINS, skillIds = SKILL_IDS} = {}) {
+  if (levels.length !== domains.length * 24) throw new Error(`curriculum matrix: expected ${domains.length * 24} levels, found ${levels.length}`);
+  const seen = new Set();
+  for (const l of levels) {
+    if (!domains.includes(l.domain) || !Number.isInteger(l.level) || l.level < 1 || l.level > 24 || !['A', 'B', 'C', 'D'].includes(l.band) || !l.titleEn || !l.titleAr) throw new Error('curriculum matrix: a damaged row: ' + l.id);
+    if (seen.has(l.id)) throw new Error('curriculum matrix: a level appears twice: ' + l.id);
+    seen.add(l.id);
+    for (const id of l.skillIds) {
+      if (!skillIds.has(id)) throw new Error(`curriculum matrix: level ${l.id} names an unknown skill ${id}`);
+      if (!id.startsWith(l.id + '.')) throw new Error(`curriculum matrix: level ${l.id} names a skill of another level: ${id}`);
+    }
+  }
+  return levels;
+}
+
 export const LEVELS = Object.freeze(csv.map(r => Object.freeze({
   id: `${r.domain}.L${String(r.level).padStart(2, '0')}`,
   domain: r.domain, level: Number(r.level), band: r.band, levelInBand: Number(r.level_in_band),
@@ -46,12 +62,8 @@ export const LEVELS = Object.freeze(csv.map(r => Object.freeze({
   generators: r.generators, hostCompanion: r.host_companion, world: DOMAIN_WORLD[r.domain], productionWave: Number(r.production_wave),
 })));
 export const LEVEL_IDS = new Set(LEVELS.map(l => l.id));
-// A short or damaged file must stop the boot, not retire the curriculum. These checks run when the module loads.
-if (LEVELS.length !== PILLAR_DOMAINS.length * 24 || LEVEL_IDS.size !== LEVELS.length) throw new Error(`curriculum matrix: expected ${PILLAR_DOMAINS.length * 24} levels, found ${LEVELS.length}`);
-for (const l of LEVELS) {
-  if (!PILLAR_DOMAINS.includes(l.domain) || !['A', 'B', 'C', 'D'].includes(l.band) || !l.titleEn || !l.titleAr) throw new Error('curriculum matrix: a damaged row: ' + l.id);
-  for (const id of l.skillIds) if (!SKILL_IDS.has(id)) throw new Error(`curriculum matrix: level ${l.id} names an unknown skill ${id}`);
-}
+// A short or damaged file must stop the boot, not retire the curriculum. The check runs when the module loads.
+validateLevels(LEVELS);
 
 // Worlds. The five that exist keep their ids and come from src/data.js. The three new ones are registered here
 // with names from the owner decisions (D2), their colour from the design tokens and their host companion.
@@ -66,7 +78,7 @@ const companionIds = new Set(companions.map(c => c.id));
 
 export const WORLDS = Object.freeze([
   ...appWorlds.map(w => ({id: w.id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: w.color, existing: true})),
-  ...Object.entries(NEW_WORLDS).map(([id, w]) => ({id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: tokens.color.world[w.domain], existing: false})),
+  ...Object.entries(NEW_WORLDS).map(([id, w]) => ({id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: tokens.color?.world?.[w.domain], existing: false})),
 ].map(Object.freeze));
 for (const w of WORLDS) {
   if (!companionIds.has(w.companion)) throw new Error('world ' + w.id + ' names a companion that does not exist: ' + w.companion);
