@@ -1,0 +1,120 @@
+{
+  "version": "blueprint@4.0 (2026-12-09)",
+  "rule": "Components use tokens only. Lint rejects raw hex, rgb(), px font sizes and px spacing outside this file.",
+  "color": {
+    "bg": "#FFF9F0",
+    "surface": "#FFFFFF",
+    "ink": "#1F2430",
+    "ink_muted": "#5B6275",
+    "line": "#E6E1D8",
+    "focus": "#2F6BFF",
+    "feedback": {
+      "correct": "#1E9E5A",
+      "near_miss": "#E8A317",
+      "try_again": "#5B6275",
+      "info": "#2F6BFF"
+    },
+    "world": {
+      "ai": "#7B5CFF",
+      "code": "#1BA6A6",
+      "eng": "#E85D75",
+      "ent": "#F28C28",
+      "ct": "#3D7BD9",
+      "math": "#2DAA4F",
+      "life": "#C2559E"
+    },
+    "rule_no_red_for_errors": "Wrong answers never use red; use try_again grey + encouraging copy."
+  },
+  "font": {
+    "arabic": {
+      "family": "Baloo Bhaijaan 2",
+      "fallback": [
+        "Cairo",
+        "Tajawal",
+        "system-ui"
+      ],
+      "license": "OFL-1.1"
+    },
+    "latin": {
+      "family": "Baloo 2",
+      "fallback": [
+        "Nunito",
+        "system-ui"
+      ],
+      "license": "OFL-1.1"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "license": "OFL-1.1"
+    }
+  },
+  "type_scale_rem": {
+    "A": {
+      "body": 1.375,
+      "title": 2,
+      "button": 1.375
+    },
+    "B": {
+      "body": 1.25,
+      "title": 1.75,
+      "button": 1.25
+    },
+    "C": {
+      "body": 1.125,
+      "title": 1.5,
+      "button": 1.125
+    },
+    "D": {
+      "body": 1,
+      "title": 1.375,
+      "button": 1
+    }
+  },
+  "line_height": {
+    "arabic": 1.7,
+    "latin": 1.5
+  },
+  "space_px": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64
+  ],
+  "radius_px": {
+    "sm": 8,
+    "md": 14,
+    "lg": 22,
+    "pill": 999
+  },
+  "touch_target_px": {
+    "A": 64,
+    "B": 56,
+    "C": 48,
+    "D": 44
+  },
+  "motion": {
+    "duration_ms": {
+      "instant": 80,
+      "fast": 160,
+      "base": 240,
+      "slow": 400,
+      "celebrate": 900
+    },
+    "easing": {
+      "standard": "cubic-bezier(.2,.8,.2,1)",
+      "bounce": "cubic-bezier(.34,1.56,.64,1)"
+    },
+    "reduced_motion": "all non-essential motion off; celebrations become a static badge"
+  },
+  "contrast": "WCAG 2.2 AA: 4.5:1 text, 3:1 UI",
+  "elevation": [
+    "none",
+    "0 2px 6px rgba(31,36,48,.08)",
+    "0 8px 24px rgba(31,36,48,.12)"
+  ]
+}

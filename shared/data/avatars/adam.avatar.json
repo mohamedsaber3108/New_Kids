@@ -1,0 +1,260 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "adam",
+  "names": {
+    "ar": "آدم",
+    "en": "Adam"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مرشد ريادة الأعمال",
+      "roleEn": "Entrepreneurship mentor",
+      "emoji": "A",
+      "color": "#f2c27f",
+      "tone": "inventive"
+    },
+    "character_file": "09_DATA/characters/adam.json",
+    "archetype": "mentor",
+    "role_per_band": {
+      "A": "host",
+      "B": "host",
+      "C": "host",
+      "D": "host"
+    },
+    "voice_timbre": "male-adult-warm",
+    "signature_quirk_nonverbal": "flips a coin"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "male",
+      "build": "average-athletic, confident upright stance",
+      "height_m": 1.72,
+      "fit": "m",
+      "head_to_height_ratio": "1:6.5"
+    },
+    "face": "square-oval face, friendly confident eyes, neat brows, broad smile, short neat stubble-free look (no facial hair; ages read younger)",
+    "skin_tone_id": "ST2",
+    "eye_color": "#3C2A1A",
+    "default_hair": {
+      "style": "m_side_part",
+      "color": "HC3"
+    },
+    "default_headwear": null,
+    "signature_outfit": "signature_adam: warm apricot overshirt over a white tee with long-sleeve layer, khaki chinos, brown sneakers; small notebook in breast pocket",
+    "palette": {
+      "primary": "#F2C27F",
+      "secondary": "#96784F",
+      "light": "#FBEDD9",
+      "accent": "#B9822E",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "lucky_coin",
+      "ar": "عملة",
+      "en": "Idea coin",
+      "attach_bone": "SignatureProp",
+      "description": "oversized brass coin stamped with a lightbulb (not real currency, no flag/state emblem)",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/lucky_coin.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "overshirt + coin flip + side part"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color",
+    "headwear",
+    "headwear_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "m_short_crop",
+      "m_side_part",
+      "m_curly_short",
+      "m_wavy_medium",
+      "m_buzz",
+      "m_textured_top"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*"
+  },
+  "default_customization": {
+    "characterId": "adam",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "m_side_part",
+      "hair_color": "HC3",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "none",
+      "background": "bg_world"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Adam (آدم), Entrepreneurship mentor. Fictional Egyptian boy, age impression 18 (never younger-looking than 12, never adult), build: average-athletic, confident upright stance; height 1.72 m. Face: square-oval face, friendly confident eyes, neat brows, broad smile, short neat stubble-free look (no facial hair; ages read younger). Skin tone ST2 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #3C2A1A. Signature outfit: signature_adam: warm apricot overshirt over a white tee with long-sleeve layer, khaki chinos, brown sneakers; small notebook in breast pocket. Signature item: Idea coin - oversized brass coin stamped with a lightbulb (not real currency, no flag/state emblem). Silhouette key: overshirt + coin flip + side part. Palette: primary #F2C27F, secondary #96784F, accent #B9822E. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "inventive, practical, optimistic; inventive tone",
+    "wink": {
+      "side": "Right",
+      "multiplier": 0.7,
+      "style": "confident right wink with the coin held up between two fingers"
+    },
+    "celebrate": {
+      "style": "flips the coin high, catches it, 'deal' handshake toward the screen",
+      "clip": "SIG_adam_celebrate"
+    },
+    "think": "rolls the coin across knuckles slowly, eyes narrow",
+    "encourage": "pulls the notebook, points at an idea, nods",
+    "calm": "pockets coin, open palms",
+    "surprised": "coin almost drops, catches it, laughs",
+    "signature_quirk": {
+      "style": "flips a coin",
+      "clip": "SIG_adam_quirk"
+    },
+    "idle_flavour": "flips coin and checks the notebook",
+    "emotion_bias": {
+      "happy": 1.1,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 0.9,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 1.1,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "adam_n1",
+      "ar": "المدير آدم",
+      "en": "Boss Adam"
+    },
+    {
+      "id": "adam_n2",
+      "ar": "دودي",
+      "en": "Dodi"
+    },
+    {
+      "id": "adam_n3",
+      "ar": "آدم الأفكار",
+      "en": "Idea Adam"
+    },
+    {
+      "id": "adam_n4",
+      "ar": "كابتن آدم",
+      "en": "Captain Adam"
+    },
+    {
+      "id": "adam_n5",
+      "ar": "شريكي آدم",
+      "en": "Partner Adam"
+    },
+    {
+      "id": "adam_n6",
+      "ar": "أبو فكرة",
+      "en": "Idea Maker"
+    }
+  ],
+  "roles_on_screens": [
+    "Idea Market (entrepreneurship) host",
+    "venture simulations",
+    "pricing/market mini-games"
+  ],
+  "bands_visible": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}

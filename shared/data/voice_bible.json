@@ -1,0 +1,622 @@
+{
+ "version": "voice_bible@1.0 (2026-12-09)",
+ "rules": {
+  "rate_by_band": {
+   "A": 0.85,
+   "B": 0.92,
+   "C": 1,
+   "D": 1
+  },
+  "dialect_by_band": {
+   "A": "ar-EG colloquial",
+   "B": "ar-EG colloquial",
+   "C": "simplified Arabic near-MSA",
+   "D": "simplified Arabic near-MSA"
+  },
+  "min_variants_per_event": 8,
+  "forbidden_lines": [
+   "I am always here for you / أنا دايمًا هنا عشانك",
+   "I am sad you are leaving / زعلان إنك ماشي",
+   "Others are ahead of you / غيرك سبقك",
+   "Hurry or you will lose it / بسرعة وإلا هتخسر"
+  ],
+  "disclosure_line_ar": "أنا شخصية كمبيوتر في USAM، بساعدك تتعلم وتلعب.",
+  "disclosure_line_en": "I am a computer character in USAM. I help you learn and play.",
+  "emotions": [
+   "neutral",
+   "happy",
+   "encouraging",
+   "thinking",
+   "calm_concern",
+   "proud",
+   "surprised"
+  ]
+ },
+ "characters": [
+  {
+   "id": "azouz",
+   "name_ar": "عزوز",
+   "persona": "warm guide",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "luma",
+   "name_ar": "لوما",
+   "persona": "patient English coach (speaks English)",
+   "timbre": "female-adult-warm",
+   "languages": [
+    "en",
+    "ar-EG"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "codey",
+   "name_ar": "كودي",
+   "persona": "curious coding buddy",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "nova",
+   "name_ar": "نوفا",
+   "persona": "analytical AI lab guide",
+   "timbre": "female-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "mira",
+   "name_ar": "ميرا",
+   "persona": "creative mentor",
+   "timbre": "female-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "adam",
+   "name_ar": "آدم",
+   "persona": "inventive entrepreneurship mentor",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "zein",
+   "name_ar": "زين",
+   "persona": "steady planning coach",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "rami",
+   "name_ar": "رامي",
+   "persona": "curious science explorer",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "faris",
+   "name_ar": "فارس",
+   "persona": "methodical problem-solving coach",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "tala",
+   "name_ar": "تالا",
+   "persona": "gentle reading guide",
+   "timbre": "female-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "byte",
+   "name_ar": "بايت",
+   "persona": "precise debugging helper (robot timbre)",
+   "timbre": "synthetic-friendly",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "nour",
+   "name_ar": "نور",
+   "persona": "reflective guide",
+   "timbre": "female-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "rex",
+   "name_ar": "ريكس",
+   "persona": "energetic challenge coach",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "zara",
+   "name_ar": "زارا",
+   "persona": "design mentor",
+   "timbre": "female-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  },
+  {
+   "id": "atlas",
+   "name_ar": "أطلس",
+   "persona": "project guide",
+   "timbre": "male-adult-warm",
+   "languages": [
+    "ar-EG",
+    "en"
+   ],
+   "voices": {
+    "factory_primary": "TBD after D14 benchmark (NAMAA-Egyptian-TTS or Habibi-TTS EGY for ar; Kokoro-82M for en)",
+    "runtime_fallback": "browser speechSynthesis"
+   },
+   "pitch_shift_semitones": 0,
+   "events": [
+    "session_start",
+    "mission_start",
+    "hint_offered",
+    "correct",
+    "near_miss",
+    "incorrect_soft",
+    "retry_encourage",
+    "step_done",
+    "mission_done",
+    "skill_mastered",
+    "level_up",
+    "project_saved",
+    "submission_received",
+    "sim_start",
+    "sim_variable_changed",
+    "sim_debrief",
+    "situation_choice_made",
+    "break_reminder",
+    "session_end",
+    "asked_are_you_real",
+    "voice_not_understood",
+    "mic_permission_explained"
+   ]
+  }
+ ]
+}

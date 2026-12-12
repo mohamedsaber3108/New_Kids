@@ -1,0 +1,128 @@
+{
+ "version": "sfx_event_map@1.0 (2026-12-09)",
+ "levels_lufs": {
+  "speech": -18,
+  "sfx": -24,
+  "music": -26,
+  "true_peak_dbtp": -1,
+  "duck_music_under_speech_db": 7
+ },
+ "forbidden": [
+  "variable-ratio jackpot sounds",
+  "loss/fail buzzers",
+  "laughing at the child",
+  "sudden loud stingers",
+  "countdown ticking pressure"
+ ],
+ "sources_allowed": [
+  "Kenney CC0",
+  "Freesound CC0 only",
+  "ZzFX procedural (MIT)",
+  "own studio recordings",
+  "Stable Audio 3 Small (community licence, revenue < 1M USD/yr; re-check)"
+ ],
+ "events": [
+  {
+   "event": "correct",
+   "sound": "rising short chime + companion line",
+   "max_ms": 800,
+   "min_variants": 6
+  },
+  {
+   "event": "near_miss",
+   "sound": "warm \"almost\" two-note",
+   "max_ms": 700,
+   "min_variants": 4,
+   "note": "never a fail sound"
+  },
+  {
+   "event": "incorrect",
+   "sound": "soft neutral tick or silence",
+   "max_ms": 400,
+   "min_variants": 3,
+   "note": "no alarm, no laughter"
+  },
+  {
+   "event": "puzzle_piece_snap",
+   "sound": "physical snap",
+   "max_ms": 250,
+   "min_variants": 5,
+   "note": "explains the event"
+  },
+  {
+   "event": "code_run_ok",
+   "sound": "machine start + success",
+   "max_ms": 900,
+   "min_variants": 4
+  },
+  {
+   "event": "code_run_error",
+   "sound": "gentle \"hmm\" + highlight",
+   "max_ms": 600,
+   "min_variants": 3,
+   "note": "debug invitation, not failure"
+  },
+  {
+   "event": "step_done",
+   "sound": "small pop",
+   "max_ms": 400,
+   "min_variants": 5
+  },
+  {
+   "event": "mission_done",
+   "sound": "companion celebration + short melody",
+   "max_ms": 2500,
+   "min_variants": 6
+  },
+  {
+   "event": "skill_mastered",
+   "sound": "distinct motif",
+   "max_ms": 4000,
+   "min_variants": 3,
+   "note": "rare by design"
+  },
+  {
+   "event": "level_up",
+   "sound": "band motif",
+   "max_ms": 4000,
+   "min_variants": 4
+  },
+  {
+   "event": "submission_received",
+   "sound": "delivered whoosh",
+   "max_ms": 700,
+   "min_variants": 3
+  },
+  {
+   "event": "sim_ambience",
+   "sound": "loops bound to sim variables",
+   "max_ms": 0,
+   "min_variants": 1,
+   "note": "representational only"
+  },
+  {
+   "event": "hint_open",
+   "sound": "page turn",
+   "max_ms": 400,
+   "min_variants": 3
+  },
+  {
+   "event": "break_reminder",
+   "sound": "calm bell",
+   "max_ms": 1500,
+   "min_variants": 2
+  },
+  {
+   "event": "mic_listening_start",
+   "sound": "soft rising blip + visible indicator",
+   "max_ms": 300,
+   "min_variants": 1
+  },
+  {
+   "event": "mic_listening_stop",
+   "sound": "soft falling blip",
+   "max_ms": 300,
+   "min_variants": 1
+  }
+ ]
+}

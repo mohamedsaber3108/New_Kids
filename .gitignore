@@ -5,6 +5,9 @@ dist/
 
 # Local runtime data (never commit databases or secrets)
 data/
+# Kit data copied by scripts/sync-kit-data.mjs is source, not runtime data (kiro_checker hash-checks it).
+!shared/data/
+!factory/data/
 *.db
 *.db-wal
 *.db-shm

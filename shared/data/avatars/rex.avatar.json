@@ -1,0 +1,259 @@
+{
+  "version": "avatar@1.0 (2026-12-09)",
+  "id": "rex",
+  "names": {
+    "ar": "ريكس",
+    "en": "Rex"
+  },
+  "is_human": true,
+  "source": {
+    "app_data_js": {
+      "roleAr": "مرشد التحديات",
+      "roleEn": "Challenge coach",
+      "emoji": "🏁",
+      "color": "#e6a56f",
+      "tone": "energetic"
+    },
+    "character_file": "09_DATA/characters/rex.json",
+    "archetype": "coach",
+    "role_per_band": {
+      "A": "none",
+      "B": "host",
+      "C": "host",
+      "D": "host"
+    },
+    "voice_timbre": "male-adult-warm",
+    "signature_quirk_nonverbal": "stretches like an athlete"
+  },
+  "look": {
+    "age_impression": "6-15 (child chooses with the age_look slider; default by band A 8, B 10, C 12, D 14)",
+    "age_band": "child_6_15",
+    "body": {
+      "presentation": "male",
+      "build": "athletic, bouncy energetic stance",
+      "height_m": 1.68,
+      "fit": "m",
+      "head_to_height_ratio": "1:6"
+    },
+    "face": "square face, bright energetic eyes, bold brows, big grin, slight sporty squint",
+    "skin_tone_id": "ST6",
+    "eye_color": "#33200F",
+    "default_hair": {
+      "style": "m_short_crop",
+      "color": "HC2"
+    },
+    "default_headwear": null,
+    "signature_outfit": "signature_rex: orange-and-cream track jacket, dark track trousers with side stripes, running shoes; sweatband on right wrist",
+    "palette": {
+      "primary": "#E6A56F",
+      "secondary": "#8F6645",
+      "light": "#F8E4D4",
+      "accent": "#C9703A",
+      "neutral": "#EFE6D6",
+      "source": "primary = src/data.js companions[].color; secondary = RGB x0.62; light = 70% toward white; accent = signature item"
+    },
+    "signature_item": {
+      "id": "checkered_flag",
+      "ar": "علم السباق",
+      "en": "Checkered flag",
+      "attach_bone": "SignatureProp",
+      "description": "small checkered pennant (no countdown, no stopwatch: constitution P05)",
+      "always_visible": true,
+      "asset": "/assets/avatars/modules/signature/checkered_flag.<lod>.<hash>.glb"
+    },
+    "silhouette_key": "track jacket + pennant + sweatband"
+  },
+  "locked": [
+    "id",
+    "names",
+    "archetype",
+    "role_per_band",
+    "voice",
+    "personality",
+    "safety",
+    "look.age_impression",
+    "look.body",
+    "look.face",
+    "look.skin_tone_id",
+    "look.eye_color",
+    "look.palette",
+    "look.signature_item",
+    "look.silhouette_key",
+    "rig",
+    "reaction"
+  ],
+  "locked_slots": [
+    "shell_palette",
+    "screen_face_color",
+    "headwear",
+    "headwear_color"
+  ],
+  "customizable_slots": {
+    "age_look": [
+      6,
+      15
+    ],
+    "hair_style": [
+      "m_short_crop",
+      "m_side_part",
+      "m_curly_short",
+      "m_wavy_medium",
+      "m_buzz",
+      "m_textured_top"
+    ],
+    "hair_color": [
+      "HC1",
+      "HC2",
+      "HC3",
+      "HC4",
+      "HC5",
+      "HC6"
+    ],
+    "outfit_set": [
+      "signature",
+      "casual_tee_jeans",
+      "hoodie_joggers",
+      "smart_shirt_cardigan",
+      "tracksuit",
+      "galabeya_festive",
+      "explorer_vest",
+      "lab_coat"
+    ],
+    "outfit_palette": [
+      "signature",
+      "soft",
+      "bright",
+      "earth",
+      "night"
+    ],
+    "accessory_face": [
+      "none",
+      "glasses_round",
+      "glasses_square"
+    ],
+    "accessory_head": [
+      "none",
+      "headphones",
+      "cap_peak"
+    ],
+    "accessory_ear": [
+      "none",
+      "hearing_aid"
+    ],
+    "accessory_body": [
+      "none",
+      "backpack",
+      "crossbody_bag",
+      "wristbands",
+      "scarf_winter"
+    ],
+    "background": "*",
+    "nickname": "*"
+  },
+  "default_customization": {
+    "characterId": "rex",
+    "schemaVersion": 1,
+    "slots": {
+      "age_look": "band_default",
+      "hair_style": "m_short_crop",
+      "hair_color": "HC2",
+      "outfit_set": "signature",
+      "outfit_palette": "signature",
+      "accessory_face": "none",
+      "accessory_head": "none",
+      "accessory_ear": "none",
+      "accessory_body": "wristbands",
+      "background": "bg_world"
+    },
+    "nickname": null,
+    "parent_locks": {}
+  },
+  "art_direction_prompt": "Original stylized-realistic 3D character for a children's learning app (Egypt). Name: Rex (ريكس), Challenge coach. Fictional Egyptian boy, age impression 16 (never younger-looking than 12, never adult), build: athletic, bouncy energetic stance; height 1.68 m. Face: square face, bright energetic eyes, bold brows, big grin, slight sporty squint. Skin tone ST6 from avatar_tokens.skin_tones (warm, even, no lightening). Eye colour #33200F. Signature outfit: signature_rex: orange-and-cream track jacket, dark track trousers with side stripes, running shoes; sweatband on right wrist. Signature item: Checkered flag - small checkered pennant (no countdown, no stopwatch: constitution P05). Silhouette key: track jacket + pennant + sweatband. Palette: primary #E6A56F, secondary #8F6645, accent #C9703A. Style: Pixar/Disney-like proportions (head 1:5.5-1:6.5 of height, eyes 1.15-1.3x human size), soft rounded forms, realistic but simplified PBR materials (no pores, no photo textures, painted skin with warm subsurface tint baked into albedo, sculpted hair mesh with cards only at the hairline). MUST NOT resemble any real person, child, celebrity or existing franchise character; no photo reference of a real child's face; no logos, brands, flags, religious or political symbols; modest clothing (shoulders/upper arms covered, ankle-length trousers or skirts, no tight fit). Neutral-kind resting face (slight smile). Deliver per 09_DATA/avatars/asset_pipeline.md: Mixamo-named skeleton, ARKit 52 + Oculus 15 shape keys on the face meshes, LOD0/LOD1/LOD2. Age: build the base at 10 and the 6 and 15 morph targets (D37). Bright, attractive palette.",
+  "reaction": {
+    "personality_summary": "energetic, sporty, fair; energetic tone",
+    "wink": {
+      "side": "Left",
+      "multiplier": 0.9,
+      "style": "sporty left wink with a pennant point"
+    },
+    "celebrate": {
+      "style": "waves the pennant, high-knee jog in place, personal-best pose (never compares to others)",
+      "clip": "SIG_rex_celebrate"
+    },
+    "think": "stretches arms, rolls neck, eyes on the challenge",
+    "encourage": "coach crouch, clap once, 'you got this' nod",
+    "calm": "hands on hips, slow breath, steady nod",
+    "surprised": "hops back, wide grin",
+    "signature_quirk": {
+      "style": "stretches like an athlete",
+      "clip": "SIG_rex_quirk"
+    },
+    "idle_flavour": "light stretching, bounces on toes",
+    "emotion_bias": {
+      "happy": 1.1,
+      "proud": 1,
+      "encouraging": 1,
+      "thinking": 1,
+      "calm": 0.9,
+      "calm_concern": 1,
+      "helpful": 1,
+      "surprised": 1.1,
+      "neutral": 1
+    },
+    "never": [
+      "sad",
+      "guilty",
+      "lonely",
+      "jealous",
+      "sarcastic",
+      "scary"
+    ]
+  },
+  "nickname_suggestions": [
+    {
+      "id": "rex_n1",
+      "ar": "كوتش ريكس",
+      "en": "Coach Rex"
+    },
+    {
+      "id": "rex_n2",
+      "ar": "ريكسو",
+      "en": "Rexo"
+    },
+    {
+      "id": "rex_n3",
+      "ar": "البطل ريكس",
+      "en": "Champ Rex"
+    },
+    {
+      "id": "rex_n4",
+      "ar": "ريكس السريع",
+      "en": "Speedy Rex"
+    },
+    {
+      "id": "rex_n5",
+      "ar": "كابتن ريكس",
+      "en": "Captain Rex"
+    },
+    {
+      "id": "rex_n6",
+      "ar": "ريكس التحدي",
+      "en": "Challenge Rex"
+    }
+  ],
+  "roles_on_screens": [
+    "optional challenges host (bands B-D)",
+    "Number Island math practice",
+    "personal-best moments (own progress only)"
+  ],
+  "bands_visible": [
+    "B",
+    "C",
+    "D"
+  ],
+  "safety": {
+    "disclosure": "voice_bible.disclosure_line_ar / _en on first meeting, on asked_are_you_real, and as a caption tag 'شخصية كمبيوتر' on the companion card",
+    "likeness": "original design; artist signs no-real-likeness statement in assets/avatars/LICENSES.json",
+    "realism_ceiling": "avatar_design_system.md §3"
+  }
+}
