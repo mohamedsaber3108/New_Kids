@@ -1,12 +1,15 @@
 // deploy/release.sh, run against stub docker, aws and curl commands in a throwaway git repository.
 // It proves the order of the steps and what happens when a step fails, without needing Docker or AWS.
-import {test} from 'node:test';
+import {test as baseTest} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,copyFileSync,chmodSync,existsSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync,spawnSync} from 'node:child_process';
 
+// The web image (node:alpine) has no git or bash, so these script tests are skipped there; CI verify runs them.
+const haveTools=['git','bash','flock'].every(c=>spawnSync('sh',['-c','command -v '+c]).status===0);
+const test=(name,fn)=>baseTest(name,{skip:!haveTools&&'needs git, bash and flock'},fn);
 const root=new URL('../',import.meta.url).pathname;
 const sh=(cwd,...args)=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
 
