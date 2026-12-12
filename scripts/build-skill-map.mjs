@@ -98,9 +98,19 @@ export function buildMap() {
 /** Skill id 'ai.L02.s1' -> level id 'ai.L02'. */
 export const levelOfSkill = id => id.split('.').slice(0, 2).join('.');
 
+/**
+ * The level of an item: the domain of its first skill, and the lowest level among the item's skills of that domain.
+ * The order of the other skills does not matter, and an item never moves to another domain.
+ */
+export function levelOfItem(ids) {
+  const domain = ids[0].split('.')[0];
+  const levels = ids.filter(id => id.split('.')[0] === domain).map(id => Number(id.split('.')[1].slice(1)));
+  return `${domain}.L${String(Math.min(...levels)).padStart(2, '0')}`;
+}
+
 export function buildLegacyMap(map = buildMap()) {
-  const items = Object.fromEntries(Object.entries(map.items).map(([k, ids]) => [k, {level: levelOfSkill(ids[0]), skills: ids}]));
-  return {version: 1, note: 'Built by scripts/build-skill-map.mjs. Do not edit by hand. level = the level of the first skill of the item.', items};
+  const items = Object.fromEntries(Object.entries(map.items).map(([k, ids]) => [k, {level: levelOfItem(ids), skills: ids}]));
+  return {version: 1, note: 'Built by scripts/build-skill-map.mjs. Do not edit by hand. level = the lowest level among the item skills of the domain of its first skill.', items};
 }
 
 export const MAP_PATH = fileURLToPath(new URL('server/content/skills.map.json', root));

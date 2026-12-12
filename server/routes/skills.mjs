@@ -24,7 +24,7 @@ export const MAPPING_NOTE = 'The links from content to skills are approximate. C
 
 export function skillMap(db, learnerId) {
   const prerequisites = new Map();
-  for (const r of db.prepare('SELECT skill_id,requires_id FROM skill_prerequisites ORDER BY skill_id,requires_id').all()) {
+  for (const r of db.prepare('SELECT skill_id,requires_id FROM skill_prerequisites WHERE skill_id IN (SELECT id FROM skills WHERE retired_at IS NULL) AND requires_id IN (SELECT id FROM skills WHERE retired_at IS NULL) ORDER BY skill_id,requires_id').all()) {
     if (!prerequisites.has(r.skill_id)) prerequisites.set(r.skill_id, []);
     prerequisites.get(r.skill_id).push(r.requires_id);
   }

@@ -4,6 +4,7 @@
 import {readFileSync} from 'node:fs';
 import {PILLAR_DOMAINS, DOMAIN_WORLD} from '../pillars.mjs';
 import {worlds as appWorlds, companions} from '../../../src/data.js';
+import {SKILL_IDS} from '../skills.seed.mjs';
 
 function readText(url, how) {
   try { return readFileSync(url, 'utf8'); } catch (err) { throw new Error(`${how}: ${err.message}`); }
@@ -25,9 +26,14 @@ export function parseCsv(input) {
     else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
     else if (c !== '\r') field += c;
   }
+  if (quoted) throw new Error('csv: a quoted field is never closed');
   if (field !== '' || row.length) { row.push(field); rows.push(row); }
-  const [head, ...body] = rows;
-  return body.filter(r => r.length === head.length).map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+  const [head, ...body] = rows.filter(r => !(r.length === 1 && r[0] === ''));
+  if (!head) throw new Error('csv: the file is empty');
+  return body.map((r, i) => {
+    if (r.length !== head.length) throw new Error(`csv: row ${i + 2} has ${r.length} fields, expected ${head.length}`);
+    return Object.fromEntries(head.map((h, j) => [h, r[j]]));
+  });
 }
 
 const csv = parseCsv(readText(new URL('./generated/curriculum_matrix.csv', import.meta.url), 'curriculum matrix missing (run npm run curriculum:build)'));
@@ -40,10 +46,17 @@ export const LEVELS = Object.freeze(csv.map(r => Object.freeze({
   generators: r.generators, hostCompanion: r.host_companion, world: DOMAIN_WORLD[r.domain], productionWave: Number(r.production_wave),
 })));
 export const LEVEL_IDS = new Set(LEVELS.map(l => l.id));
+// A short or damaged file must stop the boot, not retire the curriculum. These checks run when the module loads.
+if (LEVELS.length !== PILLAR_DOMAINS.length * 24 || LEVEL_IDS.size !== LEVELS.length) throw new Error(`curriculum matrix: expected ${PILLAR_DOMAINS.length * 24} levels, found ${LEVELS.length}`);
+for (const l of LEVELS) {
+  if (!PILLAR_DOMAINS.includes(l.domain) || !['A', 'B', 'C', 'D'].includes(l.band) || !l.titleEn || !l.titleAr) throw new Error('curriculum matrix: a damaged row: ' + l.id);
+  for (const id of l.skillIds) if (!SKILL_IDS.has(id)) throw new Error(`curriculum matrix: level ${l.id} names an unknown skill ${id}`);
+}
 
 // Worlds. The five that exist keep their ids and come from src/data.js. The three new ones are registered here
 // with names from the owner decisions (D2), their colour from the design tokens and their host companion.
-const tokens = JSON.parse(readText(new URL('../../../shared/data/design_tokens.json', import.meta.url), 'design tokens missing (run node scripts/sync-kit-data.mjs)'));
+let tokens;
+try { tokens = JSON.parse(readText(new URL('../../../shared/data/design_tokens.json', import.meta.url), 'design tokens missing (run node scripts/sync-kit-data.mjs)')); } catch (err) { throw new Error('design tokens broken: ' + err.message); }
 const NEW_WORLDS = {
   entrepreneurship: {domain: 'ent', ar: 'سوق الأفكار', en: 'Idea Market', subjectAr: 'ريادة الأعمال والمال', subjectEn: 'Entrepreneurship and money', companion: 'adam'},
   math: {domain: 'math', ar: 'جزيرة الأرقام', en: 'Number Island', subjectAr: 'الرياضيات', subjectEn: 'Mathematics', companion: 'rex'},
@@ -52,10 +65,13 @@ const NEW_WORLDS = {
 const companionIds = new Set(companions.map(c => c.id));
 
 export const WORLDS = Object.freeze([
-  ...appWorlds.map(w => ({id: w.id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, existing: true})),
+  ...appWorlds.map(w => ({id: w.id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: w.color, existing: true})),
   ...Object.entries(NEW_WORLDS).map(([id, w]) => ({id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: tokens.color.world[w.domain], existing: false})),
 ].map(Object.freeze));
-for (const w of WORLDS) if (!companionIds.has(w.companion)) throw new Error('world ' + w.id + ' names a companion that does not exist: ' + w.companion);
+for (const w of WORLDS) {
+  if (!companionIds.has(w.companion)) throw new Error('world ' + w.id + ' names a companion that does not exist: ' + w.companion);
+  if (!w.color) throw new Error('world ' + w.id + ' has no colour (check the design tokens)');
+}
 for (const d of PILLAR_DOMAINS) if (!WORLDS.some(w => w.id === DOMAIN_WORLD[d])) throw new Error('domain ' + d + ' has no world');
 
 /**
@@ -67,13 +83,14 @@ export function seedLevels(db) {
     VALUES(?,?,?,?,?,?,?,?,?,?,?,1,NULL)
     ON CONFLICT(id) DO UPDATE SET domain=excluded.domain,level=excluded.level,band=excluded.band,title_ar=excluded.title_ar,title_en=excluded.title_en,
       core_missions=excluded.core_missions,projects=excluded.projects,situations=excluded.situations,simulations=excluded.simulations,world_id=excluded.world_id,retired_at=NULL`);
+  const retire = db.prepare('UPDATE levels SET retired_at=? WHERE id=?');
   db.exec('BEGIN IMMEDIATE');
   try {
     for (const l of LEVELS) upsert.run(l.id, l.domain, l.level, l.band, l.titleAr, l.titleEn, l.coreMissions, l.projects, l.situations, l.simulations, l.world);
     const known = new Set(LEVEL_IDS);
     const now = new Date().toISOString();
     for (const row of db.prepare('SELECT id FROM levels WHERE retired_at IS NULL').all()) {
-      if (!known.has(row.id)) db.prepare('UPDATE levels SET retired_at=? WHERE id=?').run(now, row.id);
+      if (!known.has(row.id)) retire.run(now, row.id);
     }
     db.exec('COMMIT');
   } catch (err) {

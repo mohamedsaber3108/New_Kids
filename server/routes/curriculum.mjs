@@ -7,24 +7,27 @@ import {PILLAR_DOMAINS} from '../content/pillars.mjs';
 import {LEVELS, WORLDS} from '../content/curriculum/levels.mjs';
 import {skillEvidence} from './skills.mjs';
 
-const legacy = JSON.parse(readFileSync(new URL('../content/curriculum/legacy-map.json', import.meta.url), 'utf8')).items;
+let legacy;
+try { legacy = JSON.parse(readFileSync(new URL('../content/curriculum/legacy-map.json', import.meta.url), 'utf8')).items; } catch (err) { throw new Error('legacy map missing or broken (run node scripts/build-skill-map.mjs): ' + err.message); }
 
-// What each kind of existing content counts as. Age challenges come from templates, not from authors, so they are
-// counted apart and never added to the authored missions.
+// What each kind of existing content counts as. Age challenges come from templates, not from authors, and the four
+// fixed activity kinds are not lessons, so both are counted apart and never added to the authored missions.
+// `missions` here means hand-written lesson-sized items: missions, coding challenges, English and AI lessons, thinking cases, stories.
 const KIND_OF = key => {
   const kind = key.split(':')[0];
   if (kind === 'simulation') return 'simulations';
   if (kind === 'age') return 'ageChallenges';
-  return 'missions'; // mission, coding, english, ai, thinking, story, activity
+  if (kind === 'activity') return 'activities';
+  return 'missions';
 };
 
 const ITEMS_BY_LEVEL = new Map();
 for (const [key, item] of Object.entries(legacy)) {
-  if (!ITEMS_BY_LEVEL.has(item.level)) ITEMS_BY_LEVEL.set(item.level, {missions: 0, simulations: 0, ageChallenges: 0});
+  if (!ITEMS_BY_LEVEL.has(item.level)) ITEMS_BY_LEVEL.set(item.level, {missions: 0, simulations: 0, ageChallenges: 0, activities: 0});
   ITEMS_BY_LEVEL.get(item.level)[KIND_OF(key)] += 1;
 }
 
-const generatorIds = text => [...new Set(text.match(/gen\.[a-z0-9_.*]+/g) || [])];
+const generatorIds = text => [...new Set((text.match(/gen\.[a-z0-9_.*]+/g) || []).map(id => id.replace(/\.+$/, '')))];
 
 function progressOf(db, learnerId) {
   if (!learnerId) return null;
@@ -47,11 +50,12 @@ export function levelsView(db, {domain = null, learnerId = null} = {}) {
 
 export function coverageView() {
   const rows = LEVELS.map(l => {
-    const have = ITEMS_BY_LEVEL.get(l.id) || {missions: 0, simulations: 0, ageChallenges: 0};
+    const have = ITEMS_BY_LEVEL.get(l.id) || {missions: 0, simulations: 0, ageChallenges: 0, activities: 0};
     return {
       id: l.id, domain: l.domain, level: l.level, band: l.band, titleEn: l.titleEn, world: l.world, wave: l.productionWave,
       target: {coreMissions: l.coreMissions, projects: l.projects, situations: l.situations, simulations: l.simulations},
       authored: {missions: have.missions, projects: 0, situations: 0, simulations: have.simulations},
+      fixedActivities: have.activities,
       ageChallenges: have.ageChallenges,
       missionsMissing: Math.max(0, l.coreMissions - have.missions),
       generators: generatorIds(l.generators).map(id => ({id, available: false})),
@@ -64,10 +68,10 @@ export function coverageView() {
       levels: rows.length,
       targetCoreMissions: sum(r => r.target.coreMissions), authoredMissions: sum(r => r.authored.missions),
       targetSimulations: sum(r => r.target.simulations), authoredSimulations: sum(r => r.authored.simulations),
-      ageChallenges: sum(r => r.ageChallenges),
+      ageChallenges: sum(r => r.ageChallenges), fixedActivities: sum(r => r.fixedActivities),
       levelsWithNoAuthoredMission: rows.filter(r => r.authored.missions === 0).length,
     },
-    note: 'Authored counts are the existing hand-written content mapped to levels (see docs/execution/plans/T004.md). Projects and situations are not counted yet. Age challenges are template generated and are listed apart. No generator exists yet, so every generator shows available: false.',
+    note: 'Authored counts are the existing hand-written content mapped to levels (see docs/execution/plans/T004.md). Projects and situations are not counted yet. Age challenges are template generated and the four fixed activity kinds are not lessons, so both are listed apart. No generator exists yet (shortcut: there is no generator registry), so every generator shows available: false.',
   };
 }
 
@@ -76,9 +80,11 @@ export async function handleCurriculumRoutes(h) {
   const {db, s, method, p, url, res, json, fail, requireRole, linked} = h;
   if (method === 'GET' && p === '/api/curriculum/levels') {
     if (!requireRole(res, s, ['LEARNER', 'GUARDIAN', 'ADMIN'])) return true;
-    const domain = url.searchParams.get('domain');
+    const domains = url.searchParams.getAll('domain'), askedAll = url.searchParams.getAll('learnerId');
+    if (domains.length > 1 || askedAll.length > 1) return fail(res, 400, 'repeated_parameter'), true;
+    const domain = domains.length ? domains[0] : null;
     if (domain !== null && !PILLAR_DOMAINS.includes(domain)) return fail(res, 400, 'invalid_domain'), true;
-    const asked = url.searchParams.get('learnerId');
+    const asked = askedAll.length ? askedAll[0] : null;
     if (s.learner_id) {
       if (asked && asked !== s.learner_id) return fail(res, 403, 'learner_not_linked'), true;
       return json(res, 200, levelsView(db, {domain, learnerId: s.learner_id})), true;

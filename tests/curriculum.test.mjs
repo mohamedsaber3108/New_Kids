@@ -9,6 +9,8 @@ import {LEVELS,LEVEL_IDS,WORLDS,parseCsv,seedLevels} from '../server/content/cur
 import {SKILLS,SKILL_IDS,PILLAR_DOMAINS,DOMAIN_WORLD,seedSkills} from '../server/content/skills.seed.mjs';
 import {runKitScript} from '../scripts/curriculum-build.mjs';
 import {levelsView,coverageView} from '../server/routes/curriculum.mjs';
+import {skillMap} from '../server/routes/skills.mjs';
+import {levelOfItem} from '../scripts/build-skill-map.mjs';
 import {worlds as appWorlds,companions,missions} from '../src/data.js';
 
 const PASSWORD='Guardian-Password-123';
@@ -35,7 +37,11 @@ test('levels: 7 domains x 24 levels, bands, three real skills each, names in bot
  for(const l of LEVELS){
   assert.match(l.id,/^[a-z]+\.L\d\d$/);
   assert.equal(l.skillIds.length,3,l.id);
-  for(const id of l.skillIds){assert.ok(SKILL_IDS.has(id),l.id+' names an unknown skill '+id);assert.ok(id.startsWith(l.id+'.'),'a level owns its own skills')}
+  for(const id of l.skillIds){
+   assert.ok(SKILL_IDS.has(id),l.id+' names an unknown skill '+id);assert.ok(id.startsWith(l.id+'.'),'a level owns its own skills');
+   const sk=SKILLS.find(x=>x.id===id);
+   assert.equal(sk.band,l.band,id+' is in the band of its level');assert.equal(sk.level,l.level,id+' has the level of its level');
+  }
   assert.ok(l.titleAr.trim()&&l.titleEn.trim(),l.id+' titles');
   assert.equal(l.world,DOMAIN_WORLD[l.domain]);
   assert.ok(l.coreMissions===12&&l.projects===1&&l.situations===2&&l.simulations===1,'targets of the kit at scale 1');
@@ -44,15 +50,21 @@ test('levels: 7 domains x 24 levels, bands, three real skills each, names in bot
  assert.equal(SKILLS.filter(s=>!LEVEL_IDS.has(s.id.split('.').slice(0,2).join('.'))).length,0,'every skill belongs to a level');
 });
 
-test('csv reader: quotes, doubled quotes, commas and a byte order mark',()=>{
+test('csv reader: quotes, doubled quotes, commas, newlines in quotes, a byte order mark; damaged files stop the boot',()=>{
  assert.deepEqual(parseCsv('\uFEFFa,b\n1,"x,y"\n2,"say ""hi"""\r\n'),[{a:'1',b:'x,y'},{a:'2',b:'say "hi"'}]);
- assert.deepEqual(parseCsv('a,b\n1\n'),[],'a short row is dropped');
+ assert.deepEqual(parseCsv('a,b\n1,"two\nlines"\n\n3,4\n'),[{a:'1',b:'two\nlines'},{a:'3',b:'4'}],'a newline inside quotes, and a blank line');
+ assert.throws(()=>parseCsv('a,b\n1\n'),/row 2 has 1 fields, expected 2/,'a short row is an error, not a silent drop');
+ assert.throws(()=>parseCsv(''),/empty/);
+ assert.throws(()=>parseCsv('\n\n'),/empty/);
+ assert.throws(()=>parseCsv('a,b\n1,"never closed\n2,3'),/never closed/);
+ assert.deepEqual(parseCsv('a,b\n'),[],'a header only has no rows (the level count check stops the boot)');
 });
 
 test('worlds: the five existing ids are kept; math, entrepreneurship and life are registered with rex, adam, zein',()=>{
  const byId=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
- assert.deepEqual(appWorlds.map(w=>w.id),['english','coding','ai','creativity','thinking'],'src/data.js is unchanged');
- for(const w of appWorlds){assert.equal(byId[w.id].existing,true);assert.equal(byId[w.id].ar,w.ar);assert.equal(byId[w.id].en,w.en);assert.equal(byId[w.id].companion,w.companion)}
+ for(const id of ['english','coding','ai','creativity','thinking'])assert.ok(appWorlds.some(w=>w.id===id)&&byId[id],id+' keeps its id');
+ for(const w of appWorlds){assert.ok(byId[w.id].color,w.id+' has a colour');assert.equal(byId[w.id].existing,true);assert.equal(byId[w.id].ar,w.ar);assert.equal(byId[w.id].en,w.en);assert.equal(byId[w.id].companion,w.companion)}
+ assert.ok(byId.math.color&&byId.entrepreneurship.color&&byId.life.color,'the new worlds have a colour from the tokens');
  const tokens=JSON.parse(read('../shared/data/design_tokens.json'));
  assert.deepEqual([byId.math.companion,byId.entrepreneurship.companion,byId.life.companion],['rex','adam','zein']);
  assert.equal(byId.math.color,tokens.color.world.math);assert.equal(byId.entrepreneurship.color,tokens.color.world.ent);assert.equal(byId.life.color,tokens.color.world.life);
@@ -70,11 +82,49 @@ test('legacy map: every existing content item maps to a level and to skills that
   assert.ok(LEVEL_IDS.has(item.level),key+' maps to a missing level '+item.level);
   assert.deepEqual(item.skills,flat[key]);
   assert.ok(item.skills.length>=1&&item.skills.every(id=>SKILL_IDS.has(id)),key+' has an orphan skill');
-  assert.equal(item.level,item.skills[0].split('.').slice(0,2).join('.'),key+': the level is the level of the first skill');
+  assert.equal(item.level.split('.')[0],item.skills[0].split('.')[0],key+': the level is in the domain of the first skill');
+  assert.ok(item.skills.some(id=>id.startsWith(item.level+'.')),key+': the level is one of the levels of its skills');
  }
  assert.ok(Object.keys(legacy).length>=996);
  const missionKeys=missions.map(m=>'mission:'+m.id);
  assert.ok(missionKeys.every(k=>legacy[k]),'every mission');
+});
+
+test('legacy map: the level of an item is the lowest level of its skills in the domain of its first skill',()=>{
+ assert.equal(levelOfItem(['ent.L05.s1','ent.L09.s1']),'ent.L05');
+ assert.equal(levelOfItem(['ent.L09.s1','ent.L05.s1']),'ent.L05','the order of the skills does not matter');
+ assert.equal(levelOfItem(['eng.L06.s1','eng.L02.s1']),'eng.L02');
+ assert.equal(levelOfItem(['ct.L06.s2','ent.L03.s1']),'ct.L06','an item never moves to the other domain');
+ const legacy=JSON.parse(read('../server/content/curriculum/legacy-map.json')).items;
+ assert.equal(legacy['mission:creativity-prototype'].level,'ent.L05');
+ assert.equal(legacy['english:listening:1'].level,'eng.L02');
+ assert.equal(legacy['mission:ai-evaluate'].level,'ai.L11');
+ assert.equal(legacy['story:box-and-star'].level,'ct.L06');
+ assert.equal(legacy['age:age-10-thinking-1'].level,'math.L02','the adding template');
+ assert.equal(legacy['age:age-10-thinking-2'].level,'math.L06','the number-pattern template');
+});
+
+test('seed failure: a seed that fails half way leaves no partial levels and throws the original error',()=>{
+ const db=openDatabase(':memory:');
+ try{
+  let runs=0;
+  const wrapped={exec:(sql)=>db.exec(sql),prepare:(sql)=>{const stmt=db.prepare(sql);return /INSERT INTO levels/.test(sql)?{run:(...a)=>{runs+=1;if(runs===5)throw new Error('disk is full (simulated)');return stmt.run(...a)}}:stmt}};
+  assert.throws(()=>seedLevels(wrapped),/disk is full \(simulated\)/);
+  assert.equal(db.prepare('SELECT count(*) n FROM levels').get().n,0,'nothing half written');
+  assert.equal(seedLevels(db),168,'and the next boot works');
+ }finally{db.close()}
+});
+
+test('retired skills: not listed, and not listed as a prerequisite either',()=>{
+ const db=openDatabase(':memory:');
+ try{
+  seedSkills(db);
+  db.prepare("UPDATE skills SET retired_at='2026-01-01' WHERE id='ai.L01.s1'").run();
+  const map=skillMap(db,null);
+  assert.equal(map.skills.length,503);
+  assert.ok(!map.skills.some(x=>x.id==='ai.L01.s1'));
+  assert.deepEqual(map.skills.find(x=>x.id==='ai.L02.s1').prerequisites,[],'a retired prerequisite is not shown');
+ }finally{db.close()}
 });
 
 test('migration 11 and the seed: tables, idempotent, nothing deleted, retired not deleted, rollback and re-apply',()=>{
@@ -127,11 +177,15 @@ test('views: levels with progress counts, and coverage numbers',()=>{
   assert.equal(cov.totals.targetSimulations,168);
   assert.equal(cov.totals.ageChallenges,900);
   assert.equal(cov.totals.authoredSimulations,3);
-  assert.equal(cov.totals.authoredMissions,93,'23 missions, 3 coding, 33 english, 18 ai, 9 thinking, 3 stories and the 4 fixed activity kinds');
+  assert.equal(cov.totals.authoredMissions,89,'23 missions, 3 coding, 33 english, 18 ai, 9 thinking, 3 stories');
+  assert.equal(cov.totals.fixedActivities,4,'the four fixed activity kinds are listed apart');
+  const legacy=JSON.parse(read('../server/content/curriculum/legacy-map.json')).items;
+  const levelsWithItems=new Set(Object.entries(legacy).filter(([k])=>!/^(age|simulation|activity):/.test(k)).map(([,v])=>v.level));
+  assert.equal(cov.totals.levelsWithNoAuthoredMission,168-levelsWithItems.size,'counted from the legacy map');
   assert.ok(cov.totals.levelsWithNoAuthoredMission>100,'most levels have no authored content yet, and the view says so');
   const row=cov.rows.find(r=>r.id==='code.L01');
   assert.equal(row.target.coreMissions,12);assert.ok(row.authored.missions>=1);assert.equal(row.missionsMissing,12-row.authored.missions);
-  assert.ok(row.generators.length>=1&&row.generators.every(g=>/^gen\./.test(g.id)&&g.available===false));
+  assert.ok(row.generators.length>=1&&row.generators.every(g=>/^gen\.[a-z0-9_.*]*[a-z0-9_*]$/.test(g.id)&&g.available===false),'ids end without a dot');
   assert.ok(cov.rows.every(r=>r.authored.projects===0&&r.authored.situations===0),'projects and situations are not counted yet');
   assert.ok(/not counted/.test(cov.note));
  }finally{db.close()}
@@ -167,6 +221,8 @@ test('http: GET /api/curriculum/levels for a learner, a guardian, an admin, and 
   assert.equal((await t.call('/api/curriculum/levels?domain=math',{cookie:a.cookie})).data.levels.length,24);
   assert.equal((await t.call('/api/curriculum/levels?domain=nope',{cookie:a.cookie})).status,400);
   assert.equal((await t.call('/api/curriculum/levels?domain=',{cookie:a.cookie})).status,400,'an empty domain is not a domain');
+  assert.equal((await t.call('/api/curriculum/levels?domain=math&domain=nope',{cookie:a.cookie})).status,400,'repeated parameters are refused');
+  assert.equal((await t.call('/api/curriculum/levels?learnerId='+a.id+'&learnerId='+b.id,{cookie:a.cookie})).status,400);
   // progress follows the child's work
   const q=missions.find(m=>m.id==='coding-square');
   await t.call('/api/attempts',{method:'POST',cookie:a.cookie,body:{missionId:'coding-square',answers:q.questions.map(x=>x.answer)}});

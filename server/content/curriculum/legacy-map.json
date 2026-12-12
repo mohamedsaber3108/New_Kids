@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "Built by scripts/build-skill-map.mjs. Do not edit by hand. level = the level of the first skill of the item.",
+ "note": "Built by scripts/build-skill-map.mjs. Do not edit by hand. level = the lowest level among the item skills of the domain of its first skill.",
  "items": {
   "activity:AI_TRUTH": {
    "level": "ai.L06",
@@ -5609,7 +5609,7 @@
    ]
   },
   "english:listening:1": {
-   "level": "eng.L06",
+   "level": "eng.L02",
    "skills": [
     "eng.L06.s1",
     "eng.L02.s1"
@@ -5761,7 +5761,7 @@
    ]
   },
   "mission:ai-evaluate": {
-   "level": "ai.L16",
+   "level": "ai.L11",
    "skills": [
     "ai.L16.s3",
     "ai.L11.s2"
@@ -5908,7 +5908,7 @@
    ]
   },
   "simulation:fair-robot": {
-   "level": "ai.L10",
+   "level": "ai.L06",
    "skills": [
     "ai.L10.s3",
     "ai.L06.s2"
@@ -5943,7 +5943,7 @@
    ]
   },
   "story:robot-garden": {
-   "level": "code.L03",
+   "level": "code.L01",
    "skills": [
     "code.L03.s1",
     "code.L01.s3"
