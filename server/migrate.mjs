@@ -248,6 +248,38 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS skills');
     },
   },
+  {
+    version: 11,
+    name: 'curriculum_levels',
+    // T004 (P-32): the levels table (7 domains x 24 levels) and a retired_at mark on skills. Rows are written at boot from
+    // server/content/curriculum/generated/ (idempotent). A row the file no longer has is marked retired, never deleted.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS levels(
+        id TEXT PRIMARY KEY,
+        domain TEXT NOT NULL,
+        level INTEGER NOT NULL,
+        band TEXT NOT NULL CHECK(band IN ('A','B','C','D')),
+        title_ar TEXT NOT NULL,
+        title_en TEXT NOT NULL,
+        core_missions INTEGER NOT NULL DEFAULT 0,
+        projects INTEGER NOT NULL DEFAULT 0,
+        situations INTEGER NOT NULL DEFAULT 0,
+        simulations INTEGER NOT NULL DEFAULT 0,
+        world_id TEXT NOT NULL,
+        version INTEGER NOT NULL DEFAULT 1,
+        retired_at TEXT
+      );
+      CREATE INDEX IF NOT EXISTS idx_levels_domain ON levels(domain, level);`);
+      const cols = db.prepare('PRAGMA table_info(skills)').all().map(c => c.name);
+      if (!cols.includes('retired_at')) db.exec('ALTER TABLE skills ADD COLUMN retired_at TEXT');
+    },
+    // Down: drops the levels table and the retired_at mark. Skills stay.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS levels');
+      const cols = db.prepare('PRAGMA table_info(skills)').all().map(c => c.name);
+      if (cols.includes('retired_at')) db.exec('ALTER TABLE skills DROP COLUMN retired_at');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

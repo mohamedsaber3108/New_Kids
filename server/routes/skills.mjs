@@ -24,12 +24,12 @@ export const MAPPING_NOTE = 'The links from content to skills are approximate. C
 
 export function skillMap(db, learnerId) {
   const prerequisites = new Map();
-  for (const r of db.prepare('SELECT skill_id,requires_id FROM skill_prerequisites ORDER BY skill_id,requires_id').all()) {
+  for (const r of db.prepare('SELECT skill_id,requires_id FROM skill_prerequisites WHERE skill_id IN (SELECT id FROM skills WHERE retired_at IS NULL) AND requires_id IN (SELECT id FROM skills WHERE retired_at IS NULL) ORDER BY skill_id,requires_id').all()) {
     if (!prerequisites.has(r.skill_id)) prerequisites.set(r.skill_id, []);
     prerequisites.get(r.skill_id).push(r.requires_id);
   }
   const evidence = learnerId ? skillEvidence(db, learnerId) : null;
-  const skills = db.prepare('SELECT id,pillar,world,name_ar,name_en,bands,level,framework_ref FROM skills ORDER BY pillar,level,id').all().map(s => ({
+  const skills = db.prepare('SELECT id,pillar,world,name_ar,name_en,bands,level,framework_ref FROM skills WHERE retired_at IS NULL ORDER BY pillar,level,id').all().map(s => ({
     id: s.id, pillar: s.pillar, world: s.world, band: bandOf(s.bands), level: s.level,
     nameAr: s.name_ar, nameEn: s.name_en, frameworkRef: s.framework_ref, prerequisites: prerequisites.get(s.id) || [],
     ...(evidence ? {state: evidence.has(s.id) ? 'LEARNING' : 'NOT_STARTED', evidenceCount: evidence.get(s.id) || 0} : {}),
@@ -47,7 +47,9 @@ export async function handleSkillRoutes(h) {
   const {db, s, method, p, url, res, json, fail, requireRole, linked} = h;
   if (method === 'GET' && p === '/api/skills/map') {
     if (!requireRole(res, s, ['LEARNER', 'GUARDIAN', 'ADMIN'])) return true;
-    const asked = url.searchParams.get('learnerId');
+    const askedAll = url.searchParams.getAll('learnerId');
+    if (askedAll.length > 1) return fail(res, 400, 'repeated_parameter'), true;
+    const asked = askedAll.length ? askedAll[0] : null;
     if (s.learner_id) {
       if (asked && asked !== s.learner_id) return fail(res, 403, 'learner_not_linked'), true;
       return json(res, 200, skillMap(db, s.learner_id)), true;
