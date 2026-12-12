@@ -216,3 +216,17 @@ test('http: GET /api/learner/presentation is learner-only and the flag is off by
   assert.equal(snap.learner.experience_band,'inventor');
  }finally{await t.stop()}
 });
+
+test('http: narrow staff roles cannot flip the EXPERIENCE_BANDS flag (found in T004: the route sat before the staff gate)',async()=>{
+ const t=await start();
+ try{
+  const adminId=t.app.db.prepare("SELECT id FROM users WHERE role='ADMIN' LIMIT 1").get().id;
+  for(const role of ['SUPPORT','CONTENT_EDITOR']){
+   t.app.db.prepare('INSERT OR REPLACE INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?)').run(adminId,role,adminId,'t');
+   assert.equal((await t.call('/api/admin/feature-flags/EXPERIENCE_BANDS',{method:'PATCH',cookie:t.admin,body:{enabled:true}})).status,403,role+' is refused');
+  }
+  assert.equal(t.app.db.prepare("SELECT enabled FROM feature_flags WHERE key='EXPERIENCE_BANDS'").get().enabled,0,'the flag did not change');
+  t.app.db.prepare('INSERT OR REPLACE INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?)').run(adminId,'SUPER_ADMIN',adminId,'t');
+  assert.equal((await t.call('/api/admin/feature-flags/EXPERIENCE_BANDS',{method:'PATCH',cookie:t.admin,body:{enabled:true}})).status,200,'a super admin can');
+ }finally{await t.stop()}
+});

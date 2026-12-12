@@ -35,10 +35,10 @@ function liveItemKeys(){
  return keys;
 }
 
-test('skills: 360 skills for the five pillars, four bands, every one with Arabic and English names and a framework',()=>{
- assert.equal(SKILLS.length,360);
- assert.equal(SKILL_IDS.size,360,'ids are unique');
- assert.deepEqual([...PILLAR_DOMAINS].sort(),['ai','code','ct','ent','eng'].sort());
+test('skills: 504 skills for the seven domains, four bands, every one with Arabic and English names and a framework',()=>{
+ assert.equal(SKILLS.length,504);
+ assert.equal(SKILL_IDS.size,504,'ids are unique');
+ assert.deepEqual([...PILLAR_DOMAINS].sort(),['ai','code','ct','ent','eng','life','math'].sort());
  for(const p of PILLAR_DOMAINS)for(const band of ['A','B','C','D'])assert.equal(SKILLS.filter(s=>s.pillar===p&&s.band===band).length,18,p+' '+band);
  for(const s of SKILLS){
   assert.ok(s.nameAr&&s.nameAr.trim().length>1,s.id+' has an Arabic name');
@@ -46,7 +46,7 @@ test('skills: 360 skills for the five pillars, four bands, every one with Arabic
   assert.ok(s.frameworkRef&&s.frameworkRef.length>3,s.id+' names its framework');
   assert.equal(s.world,DOMAIN_WORLD[s.pillar]);
  }
- const frameworks={ai:/AI4K12|UNESCO/,code:/Brennan|Resnick|CSTA|Bers/i,eng:/CEFR/,ent:/EntreComp/,ct:/Project Zero|Paul|Facione|Thinking/i};
+ const frameworks={ai:/AI4K12|UNESCO/,code:/Brennan|Resnick|CSTA|Bers/i,eng:/CEFR/,ent:/EntreComp/,ct:/Project Zero|Paul|Facione|Thinking/i,math:/Singapore|NCTM|Egyptian/,life:/CASEL|UNICEF|Common Sense/};
  for(const p of PILLAR_DOMAINS)assert.ok(SKILLS.filter(s=>s.pillar===p).every(s=>frameworks[p].test(s.frameworkRef)),p+' frameworks: '+SKILLS.find(s=>s.pillar===p).frameworkRef);
 });
 
@@ -75,12 +75,12 @@ test('migration 10 and the seed: tables, idempotent seed, nothing deleted, rollb
  const db=openDatabase(':memory:');
  try{
   assert.equal(db.prepare('SELECT count(*) n FROM skills').get().n,0,'the migration itself seeds nothing');
-  assert.equal(seedSkills(db),360);
+  assert.equal(seedSkills(db),504);
   const snap=()=>JSON.stringify([db.prepare('SELECT * FROM skills ORDER BY id').all(),db.prepare('SELECT * FROM skill_prerequisites ORDER BY skill_id,requires_id').all()]);
   const first=snap();
   seedSkills(db);seedSkills(db);
   assert.equal(snap(),first,'running the seed again gives the same rows');
-  assert.equal(db.prepare('SELECT count(*) n FROM skills').get().n,360);
+  assert.equal(db.prepare('SELECT count(*) n FROM skills').get().n,504);
   assert.equal(db.prepare('SELECT count(*) n FROM skill_prerequisites').get().n,SKILLS.reduce((n,s)=>n+s.prerequisites.length,0));
   db.prepare("INSERT INTO skills(id,pillar,world,name_ar,name_en,bands,version) VALUES('extra.x',?,?,?,?,?,1)").run('ai','ai','ع','x','["A"]');
   seedSkills(db);
@@ -94,9 +94,10 @@ test('migration 10 and the seed: tables, idempotent seed, nothing deleted, rollb
   db.prepare("INSERT INTO skill_prerequisites(skill_id,requires_id) VALUES('ai.L03.s1','ai.L01.s1')").run();
   seedSkills(db);
   assert.equal(db.prepare("SELECT count(*) n FROM skill_prerequisites WHERE skill_id='ai.L03.s1' AND requires_id='ai.L01.s1'").get().n,0,'a link the file does not have is removed');
+  assert.equal(rollbackMigration(db,11),true);
   assert.equal(rollbackMigration(db,10),true);
   assert.ok(!db.prepare("SELECT name FROM sqlite_master WHERE name IN ('skills','skill_prerequisites')").get());
-  assert.deepEqual(runMigrations(db),[10]);
+  assert.deepEqual(runMigrations(db),[10,11]);
  }finally{db.close()}
 });
 
@@ -121,25 +122,30 @@ test('content map: the committed file is what the build script makes',()=>{
 
 test('content map: a mission maps to its own pillar; an age challenge to the skill its template tests',()=>{
  const skill=id=>SKILLS.find(s=>s.id===id);
+ // creativity content is the entrepreneurship pillar since T004 (the kit's ent domain has its own world)
+ const worldOf=w=>w==='creativity'?'entrepreneurship':w;
  for(const m of missions){
   const ids=skillsForKey('mission:'+m.id);
-  assert.ok(ids.every(id=>skill(id).world===m.world),m.id+' stays in the '+m.world+' pillar: '+ids);
+  assert.ok(ids.every(id=>skill(id).world===worldOf(m.world)),m.id+' stays in the '+m.world+' pillar: '+ids);
  }
  // The generator builds every age from the same four templates, so the skill depends on (world, mode), not on the age.
  for(const a of ageChallenges){
   const ids=skillsForKey('age:'+a.id);
   assert.equal(ids.length,1);
-  assert.equal(skill(ids[0]).world,a.world,a.id);
+  const mode=(a.sequence-1)%4;
+  const expected=a.world==='thinking'&&mode<2?'math':worldOf(a.world); // the thinking arithmetic and number-pattern templates are math since T004
+  assert.equal(skill(ids[0]).world,expected,a.id);
  }
- for(const w of Object.values(DOMAIN_WORLD))for(let mode=0;mode<4;mode++){
+ for(const w of ['english','coding','ai','creativity','thinking'])for(let mode=0;mode<4;mode++){
   const used=new Set(ageChallenges.filter(a=>a.world===w&&(a.sequence-1)%4===mode).map(a=>skillsForKey('age:'+a.id)[0]));
   assert.equal(used.size,1,w+' mode '+mode+' is one template, so one skill: '+[...used]);
  }
- for(const w of Object.values(DOMAIN_WORLD))assert.equal(new Set(ageChallenges.filter(a=>a.world===w).map(a=>skillsForKey('age:'+a.id)[0])).size,4,w+': the four templates use four different skills');
+ for(const w of ['english','coding','ai','creativity','thinking'])assert.equal(new Set(ageChallenges.filter(a=>a.world===w).map(a=>skillsForKey('age:'+a.id)[0])).size,4,w+': the four templates use four different skills');
  // spot checks of what the templates really ask (these were wrong in a first version)
  const at=(age,world,seq)=>skillsForKey('age:'+ageChallenges.find(a=>a.age===age&&a.world===world&&a.sequence===seq).id)[0];
- assert.equal(at(10,'thinking',2),'ct.L04.s1','"continue the pattern" is pattern skill, at every age');
- assert.equal(at(15,'thinking',2),'ct.L04.s1');
+ assert.equal(at(10,'thinking',2),'math.L06.s3','"continue the pattern" is the number-pattern skill, at every age');
+ assert.equal(at(15,'thinking',2),'math.L06.s3');
+ assert.equal(at(8,'thinking',1),'math.L02.s1','adding two numbers is the add skill');
  assert.equal(at(11,'coding',3),'code.L08.s1','if / otherwise is the if-else skill, not syntax');
  assert.equal(at(8,'english',3),'eng.L02.s3','one / many / two is plurals');
  assert.equal(at(12,'ai',3),'ai.L10.s3','a fairness question');
@@ -166,7 +172,7 @@ test('item keys: activity and hint keys point at mapped items',()=>{
 
 test('image: the API image copies the skills file that the seed reads',()=>{
  const dockerfile=readFileSync(new URL('../server/Dockerfile',import.meta.url),'utf8');
- assert.match(dockerfile,/COPY shared\/data\/skills\.json \.\/shared\/data\/skills\.json/);
+ assert.match(dockerfile,/COPY shared\/data\/skills\.json shared\/data\/design_tokens\.json \.\/shared\/data\//);
 });
 
 async function start(){
@@ -239,8 +245,8 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   assert.equal((await t.call('/api/skills/map')).status,401,'signed out');
   const empty=await t.call('/api/skills/map',{cookie:a.cookie});
   assert.equal(empty.status,200);
-  assert.equal(empty.data.skills.length,360);assert.equal(empty.data.summary.total,360);
-  assert.equal(empty.data.summary.learning,0);assert.equal(empty.data.summary.notStarted,360);
+  assert.equal(empty.data.skills.length,504);assert.equal(empty.data.summary.total,504);
+  assert.equal(empty.data.summary.learning,0);assert.equal(empty.data.summary.notStarted,504);
   assert.equal(empty.data.stateSource,'events');
   assert.ok(empty.data.skills.every(s=>s.state==='NOT_STARTED'&&s.evidenceCount===0),'nothing is claimed before the child does anything');
   const s=empty.data.skills.find(x=>x.id==='ai.L02.s1');
@@ -252,20 +258,21 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   await t.call('/api/attempts',{method:'POST',cookie:a.cookie,body:{missionId:'coding-square',answers:q.questions.map(x=>x.answer)}});
   const after=(await t.call('/api/skills/map',{cookie:a.cookie})).data;
   assert.deepEqual(after.skills.filter(x=>x.state==='LEARNING').map(x=>x.id).sort(),['code.L01.s1','code.L01.s3','code.L02.s2']);
-  assert.equal(after.summary.learning,3);assert.equal(after.summary.notStarted,357);
+  assert.equal(after.summary.learning,3);assert.equal(after.summary.notStarted,501);
   assert.ok(after.skills.every(x=>['LEARNING','NOT_STARTED'].includes(x.state)),'only the two honest states');
   assert.equal(after.skills.find(x=>x.id==='code.L01.s1').evidenceCount,1);
   // an age challenge (900 of the 996 items) also makes its skill LEARNING: its event is a completed one
   assert.equal((await t.call('/api/activities',{method:'POST',cookie:a.cookie,body:{kind:'AGE_CHALLENGE',payload:{id:'age-10-thinking-2',choice:0}}})).status,201);
   const withAge=(await t.call('/api/skills/map',{cookie:a.cookie})).data;
-  assert.equal(withAge.skills.find(x=>x.id==='ct.L04.s1').state,'LEARNING','continue-a-pattern template');
+  assert.equal(withAge.skills.find(x=>x.id==='math.L06.s3').state,'LEARNING','continue-a-pattern template');
   assert.equal(withAge.summary.learning,4);
-  assert.equal(withAge.skills.find(x=>x.id==='ct.L04.s1').evidenceCount,1);
+  assert.equal(withAge.skills.find(x=>x.id==='math.L06.s3').evidenceCount,1);
   // another child has no state from it
   assert.equal((await t.call('/api/skills/map',{cookie:b.cookie})).data.summary.learning,0);
   // learner asks for someone else
   assert.equal((await t.call('/api/skills/map?learnerId='+b.id,{cookie:a.cookie})).status,403);
   assert.equal((await t.call('/api/skills/map?learnerId='+a.id,{cookie:a.cookie})).status,200,'asking for yourself is fine');
+  assert.equal((await t.call('/api/skills/map?learnerId='+a.id+'&learnerId='+b.id,{cookie:a.guardian})).status,400,'a repeated parameter is refused');
   // guardian: needs a learner, only a linked one
   assert.equal((await t.call('/api/skills/map',{cookie:a.guardian})).status,400);
   const own=await t.call('/api/skills/map?learnerId='+a.id,{cookie:a.guardian});
@@ -274,7 +281,7 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   assert.equal((await t.call('/api/skills/map?learnerId=nope',{cookie:a.guardian})).status,403);
   // admin: the graph only
   const adm=await t.call('/api/skills/map',{cookie:t.admin});
-  assert.equal(adm.status,200);assert.equal(adm.data.skills.length,360);assert.equal(adm.data.stateSource,null);
+  assert.equal(adm.status,200);assert.equal(adm.data.skills.length,504);assert.equal(adm.data.stateSource,null);
   assert.ok(adm.data.skills.every(x=>!('state' in x)),'no child state for an admin');
   // a moderator is not allowed, and an admin asking for a child still gets no state
   assert.equal((await t.call('/api/skills/map',{cookie:t.moderator})).status,403,'moderator');

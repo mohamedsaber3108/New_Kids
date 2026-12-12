@@ -12,6 +12,8 @@ import {monthlyReport,validReportMonth,cairoMonth,monthBounds,previousMonth} fro
 import {getAgeChallenge} from '../src/age-challenges.js';
 import {handleBandRoutes,syncBand,bandEnabled,BAND_FLAG} from './routes/band.mjs';
 import {handleSkillRoutes} from './routes/skills.mjs';
+import {handleCurriculumRoutes} from './routes/curriculum.mjs';
+import {seedLevels} from './content/curriculum/levels.mjs';
 import {seedSkills,skillsForKey,activityItemKey,hintItemKey} from './content/skills.seed.mjs';
 import {codingChallenges} from '../src/coding-content.js';
 import {retentionCohorts,overviewKpis,OVERVIEW_PERIOD_DAYS,PRIVACY_MIN_COHORT} from './analytics.mjs';
@@ -109,6 +111,7 @@ function safeGuidance(message,companionId,missionId){
 export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch}={}){
   const db=openDatabase(database);
   seedSkills(db);
+  seedLevels(db);
   const providerLog=logger||(()=>{});
   // Provider adapters are built here because they log deliveries/usage to this database.
   if(!emailSender&&emailSettings)emailSender=createEmailSender(emailSettings,{db,log:providerLog,fetchImpl});
@@ -233,8 +236,11 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         const s=session(req);
         const learningMutation=s?.learner_id&&method!=='GET'&&method!=='HEAD'&&/^\/api\/(placement|attempts|learning-sessions|activities|projects|assist|learner\/preferences)/.test(p);
         if(learningMutation&&!timeLimitStatus(s.learner_id).allowed)return fail(res,403,'learning_time_paused');
+        // The staff gate below (narrow roles) sits further down, after routes that came earlier. The routes of the modules delegated from here must not skip it.
+        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id&&!staffRouteAllowed(staffRole(s),method,p))return fail(res,403,'forbidden');
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
+        if(await handleCurriculumRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(method==='GET'&&p==='/api/catalog')return json(res,200,{worlds,companions,missions:missions.map(({questions,...m})=>({...m,questions:questions.map(({answer,...q})=>q)}))});
         if(method==='GET'&&p==='/api/auth/me')return json(res,200,s?{authenticated:true,role:s.learner_id?'LEARNER':s.role,name:s.display_name,email:s.learner_id?undefined:s.email,learnerId:s.learner_id,guardianApproved:!!s.guardian_approved_at,emailVerified:!!s.email_verified_at,emailVerificationRequired:requireEmailVerification,staffRole:staffRole(s)}:{authenticated:false});
         if(method==='PATCH'&&p==='/api/guardian/account'){
