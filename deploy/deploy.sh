@@ -28,7 +28,7 @@ perm="$(stat -c %a .env)"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "working tree has local changes; refusing to deploy"
 
 wait_healthy() {
-  for _ in $(seq 1 30); do
+  for _ in $(seq 1 60); do
     if curl -fsS "$HEALTH_URL" >/dev/null 2>&1; then return 0; fi
     sleep 2
   done
@@ -63,13 +63,13 @@ target="$(git rev-parse --verify "$ref^{commit}" 2>/dev/null || git rev-parse --
 current="${RELEASE_FROM:-$(git rev-parse HEAD)}"
 
 # Pre-deploy backup (skipped on the very first deploy, when the API is not running yet).
-if [ -n "$(docker compose ps -q usam-kids-api 2>/dev/null)" ]; then
+if [ -n "$(docker compose ps -aq usam-kids-api 2>/dev/null)" ]; then
   BACKUP_DIR="${BACKUP_DIR:-./backups}" deploy/backup.sh
 fi
 
 # Fresh EBS snapshot of the data volume before every deploy after the first (kit runbook rule).
 # Set SNAPSHOT_VOLUME_ID in the host environment. Fails closed: no snapshot, no deploy.
-if [ -n "$(docker compose ps -q usam-kids-api 2>/dev/null)" ] && [ "${SKIP_SNAPSHOT:-}" != "I_ACCEPT_NO_SNAPSHOT" ]; then
+if [ -n "$(docker compose ps -aq usam-kids-api 2>/dev/null)" ] && [ "${SKIP_SNAPSHOT:-}" != "I_ACCEPT_NO_SNAPSHOT" ]; then
   [ -n "${SNAPSHOT_VOLUME_ID:-}" ] || die "SNAPSHOT_VOLUME_ID is not set; refusing to deploy without a snapshot"
   command -v aws >/dev/null 2>&1 || die "aws CLI is missing; cannot take the snapshot"
   snap="$(aws ec2 create-snapshot --volume-id "$SNAPSHOT_VOLUME_ID" \

@@ -20,7 +20,7 @@ test('verify release: a healthy release with every new flag off passes all check
   assert.equal(r.ok,true);
   assert.ok(r.results.length>=14,'it makes many checks: '+r.results.length);
   const names=r.results.map(x=>x.name).join('|');
-  for(const word of ['health','database ready','EXPERIENCE_BANDS','504 skills','168 levels','coverage','events summary','sign-out','answer keys','refused'])assert.ok(names.includes(word),word);
+  for(const word of ['health','database ready','EXPERIENCE_BANDS','shipped skills','every shipped level','one row per level','events summary','sign-out','answer keys','refused'])assert.ok(names.includes(word),word);
  }finally{await t.stop()}
 });
 
@@ -28,8 +28,10 @@ test('verify release: it fails when something is wrong',async()=>{
  const t=await start();
  try{
   const bad=await verifyRelease({base:t.base,email:creds.email,password:'wrong-password-123'});
-  assert.equal(bad.ok,false);assert.ok(bad.results.some(x=>x.name==='admin sign-in'&&!x.ok));
-  const none=await verifyRelease({base:t.base,email:'',password:''});
+  assert.equal(bad.ok,true,'a changed admin password is a warning, not a rollback');assert.ok(bad.warnings.some(w=>/admin sign-in/.test(w)));
+  const strict=await verifyRelease({base:t.base,email:creds.email,password:'wrong-password-123',requireAdmin:true});
+  assert.equal(strict.ok,false);assert.ok(strict.results.some(x=>x.name==='admin sign-in'&&!x.ok));
+  const none=await verifyRelease({base:t.base,email:'',password:'',requireAdmin:true});
   assert.equal(none.ok,false);
   // a flag that was switched on without the owner knowing is caught when the release expects it off
   t.app.db.prepare("UPDATE feature_flags SET enabled=1 WHERE key='EXPERIENCE_BANDS'").run();

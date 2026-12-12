@@ -17,7 +17,7 @@ if [ "$1" = compose ]; then
   shift
   case "$1" in
     version) exit 0;;
-    ps) echo cid123; exit 0;;
+    ps) case "$*" in *-aq*) echo cid123;; *) [ -n "$STUB_STOPPED" ] || echo cid123;; esac; exit 0;;
     build) exit "\${STUB_BUILD:-0}";;
     up) exit "\${STUB_UP:-0}";;
     run) exit "\${STUB_CHECK:-0}";;
@@ -150,5 +150,46 @@ test('release: the first time (checkout already on the new commit, RELEASE_FROM 
   assert.equal(failed.head,ctx.current,'rolled back to the live release');
   const wrong=run(ctx,[ctx.target],{RELEASE_FROM:'not-a-commit'});
   assert.notEqual(wrong.code,0);assert.match(wrong.out,/RELEASE_FROM is not a commit/);
+ }finally{rmSync(ctx.dir,{recursive:true,force:true})}
+});
+
+test('release: DRY_RUN stops after the upgrade check, starts nothing and restores the checkout',()=>{
+ const ctx=setup();
+ try{
+  const r=run(ctx,[ctx.target],{DRY_RUN:'1'});
+  assert.equal(r.code,0,r.out);assert.match(r.out,/DRY RUN OK/);
+  assert.ok(r.calls.some(c=>c.includes('upgrade-check.mjs')));
+  assert.ok(!r.calls.some(c=>c.includes('compose up')||c.includes('aws ec2')),'nothing goes live, no snapshot');
+  assert.equal(r.head,ctx.current);
+ }finally{rmSync(ctx.dir,{recursive:true,force:true})}
+});
+
+test('release: a stopped API container is not treated as a first install',()=>{
+ const ctx=setup();
+ try{
+  const r=run(ctx,[ctx.target],{STUB_STOPPED:'1'});
+  assert.notEqual(r.code,0);assert.match(r.out,/exists but is not running/);
+  assert.ok(!r.calls.some(c=>c.includes('compose build')||c.includes('compose up')));
+ }finally{rmSync(ctx.dir,{recursive:true,force:true})}
+});
+
+test('release: refuses when the checkout is not the recorded live release',()=>{
+ const ctx=setup();
+ try{
+  writeFileSync(join(ctx.work,'.deploy','current'),ctx.target+'\n');
+  const r=run(ctx,[ctx.target]);
+  assert.notEqual(r.code,0);assert.match(r.out,/is not the live release/);
+  assert.ok(!r.calls.some(c=>c.includes('compose build')));
+ }finally{rmSync(ctx.dir,{recursive:true,force:true})}
+});
+
+test('release: a failed snapshot stops the deploy before the new release starts',()=>{
+ const ctx=setup();
+ try{
+  writeFileSync(join(ctx.bin,'aws'),'#!/usr/bin/env bash\necho "aws $*" >> "$STUB_LOG"\nexit 1\n');
+  const r=run(ctx,[ctx.target]);
+  assert.notEqual(r.code,0);assert.match(r.out,/snapshot failed/);
+  assert.ok(!r.calls.some(c=>c.includes('compose up')),'the new release never started');
+  assert.equal(r.head,ctx.current);
  }finally{rmSync(ctx.dir,{recursive:true,force:true})}
 });
