@@ -183,6 +183,14 @@ test('http: a simulation attempt writes scene events and observables; the admin 
     // the replay of events and observations gives the live rows
     rebuildMastery(app.db, id);
     assert.deepEqual(masteryRecords(app.db, id), recs, 'rebuild equals live');
+    // if the observation step fails, the activity is kept, no scene event or observable is left half written
+    app.db.exec("CREATE TRIGGER no_obs BEFORE INSERT ON evidence_attempts BEGIN SELECT RAISE(ABORT,'boom'); END");
+    const before = app.db.prepare("SELECT COUNT(*) n FROM learning_events WHERE learner_id=? AND source='sim_scene'").get(id).n;
+    assert.equal((await post([0, 1, 0])).status, 201, 'the child action is not blocked');
+    assert.equal(app.db.prepare("SELECT COUNT(*) n FROM learning_events WHERE learner_id=? AND source='sim_scene'").get(id).n, before, 'no scene events from the failed step');
+    assert.equal(app.db.prepare('SELECT COUNT(*) n FROM evidence_attempts WHERE learner_id=?').get(id).n, 2);
+    assert.equal(app.db.prepare("SELECT COUNT(*) n FROM activities WHERE learner_id=? AND kind='SIMULATION_CASE'").get(id).n, 3, 'the activity row is kept');
+    app.db.exec('DROP TRIGGER no_obs');
     assert.equal((await call('/api/admin/analytics/evidence-calibration', {cookie: kid})).status, 403, 'a child cannot read it');
     assert.equal((await call('/api/admin/analytics/evidence-calibration')).status, 401);
     const report = await call('/api/admin/analytics/evidence-calibration', {cookie: admin});

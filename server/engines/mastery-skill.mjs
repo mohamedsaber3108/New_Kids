@@ -84,6 +84,7 @@ export function isEvidence(evt) {
   if (!((evt.verb === 'answered' || evt.verb === 'completed') && (evt.success === 0 || evt.success === 1))) return false;
   if (!Array.isArray(evt.skillIds) || !evt.skillIds.length || evt.objectType === 'placement') return false;
   // T007: a simulation with an evidence model is assessed through its observables only (server/engines/evidence.mjs).
+  // Keyed on the source because every SIMULATION_CASE item must have a model: loadModels() stops the boot otherwise.
   if (evt.source === 'activity_simulation_case') return false;
   // A mission played in a session already sent one answered event per question: its completed event would count twice.
   if (evt.verb === 'completed' && evt.objectType === 'mission' && evt.sessionId) return false;
