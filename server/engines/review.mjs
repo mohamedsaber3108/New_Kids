@@ -4,7 +4,9 @@
 // right and fast (under the band's time) = Easy. Deterministic: fuzz is off and the clock is passed in.
 import {fsrs, generatorParameters, createEmptyCard, Rating} from 'ts-fsrs';
 
-const scheduler = fsrs(generatorParameters({enable_fuzz: false}));
+// Short-term (minute) learning steps are off: a child's first meeting is followed by a review days later, not
+// minutes later, and a card is in the review state after its first rating.
+const scheduler = fsrs(generatorParameters({enable_fuzz: false, enable_short_term: false}));
 
 /** Reviews a child may get in one day, per band (blueprint 10.4: A 5, B 8, C 12, D 20). */
 export const DAILY_CAP = Object.freeze({A: 5, B: 8, C: 12, D: 20});
@@ -15,10 +17,17 @@ export const BAND_LETTER = Object.freeze({explorer: 'A', maker: 'B', inventor: '
 export const ITEM_TYPES = Object.freeze(['skill', 'word']);
 
 /** The FSRS rating for one scored review. */
+/** Shorter than this is not a real answer time (a forged or broken value): it is ignored and the rating stays Good. */
+export const MIN_ANSWER_MS = 1000;
+
+/**
+ * The FSRS rating for one scored review. Easy is a scheduling hint only: it is never shown to the child and no copy
+ * praises speed (copy_lexicon rule). Without a believable time the rating is Good.
+ */
 export function ratingFor({correct, hintsUsed = 0, durationMs = null, band = 'D'}) {
   if (!correct) return Rating.Again;
   if (hintsUsed > 0) return Rating.Hard;
-  if (Number.isFinite(durationMs) && durationMs > 0 && durationMs < (FAST_MS[band] ?? FAST_MS.D)) return Rating.Easy;
+  if (Number.isFinite(durationMs) && durationMs >= MIN_ANSWER_MS && durationMs < (FAST_MS[band] ?? FAST_MS.D)) return Rating.Easy;
   return Rating.Good;
 }
 

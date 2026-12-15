@@ -2,8 +2,8 @@
 // no streak: a calm count of what is ready today (already capped by the band's daily limit on the server).
 import {useEffect, useState} from 'react';
 
-export function ReviewIsland({tr, load, enabled}) {
-  const [count, setCount] = useState(null);
+export function ReviewIsland({tr, load, enabled, initialCount = null}) {
+  const [count, setCount] = useState(initialCount);
   useEffect(() => {
     if (!enabled) return undefined;
     let alive = true;

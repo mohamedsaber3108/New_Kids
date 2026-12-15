@@ -12,6 +12,7 @@
 // truth for the baseline tables. This runner layers versioned changes on top and,
 // going forward, is the ONLY place new schema changes should be added.
 import {rebuildMastery} from './engines/mastery-store.mjs';
+import {backfillSkillCards} from './engines/review-store.mjs';
 
 // Frozen copy of the band rules as of migration 8 (T001). Later rule changes must not change what this
 // migration backfills, so it does not import src/presentation.js. Needs SQLite 3.35+ for the down step.
@@ -370,10 +371,21 @@ export const migrations = [
         created_at TEXT NOT NULL,
         PRIMARY KEY(learner_id, item_type, item_id)
       );
-      CREATE INDEX IF NOT EXISTS idx_review_due ON review_items(learner_id, due);`);
+      CREATE INDEX IF NOT EXISTS idx_review_due ON review_items(learner_id, due);
+      CREATE TABLE IF NOT EXISTS review_log(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        item_type TEXT NOT NULL CHECK(item_type IN ('skill','word')),
+        item_id TEXT NOT NULL,
+        rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 4),
+        at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_review_log_day ON review_log(learner_id, at);`);
+      // Children whose skills were already NEARLY_MASTERED or MASTERED (migration 12 replay) get their cards now.
+      backfillSkillCards(db);
     },
-    // Down: removes the cards. Mastery and events stay; NEEDS_REVIEW is then never shown.
+    // Down: removes the cards and the log. Mastery and events stay; NEEDS_REVIEW is then never shown.
     down(db) {
+      db.exec('DROP TABLE IF EXISTS review_log');
       db.exec('DROP TABLE IF EXISTS review_items');
     },
   },

@@ -47,6 +47,7 @@ const covered={
   learning_events:d=>d.childData?.learningEvents.length>0&&d.childData.learningEvents.every(e=>!JSON.stringify(e).includes(MARK)), // T002: references only, no child text
   evidence_attempts:d=>d.childData?.evidenceObservations.length>0, // T007: attempts are exported through their observables
   evidence_observations:d=>d.childData?.evidenceObservations.length>0&&d.childData.evidenceObservations.every(o=>!JSON.stringify(o).includes(MARK)), // T007: names and directions only
+  review_log:d=>d.childData?.reviewItems.some(r=>r.reviews>0), // T008: counted per item in the export
   review_items:d=>d.childData?.reviewItems.length>0&&d.childData.reviewItems.every(r=>!('stability' in r)&&!('difficulty' in r)), // T008: item, due date and counts
   skill_mastery:d=>d.childData?.skillMastery.length>0&&d.childData.skillMastery.every(m=>!('pKnown' in m)&&!('p_known' in m)), // T006: words, counts and a band
   hint_events:d=>d.childData?.hintEvents.length>0,
@@ -82,6 +83,8 @@ before(async()=>{
   await ok(L('/api/hints','POST',{source:'MISSION',sessionId:s2,step:0}));
   await ok(L('/api/activities','POST',{kind:'CODE_LAB',payload:{steps:['move','move','left','move']}}));
   await ok(L('/api/activities','POST',{kind:'ENGLISH_SKILL',payload:{track:'vocabulary',level:1,answers:[0,1,0]}})); // T008: word review cards
+  app.db.prepare("UPDATE review_items SET due='2000-01-01T00:00:00.000Z' WHERE learner_id=? AND item_id='bag'").run(lid);app.db.prepare("UPDATE activities SET created_at='2000-01-01T00:00:00.000Z' WHERE learner_id=?").run(lid);
+  await ok(L('/api/review/word/bag','POST',{kind:'ENGLISH_SKILL',payload:{track:'vocabulary',level:1,answers:[0,1,2]}})); // T008: one review (review_log)
   await ok(L('/api/activities','POST',{kind:'SIMULATION_CASE',payload:{id:'paper-waste',choices:[0,0,1],reflection:'We measured first and compared numbers.'}})); // T007: observables
   await ok(L('/api/usage/heartbeat','POST',{}));
   const project=(await ok(L('/api/projects','POST',{title:'My '+MARK+' garden',body:'A project about the '+MARK+' trees and how they grow.',world:'coding'}))).data.project.id;

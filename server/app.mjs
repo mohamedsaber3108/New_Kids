@@ -442,14 +442,23 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const [,type,itemId]=reviewPath;const card=getCard(db,s.learner_id,type,itemId);if(!card)return fail(res,404,'review_item_not_found');
           const b=await body(req);const durationMs=Number.isInteger(b.durationMs)&&b.durationMs>0&&b.durationMs<864e5?b.durationMs:null;
           let wordIndex=-1;
-          if(type==='word'){if(b.kind!=='ENGLISH_SKILL'||b.payload?.track!=='vocabulary')return fail(res,400,'review_activity_mismatch');wordIndex=(englishLesson('vocabulary',b.payload?.level)?.items||[]).findIndex(it=>it.target===itemId);if(wordIndex<0)return fail(res,400,'review_activity_mismatch')}
+          if(type==='word'){if(b.kind!=='ENGLISH_SKILL'||b.payload?.track!=='vocabulary'||!Array.isArray(b.payload?.answers))return fail(res,400,'review_activity_mismatch');wordIndex=(englishLesson('vocabulary',b.payload?.level)?.items||[]).findIndex(it=>it.target===itemId);if(wordIndex<0)return fail(res,400,'review_activity_mismatch')}
           else{let keys=[];try{keys=skillsForKey(activityItemKey(b.kind,b.payload))}catch{keys=[]}if(!keys.includes(itemId))return fail(res,400,'review_activity_mismatch')}
-          const saved=saveActivity(s.learner_id,b);if(saved.error)return fail(res,400,saved.error);
-          const correct=type==='word'?b.payload.answers[wordIndex]===wordIndex:saved.result.score===saved.result.total&&saved.result.total>0;
-          const hints=hintsFor(s.learner_id,'substr(created_at,1,10)=? AND item_id=?',now().slice(0,10),String(b.payload?.id||b.payload?.challengeId||''));
-          const band=BAND_LETTER[db.prepare('SELECT experience_band FROM learners WHERE id=?').get(s.learner_id)?.experience_band]||'D';
-          const next=recordReview(db,s.learner_id,type,itemId,ratingFor({correct,hintsUsed:hints,durationMs,band}),new Date(now()));
-          return json(res,201,{id:saved.activityId,score:saved.result.score,total:saved.result.total,nextDue:next.due});
+          // A retrieval needs some time since the same item was last done: the same item within 12 hours is practice, not a review.
+          let sameKey='';try{sameKey=activityItemKey(b.kind,b.payload)}catch{sameKey=''}
+          const since=new Date(Date.parse(now())-12*3600e3).toISOString();
+          const tooSoon=!!sameKey&&db.prepare('SELECT kind,detail_json FROM activities WHERE learner_id=? AND kind=? AND created_at>=?').all(s.learner_id,b.kind,since).some(r=>{try{return activityItemKey(r.kind,JSON.parse(r.detail_json))===sameKey}catch{return false}});
+          // The activity and the review are one savepoint: both or neither.
+          db.exec('SAVEPOINT review_post');let saved,next;
+          try{
+            saved=saveActivity(s.learner_id,b);if(saved.error){db.exec('ROLLBACK TO review_post');db.exec('RELEASE review_post');return fail(res,400,saved.error)}
+            const correct=type==='word'?b.payload.answers[wordIndex]===wordIndex:saved.result.score===saved.result.total&&saved.result.total>0;
+            const hints=hintsFor(s.learner_id,'substr(created_at,1,10)=? AND item_id=?',now().slice(0,10),String(type==='word'?itemId:(b.payload?.id||b.payload?.challengeId||'')));
+            const band=BAND_LETTER[db.prepare('SELECT experience_band FROM learners WHERE id=?').get(s.learner_id)?.experience_band]||'D';
+            next=tooSoon?{scheduled:false,reason:'too_soon',due:card.due}:recordReview(db,s.learner_id,type,itemId,ratingFor({correct,hintsUsed:hints,durationMs,band}),new Date(now()));
+            db.exec('RELEASE review_post');
+          }catch(e){try{db.exec('ROLLBACK TO review_post');db.exec('RELEASE review_post')}catch{/* keep the first error */}throw e}
+          return json(res,201,{id:saved.activityId,score:saved.result.score,total:saved.result.total,scheduled:next.scheduled,reason:next.reason,nextDue:next.due});
         }
         if(method==='POST'&&p==='/api/activities'){
           if(!requireRole(res,s,['LEARNER']))return;if(limited('activity:'+s.learner_id,35))return fail(res,429,'rate_limited');
