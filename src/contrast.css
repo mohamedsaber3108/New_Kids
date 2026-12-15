@@ -3,8 +3,10 @@
    green surfaces. Both now use the kit token ink_muted (#5B6275), which is about 5.9:1 on the cream page. The dark theme
    keeps its own light muted colour. D-UI-3 (remove the dark toggle later) is unchanged. */
 html:not([data-theme=dark]){--muted:var(--usam-ink-muted)}
-html:not([data-theme=dark]) .kicker{color:var(--usam-ink-muted)}
+html:not([data-theme=dark]) .kicker:not(.light){color:var(--usam-ink-muted)}
 html:not([data-theme=dark]) .auth-note{color:var(--usam-ink)}
 
 /* one focus ring everywhere: the kit focus token, 3 px, clear of the element */
 :focus-visible{outline:3px solid var(--usam-focus);outline-offset:3px}
+/* on dark bands and in the dark theme the blue ring is too close to the background: use the white surface token there */
+html[data-theme=dark] :focus-visible,.feature-band :focus-visible,.btn.dark:focus-visible,.practice-hero :focus-visible{outline-color:var(--usam-surface)}

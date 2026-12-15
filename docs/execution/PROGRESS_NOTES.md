@@ -11,6 +11,7 @@
 | Snapshot id of the 2026-12-15 release | `docs/execution/DEPLOY_LOG.md` | The id of the console snapshot you took before the deploy |
 | D36 (GPU spend) | factory worker tasks (phase 4) | Yes or no, with a monthly cap. Until then those tasks use the mock model gateway |
 | D42 (wheelchair companion) | companion art tasks | Yes or no |
+| Disk space on the build host (this EC2, not the live server) | `/` is 98% full (1.8 GB free); `deploy/release.sh` refuses to run under 2 GB, so its tests fail here unless run with `TMPDIR=/dev/shm` | Free space on `/` (the agent cleaned only its own scratch, which is small) |
 | Server AWS CLI or an instance role | `deploy/release.sh` snapshot step | `sudo snap install aws-cli --classic` plus a role with `ec2:CreateSnapshot`, or keep taking the snapshot by hand and use `SKIP_SNAPSHOT=I_ACCEPT_NO_SNAPSHOT` |
 
 ## Decisions I made

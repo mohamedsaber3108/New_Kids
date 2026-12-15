@@ -21,7 +21,7 @@ test('muted text and kickers: the token reaches 4.5:1 on every measured backgrou
   for (const bg of SURFACES) assert.ok(ratio(tokens.ink_muted, bg) >= 4.5, `${tokens.ink_muted} on ${bg}: ${ratio(tokens.ink_muted, bg).toFixed(2)}`);
   assert.ok(ratio('#65776e', '#f7f6ef') < 4.5 && ratio('#63846e', '#f4f8f1') < 4.5, 'the gate failures were real');
   assert.ok(css.includes('html:not([data-theme=dark]){--muted:var(--usam-ink-muted)}'));
-  assert.ok(css.includes('.kicker{color:var(--usam-ink-muted)}'));
+  assert.ok(css.includes('.kicker:not(.light){color:var(--usam-ink-muted)}'));
 });
 
 test('focus ring: the focus token is at least 3:1 against the page and the surfaces, 3 px wide', () => {
@@ -32,4 +32,11 @@ test('focus ring: the focus token is at least 3:1 against the page and the surfa
 test('the contrast sheet loads after styles.css and uses tokens only', () => {
   assert.ok(main.indexOf("import './contrast.css'") > main.indexOf("import './styles.css'"));
   assert.deepEqual(lintText(css, 'contrast.css'), []);
+});
+
+test('dark bands: light kickers keep their light colour, and the focus ring switches to white there', () => {
+  assert.ok(css.includes('.kicker:not(.light)'), 'a light kicker on a dark band is not forced to the dark muted token');
+  assert.ok(css.includes('.feature-band :focus-visible') && css.includes('outline-color:var(--usam-surface)'));
+  // the darkest bands of the live site and the dark theme page
+  for (const bg of ['#093e30', '#072f27', '#10241e', '#193a2f', '#105e43']) assert.ok(ratio(tokens.surface, bg) >= 3, bg);
 });

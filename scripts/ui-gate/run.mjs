@@ -163,7 +163,9 @@ const isKnown = f => known && known.routes.includes(f.route) && known.failures.s
 const blocking = failures.filter(f => (f.sev === 'P0' || f.sev === 'P1') && !isKnown(f));
 const byId = {};
 for (const f of failures) (byId[f.id] ||= []).push(f);
-writeFileSync(join(out, 'report.json'), JSON.stringify({routes, summary: Object.fromEntries(Object.entries(byId).map(([k, v]) => [k, v.length])), failures}, null, 1));
+const checked = {};
+for (const r of results) for (const c of r.checks) { checked[c.id] ||= {run: 0, failed: 0}; checked[c.id].run++; if (!c.ok) checked[c.id].failed++; }
+writeFileSync(join(out, 'report.json'), JSON.stringify({routes, checked, summary: Object.fromEntries(Object.entries(byId).map(([k, v]) => [k, v.length])), failures}, null, 1));
 for (const [id, list] of Object.entries(byId)) console.log(`${list[0].sev} ${id}: ${list.length} failing combination(s). e.g. ${list[0].route} ${list[0].lang} ${list[0].width}px: ${list[0].detail}`);
 console.log(`UI GATE: ${blocking.length} blocking failure(s), ${failures.length - blocking.length} warning(s); ${results.length} checks; report ${join(out, 'report.json')}`);
 process.exit(blocking.length || impeccableFailed ? 1 : 0);
