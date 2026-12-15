@@ -28,3 +28,5 @@
   .desktop-nav.mobile-open{position:fixed;inset-inline:0;inset-block:68px 0;overflow-y:auto;z-index:40}
   .desktop-nav.mobile-open a{min-block-size:56px;font-size:1.125rem;border-block-end:1px solid var(--line)}
 }
+/* logo word "Kids": the live gold (3.4:1) fails UQ-11; a mix of two kit tokens keeps a warm gold at about 5:1 on white */
+.mark .mark-kids,.mark strong span{color:color-mix(in srgb,var(--usam-world-ent) 55%,var(--usam-ink))}
