@@ -2,9 +2,10 @@
 // Every existing kind of scoreActivity() is registered here WITHOUT a change in behaviour: score() calls the same
 // scorer, so the results are identical (parity tests). The registry adds what the anti-gaming rules need per kind:
 // the evidence kind, the bands, a minimum plausible answer time, and for single-choice kinds the item and option count.
-import {scoreActivity} from '../../src/engine.js';
+import {scoreActivity, activityItemKey, hasItem, SAME_DAY_XP} from '../../src/engine.js';
 import {evidenceKind} from './mastery-skill.mjs';
-import {activityItemKey} from '../content/skills.seed.mjs';
+
+export {SAME_DAY_XP};
 
 const registry = new Map();
 const ALL_BANDS = Object.freeze(['A', 'B', 'C', 'D']);
@@ -53,10 +54,12 @@ for (const [kind, extra] of EXISTING) {
 
 /** Younger children read more slowly: the minimum time is multiplied per band. */
 export const BAND_READ_FACTOR = Object.freeze({A: 2, B: 1.5, C: 1.2, D: 1});
-/** XP for the 1st, 2nd and 3rd (and later) time the same item is done on the same UTC day. */
-export const SAME_DAY_XP = Object.freeze([1, 0.5, 0]);
-/** Coins a child can earn in one active day, per band. */
-export const DAILY_COIN_CAP = Object.freeze({A: 30, B: 40, C: 50, D: 60});
+/** Coins a child can earn in one day, per band (1 coin = 25 XP; a full activity is 15 XP, so these are about
+ * 10 to 20 full activities a day). */
+export const DAILY_COIN_CAP = Object.freeze({A: 6, B: 8, C: 10, D: 12});
+/** "Tried every option": only for items with at least this many options, all picked within this window. With two
+ * options a wrong answer and a retry after feedback would look the same, so two-option items are never flagged. */
+export const EVERY_OPTION = Object.freeze({minOptions: 3, windowMs: 2 * 60 * 1000});
 /** The only anti-gaming flags a learning event may carry (no text). */
 export const FLAGS = Object.freeze(['too_fast', 'tried_every_option', 'repeat_same_day']);
 
@@ -67,18 +70,18 @@ export function minAnswerMs(kind, band = 'D') {
 
 /**
  * The anti-gaming flags for one new activity. `today` are this child's earlier activities of the same UTC day,
- * as {kind, detail} rows. Pure.
+ * as {kind, detail, at} rows. Pure. A child never sees these codes.
  */
-export function gamingFlags({kind, payload, durationMs = null, band = 'D', today = []}) {
+export function gamingFlags({kind, payload, durationMs = null, band = 'D', today = [], now = new Date()}) {
   const flags = [];
-  let key = null;
-  try { key = activityItemKey(kind, payload); } catch { key = null; }
-  const same = key ? today.filter(a => { try { return a.kind === kind && activityItemKey(a.kind, a.detail) === key; } catch { return false; } }) : [];
+  const item = hasItem(kind, payload) ? activityItemKey(kind, payload) : null;
+  const same = item ? today.filter(a => a.kind === kind && a.detail && activityItemKey(a.kind, a.detail) === item) : [];
   if (same.length) flags.push('repeat_same_day');
   if (Number.isFinite(durationMs) && durationMs > 0 && durationMs < minAnswerMs(kind, band)) flags.push('too_fast');
   const choice = registry.get(kind)?.choice;
-  if (choice && same.length + 1 >= choice.options) {
-    const tried = new Set([...same.map(a => choice.of(a.detail)), choice.of(payload)].filter(Number.isInteger));
+  if (choice && choice.options >= EVERY_OPTION.minOptions && same.length + 1 >= choice.options) {
+    const recent = same.filter(a => a.at && now - new Date(a.at) <= EVERY_OPTION.windowMs);
+    const tried = new Set([...recent.map(a => choice.of(a.detail)), choice.of(payload)].filter(Number.isInteger));
     if (tried.size >= choice.options) flags.push('tried_every_option');
   }
   return flags;

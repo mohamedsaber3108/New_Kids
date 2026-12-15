@@ -37,7 +37,9 @@ test('migration 9: table, constraints, cascade, rollback and re-apply',()=>{
   assert.equal(db.prepare('SELECT count(*) n FROM learning_events').get().n,0,'events go with the child');
   assert.equal(rollbackMigration(db,9),true);
   assert.ok(!db.prepare("SELECT name FROM sqlite_master WHERE name='learning_events'").get());
-  assert.deepEqual(runMigrations(db),[9]);
+  // T010: migration 15 adds a column to this table, so it is forgotten with it and runs again
+  assert.deepEqual(runMigrations(db),[9,15]);
+  assert.ok(db.prepare('PRAGMA table_info(learning_events)').all().some(c=>c.name==='flags'),'the column is back');
  }finally{db.close()}
 });
 

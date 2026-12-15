@@ -2,7 +2,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../server/app.mjs';
-import {register, kinds, describe, scoreRegistered, gamingFlags, minAnswerMs, BAND_READ_FACTOR, SAME_DAY_XP, DAILY_COIN_CAP, FLAGS} from '../server/engines/activity-registry.mjs';
+import {register, kinds, describe, scoreRegistered, gamingFlags, minAnswerMs, BAND_READ_FACTOR, SAME_DAY_XP, DAILY_COIN_CAP, FLAGS, EVERY_OPTION} from '../server/engines/activity-registry.mjs';
+import {SAME_DAY_XP as ENGINE_SAME_DAY_XP, activityItemKey as engineKey} from '../src/engine.js';
+import {activityItemKey as seedKey} from '../server/content/skills.seed.mjs';
 import {EVENT_FLAGS, recordEvent} from '../server/engines/events.mjs';
 import {openDatabase} from '../server/db.mjs';
 import {scoreActivity, xpFromActivities} from '../src/engine.js';
@@ -47,8 +49,13 @@ test('registry: every existing kind is registered and scores exactly as scoreAct
   for (const k of kinds()) assert.ok(describe(k).evidenceKind && describe(k).bands.length === 4, k);
 });
 
-test('anti-gaming 1: the same item on the same day gives 100 %, 50 %, then 0 % XP; other items and days are untouched', () => {
+test('anti-gaming 1: an item already done fully right that day gives 100 %, 50 %, then 0 % XP; retries after a miss keep full XP', () => {
   assert.deepEqual(SAME_DAY_XP, [1, 0.5, 0]);
+  assert.equal(SAME_DAY_XP, ENGINE_SAME_DAY_XP, 'one constant, shared');
+  for (const [kind, p] of payloads().slice(0, 200)) assert.equal(seedKey(kind, p), engineKey(kind, p), 'one item key for XP and the skill map');
+  const miss = (at) => ({kind: 'AGE_CHALLENGE', score: 0, total: 1, detail: {id: 'age-10-english-1', choice: 1}, at});
+  const hit = (at) => ({kind: 'AGE_CHALLENGE', score: 1, total: 1, detail: {id: 'age-10-english-1', choice: 0}, at});
+  assert.equal(xpFromActivities([miss('2026-05-01T10:00:00Z'), hit('2026-05-01T10:01:00Z')]), 15, 'wrong, then right after feedback: full XP for the right one');
   const act = (at, id = 'age-10-english-1') => ({kind: 'AGE_CHALLENGE', score: 1, total: 1, detail: {id, choice: 0}, at});
   assert.equal(xpFromActivities([act('2026-05-01T10:00:00Z')]), 15);
   assert.equal(xpFromActivities([act('2026-05-01T10:00:00Z'), act('2026-05-01T10:05:00Z')]), 15 + 8);
@@ -85,26 +92,35 @@ test('anti-gaming 2: an answer faster than the plausible time per kind and band 
 });
 
 test('anti-gaming 3: trying every option of a single-choice item on one day is flagged', () => {
+  const T = '2026-05-01T10:00:30.000Z';
   const p = c => ({id: 'age-10-english-1', choice: c});
-  const today = [{kind: 'AGE_CHALLENGE', detail: p(0)}, {kind: 'AGE_CHALLENGE', detail: p(1)}];
-  assert.ok(gamingFlags({kind: 'AGE_CHALLENGE', payload: p(2), today}).includes('tried_every_option'));
+  const today = [{kind: 'AGE_CHALLENGE', detail: p(0), at: '2026-05-01T10:00:00.000Z'}, {kind: 'AGE_CHALLENGE', detail: p(1), at: '2026-05-01T10:00:15.000Z'}];
+  assert.ok(gamingFlags({kind: 'AGE_CHALLENGE', payload: p(2), today, now: new Date(T)}).includes('tried_every_option'));
   assert.ok(!gamingFlags({kind: 'AGE_CHALLENGE', payload: p(1), today: [today[0]]}).includes('tried_every_option'), 'two of three: not yet');
   assert.ok(!gamingFlags({kind: 'AGE_CHALLENGE', payload: p(1), today: [{kind: 'AGE_CHALLENGE', detail: p(1)}, {kind: 'AGE_CHALLENGE', detail: p(1)}]}).includes('tried_every_option'), 'the same option again is not every option');
-  assert.ok(gamingFlags({kind: 'AI_TOPIC', payload: {topic: 'privacy-mission', level: 1, choice: 1}, today: [{kind: 'AI_TOPIC', detail: {topic: 'privacy-mission', level: 1, choice: 0}}]}).includes('tried_every_option'), 'two options');
-  assert.ok(gamingFlags({kind: 'AGE_CHALLENGE', payload: p(2), today}).includes('repeat_same_day'));
+  assert.ok(!gamingFlags({kind: 'AI_TOPIC', payload: {topic: 'privacy-mission', level: 1, choice: 1}, today: [{kind: 'AI_TOPIC', detail: {topic: 'privacy-mission', level: 1, choice: 0}, at: T}], now: new Date(T)}).includes('tried_every_option'), 'two options: a retry after feedback is never flagged');
+  const old = new Date(Date.parse(T) - EVERY_OPTION.windowMs - 1000).toISOString();
+  assert.ok(!gamingFlags({kind: 'AGE_CHALLENGE', payload: p(2), today: [{kind: 'AGE_CHALLENGE', detail: p(0), at: old}, {kind: 'AGE_CHALLENGE', detail: p(1), at: T}], now: new Date(T)}).includes('tried_every_option'), 'outside the two-minute window: not flagged');
+  for (const kind of ['AI_TRUTH', 'CODE_LAB', 'STORY', 'SIMULATION']) assert.deepEqual(gamingFlags({kind, payload: {choices: [0, 0, 0]}, today: [{kind, detail: {choices: [1, 1, 1]}, at: T}], now: new Date(T)}), [], kind + ' names no item: no repeat flag');
+  assert.ok(gamingFlags({kind: 'AGE_CHALLENGE', payload: p(2), today, now: new Date(T)}).includes('repeat_same_day'));
   assert.deepEqual(gamingFlags({kind: 'AGE_CHALLENGE', payload: p(2), today: [{kind: 'AGE_CHALLENGE', detail: {id: 'other', choice: 0}}]}), [], 'another item: nothing');
 });
 
-test('anti-gaming 4: coins are capped per active day and per band', () => {
-  assert.deepEqual(DAILY_COIN_CAP, {A: 30, B: 40, C: 50, D: 60});
+test('anti-gaming 4: coins are capped per day and per band', () => {
+  assert.deepEqual(DAILY_COIN_CAP, {A: 6, B: 8, C: 10, D: 12});
   const acts = Array.from({length: 200}, (_, i) => ({kind: 'AGE_CHALLENGE', score: 1, total: 1, detail: {id: 'item-' + i, choice: 0}, at: '2026-05-01T10:00:00Z'}));
   const free = gamificationSummary({activities: acts}, new Date('2026-05-01T12:00:00Z'));
   assert.equal(free.coins, Math.floor(200 * 15 / 25), 'no cap given: the old rule');
   const capped = gamificationSummary({activities: acts}, new Date('2026-05-01T12:00:00Z'), {dailyCoinCap: DAILY_COIN_CAP.A});
-  assert.equal(capped.coins, 30, 'one day in band A');
+  assert.equal(capped.coins, 6, 'one day in band A');
   assert.equal(capped.xp, free.xp, 'the cap changes coins, not XP');
-  const twoDays = gamificationSummary({activities: acts.map((a, i) => ({...a, at: i % 2 ? '2026-05-02T10:00:00Z' : a.at}))}, new Date('2026-05-02T12:00:00Z'), {dailyCoinCap: 30});
-  assert.equal(twoDays.coins, 60);
+  const twoDays = gamificationSummary({activities: acts.map((a, i) => ({...a, at: i % 2 ? '2026-05-02T10:00:00Z' : a.at}))}, new Date('2026-05-02T12:00:00Z'), {dailyCoinCap: 6});
+  assert.equal(twoDays.coins, 12, 'each day on its own');
+  // a busy day does not cover a quiet one: 200 activities on day 1, 2 on day 2 -> 6 + 1
+  const lop = [...acts, ...[0, 1].map(i => ({kind: 'AGE_CHALLENGE', score: 1, total: 1, detail: {id: 'x' + i, choice: 0}, at: '2026-05-02T10:00:00Z'}))];
+  assert.equal(gamificationSummary({activities: lop}, new Date('2026-05-02T12:00:00Z'), {dailyCoinCap: 6}).coins, 6 + 1);
+  const small = gamificationSummary({activities: acts.slice(0, 5)}, new Date('2026-05-01T12:00:00Z'), {dailyCoinCap: 6});
+  assert.equal(small.coins, Math.floor(5 * 15 / 25), 'under the cap nothing changes');
 });
 
 test('flags are stored on learning events as codes only', () => {
@@ -137,11 +153,12 @@ test('http: a quick repeat is flagged on the event and in the reply; a guess pat
     const kid = (await call('/api/guardians/learners/' + id + '/enter', {method: 'POST', cookie: g, body: {}})).cookie;
     const post = (choice, durationMs) => call('/api/activities', {method: 'POST', cookie: kid, body: {kind: 'AGE_CHALLENGE', payload: {id: 'age-10-english-1', choice}, ...(durationMs ? {durationMs} : {})}});
     const first = await post(0, 5000);
-    assert.equal(first.status, 201); assert.equal(first.data.flags, undefined, 'a normal first answer has no flag');
+    assert.equal(first.status, 201);
     const second = await post(1, 200);
-    assert.deepEqual(second.data.flags.sort(), ['repeat_same_day', 'too_fast']);
     const third = await post(2, 5000);
-    assert.ok(third.data.flags.includes('tried_every_option')); assert.equal(third.data.suggestExample, true);
+    for (const r of [first, second, third]) assert.ok(!('flags' in r.data) && !JSON.stringify(r.data).includes('too_fast'), 'a child never gets the codes');
+    assert.equal(third.data.suggestExample, true, 'a neutral offer of an example instead');
+    assert.equal(first.data.suggestExample, undefined);
     const rows = app.db.prepare("SELECT flags, independent FROM learning_events WHERE learner_id=? AND object_type='activity' ORDER BY at, id").all(id);
     assert.deepEqual(rows.map(r => [r.flags, r.independent]), [[null, 1], ['["repeat_same_day","too_fast"]', 0], ['["repeat_same_day","tried_every_option"]', 0]]);
     const exported = await call('/api/guardian/children/' + id + '/export', {cookie: (await call('/api/auth/login', {method: 'POST', body: {email, password}})).cookie});

@@ -33,7 +33,8 @@ test('upgrade check: this version migrates an old database, loses nothing, and l
   const before=sha(file);
   const r=checkUpgrade(file);
   assert.deepEqual(r.problems,[]);assert.equal(r.ok,true);
-  assert.deepEqual(r.applied,[8,9,10,11],'the four new migrations ran on the copy');
+  // the copy is rolled back to 7 by undoing 11 to 8; undoing 9 also forgets 15 (it changes 9's table, T010), so 15 runs again
+  assert.deepEqual(r.applied,[8,9,10,11,15],'the rolled back migrations ran on the copy');
   assert.equal(r.before.learners.rows,2);assert.equal(r.after.learners.rows,2);
   assert.ok(!('learning_events' in r.before)&&'learning_events' in r.after&&'levels' in r.after&&'skills' in r.after);
   assert.ok(r.after.learners.columns.includes('experience_band')&&r.after.learners.columns.includes('band_override'));

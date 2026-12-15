@@ -60,16 +60,35 @@ export function xpFromEvidence({completed={},projects=[]}){
   return Object.values(completed).reduce((sum,n)=>sum+Math.max(0,Number(n)||0)*10,0)+projects.length*25;
 }
 
-// T010 (blueprint 10.6): the same item done again on the same UTC day gives 100 %, then 50 %, then 0 % of its XP.
-// The item comes from the stored activity detail; an activity with no detail (or no item id) is never reduced.
-const SAME_DAY_XP=[1,.5,0];
-const activityItem=a=>{const d=a?.detail;if(!d||typeof d!=='object')return null;const id=d.id??d.challengeId??d.caseId??(d.topic!==undefined?d.topic+':'+d.level:d.track!==undefined?d.track+':'+d.level:null);return id===null||id===undefined?null:a.kind+'|'+id};
+/** The item an activity is about (one definition for XP, anti-gaming and the skill map). Kinds whose payload names
+ * no item (AI_TRUTH, CODE_LAB, STORY, SIMULATION) get 'activity:<kind>'. */
+export function activityItemKey(kind,payload){
+  const p=payload||{};
+  switch(kind){
+    case 'AGE_CHALLENGE':return 'age:'+p.id;
+    case 'ENGLISH_SKILL':return `english:${p.track}:${p.level}`;
+    case 'AI_TOPIC':return `ai:${p.topic}:${p.level}`;
+    case 'CODE_CHALLENGE':return 'coding:'+p.challengeId;
+    case 'THINKING_CASE':return 'thinking:'+p.caseId;
+    case 'STORY_PATH':return 'story:'+p.id;
+    case 'SIMULATION_CASE':return 'simulation:'+p.id;
+    default:return 'activity:'+kind;
+  }
+}
+/** True when the kind's payload names an item, so repeats of the same item can be seen. */
+export const hasItem=(kind,payload)=>!activityItemKey(kind,payload).startsWith('activity:');
+
+// T010 (blueprint 10.6): XP for an item already done fully right on the same UTC day: 100 %, then 50 %, then 0 %.
+// A retry after a wrong or partial answer keeps full XP (that is learning, not farming). Activities with no stored
+// detail, no date, or no item are never reduced.
+export const SAME_DAY_XP=Object.freeze([1,.5,0]);
 export function xpFromActivities(activities=[]){
-  const seen=new Map();
+  const perfect=new Map();
   return [...activities].sort((x,y)=>String(x.at||'').localeCompare(String(y.at||''))).reduce((sum,a)=>{
     const base=Math.round(15*Math.max(0,Number(a.score)||0)/Math.max(1,Number(a.total)||1));
-    const item=activityItem(a);if(!item||!a.at)return sum+base;
-    const key=item+'|'+String(a.at).slice(0,10),n=seen.get(key)||0;seen.set(key,n+1);
+    if(!a.at||!a.detail||typeof a.detail!=='object'||!hasItem(a.kind,a.detail))return sum+base;
+    const key=activityItemKey(a.kind,a.detail)+'|'+String(a.at).slice(0,10),n=perfect.get(key)||0;
+    if(Number(a.total)>0&&Number(a.score)===Number(a.total))perfect.set(key,n+1);
     return sum+Math.round(base*SAME_DAY_XP[Math.min(n,SAME_DAY_XP.length-1)]);
   },0);
 }
