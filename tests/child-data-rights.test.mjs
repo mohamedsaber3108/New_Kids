@@ -73,7 +73,7 @@ before(async()=>{
   app.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(h(lt),gid,lid,Date.now()+3600_000,at);
   app.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(h(gt),gid,null,Date.now()+3600_000,at);
   app.db.prepare('INSERT INTO learner_level_position VALUES(?,?,?,?)').run(lid,'math',9,at); // T013
-  app.db.prepare('INSERT INTO mission_step_progress VALUES(?,?,?,?,?,?,?)').run(lid,'m-test',1,'{}',1,0,at); // T014
+  app.db.prepare('INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,?,?,?,?)').run(lid,'m-test',1,'{}',1,0,0,at); // T014
   f={guardianId:gid,learnerId:lid,learner:'kids_session='+lt,guardian:'kids_session='+gt};
   const L=(path,method,body)=>call(path,{method,cookie:f.learner,body}),G=(path,method,body)=>call(path,{method,cookie:f.guardian,body});
   const ok=async(p,codes=[200,201,202])=>{const r=await p;assert.ok(codes.includes(r.status),JSON.stringify(r));return r};

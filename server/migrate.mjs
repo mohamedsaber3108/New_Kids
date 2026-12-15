@@ -460,6 +460,7 @@ export const migrations = [
         response_json TEXT NOT NULL,
         correct INTEGER NOT NULL DEFAULT 0 CHECK(correct IN (0,1)),
         hints_used INTEGER NOT NULL DEFAULT 0 CHECK(hints_used >= 0),
+        attempts INTEGER NOT NULL DEFAULT 0 CHECK(attempts >= 0),
         updated_at TEXT NOT NULL,
         PRIMARY KEY(learner_id, mission_id, step)
       );`);

@@ -8,26 +8,33 @@ const FEEDBACK = {
 };
 
 function progressRows(db, learnerId, missionId) {
-  return db.prepare('SELECT step,correct,hints_used FROM mission_step_progress WHERE learner_id=? AND mission_id=? ORDER BY step').all(learnerId, missionId);
+  return db.prepare('SELECT step,correct,hints_used,attempts FROM mission_step_progress WHERE learner_id=? AND mission_id=? ORDER BY step').all(learnerId, missionId);
 }
 
-/** h: db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id */
+function stepRow(db, learnerId, missionId, step) {
+  return db.prepare('SELECT correct,hints_used,attempts FROM mission_step_progress WHERE learner_id=? AND mission_id=? AND step=?').get(learnerId, missionId, step);
+}
+
+/** h: db, s, method, p, req, res, json, fail, body, requireRole, now, emit, privateInfo, limited */
 export async function handleMissionV2Routes(h) {
-  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id} = h;
+  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, privateInfo, limited} = h;
   if (method === 'POST' && p === '/api/hints') {
     if (!requireRole(res, s, ['LEARNER'])) return true;
     const b = await body(req);
     const mission = getMission(b?.mission_id);
-    if (!mission || !isV2(mission)) return false;
+    if (!mission || !isV2(mission)) return false; // the legacy hint route keeps its own shape
+    if (limited('mv2-hint:' + s.learner_id, 30)) return fail(res, 429, 'rate_limited'), true;
     const stepN = Number(b.step);
     if (!Number.isInteger(stepN) || stepN < 1) return fail(res, 400, 'invalid_step'), true;
-    const row = db.prepare('SELECT hints_used FROM mission_step_progress WHERE learner_id=? AND mission_id=? AND step=?').get(s.learner_id, mission.id, stepN);
+    const row = stepRow(db, s.learner_id, mission.id, stepN);
     const used = row?.hints_used || 0;
     const hint = hintFor(mission, stepN, used);
     if (!hint) return json(res, 200, {rung: null, text: null}), true;
     db.prepare(`INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,updated_at) VALUES(?,?,?,?,?,?,?)
       ON CONFLICT(learner_id,mission_id,step) DO UPDATE SET hints_used=excluded.hints_used,updated_at=excluded.updated_at`)
       .run(s.learner_id, mission.id, stepN, '{}', 0, Math.min(4, used + 1), now());
+    const skills = Array.isArray(mission.skill_ids) ? mission.skill_ids : [];
+    if (skills.length) emit(s.learner_id, {verb: 'hinted', objectType: 'mission', objectId: mission.id, step: stepN, success: null, hintsUsed: hint.rung, independent: false, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + mission.id + ':' + stepN + ':hint:' + hint.rung});
     return json(res, 200, hint), true;
   }
   const match = p.match(/^\/api\/learner\/missions\/([^/]+)(?:\/(steps)\/(\d+)\/(answer)|\/(progress))?$/);
@@ -49,33 +56,53 @@ export async function handleMissionV2Routes(h) {
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
     const rows = progressRows(db, s.learner_id, missionId);
-    return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used})), resume: resumeStep(mission, rows)}), true;
+    return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts})), resume: resumeStep(mission, rows)}), true;
   }
 
   if (method === 'POST' && action === 'answer') {
     if (!requireRole(res, s, ['LEARNER'])) return true;
+    if (limited('mv2-answer:' + s.learner_id, 60)) return fail(res, 429, 'rate_limited'), true;
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
     const stepN = Number(match[3]);
+    const step = mission.steps.find(x => x.n === stepN);
+    if (!step) return fail(res, 400, 'invalid_step'), true;
     const b = await body(req);
     if (!b || typeof b !== 'object' || !('response' in b)) return fail(res, 400, 'invalid_response'), true;
+    const prior = stepRow(db, s.learner_id, missionId, stepN);
+    const hintsUsed = prior?.hints_used || 0;
     let result;
-    try { result = scoreStep(mission, stepN, b.response); } catch { return fail(res, 400, 'invalid_step'), true;
+    try { result = scoreStep(mission, stepN, b.response, hintsUsed); } catch (e) {
+      return fail(res, e.message === 'missing_key' ? 422 : 400, e.message === 'missing_key' ? 'mission_key_missing' : 'invalid_step'), true;
     }
-    db.prepare(`INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,updated_at) VALUES(?,?,?,?,?,?,?)
-      ON CONFLICT(learner_id,mission_id,step) DO UPDATE SET response_json=excluded.response_json,correct=excluded.correct,updated_at=excluded.updated_at`)
-      .run(s.learner_id, missionId, stepN, JSON.stringify(b.response), result.correct ? 1 : 0, 0, now());
+    if (step.activity.type !== 'reflect' && privateInfo?.test(JSON.stringify(b.response))) return fail(res, 400, 'private_information'), true;
+    const attemptNo = (prior?.attempts || 0) + 1;
+    const stored = step.activity.type === 'reflect' ? '{}' : JSON.stringify(b.response);
+    db.prepare(`INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,?,?,?,?)
+      ON CONFLICT(learner_id,mission_id,step) DO UPDATE SET response_json=excluded.response_json,correct=MAX(mission_step_progress.correct,excluded.correct),hints_used=MAX(mission_step_progress.hints_used,excluded.hints_used),attempts=excluded.attempts,updated_at=excluded.updated_at`)
+      .run(s.learner_id, missionId, stepN, stored, result.correct ? 1 : 0, hintsUsed, attemptNo, now());
     const skills = Array.isArray(mission.skill_ids) ? mission.skill_ids : [];
-    if (skills.length) emit(s.learner_id, {verb: 'answered', objectType: 'mission', objectId: missionId, step: stepN, success: result.correct, independent: result.correct && result.evidence_weight >= 0.75, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':' + stepN + ':' + id()});
+    const wasCorrect = !!prior?.correct;
+    const rowsBefore = progressRows(db, s.learner_id, missionId);
+    const wasComplete = resumeStep(mission, rowsBefore) === null;
+    if (skills.length && step.activity.type !== 'reflect') {
+      if (result.correct && !wasCorrect) {
+        emit(s.learner_id, {verb: 'answered', objectType: 'mission', objectId: missionId, step: stepN, success: 1, hintsUsed, independent: hintsUsed === 0 && result.evidence_weight >= 0.75, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':' + stepN + ':correct'});
+      } else if (!result.correct && !wasCorrect) {
+        emit(s.learner_id, {verb: 'answered', objectType: 'mission', objectId: missionId, step: stepN, success: 0, hintsUsed, independent: false, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':' + stepN + ':wrong:' + attemptNo});
+      }
+    }
     const rows = progressRows(db, s.learner_id, missionId);
     const resume = resumeStep(mission, rows);
-    if (resume === null && skills.length) emit(s.learner_id, {verb: 'completed', objectType: 'mission', objectId: missionId, success: true, independent: true, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':complete:' + s.learner_id});
+    if (resume === null && !wasComplete && skills.length) {
+      emit(s.learner_id, {verb: 'completed', objectType: 'mission', objectId: missionId, success: 1, hintsUsed, independent: hintsUsed === 0, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':complete:' + s.learner_id});
+    }
     return json(res, 200, {
       correct: result.correct,
       feedback_state: result.feedback_state,
       feedback: FEEDBACK[result.feedback_state],
       ...(result.misconception_id ? {misconception_id: result.misconception_id} : {}),
-      next_hint_available: !!hintFor(mission, stepN, rows.find(r => r.step === stepN)?.hints_used || 0),
+      next_hint_available: !!hintFor(mission, stepN, hintsUsed),
       resume,
     }), true;
   }

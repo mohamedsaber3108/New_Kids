@@ -1,12 +1,16 @@
 // T014 (P-34): Mission Public view, step scoring, resume and hints for schema_version >= 2 missions.
 // Keys stay here. `publicView` builds the only shape a browser may receive.
-import {activityType, publicView, scoreActivityV2, BATCH_1} from './registry.mjs';
+import {activityType, publicView, scoreActivityV2, BATCH_1, assertNoKeys} from './registry.mjs';
 
 const catalog = new Map();
 
 export function setMissionCatalog(missions) {
   catalog.clear();
-  for (const m of missions || []) if (m && m.id) catalog.set(m.id, m);
+  for (const m of missions || []) {
+    if (!m || !m.id) continue;
+    const steps = [...(m.steps || [])].map((s, i) => ({...s, n: Number.isInteger(s.n) ? s.n : i + 1})).sort((a, b) => a.n - b.n);
+    catalog.set(m.id, {...m, steps});
+  }
 }
 
 export function getMission(id) {
@@ -20,9 +24,12 @@ export function isV2(mission) {
 /** MissionPublic (contracts.d.ts): no keys, no answer_key_ref, no key fields in payloads. */
 export function missionPublic(mission) {
   if (!isV2(mission)) throw new Error('not_v2');
+  assertNoKeys(mission.say || {}, 'mission.say');
   const steps = [...(mission.steps || [])].sort((a, b) => (a.n || 0) - (b.n || 0)).map((s, i) => {
     const type = s.activity?.type;
     if (!BATCH_1.includes(type)) throw new Error('unsupported_activity_type:' + type);
+    assertNoKeys(s.say || {}, 'step.say');
+    if (s.activity.prompt) assertNoKeys(s.activity.prompt, 'step.prompt');
     const payload = publicView(type, s.activity.payload);
     return {
       n: s.n || i + 1,
@@ -32,7 +39,7 @@ export function missionPublic(mission) {
         type,
         ...(s.activity.prompt ? {prompt: s.activity.prompt} : {}),
         payload,
-        hints_count: Array.isArray(s.activity.hints) ? s.activity.hints.length : 0,
+        hints_count: Array.isArray(s.activity.hints) ? Math.min(4, s.activity.hints.length) : 0,
       },
     };
   });
@@ -40,16 +47,16 @@ export function missionPublic(mission) {
 }
 
 export function stepOf(mission, n) {
-  return (mission?.steps || []).find(s => (s.n || (mission.steps.indexOf(s) + 1)) === Number(n)) || null;
+  return (mission?.steps || []).find(s => (Number.isInteger(s.n) ? s.n : (mission.steps.indexOf(s) + 1)) === Number(n)) || null;
 }
 
-export function scoreStep(mission, n, response) {
+export function scoreStep(mission, n, response, hintsUsed = 0) {
   const step = stepOf(mission, n);
   if (!step) throw new Error('unknown_step');
   const ref = step.activity?.answer_key_ref;
   const key = ref ? mission.keys?.[ref] : step.activity?.keys;
   if (!key) throw new Error('missing_key');
-  return scoreActivityV2(step.activity.type, key, response);
+  return scoreActivityV2(step.activity.type, key, response, {hintsUsed});
 }
 
 /** Resume: the first step without a correct answer; null when every step is done. */
@@ -66,8 +73,9 @@ export function resumeStep(mission, progressRows) {
 export function hintFor(mission, n, used = 0) {
   const step = stepOf(mission, n);
   const hints = Array.isArray(step?.activity?.hints) ? step.activity.hints : [];
-  if (!hints.length || used >= hints.length) return null;
-  return {rung: Math.min(4, used + 1), text: hints[used]};
+  const max = Math.min(4, hints.length);
+  if (!max || used >= max) return null;
+  return {rung: used + 1, text: hints[used]};
 }
 
 export {activityType};

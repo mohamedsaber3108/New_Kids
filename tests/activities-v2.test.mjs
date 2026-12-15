@@ -9,6 +9,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {createApp} from '../server/app.mjs';
 import {BATCH_1, activityType, publicView, scoreActivityV2} from '../server/engines/activities/registry.mjs';
 import {setMissionCatalog, missionPublic, scoreStep, resumeStep, hintFor} from '../server/engines/activities/runtime.mjs';
+import {loadMissionCatalog} from '../server/engines/activities/catalog.mjs';
 import {validateSchema} from '../server/engines/activities/schema.mjs';
 
 const payload = {
@@ -104,6 +105,67 @@ test('scorers: correct, partial and misconception paths for every batch 1 type',
   const noAnswer = scoreActivityV2('choose_one', keys.choose_one, {});
   assert.equal(noAnswer.feedback_state, 'incorrect');
   assert.equal(noAnswer.evidence_weight, 0);
+  const hinted = scoreActivityV2('choose_one', keys.choose_one, goodAnswers.choose_one, {hintsUsed: 1});
+  assert.equal(hinted.correct, true);
+  assert.ok(hinted.evidence_weight <= 0.5, 'a hint lowers the evidence weight');
+});
+
+test('public view fails closed when a payload carries key-like fields', () => {
+  const polluted = {...payload.choose_one, options: [{...payload.choose_one.options[0], correct: true}, payload.choose_one.options[1]]};
+  assert.throws(() => publicView('choose_one', polluted), /key_leak/);
+  const m = fixture();
+  m.steps[0].activity.payload = polluted;
+  assert.throws(() => missionPublic(m), /key_leak/);
+  assert.throws(() => publicView('choose_one', {...payload.choose_one, solution: {order: ['o1']}}), /key_leak/);
+});
+
+test('scorers reject duplicate and over-selected answers', () => {
+  const all = scoreActivityV2('choose_many', keys.choose_many, {optionIds: ['o1', 'o2', 'o3']});
+  assert.equal(all.correct, false);
+  assert.equal(all.partial, 0.5);
+  const dup = scoreActivityV2('choose_many', keys.choose_many, {optionIds: ['o1', 'o1', 'o2']});
+  assert.equal(dup.correct, true, 'duplicates do not inflate a correct set');
+  const bins = scoreActivityV2('sort', keys.sort, {bins: {b1: ['i1', 'i2'], b2: ['i2']}});
+  assert.equal(bins.correct, false, 'an item in two bins is not correct');
+  const pairs = scoreActivityV2('match', keys.match, {pairs: [['i1', 't1'], ['i1', 't1'], ['i2', 't2']]});
+  assert.equal(pairs.correct, true, 'duplicate pairs are deduped');
+  const empty = scoreActivityV2('choose_many', {correct_ids: []}, {optionIds: []});
+  assert.equal(empty.correct, false, 'an empty key and answer is not correct');
+  const tf = scoreActivityV2('true_false_why', keys.true_false_why, {value: false, whyId: 'w1'});
+  assert.equal(tf.misconception_id, 'mc.tf');
+  const skipped = scoreActivityV2('reflect', keys.reflect, {skipped: true});
+  assert.equal(skipped.correct, true);
+  assert.equal(skipped.skipped, true);
+  assert.equal(skipped.evidence_weight, 0);
+  const arabicDigits = scoreActivityV2('cloze', {blanks: {f1: '٣'}}, {answers: {f1: '3'}});
+  assert.equal(arabicDigits.correct, true);
+});
+
+test('v1 missions and legacy hints are not captured by the v2 runtime', async () => {
+  const file = 'tests/.tmp-missions-v2.json';
+  writeFileSync(file, JSON.stringify([{id: 'v1', schema_version: 1, steps: []}, {id: 'v2', schema_version: 2, steps: []}]));
+  try { assert.equal(loadMissionCatalog(file), 1); } finally { rmSync(file, {force: true}); setMissionCatalog([fixture()]); }
+  const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123'});
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + app.server.address().port;
+  const call = async (path, {method = 'GET', body, cookie} = {}) => {
+    const res = await fetch(base + path, {method, headers: {...(body ? {'Content-Type': 'application/json'} : {}), ...(method !== 'GET' ? {Origin: base} : {}), ...(cookie ? {Cookie: cookie} : {})}, body: body ? JSON.stringify(body) : undefined});
+    return {status: res.status, data: await res.json().catch(() => null), cookie: (res.headers.get('set-cookie') || '').split(';')[0]};
+  };
+  try {
+    const admin = (await call('/api/auth/login', {method: 'POST', body: {email: 'admin@example.test', password: 'Admin-Password-Long-123'}})).cookie;
+    await call('/api/auth/register', {method: 'POST', body: {email: 'v1@example.test', password: 'Guardian-Password-123', displayName: 'Parent'}});
+    const gid = (await call('/api/admin/guardians/pending', {cookie: admin})).data.guardians.find(g => g.email === 'v1@example.test').id;
+    await call('/api/admin/guardians/' + gid + '/approve', {method: 'POST', cookie: admin, body: {attestation: true}});
+    const g = (await call('/api/auth/login', {method: 'POST', body: {email: 'v1@example.test', password: 'Guardian-Password-123'}})).cookie;
+    const id = (await call('/api/guardians/learners', {method: 'POST', cookie: g, body: {nickname: 'V1 Kid', ageYear: 12}})).data.id;
+    const kid = (await call('/api/guardians/learners/' + id + '/enter', {method: 'POST', cookie: g, body: {}})).cookie;
+    assert.equal((await call('/api/learner/missions/v1', {cookie: kid})).status, 404);
+    const legacy = await call('/api/hints', {method: 'POST', cookie: kid, body: {}});
+    assert.equal(legacy.status, 400);
+    assert.equal(legacy.data.error, 'invalid_hint', 'the legacy hint handler answers, not the v2 route');
+    assert.equal((await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'v1', step: 1}})).status, 400);
+  } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); setMissionCatalog([]); }
 });
 
 test('public mission: no key refs or key objects in the payload', () => {
@@ -194,7 +256,16 @@ test('http: public mission, answer, progress, resume and hint ladder', async () 
     assert.equal(bad.data.correct, false);
     assert.equal(bad.data.misconception_id, 'mc.pick');
     const progress = await call('/api/learner/missions/code.L02.test-mission/progress', {cookie: kid});
-    assert.equal(progress.data.resume, 1, 'the latest answer was wrong, so step 1 is not complete');
+    assert.equal(progress.data.resume, 2, 'a later wrong answer does not take away a step already completed');
+    assert.equal(progress.data.steps[0].correct, true);
+    const event = app.db.prepare("SELECT * FROM learning_events WHERE source='mission_v2' ORDER BY at,id").get();
+    assert.ok(event, 'the first correct answer writes one event');
+    assert.deepEqual(JSON.parse(event.skill_ids), ['code.L02.s1', 'code.L02.s2']);
+    assert.equal(event.dedupe_key, 'mission-v2:code.L02.test-mission:1:correct');
+    const count = app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2'").get().n;
+    const replay = await call('/api/learner/missions/code.L02.test-mission/steps/1/answer', {method: 'POST', cookie: kid, body: {response: {optionId: 'o1'}}});
+    assert.equal(replay.data.correct, true);
+    assert.equal(app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2'").get().n, count, 'a replay does not add mastery evidence twice');
     const hint = await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'code.L02.test-mission', step: 1}});
     assert.deepEqual(hint.data, {rung: 1, text: {ar: 'فكّر', en: 'Think'}});
     const hint2 = await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'code.L02.test-mission', step: 1}});

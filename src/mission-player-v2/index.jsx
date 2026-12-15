@@ -4,13 +4,13 @@ import React, {useEffect, useState} from 'react';
 import {api} from '../api.js';
 import './mission-player-v2.css';
 
-function Choice({options, value, onChange, multi = false, lang}) {
-  return <div className="mv2-choices" role={multi ? 'group' : 'radiogroup'}>
+function Choice({options, value, onChange, multi = false, lang, name}) {
+  return <div className="mv2-choices" role={multi ? 'group' : 'radiogroup'} aria-label={name}>
     {options.map(o => {
       const label = o.text ? (lang === 'ar' ? o.text.ar : o.text.en) : o.label;
       const selected = multi ? (value || []).includes(o.id) : value === o.id;
       return <label key={o.id} className="mv2-choice">
-        <input type={multi ? 'checkbox' : 'radio'} checked={selected} onChange={() => {
+        <input type={multi ? 'checkbox' : 'radio'} name={multi ? undefined : name} checked={selected} onChange={() => {
           if (multi) onChange(selected ? value.filter(x => x !== o.id) : [...(value || []), o.id]);
           else onChange(o.id);
         }}/>
@@ -25,18 +25,19 @@ export function Activity({activity, lang, tr, onResponse, disabled}) {
   const [value, setValue] = useState(null);
   const type = activity.type;
   const respond = next => { setValue(next); onResponse(next); };
-  if (type === 'choose_many') return <Choice multi options={p.options} value={value || []} onChange={respond} lang={lang}/>;
+  if (type === 'choose_one') return <Choice options={p.options} value={value} onChange={respond} lang={lang} name="choose_one"/>;
+  if (type === 'choose_many') return <Choice multi options={p.options} value={value || []} onChange={respond} lang={lang} name="choose_many"/>;
   if (type === 'choose_with_reason') return <div>
-    <Choice options={p.options} value={value?.optionId} onChange={id => respond({...value, optionId: id})} lang={lang}/>
+    <Choice options={p.options} value={value?.optionId} onChange={id => respond({...value, optionId: id})} lang={lang} name="choose_with_reason_option"/>
     <fieldset><legend>{tr('لماذا؟', 'Why?')}</legend>
-      <Choice options={p.reasons} value={value?.reasonId} onChange={id => respond({...value, reasonId: id})} lang={lang}/></fieldset>
+      <Choice options={p.reasons} value={value?.reasonId} onChange={id => respond({...value, reasonId: id})} lang={lang} name="choose_with_reason_reason"/></fieldset>
   </div>;
   if (type === 'true_false_why') return <div>
     <div className="mv2-choices" role="radiogroup">
       {[true, false].map(v => <label key={String(v)} className="mv2-choice"><input type="radio" name="tf" checked={value?.value === v} onChange={() => respond({...value, value: v})}/><span>{v ? tr('صح', 'True') : tr('خطأ', 'False')}</span></label>)}
     </div>
     {p.why_options?.length > 0 && <fieldset><legend>{tr('لماذا؟', 'Why?')}</legend>
-      <Choice options={p.why_options} value={value?.whyId} onChange={id => respond({...value, whyId: id})} lang={lang}/></fieldset>}
+      <Choice options={p.why_options} value={value?.whyId} onChange={id => respond({...value, whyId: id})} lang={lang} name="true_false_why_reason"/></fieldset>}
   </div>;
   if (type === 'order') {
     const items = p.items;
@@ -90,9 +91,19 @@ export function Activity({activity, lang, tr, onResponse, disabled}) {
       <input type={f.kind === 'number' ? 'number' : 'text'} value={value?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>
     </label>)}
   </div>;
-  if (type === 'reflect') return <label>{tr('تأمّل', 'Reflect')}
-    <textarea rows={3} value={value?.text || ''} onChange={e => respond({text: e.target.value})}/>
-  </label>;
+  if (type === 'reflect') {
+    const faces = p.mode === 'reflect_faces';
+    return <div className="mv2-fields">
+      {faces && <div className="mv2-choices" role="radiogroup" aria-label={tr('كيف كان الأمر؟', 'How did it go?')}>
+        {['😀', '😐', '😟'].map(face => <label key={face} className="mv2-choice"><input type="radio" name="reflect_face" checked={value?.choice === face} onChange={() => respond({choice: face})}/><span aria-hidden="true">{face}</span></label>)}
+      </div>}
+      <label>{tr('تأمّل (اختياري)', 'Reflect (optional)')}
+        <textarea rows={3} value={value?.text || ''} onChange={e => respond({...value, text: e.target.value})}/>
+      </label>
+      <p className="mv2-privacy">{tr('هذا خاص بك وبأسرتك. لا تكتب اسمك أو مدرستك.', 'This stays with you and your family. Do not write your name or school.')}</p>
+      <button type="button" className="btn outline" onClick={() => respond({skipped: true})}>{tr('تخطَّ الآن', 'Skip for now')}</button>
+    </div>;
+  }
   return <p>{tr('هذا النشاط غير مدعوم بعد.', 'This activity is not supported yet.')}</p>;
 }
 
@@ -102,6 +113,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
   const [response, setResponse] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [hint, setHint] = useState(null);
+  const [hintDone, setHintDone] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
 
@@ -126,25 +138,31 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
       const result = await api('/learner/missions/' + missionId + '/steps/' + stepN + '/answer', {method: 'POST', body: {response}});
       setFeedback(result);
       if (result.correct) {
-        if (result.resume === null) setDone(true); else { setStepN(result.resume); setResponse(null); setHint(null); }
+        if (result.resume === null) setDone(true); else { setStepN(result.resume); setResponse(null); setHint(null); setHintDone(false); }
       }
     } catch (e) { setError(e.message); }
   }
 
   async function nextHint() {
-    try { setHint(await api('/hints', {method: 'POST', body: {mission_id: missionId, step: stepN}})); } catch (e) { setError(e.message); }
+    try {
+      const next = await api('/hints', {method: 'POST', body: {mission_id: missionId, step: stepN}});
+      setHint(next);
+      if (!next || next.rung === null) setHintDone(true);
+    } catch (e) { setError(e.message); }
   }
 
-  return <div className="mv2">
+  return <div className="mv2" dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
     <p className="mv2-progress">{tr('الخطوة', 'Step')} {stepN} / {mission.steps.length}</p>
     <h2>{lang === 'ar' ? step.say?.ar : step.say?.en}</h2>
+    <p className="mv2-stem">{lang === 'ar' ? step.activity.payload.stem?.ar : step.activity.payload.stem?.en}</p>
     {step.activity.prompt && <p>{lang === 'ar' ? step.activity.prompt.ar : step.activity.prompt.en}</p>}
-    <Activity activity={step.activity} lang={lang} tr={tr} onResponse={setResponse} disabled={false}/>
-    {feedback && <p role="status" className="mv2-feedback">{lang === 'ar' ? feedback.feedback.ar : feedback.feedback.en}</p>}
+    <Activity key={stepN} activity={step.activity} lang={lang} tr={tr} onResponse={r => { setResponse(r); setFeedback(null); }} disabled={false}/>
+    {feedback?.feedback && <p role="status" className="mv2-feedback">{lang === 'ar' ? feedback.feedback.ar : feedback.feedback.en}</p>}
     {hint?.text && <p className="mv2-hint" role="note">{lang === 'ar' ? hint.text.ar : hint.text.en}</p>}
     <div className="mv2-actions">
       <button className="btn primary" disabled={!response} onClick={submit}>{tr('تحقق', 'Check')}</button>
-      {step.activity.hints_count > 0 && <button className="btn outline" onClick={nextHint}>{tr('تلميح', 'Hint')}</button>}
+      {step.activity.hints_count > 0 && !hintDone && <button className="btn outline" onClick={nextHint}>{tr('تلميح', 'Hint')}</button>}
+      {feedback?.feedback_state === 'incorrect' && step.activity.hints_count > 0 && !hintDone && <span>{tr('جرّب تلميحًا يساعدك.', 'Try a hint to help you.')}</span>}
     </div>
   </div>;
 }
