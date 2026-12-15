@@ -27,7 +27,7 @@ export function analyseItems({firstAttempts, missions, hints = [], sessions = []
     m.questions.forEach((q, step) => {
       const resp = rows.filter(a => Number.isInteger(a.answers[step]));
       const n = resp.length;
-      const base = {itemId: 'mission:' + m.id + ':' + step, missionId: m.id, step, link: '/admin/studio?mission=' + encodeURIComponent(m.id) + '&step=' + step};
+      const base = {itemId: 'mission:' + m.id + ':' + step, missionId: m.id, step, link: '/admin/missions/' + encodeURIComponent(m.id)};
       if (n < minCohort) { out.push({...base, learners: null, suppressed: true, flags: []}); return; }
       const correct = resp.map(a => (a.answers[step] === q.answer ? 1 : 0));
       const p = correct.reduce((s, x) => s + x, 0) / n;

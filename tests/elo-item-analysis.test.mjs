@@ -125,7 +125,7 @@ test('item analysis is aggregate only: no learner id; a small step is suppressed
   const big = analyseItems({missions: [m3], minCohort: 5, firstAttempts: attemptsFor(40, () => [0, 1, 2])});
   assert.ok(!JSON.stringify(big).match(/"L\d+"/), 'no learner id');
   assert.deepEqual(Object.keys(big[0]).sort(), ['abandonment', 'discrimination', 'distractors', 'flags', 'hintRate', 'itemId', 'learners', 'link', 'missionId', 'pValue', 'step', 'suppressed', 'wrongReports']);
-  assert.match(big[0].link, /^\/admin\/studio\?mission=m&step=0$/);
+  assert.equal(big[0].link, '/admin/missions/m'); // the admin studio mission page (src/admin-studio.jsx)
 });
 
 test('http: the item analysis is admin only and suppressed with one child', async () => {
