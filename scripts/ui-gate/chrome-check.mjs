@@ -70,18 +70,29 @@ for (const lang of ['ar', 'en']) {
   check(`${lang} 375: opening sets aria-expanded=true`, (await toggle.getAttribute('aria-expanded')) === 'true');
   const small = await page.$$eval('header a, header button, footer a, footer button', els => els.filter(e => e.offsetParent !== null).map(e => { const r = e.getBoundingClientRect(); return {t: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 20), w: Math.round(r.width), h: Math.round(r.height)}; }).filter(x => x.w < 44 || x.h < 44));
   check(`${lang} 375: every header and footer target is at least 44 x 44 (small: ${JSON.stringify(small)})`, small.length === 0, JSON.stringify(small));
-  // trap: from the last item Tab goes to the first, Shift+Tab from the first goes to the last
-  await page.focus('.mobile-menu');
-  await page.keyboard.press('Tab');
-  const wrapped = await page.evaluate(() => document.activeElement?.closest('#site-nav') ? 'nav' : document.activeElement?.className);
-  check(`${lang} 375: Tab from the menu button wraps to the first menu link`, wrapped === 'nav', wrapped);
-  await page.keyboard.press('Shift+Tab');
-  const back = await page.evaluate(() => document.activeElement?.className.includes('mobile-menu'));
-  check(`${lang} 375: Shift+Tab from the first link wraps to the menu button`, back);
+  check(`${lang} 375: opening the menu moves focus into it`, await page.evaluate(() => !!document.activeElement?.closest('#site-nav')));
+  // trap: 30 Tabs never leave the header while the menu is open, in both directions
+  let leftTab = false, leftShift = false;
+  for (let i = 0; i < 30; i++) { await page.keyboard.press('Tab'); if (!(await page.evaluate(() => !!document.activeElement?.closest('.site-header')))) leftTab = true; }
+  for (let i = 0; i < 30; i++) { await page.keyboard.press('Shift+Tab'); if (!(await page.evaluate(() => !!document.activeElement?.closest('.site-header')))) leftShift = true; }
+  check(`${lang} 375: Tab and Shift+Tab stay inside the open menu and header`, !leftTab && !leftShift, JSON.stringify({leftTab, leftShift}));
+  const rows = await page.$$eval('#site-nav a', els => Math.min(...els.map(e => e.getBoundingClientRect().height)));
+  check(`${lang} 375: menu rows are at least 56 px (got ${Math.round(rows)})`, rows >= 56, rows);
+  if (process.env.CHROME_SHOTS) await page.screenshot({path: `${process.env.CHROME_SHOTS}/chrome_${lang}_375_menu.png`});
   await page.focus('#site-nav a');
   await page.keyboard.press('Escape');
   check(`${lang} 375: Escape closes the menu`, (await toggle.getAttribute('aria-expanded')) === 'false');
   check(`${lang} 375: focus returns to the menu button`, await page.evaluate(() => document.activeElement?.classList.contains('mobile-menu')));
+  const dir = await page.evaluate(() => ({dir: document.documentElement.dir, over: document.documentElement.scrollWidth > innerWidth + 1}));
+  check(`${lang} 375: page direction is ${lang === 'ar' ? 'rtl' : 'ltr'} and nothing scrolls sideways`, dir.dir === (lang === 'ar' ? 'rtl' : 'ltr') && !dir.over, JSON.stringify(dir));
+  await context.close();
+}
+
+// the header call to action: outline (not a second primary) on the landing page
+{
+  const {context, page} = await open(1280, 'en');
+  const cta = await page.$eval('.header-actions a.btn', a => a.className);
+  check(`the header call to action is outline on / (got "${cta}")`, /\boutline\b/.test(cta) && !/\bprimary\b/.test(cta), cta);
   await context.close();
 }
 

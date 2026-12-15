@@ -45,7 +45,7 @@ browser.on('Runtime.consoleAPICalled',p=>{if(p.type==='error')issues.push('conso
 const settled="document.readyState==='complete'&&document.querySelector('#root')?.innerText.trim().length>40&&!/Checking your account|Preparing your world|Loading your progress/.test(document.body.innerText)";
 async function open(path){await cdp('Page.navigate',{url:base+path});await waitFor(settled,15000);await sleep(350)}
 async function settle(){await sleep(250);await waitFor(settled,15000);await sleep(400)}
-const state=()=>evaluate(`({path:location.pathname,search:location.search,login:!!document.querySelector('.auth-card input[type=password]'),wrong:!!document.querySelector('[data-testid=wrong-area]'),signedInCard:!!document.querySelector('[data-testid=signed-in]'),notFound:/not found|page you were looking for/i.test(document.body.innerText),toast:document.body.innerText.includes('Your session ended'),text:document.body.innerText.slice(0,160)})`);
+const state=()=>evaluate(`({path:location.pathname,search:location.search,login:!!document.querySelector('.auth-card input[type=password]'),signup:!!document.querySelector('.auth-card input[autocomplete=new-password]'),wrong:!!document.querySelector('[data-testid=wrong-area]'),signedInCard:!!document.querySelector('[data-testid=signed-in]'),notFound:/not found|page you were looking for/i.test(document.body.innerText),toast:document.body.innerText.includes('Your session ended'),text:document.body.innerText.slice(0,160)})`);
 const type=(sel,val)=>evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(sel)});if(!el)return false;Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,${JSON.stringify(val)});el.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
 async function submitLogin(u){await type('.auth-card input[type=email]',u.email);await type('.auth-card input[type=password]',u.password);await evaluate("document.querySelector('.auth-card form button.btn.primary').click()");await settle()}
 const clickText=label=>evaluate(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===${JSON.stringify(label)});if(!b)return false;b.click();return true})()`);
@@ -68,7 +68,7 @@ async function sweep(role,cookie,starts){
    const where=`${role} ${start} -> [${c.g}] "${c.label}" -> ${s.path}`;
    const bad=[];
    if(cookie&&s.login)bad.push('signed-in user shown a login form');
-   if(!cookie&&s.login){if(areaOf(s.path)==='public'&&!['/login','/signup'].includes(s.path))bad.push('login form on a public page');else gates++}
+   if(!cookie&&s.login){if(areaOf(s.path)==='public'&&s.path!=='/login'&&!(s.path==='/signup'&&s.signup))bad.push('login form on a public page');else gates++}
    // The child's "Guardian" button is a deliberate handoff to a grown-up (checked separately below).
    if(cookie&&['header','sidebar'].includes(c.g)&&s.wrong&&!(role==='learner'&&c.label==='Guardian'))bad.push('own navigation leads outside the role area');
    if(s.notFound)bad.push('not-found screen');

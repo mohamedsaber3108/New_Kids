@@ -21,3 +21,10 @@
   .language-toggle{font-size:.875rem}
 }
 @media (prefers-reduced-motion:reduce){.desktop-nav a{transition:none}}
+
+.visually-hidden{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* mobile menu: a full-height sheet under the header with 56 px rows (page_patterns 0.5) */
+@media (max-width:850px){
+  .desktop-nav.mobile-open{position:fixed;inset-inline:0;inset-block:68px 0;overflow-y:auto;z-index:40}
+  .desktop-nav.mobile-open a{min-block-size:56px;font-size:1.125rem;border-block-end:1px solid var(--line)}
+}

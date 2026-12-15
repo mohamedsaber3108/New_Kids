@@ -14,7 +14,7 @@ test('header and footer: no button whose click handler only navigates', () => {
   assert.equal((header.match(/onClick=\{\(\)=>nav\(/g) || []).length, 0);
   assert.equal((footer.match(/onClick=\{\(\)=>nav\(/g) || []).length, 0);
   assert.ok(header.includes('<SpaLink href="/" nav={nav} className="logo-link"'));
-  assert.ok(header.includes('aria-current={path===p?\'page\':undefined}'));
+  assert.ok(header.includes("aria-current={path===p||path.startsWith(p+'/')?'page':undefined}"), 'a sub-route marks its section');
   assert.ok((footer.match(/<SpaLink href="\//g) || []).length >= 6, 'footer links are real links');
 });
 
@@ -44,4 +44,15 @@ test('site chrome styles: targets of 44 px, tokens only; header copy passes copy
   assert.deepEqual(lintText(css, 'site-chrome.css'), []);
   assert.ok(css.includes('min-block-size:var(--usam-target-d)'));
   assert.deepEqual(lintCopy(header.replace(/[{}<>]/g, ' ')), []);
+});
+
+test('header call to action: /signup with the server on, the demo onboarding without it; signed-in users get their space', () => {
+  assert.ok(header.includes("href={backend===true?'/signup':'/app/onboarding'}"));
+  assert.ok(header.includes('<SpaLink href={homeFor(who)} nav={nav} className="btn primary">'));
+});
+
+test('language marking and the new-tab cue in the footer', () => {
+  assert.ok(footer.includes('lang="en">usamif.com <span aria-hidden="true">'));
+  assert.ok(footer.includes("tr(' (يفتح في تبويب جديد)',' (opens in a new tab)')"));
+  assert.ok(header.includes("tr('تخطَّ إلى المحتوى','Skip to main content')"));
 });
