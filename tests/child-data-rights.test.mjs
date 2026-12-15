@@ -45,6 +45,7 @@ const covered={
   project_showcase_requests:d=>d.childData?.showcaseRequests.length>0,
   reports:d=>d.childData?.safetyReports.length>0,
   learning_events:d=>d.childData?.learningEvents.length>0&&d.childData.learningEvents.every(e=>!JSON.stringify(e).includes(MARK)), // T002: references only, no child text
+  skill_mastery:d=>d.childData?.skillMastery.length>0&&d.childData.skillMastery.every(m=>!('pKnown' in m)&&!('p_known' in m)), // T006: words, counts and a band
   hint_events:d=>d.childData?.hintEvents.length>0,
   ai_usage:d=>d.childData?.aiUsage.length>0,
 };

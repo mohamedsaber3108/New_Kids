@@ -250,7 +250,7 @@ test('http: GET /api/skills/map for a learner, a guardian, an admin; and the ref
   assert.equal(empty.data.stateSource,'events');
   assert.ok(empty.data.skills.every(s=>s.state==='NOT_STARTED'&&s.evidenceCount===0),'nothing is claimed before the child does anything');
   const s=empty.data.skills.find(x=>x.id==='ai.L02.s1');
-  assert.deepEqual(Object.keys(s).sort(),['band','evidenceCount','frameworkRef','id','level','nameAr','nameEn','pillar','prerequisites','state','world']);
+  assert.deepEqual(Object.keys(s).sort(),['band','evidenceCount','frameworkRef','id','level','mastery','nameAr','nameEn','pillar','prerequisites','state','world']);assert.equal(s.mastery,'NOT_STARTED','T006: the learner gets the mastery word only');
   assert.deepEqual(s.prerequisites,['ai.L01.s1']);assert.equal(s.band,'A');assert.equal(s.world,'ai');
   assert.ok(!JSON.stringify(empty.data).includes('bkt'),'no model internals');
   // the child does a mission: only its skills become LEARNING (and never "mastered")

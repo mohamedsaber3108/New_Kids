@@ -11,6 +11,7 @@
 // The initial schema created by server/db.mjs (openDatabase) remains the source of
 // truth for the baseline tables. This runner layers versioned changes on top and,
 // going forward, is the ONLY place new schema changes should be added.
+import {rebuildMastery} from './engines/mastery-store.mjs';
 
 // Frozen copy of the band rules as of migration 8 (T001). Later rule changes must not change what this
 // migration backfills, so it does not import src/presentation.js. Needs SQLite 3.35+ for the down step.
@@ -278,6 +279,35 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS levels');
       const cols = db.prepare('PRAGMA table_info(skills)').all().map(c => c.name);
       if (cols.includes('retired_at')) db.exec('ALTER TABLE skills DROP COLUMN retired_at');
+    },
+  },
+  {
+    version: 12,
+    name: 'skill_mastery',
+    // T006 (P-04): one row per child and skill, updated in the same transaction that writes the learning event.
+    // p_known never leaves the server for a child; learners see the state word only.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS skill_mastery(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        skill_id TEXT NOT NULL,
+        p_known REAL NOT NULL CHECK(p_known >= 0 AND p_known <= 1),
+        evidence_count INTEGER NOT NULL DEFAULT 0,
+        evidence_weight REAL NOT NULL DEFAULT 0,
+        independent_days TEXT NOT NULL DEFAULT '[]',
+        kinds TEXT NOT NULL DEFAULT '[]',
+        success_kinds TEXT NOT NULL DEFAULT '[]',
+        state TEXT NOT NULL CHECK(state IN ('NOT_STARTED','LEARNING','PRACTISING','STRENGTHENING','NEARLY_MASTERED','MASTERED','NEEDS_REVIEW')),
+        ever_mastered INTEGER NOT NULL DEFAULT 0 CHECK(ever_mastered IN (0,1)),
+        last_at TEXT,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY(learner_id, skill_id)
+      );`);
+      // Children who already have learning events get their mastery now, by replaying the events in order.
+      rebuildMastery(db);
+    },
+    // Down: removes the table. Nothing else reads it; the learning events it was built from stay, so it can be rebuilt.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS skill_mastery');
     },
   },
 ];
