@@ -60,7 +60,19 @@ export function xpFromEvidence({completed={},projects=[]}){
   return Object.values(completed).reduce((sum,n)=>sum+Math.max(0,Number(n)||0)*10,0)+projects.length*25;
 }
 
-export function xpFromActivities(activities=[]){return activities.reduce((sum,a)=>sum+Math.round(15*Math.max(0,Number(a.score)||0)/Math.max(1,Number(a.total)||1)),0)}
+// T010 (blueprint 10.6): the same item done again on the same UTC day gives 100 %, then 50 %, then 0 % of its XP.
+// The item comes from the stored activity detail; an activity with no detail (or no item id) is never reduced.
+const SAME_DAY_XP=[1,.5,0];
+const activityItem=a=>{const d=a?.detail;if(!d||typeof d!=='object')return null;const id=d.id??d.challengeId??d.caseId??(d.topic!==undefined?d.topic+':'+d.level:d.track!==undefined?d.track+':'+d.level:null);return id===null||id===undefined?null:a.kind+'|'+id};
+export function xpFromActivities(activities=[]){
+  const seen=new Map();
+  return [...activities].sort((x,y)=>String(x.at||'').localeCompare(String(y.at||''))).reduce((sum,a)=>{
+    const base=Math.round(15*Math.max(0,Number(a.score)||0)/Math.max(1,Number(a.total)||1));
+    const item=activityItem(a);if(!item||!a.at)return sum+base;
+    const key=item+'|'+String(a.at).slice(0,10),n=seen.get(key)||0;seen.set(key,n+1);
+    return sum+Math.round(base*SAME_DAY_XP[Math.min(n,SAME_DAY_XP.length-1)]);
+  },0);
+}
 
 export function scoreActivity(kind,payload){
   if(kind==='AGE_CHALLENGE')return scoreAgeChallenge(payload);

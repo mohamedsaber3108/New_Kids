@@ -6,6 +6,9 @@
 
 import {applyMasteryForEvent} from './mastery-store.mjs';
 
+// T010: anti-gaming flags an event may carry (codes from this list only; no text).
+export const EVENT_FLAGS = Object.freeze(['too_fast', 'tried_every_option', 'repeat_same_day']);
+
 export const VERBS = Object.freeze(['started', 'answered', 'hinted', 'completed', 'reviewed', 'created', 'reflected', 'abandoned', 'asked_companion', 'unlocked']);
 // The object types live here, not in a database CHECK, so a new type needs no table rebuild.
 export const OBJECT_TYPES = Object.freeze(['mission', 'session', 'activity', 'hint', 'project', 'project_update', 'project_note', 'companion', 'placement']);
@@ -58,6 +61,8 @@ export function cleanEvent(evt) {
   else if (evt.independent === false || evt.independent === 0) independent = 0;
   else throw new EventError('invalid_independent');
   if (independent === 1 && hints > 0) throw new EventError('independent_with_hint');
+  const flags = evt.flags ?? [];
+  if (!Array.isArray(flags) || flags.length > EVENT_FLAGS.length || flags.some(f => !EVENT_FLAGS.includes(f)) || new Set(flags).size !== flags.length) throw new EventError('invalid_flags');
   return {
     verb: evt.verb, objectType: evt.objectType, objectId: evt.objectId, learnerId: evt.learnerId,
     skillIds: skills.length ? JSON.stringify(skills) : null,
@@ -67,6 +72,7 @@ export function cleanEvent(evt) {
     step: int(evt.step, 'invalid_step', { max: 1e4 }), independent,
     band: evt.band ?? null, contentVersion: evt.contentVersion ?? null, sessionId: evt.sessionId ?? null,
     source: evt.source ?? null, dedupeKey: evt.dedupeKey,
+    flags: flags.length ? JSON.stringify([...flags].sort()) : null,
   };
 }
 
@@ -87,10 +93,10 @@ export function recordEvent(db, evt, { id = () => crypto.randomUUID(), now = () 
   const sp = 'le_' + eventId.replace(/[^A-Za-z0-9]/g, '').slice(0, 24);
   db.exec('SAVEPOINT ' + sp);
   try {
-    db.prepare(`INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,skill_ids,score,total,success,hints_used,duration_ms,attempt_no,step,independent,band,content_version,session_id,source,dedupe_key)
-      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
+    db.prepare(`INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,skill_ids,score,total,success,hints_used,duration_ms,attempt_no,step,independent,band,content_version,session_id,source,dedupe_key,flags)
+      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
       eventId, row.learnerId, at, row.verb, row.objectType, row.objectId, row.skillIds, row.score, row.total, row.success,
-      row.hints, row.durationMs, row.attemptNo, row.step, row.independent, row.band, row.contentVersion, row.sessionId, row.source, row.dedupeKey);
+      row.hints, row.durationMs, row.attemptNo, row.step, row.independent, row.band, row.contentVersion, row.sessionId, row.source, row.dedupeKey, row.flags);
     applyMasteryForEvent(db, row, at);
     db.exec('RELEASE ' + sp);
   } catch (err) {
@@ -104,8 +110,8 @@ export function recordEvent(db, evt, { id = () => crypto.randomUUID(), now = () 
 
 /** The learner's events for the guardian export. Reference fields only. */
 export function exportEvents(db, learnerId) {
-  return db.prepare('SELECT at,verb,object_type AS objectType,object_id AS objectId,skill_ids AS skillIds,score,total,success,hints_used AS hintsUsed,duration_ms AS durationMs,attempt_no AS attemptNo,step,independent,band,content_version AS contentVersion,session_id AS sessionId,source FROM learning_events WHERE learner_id=? ORDER BY at,id').all(learnerId)
-    .map((r) => ({ ...r, skillIds: r.skillIds ? JSON.parse(r.skillIds) : [] }));
+  return db.prepare('SELECT at,verb,object_type AS objectType,object_id AS objectId,skill_ids AS skillIds,score,total,success,hints_used AS hintsUsed,duration_ms AS durationMs,attempt_no AS attemptNo,step,independent,band,content_version AS contentVersion,session_id AS sessionId,source,flags FROM learning_events WHERE learner_id=? ORDER BY at,id').all(learnerId)
+    .map((r) => ({ ...r, skillIds: r.skillIds ? JSON.parse(r.skillIds) : [], flags: r.flags ? JSON.parse(r.flags) : [] }));
 }
 
 /**

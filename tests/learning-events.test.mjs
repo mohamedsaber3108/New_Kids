@@ -25,7 +25,9 @@ test('migration 9: table, constraints, cascade, rollback and re-apply',()=>{
  try{
   const cols=db.prepare('PRAGMA table_info(learning_events)').all().map(c=>c.name);
   for(const c of ['id','learner_id','at','verb','object_type','object_id','skill_ids','score','total','success','hints_used','duration_ms','attempt_no','step','independent','band','content_version','session_id','source','dedupe_key'])assert.ok(cols.includes(c),c);
-  assert.equal(cols.length,20,'no extra column that could hold text');
+  // T010 adds one column, flags: a JSON list of codes that recordEvent checks against EVENT_FLAGS (no text)
+  assert.equal(cols.length,21,'no extra column that could hold text');
+  assert.ok(cols.includes('flags'));
   recordEvent(db,base);
   assert.throws(()=>db.prepare("INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,dedupe_key) VALUES('x','k1','2025','dance','mission','m','d1')").run(),'the database refuses an unknown verb');
   assert.throws(()=>recordEvent(db,{...base,objectType:'essay',dedupeKey:'d2'}),EventError,'the engine refuses an unknown object type (the list is not in the table)');

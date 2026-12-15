@@ -22,7 +22,8 @@ export function learningSignals({attempts=[],activities=[],completed={},projects
   };
 }
 
-export function gamificationSummary({completed={},projects=[],activities=[],attempts=[]},now=new Date()){
+// T010: coins are capped per active day (dailyCoinCap); without a cap the old rule (xp / 25) holds.
+export function gamificationSummary({completed={},projects=[],activities=[],attempts=[]},now=new Date(),{dailyCoinCap=Infinity}={}){
   const xp=xpFromEvidence({completed,projects})+xpFromActivities(activities);
   const activeDays=[...new Set([...attempts,...activities].map(x=>day(x.at)))].sort().reverse();
   let streak=0,cursor=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
@@ -35,7 +36,8 @@ export function gamificationSummary({completed={},projects=[],activities=[],atte
     {id:'maker',earned:projects.length>=1,progress:Math.min(projects.length,1),target:1},
     {id:'evidence-builder',earned:attempts.length+activities.length>=10,progress:Math.min(attempts.length+activities.length,10),target:10}
   ];
-  return {xp,level:Math.floor(xp/250)+1,nextLevelXp:(Math.floor(xp/250)+1)*250,streak,achievements,coins:Math.floor(xp/25)};
+  const coinDays=Math.max(1,activeDays.length);
+  return {xp,level:Math.floor(xp/250)+1,nextLevelXp:(Math.floor(xp/250)+1)*250,streak,achievements,coins:Math.min(Math.floor(xp/25),dailyCoinCap*coinDays)};
 }
 
 export function dailyGoalProgress(goal,evidence,now=new Date()){

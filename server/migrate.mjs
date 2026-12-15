@@ -389,6 +389,21 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS review_items');
     },
   },
+  {
+    version: 15,
+    name: 'learning_event_flags',
+    // T010 (P-07): anti-gaming flags on learning events, a JSON list of codes (too_fast, tried_every_option,
+    // repeat_same_day). Null when there is none. No text.
+    up(db) {
+      const cols = db.prepare('PRAGMA table_info(learning_events)').all().map(c => c.name);
+      if (!cols.includes('flags')) db.exec('ALTER TABLE learning_events ADD COLUMN flags TEXT');
+    },
+    // Down: removes the column. The events stay.
+    down(db) {
+      const cols = db.prepare('PRAGMA table_info(learning_events)').all().map(c => c.name);
+      if (cols.includes('flags')) db.exec('ALTER TABLE learning_events DROP COLUMN flags');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
