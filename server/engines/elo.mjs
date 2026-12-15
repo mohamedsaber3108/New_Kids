@@ -5,6 +5,9 @@
 
 export const START = 1000;
 export const SCALE = 400;
+/** Ratings stay inside this range, so a long run of one result cannot drift without end. */
+export const RANGE = Object.freeze({min: 400, max: 2000});
+const clamp = r => Math.min(RANGE.max, Math.max(RANGE.min, r));
 /** K for a rating with n earlier answers: 40 at the start, falling toward 10. */
 export const K = Object.freeze({start: 40, floor: 10, halfLife: 10});
 /** The success rate the next item should give (ZPD). */
@@ -26,8 +29,25 @@ export function update(learner, item, correct, {hinted = false} = {}) {
   const s = correct ? 1 : 0;
   const w = hinted ? 0.5 : 1;
   return {
-    learner: {rating: l.rating + w * kFactor(l.n) * (s - e), n: l.n + 1},
-    item: {rating: it.rating - w * kFactor(it.n) * (s - e), n: it.n + 1},
+    learner: {rating: clamp(l.rating + w * kFactor(l.n) * (s - e)), n: l.n + 1},
+    item: {rating: clamp(it.rating - w * kFactor(it.n) * (s - e)), n: it.n + 1},
+  };
+}
+
+/**
+ * One answer to an item that teaches several skills. The item meets the learner's mean rating over those skills;
+ * one shared surprise (result minus the expected score at the mean) moves the item once and every skill once, each
+ * by its own K. With one skill this equals update(). `itemWeight` 0 leaves the item as it is (a retry).
+ */
+export function updateShared(learners, item, correct, {hinted = false, learnerWeight = 1, itemWeight = 1} = {}) {
+  const ls = learners.map(x => ({rating: Number.isFinite(x?.rating) ? x.rating : START, n: x?.n || 0}));
+  const it = {rating: Number.isFinite(item?.rating) ? item.rating : START, n: item?.n || 0};
+  const mean = ls.reduce((s, x) => s + x.rating, 0) / ls.length;
+  const surprise = (correct ? 1 : 0) - expected(mean, it.rating);
+  const w = hinted ? 0.5 : 1;
+  return {
+    learners: ls.map(x => ({rating: clamp(x.rating + learnerWeight * w * kFactor(x.n) * surprise), n: x.n + 1})),
+    item: itemWeight ? {rating: clamp(it.rating - itemWeight * w * kFactor(it.n) * surprise), n: it.n + 1} : it,
   };
 }
 

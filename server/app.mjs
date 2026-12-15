@@ -643,6 +643,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='GET'&&p==='/api/admin/analytics/item-analysis'){
           if(!requireRole(res,s,['ADMIN']))return;
+          if(limited('item-analysis:'+s.user_id,10))return fail(res,429,'rate_limited'); // a full scan of attempts per call
           return json(res,200,itemAnalysisReport(db,missions,PRIVACY_MIN_COHORT,new Date(now())));
         }
         if(method==='GET'&&p==='/api/admin/analytics/evidence-calibration'){

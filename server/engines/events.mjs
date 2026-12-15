@@ -99,7 +99,7 @@ export function recordEvent(db, evt, { id = () => crypto.randomUUID(), now = () 
       eventId, row.learnerId, at, row.verb, row.objectType, row.objectId, row.skillIds, row.score, row.total, row.success,
       row.hints, row.durationMs, row.attemptNo, row.step, row.independent, row.band, row.contentVersion, row.sessionId, row.source, row.dedupeKey, row.flags);
     applyMasteryForEvent(db, row, at);
-    applyEloForEvent(db, row); // T011: Elo ratings move in the same savepoint
+    applyEloForEvent(db, row, eventId); // T011: Elo ratings move in the same savepoint
     db.exec('RELEASE ' + sp);
   } catch (err) {
     try { db.exec('ROLLBACK TO ' + sp); db.exec('RELEASE ' + sp); } catch { /* keep the original error below */ }
