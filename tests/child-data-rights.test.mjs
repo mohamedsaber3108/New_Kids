@@ -47,6 +47,7 @@ const covered={
   learning_events:d=>d.childData?.learningEvents.length>0&&d.childData.learningEvents.every(e=>!JSON.stringify(e).includes(MARK)), // T002: references only, no child text
   evidence_attempts:d=>d.childData?.evidenceObservations.length>0, // T007: attempts are exported through their observables
   evidence_observations:d=>d.childData?.evidenceObservations.length>0&&d.childData.evidenceObservations.every(o=>!JSON.stringify(o).includes(MARK)), // T007: names and directions only
+  review_items:d=>d.childData?.reviewItems.length>0&&d.childData.reviewItems.every(r=>!('stability' in r)&&!('difficulty' in r)), // T008: item, due date and counts
   skill_mastery:d=>d.childData?.skillMastery.length>0&&d.childData.skillMastery.every(m=>!('pKnown' in m)&&!('p_known' in m)), // T006: words, counts and a band
   hint_events:d=>d.childData?.hintEvents.length>0,
   ai_usage:d=>d.childData?.aiUsage.length>0,
@@ -80,6 +81,7 @@ before(async()=>{
   const s2=(await ok(L('/api/learning-sessions','POST',{missionId:'coding-square',mode:'PRACTICE'}))).data.session.id;
   await ok(L('/api/hints','POST',{source:'MISSION',sessionId:s2,step:0}));
   await ok(L('/api/activities','POST',{kind:'CODE_LAB',payload:{steps:['move','move','left','move']}}));
+  await ok(L('/api/activities','POST',{kind:'ENGLISH_SKILL',payload:{track:'vocabulary',level:1,answers:[0,1,0]}})); // T008: word review cards
   await ok(L('/api/activities','POST',{kind:'SIMULATION_CASE',payload:{id:'paper-waste',choices:[0,0,1],reflection:'We measured first and compared numbers.'}})); // T007: observables
   await ok(L('/api/usage/heartbeat','POST',{}));
   const project=(await ok(L('/api/projects','POST',{title:'My '+MARK+' garden',body:'A project about the '+MARK+' trees and how they grow.',world:'coding'}))).data.project.id;

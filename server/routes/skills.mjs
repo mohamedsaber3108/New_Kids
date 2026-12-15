@@ -23,12 +23,14 @@ const bandOf = text => { try { const list = JSON.parse(text); return Array.isArr
 export const MAPPING_NOTE = 'The links from content to skills are approximate. Content made for all ages uses the same few question templates at every age, so a skill shown as LEARNING means the child worked on an item linked to it, not that the child learned it. evidenceCount counts answered and completed events, so a mission played in a session counts once per answer plus once for the end. Most skills have no content yet.';
 
 import {masteryRecords, learnerView, guardianView} from '../engines/mastery-store.mjs';
+import {dueSkillIds} from '../engines/review-store.mjs';
+import {stateOf} from '../engines/mastery-skill.mjs';
 
 /**
  * T006: `mastery` is the state word from the skill mastery engine (blueprint 10.3). A learner gets the word only;
  * a guardian also gets a rounded confidence band. No p value is ever sent. `state` keeps its T003 meaning.
  */
-export function skillMap(db, learnerId, {viewer = 'learner'} = {}) {
+export function skillMap(db, learnerId, {viewer = 'learner', now = () => new Date()} = {}) {
   const prerequisites = new Map();
   for (const r of db.prepare('SELECT skill_id,requires_id FROM skill_prerequisites WHERE skill_id IN (SELECT id FROM skills WHERE retired_at IS NULL) AND requires_id IN (SELECT id FROM skills WHERE retired_at IS NULL) ORDER BY skill_id,requires_id').all()) {
     if (!prerequisites.has(r.skill_id)) prerequisites.set(r.skill_id, []);
@@ -36,6 +38,8 @@ export function skillMap(db, learnerId, {viewer = 'learner'} = {}) {
   }
   const evidence = learnerId ? skillEvidence(db, learnerId) : null;
   const records = learnerId ? masteryRecords(db, learnerId) : null;
+  // T008: a skill mastered before whose FSRS review is due reads NEEDS_REVIEW
+  if (records) for (const id of dueSkillIds(db, learnerId, now())) if (records[id]?.everMastered) records[id] = {...records[id], state: stateOf({...records[id], reviewDue: true})};
   const view = viewer === 'guardian' ? guardianView : learnerView;
   const skills = db.prepare('SELECT id,pillar,world,name_ar,name_en,bands,level,framework_ref FROM skills WHERE retired_at IS NULL ORDER BY pillar,level,id').all().map(s => ({
     id: s.id, pillar: s.pillar, world: s.world, band: bandOf(s.bands), level: s.level,

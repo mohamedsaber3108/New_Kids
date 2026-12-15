@@ -347,6 +347,36 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS evidence_attempts');
     },
   },
+  {
+    version: 14,
+    name: 'review_items',
+    // T008 (P-05): FSRS review cards (ts-fsrs). One card per child and item: a skill that reached NEARLY_MASTERED, or
+    // an English word met in a vocabulary activity. The old fixed intervals of attempts (attempts.next_review_at) stay.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS review_items(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        item_type TEXT NOT NULL CHECK(item_type IN ('skill','word')),
+        item_id TEXT NOT NULL,
+        due TEXT NOT NULL,
+        stability REAL NOT NULL,
+        difficulty REAL NOT NULL,
+        elapsed_days REAL NOT NULL DEFAULT 0,
+        scheduled_days REAL NOT NULL DEFAULT 0,
+        reps INTEGER NOT NULL DEFAULT 0,
+        lapses INTEGER NOT NULL DEFAULT 0,
+        learning_steps INTEGER NOT NULL DEFAULT 0,
+        state INTEGER NOT NULL CHECK(state BETWEEN 0 AND 3),
+        last_review TEXT,
+        created_at TEXT NOT NULL,
+        PRIMARY KEY(learner_id, item_type, item_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_review_due ON review_items(learner_id, due);`);
+    },
+    // Down: removes the cards. Mastery and events stay; NEEDS_REVIEW is then never shown.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS review_items');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

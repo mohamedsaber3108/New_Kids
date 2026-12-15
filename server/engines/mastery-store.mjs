@@ -2,6 +2,7 @@
 // applyMasteryForEvent() is called by recordEvent() inside the same transaction as the event insert,
 // so an event and its mastery change are written together or not at all.
 import {applyEvent, applyObservation, emptyRecord, isEvidence, confidenceBand, stateOf, toContract} from './mastery-skill.mjs';
+import {ensureSkillCard} from './review-store.mjs';
 
 const parse = (text, fallback) => { try { const v = JSON.parse(text); return Array.isArray(v) ? v : fallback; } catch { return fallback; } };
 
@@ -37,6 +38,8 @@ export function applyMasteryForEvent(db, row, at) {
   for (const skillId of new Set(evt.skillIds)) {
     const next = applyEvent(rowToRecord(read.get(row.learnerId, skillId)), evt);
     write.run(row.learnerId, skillId, next.pKnown, next.evidenceCount, next.evidenceWeight, JSON.stringify(next.independentDays), JSON.stringify(next.kinds), JSON.stringify(next.successKinds), next.state, next.everMastered ? 1 : 0, next.lastAt, at);
+    // T008: a skill that reaches NEARLY_MASTERED gets a review card (graded evidence only; a hint never gets here)
+    ensureSkillCard(db, row.learnerId, skillId, next.state, new Date(at));
     changed.push(skillId);
   }
   return changed;
