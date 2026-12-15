@@ -6,6 +6,12 @@ import {readFileSync} from 'node:fs';
 import {PILLAR_DOMAINS} from '../content/pillars.mjs';
 import {LEVELS, WORLDS} from '../content/curriculum/levels.mjs';
 import {skillEvidence} from './skills.mjs';
+import {masteryRecords} from '../engines/mastery-store.mjs';
+import {entryLevelFor, levelPath, runPlacement, startPlacement} from '../engines/level-path.mjs';
+import {getPresentation} from './band.mjs';
+import {BAND_LETTER} from '../../src/presentation.js';
+
+const letterOf = band => BAND_LETTER[band] || band || null;
 
 let legacy;
 try { legacy = JSON.parse(readFileSync(new URL('../content/curriculum/legacy-map.json', import.meta.url), 'utf8')).items; } catch (err) { throw new Error('legacy map missing or broken (run node scripts/build-skill-map.mjs): ' + err.message); }
@@ -38,14 +44,44 @@ function progressOf(db, learnerId) {
   };
 }
 
-export function levelsView(db, {domain = null, learnerId = null} = {}) {
+/** T013: one position row per domain for a child. */
+export function levelPositions(db, learnerId) {
+  if (!learnerId) return {};
+  const out = {};
+  for (const r of db.prepare('SELECT domain,current_level,placed_at FROM learner_level_position WHERE learner_id=?').all(learnerId)) {
+    out[r.domain] = {currentLevel: r.current_level, placedAt: r.placed_at};
+  }
+  return out;
+}
+
+function levelNodes(db, learnerId, band) {
+  const records = masteryRecords(db, learnerId);
+  const skillStates = Object.fromEntries(Object.entries(records).map(([id, r]) => [id, r.state]));
+  const positions = levelPositions(db, learnerId);
+  const byDomain = new Map();
+  for (const l of LEVELS) {
+    if (!byDomain.has(l.domain)) byDomain.set(l.domain, []);
+    byDomain.get(l.domain).push(l);
+  }
+  const out = {};
+  for (const [domain, rows] of byDomain) {
+    const path = levelPath({levels: rows, position: positions[domain] ? {current_level: positions[domain].currentLevel} : null,
+      entryLevel: entryLevelFor(LEVELS, domain, band || 'A'), skillStates});
+    for (const n of path.nodes) out[n.id] = {nodeState: n.state, skills: n.skills};
+  }
+  return {nodes: out, positions};
+}
+
+export function levelsView(db, {domain = null, learnerId = null, band = null, includePath = false} = {}) {
   const progress = progressOf(db, learnerId);
+  const path = learnerId && includePath ? levelNodes(db, learnerId, band) : null;
   const retired = new Set(db.prepare('SELECT id FROM levels WHERE retired_at IS NOT NULL').all().map(r => r.id));
   const levels = LEVELS.filter(l => (!domain || l.domain === domain) && !retired.has(l.id)).map(l => ({
     id: l.id, domain: l.domain, level: l.level, band: l.band, titleAr: l.titleAr, titleEn: l.titleEn, world: l.world, skillIds: l.skillIds,
     ...(progress ? {progress: progress(l)} : {}),
+    ...(path ? {nodeState: path.nodes[l.id].nodeState, skills: path.nodes[l.id].skills} : {}),
   }));
-  return {levels, worlds: WORLDS, progressSource: progress ? 'events' : null};
+  return {levels, worlds: WORLDS, progressSource: progress ? 'events' : null, ...(path ? {positions: path.positions} : {})};
 }
 
 export function coverageView() {
@@ -77,22 +113,54 @@ export function coverageView() {
 
 /** Returns true when the request was handled. */
 export async function handleCurriculumRoutes(h) {
-  const {db, s, method, p, url, res, json, fail, requireRole, linked} = h;
+  const {db, s, method, p, url, res, json, fail, requireRole, linked, body, now, req} = h;
+
+  // T013 (P-33): place this child on one domain's path. Answers are correctness only (the client runs the
+  // existing placement items); the server owns the entry level, the ±3 span and the stored position.
+  if (method === 'POST' && p === '/api/placement/domain') {
+    if (!requireRole(res, s, ['LEARNER'])) return true;
+    const b = await body(req);
+    if (!b || typeof b !== 'object' || !PILLAR_DOMAINS.includes(b.domain)) return fail(res, 400, 'invalid_domain'), true;
+    if (!Array.isArray(b.answers) || b.answers.length > 8 || b.answers.some(a => typeof a !== 'boolean')) return fail(res, 400, 'invalid_answers'), true;
+    const presentation = getPresentation(db, s.learner_id);
+    if (!presentation?.band) return fail(res, 400, 'band_unknown'), true;
+    const band = letterOf(presentation.band);
+    const entry = entryLevelFor(LEVELS, b.domain, band);
+    let result;
+    try { result = runPlacement(startPlacement({domain: b.domain, entryLevel: entry}), b.answers); } catch { return fail(res, 400, 'invalid_answers'), true; }
+    db.prepare('INSERT INTO learner_level_position(learner_id,domain,current_level,placed_at) VALUES(?,?,?,?) ON CONFLICT(learner_id,domain) DO UPDATE SET current_level=excluded.current_level,placed_at=excluded.placed_at')
+      .run(s.learner_id, b.domain, result.level, now());
+    return json(res, 201, {domain: b.domain, entryLevel: entry, currentLevel: result.level, asked: result.asked, correct: result.correct, band}), true;
+  }
+
+  // T013: the guardian's read-only view of a linked child's positions.
+  const positionsRoute = p.match(/^\/api\/guardians\/learners\/([^/]+)\/level-positions$/);
+  if (method === 'GET' && positionsRoute) {
+    if (!requireRole(res, s, ['GUARDIAN'])) return true;
+    const learnerId = positionsRoute[1];
+    if (!linked(res, s, learnerId)) return true;
+    const presentation = getPresentation(db, learnerId);
+    return json(res, 200, {learnerId, band: letterOf(presentation?.band), positions: levelPositions(db, learnerId)}), true;
+  }
+
   if (method === 'GET' && p === '/api/curriculum/levels') {
     if (!requireRole(res, s, ['LEARNER', 'GUARDIAN', 'ADMIN'])) return true;
     const domains = url.searchParams.getAll('domain'), askedAll = url.searchParams.getAll('learnerId');
     if (domains.length > 1 || askedAll.length > 1) return fail(res, 400, 'repeated_parameter'), true;
     const domain = domains.length ? domains[0] : null;
     if (domain !== null && !PILLAR_DOMAINS.includes(domain)) return fail(res, 400, 'invalid_domain'), true;
+    const pathFlag = url.searchParams.get('path');
+    if (pathFlag !== null && !['0', '1'].includes(pathFlag)) return fail(res, 400, 'invalid_path'), true;
+    const includePath = pathFlag === '1';
     const asked = askedAll.length ? askedAll[0] : null;
     if (s.learner_id) {
       if (asked && asked !== s.learner_id) return fail(res, 403, 'learner_not_linked'), true;
-      return json(res, 200, levelsView(db, {domain, learnerId: s.learner_id})), true;
+      return json(res, 200, levelsView(db, {domain, learnerId: s.learner_id, band: letterOf(getPresentation(db, s.learner_id)?.band), includePath})), true;
     }
     if (s.role === 'GUARDIAN') {
       if (!asked) return fail(res, 400, 'learner_required'), true;
       if (!linked(res, s, asked)) return true;
-      return json(res, 200, levelsView(db, {domain, learnerId: asked})), true;
+      return json(res, 200, levelsView(db, {domain, learnerId: asked, band: letterOf(getPresentation(db, asked)?.band), includePath})), true;
     }
     return json(res, 200, levelsView(db, {domain})), true;
   }

@@ -20,3 +20,12 @@ export function scorePlacement(answers,ageBand){
  const top=worlds.map(w=>({id:w.id,...byWorld[w.id]})).sort((a,b)=>b.score-a.score)[0];
  return {byWorld,recommendedWorld:top.id,totalCorrect:Object.values(byWorld).reduce((n,r)=>n+r.score,0),total:placementQuestions.length};
 }
+
+// T013 (P-33): the five existing worlds map to curriculum domains. A domain check uses the answers
+// this child actually gave for that world's questions; the server owns the entry level and the ±3 span.
+export const WORLD_DOMAIN=Object.freeze({english:'eng',coding:'code',ai:'ai',thinking:'ct',creativity:'ent'});
+export function domainAnswers(answers,domain){
+ if(!Array.isArray(answers)||answers.length!==placementQuestions.length)return [];
+ return placementQuestions.map((q,i)=>({domain:WORLD_DOMAIN[q.world],correct:answers[i]===q.answer}))
+  .filter(x=>x.domain===domain).map(x=>x.correct);
+}

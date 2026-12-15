@@ -431,6 +431,23 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS elo_items');
     },
   },
+  {
+    version: 17,
+    name: 'learner_level_position',
+    // T013 (P-33): where a child is placed on each domain's 24-level path. One row per child and domain.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS learner_level_position(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        domain TEXT NOT NULL,
+        current_level INTEGER NOT NULL CHECK(current_level BETWEEN 1 AND 24),
+        placed_at TEXT NOT NULL,
+        PRIMARY KEY(learner_id, domain)
+      );`);
+    },
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS learner_level_position');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

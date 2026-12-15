@@ -1,0 +1,146 @@
+// T013 (P-33): level path unlock rules, placement boundaries, the API, and guardian read-only positions.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createApp} from '../server/app.mjs';
+import {LEVELS} from '../server/content/curriculum/levels.mjs';
+import {entryLevelFor, levelComplete, levelPath, startPlacement, answerPlacement, runPlacement, PLACEMENT_SPAN} from '../server/engines/level-path.mjs';
+import {levelsView, levelPositions} from '../server/routes/curriculum.mjs';
+import {migrations} from '../server/migrate.mjs';
+
+const math = LEVELS.filter(l => l.domain === 'math');
+const skillStatesFor = (level, states) => Object.fromEntries(level.skillIds.map((id, i) => [id, states[i] || 'NOT_STARTED']));
+
+test('level completion: two of three skills mastered, or the level project', () => {
+  assert.equal(levelComplete(['MASTERED', 'MASTERED', 'NOT_STARTED']), true);
+  assert.equal(levelComplete(['MASTERED', 'LEARNING', 'NOT_STARTED']), false);
+  assert.equal(levelComplete(['MASTERED', 'MASTERED', 'MASTERED'], false), true);
+  assert.equal(levelComplete(['NOT_STARTED', 'NOT_STARTED', 'NOT_STARTED'], true), true);
+});
+
+test('entry levels: A starts at 1, C at 13, math band C', () => {
+  assert.equal(entryLevelFor(LEVELS, 'math', 'A'), 1);
+  assert.equal(entryLevelFor(LEVELS, 'math', 'C'), 13);
+  assert.equal(entryLevelFor(LEVELS, 'math', 'D'), 19);
+  assert.equal(entryLevelFor(LEVELS, 'math', 'X'), 1, 'unknown band falls back to level 1');
+});
+
+test('unlock rules: placement opens earlier levels, next opens on complete, no autostart', () => {
+  const placed = {current_level: 9};
+  const path = levelPath({levels: math, position: placed, entryLevel: 13, skillStates: {}});
+  assert.equal(path.nodes[8].level, 9);
+  assert.equal(path.nodes[8].state, 'available', 'the placed level is open');
+  assert.equal(path.nodes[7].state, 'available', 'an earlier level stays open for review');
+  assert.equal(path.nodes[9].state, 'locked', 'the next level is locked');
+  const l9 = math[8];
+  const complete = levelPath({levels: math, position: placed, entryLevel: 13, skillStates: skillStatesFor(l9, ['MASTERED', 'MASTERED', 'NOT_STARTED'])});
+  assert.equal(complete.nodes[8].state, 'complete');
+  assert.equal(complete.nodes[9].state, 'available', 'completing level 9 opens level 10');
+  const openTwo = levelPath({levels: math, position: placed, entryLevel: 13, skillStates: {...skillStatesFor(l9, ['MASTERED', 'MASTERED', 'NOT_STARTED']), ...skillStatesFor(math[9], ['MASTERED', 'MASTERED', 'NOT_STARTED'])}});
+  assert.equal(openTwo.nodes[10].state, 'available', 'a chain of complete levels opens the next');
+  assert.equal(levelPath({levels: math, position: null, entryLevel: 13, skillStates: {}}).position.source, 'entry', 'no placement means the band entry');
+});
+
+test('node states show in progress only when a skill has started', () => {
+  const path = levelPath({levels: math, position: {current_level: 1}, entryLevel: 1, skillStates: { [math[0].skillIds[0]]: 'LEARNING' }});
+  assert.equal(path.nodes[0].state, 'in_progress');
+  assert.deepEqual(path.nodes[0].skills.map(s => s.state), ['LEARNING', 'NOT_STARTED', 'NOT_STARTED']);
+});
+
+test('placement boundaries: never below 1 or above 24, and no more than +/-3 from entry', () => {
+  const allWrong = Array(8).fill(false), allRight = Array(8).fill(true);
+  for (const entry of [1, 2, 7, 12, 13, 18, 19, 24]) {
+    for (const answers of [allWrong, allRight, [true, false, true, false, true, false, true, false]]) {
+      const r = runPlacement(startPlacement({domain: 'math', entryLevel: entry}), answers);
+      assert.ok(r.level >= Math.max(1, entry - PLACEMENT_SPAN) && r.level <= Math.min(24, entry + PLACEMENT_SPAN), entry + ' ' + r.level);
+      assert.ok(r.level >= 1 && r.level <= 24);
+      assert.ok(r.asked <= 8);
+    }
+  }
+  assert.equal(runPlacement(startPlacement({domain: 'math', entryLevel: 1}), allWrong).level, 1);
+  assert.equal(runPlacement(startPlacement({domain: 'math', entryLevel: 1}), allRight).level, 4);
+  assert.equal(runPlacement(startPlacement({domain: 'math', entryLevel: 24}), allRight).level, 24);
+  assert.equal(runPlacement(startPlacement({domain: 'math', entryLevel: 12}), allWrong).level, 9, 'the level-9 case in the acceptance test');
+  assert.throws(() => runPlacement(startPlacement({domain: 'math', entryLevel: 13}), [true, 'yes']));
+  assert.throws(() => runPlacement(startPlacement({domain: 'math', entryLevel: 13}), Array(9).fill(true)));
+});
+
+test('placement is adaptive and deterministic, one step per answer', () => {
+  const s = startPlacement({domain: 'math', entryLevel: 13});
+  const up = answerPlacement(s, true);
+  assert.equal(up.level, 14);
+  assert.equal(answerPlacement(up, false).level, 13);
+  assert.equal(s.level, 13, 'the input is not mutated');
+  assert.deepEqual(runPlacement(s, [true, false]), runPlacement(s, [true, false]));
+});
+
+test('migration 17 adds one row per child and domain, with a range check and cascade', () => {
+  assert.ok(migrations.some(m => m.version === 17 && m.name === 'learner_level_position' && typeof m.down === 'function'));
+  const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: ''});
+  try {
+    app.db.prepare("INSERT INTO users(id,role,email,password_hash,display_name,created_at) VALUES('g1','GUARDIAN','g1@x.test','x','G','2026-01-01')").run();
+    app.db.prepare("INSERT INTO learners(id,guardian_id,nickname,age_band,created_at) VALUES('l1','g1','K','10-12','2026-01-01')").run();
+    app.db.prepare("INSERT INTO learner_level_position VALUES('l1','math',9,'2026-01-01')").run();
+    assert.throws(() => app.db.prepare("INSERT INTO learner_level_position VALUES('l1','eng',25,'2026-01-01')").run());
+    assert.throws(() => app.db.prepare("INSERT INTO learner_level_position VALUES('l1','math',10,'2026-01-01')").run(), 'one row per domain');
+    assert.deepEqual(levelPositions(app.db, 'l1'), {math: {currentLevel: 9, placedAt: '2026-01-01'}});
+    assert.deepEqual(levelPositions(app.db, 'nobody'), {});
+  } finally { app.db.close(); }
+});
+
+test('http: learner placement, level states, and guardian read-only positions', async () => {
+  const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123'});
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + app.server.address().port;
+  const call = async (path, {method = 'GET', body, cookie} = {}) => {
+    const res = await fetch(base + path, {method, headers: {...(body ? {'Content-Type': 'application/json'} : {}), ...(method !== 'GET' ? {Origin: base} : {}), ...(cookie ? {Cookie: cookie} : {})}, body: body ? JSON.stringify(body) : undefined});
+    return {status: res.status, data: await res.json().catch(() => null), cookie: (res.headers.get('set-cookie') || '').split(';')[0]};
+  };
+  try {
+    const admin = (await call('/api/auth/login', {method: 'POST', body: {email: 'admin@example.test', password: 'Admin-Password-Long-123'}})).cookie;
+    const email = 'levels@example.test', password = 'Guardian-Password-123';
+    await call('/api/auth/register', {method: 'POST', body: {email, password, displayName: 'Parent'}});
+    const gid = (await call('/api/admin/guardians/pending', {cookie: admin})).data.guardians.find(g => g.email === email).id;
+    await call('/api/admin/guardians/' + gid + '/approve', {method: 'POST', cookie: admin, body: {attestation: true}});
+    const g = (await call('/api/auth/login', {method: 'POST', body: {email, password}})).cookie;
+    const id = (await call('/api/guardians/learners', {method: 'POST', cookie: g, body: {nickname: 'Kid', ageYear: 12}})).data.id;
+    const kid = (await call('/api/guardians/learners/' + id + '/enter', {method: 'POST', cookie: g, body: {}})).cookie;
+    assert.equal((await call('/api/curriculum/levels?domain=math')).status, 401);
+    const before = await call('/api/curriculum/levels?domain=math&path=1', {cookie: kid});
+    assert.equal(before.status, 200);
+    assert.equal(before.data.levels.length, 24);
+    assert.equal(before.data.levels.find(l => l.level === 13).nodeState, 'available', 'band C starts at level 13');
+    assert.equal(before.data.levels.find(l => l.level === 9).nodeState, 'available', 'an earlier level is open for review');
+    assert.equal((await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: Array(8).fill(false)}})).status, 201);
+    const placed = await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: [true]}});
+    assert.equal(placed.data.currentLevel, 14, 'a new check starts at the band entry: 13 + 1');
+    assert.equal(placed.data.band, 'C');
+    const after = await call('/api/curriculum/levels?domain=math&path=1', {cookie: kid});
+    assert.equal(after.data.positions.math.currentLevel, 14);
+    assert.equal(after.data.levels.find(l => l.level === 14).nodeState, 'available');
+    assert.equal(after.data.levels.find(l => l.level === 15).nodeState, 'locked');
+    assert.equal((await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'nope', answers: []}})).status, 400);
+    assert.equal((await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: ['yes']}})).status, 400);
+    const g2 = (await call('/api/auth/login', {method: 'POST', body: {email, password}})).cookie;
+    assert.equal((await call('/api/placement/domain', {method: 'POST', cookie: g2, body: {domain: 'math', answers: []}})).status, 403, 'a guardian cannot place');
+    assert.equal((await call('/api/guardians/learners/' + id + '/level-positions', {cookie: g2})).status, 200);
+    const other = await call('/api/guardians/learners/' + id + '/level-positions', {cookie: kid});
+    assert.equal(other.status, 403, 'a learner session cannot read the guardian route');
+    assert.deepEqual((await call('/api/guardians/learners/' + id + '/level-positions', {cookie: g2})).data.positions.math.currentLevel, 14);
+    const plain = await call('/api/curriculum/levels', {cookie: kid});
+    assert.ok(!('positions' in plain.data) && !('nodeState' in plain.data.levels[0]), 'the original level contract is unchanged without path=1');
+  } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); }
+});
+
+test('levelsView for a guardian includes positions and node states', () => {
+  const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: ''});
+  try {
+    app.db.prepare("INSERT INTO users(id,role,email,password_hash,display_name,created_at) VALUES('g1','GUARDIAN','g1@x.test','x','G','2026-01-01')").run();
+    app.db.prepare("INSERT INTO learners(id,guardian_id,nickname,age_band,created_at) VALUES('l1','g1','K','10-12','2026-01-01')").run();
+    app.db.prepare("INSERT INTO learner_level_position VALUES('l1','math',9,'2026-01-01')").run();
+    const view = levelsView(app.db, {domain: 'math', learnerId: 'l1', band: 'C', includePath: true});
+    assert.equal(view.positions.math.currentLevel, 9);
+    assert.equal(view.levels.find(l => l.level === 9).nodeState, 'available');
+    assert.equal(view.levels.find(l => l.level === 10).nodeState, 'locked');
+    assert.equal(view.levels.find(l => l.level === 9).band, 'B', 'level 9 content is band B, the presentation stays with the child (C)');
+  } finally { app.db.close(); }
+});
