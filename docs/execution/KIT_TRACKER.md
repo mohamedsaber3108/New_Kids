@@ -18,7 +18,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T009 P-06 التوصية v2 "الخطوة التالية الأفضل" (requires P-05)
 - [x] T010 P-07 سجل أنواع الأنشطة ومكافحة التلاعب (requires P-06)
 - [ ] T011 P-41 الصعوبة التكيفية (Elo) وتحليل البنود (requires P-07)
-- [ ] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41)
+- [x] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41) PARTIAL: engine, flags and admin report; runtime use waits on P-34
 - [ ] T013 P-33 خريطة المستويات والتقدم والتسكين لكل محور (requires P-42)
 - [ ] T014 P-34 سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات) (requires P-33)
 

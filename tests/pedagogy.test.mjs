@@ -35,6 +35,8 @@ test('chooseMode follows the critical review table (all modes on)', () => {
 test('flags: a mode that is off is never chosen; practice is the last stop', () => {
   assert.equal(chooseMode('NOT_STARTED', 'A', {}, NONE_ON), 'practice', 'production default: everything off');
   assert.equal(chooseMode('NOT_STARTED', 'A', {}), 'practice', 'missing flags fail closed');
+  for (const k of Object.values(MODE_FLAGS)) assert.equal(chooseMode('NOT_STARTED', 'A', {}, {[k]: false}), 'practice', 'explicitly off');
+  assert.equal(chooseMode('NOT_STARTED', 'A', {}, {[MODE_FLAGS.worked_example]: 'yes'}), 'practice', 'a truthy non-boolean is not on');
   for (const st of STATES) for (const b of ['A','B','C','D']) for (const meta of [{}, {conceptual:true}, {projectDue:true}, {priorKnowledge:true}])
     assert.equal(chooseMode(st, b, meta), 'practice', 'no mode leaks without flags');
   assert.equal(chooseMode('MASTERED', 'A', {}, NONE_ON), 'practice');
@@ -65,6 +67,7 @@ test('faded example stages and productive failure rescue timing', () => {
   assert.equal(fadedExampleStage({done: 2}), 'independent');
   assert.equal(fadedExampleStage({done: 2, lastCorrect: false}), 'completion', 'failure holds the stage');
   assert.equal(fadedExampleStage({done: 2, hintsUsed: 1}), 'completion', 'a hinted step holds the stage');
+  assert.equal(fadedExampleStage({done: 1, hintsUsed: 1}), 'full_example', 'a hint on the first step holds at the full example');
   assert.equal(fadedExampleStage({done: 1, lastCorrect: true}), 'completion', 'one clear step is not enough for independent');
   assert.equal(RESCUE_AFTER, 2);
   const canonical = {steps: ['a', 'b']};
@@ -91,6 +94,8 @@ test('interleaveSet: three mastered skills of the domain, never an unmastered on
   assert.deepEqual(interleaveSet({skills: learner.skills.filter(s => s.state !== 'MASTERED')}, 'coding', ALL_ON), []);
   assert.deepEqual(interleaveSet({skills: [...learner.skills, {domain: 'coding', state: 'MASTERED'}]}, 'coding', ALL_ON), set, 'an entry without an id does not break it');
   assert.deepEqual(interleaveSet(learner, 'coding', ALL_ON), set, 'deterministic');
+  const dup = {skills: [...learner.skills, {skillId: 'c1', domain: 'coding', state: 'MASTERED', lastAt: '2026-05-01'}]};
+  assert.deepEqual(interleaveSet(dup, 'coding', ALL_ON), ['c2', 'c3', 'c1'], 'the same skill never appears twice');
 });
 
 test('freeChoiceSet: three open missions, different worlds first, no locked or retired, never started', () => {
@@ -157,6 +162,8 @@ test('http: mode distribution is admin only, aggregate, hides small cohorts; fla
     mast.run('p0', b.id, 0.1, 'NOT_STARTED', '2026-01-01');
     const c = SKILLS.find(s => s.band === 'C');
     for (let i = 0; i < PRIVACY_MIN_COHORT - 1; i++) mast.run('p' + i, c.id, 0.99, 'MASTERED', '2026-01-01');
+    const d = SKILLS.find(s => s.band === 'D');
+    for (let i = 0; i < PRIVACY_MIN_COHORT; i++) mast.run('p' + i, d.id, 0.99, 'MASTERED', '2026-01-01');
     const off = (await call(path, {cookie: admin})).data;
     const cellA = off.rows.find(r => r.domain === a.pillar && r.band === a.band);
     assert.equal(cellA.counts.practice, PRIVACY_MIN_COHORT, 'flags off: everything is practice');
@@ -175,6 +182,10 @@ test('http: mode distribution is admin only, aggregate, hides small cohorts; fla
     const on = (await call(path, {cookie: admin})).data;
     const cellOn = on.rows.find(r => r.domain === a.pillar && r.band === a.band);
     assert.equal(cellOn.counts.worked_example, PRIVACY_MIN_COHORT, 'the flag changes the result');
+    assert.equal((await call('/api/admin/feature-flags/PEDAGOGY_INTERLEAVED', {method: 'PATCH', cookie: admin, body: {enabled: true}})).status, 200);
+    const on2 = (await call(path, {cookie: admin})).data;
+    const cellD = on2.rows.find(r => r.domain === d.pillar && r.band === 'D');
+    assert.ok(cellD && !cellD.hidden && cellD.counts.interleaved === PRIVACY_MIN_COHORT, 'mastered skills show interleaved');
     const au = app.db.prepare("SELECT actor_id,target_id FROM audit WHERE action='FEATURE_PEDAGOGY_WORKED_EXAMPLE_ON'").get();
     assert.ok(au && au.actor_id && au.target_id === 'PEDAGOGY_WORKED_EXAMPLE', 'the audit names the actor and flag');
     assert.equal(app.db.prepare("SELECT enabled FROM feature_flags WHERE key='PEDAGOGY_WORKED_EXAMPLE'").get().enabled, 1, 'flag is on in the database');

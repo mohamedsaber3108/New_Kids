@@ -98,8 +98,9 @@ export const INTERLEAVE_SIZE = 3;
  */
 export function interleaveSet(learner, domain, flags = undefined) {
   if (!modeOn(flags, 'interleaved')) return [];
+  const seen = new Set();
   const mastered = (learner?.skills || [])
-    .filter(s => s && typeof s.skillId === 'string' && s.domain === domain && s.state === 'MASTERED')
+    .filter(s => s && typeof s.skillId === 'string' && s.domain === domain && s.state === 'MASTERED' && !seen.has(s.skillId) && seen.add(s.skillId))
     .sort((a, b) => String(a.lastAt || '').localeCompare(String(b.lastAt || '')) || a.skillId.localeCompare(b.skillId));
   return mastered.length < INTERLEAVE_SIZE ? [] : mastered.slice(0, INTERLEAVE_SIZE).map(s => s.skillId);
 }
