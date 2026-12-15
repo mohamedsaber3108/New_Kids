@@ -22,17 +22,26 @@ const bandOf = text => { try { const list = JSON.parse(text); return Array.isArr
 
 export const MAPPING_NOTE = 'The links from content to skills are approximate. Content made for all ages uses the same few question templates at every age, so a skill shown as LEARNING means the child worked on an item linked to it, not that the child learned it. evidenceCount counts answered and completed events, so a mission played in a session counts once per answer plus once for the end. Most skills have no content yet.';
 
-export function skillMap(db, learnerId) {
+import {masteryRecords, learnerView, guardianView} from '../engines/mastery-store.mjs';
+
+/**
+ * T006: `mastery` is the state word from the skill mastery engine (blueprint 10.3). A learner gets the word only;
+ * a guardian also gets a rounded confidence band. No p value is ever sent. `state` keeps its T003 meaning.
+ */
+export function skillMap(db, learnerId, {viewer = 'learner'} = {}) {
   const prerequisites = new Map();
   for (const r of db.prepare('SELECT skill_id,requires_id FROM skill_prerequisites WHERE skill_id IN (SELECT id FROM skills WHERE retired_at IS NULL) AND requires_id IN (SELECT id FROM skills WHERE retired_at IS NULL) ORDER BY skill_id,requires_id').all()) {
     if (!prerequisites.has(r.skill_id)) prerequisites.set(r.skill_id, []);
     prerequisites.get(r.skill_id).push(r.requires_id);
   }
   const evidence = learnerId ? skillEvidence(db, learnerId) : null;
+  const records = learnerId ? masteryRecords(db, learnerId) : null;
+  const view = viewer === 'guardian' ? guardianView : learnerView;
   const skills = db.prepare('SELECT id,pillar,world,name_ar,name_en,bands,level,framework_ref FROM skills WHERE retired_at IS NULL ORDER BY pillar,level,id').all().map(s => ({
     id: s.id, pillar: s.pillar, world: s.world, band: bandOf(s.bands), level: s.level,
     nameAr: s.name_ar, nameEn: s.name_en, frameworkRef: s.framework_ref, prerequisites: prerequisites.get(s.id) || [],
     ...(evidence ? {state: evidence.has(s.id) ? 'LEARNING' : 'NOT_STARTED', evidenceCount: evidence.get(s.id) || 0} : {}),
+    ...(records ? (viewer === 'guardian' ? {mastery: view(records[s.id]).state, confidence: view(records[s.id]).confidence} : {mastery: view(records[s.id]).state}) : {}),
   }));
   const summary = evidence ? {
     learning: skills.filter(s => s.state === 'LEARNING').length,
@@ -57,7 +66,7 @@ export async function handleSkillRoutes(h) {
     if (s.role === 'GUARDIAN') {
       if (!asked) return fail(res, 400, 'learner_required'), true;
       if (!linked(res, s, asked)) return true;
-      return json(res, 200, skillMap(db, asked)), true;
+      return json(res, 200, skillMap(db, asked, {viewer: 'guardian'})), true;
     }
     return json(res, 200, skillMap(db, null)), true; // ADMIN: the graph only, no child's state
   }

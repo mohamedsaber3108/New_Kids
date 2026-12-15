@@ -280,6 +280,32 @@ export const migrations = [
       if (cols.includes('retired_at')) db.exec('ALTER TABLE skills DROP COLUMN retired_at');
     },
   },
+  {
+    version: 12,
+    name: 'skill_mastery',
+    // T006 (P-04): one row per child and skill, updated in the same transaction that writes the learning event.
+    // p_known never leaves the server for a child; learners see the state word only.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS skill_mastery(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        skill_id TEXT NOT NULL,
+        p_known REAL NOT NULL CHECK(p_known >= 0 AND p_known <= 1),
+        evidence_count INTEGER NOT NULL DEFAULT 0,
+        evidence_weight REAL NOT NULL DEFAULT 0,
+        independent_days TEXT NOT NULL DEFAULT '[]',
+        kinds TEXT NOT NULL DEFAULT '[]',
+        state TEXT NOT NULL CHECK(state IN ('NOT_STARTED','LEARNING','PRACTISING','STRENGTHENING','NEARLY_MASTERED','MASTERED','NEEDS_REVIEW')),
+        ever_mastered INTEGER NOT NULL DEFAULT 0 CHECK(ever_mastered IN (0,1)),
+        last_at TEXT,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY(learner_id, skill_id)
+      );`);
+    },
+    // Down: removes the table. Nothing else reads it; the learning events it was built from stay, so it can be rebuilt.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS skill_mastery');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

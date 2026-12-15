@@ -4,6 +4,8 @@
 // a short identifier. No free text from a child is accepted or stored, so a message, a title or an
 // answer can never end up here. Callers must pass ids the server made or checked against a catalogue.
 
+import {applyMasteryForEvent} from './mastery-store.mjs';
+
 export const VERBS = Object.freeze(['started', 'answered', 'hinted', 'completed', 'reviewed', 'created', 'reflected', 'abandoned', 'asked_companion', 'unlocked']);
 // The object types live here, not in a database CHECK, so a new type needs no table rebuild.
 export const OBJECT_TYPES = Object.freeze(['mission', 'session', 'activity', 'hint', 'project', 'project_update', 'project_note', 'companion', 'placement']);
@@ -79,12 +81,21 @@ export function recordEvent(db, evt, { id = () => crypto.randomUUID(), now = () 
   const before = find();
   if (before) return { id: before.id, duplicate: true };
   const eventId = id();
+  const at = now();
+  // T006: the event and the skill mastery it changes are one transaction (a savepoint, so this also works when the
+  // caller already holds a transaction). A duplicate event changes neither.
+  const sp = 'le_' + eventId.replace(/[^A-Za-z0-9]/g, '').slice(0, 24);
+  db.exec('SAVEPOINT ' + sp);
   try {
     db.prepare(`INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,skill_ids,score,total,success,hints_used,duration_ms,attempt_no,step,independent,band,content_version,session_id,source,dedupe_key)
       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(
-      eventId, row.learnerId, now(), row.verb, row.objectType, row.objectId, row.skillIds, row.score, row.total, row.success,
+      eventId, row.learnerId, at, row.verb, row.objectType, row.objectId, row.skillIds, row.score, row.total, row.success,
       row.hints, row.durationMs, row.attemptNo, row.step, row.independent, row.band, row.contentVersion, row.sessionId, row.source, row.dedupeKey);
+    applyMasteryForEvent(db, row, at);
+    db.exec('RELEASE ' + sp);
   } catch (err) {
+    db.exec('ROLLBACK TO ' + sp);
+    db.exec('RELEASE ' + sp);
     const raced = /UNIQUE constraint failed/.test(String(err?.message)) ? find() : null;
     if (raced) return { id: raced.id, duplicate: true };
     throw err;
