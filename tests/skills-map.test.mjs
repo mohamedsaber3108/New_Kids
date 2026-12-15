@@ -227,7 +227,7 @@ test('http: events carry the skill ids of the item',async()=>{
   const m=missions.find(x=>x.id==='ai-truth');
   for(const x of m.questions)await t.call('/api/learning-sessions/'+sid,{method:'PATCH',cookie:k.cookie,body:{choice:x.answer}});
   assert.equal((await t.call('/api/learning-sessions/'+sid+'/complete',{method:'POST',cookie:k.cookie,body:{}})).status,201);
-  assert.ok(skillsOf("verb='answered'").length===m.questions.length&&skillsOf("verb='answered'").every(x=>x.join()==='ai.L06.s1'),'every answer is tagged');
+  assert.ok(skillsOf("verb='answered' AND object_type='mission'").length===m.questions.length&&skillsOf("verb='answered' AND object_type='mission'").every(x=>x.join()==='ai.L06.s1'),'every answer is tagged');
   assert.deepEqual(skillsOf("verb='completed' AND session_id IS NOT NULL")[0],['ai.L06.s1']);
   // hints of age and code challenges
   assert.equal((await t.call('/api/hints',{method:'POST',cookie:k.cookie,body:{source:'AGE_CHALLENGE',itemId:'age-10-coding-3'}})).status,201);

@@ -1,13 +1,27 @@
 // T006 (P-04): reads and writes skill_mastery. The pure rules are in mastery-skill.mjs.
 // applyMasteryForEvent() is called by recordEvent() inside the same transaction as the event insert,
 // so an event and its mastery change are written together or not at all.
-import {applyEvent, emptyRecord, isEvidence, confidenceBand, stateOf, toContract} from './mastery-skill.mjs';
+import {applyEvent, applyObservation, emptyRecord, isEvidence, confidenceBand, stateOf, toContract} from './mastery-skill.mjs';
 
 const parse = (text, fallback) => { try { const v = JSON.parse(text); return Array.isArray(v) ? v : fallback; } catch { return fallback; } };
 
 function rowToRecord(row) {
   if (!row) return emptyRecord();
   return {pKnown: row.p_known, evidenceCount: row.evidence_count, evidenceWeight: row.evidence_weight, independentDays: parse(row.independent_days, []), kinds: parse(row.kinds, []), successKinds: parse(row.success_kinds, []), everMastered: !!row.ever_mastered, lastAt: row.last_at, state: row.state};
+}
+
+/** One skill record of a child (an empty record when there is none). */
+export function readRecord(db, learnerId, skillId) {
+  return rowToRecord(db.prepare('SELECT * FROM skill_mastery WHERE learner_id=? AND skill_id=?').get(learnerId, skillId));
+}
+
+/** Writes one skill record (insert or update). */
+export function writeRecord(db, learnerId, skillId, r, at) {
+  db.prepare(`INSERT INTO skill_mastery(learner_id,skill_id,p_known,evidence_count,evidence_weight,independent_days,kinds,success_kinds,state,ever_mastered,last_at,updated_at)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+    ON CONFLICT(learner_id,skill_id) DO UPDATE SET p_known=excluded.p_known,evidence_count=excluded.evidence_count,evidence_weight=excluded.evidence_weight,
+      independent_days=excluded.independent_days,kinds=excluded.kinds,success_kinds=excluded.success_kinds,state=excluded.state,ever_mastered=excluded.ever_mastered,last_at=excluded.last_at,updated_at=excluded.updated_at`)
+    .run(learnerId, skillId, r.pKnown, r.evidenceCount, r.evidenceWeight, JSON.stringify(r.independentDays), JSON.stringify(r.kinds), JSON.stringify(r.successKinds), r.state, r.everMastered ? 1 : 0, r.lastAt, at);
 }
 
 /** Apply one stored event (clean row values from cleanEvent plus its time) to every skill it names. Returns the skills changed. */
@@ -61,11 +75,24 @@ export function exportMastery(db, learnerId) {
 export function rebuildMastery(db, learnerId = null) {
   const learners = learnerId ? [learnerId] : db.prepare('SELECT DISTINCT learner_id AS id FROM learning_events').all().map(r => r.id);
   let applied = 0;
+  // T007: stealth-assessment observables are replayed with the events, in time order (an event before an
+  // observation at the same time, because the observation is computed from that attempt's events).
+  const hasObservations = !!db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='evidence_observations'").get();
   for (const id of learners) {
     db.prepare('DELETE FROM skill_mastery WHERE learner_id=?').run(id);
-    const rows = db.prepare("SELECT * FROM learning_events WHERE learner_id=? AND verb IN ('answered','completed') ORDER BY at, id").all(id);
-    for (const e of rows) {
-      applied += applyMasteryForEvent(db, {learnerId: e.learner_id, verb: e.verb, objectType: e.object_type, success: e.success, hints: e.hints_used, independent: e.independent, source: e.source, sessionId: e.session_id, skillIds: e.skill_ids}, e.at).length ? 1 : 0;
+    const rows = db.prepare("SELECT * FROM learning_events WHERE learner_id=? AND verb IN ('answered','completed') ORDER BY at, id").all(id).map(e => ({at: e.at, order: 0, e}));
+    const obs = hasObservations ? db.prepare('SELECT * FROM evidence_observations WHERE learner_id=? ORDER BY at, rowid').all(id).map(o => ({at: o.at, order: 1, o})) : [];
+    const timeline = [...rows, ...obs].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : a.order - b.order));
+    for (const item of timeline) {
+      if (item.e) {
+        const e = item.e;
+        applied += applyMasteryForEvent(db, {learnerId: e.learner_id, verb: e.verb, objectType: e.object_type, success: e.success, hints: e.hints_used, independent: e.independent, source: e.source, sessionId: e.session_id, skillIds: e.skill_ids}, e.at).length ? 1 : 0;
+      } else {
+        const o = item.o;
+        const current = masteryRecords(db, id)[o.skill_id] || emptyRecord();
+        writeRecord(db, id, o.skill_id, applyObservation(current, {positive: o.direction === '+', weight: o.weight, at: o.at}), o.at);
+        applied += 1;
+      }
     }
   }
   return {learners: learners.length, events: applied};

@@ -121,6 +121,23 @@ export function applyEvent(record, evt) {
   return r;
 }
 
+/**
+ * T007: apply one stealth-assessment observable (server/engines/evidence.mjs). It moves p with its low weight (0.25 or
+ * 0.5) and adds to the evidence weight, but it is never an independent success and never a second evidence kind, so it
+ * cannot make a skill MASTERED on its own. Returns a new record.
+ */
+export function applyObservation(record, {positive, weight, at}) {
+  const r = {...emptyRecord(), ...record, independentDays: [...(record?.independentDays || [])], kinds: [...(record?.kinds || [])], successKinds: [...(record?.successKinds || [])]};
+  r.pKnown = update(r.pKnown, positive, {pGuess: DEFAULT_PARAMS.pGuessOpen}, weight);
+  r.evidenceCount += 1;
+  r.evidenceWeight = Math.round((r.evidenceWeight + weight) * 100) / 100;
+  if (!r.kinds.includes('observable')) r.kinds.push('observable');
+  r.lastAt = at;
+  r.state = stateOf(r);
+  if (r.state === 'MASTERED') r.everMastered = true;
+  return r;
+}
+
 /** Guardians see a band, never the number: low below 0.6, medium below 0.85, high from 0.85. Null with no evidence. */
 export function confidenceBand(record) {
   if (!record || !record.evidenceCount) return null;
