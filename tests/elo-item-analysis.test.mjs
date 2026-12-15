@@ -235,9 +235,9 @@ test('item analysis: each threshold flags the step that crosses it, and only tha
   const flat = analyseItems({missions: [m3], minCohort: 5, firstAttempts: attemptsFor(60, () => [r() < 0.5 ? 0 : 1, r() < 0.5 ? 1 : 0, r() < 0.5 ? 2 : 0])});
   assert.ok(flat.some(x => x.flags.includes('low_discrimination')), JSON.stringify(flat.map(x => [x.step, x.discrimination])));
   // hint rate and abandonment, each alone
-  const hints = Array.from({length: 7}, (_, i) => ({missionId: 'm', step: 2, learnerId: 'L' + i}));
-  const sessions = [...Array.from({length: 4}, (_, i) => ({missionId: 'm', learnerId: 'S' + i, answered: 1, complete: false, stale: true})), ...Array.from({length: 6}, (_, i) => ({missionId: 'm', learnerId: 'T' + i, answered: 3, complete: true, stale: false}))];
-  const hr = analyseItems({missions: [m3], minCohort: 5, firstAttempts: attemptsFor(10, i => [0, i < 8 ? 1 : i % 2 ? 0 : 2, i % 2 ? 2 : i % 4 ? 1 : 0]), hints, sessions});
+  const hints = Array.from({length: 14}, (_, i) => ({missionId: 'm', step: 2, learnerId: 'L' + i}));
+  const sessions = [...Array.from({length: 8}, (_, i) => ({missionId: 'm', learnerId: 'S' + i, answered: 1, complete: false, stale: true})), ...Array.from({length: 12}, (_, i) => ({missionId: 'm', learnerId: 'T' + i, answered: 3, complete: true, stale: false}))];
+  const hr = analyseItems({missions: [m3], minCohort: 5, firstAttempts: attemptsFor(20, i => [0, i < 16 ? 1 : i % 2 ? 0 : 2, i % 2 ? 2 : i % 4 ? 1 : 0]), hints, sessions});
   assert.deepEqual(hr[2].flags, ['high_hint_rate'], JSON.stringify(hr[2]));
   assert.deepEqual(hr[1].flags, ['high_abandonment'], JSON.stringify(hr[1]));
   assert.equal(hr[1].abandonment, 0.4);
@@ -253,8 +253,8 @@ test('item analysis: the edges of each threshold', () => {
   const share = k => analyseItems({missions: [one], minCohort: 5, firstAttempts: Array.from({length: 100}, (_, i) => ({learnerId: 'L' + i, missionId: 'one', answers: [i < k ? 1 : 0]}))})[0].flags.includes('dominant_distractor');
   assert.equal(share(40), false); assert.equal(share(41), true);
   // hint rate: 6 of 10 is not over 0.60; 7 is
-  const hint = k => analyseItems({missions: [one], minCohort: 5, firstAttempts: oneAttempts(10, 5), hints: Array.from({length: k}, (_, i) => ({missionId: 'one', step: 0, learnerId: 'L' + i}))})[0];
-  assert.equal(hint(6).flags.includes('high_hint_rate'), false); assert.equal(hint(7).flags.includes('high_hint_rate'), true);
+  const hint = k => analyseItems({missions: [one], minCohort: 5, firstAttempts: oneAttempts(20, 10), hints: Array.from({length: k}, (_, i) => ({missionId: 'one', step: 0, learnerId: 'L' + i}))})[0];
+  assert.equal(hint(12).flags.includes('high_hint_rate'), false); assert.equal(hint(13).flags.includes('high_hint_rate'), true);
   // hints from learners outside the first-attempt group do not count; the rate never passes 1
   const outsiders = hint(0); const o2 = analyseItems({missions: [one], minCohort: 5, firstAttempts: oneAttempts(10, 5), hints: Array.from({length: 30}, (_, i) => ({missionId: 'one', step: 0, learnerId: 'X' + i}))})[0];
   assert.equal(outsiders.hintRate, 0); assert.equal(o2.hintRate, 0);
@@ -265,6 +265,10 @@ test('item analysis: the edges of each threshold', () => {
   // a learner who finished the mission once is not counted as stopped by an older idle session
   const done = analyseItems({missions: [one], minCohort: 5, firstAttempts: oneAttempts(10, 5), sessions: Array.from({length: 10}, (_, i) => ({missionId: 'one', learnerId: 'L' + i, answered: 0, complete: false, stale: true}))})[0];
   assert.equal(done.abandonment, null);
+  // fewer than 20 learners: numbers show, no flag
+  const few = analyseItems({missions: [one], minCohort: 5, firstAttempts: oneAttempts(19, 19)})[0];
+  assert.equal(few.pValue, 0); assert.deepEqual(few.flags, []); assert.equal(few.lowN, true);
+  assert.deepEqual(analyseItems({missions: [one], minCohort: 5, firstAttempts: oneAttempts(20, 20)})[0].flags, ['too_hard']);
   // discrimination: 29 learners give no number, 30 do
   const d = n => analyseItems({missions: [m3], minCohort: 5, firstAttempts: attemptsFor(n, i => [i % 2 ? 0 : 1, i % 2 ? 1 : 0, i % 3 ? 2 : 0])})[0].discrimination;
   assert.equal(d(29), null); assert.notEqual(d(30), null);
@@ -279,7 +283,7 @@ test('item analysis is aggregate only: no learner id; a small step is suppressed
   assert.deepEqual(Object.keys(rows[0]).sort(), ['flags', 'itemId', 'learners', 'link', 'missionId', 'step', 'suppressed']);
   const big = analyseItems({missions: [m3], minCohort: 5, firstAttempts: attemptsFor(40, () => [0, 1, 2])});
   assert.ok(!JSON.stringify(big).match(/"L\d+"/), 'no learner id');
-  assert.deepEqual(Object.keys(big[0]).sort(), ['abandonment', 'discrimination', 'distractors', 'flags', 'hintRate', 'itemId', 'learners', 'link', 'missionId', 'pValue', 'step', 'suppressed', 'wrongReports']);
+  assert.deepEqual(Object.keys(big[0]).sort(), ['abandonment', 'discrimination', 'distractors', 'flags', 'hintRate', 'itemId', 'learners', 'link', 'lowN', 'missionId', 'pValue', 'step', 'suppressed', 'wrongReports']);
   assert.equal(big[0].link, '/admin/missions/m'); // the admin studio mission page (src/admin-studio.jsx)
 });
 
@@ -344,7 +348,7 @@ test('admin studio: flagged items show named numbers and a link to the mission, 
     assert.equal((en.match(/href="\/admin\/missions\/m"/g) || []).length, 2, 'one link per flagged step');
     assert.match(en, /Too easy/); assert.match(en, /Too hard · One wrong option draws many/);
     assert.match(en, /Right 10% · Discrimination/); assert.match(en, /Top wrong option 90%/); assert.match(en, /40 learners/);
-    assert.match(en, /not active yet/);
+    assert.match(en, /not active yet/); assert.match(en, /No flag shows before 20 learners/);
     assert.match(ar, /سهل جدًا/); assert.match(ar, /نسبة الصواب/); assert.match(ar, /غير مفعّلة بعد/);
     for (const f of ['too_hard', 'too_easy', 'low_discrimination', 'dominant_distractor', 'high_hint_rate', 'high_abandonment']) assert.ok(FLAG_WORDS[f], f);
     const none = renderToStaticMarkup(React.createElement(ItemFlags, {tr: tr('en'), nav: () => {}, initialReport: {minCohort: 5, items: []}}));

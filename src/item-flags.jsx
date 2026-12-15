@@ -19,7 +19,7 @@ export function measuresLine(i,tr){
   const top=i.distractors?.length?Math.max(...i.distractors.map(d=>d.share)):null;
   return [
     tr('نسبة الصواب','Right')+' '+pct(i.pValue),
-    tr('التمييز','Discrimination')+' '+num(i.discrimination),
+    tr('التمييز','Discrimination')+' '+(i.discrimination===null?tr('يحتاج 30 متعلمًا','needs 30 learners'):num(i.discrimination)),
     tr('أكثر خيار خاطئ','Top wrong option')+' '+pct(top),
     tr('التلميحات','Hints')+' '+pct(i.hintRate),
     tr('التوقف','Stopped')+' '+pct(i.abandonment),
@@ -36,6 +36,7 @@ export function ItemFlags({tr,nav,load=()=>api('/admin/analytics/item-analysis')
   return <section className="item-flags" aria-labelledby="item-flags-title" data-testid="item-flags">
     <h3 id="item-flags-title">{tr('بنود تحتاج مراجعة','Items to review')}</h3>
     <p>{tr('أرقام مجمّعة فقط. الخطوة التي رآها أقل من ','Aggregate numbers only. A step seen by fewer than ')}{report.minCohort}{tr(' متعلمين لا تظهر أرقامها.',' learners shows no numbers.')}</p>
+    <p>{tr('لا تظهر علامة قبل 20 متعلمًا على الأقل. التمييز تقريبي: كل مهمة فيها 3 أسئلة فقط.','No flag shows before 20 learners. Discrimination is rough: each mission has only 3 questions.')}</p>
     <p>{tr('بلاغات "هذا غلط" لكل بند غير مفعّلة بعد.','"This is wrong" reports per item are not active yet.')}</p>
     {flagged.map(i=><a className="staff-row" key={i.itemId} href={i.link} onClick={e=>{e.preventDefault();nav(i.link)}}>
       <strong>{i.missionId} · {tr('الخطوة','Step')} {i.step+1} · {i.flags.map(f=>tr(...(FLAG_WORDS[f]||[f,f]))).join(' · ')}</strong>

@@ -12,6 +12,9 @@ export const THRESHOLDS = Object.freeze({
   pMin: 0.3, pMax: 0.97, minDiscrimination: 0.15, maxDistractorShare: 0.4,
   maxHintRate: 0.6, maxAbandonment: 0.25, maxWrongReports: 3,
   minForDiscrimination: 30,
+  // the privacy cohort (5) only hides numbers; a flag needs enough learners to mean something (p has a standard
+  // error near 0.2 at n = 5). Below this the numbers show without a flag.
+  minForFlags: 20,
 });
 /** A session idle this long without finishing counts as stopped. */
 export const STALE_MS = 864e5;
@@ -62,13 +65,14 @@ export function analyseItems({firstAttempts, missions, hints = [], sessions = []
       const stopped = reached.filter(s => !s.complete && s.stale && s.answered === step).length;
       const abandonment = reached.length >= minCohort ? stopped / reached.length : null;
       const flags = [];
-      if (p < THRESHOLDS.pMin) flags.push('too_hard');
-      if (p > THRESHOLDS.pMax) flags.push('too_easy');
+      const enough = n >= THRESHOLDS.minForFlags;
+      if (enough && p < THRESHOLDS.pMin) flags.push('too_hard');
+      if (enough && p > THRESHOLDS.pMax) flags.push('too_easy');
       if (discrimination !== null && discrimination < THRESHOLDS.minDiscrimination) flags.push('low_discrimination');
-      if (distractors.some(d => d.share > THRESHOLDS.maxDistractorShare)) flags.push('dominant_distractor');
-      if (hintRate > THRESHOLDS.maxHintRate) flags.push('high_hint_rate');
-      if (abandonment !== null && abandonment > THRESHOLDS.maxAbandonment) flags.push('high_abandonment');
-      out.push({...base, learners: n, suppressed: false, pValue: r2(p), discrimination: r2(discrimination), distractors: distractors.map(d => ({option: d.option, share: r2(d.share)})), hintRate: r2(hintRate), abandonment: r2(abandonment), wrongReports: null, flags});
+      if (enough && distractors.some(d => d.share > THRESHOLDS.maxDistractorShare)) flags.push('dominant_distractor');
+      if (enough && hintRate > THRESHOLDS.maxHintRate) flags.push('high_hint_rate');
+      if (reached.length >= THRESHOLDS.minForFlags && abandonment > THRESHOLDS.maxAbandonment) flags.push('high_abandonment');
+      out.push({...base, learners: n, suppressed: false, lowN: !enough, pValue: r2(p), discrimination: r2(discrimination), distractors: distractors.map(d => ({option: d.option, share: r2(d.share)})), hintRate: r2(hintRate), abandonment: r2(abandonment), wrongReports: null, flags});
     });
   }
   return out;
