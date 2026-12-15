@@ -1,0 +1,15 @@
+{
+  "note": "Routes the UI gate knows. `public` routes run without a login. The other lists are named now and are run from UI-12 on, with test accounts from the seed files on a local server only (never production).",
+  "viewports": [320, 375, 1280],
+  "languages": ["ar", "en"],
+  "core": ["/"],
+  "public": [
+    "/", "/how-it-works", "/learn", "/worlds", "/characters", "/english", "/coding", "/ai-literacy", "/creativity",
+    "/projects", "/voice", "/parents", "/safety", "/pricing", "/privacy", "/terms", "/cookies", "/help", "/faq",
+    "/login", "/signup", "/forgot-password", "/session-expired"
+  ],
+  "child": ["/app", "/app/worlds", "/app/settings"],
+  "guardian": ["/guardian", "/guardian/settings"],
+  "admin": ["/admin", "/moderator"],
+  "expectPrimaryAction": ["/"]
+}
