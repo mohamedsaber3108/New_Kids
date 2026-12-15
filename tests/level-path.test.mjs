@@ -226,6 +226,10 @@ test('http: mastery rows complete a level and open the next one', async () => {
     assert.equal(view.data.levels.find(l => l.level === 14).nodeState, 'complete');
     assert.equal(view.data.levels.find(l => l.level === 15).nodeState, 'available');
     assert.ok(view.data.levels.find(l => l.level === 14).skills.every(s => s.nameEn), 'skill names travel with the states');
+    app.db.prepare("UPDATE levels SET retired_at='2026-01-01' WHERE id='math.L10'").run();
+    const afterRetire = await call('/api/curriculum/levels?domain=math&path=1', {cookie: kid});
+    assert.equal(afterRetire.data.levels.length, 23, 'a retired level is not offered');
+    assert.ok(!afterRetire.data.levels.some(l => l.level === 10));
   } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); }
 });
 

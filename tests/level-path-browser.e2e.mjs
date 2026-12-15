@@ -75,7 +75,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.level-path-placement .placement-options button').length === 3 && document.querySelector('.level-path-placement h3')?.textContent.includes('fraction'));
   await page.locator('.level-path-placement .placement-options button').nth(0).click();
   await page.waitForFunction(() => document.querySelector('.level-path .section-heading small')?.textContent.includes('15'));
-  ok('the placement UI stores a server-scored position', true);
+  ok('the placement UI stores a server-scored position', (await page.locator('.level-path .section-heading small').innerText()).includes('15'));
   await context.close();
 } finally {
   await browser.close();

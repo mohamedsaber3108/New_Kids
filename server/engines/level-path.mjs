@@ -28,7 +28,7 @@ export function levelComplete(skillStates = [], projectPassed = false) {
  * levels: the domain's rows from LEVELS. position: {current_level} or null. entryLevel: fallback without placement.
  * skillStates: {skillId: stateWord}. projectPassed: {levelId: bool} (no level-project link exists yet, so the route sends {}).
  */
-export function levelPath({levels, position = null, entryLevel = 1, skillStates = {}, projectPassed = {}}) {
+export function levelPath({levels, position = null, entryLevel, skillStates = {}, projectPassed = {}}) {
   if (!Number.isInteger(entryLevel)) throw new Error('invalid_entry_level');
   const sorted = [...(levels || [])].sort((a, b) => a.level - b.level);
   const placed = position && Number.isInteger(position.current_level) ? clampLevel(position.current_level) : clampLevel(entryLevel);
