@@ -1,15 +1,25 @@
 ## Morning summary (updated after every task)
 
-**State:** T001 to T004 are merged and live on the server (release 726c5d2). T005 (UI quality gate and landing) is in progress: UI-00 merged (#57), UI-01 built and under review, UI-02 to UI-05 not started. Tasks T006 to T076 are not started.
+**What got done overnight**
+- T005 (UI quality gate and first page fixes): ticked as PARTIAL. Merged: UI-00 tools (#57), UI-01 landing page (#58), UI-03 header and footer (#59), UI-04 contrast and UI-05 type, targets and digits (#60), UI-02 partial (#61). All 23 public pages pass the UI gate at 320, 375 and 1280 px in Arabic and English (184 checks, 0 failures).
+- T006 (skill mastery): built, reviewed twice by three reviewers, evidence written. Its PR opens after #61 merges (it is built on it). Adds migration 12.
+- Live on the server: still release 726c5d2 (T001 to T004). Nothing new was deployed; the agent does not deploy.
 
-**Honest limit:** each task needs a write, three reviews and about 40 minutes of CI before it can be merged. In one night the agent can finish only a handful of tasks, not 71. This file shows exactly how far it got.
+**What is blocked and why**
+- UI-02 colours and fonts: needs your D-UI-1 choice (see the table below). Everything else continues.
+- 70 kit tasks (T007 to T076) are not started. Each needs about 1.5 hours (build, three reviews, 40 minutes of CI). This is the honest pace.
+
+**What you need to do**
+1. Answer D-UI-1, D36, D42 (table below).
+2. Add the UI gate CI job (`docs/execution/ci-ui-gate.yml.txt`).
+3. Deploy when you want (commands below): it ships the new landing page, header, footer, contrast and, after T006 merges, migration 12.
 
 ## Needs from me
 | What | Where it is used | What to provide |
 |---|---|---|
+| D-UI-1 (look of the site) | UI-02 colours and fonts; UI-24 clean-up | Choose: (a) adopt the kit palette and Baloo fonts (a visible redesign), or (b) keep the live green look and let the agent write it into the kit tokens through a `kit/update-*` PR |
 | CI job for the UI gate | `docs/execution/ci-ui-gate.yml.txt` | Add it as `.github/workflows/ui-gate.yml` (the agent token has no workflow scope) |
 | Snapshot id of the 2026-12-15 release | `docs/execution/DEPLOY_LOG.md` | The id of the console snapshot you took before the deploy |
-| D-UI-1 (look of the site) | UI-02 colours and fonts; UI-24 clean-up | Choose: (a) adopt the kit palette and Baloo fonts (a visible redesign), or (b) keep the live green look and let the agent write it into the kit tokens through a `kit/update-*` PR |
 | D36 (GPU spend) | factory worker tasks (phase 4) | Yes or no, with a monthly cap. Until then those tasks use the mock model gateway |
 | D42 (wheelchair companion) | companion art tasks | Yes or no |
 | Disk space on the build host (this EC2, not the live server) | `/` is 98% full (1.8 GB free); `deploy/release.sh` refuses to run under 2 GB, so its tests fail here unless run with `TMPDIR=/dev/shm` | Free space on `/` (the agent cleaned only its own scratch, which is small) |
@@ -19,9 +29,44 @@
 - Kit amendments override older text; the kit folder is read-only.
 - D-UI-1 keep the live green and cream look; D-UI-2 show only worlds with content; D-UI-3 remove the dark toggle later; D-UI-4 keep the current child sign-in; D-UI-5 monogram art until the 3D pipeline exists (see `DECISIONS_TAKEN_2026-12-12.md`).
 - Deploy is in place with a snapshot and automatic rollback (one SQLite writer, so no blue/green).
-- T005 is split into six PRs on the branch name `kit/t005-p-74` because the checker accepts only that name.
-- Landing page: acceptance for axe is measured on the page body; header and footer are fixed by UI-03 and UI-04. The floating chat pill is removed from public pages only.
+- T005 is split into PRs on the branch name `kit/t005-p-74` (the checker accepts only that name). UI-04 and UI-05 went in one PR to save a CI cycle.
+- T005 is ticked as PARTIAL (like T004) so the tasks that need P-74 are not held up.
+- The floating chat pill is removed from public pages only. The header call to action reads "ابدأ كولي أمر" and links to `/signup`.
+- The logo word "Kids" uses a mix of two kit tokens to reach 4.5:1 (the kit has no gold token).
+- T006: a hint lowers how much a right answer counts, never the learning step; a miss counts in full; "mastered" needs two kinds of independent success; a parent sees "high" only after an independent success; migration 12 rebuilds mastery from past events.
 
 ## Deploy commands
-No new deploy is needed yet: UI-00 changes tools only. UI-01 changes the landing page and needs a deploy after it is merged. The exact block, with the new commit, is added here when that merge happens. The block that worked on 2026-12-15 is in `docs/execution/RELEASE_2026-12-12.md` (dry run first, then the real run).
+Run on the production server (EC2 Instance Connect), in order. They take the newest `main`, so they include every merged task. Nothing here turns a feature flag on.
+
+1. Take a snapshot in the AWS console: EC2, Instances, this server, Storage, the volume, Actions, Create snapshot. Wait for "Completed".
+2. Dry run (the site keeps running; nothing goes live):
+```bash
+cd /opt/usam-new || exit 1
+sudo env SKIP_SNAPSHOT=I_ACCEPT_NO_SNAPSHOT bash -c '
+TARGET="$(git ls-remote origin refs/heads/main | cut -f1)"
+LIVE="$(git rev-parse HEAD)"
+echo "live $LIVE -> target $TARGET"
+git fetch --quiet --tags origin && git checkout --quiet --detach "$TARGET" || { echo "STOP: fetch failed"; exit 1; }
+mkdir -p .deploy
+DRY_RUN=1 RELEASE_FROM="$LIVE" deploy/release.sh "$TARGET" 2>&1 | tee .deploy/release-dry.log
+'
+```
+3. If the last line says `DRY RUN OK`, the real release (1 to 2 minutes of downtime, automatic rollback if a check fails):
+```bash
+cd /opt/usam-new || exit 1
+sudo env SKIP_SNAPSHOT=I_ACCEPT_NO_SNAPSHOT bash -c '
+TARGET="$(git ls-remote origin refs/heads/main | cut -f1)"
+LIVE="$(git rev-parse HEAD)"
+git fetch --quiet --tags origin && git checkout --quiet --detach "$TARGET" || { echo "STOP: fetch failed"; exit 1; }
+RELEASE_FROM="$LIVE" deploy/release.sh "$TARGET" 2>&1 | tee .deploy/release-real.log
+'
+```
+4. Verify it is live:
+```bash
+curl -fsS https://kids.usamif.com/api/health/ready && echo LIVE_OK
+cd /opt/usam-new && sudo docker compose exec -T usam-kids-api node server/verify-release.mjs
+```
+5. Undo if needed: `cd /opt/usam-new && sudo deploy/deploy.sh rollback`
+
+Nothing to set by hand for these tasks: no new secret, port, domain or security group. Migrations run by themselves at start-up (migration 12 arrives with T006).
 
