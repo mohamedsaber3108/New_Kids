@@ -22,7 +22,7 @@ let g = (await call('/api/auth/login', {method: 'POST', body: {email: 'levelpath
 const id = (await call('/api/guardians/learners', {method: 'POST', cookie: g, body: {nickname: 'Level Kid', ageYear: 12}})).data.id;
 const kid = (await call('/api/guardians/learners/' + id + '/enter', {method: 'POST', cookie: g, body: {}})).cookie;
 await call('/api/learner/preferences', {method: 'POST', cookie: kid, body: {language: 'en', interest: 'coding', goal: 'make', build: 'game', companion: 'azouz'}});
-await call('/api/placement', {method: 'POST', cookie: kid, body: {answers: [1, 2, 0, 1, 2, 0, 1, 2, 0, 1]}});
+ok('the existing placement is saved', [200, 201].includes((await call('/api/placement', {method: 'POST', cookie: kid, body: {answers: [1, 2, 0, 1, 2, 0, 1, 2, 0, 1]}})).status));
 // The level-9 case: position the child directly so the UI check is independent of the placement span.
 app.db.prepare('INSERT INTO learner_level_position(learner_id,domain,current_level,placed_at) VALUES(?,?,?,?)').run(id, 'math', 9, '2026-01-01');
 const level8 = LEVELS.find(l => l.id === 'math.L08');
@@ -52,7 +52,6 @@ try {
   ok('three skills show their state', await page.locator('[data-testid="level-content"] [data-skill]').count() === 3);
   ok('skill names are shown, not raw ids', !panel.includes('math.L09.s1') && panel.includes('Not started'), panel);
   ok('no horizontal overflow', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
-  await context.close();
 
   // Guardian dashboard: the same positions are visible read-only.
   g = (await call('/api/auth/login', {method: 'POST', body: {email: 'levelpath@example.test', password: 'Guardian-Password-123'}})).cookie;
@@ -62,9 +61,22 @@ try {
   await gp.goto(base + '/guardian/children/' + id + '/progress', {waitUntil: 'networkidle'});
   await gp.waitForSelector('[data-testid="guardian-level-positions"]', {timeout: 15000});
   const gtext = await gp.locator('[data-testid="guardian-level-positions"]').innerText();
-  ok('the guardian sees the position read-only', gtext.includes('math') && gtext.includes('9'), gtext);
+  const mathRow = await gp.locator('[data-testid="guardian-level-positions"] [data-domain="math"]').innerText();
+  ok('the guardian sees the exact math position', mathRow.includes('math') && /\b9\b/.test(mathRow), mathRow);
   ok('the guardian sees the child band', gtext.includes('C'), gtext);
+  ok('the positions are read-only', await gp.locator('[data-testid="guardian-level-positions"] button, [data-testid="guardian-level-positions"] input, [data-testid="guardian-level-positions"] select').count() === 0);
   await gc.close();
+
+  // The real placement UI: a child can find their island from the world page.
+  await page.bringToFront();
+  await page.getByRole('button', {name: 'Let’s find my island'}).click();
+  await page.waitForSelector('.level-path-placement .placement-options button');
+  await page.locator('.level-path-placement .placement-options button').nth(2).click();
+  await page.waitForFunction(() => document.querySelectorAll('.level-path-placement .placement-options button').length === 3 && document.querySelector('.level-path-placement h3')?.textContent.includes('fraction'));
+  await page.locator('.level-path-placement .placement-options button').nth(0).click();
+  await page.waitForFunction(() => document.querySelector('.level-path .section-heading small')?.textContent.includes('15'));
+  ok('the placement UI stores a server-scored position', true);
+  await context.close();
 } finally {
   await browser.close();
   await new Promise(r => app.server.close(() => { app.db.close(); r(); }));

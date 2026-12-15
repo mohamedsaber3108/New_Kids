@@ -55,6 +55,12 @@ test('unlock rules: placement opens earlier levels, next opens on complete, no a
   assert.equal(viaProject.nodes[8].state, 'complete', 'a passed level project completes the level');
   assert.equal(viaProject.nodes[9].state, 'available', 'and opens the next');
   assert.equal(levelPath({levels: math, position: null, entryLevel: 13, skillStates: {}}).position.source, 'entry', 'no placement means the band entry');
+  assert.throws(() => levelPath({levels: math, position: null, entryLevel: null, skillStates: {}}), /invalid_entry/);
+  const retired = math.filter(l => l.level !== 10);
+  const withGap = levelPath({levels: retired, position: {current_level: 9}, entryLevel: 13, skillStates: skillStatesFor(math[8], ['MASTERED', 'MASTERED', 'NOT_STARTED'])});
+  assert.equal(withGap.nodes.find(n => n.level === 11).state, 'available', 'a retired level in the middle does not block the next');
+  const above = levelPath({levels: math, position: {current_level: 15}, entryLevel: 13, skillStates: skillStatesFor(math[15], ['MASTERED', 'MASTERED', 'NOT_STARTED'])});
+  assert.equal(above.nodes.find(n => n.level === 16).state, 'locked', 'finished work above the placed level stays locked');
 });
 
 test('node states show in progress only when a skill has started', () => {
@@ -125,6 +131,7 @@ test('http: learner placement, level states, and guardian read-only positions', 
     await call('/api/admin/guardians/' + gid + '/approve', {method: 'POST', cookie: admin, body: {attestation: true}});
     const g = (await call('/api/auth/login', {method: 'POST', body: {email, password}})).cookie;
     const id = (await call('/api/guardians/learners', {method: 'POST', cookie: g, body: {nickname: 'Kid', ageYear: 12}})).data.id;
+    const otherId = (await call('/api/guardians/learners', {method: 'POST', cookie: g, body: {nickname: 'Other Kid', ageYear: 10}})).data.id;
     const kid = (await call('/api/guardians/learners/' + id + '/enter', {method: 'POST', cookie: g, body: {}})).cookie;
     assert.equal((await call('/api/curriculum/levels?domain=math')).status, 401);
     const before = await call('/api/curriculum/levels?domain=math&path=1', {cookie: kid});
@@ -132,9 +139,13 @@ test('http: learner placement, level states, and guardian read-only positions', 
     assert.equal(before.data.levels.length, 24);
     assert.equal(before.data.levels.find(l => l.level === 13).nodeState, 'available', 'band C starts at level 13');
     assert.equal(before.data.levels.find(l => l.level === 9).nodeState, 'available', 'an earlier level is open for review');
-    assert.equal((await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: [0, 0]}})).status, 201);
+    const low = await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: [1, 1]}});
+    assert.equal(low.status, 201);
+    assert.equal(low.data.currentLevel, 11, 'two wrong answers lower the start by two');
     const placed = await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: [2, 0]}});
     assert.equal(placed.data.currentLevel, 15, 'the server scores both answers from entry 13');
+    const lowerAgain = await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: [1, 1]}});
+    assert.equal(lowerAgain.data.currentLevel, 15, 'a later check never lowers the position');
     assert.equal(placed.data.band, 'C');
     const after = await call('/api/curriculum/levels?domain=math&path=1', {cookie: kid});
     assert.equal(after.data.positions.math.currentLevel, 15);
@@ -147,6 +158,7 @@ test('http: learner placement, level states, and guardian read-only positions', 
     assert.equal((await call('/api/guardians/learners/' + id + '/level-positions', {cookie: g2})).status, 200);
     const other = await call('/api/guardians/learners/' + id + '/level-positions', {cookie: kid});
     assert.equal(other.status, 403, 'a learner session cannot read the guardian route');
+    assert.equal((await call('/api/curriculum/levels?learnerId=' + otherId + '&path=1', {cookie: kid})).status, 403, 'a learner cannot ask for another child');
     assert.deepEqual((await call('/api/guardians/learners/' + id + '/level-positions', {cookie: g2})).data.positions.math.currentLevel, 15);
     // A second guardian is not linked to this child.
     await call('/api/auth/register', {method: 'POST', body: {email: 'other@example.test', password, displayName: 'Other'}});
@@ -162,6 +174,30 @@ test('http: learner placement, level states, and guardian read-only positions', 
     assert.ok(!('positions' in plain.data) && !('nodeState' in plain.data.levels[0]), 'the original level contract is unchanged without path=1');
     app.db.prepare('DELETE FROM learners WHERE id=?').run(id);
     assert.equal(app.db.prepare('SELECT count(*) AS n FROM learner_level_position WHERE learner_id=?').get(id).n, 0, 'the position is deleted with the child');
+  } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); }
+});
+
+test('placement is rate limited per child and domain', async () => {
+  const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123'});
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + app.server.address().port;
+  const call = async (path, {method = 'GET', body, cookie} = {}) => {
+    const res = await fetch(base + path, {method, headers: {...(body ? {'Content-Type': 'application/json'} : {}), ...(method !== 'GET' ? {Origin: base} : {}), ...(cookie ? {Cookie: cookie} : {})}, body: body ? JSON.stringify(body) : undefined});
+    return {status: res.status, data: await res.json().catch(() => null), cookie: (res.headers.get('set-cookie') || '').split(';')[0]};
+  };
+  try {
+    const admin = (await call('/api/auth/login', {method: 'POST', body: {email: 'admin@example.test', password: 'Admin-Password-Long-123'}})).cookie;
+    await call('/api/auth/register', {method: 'POST', body: {email: 'limit@example.test', password: 'Guardian-Password-123', displayName: 'Parent'}});
+    const gid = (await call('/api/admin/guardians/pending', {cookie: admin})).data.guardians.find(g => g.email === 'limit@example.test').id;
+    await call('/api/admin/guardians/' + gid + '/approve', {method: 'POST', cookie: admin, body: {attestation: true}});
+    const g = (await call('/api/auth/login', {method: 'POST', body: {email: 'limit@example.test', password: 'Guardian-Password-123'}})).cookie;
+    const id = (await call('/api/guardians/learners', {method: 'POST', cookie: g, body: {nickname: 'Limit Kid', ageYear: 12}})).data.id;
+    const kid = (await call('/api/guardians/learners/' + id + '/enter', {method: 'POST', cookie: g, body: {}})).cookie;
+    const statuses = [];
+    for (let i = 0; i < 6; i++) statuses.push((await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'math', answers: [2, 0]}})).status);
+    assert.deepEqual(statuses, [201, 201, 201, 201, 201, 429]);
+    const otherDomain = await call('/api/placement/domain', {method: 'POST', cookie: kid, body: {domain: 'eng', answers: [1, 2]}});
+    assert.equal(otherDomain.status, 201, 'another domain has its own limit');
   } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); }
 });
 

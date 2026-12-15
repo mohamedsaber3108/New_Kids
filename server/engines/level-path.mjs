@@ -29,16 +29,19 @@ export function levelComplete(skillStates = [], projectPassed = false) {
  * skillStates: {skillId: stateWord}. projectPassed: {levelId: bool} (no level-project link exists yet, so the route sends {}).
  */
 export function levelPath({levels, position = null, entryLevel = 1, skillStates = {}, projectPassed = {}}) {
+  if (!Number.isInteger(entryLevel)) throw new Error('invalid_entry_level');
   const sorted = [...(levels || [])].sort((a, b) => a.level - b.level);
   const placed = position && Number.isInteger(position.current_level) ? clampLevel(position.current_level) : clampLevel(entryLevel);
-  let unlockedTo = placed;
+  // Index based unlock: a retired level in the middle cannot block the levels after it.
+  let unlockedIndex = sorted.findIndex(l => l.level >= placed);
+  if (unlockedIndex < 0) unlockedIndex = sorted.length - 1;
   const nodes = [];
-  for (const l of sorted) {
+  for (const [i, l] of sorted.entries()) {
     const states = (l.skillIds || []).map(id => skillStates[id] || 'NOT_STARTED');
     const complete = levelComplete(states, projectPassed[l.id] === true);
-    const unlocked = l.level <= unlockedTo;
+    const unlocked = i <= unlockedIndex;
     const state = !unlocked ? 'locked' : complete ? 'complete' : states.some(s => s !== 'NOT_STARTED') ? 'in_progress' : 'available';
-    if (complete && l.level === unlockedTo && unlockedTo < MAX_LEVEL) unlockedTo += 1;
+    if (complete && i === unlockedIndex && unlockedIndex < sorted.length - 1) unlockedIndex += 1;
     nodes.push({
       id: l.id, domain: l.domain, level: l.level, band: l.band, titleAr: l.titleAr, titleEn: l.titleEn,
       state, skills: (l.skillIds || []).map(id => ({id, state: skillStates[id] || 'NOT_STARTED'})),

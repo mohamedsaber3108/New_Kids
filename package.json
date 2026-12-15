@@ -19,7 +19,7 @@
     "test:load": "node scripts/load-test.mjs",
     "smoke": "node scripts/smoke.mjs",
     "verify:docker": "node scripts/verify-docker.mjs",
-    "verify:browser": "npm run build && node scripts/verify-browser.mjs",
+    "verify:browser": "npm run build && node scripts/verify-browser.mjs && node tests/level-path-browser.e2e.mjs",
     "verify:routes": "npm run build && node scripts/verify-routes.mjs",
     "verify:forms": "npm run build && node scripts/verify-forms.mjs",
     "verify:ui": "npm run build && node scripts/verify-browser.mjs && node scripts/verify-routes.mjs && node scripts/verify-forms.mjs && node scripts/verify-navigation.mjs",

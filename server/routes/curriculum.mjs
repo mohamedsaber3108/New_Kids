@@ -126,10 +126,10 @@ export async function handleCurriculumRoutes(h) {
     if (!requireRole(res, s, ['LEARNER'])) return true;
     const b = await body(req);
     if (!b || typeof b !== 'object' || !PILLAR_DOMAINS.includes(b.domain)) return fail(res, 400, 'invalid_domain'), true;
-    if (limited('placement-domain:' + s.learner_id + ':' + b.domain, 5)) return fail(res, 429, 'rate_limited'), true;
     const questions = questionsForDomain(b.domain);
     if (!questions.length) return fail(res, 400, 'placement_unavailable'), true;
     if (!Array.isArray(b.answers) || b.answers.length !== questions.length || b.answers.some((a, i) => !Number.isInteger(a) || a < 0 || a >= questions[i].optionsEn.length)) return fail(res, 400, 'invalid_answers'), true;
+    if (limited('placement-domain:' + s.learner_id + ':' + b.domain, 5)) return fail(res, 429, 'rate_limited'), true;
     const presentation = getPresentation(db, s.learner_id);
     if (!presentation?.band) return fail(res, 400, 'band_unknown'), true;
     const band = letterOf(presentation.band);
@@ -168,12 +168,16 @@ export async function handleCurriculumRoutes(h) {
     const asked = askedAll.length ? askedAll[0] : null;
     if (s.learner_id) {
       if (asked && asked !== s.learner_id) return fail(res, 403, 'learner_not_linked'), true;
-      return json(res, 200, levelsView(db, {domain, learnerId: s.learner_id, band: letterOf(getPresentation(db, s.learner_id)?.band), includePath})), true;
+      const band = letterOf(getPresentation(db, s.learner_id)?.band);
+      if (includePath && !band) return fail(res, 400, 'band_unknown'), true;
+      return json(res, 200, levelsView(db, {domain, learnerId: s.learner_id, band, includePath})), true;
     }
     if (s.role === 'GUARDIAN') {
       if (!asked) return fail(res, 400, 'learner_required'), true;
       if (!linked(res, s, asked)) return true;
-      return json(res, 200, levelsView(db, {domain, learnerId: asked, band: letterOf(getPresentation(db, asked)?.band), includePath})), true;
+      const band = letterOf(getPresentation(db, asked)?.band);
+      if (includePath && !band) return fail(res, 400, 'band_unknown'), true;
+      return json(res, 200, levelsView(db, {domain, learnerId: asked, band, includePath})), true;
     }
     return json(res, 200, levelsView(db, {domain})), true;
   }
