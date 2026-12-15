@@ -64,6 +64,7 @@ import {SpaLink} from './spa-link.jsx';
 import {ReviewIsland} from './review-island.jsx';
 import {NextBestAction} from './next-best-action.jsx';
 import {LevelPath} from './level-path.jsx';
+import './level-path.css';
 import {usePresentation} from './use-presentation';
 import {PresentationContext} from './presentation-context.js';
 import {fitCopy,shellAttributes} from './presentation.js';

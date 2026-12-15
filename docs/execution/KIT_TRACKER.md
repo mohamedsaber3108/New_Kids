@@ -19,7 +19,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T010 P-07 سجل أنواع الأنشطة ومكافحة التلاعب (requires P-06)
 - [x] T011 P-41 الصعوبة التكيفية (Elo) وتحليل البنود (requires P-07)
 - [x] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41) PARTIAL: engine, flags and admin report; runtime use waits on P-34
-- [ ] T013 P-33 خريطة المستويات والتقدم والتسكين لكل محور (requires P-42)
+- [x] T013 P-33 خريطة المستويات والتقدم والتسكين لكل محور (requires P-42) PARTIAL: level path, placement and guardian; level project link waits on P-34
 - [ ] T014 P-34 سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات) (requires P-33)
 
 ## 3-control-base (Admin base: CMS, roles, vault, bindings (moved before the factory))
