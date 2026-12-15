@@ -22,7 +22,18 @@ export function learningSignals({attempts=[],activities=[],completed={},projects
   };
 }
 
-export function gamificationSummary({completed={},projects=[],activities=[],attempts=[]},now=new Date()){
+// T010: coins. Without a cap, the old rule: XP / 25. With a daily cap, the XP of dated activities is counted per UTC
+// day and each day gives at most `dailyCoinCap` coins; XP with no date (missions and projects) keeps the old rule.
+function coinsFor(xp,activities,dailyCoinCap){
+  if(!Number.isFinite(dailyCoinCap))return Math.floor(xp/25);
+  // the same-day XP rule works within one day, so the XP of each day's activities is exact on its own
+  const byDay=new Map();
+  for(const a of activities)if(a.at){const d=day(a.at);if(!byDay.has(d))byDay.set(d,[]);byDay.get(d).push(a)}
+  let datedXp=0,coins=0;
+  for(const list of byDay.values()){const v=xpFromActivities(list);datedXp+=v;coins+=Math.min(dailyCoinCap,Math.floor(v/25))}
+  return coins+Math.floor(Math.max(0,xp-datedXp)/25);
+}
+export function gamificationSummary({completed={},projects=[],activities=[],attempts=[]},now=new Date(),{dailyCoinCap=Infinity}={}){
   const xp=xpFromEvidence({completed,projects})+xpFromActivities(activities);
   const activeDays=[...new Set([...attempts,...activities].map(x=>day(x.at)))].sort().reverse();
   let streak=0,cursor=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
@@ -35,7 +46,7 @@ export function gamificationSummary({completed={},projects=[],activities=[],atte
     {id:'maker',earned:projects.length>=1,progress:Math.min(projects.length,1),target:1},
     {id:'evidence-builder',earned:attempts.length+activities.length>=10,progress:Math.min(attempts.length+activities.length,10),target:10}
   ];
-  return {xp,level:Math.floor(xp/250)+1,nextLevelXp:(Math.floor(xp/250)+1)*250,streak,achievements,coins:Math.floor(xp/25)};
+  return {xp,level:Math.floor(xp/250)+1,nextLevelXp:(Math.floor(xp/250)+1)*250,streak,achievements,coins:coinsFor(xp,activities,dailyCoinCap)};
 }
 
 export function dailyGoalProgress(goal,evidence,now=new Date()){

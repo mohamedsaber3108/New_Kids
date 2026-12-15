@@ -389,6 +389,23 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS review_items');
     },
   },
+  {
+    version: 15,
+    name: 'learning_event_flags',
+    // 15 changes the table that 9 creates: rolling back 9 also forgets 15, so both run again (see rollbackMigration).
+    dependsOn: [9],
+    // T010 (P-07): anti-gaming flags on learning events, a JSON list of codes (too_fast, tried_every_option,
+    // repeat_same_day). Null when there is none. No text.
+    up(db) {
+      const cols = db.prepare('PRAGMA table_info(learning_events)').all().map(c => c.name);
+      if (!cols.includes('flags')) db.exec('ALTER TABLE learning_events ADD COLUMN flags TEXT');
+    },
+    // Down: removes the column. The events stay.
+    down(db) {
+      const cols = db.prepare('PRAGMA table_info(learning_events)').all().map(c => c.name);
+      if (cols.includes('flags')) db.exec('ALTER TABLE learning_events DROP COLUMN flags');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
@@ -443,6 +460,8 @@ export function rollbackMigration(db, version) {
   try {
     migration.down(db);
     db.prepare('DELETE FROM schema_migrations WHERE version=?').run(version);
+    // A later migration that changes this one's table is gone with the table: forget it too, so it runs again.
+    for (const m of migrations) if ((m.dependsOn || []).includes(version)) db.prepare('DELETE FROM schema_migrations WHERE version=?').run(m.version);
     db.exec('COMMIT');
     return true;
   } catch (err) {

@@ -27,19 +27,8 @@ export function skillsForKey(key) {
 }
 
 /** The item key of an activity the child just did, from its kind and payload (fields are already validated by the scorer). */
-export function activityItemKey(kind, payload) {
-  const p = payload || {};
-  switch (kind) {
-    case 'AGE_CHALLENGE': return 'age:' + p.id;
-    case 'ENGLISH_SKILL': return `english:${p.track}:${p.level}`;
-    case 'AI_TOPIC': return `ai:${p.topic}:${p.level}`;
-    case 'CODE_CHALLENGE': return 'coding:' + p.challengeId;
-    case 'THINKING_CASE': return 'thinking:' + p.caseId;
-    case 'STORY_PATH': return 'story:' + p.id;
-    case 'SIMULATION_CASE': return 'simulation:' + p.id;
-    default: return 'activity:' + kind;
-  }
-}
+// The item key lives in src/engine.js (T010) so XP, anti-gaming and the skill map share one definition.
+export {activityItemKey} from '../../src/engine.js';
 
 /** The item key of a hint, from the hint source and item id. */
 export function hintItemKey(source, itemId) {
