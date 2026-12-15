@@ -9,6 +9,6 @@ const headerAt=main.indexOf('function header(){');
 const header=main.slice(headerAt,main.indexOf('</header>',headerAt));
 
 test('Explorer chip needs demo mode or a learner',()=>{
- assert.ok(header.includes("{isApp&&(backend===false||who==='LEARNER')?<button className=\"profile-chip\""));
+ assert.ok(header.includes("{isApp&&(backend===false||who==='LEARNER')?<SpaLink href=\"/app/settings\" nav={nav} className=\"profile-chip\""));
  assert.ok(!header.includes("{isApp&&(backend!==true||who==='LEARNER')?"),'old rule that showed the chip while loading is gone');
 });
