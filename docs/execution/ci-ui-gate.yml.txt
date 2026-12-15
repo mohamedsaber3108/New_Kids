@@ -15,6 +15,6 @@ jobs:
         with: { node-version: 24 }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # Not a required check until UI-01 is merged: the gate fails on the current landing page by design.
-      - run: npm run ui:gate
+      # ui:gate:ci fails only on regressions against docs/execution/ui-baseline (plain ui:gate fails on the current landing page by design).
+      - run: npm run ui:gate:ci
       - run: npm run ui:gate:impeccable

@@ -1,11 +1,12 @@
 // UI gate runner (UQ-11, 16, 21, 24, 28 and the primary-action checks), with axe.
 //   node scripts/ui-gate/run.mjs --changed [--routes /,/faq] [--out DIR]     core routes plus the routes you name
 //   node scripts/ui-gate/run.mjs --all [--out DIR]
+//   add --baseline to fail only on failures that are not already in docs/execution/ui-baseline/axe.json (for CI before UI-01)
 //   add --impeccable FILE to also scan the rendered pages with the impeccable detector (UQ-41)                           every public route
 // It serves ./dist (run `npm run build` first), opens each route at 320/375/1280 in ar and en, saves a screenshot for
 // 375 and 1280, and writes report.json. Exit 0 = no P0/P1 failure. P2 items are listed as warnings.
 import {createServer} from 'node:http';
-import {readFileSync, existsSync, mkdirSync, writeFileSync, mkdtempSync} from 'node:fs';
+import {readFileSync, existsSync, mkdirSync, writeFileSync, mkdtempSync, statSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join, extname} from 'node:path';
 import {execFile} from 'node:child_process';
@@ -25,10 +26,11 @@ const MIME = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css'
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname.startsWith('/api/')) { res.writeHead(503, {'Content-Type': 'application/json'}); res.end('{"error":"gate has no API"}'); return; }
-  const rel = decodeURIComponent(url.pathname);
+  let rel;
+  try { rel = decodeURIComponent(url.pathname); } catch { res.writeHead(400); res.end(); return; }
   if (rel.includes('..')) { res.writeHead(400); res.end(); return; }
   let file = join('dist', rel);
-  if (!existsSync(file) || !extname(file)) file = 'dist/index.html';
+  if (!existsSync(file) || !statSync(file).isFile() || !extname(file)) file = 'dist/index.html';
   res.writeHead(200, {'Content-Type': MIME[extname(file)] || 'application/octet-stream'});
   res.end(readFileSync(file));
 });
@@ -80,12 +82,15 @@ function measure({expectPrimary}) {
 }
 
 // The detector starts its own browser and cannot be told --no-sandbox. On CI and on hosts that forbid user namespaces
-// (UI_GATE_NO_SANDBOX=1) it gets a one-line wrapper that adds the flag. The wrapper is a temp file, removed on exit.
+// (UI_GATE_NO_SANDBOX=1) it gets a one-line wrapper that adds the flag. One temp directory per run, removed at the end.
+let wrapperDir = null;
 function browserForDetector() {
   if (!process.env.CI && process.env.UI_GATE_NO_SANDBOX !== '1') return chromium.executablePath();
-  const wrapper = join(mkdtempSync(join(tmpdir(), 'ui-gate-')), 'chrome');
-  writeFileSync(wrapper, `#!/bin/sh\nexec "${chromium.executablePath()}" --no-sandbox "$@"\n`, {mode: 0o755});
-  return wrapper;
+  if (!wrapperDir) {
+    wrapperDir = mkdtempSync(join(tmpdir(), 'ui-gate-'));
+    writeFileSync(join(wrapperDir, 'chrome'), `#!/bin/sh\nexec "${chromium.executablePath()}" --no-sandbox "$@"\n`, {mode: 0o755});
+  }
+  return join(wrapperDir, 'chrome');
 }
 
 const slug = r => (r === '/' ? 'home' : r.slice(1).replace(/\//g, '-'));
@@ -127,24 +132,34 @@ for (const route of routes) {
 }
 await browser.close();
 // UQ-41: the impeccable detector scans the rendered page (it cannot read JSX or CSS source). --impeccable FILE writes the findings.
+let impeccableFailed = false;
 if (opt('--impeccable')) {
   const found = [];
+  let detectorError = '';
   for (const route of routes) {
     // async on purpose: the server above runs in this process and must answer while the detector loads the page
-    const r = await new Promise(resolve => execFile('npx', ['impeccable', 'detect', '--json', base + route], {encoding: 'utf8', env: {...process.env, DO_NOT_TRACK: '1', DISABLE_TELEMETRY: '1', IMPECCABLE_BROWSER: browserForDetector()}, maxBuffer: 1 << 26}, (err, stdout, stderr) => resolve({status: err ? (typeof err.code === 'number' ? err.code : 1) : 0, stdout, stderr})));
-    if (r.status !== 0 && r.status !== 2) { console.error('impeccable failed on ' + route + ' (exit ' + r.status + '): ' + String(r.stderr).slice(0, 300)); process.exit(1); }
-    for (const f of JSON.parse(r.stdout || '[]')) found.push({route, rule: f.antipattern, snippet: String(f.snippet || '').slice(0, 80)});
+    const r = await new Promise(resolve => execFile('npx', ['impeccable', 'detect', '--json', base + route], {encoding: 'utf8', timeout: 120000, env: {...process.env, DO_NOT_TRACK: '1', DISABLE_TELEMETRY: '1', IMPECCABLE_BROWSER: browserForDetector()}, maxBuffer: 1 << 26}, (err, stdout, stderr) => resolve({status: err ? (typeof err.code === 'number' ? err.code : 1) : 0, stdout, stderr})));
+    let list = [];
+    try { list = JSON.parse(r.stdout || '[]'); } catch { detectorError = 'impeccable printed no JSON on ' + route; }
+    if (r.status !== 0 && r.status !== 2) detectorError = 'impeccable failed on ' + route + ' (exit ' + r.status + '): ' + String(r.stderr).slice(0, 200);
+    for (const f of list) found.push({route, rule: f.antipattern, snippet: String(f.snippet || '').slice(0, 80)});
+    if (detectorError) break;
   }
   writeFileSync(opt('--impeccable'), JSON.stringify(found, null, 1));
   console.log(`IMPECCABLE: ${found.length} finding(s) on ${routes.join(', ')}`);
+  if (detectorError) { console.error(detectorError); impeccableFailed = true; }
 }
+if (wrapperDir) rmSync(wrapperDir, {recursive: true, force: true});
 server.close();
 
 const failures = results.flatMap(r => r.checks.filter(c => !c.ok).map(c => ({...c, route: r.route, lang: r.lang, width: r.width})));
-const blocking = failures.filter(f => f.sev === 'P0' || f.sev === 'P1');
+// --baseline: a failure that is already in docs/execution/ui-baseline/axe.json (same route, language, width, check) is not new.
+const known = args.includes('--baseline') ? JSON.parse(readFileSync('docs/execution/ui-baseline/axe.json', 'utf8')) : null;
+const isKnown = f => known && known.routes.includes(f.route) && known.failures.some(k => k.route === f.route && k.lang === f.lang && k.width === f.width && k.id === f.id);
+const blocking = failures.filter(f => (f.sev === 'P0' || f.sev === 'P1') && !isKnown(f));
 const byId = {};
 for (const f of failures) (byId[f.id] ||= []).push(f);
 writeFileSync(join(out, 'report.json'), JSON.stringify({routes, summary: Object.fromEntries(Object.entries(byId).map(([k, v]) => [k, v.length])), failures}, null, 1));
 for (const [id, list] of Object.entries(byId)) console.log(`${list[0].sev} ${id}: ${list.length} failing combination(s). e.g. ${list[0].route} ${list[0].lang} ${list[0].width}px: ${list[0].detail}`);
 console.log(`UI GATE: ${blocking.length} blocking failure(s), ${failures.length - blocking.length} warning(s); ${results.length} checks; report ${join(out, 'report.json')}`);
-process.exit(blocking.length ? 1 : 0);
+process.exit(blocking.length || impeccableFailed ? 1 : 0);

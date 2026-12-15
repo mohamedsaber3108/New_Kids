@@ -19,7 +19,7 @@ const ANIMATED_BAD = /transition(?:-property)?\s*:[^;}]*\b(width|height|top|left
 // JSX style objects use camelCase and bare numbers (`{marginLeft: 16}`): turn them into CSS text first.
 const CAMEL = /\b(margin|padding)(Top|Bottom|Left|Right|Inline|Block)?(Start|End)?\b|\b(fontSize|borderRadius|rowGap|columnGap)\b/g;
 function normalise(line) {
-  let out = line.replace(/url\([^)]*\)/g, 'url()');
+  let out = line.replace(/url\([^)]*\)/g, 'url()').replace(/["'`]/g, ' ');
   out = out.replace(CAMEL, m => m.replace(/[A-Z]/g, c => '-' + c.toLowerCase()));
   out = out.replace(/\b(margin|padding|gap|font-size|border-radius|row-gap|column-gap)((?:-[a-z]+)*)\s*:\s*(-?\d+(?:\.\d+)?)(?=\s*[,}])/g, '$1$2:$3px');
   return out;

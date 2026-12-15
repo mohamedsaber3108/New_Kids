@@ -62,3 +62,9 @@ test('copy lint: curly apostrophes are normalised and English phrases match whol
   assert.deepEqual(lintCopy('churry and furry'), []);
   assert.ok(lintCopy('please hurry').some(h => h.rule === 'banned-phrase'));
 });
+
+test('token lint: quoted JSX values are read', () => {
+  assert.deepEqual(rules('<i style={{padding:"13px"}}/>'), ['off-scale-spacing']);
+  assert.deepEqual(rules('<i style={{color:"#abc"}}/>'), ['raw-colour']);
+  assert.deepEqual(rules('<a href="#main">skip</a>'), []);
+});
