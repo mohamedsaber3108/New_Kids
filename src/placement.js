@@ -20,3 +20,35 @@ export function scorePlacement(answers,ageBand){
  const top=worlds.map(w=>({id:w.id,...byWorld[w.id]})).sort((a,b)=>b.score-a.score)[0];
  return {byWorld,recommendedWorld:top.id,totalCorrect:Object.values(byWorld).reduce((n,r)=>n+r.score,0),total:placementQuestions.length};
 }
+
+// T013 (P-33): the five existing worlds map to curriculum domains. A domain check uses the answers
+// this child actually gave for that world's questions; the server owns the entry level and the ±3 span.
+export const WORLD_DOMAIN=Object.freeze({english:'eng',coding:'code',ai:'ai',thinking:'ct',creativity:'ent'});
+// T013 (P-33): short placement checks for domains the old five-world quiz does not cover.
+// Same shape as placementQuestions. These only choose a starting level; they are not mastery evidence.
+export const domainPlacementQuestions=Object.freeze({
+ math:[
+  {ar:'ما ناتج 7 + 5؟',en:'What is 7 + 5?',optionsAr:['10','11','12'],optionsEn:['10','11','12'],answer:2},
+  {ar:'أي كسر يساوي نصف؟',en:'Which fraction is one half?',optionsAr:['1/2','1/3','2/3'],optionsEn:['1/2','1/3','2/3'],answer:0},
+ ],
+ life:[
+  {ar:'شعرت بغضب. ما الخطوة الأولى؟',en:'You feel angry. What is a safe first step?',optionsAr:['أصرخ','أتنفس وأهدأ','أضرب'],optionsEn:['Shout','Breathe and calm down','Hit'],answer:1},
+  {ar:'كيف تحافظ على جسمك؟',en:'Which choice cares for your body?',optionsAr:['نوم كافٍ','سهر كل يوم','ترك الماء'],optionsEn:['Enough sleep','Stay up every night','Skip water'],answer:0},
+ ],
+});
+export function questionsForDomain(domain){
+ if(domainPlacementQuestions[domain])return domainPlacementQuestions[domain];
+ const world=Object.keys(WORLD_DOMAIN).find(w=>WORLD_DOMAIN[w]===domain);
+ return world?placementQuestions.filter(q=>q.world===world):[];
+}
+export function domainAnswers(answers,domain){
+ if(!Array.isArray(answers)||answers.length!==placementQuestions.length)return [];
+ return placementQuestions.map((q,i)=>({domain:WORLD_DOMAIN[q.world],correct:answers[i]===q.answer}))
+  .filter(x=>x.domain===domain).map(x=>x.correct);
+}
+// T013: the server scores these indices with the same questions. Nothing is self-reported.
+export function domainAnswerIndices(answers,domain){
+ if(!Array.isArray(answers)||answers.length!==placementQuestions.length)return [];
+ return placementQuestions.map((q,i)=>({domain:WORLD_DOMAIN[q.world],index:i}))
+  .filter(x=>x.domain===domain).map(x=>answers[x.index]);
+}

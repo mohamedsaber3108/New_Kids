@@ -1,0 +1,7 @@
+.level-path-list{list-style:none;padding:0;margin:0;display:grid;gap:var(--usam-space-12)}
+.level-path-list .level-section{margin:0}
+.path-node:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.path-node[aria-expanded=true]{border-color:var(--usam-focus)}
+.level-path-panel{margin-top:var(--usam-space-8);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);padding:var(--usam-space-16);background:var(--usam-surface);color:var(--usam-ink)}
+.level-path-panel h3{margin:0 0 var(--usam-space-8)}
+.level-path-panel ul{margin:0;padding-inline-start:var(--usam-space-16);color:var(--usam-ink-muted)}

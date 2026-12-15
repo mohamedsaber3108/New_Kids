@@ -48,6 +48,7 @@ const covered={
   evidence_attempts:d=>d.childData?.evidenceObservations.length>0, // T007: attempts are exported through their observables
   evidence_observations:d=>d.childData?.evidenceObservations.length>0&&d.childData.evidenceObservations.every(o=>!JSON.stringify(o).includes(MARK)), // T007: names and directions only
   elo_learner_skills:d=>d.childData?.eloRatings.length>0, // T011: rating per skill, rounded
+  learner_level_position:d=>d.childData?.levelPositions?.some(p=>p.domain==='math'&&p.currentLevel===9), // T013: domain and level
   review_log:d=>d.childData?.reviewItems.some(r=>r.reviews>0), // T008: counted per item in the export
   review_items:d=>d.childData?.reviewItems.length>0&&d.childData.reviewItems.every(r=>!('stability' in r)&&!('difficulty' in r)), // T008: item, due date and counts
   skill_mastery:d=>d.childData?.skillMastery.length>0&&d.childData.skillMastery.every(m=>!('pKnown' in m)&&!('p_known' in m)), // T006: words, counts and a band
@@ -70,6 +71,7 @@ before(async()=>{
   app.db.prepare('INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,created_at) VALUES(?,?,?,?,?,?)').run(lid,gid,'Mango Kid','10-12',10,at);
   app.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(h(lt),gid,lid,Date.now()+3600_000,at);
   app.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(h(gt),gid,null,Date.now()+3600_000,at);
+  app.db.prepare('INSERT INTO learner_level_position VALUES(?,?,?,?)').run(lid,'math',9,at); // T013
   f={guardianId:gid,learnerId:lid,learner:'kids_session='+lt,guardian:'kids_session='+gt};
   const L=(path,method,body)=>call(path,{method,cookie:f.learner,body}),G=(path,method,body)=>call(path,{method,cookie:f.guardian,body});
   const ok=async(p,codes=[200,201,202])=>{const r=await p;assert.ok(codes.includes(r.status),JSON.stringify(r));return r};
