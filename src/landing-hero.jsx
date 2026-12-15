@@ -23,19 +23,19 @@ export function MiniMission({tr, mascot}) {
   const feedback = state === 'correct'
     ? tr('أحسنت. فكرت صح: أربع مرات، مرة لكل ضلع.', 'You worked it out. Four times, once for each side.')
     : state === 'try_again'
-      ? tr('قريب. عدّ أضلاع المربع وجرّب مرة أخرى.', 'Close. Count the sides of a square and try again.')
+      ? tr(`جربت ${picked}. قريب. عدّ أضلاع المربع وجرّب مرة أخرى.`, `You tried ${picked}. Close. Count the sides of a square and try again.`)
       : '';
   return (
-    <div className="mini-mission" id="mini-mission" data-component="mini-mission" data-band="B" role="group" aria-labelledby="mini-mission-title">
+    <div className="mini-mission" id="mini-mission" data-component="mini-mission" data-band="B" role="group" tabIndex={-1} aria-labelledby="mini-mission-title" aria-describedby="mini-mission-question">
       <div className="mini-mission__host">
         {mascot}
         <p className="mini-mission__bubble">{tr('أنا عزوز. اختر إجابة وشوف!', 'I am Azouz. Pick an answer!')}</p>
       </div>
       <h2 id="mini-mission-title">{tr('كيف يرسم الروبوت مربعًا؟', 'How can a robot draw a square?')}</h2>
-      <p>{tr('يتحرك للأمام، ثم يدور ربع دورة. كم مرة يكرر ذلك؟', 'It moves forward, then turns a quarter turn. How many times does it repeat?')}</p>
+      <p id="mini-mission-question">{tr('يتحرك للأمام، ثم يدور ربع دورة. كم مرة يكرر ذلك؟', 'It moves forward, then turns a quarter turn. How many times does it repeat?')}</p>
       <div className="mini-mission__choices">
         {CHOICES.map((n, i) => (
-          <button key={n} type="button" ref={i === 0 ? first : null} aria-pressed={picked === n} data-choice={n} onClick={() => setPicked(n)}>{n}</button>
+          <button key={n} type="button" ref={i === 0 ? first : null} aria-pressed={picked === n} aria-label={tr('الإجابة ' + n, 'Answer ' + n)} data-choice={n} onClick={() => setPicked(n)}>{n}</button>
         ))}
       </div>
       <p className="mini-mission__feedback" role="status" aria-live="polite" data-feedback={state || undefined}>{feedback}</p>
@@ -47,8 +47,9 @@ export function LandingHero({tr, nav, mascot}) {
   const tryNow = e => {
     e.preventDefault();
     const target = document.getElementById('mini-mission');
-    target?.scrollIntoView({block: 'center'});
-    target?.querySelector('button')?.focus();
+    const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target?.scrollIntoView({block: 'center', behavior: calm ? 'auto' : 'smooth'});
+    target?.focus({preventScroll: true});
   };
   return (
     <section className="landing-hero" aria-labelledby="hero-title">
@@ -59,7 +60,7 @@ export function LandingHero({tr, nav, mascot}) {
           <SpaLink href="/signup" nav={nav} className="lh-btn lh-btn--primary" data-uq="primary-action" data-variant="primary">{tr('ابدأ كولي أمر', 'Start as a parent')}</SpaLink>
           <a href="#mini-mission" className="lh-btn lh-btn--secondary" data-variant="secondary" onClick={tryNow}>{tr('جرّب مهمة الآن', 'Try a mission now')}</a>
         </div>
-        <ul className="landing-hero__facts" aria-label={tr('عن USAM Kids', 'About USAM Kids')}>
+        <ul className="landing-hero__facts" aria-label={tr('حقائق سريعة', 'Quick facts')}>
           <li>{tr('من 7 إلى 15 سنة', 'Ages 7–15')}</li>
           <li>{tr('بالعربية والإنجليزية', 'Arabic and English')}</li>
           <li>{tr('بلا إعلانات ولا دردشة عامة', 'No ads, no public chat')}</li>

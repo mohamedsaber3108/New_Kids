@@ -84,3 +84,22 @@ test('tokens: the generated tokens file is current, and the new landing files pa
     assert.deepEqual(lintText(text, f), [], f);
   }
 });
+
+test('review fixes: the header call to action is not a second primary on /, world cards are links, safety links exist', () => {
+  const main = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
+  const page = main.slice(main.indexOf(' function landing(){'), main.indexOf(' function PublicPage(){'));
+  assert.ok(main.includes("kind={path==='/'?'outline':'primary'} icon={ArrowUpRight}"), 'header CTA is outline on the landing page');
+  assert.ok(page.includes('<SpaLink key={w.id} href={worldLink(w.id)} nav={nav} className="world-card">'), 'world cards are real links');
+  assert.ok(page.includes('href="/safety"') && page.includes('href="/privacy"'));
+  assert.ok(!page.includes('family-circles') && !page.includes('<span>✦</span>'));
+});
+
+test('mini-mission accessibility: named choices, a described group, a re-announced miss', () => {
+  const markup = html('en');
+  assert.match(markup, /aria-label="Answer 4"/);
+  assert.match(markup, /tabindex="-1"[^>]*aria-labelledby="mini-mission-title" aria-describedby="mini-mission-question"/);
+  
+  const src = readFileSync(new URL('../src/landing-hero.jsx', import.meta.url), 'utf8');
+  assert.ok(src.includes('You tried ${picked}'), 'the message names the pick so a second wrong pick is announced again');
+  assert.ok(src.includes('prefers-reduced-motion'), 'the scroll respects reduced motion');
+});

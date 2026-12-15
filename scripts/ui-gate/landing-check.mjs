@@ -29,7 +29,7 @@ for (const lang of ['ar', 'en']) {
     check(`${tag}: no Arabic-Indic digits in the page text`, !/[\u0660-\u0669]/.test(await page.evaluate(() => document.body.innerText)));
     check(`${tag}: no decorative ticker`, (await page.$('.ticker')) === null);
     const lcp = await page.evaluate(() => window.__lcp);
-    check(`${tag}: the largest paint is text, not a decoration (got ${lcp})`, ['H1', 'P'].includes(lcp), lcp);
+    check(`${tag}: the largest paint is the H1 text (got ${lcp})`, lcp === 'H1', lcp);
     const target = await page.$eval('#mini-mission button', b => Math.min(b.getBoundingClientRect().width, b.getBoundingClientRect().height));
     check(`${tag}: mini-mission targets are at least 56 px (got ${Math.round(target)})`, target >= 56, target);
     if (width === 375) {
