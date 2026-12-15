@@ -310,6 +310,43 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS skill_mastery');
     },
   },
+  {
+    version: 13,
+    name: 'evidence_observations',
+    // T007 (P-57): stealth-assessment observables, computed by the server from learning events. One attempt row per
+    // attempt of an item with an evidence model, and one row per observable that fired. References and names only.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS evidence_attempts(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        attempt_ref TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        attempt_no INTEGER NOT NULL CHECK(attempt_no >= 1),
+        at TEXT NOT NULL,
+        PRIMARY KEY(learner_id, attempt_ref)
+      );
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_ev_attempts_item ON evidence_attempts(learner_id, item_id, attempt_no);
+      CREATE TABLE IF NOT EXISTS evidence_observations(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        attempt_ref TEXT NOT NULL,
+        item_id TEXT NOT NULL,
+        observable TEXT NOT NULL,
+        skill_id TEXT NOT NULL,
+        direction TEXT NOT NULL CHECK(direction IN ('+','-')),
+        weight REAL NOT NULL CHECK(weight > 0 AND weight < 1),
+        p_guess REAL NOT NULL CHECK(p_guess > 0 AND p_guess < 1),
+        attempt_no INTEGER NOT NULL,
+        at TEXT NOT NULL,
+        UNIQUE(learner_id, attempt_ref, observable)
+      );
+      CREATE INDEX IF NOT EXISTS idx_ev_obs_learner ON evidence_observations(learner_id, at);`);
+    },
+    // Down: removes both tables. Mastery rows keep the observable weight they already received; rebuildMastery()
+    // without the tables recomputes mastery from graded events only.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS evidence_observations');
+      db.exec('DROP TABLE IF EXISTS evidence_attempts');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

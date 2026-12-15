@@ -83,6 +83,9 @@ export function evidenceKind(evt) {
 export function isEvidence(evt) {
   if (!((evt.verb === 'answered' || evt.verb === 'completed') && (evt.success === 0 || evt.success === 1))) return false;
   if (!Array.isArray(evt.skillIds) || !evt.skillIds.length || evt.objectType === 'placement') return false;
+  // T007: a simulation with an evidence model is assessed through its observables only (server/engines/evidence.mjs).
+  // Keyed on the source because every SIMULATION_CASE item must have a model: loadModels() stops the boot otherwise.
+  if (evt.source === 'activity_simulation_case') return false;
   // A mission played in a session already sent one answered event per question: its completed event would count twice.
   if (evt.verb === 'completed' && evt.objectType === 'mission' && evt.sessionId) return false;
   return true;
@@ -116,6 +119,23 @@ export function applyEvent(record, evt) {
     if (!r.successKinds.includes(kind)) r.successKinds.push(kind);
   }
   r.lastAt = evt.at;
+  r.state = stateOf(r);
+  if (r.state === 'MASTERED') r.everMastered = true;
+  return r;
+}
+
+/**
+ * T007: apply one stealth-assessment observable (server/engines/evidence.mjs). It moves p with its low weight (0.25 or
+ * 0.5) and adds to the evidence weight, but it is never an independent success and never a second evidence kind, so it
+ * cannot make a skill MASTERED on its own. Returns a new record.
+ */
+export function applyObservation(record, {positive, weight, at, pGuess = DEFAULT_PARAMS.pGuessChoice}) {
+  const r = {...emptyRecord(), ...record, independentDays: [...(record?.independentDays || [])], kinds: [...(record?.kinds || [])], successKinds: [...(record?.successKinds || [])]};
+  r.pKnown = update(r.pKnown, positive, {pGuess}, weight);
+  r.evidenceCount += 1;
+  r.evidenceWeight = Math.round((r.evidenceWeight + weight) * 100) / 100;
+  if (!r.kinds.includes('observable')) r.kinds.push('observable');
+  r.lastAt = at;
   r.state = stateOf(r);
   if (r.state === 'MASTERED') r.everMastered = true;
   return r;
