@@ -1,4 +1,12 @@
-# Third-party licences (development tools)
+# Third-party licences
+
+## Runtime (API image)
+
+| package | version | licence | use |
+|---|---|---|---|
+| ts-fsrs | 5.4.2 | MIT (LICENSE checked in `node_modules/ts-fsrs/LICENSE`) | FSRS-6 review scheduling (T008, `server/engines/review.mjs`); no dependencies |
+
+## Development tools
 
 Dev-only. None of this ships in the browser bundle or the API image.
 

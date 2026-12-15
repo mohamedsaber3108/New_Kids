@@ -12,6 +12,7 @@
 // truth for the baseline tables. This runner layers versioned changes on top and,
 // going forward, is the ONLY place new schema changes should be added.
 import {rebuildMastery} from './engines/mastery-store.mjs';
+import {backfillSkillCards} from './engines/review-store.mjs';
 
 // Frozen copy of the band rules as of migration 8 (T001). Later rule changes must not change what this
 // migration backfills, so it does not import src/presentation.js. Needs SQLite 3.35+ for the down step.
@@ -345,6 +346,47 @@ export const migrations = [
     down(db) {
       db.exec('DROP TABLE IF EXISTS evidence_observations');
       db.exec('DROP TABLE IF EXISTS evidence_attempts');
+    },
+  },
+  {
+    version: 14,
+    name: 'review_items',
+    // T008 (P-05): FSRS review cards (ts-fsrs). One card per child and item: a skill that reached NEARLY_MASTERED, or
+    // an English word met in a vocabulary activity. The old fixed intervals of attempts (attempts.next_review_at) stay.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS review_items(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        item_type TEXT NOT NULL CHECK(item_type IN ('skill','word')),
+        item_id TEXT NOT NULL,
+        due TEXT NOT NULL,
+        stability REAL NOT NULL,
+        difficulty REAL NOT NULL,
+        elapsed_days REAL NOT NULL DEFAULT 0,
+        scheduled_days REAL NOT NULL DEFAULT 0,
+        reps INTEGER NOT NULL DEFAULT 0,
+        lapses INTEGER NOT NULL DEFAULT 0,
+        learning_steps INTEGER NOT NULL DEFAULT 0,
+        state INTEGER NOT NULL CHECK(state BETWEEN 0 AND 3),
+        last_review TEXT,
+        created_at TEXT NOT NULL,
+        PRIMARY KEY(learner_id, item_type, item_id)
+      );
+      CREATE INDEX IF NOT EXISTS idx_review_due ON review_items(learner_id, due);
+      CREATE TABLE IF NOT EXISTS review_log(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        item_type TEXT NOT NULL CHECK(item_type IN ('skill','word')),
+        item_id TEXT NOT NULL,
+        rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 4),
+        at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_review_log_day ON review_log(learner_id, at);`);
+      // Children whose skills were already NEARLY_MASTERED or MASTERED (migration 12 replay) get their cards now.
+      backfillSkillCards(db);
+    },
+    // Down: removes the cards and the log. Mastery and events stay; NEEDS_REVIEW is then never shown.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS review_log');
+      db.exec('DROP TABLE IF EXISTS review_items');
     },
   },
 ];

@@ -1,6 +1,8 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY package.json ./
+COPY package.json package-lock.json ./
+# T008: the API uses one runtime package (ts-fsrs). Production dependencies only, no install scripts.
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 COPY src/data.js src/engine.js src/curriculum.js src/placement.js ./src/
 COPY src/english-content.js ./src/
 COPY src/ai-content.js ./src/
