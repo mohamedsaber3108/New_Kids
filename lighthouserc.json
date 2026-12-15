@@ -1,0 +1,17 @@
+{
+  "ci": {
+    "collect": {
+      "numberOfRuns": 3,
+      "staticDistDir": "./dist",
+      "url": ["http://localhost/index.html"],
+      "settings": {"preset": "perf", "formFactor": "mobile", "throttlingMethod": "simulate"}
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["warn", {"maxNumericValue": 2500, "aggregationMethod": "median"}],
+        "cumulative-layout-shift": ["warn", {"maxNumericValue": 0.05}]
+      }
+    },
+    "upload": {"target": "filesystem", "outputDir": "./.lighthouseci"}
+  }
+}

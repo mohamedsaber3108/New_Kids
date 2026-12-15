@@ -1,0 +1,14 @@
+# Third-party licences (development tools)
+
+Dev-only. None of this ships in the browser bundle or the API image.
+
+| package | version | licence | use |
+|---|---|---|---|
+| impeccable | 4.13.2 | Apache-2.0 | design detector in the UI gate, telemetry off (`.impeccable/config.json`) |
+| playwright | 1.56.1 | Apache-2.0 | browser runs in `scripts/ui-gate/run.mjs` |
+| @axe-core/playwright | 4.14.1 | MPL-2.0 | accessibility checks (dev tool, not shipped; MPL file-level terms are met because it is unmodified) |
+| pixelmatch | 8.0.0 | ISC | screenshot compare |
+| pngjs | 7.0.0 | MIT | PNG read and write for the compare |
+| @lhci/cli | 0.17.0 | Apache-2.0 | Lighthouse in `npm run ui:gate:full` |
+
+Agent skills copied into `.kiro/skills/` are listed with their commit and licence in `.kiro/skills/THIRD_PARTY.md`.
