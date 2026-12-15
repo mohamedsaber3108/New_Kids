@@ -9,7 +9,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T002 P-02 سجل أحداث التعلّم الموحد (requires P-01)
 - [x] T003 P-03 خريطة المهارات وربط المحتوى الحالي (requires P-02)
 - [x] T004 P-32 استيراد المنهج: 504 مهارة، 168 مستوى، 3 عوالم جديدة (requires P-03)
-- [ ] T005 P-74 بوابة جودة الواجهة وأدوات التصميم وأول إصلاحات الصفحة الرئيسية (requires P-32)
+- [x] T005 P-74 بوابة جودة الواجهة وأدوات التصميم وأول إصلاحات الصفحة الرئيسية (requires P-32). PARTIAL: UI-00, UI-01, UI-03, UI-04, UI-05 done; UI-02 colours and fonts wait for the owner (D-UI-1), see docs/execution/plans/T005.md
 
 ## 2-engines (Learning engines)
 - [ ] T006 P-04 إتقان على مستوى المهارة (BKT + قواعد حتمية) (requires P-74)
