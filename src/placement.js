@@ -2,8 +2,8 @@ import {worlds} from './data.js';
 export const placementQuestions=[
  {world:'english',ar:'أي كلمة تعني «كتاب»؟',en:'Which word means book?',optionsAr:['house','book','rain'],optionsEn:['house','book','rain'],answer:1},
  {world:'english',ar:'“She reads every day.” ماذا تفعل هي؟',en:'“She reads every day.” What does she do?',optionsAr:['تنام','ترسم','تقرأ'],optionsEn:['She sleeps','She draws','She reads'],answer:2},
- {world:'coding',ar:'تريد أن يتحرك روبوت ٣ خطوات متشابهة. ماذا تستخدم؟',en:'A robot repeats the same move 3 times. What helps?',optionsAr:['التكرار','لون جديد','حذف الخطوات'],optionsEn:['A loop','A new color','Delete the steps'],answer:0},
- {world:'coding',ar:'score = 2، ثم score = score + 1. ما القيمة؟',en:'score = 2, then score = score + 1. Value?',optionsAr:['١','٣','٥'],optionsEn:['1','3','5'],answer:1},
+ {world:'coding',ar:'تريد أن يتحرك روبوت 3 خطوات متشابهة. ماذا تستخدم؟',en:'A robot repeats the same move 3 times. What helps?',optionsAr:['التكرار','لون جديد','حذف الخطوات'],optionsEn:['A loop','A new color','Delete the steps'],answer:0},
+ {world:'coding',ar:'score = 2، ثم score = score + 1. ما القيمة؟',en:'score = 2, then score = score + 1. Value?',optionsAr:['1','3','5'],optionsEn:['1','3','5'],answer:1},
  {world:'ai',ar:'أخبرك AI بمعلومة غريبة. ما أول خطوة؟',en:'AI gives an odd fact. What is your first step?',optionsAr:['أنشرها','أصدقها','أتحقق من مصدر موثوق'],optionsEn:['Share it','Believe it','Check a trusted source'],answer:2},
  {world:'ai',ar:'أي معلومة لا ترسلها إلى مساعد؟',en:'Which information must stay private?',optionsAr:['كلمة المرور','سؤال عام','عنوان كتاب'],optionsEn:['A password','A general question','A book title'],answer:0},
  {world:'creativity',ar:'ما الذي يجعل القصة ممتعة أكثر؟',en:'What can make a story more engaging?',optionsAr:['إنهاؤها قبل البداية','سؤال يفتح احتمالًا','نسخ قصة أخرى'],optionsEn:['End before the start','A question that opens a possibility','Copy another story'],answer:1},

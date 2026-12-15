@@ -60,11 +60,20 @@ function measure({expectPrimary, scope}) {
       if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) overlaps.push((f.className || f.tagName) + ' over ' + (t.tagName.toLowerCase()));
     }
   }
+  // UQ-13: interactive targets of at least 44 x 44 (links inside running text are exempt)
+  const smallTargets = [...root.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,[role=button]')].filter(e => {
+    if (e.closest('[aria-hidden="true"]') || e.offsetParent === null) return false;
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    if (e.tagName === 'A' && e.closest('p,li') && getComputedStyle(e).display === 'inline') return false;
+    if (['checkbox', 'radio'].includes(e.type)) return false;
+    return r.width < 44 || r.height < 44;
+  }).map(e => where(e) + ' ' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
   const primary = document.querySelector('[data-uq="primary-action"]');
   const pr = primary && primary.getBoundingClientRect();
   return {
     scrollOverflow: document.documentElement.scrollWidth > w + 1,
-    clipped, small, overlaps,
+    clipped, small, overlaps, smallTargets,
     arabicIndic: /[\u0660-\u0669]/.test(root.innerText),
     primaryCount: document.querySelectorAll('[data-variant="primary"]').length,
     primaryInView: !!pr && pr.top >= 0 && pr.bottom <= window.innerHeight && pr.width > 0,
@@ -111,6 +120,7 @@ for (const route of routes) {
         {id: 'AXE', sev: 'P1', ok: serious.length === 0, detail: serious.map(v => v.id + ' x' + v.nodes.length).join(', ')},
         {id: 'UQ-21', sev: 'P1', ok: !m.arabicIndic, detail: 'Arabic-Indic digits in text'},
         {id: 'UQ-24', sev: 'P1', ok: m.small.length === 0, detail: m.small.length + ' text node(s) under 14px, e.g. ' + m.small.slice(0, 8).join(' | ')},
+        {id: 'UQ-13', sev: 'P1', ok: m.smallTargets.length === 0, detail: m.smallTargets.length + ' target(s) under 44 px, e.g. ' + m.smallTargets.slice(0, 6).join(' | ')},
         {id: 'UQ-28', sev: 'P1', ok: m.overlaps.length === 0, detail: m.overlaps.slice(0, 2).join(' | ')},
       ];
       if (m.expectPrimary) {
@@ -153,7 +163,9 @@ const isKnown = f => known && known.routes.includes(f.route) && known.failures.s
 const blocking = failures.filter(f => (f.sev === 'P0' || f.sev === 'P1') && !isKnown(f));
 const byId = {};
 for (const f of failures) (byId[f.id] ||= []).push(f);
-writeFileSync(join(out, 'report.json'), JSON.stringify({routes, summary: Object.fromEntries(Object.entries(byId).map(([k, v]) => [k, v.length])), failures}, null, 1));
+const checked = {};
+for (const r of results) for (const c of r.checks) { checked[c.id] ||= {run: 0, failed: 0}; checked[c.id].run++; if (!c.ok) checked[c.id].failed++; }
+writeFileSync(join(out, 'report.json'), JSON.stringify({routes, checked, summary: Object.fromEntries(Object.entries(byId).map(([k, v]) => [k, v.length])), failures}, null, 1));
 for (const [id, list] of Object.entries(byId)) console.log(`${list[0].sev} ${id}: ${list.length} failing combination(s). e.g. ${list[0].route} ${list[0].lang} ${list[0].width}px: ${list[0].detail}`);
 console.log(`UI GATE: ${blocking.length} blocking failure(s), ${failures.length - blocking.length} warning(s); ${results.length} checks; report ${join(out, 'report.json')}`);
 process.exit(blocking.length || impeccableFailed ? 1 : 0);

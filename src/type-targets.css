@@ -1,0 +1,11 @@
+/* UI-05: band D type and targets on public, parent and admin surfaces (UQ-13, 24, 25). Loaded after styles.css.
+   No visible text under 14 px (fine print may be 12 px with data-uq="fineprint", one per view). Controls at least 44 px. */
+.kicker{font-size:.875rem;letter-spacing:.06em}
+small,.auth-hint,.form-message,label,.back-link{font-size:max(.875rem,1em)}
+.section small,.page-pad small,.subhero small{font-size:.875rem}
+[data-uq="fineprint"]{font-size:.75rem}
+
+.text-link,.back-link{display:inline-flex;align-items:center;gap:var(--usam-space-8);min-block-size:var(--usam-target-d)}
+.btn,.chip,.pill-button,.tab-button{min-block-size:var(--usam-target-d)}
+p .text-link,li .text-link{display:inline;min-block-size:0}
+.auth-card label,.child-create label,.editor-panel label,.card-label,.side-label{font-size:.875rem}
