@@ -189,6 +189,16 @@ test('http: a vocabulary activity makes word cards; GET due is learner only; POS
     assert.ok(new Date(r.data.nextDue) > new Date(), 'the next review is in the future');
     assert.equal(app.db.prepare("SELECT COUNT(*) n FROM activities WHERE learner_id=?").get(id).n, before + 1, 'recorded as a normal activity');
     assert.equal(app.db.prepare("SELECT reps FROM review_items WHERE learner_id=? AND item_id='pen'").get(id).reps, 2);
+    // a failure in the review write rolls back the activity too (one savepoint)
+    app.db.prepare("UPDATE review_items SET due='2000-01-01T00:00:00.000Z' WHERE learner_id=? AND item_id='bag'").run(id);
+    app.db.prepare("UPDATE activities SET created_at='2000-01-01T00:00:00.000Z' WHERE learner_id=?").run(id);
+    app.db.exec("CREATE TRIGGER no_log BEFORE INSERT ON review_log BEGIN SELECT RAISE(ABORT,'boom'); END");
+    const acts = app.db.prepare('SELECT COUNT(*) n FROM activities WHERE learner_id=?').get(id).n;
+    const failed = await call('/api/review/word/bag', {method: 'POST', cookie: kid, body: {kind: 'ENGLISH_SKILL', payload: {track: 'vocabulary', level: 1, answers: [0, 1, 2]}}});
+    assert.equal(failed.status, 500);
+    assert.equal(app.db.prepare('SELECT COUNT(*) n FROM activities WHERE learner_id=?').get(id).n, acts, 'no activity without its review');
+    assert.equal(app.db.prepare("SELECT reps FROM review_items WHERE learner_id=? AND item_id='bag'").get(id).reps, 1, 'the card did not move');
+    app.db.exec('DROP TRIGGER no_log');
     // refusals
     assert.equal((await call('/api/review/word/zebra', {method: 'POST', cookie: kid, body: {kind: 'ENGLISH_SKILL', payload: {track: 'vocabulary', level: 1, answers: [0, 1, 2]}}})).status, 404, 'no card for that word');
     assert.equal((await call('/api/review/word/pen', {method: 'POST', cookie: kid, body: {kind: 'ENGLISH_SKILL', payload: {track: 'grammar', level: 1, answers: [0, 1, 2]}}})).status, 400, 'a different activity');
