@@ -651,13 +651,15 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='GET'&&p==='/api/admin/analytics/pedagogy-modes'){
           if(!requireRole(res,s,['ADMIN']))return;
+          if(limited('pedagogy-modes:'+s.user_id,10))return fail(res,429,'rate_limited'); // scans every mastery row
           return json(res,200,modeDistribution(db,PEDAGOGY_SKILLS,PRIVACY_MIN_COHORT));
         }
         {const fm=p.match(/^\/api\/admin\/feature-flags\/(PEDAGOGY_[A-Z_]+)$/);
         if(method==='PATCH'&&fm&&PEDAGOGY_FLAG_KEYS.includes(fm[1])){
           if(!requireRole(res,s,['ADMIN']))return;
           const b=await body(req);if(typeof b.enabled!=='boolean')return fail(res,400,'invalid_flag');
-          db.prepare('UPDATE feature_flags SET enabled=?,updated_at=? WHERE key=?').run(b.enabled?1:0,now(),fm[1]);
+          const r=db.prepare('UPDATE feature_flags SET enabled=?,updated_at=? WHERE key=?').run(b.enabled?1:0,now(),fm[1]);
+          if(!r.changes)return fail(res,404,'unknown_flag');
           audit(s.user_id,'FEATURE_'+fm[1]+'_'+(b.enabled?'ON':'OFF'),'feature',fm[1]);
           return json(res,200,{key:fm[1],enabled:b.enabled});
         }}

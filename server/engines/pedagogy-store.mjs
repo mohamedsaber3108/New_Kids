@@ -38,5 +38,5 @@ export function modeDistribution(db, skills, minCohort) {
     .map(c => c.learners.size < minCohort
       ? { domain: c.domain, band: c.band, learners: null, counts: null, hidden: true }
       : { domain: c.domain, band: c.band, learners: c.learners.size, counts: c.counts, hidden: false });
-  return { flags, minCohort, rows, note: 'Counts show the mode the engine would pick today. The mission runtime does not use it until its flag is opened.' };
+  return { flags, minCohort, rows, unit: 'learner-skill pairs', note: 'Counts show the mode the engine would pick today, in learner-skill pairs (not learners). The runtime does not use it yet. The report cannot show productive_failure or project because authored skills have no conceptual or projectDue field: those modes only come from a caller passing that metadata. Learners with no skill_mastery row are not included.' };
 }
