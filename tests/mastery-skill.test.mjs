@@ -140,6 +140,10 @@ test('store: the event and its mastery change are one transaction; a duplicate c
     // the contract object and the replay give the same record as the live writes
     const engine = masteryEngine(db);
     assert.deepEqual(Object.keys(engine.get('l1', 'code.L01.s1')).sort(), ['evidence_count', 'independent_days', 'mastered', 'p_known', 'skill_id']);
+    assert.deepEqual(engine.update('l1', {id: 'x', child_id: 'l1', ts: '2026-04-02T10:00:00Z', type: 'submit', skill_ids: ['code.L01.s1']}), [], 'a contract submit with no correct flag is not evidence');
+    const viaContract = engine.update('l1', {id: 'y', child_id: 'l1', ts: '2026-04-02T10:00:00Z', type: 'attempt', mission_id: 'm1', correct: true, independent: true, skill_ids: ['code.L01.s1']});
+    assert.equal(viaContract.length, 1); assert.equal(viaContract[0].evidence_count, 2);
+    rebuildMastery(db, 'l1');
     const live = JSON.stringify(masteryRecords(db, 'l1'));
     rebuildMastery(db, 'l1');
     assert.equal(JSON.stringify(masteryRecords(db, 'l1')), live, 'replaying the events rebuilds the same rows');

@@ -76,7 +76,9 @@ export function masteryEngine(db) {
   return {
     update(childId, e) {
       const row = {learnerId: childId, verb: e.type === 'complete' ? 'completed' : 'answered', objectType: e.mission_id ? 'mission' : 'activity', success: e.correct === true ? 1 : e.correct === false ? 0 : null, hints: e.hints_used || 0, independent: e.independent ? 1 : 0, source: e.activity_type || null, sessionId: null, skillIds: JSON.stringify(e.skill_ids || [])};
-      return applyMasteryForEvent(db, row, e.ts).map(id => toContract(id, masteryRecords(db, childId)[id]));
+      const changed = applyMasteryForEvent(db, row, e.ts);
+      const records = masteryRecords(db, childId);
+      return changed.map(id => toContract(id, records[id]));
     },
     get(childId, skillId) { return toContract(skillId, masteryRecords(db, childId)[skillId] || emptyRecord()); },
   };
