@@ -41,7 +41,7 @@ test('copy lint: the banned phrase from the kit lexicon is flagged', () => {
 });
 
 test('copy lint: Arabic-Indic digits are flagged, Western digits are not', () => {
-  assert.ok(lintCopy('من ٧ إلى ١٥ سنة').some(h => h.rule === 'arabic-indic-digits'));
+  assert.ok(lintCopy('\u0645\u0646 \u0667 \u0625\u0644\u0649 \u0661\u0665 \u0633\u0646\u0629').some(h => h.rule === 'arabic-indic-digits'));
   assert.deepEqual(lintCopy('من 7 إلى 15 سنة'), []);
 });
 

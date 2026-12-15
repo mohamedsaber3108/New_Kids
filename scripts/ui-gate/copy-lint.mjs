@@ -20,14 +20,14 @@ export function lintCopy(text) {
     if (hit) hits.push({rule: 'banned-phrase', text: p});
   }
   for (const r of patterns) if (r.test(text)) hits.push({rule: 'banned-pattern', text: String(r)});
-  if (/[٠-٩]/.test(text)) hits.push({rule: 'arabic-indic-digits', text: 'use Western digits 0-9'});
+  if (/[\u0660-\u0669]/.test(text)) hits.push({rule: 'arabic-indic-digits', text: 'use Western digits 0-9'});
   return hits;
 }
 
 function literals(line) {
   const out = [];
   for (const m of line.matchAll(/'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\\n]|\\.)*)`|>([^<>{}\n]+)</g)) out.push(m[1] ?? m[2] ?? m[3] ?? m[4]);
-  return out.filter(s => s && /[\p{L}٠-٩]/u.test(s));
+  return out.filter(s => s && /[\p{L}\u0660-\u0669]/u.test(s));
 }
 
 function walk(dir, acc = []) {

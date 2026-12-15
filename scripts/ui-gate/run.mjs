@@ -73,7 +73,7 @@ function measure({expectPrimary}) {
   return {
     scrollOverflow: document.documentElement.scrollWidth > w + 1,
     clipped, small, overlaps,
-    arabicIndic: /[٠-٩]/.test(document.body.innerText),
+    arabicIndic: /[\u0660-\u0669]/.test(document.body.innerText),
     primaryCount: document.querySelectorAll('[data-variant="primary"]').length,
     primaryInView: !!pr && pr.top >= 0 && pr.bottom <= window.innerHeight && pr.width > 0,
     expectPrimary,
