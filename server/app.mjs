@@ -22,6 +22,8 @@ import {ensureWordCards,exportReviews,dueForLearner,getCard,recordReview} from '
 import {ratingFor,BAND_LETTER} from './engines/review.mjs';
 import {scoreRegistered,gamingFlags,DAILY_COIN_CAP} from './engines/activity-registry.mjs';
 import {itemAnalysisReport} from './engines/item-analysis.mjs';
+import {seedPedagogyFlags,modeDistribution,PEDAGOGY_FLAG_KEYS} from './engines/pedagogy-store.mjs';
+import {SKILLS as PEDAGOGY_SKILLS} from './content/skills.seed.mjs';
 import {exportElo} from './engines/elo-store.mjs';
 import {englishLesson} from '../src/english-content.js';
 import {simulations} from '../src/narratives.js';
@@ -132,6 +134,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const requireEmailVerification=!!emailSender&&!!publicOrigin;
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run('VOICE_PLAYBACK',1,now());
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(BAND_FLAG,0,now());
+  seedPedagogyFlags(db,now()); // T012: one flag per teaching mode, all OFF
   if(adminEmail&&adminPassword&&!db.prepare('SELECT id FROM users WHERE role=? LIMIT 1').get('ADMIN')){
     if(!validPassword(adminPassword))throw new Error('ADMIN_PASSWORD must be at least 12 characters');
     db.prepare('INSERT INTO users(id,role,email,password_hash,display_name,guardian_approved_at,created_at) VALUES(?,?,?,?,?,?,?)').run(id(),'ADMIN',adminEmail.toLowerCase(),passwordHash(adminPassword),'USAM Admin',now(),now());
@@ -646,6 +649,18 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(limited('item-analysis:'+s.user_id,10))return fail(res,429,'rate_limited'); // a full scan of attempts per call
           return json(res,200,itemAnalysisReport(db,missions,PRIVACY_MIN_COHORT,new Date(now())));
         }
+        if(method==='GET'&&p==='/api/admin/analytics/pedagogy-modes'){
+          if(!requireRole(res,s,['ADMIN']))return;
+          return json(res,200,modeDistribution(db,PEDAGOGY_SKILLS,PRIVACY_MIN_COHORT));
+        }
+        {const fm=p.match(/^\/api\/admin\/feature-flags\/(PEDAGOGY_[A-Z_]+)$/);
+        if(method==='PATCH'&&fm&&PEDAGOGY_FLAG_KEYS.includes(fm[1])){
+          if(!requireRole(res,s,['ADMIN']))return;
+          const b=await body(req);if(typeof b.enabled!=='boolean')return fail(res,400,'invalid_flag');
+          db.prepare('UPDATE feature_flags SET enabled=?,updated_at=? WHERE key=?').run(b.enabled?1:0,now(),fm[1]);
+          audit(s.user_id,'FEATURE_'+fm[1]+'_'+(b.enabled?'ON':'OFF'),'feature',fm[1]);
+          return json(res,200,{key:fm[1],enabled:b.enabled});
+        }}
         if(method==='GET'&&p==='/api/admin/analytics/evidence-calibration'){
           if(!requireRole(res,s,['ADMIN']))return;
           return json(res,200,calibrationReport(db,PRIVACY_MIN_COHORT));
