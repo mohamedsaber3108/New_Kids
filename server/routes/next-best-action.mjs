@@ -1,4 +1,5 @@
-// T009 (P-06): GET /api/next-best-action (LEARNER). Builds the context from the stores and runs the rules of
+// T009 (P-06): GET /api/next-best-action (LEARNER). The interest is the world chosen by placement at onboarding
+// (no other interest is stored; see the plan). Builds the context from the stores and runs the rules of
 // server/engines/next-best-action.mjs; when no rule applies (for example a child with no skill data yet) the old
 // recommendNext() of src/engine.js is the fallback. The answer is one offer: it never starts anything.
 import {nextBestAction, reasonFor} from '../engines/next-best-action.mjs';
@@ -14,10 +15,21 @@ import {learningSignals} from '../../src/platform-engines.js';
 const RECENT_DAYS = 30;
 
 /** Everything the rules need, read from the database and the learner snapshot. */
-export function buildContext(db, learnerId, snap, now = new Date()) {
+// The skill graph and the mission-to-skill map are written at boot (T003, T004) and do not change while the server
+// runs, so they are read once per database.
+const graphs = new WeakMap();
+function staticGraph(db) {
+  if (graphs.has(db)) return graphs.get(db);
   const skills = new Map();
-  for (const s of db.prepare('SELECT id, world, level, retired_at FROM skills').all()) skills.set(s.id, {world: s.world, level: s.level, retired: !!s.retired_at, prerequisites: []});
-  for (const r of db.prepare('SELECT skill_id, requires_id FROM skill_prerequisites').all()) skills.get(r.skill_id)?.prerequisites.push(r.requires_id);
+  for (const s of db.prepare('SELECT id, world, level, retired_at FROM skills ORDER BY id').all()) skills.set(s.id, {world: s.world, level: s.level, retired: !!s.retired_at, prerequisites: []});
+  for (const r of db.prepare('SELECT skill_id, requires_id FROM skill_prerequisites ORDER BY skill_id, requires_id').all()) skills.get(r.skill_id)?.prerequisites.push(r.requires_id);
+  const graph = {skills, missions: missions.map(m => ({id: m.id, world: m.world, level: m.level, skills: skillsForKey('mission:' + m.id)}))};
+  graphs.set(db, graph);
+  return graph;
+}
+
+export function buildContext(db, learnerId, snap, now = new Date()) {
+  const {skills, missions: missionSkills} = staticGraph(db);
   const records = masteryRecords(db, learnerId);
   const due = dueSkillIds(db, learnerId, now);
   const states = {};
@@ -37,7 +49,7 @@ export function buildContext(db, learnerId, snap, now = new Date()) {
   let missionsSinceInterest = 0;
   for (const a of missionAttempts) missionsSinceInterest = missions.find(m => m.id === a.missionId)?.world === interestWorld ? 0 : missionsSinceInterest + 1;
   return {
-    missions: missions.map(m => ({id: m.id, world: m.world, level: m.level, skills: skillsForKey('mission:' + m.id)})),
+    missions: missionSkills,
     skills, states, accuracy,
     dueReviews: dueForLearner(db, learnerId, now).items,
     completed: snap.completed || {},
@@ -53,10 +65,12 @@ export function actionFor(db, learnerId, snap, now = new Date()) {
   const ctx = buildContext(db, learnerId, snap, now);
   const act = nextBestAction(ctx);
   if (act) return {...act, source: 'rules'};
+  // the old recommender's answer, in this engine's words: a review, a mission, a project or the worlds list
   const old = recommendNext(snap, now);
-  const targetId = old.missionId || old.worldId || worlds[0].id;
-  const words = reasonFor('FALLBACK', ctx.band);
-  return {type: old.type, targetId, reasonCode: 'FALLBACK', reasonAr: words.ar, reasonEn: words.en, source: 'fallback'};
+  const type = old.type === 'REVIEW' ? 'REVIEW' : old.type === 'PROJECT' ? 'PROJECT' : old.missionId ? 'NEXT_SKILL' : 'EXPLORE';
+  const code = type === 'REVIEW' ? 'REVIEW_DUE' : type === 'PROJECT' ? 'PROJECT' : 'FALLBACK';
+  const words = reasonFor(code, ctx.band);
+  return {type, targetId: old.missionId || old.worldId || worlds[0].id, reasonCode: code, reasonAr: words.ar, reasonEn: words.en, alternatives: [], source: 'fallback'};
 }
 
 /** Returns true when the request was handled. */
