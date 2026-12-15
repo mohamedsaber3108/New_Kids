@@ -2,13 +2,13 @@
 
 **What got done overnight**
 - T005 (UI quality gate and first page fixes): ticked as PARTIAL. Merged: UI-00 tools (#57), UI-01 landing page (#58), UI-03 header and footer (#59), UI-04 contrast and UI-05 type, targets and digits (#60), UI-02 partial (#61). All 23 public pages pass the UI gate at 320, 375 and 1280 px in Arabic and English (184 checks, 0 failures).
-- T006 skill mastery (#62), T007 evidence-based assessment (#63), T008 spaced review with FSRS (#64): merged. Migrations 12, 13, 14.
-- T009 next best action: PR #65 open, CI running. T010 activity registry and anti-gaming: built and reviewed, its PR opens after #65 merges (migration 15). T011 Elo and item analysis: built, reviewed twice by three reviewers (all PASS), evidence written; its PR opens after T010 merges (migration 16).
+- T006 skill mastery (#62), T007 evidence-based assessment (#63), T008 spaced review with FSRS (#64), T009 next best action (#65), T010 activity registry and anti-gaming (#66), T011 Elo and item analysis (#67): merged. Migrations 12 to 16.
+- T012 pedagogy mode engine (P-42): [PR #68](https://github.com/mohamedsaber3108/New_Kids/pull/68) open, CI running. PARTIAL: the mission runtime (P-34) does not exist, so its use of the engine is deferred and not claimed. Five mode flags, default OFF.
 - Live on the server: still release 726c5d2 (T001 to T004). Nothing new was deployed; the agent does not deploy.
 
 **What is blocked and why**
 - UI-02 colours and fonts: needs your D-UI-1 choice (see the table below). Everything else continues.
-- 65 kit tasks (T012 to T076) are not started. Each needs about 1.5 hours (build, three reviews, 40 minutes of CI). This is the honest pace.
+- 64 kit tasks (T013 to T076) are not started. Each needs about 1.5 hours (build, three reviews, 40 minutes of CI). This is the honest pace.
 
 **What you need to do**
 1. Answer D-UI-1, D36, D42 (table below).
@@ -40,6 +40,7 @@
 - T009: one main action and up to two other choices; remediation goes to the deepest gap; labels invite ("جرّب").
 - T010: XP drops only for repeats of an item already done fully right that day; coin cap per day A 6, B 8, C 10, D 12; flag codes never reach the child.
 - T011: item flags use the rubric table (02_quality_rubric.md) that P-41 names, not MDR-36 (MDR-36 still names E23 with looser numbers; kit owner may align it). No flag under 20 learners. Gamed answers move no rating; an item rating moves on a learner's first answer only. "This is wrong" reports per item are not measurable yet (reports have no item id); a later task adds it (default taken, owner may change).
+- T012: band C/D NOT_STARTED with a non-conceptual skill uses guided exploration (the table's gap, Alfieri 2011). Conceptual and projectDue are caller fields, default false. NEEDS_REVIEW uses practice because the T008 card times the review. Five flags, all OFF, fail closed; the engine is inert until P-34 calls it. Counts in the admin report are learner-skill pairs.
 
 ## Deploy commands
 Run on the production server (EC2 Instance Connect), in order. They take the newest `main`, so they include every merged task. Nothing here turns a feature flag on.
