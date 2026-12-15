@@ -12,7 +12,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T005 P-74 بوابة جودة الواجهة وأدوات التصميم وأول إصلاحات الصفحة الرئيسية (requires P-32). PARTIAL: UI-00, UI-01, UI-03, UI-04, UI-05 done; UI-02 colours and fonts wait for the owner (D-UI-1), see docs/execution/plans/T005.md
 
 ## 2-engines (Learning engines)
-- [ ] T006 P-04 إتقان على مستوى المهارة (BKT + قواعد حتمية) (requires P-74)
+- [x] T006 P-04 إتقان على مستوى المهارة (BKT + قواعد حتمية) (requires P-74)
 - [ ] T007 P-57 التقييم المبني على الأدلة (ECD) والقياس الخفي (requires P-04)
 - [ ] T008 P-05 المراجعة المتباعدة FSRS (requires P-57)
 - [ ] T009 P-06 التوصية v2 "الخطوة التالية الأفضل" (requires P-05)
