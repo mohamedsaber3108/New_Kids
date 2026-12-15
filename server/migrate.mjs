@@ -406,6 +406,31 @@ export const migrations = [
       if (cols.includes('flags')) db.exec('ALTER TABLE learning_events DROP COLUMN flags');
     },
   },
+  {
+    version: 16,
+    name: 'elo_ratings',
+    // T011 (P-41): Elo ratings (E07). A rating per learner and skill, and per item (an authored mission step today).
+    // Numbers stay on the server; a child never sees them.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS elo_learner_skills(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        skill_id TEXT NOT NULL,
+        rating REAL NOT NULL,
+        n INTEGER NOT NULL DEFAULT 0 CHECK(n >= 0),
+        PRIMARY KEY(learner_id, skill_id)
+      );
+      CREATE TABLE IF NOT EXISTS elo_items(
+        item_id TEXT PRIMARY KEY,
+        rating REAL NOT NULL,
+        n INTEGER NOT NULL DEFAULT 0 CHECK(n >= 0)
+      );`);
+    },
+    // Down: removes both tables. Item ratings hold no child data; learner ratings can be rebuilt from the events.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS elo_learner_skills');
+      db.exec('DROP TABLE IF EXISTS elo_items');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

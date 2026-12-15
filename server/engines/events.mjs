@@ -5,6 +5,7 @@
 // answer can never end up here. Callers must pass ids the server made or checked against a catalogue.
 
 import {applyMasteryForEvent} from './mastery-store.mjs';
+import {applyEloForEvent} from './elo-store.mjs';
 
 // T010: anti-gaming flags an event may carry (codes from this list only; no text).
 export const EVENT_FLAGS = Object.freeze(['too_fast', 'tried_every_option', 'repeat_same_day']);
@@ -98,6 +99,7 @@ export function recordEvent(db, evt, { id = () => crypto.randomUUID(), now = () 
       eventId, row.learnerId, at, row.verb, row.objectType, row.objectId, row.skillIds, row.score, row.total, row.success,
       row.hints, row.durationMs, row.attemptNo, row.step, row.independent, row.band, row.contentVersion, row.sessionId, row.source, row.dedupeKey, row.flags);
     applyMasteryForEvent(db, row, at);
+    applyEloForEvent(db, row); // T011: Elo ratings move in the same savepoint
     db.exec('RELEASE ' + sp);
   } catch (err) {
     try { db.exec('ROLLBACK TO ' + sp); db.exec('RELEASE ' + sp); } catch { /* keep the original error below */ }
