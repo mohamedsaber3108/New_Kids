@@ -14,7 +14,7 @@ export const clampLevel = n => Math.min(MAX_LEVEL, Math.max(1, n));
 /** First level of a domain in the learner's band (A: 1, B: 7, C: 13, D: 19 in the current matrix). */
 export function entryLevelFor(levels, domain, band) {
   const found = (levels || []).filter(l => l.domain === domain && l.band === band).sort((a, b) => a.level - b.level)[0];
-  return found ? found.level : 1;
+  return found ? found.level : null;
 }
 
 /** 2 of 3 skills MASTERED, or a passed project. `skillStates` is the level's skill state words. */

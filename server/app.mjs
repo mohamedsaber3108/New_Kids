@@ -271,7 +271,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id&&!staffRouteAllowed(staffRole(s),method,p))return fail(res,403,'forbidden');
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
-        if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now}))return;
+        if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
         if(method==='GET'&&p==='/api/catalog')return json(res,200,{worlds,companions,missions:missions.map(({questions,...m})=>({...m,questions:questions.map(({answer,...q})=>q)}))});
         if(method==='GET'&&p==='/api/auth/me')return json(res,200,s?{authenticated:true,role:s.learner_id?'LEARNER':s.role,name:s.display_name,email:s.learner_id?undefined:s.email,learnerId:s.learner_id,guardianApproved:!!s.guardian_approved_at,emailVerified:!!s.email_verified_at,emailVerificationRequired:requireEmailVerification,staffRole:staffRole(s)}:{authenticated:false});

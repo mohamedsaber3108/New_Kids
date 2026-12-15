@@ -10,6 +10,7 @@ import {masteryRecords} from '../engines/mastery-store.mjs';
 import {entryLevelFor, levelPath, runPlacement, startPlacement} from '../engines/level-path.mjs';
 import {getPresentation} from './band.mjs';
 import {BAND_LETTER} from '../../src/presentation.js';
+import {questionsForDomain} from '../../src/placement.js';
 
 const letterOf = band => BAND_LETTER[band] || band || null;
 
@@ -54,29 +55,33 @@ export function levelPositions(db, learnerId) {
   return out;
 }
 
-function levelNodes(db, learnerId, band) {
+function levelNodes(db, learnerId, band, domain = null) {
   const records = masteryRecords(db, learnerId);
   const skillStates = Object.fromEntries(Object.entries(records).map(([id, r]) => [id, r.state]));
+  const names = Object.fromEntries(db.prepare('SELECT id,name_ar,name_en FROM skills').all().map(s => [s.id, {nameAr: s.name_ar, nameEn: s.name_en}]));
   const positions = levelPositions(db, learnerId);
+  const retired = new Set(db.prepare('SELECT id FROM levels WHERE retired_at IS NOT NULL').all().map(r => r.id));
   const byDomain = new Map();
   for (const l of LEVELS) {
+    if (retired.has(l.id) || (domain && l.domain !== domain)) continue;
     if (!byDomain.has(l.domain)) byDomain.set(l.domain, []);
     byDomain.get(l.domain).push(l);
   }
   const out = {};
-  for (const [domain, rows] of byDomain) {
-    const path = levelPath({levels: rows, position: positions[domain] ? {current_level: positions[domain].currentLevel} : null,
-      entryLevel: entryLevelFor(LEVELS, domain, band || 'A'), skillStates});
-    for (const n of path.nodes) out[n.id] = {nodeState: n.state, skills: n.skills};
+  for (const [dom, rows] of byDomain) {
+    const entry = band ? entryLevelFor(LEVELS, dom, band) : null;
+    if (!entry) continue;
+    const path = levelPath({levels: rows, position: positions[dom] ? {current_level: positions[dom].currentLevel} : null, entryLevel: entry, skillStates});
+    for (const n of path.nodes) out[n.id] = {nodeState: n.state, skills: n.skills.map(s => ({...s, ...(names[s.id] || {})}))};
   }
   return {nodes: out, positions};
 }
 
 export function levelsView(db, {domain = null, learnerId = null, band = null, includePath = false} = {}) {
   const progress = progressOf(db, learnerId);
-  const path = learnerId && includePath ? levelNodes(db, learnerId, band) : null;
+  const path = learnerId && includePath ? levelNodes(db, learnerId, band, domain) : null;
   const retired = new Set(db.prepare('SELECT id FROM levels WHERE retired_at IS NOT NULL').all().map(r => r.id));
-  const levels = LEVELS.filter(l => (!domain || l.domain === domain) && !retired.has(l.id)).map(l => ({
+  const levels = LEVELS.filter(l => (!domain || l.domain === domain) && !retired.has(l.id) && (!path || path.nodes[l.id])).map(l => ({
     id: l.id, domain: l.domain, level: l.level, band: l.band, titleAr: l.titleAr, titleEn: l.titleEn, world: l.world, skillIds: l.skillIds,
     ...(progress ? {progress: progress(l)} : {}),
     ...(path ? {nodeState: path.nodes[l.id].nodeState, skills: path.nodes[l.id].skills} : {}),
@@ -113,7 +118,7 @@ export function coverageView() {
 
 /** Returns true when the request was handled. */
 export async function handleCurriculumRoutes(h) {
-  const {db, s, method, p, url, res, json, fail, requireRole, linked, body, now, req} = h;
+  const {db, s, method, p, url, res, json, fail, requireRole, linked, body, now, req, limited} = h;
 
   // T013 (P-33): place this child on one domain's path. Answers are correctness only (the client runs the
   // existing placement items); the server owns the entry level, the ±3 span and the stored position.
@@ -121,16 +126,24 @@ export async function handleCurriculumRoutes(h) {
     if (!requireRole(res, s, ['LEARNER'])) return true;
     const b = await body(req);
     if (!b || typeof b !== 'object' || !PILLAR_DOMAINS.includes(b.domain)) return fail(res, 400, 'invalid_domain'), true;
-    if (!Array.isArray(b.answers) || b.answers.length > 8 || b.answers.some(a => typeof a !== 'boolean')) return fail(res, 400, 'invalid_answers'), true;
+    if (limited('placement-domain:' + s.learner_id + ':' + b.domain, 5)) return fail(res, 429, 'rate_limited'), true;
+    const questions = questionsForDomain(b.domain);
+    if (!questions.length) return fail(res, 400, 'placement_unavailable'), true;
+    if (!Array.isArray(b.answers) || b.answers.length !== questions.length || b.answers.some((a, i) => !Number.isInteger(a) || a < 0 || a >= questions[i].optionsEn.length)) return fail(res, 400, 'invalid_answers'), true;
     const presentation = getPresentation(db, s.learner_id);
     if (!presentation?.band) return fail(res, 400, 'band_unknown'), true;
     const band = letterOf(presentation.band);
     const entry = entryLevelFor(LEVELS, b.domain, band);
-    let result;
-    try { result = runPlacement(startPlacement({domain: b.domain, entryLevel: entry}), b.answers); } catch { return fail(res, 400, 'invalid_answers'), true; }
-    db.prepare('INSERT INTO learner_level_position(learner_id,domain,current_level,placed_at) VALUES(?,?,?,?) ON CONFLICT(learner_id,domain) DO UPDATE SET current_level=excluded.current_level,placed_at=excluded.placed_at')
-      .run(s.learner_id, b.domain, result.level, now());
-    return json(res, 201, {domain: b.domain, entryLevel: entry, currentLevel: result.level, asked: result.asked, correct: result.correct, band}), true;
+    if (!entry) return fail(res, 400, 'placement_unavailable'), true;
+    const correctness = questions.map((q, i) => b.answers[i] === q.answer);
+    const result = runPlacement(startPlacement({domain: b.domain, entryLevel: entry}), correctness);
+    // A later check can raise the starting point but never takes away levels the child already reached.
+    const previous = db.prepare('SELECT current_level FROM learner_level_position WHERE learner_id=? AND domain=?').get(s.learner_id, b.domain);
+    const currentLevel = Math.max(result.level, previous?.current_level || 0);
+    db.prepare(`INSERT INTO learner_level_position(learner_id,domain,current_level,placed_at) VALUES(?,?,?,?)
+      ON CONFLICT(learner_id,domain) DO UPDATE SET current_level=excluded.current_level,placed_at=excluded.placed_at`)
+      .run(s.learner_id, b.domain, currentLevel, now());
+    return json(res, 201, {domain: b.domain, entryLevel: entry, currentLevel, asked: result.asked, correct: result.correct, band}), true;
   }
 
   // T013: the guardian's read-only view of a linked child's positions.
