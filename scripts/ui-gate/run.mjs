@@ -1,14 +1,15 @@
 // UI gate runner (UQ-11, 16, 21, 24, 28 and the primary-action checks), with axe.
 //   node scripts/ui-gate/run.mjs --changed [--routes /,/faq] [--out DIR]     core routes plus the routes you name
 //   node scripts/ui-gate/run.mjs --all [--out DIR]
+//   add --scope main to measure only the page body (header and footer are checked by UI-03 and UI-04)
 //   add --baseline to fail only on failures that are not already in docs/execution/ui-baseline/axe.json (for CI before UI-01)
 //   add --impeccable FILE to also scan the rendered pages with the impeccable detector (UQ-41)                           every public route
 // It serves ./dist (run `npm run build` first), opens each route at 320/375/1280 in ar and en, saves a screenshot for
 // 375 and 1280, and writes report.json. Exit 0 = no P0/P1 failure. P2 items are listed as warnings.
-import {createServer} from 'node:http';
-import {readFileSync, existsSync, mkdirSync, writeFileSync, mkdtempSync, statSync, rmSync} from 'node:fs';
+import {readFileSync, mkdirSync, writeFileSync, mkdtempSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join, extname} from 'node:path';
+import {join} from 'node:path';
+import {serveDist} from './serve.mjs';
 import {execFile} from 'node:child_process';
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -21,41 +22,32 @@ const extra = (opt('--routes') || '').split(',').filter(Boolean);
 const routes = args.includes('--all') ? routesFile.public : [...new Set([...routesFile.core, ...extra])];
 mkdirSync(out, {recursive: true});
 
-if (!existsSync('dist/index.html')) { console.error('dist/ is missing: run npm run build first'); process.exit(1); }
-const MIME = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml'};
-const server = createServer((req, res) => {
-  const url = new URL(req.url, 'http://x');
-  if (url.pathname.startsWith('/api/')) { res.writeHead(503, {'Content-Type': 'application/json'}); res.end('{"error":"gate has no API"}'); return; }
-  let rel;
-  try { rel = decodeURIComponent(url.pathname); } catch { res.writeHead(400); res.end(); return; }
-  if (rel.includes('..')) { res.writeHead(400); res.end(); return; }
-  let file = join('dist', rel);
-  if (!existsSync(file) || !statSync(file).isFile() || !extname(file)) file = 'dist/index.html';
-  res.writeHead(200, {'Content-Type': MIME[extname(file)] || 'application/octet-stream'});
-  res.end(readFileSync(file));
-});
-await new Promise(r => server.listen(0, '127.0.0.1', r));
-const base = 'http://127.0.0.1:' + server.address().port;
+const {server, base} = await serveDist();
 
 // Runs inside the page. Returns plain numbers and short samples only.
-function measure({expectPrimary}) {
+function measure({expectPrimary, scope}) {
   const w = window.innerWidth;
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const root = scope ? document.querySelector(scope) : document.body;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const clipped = [], small = [];
+  const where = el => el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
   let node;
   while ((node = walker.nextNode())) {
     const text = node.textContent.trim();
     if (!text) continue;
     const el = node.parentElement;
-    if (!el || el.closest('script,style,noscript')) continue;
+    if (!el || el.closest('script,style,noscript,[aria-hidden="true"]')) continue;
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.display === 'none' || Number(cs.opacity) === 0) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
     const r = range.getBoundingClientRect();
     if (!r.width || !r.height) continue;
-    if (r.left < -1 || r.right > w + 1) clipped.push(text.slice(0, 40));
-    if (parseFloat(cs.fontSize) < 14 && !el.closest('[data-uq="fineprint"]')) small.push(text.slice(0, 30) + ' (' + cs.fontSize + ')');
+    // text inside a horizontal scroll container (a snap rail) is reachable by scrolling, so it is not clipped
+    let railed = false;
+    for (let a = el; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if ((o === 'auto' || o === 'scroll') && a.scrollWidth > a.clientWidth) { railed = true; break; } }
+    if (!railed && (r.left < -1 || r.right > w + 1)) clipped.push(text.slice(0, 30) + ' @' + where(el));
+    if (parseFloat(cs.fontSize) < 14 && !el.closest('[data-uq="fineprint"]')) small.push(text.slice(0, 20) + ' @' + where(el) + ' (' + cs.fontSize + ')');
   }
   const fixed = [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).position === 'fixed' && e.getBoundingClientRect().width > 0);
   const targets = [...document.querySelectorAll('h1,[data-uq="primary-action"]')];
@@ -73,7 +65,7 @@ function measure({expectPrimary}) {
   return {
     scrollOverflow: document.documentElement.scrollWidth > w + 1,
     clipped, small, overlaps,
-    arabicIndic: /[\u0660-\u0669]/.test(document.body.innerText),
+    arabicIndic: /[\u0660-\u0669]/.test(root.innerText),
     primaryCount: document.querySelectorAll('[data-variant="primary"]').length,
     primaryInView: !!pr && pr.top >= 0 && pr.bottom <= window.innerHeight && pr.width > 0,
     expectPrimary,
@@ -105,18 +97,20 @@ for (const route of routes) {
       const page = await context.newPage();
       await page.goto(base + route, {waitUntil: 'networkidle'});
       await page.waitForTimeout(600);
-      const m = await page.evaluate(measure, {expectPrimary: routesFile.expectPrimaryAction.includes(route)});
-      const axe = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      const m = await page.evaluate(measure, {expectPrimary: routesFile.expectPrimaryAction.includes(route), scope: opt('--scope')});
+      const axeBuilder = new AxeBuilder({page});
+      if (opt('--scope')) axeBuilder.include(opt('--scope'));
+      const axe = await axeBuilder.withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
       const contrast = axe.violations.filter(v => v.id === 'color-contrast').reduce((n, v) => n + v.nodes.length, 0);
       const serious = axe.violations.filter(v => v.id !== 'color-contrast' && ['serious', 'critical'].includes(v.impact));
       if (width !== 320) await page.screenshot({path: join(out, `${slug(route)}_${lang}_${width}.png`), fullPage: false});
       heights[width] = m.height;
       const checks = [
-        {id: 'UQ-16', sev: 'P0', ok: !m.scrollOverflow && m.clipped.length === 0, detail: m.clipped.slice(0, 3).join(' | ') || (m.scrollOverflow ? 'horizontal scroll' : '')},
-        {id: 'UQ-11', sev: 'P1', ok: contrast === 0, detail: contrast + ' contrast node(s)'},
+        {id: 'UQ-16', sev: 'P0', ok: !m.scrollOverflow && m.clipped.length === 0, detail: m.clipped.slice(0, 6).join(' | ') || (m.scrollOverflow ? 'horizontal scroll' : '')},
+        {id: 'UQ-11', sev: 'P1', ok: contrast === 0, detail: contrast + ' contrast node(s)' + (contrast ? ': ' + axe.violations.filter(v => v.id === 'color-contrast').flatMap(v => v.nodes.slice(0, 3).map(n => n.target.join(' ') + ' ' + (n.any[0]?.data?.fgColor || '') + ' on ' + (n.any[0]?.data?.bgColor || ''))).join(' | ') : '')},
         {id: 'AXE', sev: 'P1', ok: serious.length === 0, detail: serious.map(v => v.id + ' x' + v.nodes.length).join(', ')},
         {id: 'UQ-21', sev: 'P1', ok: !m.arabicIndic, detail: 'Arabic-Indic digits in text'},
-        {id: 'UQ-24', sev: 'P1', ok: m.small.length === 0, detail: m.small.length + ' text node(s) under 14px, e.g. ' + m.small.slice(0, 2).join(' | ')},
+        {id: 'UQ-24', sev: 'P1', ok: m.small.length === 0, detail: m.small.length + ' text node(s) under 14px, e.g. ' + m.small.slice(0, 8).join(' | ')},
         {id: 'UQ-28', sev: 'P1', ok: m.overlaps.length === 0, detail: m.overlaps.slice(0, 2).join(' | ')},
       ];
       if (m.expectPrimary) {
