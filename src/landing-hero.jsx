@@ -3,16 +3,9 @@
 // 3-choice mini-mission (archetype A1 Pick, band B target sizes). Feedback follows kit feedback_states.json:
 // a miss is calm grey and encouraging, never red. No decorative strip, no floating pill, Western digits only.
 import {useRef, useState} from 'react';
+import {SpaLink} from './spa-link.jsx';
 
-// A real link that keeps SPA routing: modifier keys, middle click and new-tab clicks fall through to the browser.
-export function SpaLink({href, nav, children, ...rest}) {
-  const onClick = e => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    nav(href);
-  };
-  return <a href={href} onClick={onClick} {...rest}>{children}</a>;
-}
+export {SpaLink};
 
 const CHOICES = [3, 4, 5];
 

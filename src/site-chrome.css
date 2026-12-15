@@ -1,0 +1,32 @@
+/* Header, footer and skip link (UI-03). Links are real <a href>; every target is at least 44 px (UQ-13). */
+.skip-link{position:absolute;inset-inline-start:var(--usam-space-16);inset-block-start:calc(-1 * var(--usam-space-64));z-index:100;display:inline-flex;align-items:center;min-block-size:var(--usam-target-d);padding:0 var(--usam-space-16);border-radius:var(--usam-radius-md);background:var(--usam-ink);color:var(--usam-surface);font-weight:800;text-decoration:none}
+.skip-link:focus{inset-block-start:var(--usam-space-8)}
+#main:focus{outline:none}
+.site-header a:focus-visible,.site-header button:focus-visible,.footer a:focus-visible,.skip-link:focus-visible{outline:3px solid var(--usam-focus);outline-offset:2px}
+
+.logo-link{display:inline-flex;align-items:center;min-block-size:var(--usam-target-d);min-inline-size:var(--usam-target-d);text-decoration:none}
+.desktop-nav a{display:inline-flex;align-items:center;min-block-size:var(--usam-target-d);min-inline-size:var(--usam-target-d);padding-inline:var(--usam-space-8);color:var(--ink);font-size:.875rem;font-weight:800;text-decoration:none;transition:color var(--usam-duration-fast) var(--usam-ease-standard)}
+.desktop-nav a:hover,.desktop-nav a.active{color:var(--green)}
+.language-toggle,.login-link,.profile-chip,.header-actions a.btn{min-block-size:var(--usam-target-d);text-decoration:none}
+.language-toggle{padding-inline:var(--usam-space-8);font-size:.875rem}
+.icon-button{inline-size:var(--usam-target-d);block-size:var(--usam-target-d)}
+.login-link{display:inline-flex;align-items:center}
+
+.footer a{display:inline-flex;align-items:center;min-block-size:var(--usam-target-d);min-inline-size:var(--usam-target-d);color:var(--muted);font-size:.875rem;font-weight:800;text-decoration:none}
+.footer a:hover{color:var(--green)}
+.footer p,.footer strong,.footer span{font-size:.875rem}
+
+@media (max-width:850px){
+  .desktop-nav a{padding:var(--usam-space-8);font-size:1rem}
+  .language-toggle{font-size:.875rem}
+}
+@media (prefers-reduced-motion:reduce){.desktop-nav a{transition:none}}
+
+.visually-hidden{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* mobile menu: a full-height sheet under the header with 56 px rows (page_patterns 0.5) */
+@media (max-width:850px){
+  .desktop-nav.mobile-open{position:fixed;inset-inline:0;inset-block:68px 0;overflow-y:auto;z-index:40}
+  .desktop-nav.mobile-open a{min-block-size:56px;font-size:1.125rem;border-block-end:1px solid var(--line)}
+}
+/* logo word "Kids": the live gold (3.4:1) fails UQ-11; a mix of two kit tokens keeps a warm gold at about 5:1 on white */
+.mark .mark-kids,.mark strong span{color:color-mix(in srgb,var(--usam-world-ent) 55%,var(--usam-ink))}

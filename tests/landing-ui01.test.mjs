@@ -88,7 +88,7 @@ test('tokens: the generated tokens file is current, and the new landing files pa
 test('review fixes: the header call to action is not a second primary on /, world cards are links, safety links exist', () => {
   const main = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
   const page = main.slice(main.indexOf(' function landing(){'), main.indexOf(' function PublicPage(){'));
-  assert.ok(main.includes("kind={path==='/'?'outline':'primary'} icon={ArrowUpRight}"), 'header CTA is outline on the landing page');
+  assert.ok(main.includes("className={'btn '+(path==='/'?'outline':'primary')}"), 'header CTA is outline on the landing page');
   assert.ok(page.includes('<SpaLink key={w.id} href={worldLink(w.id)} nav={nav} className="world-card">'), 'world cards are real links');
   assert.ok(page.includes('href="/safety"') && page.includes('href="/privacy"'));
   assert.ok(!page.includes('family-circles') && !page.includes('<span>✦</span>'));
