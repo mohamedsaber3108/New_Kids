@@ -167,3 +167,14 @@ test('home: one primary action and the "why this now" line, in both languages; n
     assert.equal(actionHref({type: 'SOMETHING'}), '/app/worlds');
   } finally { rmSync(dir, {recursive: true, force: true}); }
 });
+
+test('a cycle in the prerequisite graph does not hang and still gives a step', () => {
+  const cyc = new Map([
+    ['x1', {world: 'w9', level: 1, retired: false, prerequisites: ['x2']}],
+    ['x2', {world: 'w9', level: 1, retired: false, prerequisites: ['x1']}],
+  ]);
+  const ms = [{id: 'm-x1', world: 'w9', level: 1, skills: ['x1']}, {id: 'm-x2', world: 'w9', level: 1, skills: ['x2']}];
+  const got = nextBestAction({...base, missions: ms, skills: cyc, states: {x1: 'PRACTISING', x2: 'PRACTISING'}, accuracy: {x1: {right: 0, total: 4}}, completed: {'m-x1': 1, 'm-x2': 1}});
+  assert.equal(got.type, 'REMEDIATE');
+  assert.ok(['m-x1', 'm-x2'].includes(got.targetId));
+});
