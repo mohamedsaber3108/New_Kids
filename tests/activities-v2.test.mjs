@@ -137,6 +137,15 @@ test('scorers reject duplicate and over-selected answers', () => {
   assert.equal(skipped.correct, true);
   assert.equal(skipped.skipped, true);
   assert.equal(skipped.evidence_weight, 0);
+  assert.equal(scoreStep(fixture(), 9, {skipped: true}).correct, true);
+  const matchPartial = scoreActivityV2('match', keys.match, {pairs: [['i1', 't1']]});
+  assert.equal(matchPartial.correct, false);
+  assert.equal(matchPartial.partial, 0.5);
+  const clozePartial = scoreActivityV2('cloze', {blanks: {f1: 'Paris', f2: 'Rome'}}, {answers: {f1: 'Paris', f2: 'London'}});
+  assert.equal(clozePartial.partial, 0.5);
+  const sortWrong = scoreActivityV2('sort', keys.sort, {bins: {b1: ['i2'], b2: ['i1']}});
+  assert.equal(sortWrong.correct, false);
+  assert.ok(sortWrong.partial < 1);
   const arabicDigits = scoreActivityV2('cloze', {blanks: {f1: '٣'}}, {answers: {f1: '3'}});
   assert.equal(arabicDigits.correct, true);
 });
@@ -179,7 +188,9 @@ test('public mission: no key refs or key objects in the payload', () => {
   assert.ok(!text.includes('"rubric"'));
   assert.equal(pub.steps.length, 9);
   assert.equal(pub.steps[0].activity.hints_count, 2);
-  assert.deepEqual(Object.keys(pub.steps[0].activity).sort(), ['hints_count', 'payload', 'prompt', 'type'].filter(k => k !== 'prompt').sort());
+  const pub2 = missionPublic(fixture());
+  const orderStep = pub2.steps.find(s => s.activity.type === 'order');
+  assert.notDeepEqual(orderStep.activity.payload.items.map(i => i.id), keys.order.solution.order, 'the screen never starts in the solution order');
 });
 
 test('step scoring and resume use the server key', () => {
@@ -254,7 +265,9 @@ test('http: public mission, answer, progress, resume and hint ladder', async () 
     assert.equal(answer.data.resume, 2);
     const bad = await call('/api/learner/missions/code.L02.test-mission/steps/1/answer', {method: 'POST', cookie: kid, body: {response: {optionId: 'o2'}}});
     assert.equal(bad.data.correct, false);
-    assert.equal(bad.data.misconception_id, 'mc.pick');
+    assert.equal(bad.data.misconception_id, undefined, 'internal misconception tags stay off the child response');
+    const leak = JSON.stringify(bad.data);
+    assert.ok(!leak.includes('mc.pick'));
     const progress = await call('/api/learner/missions/code.L02.test-mission/progress', {cookie: kid});
     assert.equal(progress.data.resume, 2, 'a later wrong answer does not take away a step already completed');
     assert.equal(progress.data.steps[0].correct, true);
@@ -272,6 +285,18 @@ test('http: public mission, answer, progress, resume and hint ladder', async () 
     assert.deepEqual(hint2.data, {rung: 2, text: {ar: 'مثال مشابه', en: 'A similar example'}});
     const hint3 = await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'code.L02.test-mission', step: 1}});
     assert.deepEqual(hint3.data, {rung: null, text: null});
+    assert.equal((await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'code.L02.test-mission', step: 99}})).status, 400);
+    let last;
+    for (let i = 1; i < BATCH_1.length; i++) {
+      last = await call('/api/learner/missions/code.L02.test-mission/steps/' + (i + 1) + '/answer', {method: 'POST', cookie: kid, body: {response: goodAnswers[BATCH_1[i]]}});
+      assert.equal(last.data.correct, true, BATCH_1[i] + ' completes');
+    }
+    assert.equal(last.data.resume, null);
+    const completed = app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2' AND verb='completed' AND dedupe_key=?").get('mission-v2:code.L02.test-mission:complete:' + id).n;
+    assert.equal(completed, 1, 'one completion event at the end');
+    await call('/api/learner/missions/code.L02.test-mission/steps/9/answer', {method: 'POST', cookie: kid, body: {response: goodAnswers.reflect}});
+    assert.equal(app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2' AND verb='completed'").get().n, 1, 'a replay does not add another completion event');
+    assert.equal(app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2' AND verb='hinted'").get().n, 2, 'hint events are recorded once per rung');
     const g2 = (await call('/api/auth/login', {method: 'POST', body: {email: 'v2@example.test', password: 'Guardian-Password-123'}})).cookie;
     assert.equal((await call('/api/learner/missions/code.L02.test-mission', {cookie: g2})).status, 403);
     assert.equal((await call('/api/learner/missions/missing', {cookie: kid})).status, 404);

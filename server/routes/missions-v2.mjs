@@ -25,7 +25,7 @@ export async function handleMissionV2Routes(h) {
     if (!mission || !isV2(mission)) return false; // the legacy hint route keeps its own shape
     if (limited('mv2-hint:' + s.learner_id, 30)) return fail(res, 429, 'rate_limited'), true;
     const stepN = Number(b.step);
-    if (!Number.isInteger(stepN) || stepN < 1) return fail(res, 400, 'invalid_step'), true;
+    if (!Number.isInteger(stepN) || stepN < 1 || !mission.steps.some(x => x.n === stepN)) return fail(res, 400, 'invalid_step'), true;
     const row = stepRow(db, s.learner_id, mission.id, stepN);
     const used = row?.hints_used || 0;
     const hint = hintFor(mission, stepN, used);
@@ -78,13 +78,13 @@ export async function handleMissionV2Routes(h) {
     if (step.activity.type !== 'reflect' && privateInfo?.test(JSON.stringify(b.response))) return fail(res, 400, 'private_information'), true;
     const attemptNo = (prior?.attempts || 0) + 1;
     const stored = step.activity.type === 'reflect' ? '{}' : JSON.stringify(b.response);
+    const rowsBefore = progressRows(db, s.learner_id, missionId);
+    const wasComplete = resumeStep(mission, rowsBefore) === null;
     db.prepare(`INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,?,?,?,?)
       ON CONFLICT(learner_id,mission_id,step) DO UPDATE SET response_json=excluded.response_json,correct=MAX(mission_step_progress.correct,excluded.correct),hints_used=MAX(mission_step_progress.hints_used,excluded.hints_used),attempts=excluded.attempts,updated_at=excluded.updated_at`)
       .run(s.learner_id, missionId, stepN, stored, result.correct ? 1 : 0, hintsUsed, attemptNo, now());
     const skills = Array.isArray(mission.skill_ids) ? mission.skill_ids : [];
     const wasCorrect = !!prior?.correct;
-    const rowsBefore = progressRows(db, s.learner_id, missionId);
-    const wasComplete = resumeStep(mission, rowsBefore) === null;
     if (skills.length && step.activity.type !== 'reflect') {
       if (result.correct && !wasCorrect) {
         emit(s.learner_id, {verb: 'answered', objectType: 'mission', objectId: missionId, step: stepN, success: 1, hintsUsed, independent: hintsUsed === 0 && result.evidence_weight >= 0.75, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':' + stepN + ':correct'});
@@ -101,7 +101,6 @@ export async function handleMissionV2Routes(h) {
       correct: result.correct,
       feedback_state: result.feedback_state,
       feedback: FEEDBACK[result.feedback_state],
-      ...(result.misconception_id ? {misconception_id: result.misconception_id} : {}),
       next_hint_available: !!hintFor(mission, stepN, hintsUsed),
       resume,
     }), true;

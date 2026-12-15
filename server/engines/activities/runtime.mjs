@@ -22,6 +22,21 @@ export function isV2(mission) {
 }
 
 /** MissionPublic (contracts.d.ts): no keys, no answer_key_ref, no key fields in payloads. */
+function orderSolution(key) {
+  const s = key?.solution ?? key;
+  if (Array.isArray(s)) return s;
+  return Array.isArray(s?.order) ? s.order : null;
+}
+
+function avoidSolvedOrder(payload, key) {
+  const solution = orderSolution(key);
+  if (!solution || !Array.isArray(payload?.items) || payload.items.length < 2) return;
+  const ids = payload.items.map(i => i.id);
+  if (ids.length === solution.length && ids.every((id, i) => id === solution[i])) {
+    [payload.items[0], payload.items[1]] = [payload.items[1], payload.items[0]];
+  }
+}
+
 export function missionPublic(mission) {
   if (!isV2(mission)) throw new Error('not_v2');
   assertNoKeys(mission.say || {}, 'mission.say');
@@ -31,6 +46,10 @@ export function missionPublic(mission) {
     assertNoKeys(s.say || {}, 'step.say');
     if (s.activity.prompt) assertNoKeys(s.activity.prompt, 'step.prompt');
     const payload = publicView(type, s.activity.payload);
+    if (type === 'order') {
+      const ref = s.activity.answer_key_ref;
+      avoidSolvedOrder(payload, ref ? mission.keys?.[ref] : s.activity.keys);
+    }
     return {
       n: s.n || i + 1,
       step: s.step,

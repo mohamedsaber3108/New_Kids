@@ -9,12 +9,13 @@ const choices = value => Array.isArray(value) && value.length >= 2 && value.leng
 const sameSet = (a, b) => a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
 const norm = value => String(value ?? '').normalize('NFKC')
   .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-  .replace(/[إأآا]/g, 'ا')
-  .replace(/ى/g, 'ي')
-  .replace(/ة/g, 'ه')
   .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
   .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
   .trim().toLowerCase();
+const normLenient = value => norm(value)
+  .replace(/[إأآا]/g, 'ا')
+  .replace(/ى/g, 'ي')
+  .replace(/ة/g, 'ه');
 
 const FORBIDDEN_KEY_NAMES = new Set(['answer', 'answer_key_ref', 'answers', 'blanks', 'correct', 'correct_id', 'correct_ids', 'correct_why_id', 'distractor_misconceptions', 'hints_used', 'key', 'keys', 'misconception', 'misconception_id', 'misconceptions', 'reason_quality', 'rubric', 'solution']);
 export function assertNoKeys(value, path = 'payload') {  if (Array.isArray(value)) { value.forEach((v, i) => assertNoKeys(v, path + '[' + i + ']')); return; }
@@ -143,11 +144,12 @@ function scorePairs(key, response) {
 function scoreCloze(key, response) {
   const blanks = ok(key?.blanks) ? key.blanks : {};
   const answers = ok(response?.answers) ? response.answers : {};
+  const compare = key?.normalize === 'lenient' ? normLenient : norm;
   const fields = Object.keys(blanks);
   let right = 0;
   for (const id of fields) {
     const expected = blanks[id];
-    if (Array.isArray(expected) ? expected.some(x => norm(x) === norm(answers[id])) : norm(expected) === norm(answers[id])) right++;
+    if (Array.isArray(expected) ? expected.some(x => compare(x) === compare(answers[id])) : compare(expected) === compare(answers[id])) right++;
   }
   const correct = fields.length > 0 && right === fields.length;
   const partial = fields.length ? right / fields.length : 0;
