@@ -14,7 +14,7 @@ Blocked tasks are written as `blocked: D-x`.
 ## 2-engines (Learning engines)
 - [x] T006 P-04 إتقان على مستوى المهارة (BKT + قواعد حتمية) (requires P-74)
 - [x] T007 P-57 التقييم المبني على الأدلة (ECD) والقياس الخفي (requires P-04)
-- [ ] T008 P-05 المراجعة المتباعدة FSRS (requires P-57)
+- [x] T008 P-05 المراجعة المتباعدة FSRS (requires P-57)
 - [ ] T009 P-06 التوصية v2 "الخطوة التالية الأفضل" (requires P-05)
 - [ ] T010 P-07 سجل أنواع الأنشطة ومكافحة التلاعب (requires P-06)
 - [ ] T011 P-41 الصعوبة التكيفية (Elo) وتحليل البنود (requires P-07)
