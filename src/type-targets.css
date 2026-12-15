@@ -11,3 +11,6 @@ p .text-link,li .text-link{display:inline;min-block-size:0}
 .auth-card label,.child-create label,.editor-panel label,.card-label,.side-label{font-size:.875rem}
 /* T008: the review count on the learner home (island watering). */
 .review-island{margin:0 0 var(--usam-space-8);padding:var(--usam-space-8) var(--usam-space-12);border-radius:var(--usam-radius-md);background:var(--usam-bg);color:var(--usam-ink);font-size:1rem;line-height:var(--usam-leading-ar)}
+/* T009: the learner home's next best action and its reason line. */
+.next-best-action{display:grid;gap:var(--usam-space-8);justify-items:start}
+.next-best-action__why{margin:0;font-size:1rem;color:var(--usam-ink);line-height:var(--usam-leading-ar)}
