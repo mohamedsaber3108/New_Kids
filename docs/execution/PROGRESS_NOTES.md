@@ -9,6 +9,7 @@
 |---|---|---|
 | CI job for the UI gate | `docs/execution/ci-ui-gate.yml.txt` | Add it as `.github/workflows/ui-gate.yml` (the agent token has no workflow scope) |
 | Snapshot id of the 2026-12-15 release | `docs/execution/DEPLOY_LOG.md` | The id of the console snapshot you took before the deploy |
+| D-UI-1 (look of the site) | UI-02 colours and fonts; UI-24 clean-up | Choose: (a) adopt the kit palette and Baloo fonts (a visible redesign), or (b) keep the live green look and let the agent write it into the kit tokens through a `kit/update-*` PR |
 | D36 (GPU spend) | factory worker tasks (phase 4) | Yes or no, with a monthly cap. Until then those tasks use the mock model gateway |
 | D42 (wheelchair companion) | companion art tasks | Yes or no |
 | Disk space on the build host (this EC2, not the live server) | `/` is 98% full (1.8 GB free); `deploy/release.sh` refuses to run under 2 GB, so its tests fail here unless run with `TMPDIR=/dev/shm` | Free space on `/` (the agent cleaned only its own scratch, which is small) |
