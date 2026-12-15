@@ -57,6 +57,7 @@ import './presentation.css';
 import './kit/tokens.css';
 import './landing.css';
 import './site-chrome.css';
+import './contrast.css';
 import {LandingHero} from './landing-hero.jsx';
 import {SpaLink} from './spa-link.jsx';
 import {usePresentation} from './use-presentation';
