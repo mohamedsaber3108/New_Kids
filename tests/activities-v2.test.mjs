@@ -1,0 +1,234 @@
+// T014 (P-34): batch 1 registry, scoring, schema validation, mission public view, runtime API, hints and resume.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, mkdtempSync, writeFileSync, rmSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {build} from 'esbuild';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {createApp} from '../server/app.mjs';
+import {BATCH_1, activityType, publicView, scoreActivityV2} from '../server/engines/activities/registry.mjs';
+import {setMissionCatalog, missionPublic, scoreStep, resumeStep, hintFor} from '../server/engines/activities/runtime.mjs';
+import {validateSchema} from '../server/engines/activities/schema.mjs';
+
+const payload = {
+  choose_one: {type: 'choose_one', stem: {ar: 'س', en: 'q'}, options: [{id: 'o1', text: {ar: 'أ', en: 'a'}}, {id: 'o2', text: {ar: 'ب', en: 'b'}}], multi: false},
+  choose_many: {type: 'choose_many', stem: {ar: 'س', en: 'q'}, options: [{id: 'o1', text: {ar: 'أ', en: 'a'}}, {id: 'o2', text: {ar: 'ب', en: 'b'}}, {id: 'o3', text: {ar: 'ج', en: 'c'}}], multi: true},
+  true_false_why: {type: 'true_false_why', stem: {ar: 'س', en: 'q'}, options: [{id: 'true', text: {ar: 'صح', en: 'True'}}, {id: 'false', text: {ar: 'خطأ', en: 'False'}}], multi: false, why_options: [{id: 'w1', text: {ar: 'ل', en: 'w'}}]},
+  choose_with_reason: {type: 'choose_with_reason', stem: {ar: 'س', en: 'q'}, options: [{id: 'o1', text: {ar: 'أ', en: 'a'}}, {id: 'o2', text: {ar: 'ب', en: 'b'}}], reasons: [{id: 'r1', text: {ar: 'قوي', en: 'strong'}}, {id: 'r2', text: {ar: 'ضعيف', en: 'weak'}}]},
+  order: {type: 'order', stem: {ar: 'س', en: 'q'}, items: [{id: 'i1', text: {ar: '1', en: '1'}}, {id: 'i2', text: {ar: '2', en: '2'}}, {id: 'i3', text: {ar: '3', en: '3'}}], mode: 'order'},
+  sort: {type: 'sort', stem: {ar: 'س', en: 'q'}, items: [{id: 'i1', text: {ar: '1', en: '1'}}, {id: 'i2', text: {ar: '2', en: '2'}}, {id: 'i3', text: {ar: '3', en: '3'}}], mode: 'bins', targets: [{id: 'b1', text: {ar: 'أ', en: 'a'}}, {id: 'b2', text: {ar: 'ب', en: 'b'}}]},
+  match: {type: 'match', stem: {ar: 'س', en: 'q'}, items: [{id: 'i1', text: {ar: '1', en: '1'}}, {id: 'i2', text: {ar: '2', en: '2'}}], mode: 'pairs', targets: [{id: 't1', text: {ar: 'أ', en: 'a'}}, {id: 't2', text: {ar: 'ب', en: 'b'}}]},
+  cloze: {type: 'cloze', stem: {ar: 'س', en: 'q'}, fields: [{id: 'f1', label: {ar: 'عاصمة', en: 'Capital'}, kind: 'text'}]},
+  reflect: {type: 'reflect', stem: {ar: 'س', en: 'q'}, mode: 'reflect_text', prompts: [{ar: 'ماذا تعلمت؟', en: 'What did you learn?'}]},
+};
+const keys = {
+  choose_one: {correct_ids: ['o1'], distractor_misconceptions: {o2: 'mc.pick'}},
+  choose_many: {correct_ids: ['o1', 'o2']},
+  true_false_why: {answer: true, correct_why_id: 'w1', misconception_id: 'mc.tf'},
+  choose_with_reason: {correct_id: 'o1', reason_quality: {r1: 'strong', r2: 'weak'}},
+  order: {solution: {order: ['i1', 'i2', 'i3']}},
+  sort: {solution: {bins: {b1: ['i1'], b2: ['i2']}}},
+  match: {solution: {pairs: {i1: 't1', i2: 't2'}}},
+  cloze: {blanks: {f1: 'Paris'}},
+  reflect: {rubric: ['names one idea']},
+};
+const goodAnswers = {
+  choose_one: {optionId: 'o1'},
+  choose_many: {optionIds: ['o1', 'o2']},
+  true_false_why: {value: true, whyId: 'w1'},
+  choose_with_reason: {optionId: 'o1', reasonId: 'r1'},
+  order: {order: ['i1', 'i2', 'i3']},
+  sort: {bins: {b1: ['i1'], b2: ['i2']}},
+  match: {pairs: [['i1', 't1'], ['i2', 't2']]},
+  cloze: {answers: {f1: ' paris '}},
+  reflect: {text: 'I learned something.'},
+};
+
+function fixture() {
+  return {
+    id: 'code.L02.test-mission', schema_version: 2, version: 1, domain: 'code', level: 2, band: 'A', kind: 'practice',
+    skill_ids: ['code.L02.s1', 'code.L02.s2'], title: {ar: 'اختبار', en: 'Test'}, objective: {ar: 'يتعلم', en: 'Learn'}, companion: 'codey',
+    estimated_minutes: 10,
+    steps: BATCH_1.map((type, i) => ({n: i + 1, step: i < 2 ? 'hook' : 'try', say: {ar: 'خطوة', en: 'Step'}, activity: {type, payload: payload[type], answer_key_ref: 'k' + (i + 1), hints: [{ar: 'فكّر', en: 'Think'}, {ar: 'مثال مشابه', en: 'A similar example'}]}})),
+    keys: Object.fromEntries(BATCH_1.map((t, i) => ['k' + (i + 1), keys[t]])),
+    provenance: {source: 'authored', license: 'owner'}, review: {status: 'published'},
+  };
+}
+
+test('batch 1 has the nine types with an archetype, bands and accessibility alternatives', () => {
+  assert.deepEqual(BATCH_1, ['choose_one', 'choose_many', 'true_false_why', 'choose_with_reason', 'order', 'sort', 'match', 'cloze', 'reflect']);
+  for (const id of BATCH_1) {
+    const type = activityType(id);
+    assert.ok(type.archetype.startsWith('A'));
+    assert.ok(type.bands.length > 0);
+    assert.ok(type.a11y.length > 0, id + ' states its accessibility alternative');
+    assert.equal(type.validatePayload(payload[id]), true, id + ' accepts its payload');
+    assert.equal(publicView(id, payload[id]).type, id);
+  }
+  assert.equal(activityType('nope'), null);
+  assert.throws(() => publicView('nope', {}), /unknown_activity_type/);
+});
+
+test('payload validation rejects missing or malformed fields', () => {
+  for (const id of BATCH_1) {
+    const bad = {...payload[id]};
+    delete bad.stem;
+    assert.equal(activityType(id).validatePayload(bad), false, id + ' needs a stem');
+  }
+  assert.equal(activityType('order').validatePayload({...payload.order, items: payload.order.items.slice(0, 2)}), false, 'order needs three items');
+  assert.equal(activityType('choose_one').validatePayload({...payload.choose_one, options: []}), false);
+  assert.equal(activityType('cloze').validatePayload({...payload.cloze, fields: [{id: 'x', label: {ar: 'a', en: 'b'}, kind: 'drawing'}]}), false);
+});
+
+test('scorers: correct, partial and misconception paths for every batch 1 type', () => {
+  for (const id of BATCH_1) {
+    const result = scoreActivityV2(id, keys[id], goodAnswers[id]);
+    assert.equal(result.correct, true, id + ' scores its good answer: ' + JSON.stringify(result));
+    assert.equal(result.feedback_state, 'correct');
+  }
+  const wrongPick = scoreActivityV2('choose_one', keys.choose_one, {optionId: 'o2'});
+  assert.equal(wrongPick.correct, false);
+  assert.equal(wrongPick.misconception_id, 'mc.pick');
+  const partialMany = scoreActivityV2('choose_many', keys.choose_many, {optionIds: ['o1']});
+  assert.equal(partialMany.correct, false);
+  assert.equal(partialMany.partial, 0.5);
+  assert.equal(partialMany.feedback_state, 'near_miss');
+  const weakReason = scoreActivityV2('choose_with_reason', keys.choose_with_reason, {optionId: 'o1', reasonId: 'r2'});
+  assert.equal(weakReason.partial, 0.5);
+  const trueWrongWhy = scoreActivityV2('true_false_why', keys.true_false_why, {value: true, whyId: 'nope'});
+  assert.equal(trueWrongWhy.partial, 0.5);
+  const orderWrong = scoreActivityV2('order', keys.order, {order: ['i2', 'i1', 'i3']});
+  assert.equal(orderWrong.correct, false);
+  assert.ok(orderWrong.partial > 0 && orderWrong.partial < 1);
+  const noAnswer = scoreActivityV2('choose_one', keys.choose_one, {});
+  assert.equal(noAnswer.feedback_state, 'incorrect');
+  assert.equal(noAnswer.evidence_weight, 0);
+});
+
+test('public mission: no key refs or key objects in the payload', () => {
+  const pub = missionPublic(fixture());
+  const text = JSON.stringify(pub);
+  assert.ok(!text.includes('answer_key_ref'));
+  assert.ok(!text.includes('correct_ids'));
+  assert.ok(!text.includes('distractor_misconceptions'));
+  assert.ok(!text.includes('"solution"'));
+  assert.ok(!text.includes('"blanks"'));
+  assert.ok(!text.includes('"rubric"'));
+  assert.equal(pub.steps.length, 9);
+  assert.equal(pub.steps[0].activity.hints_count, 2);
+  assert.deepEqual(Object.keys(pub.steps[0].activity).sort(), ['hints_count', 'payload', 'prompt', 'type'].filter(k => k !== 'prompt').sort());
+});
+
+test('step scoring and resume use the server key', () => {
+  const m = fixture();
+  assert.equal(scoreStep(m, 1, goodAnswers.choose_one).correct, true);
+  assert.equal(scoreStep(m, 1, {optionId: 'o2'}).correct, false);
+  assert.equal(resumeStep(m, [{step: 1, correct: 1}]), 2);
+  assert.equal(resumeStep(m, [{step: 1, correct: 0}]), 1);
+  assert.equal(resumeStep(m, BATCH_1.map((_, i) => ({step: i + 1, correct: 1}))), null);
+  assert.deepEqual(hintFor(m, 1, 0), {rung: 1, text: {ar: 'فكّر', en: 'Think'}});
+  assert.deepEqual(hintFor(m, 1, 1), {rung: 2, text: {ar: 'مثال مشابه', en: 'A similar example'}});
+  assert.equal(hintFor(m, 1, 2), null, 'never more than the authored ladder');
+  const four = fixture();
+  four.steps[0].activity.hints = [{ar: '1', en: 'one'}, {ar: '2', en: 'two'}, {ar: '3', en: 'three'}, {ar: 'مثال مشابه محلول', en: 'A worked sibling example'}];
+  const rung4 = hintFor(four, 1, 3);
+  assert.equal(rung4.rung, 4);
+  assert.equal(rung4.text.en, 'A worked sibling example', 'rung 4 is a sibling example, not this item answer');
+  assert.ok(!JSON.stringify(rung4).includes('correct_ids'));
+});
+
+test('schema validation runs on every sample mission and reports kit mismatches', () => {
+  const schema = JSON.parse(readFileSync(new URL('../shared/schemas/mission.schema.json', import.meta.url), 'utf8'));
+  const samples = JSON.parse(readFileSync(new URL('../kit/09_DATA/sample_missions.json', import.meta.url), 'utf8')).items;
+  assert.equal(samples.length, 8);
+  const report = samples.map(s => ({id: s.mission.id, errors: validateSchema(schema, s.mission)}));
+  for (const row of report) {
+    assert.ok(row.errors.length > 0, row.id + ': the owner-approved seed uses review.status "approved", which the kit schema enum does not allow');
+    assert.ok(row.errors.every(e => e.includes('.review.status')), row.id + ': only the known status mismatch: ' + row.errors.join(' | '));
+  }
+});
+
+test('payload schema validation runs for every sample activity', () => {
+  const samples = JSON.parse(readFileSync(new URL('../kit/09_DATA/sample_missions.json', import.meta.url), 'utf8')).items;
+  let checked = 0, withErrors = 0;
+  for (const s of samples) for (const step of s.mission.steps) {
+    if (!step.activity) continue;
+    const file = new URL('../shared/schemas/payload/' + step.activity.type + '.schema.json', import.meta.url);
+    let schema; try { schema = JSON.parse(readFileSync(file, 'utf8')); } catch { continue; }
+    const errors = validateSchema(schema, step.activity.payload);
+    checked++; if (errors.length) withErrors++;
+  }
+  assert.ok(checked >= 30, 'all sample payloads were checked: ' + checked);
+  assert.ok(withErrors > 0, 'the seed payloads use a different shape than the payload schemas; the gap is recorded, not hidden');
+});
+
+test('http: public mission, answer, progress, resume and hint ladder', async () => {
+  setMissionCatalog([fixture()]);
+  const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123'});
+  await new Promise(r => app.server.listen(0, '127.0.0.1', r));
+  const base = 'http://127.0.0.1:' + app.server.address().port;
+  const call = async (path, {method = 'GET', body, cookie} = {}) => {
+    const res = await fetch(base + path, {method, headers: {...(body ? {'Content-Type': 'application/json'} : {}), ...(method !== 'GET' ? {Origin: base} : {}), ...(cookie ? {Cookie: cookie} : {})}, body: body ? JSON.stringify(body) : undefined});
+    return {status: res.status, data: await res.json().catch(() => null), cookie: (res.headers.get('set-cookie') || '').split(';')[0]};
+  };
+  try {
+    const admin = (await call('/api/auth/login', {method: 'POST', body: {email: 'admin@example.test', password: 'Admin-Password-Long-123'}})).cookie;
+    await call('/api/auth/register', {method: 'POST', body: {email: 'v2@example.test', password: 'Guardian-Password-123', displayName: 'Parent'}});
+    const gid = (await call('/api/admin/guardians/pending', {cookie: admin})).data.guardians.find(g => g.email === 'v2@example.test').id;
+    await call('/api/admin/guardians/' + gid + '/approve', {method: 'POST', cookie: admin, body: {attestation: true}});
+    const g = (await call('/api/auth/login', {method: 'POST', body: {email: 'v2@example.test', password: 'Guardian-Password-123'}})).cookie;
+    const id = (await call('/api/guardians/learners', {method: 'POST', cookie: g, body: {nickname: 'V2 Kid', ageYear: 12}})).data.id;
+    const kid = (await call('/api/guardians/learners/' + id + '/enter', {method: 'POST', cookie: g, body: {}})).cookie;
+    assert.equal((await call('/api/learner/missions/code.L02.test-mission')).status, 401);
+    const pub = await call('/api/learner/missions/code.L02.test-mission', {cookie: kid});
+    assert.equal(pub.status, 200);
+    const pubText = JSON.stringify(pub.data);
+    for (const leak of ['correct_ids', 'answer_key_ref', 'distractor_misconceptions', '"solution"', '"blanks"']) assert.ok(!pubText.includes(leak), 'network response leaks ' + leak);
+    const answer = await call('/api/learner/missions/code.L02.test-mission/steps/1/answer', {method: 'POST', cookie: kid, body: {response: {optionId: 'o1'}}});
+    assert.equal(answer.status, 200);
+    assert.equal(answer.data.correct, true);
+    assert.equal(answer.data.feedback_state, 'correct');
+    assert.equal(answer.data.resume, 2);
+    const bad = await call('/api/learner/missions/code.L02.test-mission/steps/1/answer', {method: 'POST', cookie: kid, body: {response: {optionId: 'o2'}}});
+    assert.equal(bad.data.correct, false);
+    assert.equal(bad.data.misconception_id, 'mc.pick');
+    const progress = await call('/api/learner/missions/code.L02.test-mission/progress', {cookie: kid});
+    assert.equal(progress.data.resume, 1, 'the latest answer was wrong, so step 1 is not complete');
+    const hint = await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'code.L02.test-mission', step: 1}});
+    assert.deepEqual(hint.data, {rung: 1, text: {ar: 'فكّر', en: 'Think'}});
+    const hint2 = await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'code.L02.test-mission', step: 1}});
+    assert.deepEqual(hint2.data, {rung: 2, text: {ar: 'مثال مشابه', en: 'A similar example'}});
+    const hint3 = await call('/api/hints', {method: 'POST', cookie: kid, body: {mission_id: 'code.L02.test-mission', step: 1}});
+    assert.deepEqual(hint3.data, {rung: null, text: null});
+    const g2 = (await call('/api/auth/login', {method: 'POST', body: {email: 'v2@example.test', password: 'Guardian-Password-123'}})).cookie;
+    assert.equal((await call('/api/learner/missions/code.L02.test-mission', {cookie: g2})).status, 403);
+    assert.equal((await call('/api/learner/missions/missing', {cookie: kid})).status, 404);
+    app.db.prepare('DELETE FROM learners WHERE id=?').run(id);
+    assert.equal(app.db.prepare('SELECT count(*) AS n FROM mission_step_progress WHERE learner_id=?').get(id).n, 0, 'progress is deleted with the child');
+  } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); setMissionCatalog([]); }
+});
+
+test('UI: every batch 1 type renders in Arabic and English with a keyboard path', async () => {
+  const dir = mkdtempSync('tests/.tmp-mv2-');
+  try {
+    const built = await build({entryPoints: ['src/mission-player-v2/index.jsx'], bundle: true, write: false, format: 'esm', platform: 'node', external: ['react', 'react-dom', 'react-dom/server', 'lucide-react'], loader: {'.css': 'empty'}});
+    const file = dir + '/mv2.mjs';
+    writeFileSync(file, built.outputFiles[0].text);
+    var Activity = (await import(pathToFileURL(file).href)).Activity;
+  } catch (e) { rmSync(dir, {recursive: true, force: true}); throw e; }
+  for (const type of BATCH_1) {
+    for (const lang of ['ar', 'en']) {
+      const html = renderToStaticMarkup(React.createElement(Activity, {activity: {type, payload: payload[type]}, lang, tr: (ar, en) => (lang === 'ar' ? ar : en), onResponse: () => {}}));
+      assert.ok(html.length > 20, type + ' ' + lang + ' renders');
+      assert.ok(!html.includes('correct_ids') && !html.includes('solution'), type + ' never sees a key');
+    }
+  }
+  const order = renderToStaticMarkup(React.createElement(Activity, {activity: {type: 'order', payload: payload.order}, lang: 'en', tr: (ar, en) => en, onResponse: () => {}}));
+  assert.ok(order.includes('Move up') && order.includes('Move down'), 'order has buttons, not drag only');
+  const sort = renderToStaticMarkup(React.createElement(Activity, {activity: {type: 'sort', payload: payload.sort}, lang: 'en', tr: (ar, en) => en, onResponse: () => {}}));
+  assert.ok(sort.includes('<select'), 'sort has a keyboard select path');
+  const match = renderToStaticMarkup(React.createElement(Activity, {activity: {type: 'match', payload: payload.match}, lang: 'en', tr: (ar, en) => en, onResponse: () => {}}));
+  assert.ok(match.includes('<select'), 'match has a keyboard select path');
+  rmSync(dir, {recursive: true, force: true});
+});

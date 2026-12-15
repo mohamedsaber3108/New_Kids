@@ -448,6 +448,26 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS learner_level_position');
     },
   },
+  {
+    version: 18,
+    name: 'mission_step_progress',
+    // T014 (P-34): one row per learner, mission and step. Response text stays server side; children resume by step.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS mission_step_progress(
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        mission_id TEXT NOT NULL,
+        step INTEGER NOT NULL CHECK(step >= 1),
+        response_json TEXT NOT NULL,
+        correct INTEGER NOT NULL DEFAULT 0 CHECK(correct IN (0,1)),
+        hints_used INTEGER NOT NULL DEFAULT 0 CHECK(hints_used >= 0),
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY(learner_id, mission_id, step)
+      );`);
+    },
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS mission_step_progress');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
