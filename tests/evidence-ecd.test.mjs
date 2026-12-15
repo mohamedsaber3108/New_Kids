@@ -43,10 +43,14 @@ test('models: every simulation has a valid model; a damaged file stops loading',
 test('observables: computed from the per-scene events only, by fixed rules', () => {
   assert.deepEqual(names(computeObservables(scenes([1, 1, 1]), paper)), ['chose_a_small_reversible_test', 'compared_before_and_after', 'measured_before_acting']);
   assert.deepEqual(names(computeObservables(scenes([1, 0, 0]), paper)), ['measured_before_acting'], 'scene 1 and 2 wrong: no positive for them, negatives ignored on attempt 1');
-  assert.deepEqual(names(computeObservables(scenes([0, 1, 0]), paper, {attemptNo: 2, previous: scenes([0, 0, 0])})), ['acted_before_measuring', 'chose_a_small_reversible_test', 'claimed_success_without_numbers']);
-  const garden = models.simulations['garden-sensor'];
-  assert.ok(names(computeObservables(scenes([1, 1, 1]), garden, {attemptNo: 2, previous: scenes([1, 0, 1])})).includes('improved_on_a_later_attempt'));
-  assert.ok(!names(computeObservables(scenes([1, 1, 1]), garden, {attemptNo: 1})).includes('improved_on_a_later_attempt'), 'no retry on a first attempt');
+  assert.deepEqual(names(computeObservables(scenes([0, 1, 0]), paper, {attemptNo: 2})), ['acted_before_measuring', 'chose_a_small_reversible_test', 'claimed_success_without_numbers']);
+  // each scene updates the skill it shows
+  const skillOf = Object.fromEntries(computeObservables(scenes([1, 1, 1]), paper).map(o => [o.observable, o.skill]));
+  assert.deepEqual(skillOf, {measured_before_acting: 'ct.L12.s1', chose_a_small_reversible_test: 'ct.L11.s3', compared_before_and_after: 'ct.L12.s3'});
+  // every model has a positive and a negative observable for every scene
+  for (const [id, model] of Object.entries(models.simulations)) for (let sc = 0; sc < 3; sc++) {
+    assert.ok(model.evidence_model.some(o => o.rule.scene === sc && o.direction === '+') && model.evidence_model.some(o => o.rule.scene === sc && o.direction === '-'), id + ' scene ' + sc);
+  }
   assert.deepEqual(computeObservables([], paper), [], 'no events, no observables');
   // the rules read only step and success: extra fields (even text) change nothing
   assert.deepEqual(computeObservables(scenes([1, 1, 1]).map(e => ({...e, note: 'free text'})), paper), computeObservables(scenes([1, 1, 1]), paper));
@@ -56,20 +60,24 @@ test('first attempt: negative observables are ignored (exploring is not punished
   const first = computeObservables(scenes([0, 0, 0]), paper, {attemptNo: 1});
   assert.ok(first.every(o => o.direction === '+'), JSON.stringify(first));
   assert.deepEqual(first, []);
-  const second = computeObservables(scenes([0, 0, 0]), paper, {attemptNo: 2, previous: scenes([0, 0, 0])});
-  assert.deepEqual(names(second), ['acted_before_measuring', 'claimed_success_without_numbers']);
+  const second = computeObservables(scenes([0, 0, 0]), paper, {attemptNo: 2});
+  assert.deepEqual(names(second), ['acted_before_measuring', 'chose_a_drastic_change', 'claimed_success_without_numbers']);
   assert.ok(second.every(o => o.direction === '-' && o.weight === WEIGHTS.low));
 });
 
 test('weights: low = 0.25 and medium = 0.5 of a strong item; an observable moves p less than a graded answer and never masters alone', () => {
   assert.deepEqual(WEIGHTS, {low: 0.25, medium: 0.5});
   const p0 = DEFAULT_PARAMS.pInit;
-  const strong = update(p0, true, {pGuess: DEFAULT_PARAMS.pGuessOpen}, 1);
-  const medium = applyObservation(emptyRecord(), {positive: true, weight: 0.5, at: 't'}).pKnown;
-  const low = applyObservation(emptyRecord(), {positive: true, weight: 0.25, at: 't'}).pKnown;
+  // a two-choice scene: a lucky pick is 1 in 2 (pGuess 0.5); the observation moves p by its weight times the full step
+  const strong = update(p0, true, {pGuess: 0.5}, 1);
+  const medium = applyObservation(emptyRecord(), {positive: true, weight: 0.5, at: 't', pGuess: 0.5}).pKnown;
+  const low = applyObservation(emptyRecord(), {positive: true, weight: 0.25, at: 't', pGuess: 0.5}).pKnown;
   assert.ok(strong > medium && medium > low && low > p0, [strong, medium, low].join(' '));
+  const post = (p0 * 0.9) / (p0 * 0.9 + (1 - p0) * 0.5);
+  for (const [w, got] of [[0.5, medium], [0.25, low]]) { const observed = p0 + w * (post - p0); assert.ok(Math.abs(got - (observed + (1 - observed) * DEFAULT_PARAMS.pLearn)) < 1e-12, 'exact weight ' + w); }
+  assert.ok(applyObservation(emptyRecord(), {positive: true, weight: 0.5, at: 't', pGuess: 0.5}).pKnown < applyObservation(emptyRecord(), {positive: true, weight: 0.5, at: 't', pGuess: 0.1}).pKnown, 'a 1-in-2 pick is weaker evidence than an open item');
   let r = emptyRecord();
-  for (let i = 0; i < 60; i++) r = applyObservation(r, {positive: true, weight: 0.5, at: '2026-01-0' + (1 + (i % 9)) + 'T00:00:00Z'});
+  for (let i = 0; i < 80; i++) r = applyObservation(r, {positive: true, weight: 0.5, at: '2026-01-0' + (1 + (i % 9)) + 'T00:00:00Z'});
   assert.ok(r.pKnown > 0.95);
   assert.notEqual(r.state, 'MASTERED', 'observables are never independent successes or a second kind');
   assert.deepEqual(r.independentDays, []);
@@ -93,11 +101,11 @@ test('store: observations are stored and applied once per attempt; the attempt n
     assert.deepEqual(first, [], 'first attempt, all wrong: nothing counts');
     assert.deepEqual(recordObservations(db, {learnerId: 'l1', attemptRef: 'a1', itemId: 'paper-waste', model: paper, sceneEvents: scenes([0, 0, 0]), at}), [], 'the same attempt twice changes nothing');
     assert.equal(db.prepare("SELECT attempt_no FROM evidence_attempts WHERE attempt_ref='a1'").get().attempt_no, 1);
-    const second = recordObservations(db, {learnerId: 'l1', attemptRef: 'a2', itemId: 'paper-waste', model: paper, sceneEvents: scenes([1, 1, 1]), at: '2026-06-01T10:05:00.000Z'});
+    const second = recordObservations(db, {learnerId: 'l1', attemptRef: 'a2', itemId: 'paper-waste', model: paper, sceneEvents: scenes([1, 1, 1]), at: '2026-06-01T10:05:00.000Z', pGuess: 0.5});
     assert.equal(second.length, 3);
     assert.equal(db.prepare("SELECT attempt_no FROM evidence_attempts WHERE attempt_ref='a2'").get().attempt_no, 2);
     const live = masteryRecords(db, 'l1');
-    assert.ok(live['ct.L12.s3'].pKnown > DEFAULT_PARAMS.pInit && live['ent.L08.s2'].pKnown > DEFAULT_PARAMS.pInit);
+    assert.ok(live['ct.L12.s3'].pKnown > DEFAULT_PARAMS.pInit && live['ct.L12.s1'].pKnown > DEFAULT_PARAMS.pInit);
     rebuildMastery(db, 'l1');
     assert.deepEqual(masteryRecords(db, 'l1'), live, 'the replay merges events and observations in time order');
     db.prepare("DELETE FROM learners WHERE id='l1'").run();
@@ -112,8 +120,8 @@ test('calibration: correlation per observable against DIRECT mastery; aggregate 
     const opts = at => ({id: () => 'e' + (++n), now: () => at});
     // learners l1..l6: more direct right answers on ct.L12.s3 go with more "compared_before_and_after"
     for (let i = 1; i <= 6; i++) {
-      for (let k = 0; k < 6; k++) recordEvent(db, {learnerId: 'l' + i, verb: 'answered', objectType: 'mission', objectId: 'm1', skillIds: ['ct.L12.s3', 'ent.L08.s2'], success: k < i ? 1 : 0, dedupeKey: 'd' + i + '-' + k}, opts('2026-06-0' + (1 + (k % 5)) + 'T09:00:00.000Z'));
-      recordObservations(db, {learnerId: 'l' + i, attemptRef: 's' + i, itemId: 'paper-waste', model: paper, sceneEvents: scenes([1, 1, i >= 4]), at: '2026-06-06T10:00:00.000Z'});
+      for (let k = 0; k < 6; k++) recordEvent(db, {learnerId: 'l' + i, verb: 'answered', objectType: 'mission', objectId: 'm1', skillIds: ['ct.L12.s3', 'ct.L12.s1'], success: k < i ? 1 : 0, dedupeKey: 'd' + i + '-' + k}, opts('2026-06-0' + (1 + (k % 5)) + 'T09:00:00.000Z'));
+      recordObservations(db, {learnerId: 'l' + i, attemptRef: 's' + i, itemId: 'paper-waste', model: paper, sceneEvents: scenes([1, 1, i >= 4]), at: '2026-06-06T10:00:00.000Z', pGuess: 0.5});
     }
     const report = calibrationReport(db, 5);
     const row = report.observables.find(o => o.observable === 'compared_before_and_after');
@@ -136,8 +144,8 @@ test('calibration: correlation per observable against DIRECT mastery; aggregate 
 test('migration 13: tables, checks, down and re-apply', () => {
   const db = freshDb();
   try {
-    assert.throws(() => db.prepare("INSERT INTO evidence_observations(learner_id,attempt_ref,item_id,observable,skill_id,direction,weight,attempt_no,at) VALUES('l1','a','i','o','s','x',0.5,1,'t')").run(), /CHECK/);
-    assert.throws(() => db.prepare("INSERT INTO evidence_observations(learner_id,attempt_ref,item_id,observable,skill_id,direction,weight,attempt_no,at) VALUES('l1','a','i','o','s','+',1,1,'t')").run(), /CHECK/, 'an observable never has a full weight');
+    assert.throws(() => db.prepare("INSERT INTO evidence_observations(learner_id,attempt_ref,item_id,observable,skill_id,direction,weight,p_guess,attempt_no,at) VALUES('l1','a','i','o','s','x',0.5,0.5,1,'t')").run(), /CHECK/);
+    assert.throws(() => db.prepare("INSERT INTO evidence_observations(learner_id,attempt_ref,item_id,observable,skill_id,direction,weight,p_guess,attempt_no,at) VALUES('l1','a','i','o','s','+',1,0.5,1,'t')").run(), /CHECK/, 'an observable never has a full weight');
     const m13 = migrations.find(m => m.version === 13);
     assert.equal(m13.name, 'evidence_observations');
     rollbackMigration(db, 13);
@@ -168,6 +176,13 @@ test('http: a simulation attempt writes scene events and observables; the admin 
     assert.equal(app.db.prepare('SELECT COUNT(*) n FROM evidence_observations WHERE learner_id=?').get(id).n, 0, 'first attempt all wrong: nothing counts');
     assert.equal((await post([0, 0, 0])).status, 201);
     assert.equal(app.db.prepare('SELECT COUNT(*) n FROM evidence_observations WHERE learner_id=?').get(id).n, 3);
+    // no double counting: the simulation's completed event is not graded evidence; only the observables moved mastery
+    const recs = masteryRecords(app.db, id);
+    assert.deepEqual(Object.keys(recs).sort(), ['ct.L11.s3', 'ct.L12.s1', 'ct.L12.s3'], 'only the skills the observables name');
+    assert.ok(Object.values(recs).every(r => r.evidenceCount === 1 && r.kinds.join() === 'observable'));
+    // the replay of events and observations gives the live rows
+    rebuildMastery(app.db, id);
+    assert.deepEqual(masteryRecords(app.db, id), recs, 'rebuild equals live');
     assert.equal((await call('/api/admin/analytics/evidence-calibration', {cookie: kid})).status, 403, 'a child cannot read it');
     assert.equal((await call('/api/admin/analytics/evidence-calibration')).status, 401);
     const report = await call('/api/admin/analytics/evidence-calibration', {cookie: admin});

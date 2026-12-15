@@ -90,7 +90,7 @@ export function rebuildMastery(db, learnerId = null) {
       } else {
         const o = item.o;
         const current = masteryRecords(db, id)[o.skill_id] || emptyRecord();
-        writeRecord(db, id, o.skill_id, applyObservation(current, {positive: o.direction === '+', weight: o.weight, at: o.at}), o.at);
+        writeRecord(db, id, o.skill_id, applyObservation(current, {positive: o.direction === '+', weight: o.weight, at: o.at, pGuess: o.p_guess}), o.at);
         applied += 1;
       }
     }

@@ -6,7 +6,8 @@
 import {readFileSync} from 'node:fs';
 
 export const WEIGHTS = Object.freeze({low: 0.25, medium: 0.5});
-export const RULE_TYPES = Object.freeze(['scene_right', 'scene_wrong', 'all_scenes_right', 'improved_on_retry']);
+// No 'improved on retry' rule: the scenes do not change between attempts, so a better second score can be memory.
+export const RULE_TYPES = Object.freeze(['scene_right', 'scene_wrong', 'all_scenes_right']);
 const OBSERVABLE = /^[a-z][a-z0-9_]{2,63}$/;
 
 export class ModelError extends Error { constructor(code) { super(code); this.name = 'ModelError'; this.code = code; } }
@@ -47,20 +48,18 @@ export function loadModels({simulations, missions = [], skillIds, file = new URL
 
 /**
  * The observables an attempt shows. `events` are the per-scene answer events of ONE attempt, as stored rows
- * ({step, success}); `previous` are the same for the attempt before (or null). Pure and deterministic.
- * Returns the observables that fired, with their numeric weight. Negative ones are dropped on the first attempt.
+ * ({step, success}). Pure and deterministic. Returns the observables that fired, with their numeric weight.
+ * Negative ones are dropped on the first attempt; from the second attempt they count (spec: section 5).
  */
-export function computeObservables(events, model, {attemptNo = 1, previous = null} = {}) {
+export function computeObservables(events, model, {attemptNo = 1} = {}) {
   const byScene = new Map(events.filter(e => Number.isInteger(e.step)).map(e => [e.step, e.success === 1]));
   const right = [...byScene.values()].filter(Boolean).length;
-  const prevRight = previous ? previous.filter(e => e.success === 1).length : null;
   const fired = [];
   for (const o of model.evidence_model) {
     let hit = false;
     if (o.rule.type === 'scene_right') hit = byScene.get(o.rule.scene) === true;
     else if (o.rule.type === 'scene_wrong') hit = byScene.get(o.rule.scene) === false;
     else if (o.rule.type === 'all_scenes_right') hit = byScene.size > 0 && right === byScene.size;
-    else if (o.rule.type === 'improved_on_retry') hit = attemptNo > 1 && prevRight !== null && right > prevRight;
     if (!hit) continue;
     if (o.direction === '-' && attemptNo === 1) continue; // exploring is not punished
     fired.push({observable: o.observable, skill: o.skill, direction: o.direction, weight: WEIGHTS[o.weight]});

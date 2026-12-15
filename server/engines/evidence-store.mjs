@@ -5,29 +5,29 @@ import {readRecord, writeRecord} from './mastery-store.mjs';
 
 /**
  * Computes and stores the observables of one attempt of an item with a model, and applies them to skill mastery,
- * all in one savepoint. `sceneEvents` are this attempt's per-scene rows ({step, success}); the previous attempt's
- * rows come from the store. Safe to call twice for the same attempt: the second call stores and applies nothing.
+ * all in one savepoint (the check, the attempt number and the writes). `sceneEvents` are this attempt's per-scene rows
+ * ({step, success}); `pGuess` is the chance of a lucky right pick in one scene (1 / number of choices).
+ * Safe to call twice for the same attempt: the second call stores and applies nothing.
  */
-export function recordObservations(db, {learnerId, attemptRef, itemId, model, sceneEvents, at}) {
-  if (db.prepare('SELECT 1 FROM evidence_attempts WHERE learner_id=? AND attempt_ref=?').get(learnerId, attemptRef)) return [];
-  const attemptNo = db.prepare('SELECT COUNT(DISTINCT attempt_ref) n FROM evidence_attempts WHERE learner_id=? AND item_id=?').get(learnerId, itemId).n + 1;
-  const prevRef = db.prepare('SELECT attempt_ref FROM evidence_attempts WHERE learner_id=? AND item_id=? ORDER BY attempt_no DESC LIMIT 1').get(learnerId, itemId)?.attempt_ref;
-  const previous = prevRef ? db.prepare('SELECT step, success FROM learning_events WHERE learner_id=? AND object_id=? AND verb=\'answered\' ORDER BY step').all(learnerId, prevRef) : null;
-  const fired = computeObservables(sceneEvents, model, {attemptNo, previous});
+export function recordObservations(db, {learnerId, attemptRef, itemId, model, sceneEvents, at, pGuess = 0.5}) {
+  const guess = pGuess;
   db.exec('SAVEPOINT ev_obs');
   try {
+    if (db.prepare('SELECT 1 FROM evidence_attempts WHERE learner_id=? AND attempt_ref=?').get(learnerId, attemptRef)) { db.exec('RELEASE ev_obs'); return []; }
+    const attemptNo = (db.prepare('SELECT MAX(attempt_no) n FROM evidence_attempts WHERE learner_id=? AND item_id=?').get(learnerId, itemId).n || 0) + 1;
+    const fired = computeObservables(sceneEvents, model, {attemptNo});
     db.prepare('INSERT INTO evidence_attempts(learner_id,attempt_ref,item_id,attempt_no,at) VALUES(?,?,?,?,?)').run(learnerId, attemptRef, itemId, attemptNo, at);
-    const ins = db.prepare('INSERT INTO evidence_observations(learner_id,attempt_ref,item_id,observable,skill_id,direction,weight,attempt_no,at) VALUES(?,?,?,?,?,?,?,?,?)');
+    const ins = db.prepare('INSERT INTO evidence_observations(learner_id,attempt_ref,item_id,observable,skill_id,direction,weight,p_guess,attempt_no,at) VALUES(?,?,?,?,?,?,?,?,?,?)');
     for (const o of fired) {
-      ins.run(learnerId, attemptRef, itemId, o.observable, o.skill, o.direction, o.weight, attemptNo, at);
-      writeRecord(db, learnerId, o.skill, applyObservation(readRecord(db, learnerId, o.skill), {positive: o.direction === '+', weight: o.weight, at}), at);
+      ins.run(learnerId, attemptRef, itemId, o.observable, o.skill, o.direction, o.weight, guess, attemptNo, at);
+      writeRecord(db, learnerId, o.skill, applyObservation(readRecord(db, learnerId, o.skill), {positive: o.direction === '+', weight: o.weight, at, pGuess: guess}), at);
     }
     db.exec('RELEASE ev_obs');
+    return fired;
   } catch (err) {
     try { db.exec('ROLLBACK TO ev_obs'); db.exec('RELEASE ev_obs'); } catch { /* keep the original error */ }
     throw err;
   }
-  return fired;
 }
 
 /** The observations of a child, for the replay of mastery and the guardian export (names and directions only). */
@@ -36,14 +36,17 @@ export function observationsOf(db, learnerId) {
 }
 
 /**
- * Calibration (convergent validity): for each observable, across learners who met it, the correlation between how
- * often it fired for a learner and the learner's DIRECT mastery estimate of the same skill (graded events only,
- * replayed in memory, so the observables do not leak into the comparison). Aggregate only: no learner id, no
+ * Calibration (convergent validity): for each observable, across learners who attempted its item, the correlation
+ * between how often it fired for a learner and the learner's DIRECT mastery estimate of the same skill. Direct means
+ * graded evidence from OTHER items (missions and activities), replayed in memory: simulations with a model are not
+ * graded evidence (isEvidence), so the two measures share no input. Cost: one replay per learner per request; the
+ * route is admin only. Aggregate only: no learner id, no
  * per-learner value; a group under `minCohort` learners reports no correlation and is marked suppressed.
  */
 export function calibrationReport(db, minCohort) {
   const rows = db.prepare('SELECT learner_id, item_id, observable, skill_id, direction, COUNT(*) fired FROM evidence_observations GROUP BY learner_id, item_id, observable').all();
-  const attempts = new Map(db.prepare('SELECT learner_id, item_id, COUNT(*) n FROM evidence_attempts GROUP BY learner_id, item_id').all().map(r => [r.learner_id + '|' + r.item_id, r.n]));
+  const k = (...parts) => JSON.stringify(parts);
+  const attempts = new Map(db.prepare('SELECT learner_id, item_id, COUNT(*) n FROM evidence_attempts GROUP BY learner_id, item_id').all().map(r => [k(r.learner_id, r.item_id), r.n]));
   const direct = new Map();
   const directP = (learnerId, skillId) => {
     if (!direct.has(learnerId)) {
@@ -59,18 +62,18 @@ export function calibrationReport(db, minCohort) {
     return r ? r.pKnown : null;
   };
   // every observable that fired at least once, and every learner who attempted its item (0 when it never fired for them)
-  const fired = new Map(rows.map(r => [r.learner_id + '|' + r.item_id + '|' + r.observable, r.fired]));
+  const fired = new Map(rows.map(r => [k(r.learner_id, r.item_id, r.observable), r.fired]));
   const learnersOf = new Map();
-  for (const key of attempts.keys()) { const [learner, item] = key.split('|'); if (!learnersOf.has(item)) learnersOf.set(item, []); learnersOf.get(item).push(learner); }
+  for (const key of attempts.keys()) { const [learner, item] = JSON.parse(key); if (!learnersOf.has(item)) learnersOf.set(item, []); learnersOf.get(item).push(learner); }
   const groups = new Map();
   for (const r of rows) {
-    const key = r.item_id + '|' + r.observable;
+    const key = k(r.item_id, r.observable);
     if (groups.has(key)) continue;
     const g = {itemId: r.item_id, observable: r.observable, skillId: r.skill_id, direction: r.direction, xs: [], ys: []};
     for (const learner of learnersOf.get(r.item_id) || []) {
       const p = directP(learner, r.skill_id);
       if (p === null) continue; // no direct evidence for this skill: nothing to compare with
-      g.xs.push((fired.get(learner + '|' + r.item_id + '|' + r.observable) || 0) / attempts.get(learner + '|' + r.item_id));
+      g.xs.push((fired.get(k(learner, r.item_id, r.observable)) || 0) / attempts.get(k(learner, r.item_id)));
       g.ys.push(p);
     }
     groups.set(key, g);

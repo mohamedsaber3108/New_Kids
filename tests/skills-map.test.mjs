@@ -227,6 +227,7 @@ test('http: events carry the skill ids of the item',async()=>{
   const m=missions.find(x=>x.id==='ai-truth');
   for(const x of m.questions)await t.call('/api/learning-sessions/'+sid,{method:'PATCH',cookie:k.cookie,body:{choice:x.answer}});
   assert.equal((await t.call('/api/learning-sessions/'+sid+'/complete',{method:'POST',cookie:k.cookie,body:{}})).status,201);
+  // T007: simulation scenes also write answered events (with no skills), so this checks the mission answers only
   assert.ok(skillsOf("verb='answered' AND object_type='mission'").length===m.questions.length&&skillsOf("verb='answered' AND object_type='mission'").every(x=>x.join()==='ai.L06.s1'),'every answer is tagged');
   assert.deepEqual(skillsOf("verb='completed' AND session_id IS NOT NULL")[0],['ai.L06.s1']);
   // hints of age and code challenges

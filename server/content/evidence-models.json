@@ -1,13 +1,14 @@
 {
-  "version": 1,
-  "note": "Evidence-centred design models (blueprint 10.3, simulation engine section 5, P-57). Observables are computed by the server from learning events, never from free text or a language model. Every simulation must have a model; a mission may have one. Weights: low = 0.25 and medium = 0.5 of a strong graded item, until calibrated.",
+  "version": 2,
+  "note": "Evidence-centred design models (blueprint 10.3, simulation engine section 5, P-57). Observables are computed by the server from learning events, never from free text or a language model. Every simulation must have a model; a mission may have one. Weights: low = 0.25 and medium = 0.5 of a strong graded item, until calibrated. A simulation with a model is assessed only through its observables (its completed event is not also graded evidence), so nothing is counted twice. Each observable updates the skill its scene shows, which may differ from the coarse T003 content map.",
   "simulations": {
     "paper-waste": {
-      "competency_model": ["ct.L12.s3", "ent.L08.s2"],
+      "competency_model": ["ct.L12.s1", "ct.L11.s3", "ct.L12.s3"],
       "evidence_model": [
-        {"observable": "measured_before_acting", "rule": {"type": "scene_right", "scene": 0}, "skill": "ent.L08.s2", "direction": "+", "weight": "medium"},
-        {"observable": "acted_before_measuring", "rule": {"type": "scene_wrong", "scene": 0}, "skill": "ent.L08.s2", "direction": "-", "weight": "low"},
-        {"observable": "chose_a_small_reversible_test", "rule": {"type": "scene_right", "scene": 1}, "skill": "ct.L12.s3", "direction": "+", "weight": "medium"},
+        {"observable": "measured_before_acting", "rule": {"type": "scene_right", "scene": 0}, "skill": "ct.L12.s1", "direction": "+", "weight": "medium"},
+        {"observable": "acted_before_measuring", "rule": {"type": "scene_wrong", "scene": 0}, "skill": "ct.L12.s1", "direction": "-", "weight": "low"},
+        {"observable": "chose_a_small_reversible_test", "rule": {"type": "scene_right", "scene": 1}, "skill": "ct.L11.s3", "direction": "+", "weight": "medium"},
+        {"observable": "chose_a_drastic_change", "rule": {"type": "scene_wrong", "scene": 1}, "skill": "ct.L11.s3", "direction": "-", "weight": "low"},
         {"observable": "compared_before_and_after", "rule": {"type": "scene_right", "scene": 2}, "skill": "ct.L12.s3", "direction": "+", "weight": "medium"},
         {"observable": "claimed_success_without_numbers", "rule": {"type": "scene_wrong", "scene": 2}, "skill": "ct.L12.s3", "direction": "-", "weight": "low"}
       ]
@@ -16,19 +17,22 @@
       "competency_model": ["ai.L10.s3", "ai.L06.s2"],
       "evidence_model": [
         {"observable": "noticed_biased_recommendations", "rule": {"type": "scene_right", "scene": 0}, "skill": "ai.L10.s3", "direction": "+", "weight": "medium"},
+        {"observable": "trusted_the_system_blindly", "rule": {"type": "scene_wrong", "scene": 0}, "skill": "ai.L10.s3", "direction": "-", "weight": "low"},
         {"observable": "declined_unneeded_personal_data", "rule": {"type": "scene_right", "scene": 1}, "skill": "ai.L06.s2", "direction": "+", "weight": "medium"},
         {"observable": "shared_addresses", "rule": {"type": "scene_wrong", "scene": 1}, "skill": "ai.L06.s2", "direction": "-", "weight": "low"},
-        {"observable": "asked_for_a_fairness_review", "rule": {"type": "scene_right", "scene": 2}, "skill": "ai.L10.s3", "direction": "+", "weight": "medium"}
+        {"observable": "asked_for_a_fairness_review", "rule": {"type": "scene_right", "scene": 2}, "skill": "ai.L10.s3", "direction": "+", "weight": "medium"},
+        {"observable": "left_the_bias_unreviewed", "rule": {"type": "scene_wrong", "scene": 2}, "skill": "ai.L10.s3", "direction": "-", "weight": "low"}
       ]
     },
     "garden-sensor": {
-      "competency_model": ["code.L04.s2", "ct.L12.s2"],
+      "competency_model": ["ct.L04.s3", "code.L12.s3", "code.L04.s2"],
       "evidence_model": [
-        {"observable": "checked_against_a_manual_measurement", "rule": {"type": "scene_right", "scene": 0}, "skill": "ct.L12.s2", "direction": "+", "weight": "medium"},
-        {"observable": "tested_under_different_conditions", "rule": {"type": "scene_right", "scene": 1}, "skill": "ct.L12.s2", "direction": "+", "weight": "medium"},
-        {"observable": "declared_ready_without_testing", "rule": {"type": "scene_wrong", "scene": 1}, "skill": "ct.L12.s2", "direction": "-", "weight": "low"},
+        {"observable": "checked_against_a_manual_measurement", "rule": {"type": "scene_right", "scene": 0}, "skill": "ct.L04.s3", "direction": "+", "weight": "medium"},
+        {"observable": "trusted_the_sensor_unchecked", "rule": {"type": "scene_wrong", "scene": 0}, "skill": "ct.L04.s3", "direction": "-", "weight": "low"},
+        {"observable": "tested_under_different_conditions", "rule": {"type": "scene_right", "scene": 1}, "skill": "code.L12.s3", "direction": "+", "weight": "medium"},
+        {"observable": "declared_ready_without_testing", "rule": {"type": "scene_wrong", "scene": 1}, "skill": "code.L12.s3", "direction": "-", "weight": "low"},
         {"observable": "added_a_rain_condition", "rule": {"type": "scene_right", "scene": 2}, "skill": "code.L04.s2", "direction": "+", "weight": "medium"},
-        {"observable": "improved_on_a_later_attempt", "rule": {"type": "improved_on_retry"}, "skill": "code.L04.s2", "direction": "+", "weight": "low"}
+        {"observable": "left_the_rule_unchanged", "rule": {"type": "scene_wrong", "scene": 2}, "skill": "code.L04.s2", "direction": "-", "weight": "low"}
       ]
     }
   },

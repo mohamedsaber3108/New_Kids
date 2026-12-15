@@ -324,7 +324,7 @@ export const migrations = [
         at TEXT NOT NULL,
         PRIMARY KEY(learner_id, attempt_ref)
       );
-      CREATE INDEX IF NOT EXISTS idx_ev_attempts_item ON evidence_attempts(learner_id, item_id, attempt_no);
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_ev_attempts_item ON evidence_attempts(learner_id, item_id, attempt_no);
       CREATE TABLE IF NOT EXISTS evidence_observations(
         learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
         attempt_ref TEXT NOT NULL,
@@ -333,6 +333,7 @@ export const migrations = [
         skill_id TEXT NOT NULL,
         direction TEXT NOT NULL CHECK(direction IN ('+','-')),
         weight REAL NOT NULL CHECK(weight > 0 AND weight < 1),
+        p_guess REAL NOT NULL CHECK(p_guess > 0 AND p_guess < 1),
         attempt_no INTEGER NOT NULL,
         at TEXT NOT NULL,
         UNIQUE(learner_id, attempt_ref, observable)
