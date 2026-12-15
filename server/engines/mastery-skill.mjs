@@ -67,11 +67,13 @@ export function evidenceKind(evt) {
   if (evt.objectType === 'project' || evt.objectType === 'project_update') return 'make';
   if (evt.objectType === 'project_note') return 'reflect';
   if (evt.objectType === 'activity') {
-    const src = String(evt.source || '');
+    // the server writes the source as 'activity_' + the activity kind in lower case (server/app.mjs)
+    const src = String(evt.source || '').replace(/^activity_/, '');
     if (/^(code|coding)(_|$)/.test(src)) return 'code';
     if (/^(story|narrative)(_|$)/.test(src)) return 'story';
     if (/^(sim|simulation)(_|$)/.test(src)) return 'simulation';
     if (/^(english|speak|voice)(_|$)/.test(src)) return 'language';
+    if (/^(ai_truth|ai_topic|thinking_case)$/.test(src)) return 'reasoning';
     return 'activity';
   }
   return 'other';

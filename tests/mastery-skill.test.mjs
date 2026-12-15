@@ -97,6 +97,10 @@ test('only scored answers and completions with skills are evidence; hints, start
   assert.ok(isEvidence({verb: 'completed', objectType: 'mission', success: 1, skillIds: ['a']}), 'a direct attempt (no session) counts once');
   assert.equal(evidenceKind({objectType: 'activity', source: 'simple_quiz'}), 'activity', 'anchored: "simple" is not a simulation');
   assert.equal(evidenceKind({objectType: 'activity', source: 'code_challenge'}), 'code');
+  // the real sources the server writes ('activity_' + kind)
+  for (const [kind, want] of [['CODE_CHALLENGE', 'code'], ['CODE_LAB', 'code'], ['SIMULATION_CASE', 'simulation'], ['SIMULATION', 'simulation'], ['STORY_PATH', 'story'], ['STORY', 'story'], ['ENGLISH_SKILL', 'language'], ['AI_TOPIC', 'reasoning'], ['AI_TRUTH', 'reasoning'], ['THINKING_CASE', 'reasoning'], ['AGE_CHALLENGE', 'activity']]) {
+    assert.equal(evidenceKind({objectType: 'activity', source: 'activity_' + kind.toLowerCase()}), want, kind);
+  }
   for (const e of [{verb: 'hinted', objectType: 'hint', skillIds: ['a']}, {verb: 'answered', objectType: 'mission', success: null, skillIds: ['a']}, {verb: 'completed', objectType: 'placement', success: 1, skillIds: ['a']}, {verb: 'answered', objectType: 'mission', success: 1, skillIds: []}]) assert.ok(!isEvidence(e), JSON.stringify(e));
 });
 
