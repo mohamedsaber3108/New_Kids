@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import {createApp} from '../server/app.mjs';
 import {openDatabase} from '../server/db.mjs';
 import {migrations, rollbackMigration} from '../server/migrate.mjs';
-import {update, evidenceWeight, stateOf, applyEvent, emptyRecord, confidenceBand, toContract, worldFromSkills, isEvidence, DEFAULT_PARAMS} from '../server/engines/mastery-skill.mjs';
+import {update, evidenceWeight, stateOf, applyEvent, emptyRecord, confidenceBand, toContract, worldFromSkills, isEvidence, evidenceKind, DEFAULT_PARAMS, WORKED_EXAMPLE_HINTS} from '../server/engines/mastery-skill.mjs';
 import {recordEvent} from '../server/engines/events.mjs';
-import {masteryRecords, learnerView, guardianView} from '../server/engines/mastery-store.mjs';
+import {masteryRecords, learnerView, guardianView, masteryEngine, rebuildMastery} from '../server/engines/mastery-store.mjs';
 import {masteryStatus} from '../src/engine.js';
 import {missions} from '../src/data.js';
 import {skillsForKey} from '../server/content/skills.seed.mjs';
@@ -34,6 +34,10 @@ test('BKT property: a correct answer never lowers p, and more correct answers gi
   for (let i = 0; i < 20; i++) { const next = update(p, true); assert.ok(next >= p); p = next; }
   assert.ok(p > 0.95, 'twenty correct answers reach the mastery threshold');
   assert.ok(update(0.5, false) < update(0.5, true), 'a wrong answer gives less than a right one');
+  for (const pGuess of [0.1, 0.2, 0.3]) for (const pSlip of [0.05, 0.1, 0.2]) for (let i = 0; i < 200; i++) {
+    const q = i / 200;
+    assert.ok(update(q, true, {pGuess, pSlip}) >= q - 1e-12, `pGuess=${pGuess} pSlip=${pSlip} p=${q}`);
+  }
 });
 
 test('evidence weight: 1 with no hint, 0.5 after a hint, 0.25 after a worked example; a hinted answer moves p less', () => {
@@ -42,22 +46,28 @@ test('evidence weight: 1 with no hint, 0.5 after a hint, 0.25 after a worked exa
   assert.equal(evidenceWeight({hintsUsed: 1, workedExample: true}), 0.25);
   const p = 0.3;
   assert.ok(update(p, true, {}, 1) > update(p, true, {}, 0.5) && update(p, true, {}, 0.5) > update(p, true, {}, 0.25));
+  // a miss after help counts in full (applyEvent weights a wrong answer 1), so help never hides a wrong answer
+  const miss = h => applyEvent({...emptyRecord(), pKnown: 0.9, evidenceCount: 3, evidenceWeight: 3}, {verb: 'answered', objectType: 'mission', success: 0, hintsUsed: h, independent: 0, at: '2026-01-01T00:00:00Z', skillIds: ['s']}).pKnown;
+  assert.equal(miss(0), miss(3));
+  assert.equal(WORKED_EXAMPLE_HINTS, 3, 'the worked-example threshold is pinned');
 });
 
 test('state rules: one test per row of the blueprint 10.3 table', () => {
-  const base = {pKnown: 0.5, evidenceCount: 5, independentDays: [], kinds: ['choice']};
+  const base = {pKnown: 0.5, evidenceCount: 5, independentDays: [], successKinds: ['choice']};
   assert.equal(stateOf({...base, evidenceCount: 0}), 'NOT_STARTED');
   assert.equal(stateOf({...base, evidenceCount: 1, pKnown: 0.99}), 'LEARNING', 'fewer than two pieces of evidence');
   assert.equal(stateOf({...base, pKnown: 0.59}), 'PRACTISING');
   assert.equal(stateOf({...base, pKnown: 0.6}), 'STRENGTHENING');
   assert.equal(stateOf({...base, pKnown: 0.9}), 'STRENGTHENING', 'p >= 0.85 but no independent success');
   assert.equal(stateOf({...base, pKnown: 0.85, independentDays: ['2026-01-01']}), 'NEARLY_MASTERED');
-  assert.equal(stateOf({...base, pKnown: 0.97, independentDays: ['2026-01-01', '2026-01-01'], kinds: ['choice', 'make']}), 'NEARLY_MASTERED', 'two successes on the SAME day are not enough');
-  assert.equal(stateOf({...base, pKnown: 0.97, independentDays: ['2026-01-01', '2026-01-02'], kinds: ['choice']}), 'NEARLY_MASTERED', 'one evidence kind is not enough');
-  assert.equal(stateOf({...base, pKnown: 0.94, independentDays: ['2026-01-01', '2026-01-02'], kinds: ['choice', 'make']}), 'NEARLY_MASTERED', 'p must reach 0.95');
-  assert.equal(stateOf({...base, pKnown: 0.95, independentDays: ['2026-01-01', '2026-01-02'], kinds: ['choice', 'make']}), 'MASTERED');
+  assert.equal(stateOf({...base, pKnown: 0.97, independentDays: ['2026-01-01', '2026-01-01'], successKinds: ['choice', 'make']}), 'NEARLY_MASTERED', 'two successes on the SAME day are not enough');
+  assert.equal(stateOf({...base, pKnown: 0.97, independentDays: ['2026-01-01', '2026-01-02'], successKinds: ['choice']}), 'NEARLY_MASTERED', 'one evidence kind is not enough');
+  assert.equal(stateOf({...base, pKnown: 0.94, independentDays: ['2026-01-01', '2026-01-02'], successKinds: ['choice', 'make']}), 'NEARLY_MASTERED', 'p must reach 0.95');
+  assert.equal(stateOf({...base, pKnown: 0.95, independentDays: ['2026-01-01', '2026-01-02'], successKinds: ['choice', 'make']}), 'MASTERED');
   assert.equal(stateOf({...base, pKnown: 0.95, everMastered: true, reviewDue: true}), 'NEEDS_REVIEW');
   assert.notEqual(stateOf({...base, pKnown: 0.95, everMastered: false, reviewDue: true}), 'NEEDS_REVIEW', 'a due review alone, without earlier mastery, is not NEEDS_REVIEW');
+  assert.equal(stateOf({...base, evidenceCount: 3, evidenceWeight: 1.5, pKnown: 0.7}), 'LEARNING', 'three hinted answers are 1.5 pieces of evidence');
+  assert.equal(stateOf({...base, pKnown: 0.97, independentDays: ['2026-01-01', '2026-01-02'], successKinds: ['choice', 'activity']}), 'NEARLY_MASTERED', 'a generic activity is not a second kind');
 });
 
 test('applyEvent: deterministic, does not change its input, and needs two days and two kinds to master', () => {
@@ -69,6 +79,8 @@ test('applyEvent: deterministic, does not change its input, and needs two days a
   assert.equal(r.state, 'NEARLY_MASTERED', 'many right answers on one day, one kind');
   r = applyEvent(r, evt('2026-03-02T10:00:00Z'));
   assert.equal(r.state, 'NEARLY_MASTERED', 'two days but one kind');
+  const failedMake = applyEvent(r, evt('2026-03-02T11:00:00Z', 'activity', {source: 'code_challenge', success: 0, independent: 0}));
+  assert.equal(failedMake.state, 'NEARLY_MASTERED', 'a failed second kind does not count');
   r = applyEvent(r, evt('2026-03-02T11:00:00Z', 'activity', {source: 'code_challenge'}));
   assert.equal(r.state, 'MASTERED');
   const again = [...Array(15)].map((_, i) => evt('2026-03-01T10:00:0' + (i % 10) + 'Z')).concat([evt('2026-03-02T10:00:00Z'), evt('2026-03-02T11:00:00Z', 'activity', {source: 'code_challenge'})]).reduce(applyEvent, emptyRecord());
@@ -81,13 +93,18 @@ test('applyEvent: deterministic, does not change its input, and needs two days a
 
 test('only scored answers and completions with skills are evidence; hints, starts and placement are not', () => {
   assert.ok(isEvidence({verb: 'answered', objectType: 'mission', success: 1, skillIds: ['a']}));
+  assert.ok(!isEvidence({verb: 'completed', objectType: 'mission', success: 1, skillIds: ['a'], sessionId: 's1'}), 'a session mission counts through its answers only');
+  assert.ok(isEvidence({verb: 'completed', objectType: 'mission', success: 1, skillIds: ['a']}), 'a direct attempt (no session) counts once');
+  assert.equal(evidenceKind({objectType: 'activity', source: 'simple_quiz'}), 'activity', 'anchored: "simple" is not a simulation');
+  assert.equal(evidenceKind({objectType: 'activity', source: 'code_challenge'}), 'code');
   for (const e of [{verb: 'hinted', objectType: 'hint', skillIds: ['a']}, {verb: 'answered', objectType: 'mission', success: null, skillIds: ['a']}, {verb: 'completed', objectType: 'placement', success: 1, skillIds: ['a']}, {verb: 'answered', objectType: 'mission', success: 1, skillIds: []}]) assert.ok(!isEvidence(e), JSON.stringify(e));
 });
 
 test('payloads: a learner sees a word, a guardian a word and a band, never a number; the contract shape is server side', () => {
   const r = {...emptyRecord(), pKnown: 0.9, evidenceCount: 4, state: 'STRENGTHENING'};
   assert.deepEqual(learnerView(r), {state: 'STRENGTHENING'});
-  assert.deepEqual(guardianView(r), {state: 'STRENGTHENING', confidence: 'high'});
+  assert.deepEqual(guardianView(r), {state: 'STRENGTHENING', confidence: 'medium'}, 'high p without an independent success is not "high"');
+  assert.deepEqual(guardianView({...r, state: 'NEARLY_MASTERED'}), {state: 'NEARLY_MASTERED', confidence: 'high'});
   assert.equal(confidenceBand({...r, pKnown: 0.59}), 'low');
   assert.equal(confidenceBand({...r, pKnown: 0.6}), 'medium');
   assert.equal(confidenceBand({...emptyRecord()}), null);
@@ -120,6 +137,12 @@ test('store: the event and its mastery change are one transaction; a duplicate c
     // a hint event writes no mastery
     recordEvent(db, {learnerId: 'l1', verb: 'hinted', objectType: 'hint', objectId: 'h1', skillIds: ['ai.L01.s1'], hintsUsed: 1, dedupeKey: 'k3'}, opts);
     assert.equal(masteryRecords(db, 'l1')['ai.L01.s1'], undefined);
+    // the contract object and the replay give the same record as the live writes
+    const engine = masteryEngine(db);
+    assert.deepEqual(Object.keys(engine.get('l1', 'code.L01.s1')).sort(), ['evidence_count', 'independent_days', 'mastered', 'p_known', 'skill_id']);
+    const live = JSON.stringify(masteryRecords(db, 'l1'));
+    rebuildMastery(db, 'l1');
+    assert.equal(JSON.stringify(masteryRecords(db, 'l1')), live, 'replaying the events rebuilds the same rows');
     // deleting the child removes its mastery
     db.prepare("DELETE FROM learners WHERE id='l1'").run();
     assert.equal(db.prepare('SELECT COUNT(*) n FROM skill_mastery').get().n, 0);
@@ -163,6 +186,21 @@ test('world comparison: worldFromSkills next to engine.js masteryStatus on fixtu
   assert.equal(skills1, 'LEARNING', 'missions alone are one evidence kind, so no skill is MASTERED');
   for (const id of skillIds) records[id] = applyEvent(records[id], {verb: 'completed', objectType: 'activity', source: 'code_challenge', success: 1, hintsUsed: 0, independent: 1, at: day(6), skillIds: [id]});
   assert.equal(worldFromSkills(records, skillIds), 'MASTERED', 'with a second evidence kind the two agree');
+  // Fixture 3: half of the skills mastered -> the skill view says LEARNING (the world rule would too: not every mission done)
+  const half = Object.fromEntries(skillIds.map((id, i) => [id, i % 2 ? records[id] : {...records[id], state: 'STRENGTHENING'}]));
+  assert.equal(worldFromSkills(half, skillIds), 'LEARNING');
+  // Fixture 4: a mastered skill that needs review -> REVIEW_NEEDED, the same word masteryStatus uses
+  assert.equal(worldFromSkills({...records, [skillIds[0]]: {...records[skillIds[0]], state: 'NEEDS_REVIEW'}}, skillIds), 'REVIEW_NEEDED');
+  // Fixture 5: a world whose content touches no skill
+  assert.equal(worldFromSkills(records, []), 'LEARNING');
+  // a second world gives the same agreement once both kinds exist
+  const w2 = 'english', ms2 = missions.filter(m => m.world === w2), ids2 = [...new Set(ms2.flatMap(m => skillsForKey('mission:' + m.id)))];
+  let rec2 = {};
+  for (const m of ms2) for (const d of [1, 5]) for (const id of skillsForKey('mission:' + m.id)) rec2[id] = applyEvent(rec2[id] || emptyRecord(), {verb: 'completed', objectType: 'mission', success: 1, hintsUsed: 0, independent: 1, at: day(d), skillIds: [id]});
+  for (const id of ids2) for (let i = 0; i < 3; i++) rec2[id] = applyEvent(rec2[id], {verb: 'completed', objectType: 'activity', source: 'english_skill', success: 1, hintsUsed: 0, independent: 1, at: day(6), skillIds: [id]});
+  const a2 = ms2.flatMap(m => [{missionId: m.id, score: 3, total: 3, at: day(1)}, {missionId: m.id, score: 3, total: 3, at: day(5)}]);
+  assert.equal(masteryStatus({attempts: a2, projects: [{world: w2}]}, w2, new Date(day(6))), 'MASTERED');
+  assert.equal(worldFromSkills(rec2, ids2), 'MASTERED');
 });
 
 test('http: learners get the mastery word and no p value; guardians get a confidence band; an admin gets neither', async () => {
@@ -198,4 +236,18 @@ test('http: learners get the mastery word and no p value; guardians get a confid
     assert.ok(adminView.skills.every(x => !('mastery' in x) && !('confidence' in x)), 'an admin sees the graph only');
     assert.equal(app.db.prepare('SELECT COUNT(*) n FROM skill_mastery WHERE learner_id=?').get(id).n >= 3, true);
   } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); }
+});
+
+test('migration 12 backfills mastery for children who already have events', () => {
+  const db = freshDb();
+  try {
+    let n = 0;
+    const opts = {id: () => 'b' + (++n), now: () => '2026-05-01T10:00:00.000Z'};
+    for (let i = 0; i < 3; i++) recordEvent(db, {learnerId: 'l1', verb: 'answered', objectType: 'mission', objectId: 'm1', skillIds: ['ai.L01.s1'], success: 1, dedupeKey: 'bf' + i}, opts);
+    const before = JSON.stringify(masteryRecords(db, 'l1'));
+    rollbackMigration(db, 12);
+    migrations.find(m => m.version === 12).up(db);
+    assert.equal(JSON.stringify(masteryRecords(db, 'l1')), before, 'the replay gives the rows the live writes gave');
+    assert.equal(masteryRecords(db, 'l1')['ai.L01.s1'].evidenceCount, 3);
+  } finally { db.close(); }
 });

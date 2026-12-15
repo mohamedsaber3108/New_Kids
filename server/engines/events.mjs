@@ -94,8 +94,7 @@ export function recordEvent(db, evt, { id = () => crypto.randomUUID(), now = () 
     applyMasteryForEvent(db, row, at);
     db.exec('RELEASE ' + sp);
   } catch (err) {
-    db.exec('ROLLBACK TO ' + sp);
-    db.exec('RELEASE ' + sp);
+    try { db.exec('ROLLBACK TO ' + sp); db.exec('RELEASE ' + sp); } catch { /* keep the original error below */ }
     const raced = /UNIQUE constraint failed/.test(String(err?.message)) ? find() : null;
     if (raced) return { id: raced.id, duplicate: true };
     throw err;

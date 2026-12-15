@@ -17,8 +17,9 @@ const clamp01 = x => (x < 0 ? 0 : x > 1 ? 1 : x);
 
 /**
  * One BKT step. pKnown is the current probability that the skill is known; correct is the observation.
- * The evidence weight moves the estimate only part of the way to the full Bayesian posterior, and scales the
- * learning transition in the same way, so a hinted answer counts half and a worked example a quarter.
+ * The evidence weight moves the estimate only part of the way to the full Bayesian posterior (a hinted answer
+ * counts half, a worked example a quarter). The learning transition is not weighted: a hint is instruction and
+ * does not make learning slower. Callers weight wrong answers 1 (see applyEvent), so a miss after help still counts.
  */
 export function update(pKnown, correct, params = {}, weight = 1) {
   const {pLearn, pSlip, pGuess} = {...DEFAULT_PARAMS, pGuess: DEFAULT_PARAMS.pGuessChoice, ...params};
@@ -28,7 +29,7 @@ export function update(pKnown, correct, params = {}, weight = 1) {
     ? (p * (1 - pSlip)) / (p * (1 - pSlip) + (1 - p) * pGuess)
     : (p * pSlip) / (p * pSlip + (1 - p) * (1 - pGuess));
   const observed = p + w * (posterior - p);
-  return clamp01(observed + (1 - observed) * pLearn * w);
+  return clamp01(observed + (1 - observed) * pLearn);
 }
 
 /** State words the child may see (blueprint 10.3 table). */
@@ -43,17 +44,22 @@ export const STATES = Object.freeze(['NOT_STARTED', 'LEARNING', 'PRACTISING', 'S
  *   MASTERED        p >= 0.95 and independent successes on two different UTC days and at least two evidence kinds
  *   NEEDS_REVIEW    mastered before and a review is due (the review scheduler of T008 sets reviewDue)
  */
-export function stateOf({pKnown, evidenceCount, independentDays = [], kinds = [], everMastered = false, reviewDue = false}) {
+export function stateOf({pKnown, evidenceCount, evidenceWeight, independentDays = [], successKinds = [], everMastered = false, reviewDue = false}) {
   if (!evidenceCount) return 'NOT_STARTED';
   if (everMastered && reviewDue) return 'NEEDS_REVIEW';
-  if (evidenceCount < 2) return 'LEARNING';
+  // "fewer than two pieces of evidence", counted with the evidence weights (a hinted answer is half a piece)
+  if ((evidenceWeight ?? evidenceCount) < 2) return 'LEARNING';
   const days = new Set(independentDays).size;
-  const kindCount = new Set(kinds).size;
+  // the two kinds must be independent successes of specific kinds (for example a choice and a made thing)
+  const kindCount = new Set(successKinds.filter(k => !GENERIC_KINDS.has(k))).size;
   if (pKnown >= 0.95 && days >= 2 && kindCount >= 2) return 'MASTERED';
   if (pKnown >= 0.85 && days >= 1) return 'NEARLY_MASTERED';
   if (pKnown >= 0.6) return 'STRENGTHENING';
   return 'PRACTISING';
 }
+
+/** Kinds too general to count as a second kind of evidence on their own. */
+export const GENERIC_KINDS = new Set(['activity', 'other']);
 
 /** The kind of evidence an event is (for the "two kinds" rule): a choice, a made thing, a code run, a reflection. */
 export function evidenceKind(evt) {
@@ -62,10 +68,10 @@ export function evidenceKind(evt) {
   if (evt.objectType === 'project_note') return 'reflect';
   if (evt.objectType === 'activity') {
     const src = String(evt.source || '');
-    if (/code|coding/.test(src)) return 'code';
-    if (/story|narrative/.test(src)) return 'story';
-    if (/sim/.test(src)) return 'simulation';
-    if (/english|speak|voice/.test(src)) return 'language';
+    if (/^(code|coding)(_|$)/.test(src)) return 'code';
+    if (/^(story|narrative)(_|$)/.test(src)) return 'story';
+    if (/^(sim|simulation)(_|$)/.test(src)) return 'simulation';
+    if (/^(english|speak|voice)(_|$)/.test(src)) return 'language';
     return 'activity';
   }
   return 'other';
@@ -73,12 +79,18 @@ export function evidenceKind(evt) {
 
 /** True when an event is scored evidence for mastery: an answer or a completed scored item with skills. */
 export function isEvidence(evt) {
-  return (evt.verb === 'answered' || evt.verb === 'completed') && (evt.success === 0 || evt.success === 1)
-    && Array.isArray(evt.skillIds) && evt.skillIds.length > 0 && evt.objectType !== 'placement';
+  if (!((evt.verb === 'answered' || evt.verb === 'completed') && (evt.success === 0 || evt.success === 1))) return false;
+  if (!Array.isArray(evt.skillIds) || !evt.skillIds.length || evt.objectType === 'placement') return false;
+  // A mission played in a session already sent one answered event per question: its completed event would count twice.
+  if (evt.verb === 'completed' && evt.objectType === 'mission' && evt.sessionId) return false;
+  return true;
 }
 
+/** Hints on one item from which the help counts as a worked example (hint_3 of feedback_states.json is a worked step). */
+export const WORKED_EXAMPLE_HINTS = 3;
+
 /** A fresh record for a skill the child has not worked on yet. */
-export const emptyRecord = () => ({pKnown: DEFAULT_PARAMS.pInit, evidenceCount: 0, evidenceWeight: 0, independentDays: [], kinds: [], everMastered: false, lastAt: null});
+export const emptyRecord = () => ({pKnown: DEFAULT_PARAMS.pInit, evidenceCount: 0, evidenceWeight: 0, independentDays: [], kinds: [], successKinds: [], everMastered: false, lastAt: null});
 
 /**
  * Apply one event to one skill record. Returns a new record (the input is not changed) with its state.
@@ -86,9 +98,10 @@ export const emptyRecord = () => ({pKnown: DEFAULT_PARAMS.pInit, evidenceCount: 
  * (feedback_states.json hint_3), and events store only the hint count.
  */
 export function applyEvent(record, evt) {
-  const r = {...emptyRecord(), ...record, independentDays: [...(record?.independentDays || [])], kinds: [...(record?.kinds || [])]};
+  const r = {...emptyRecord(), ...record, independentDays: [...(record?.independentDays || [])], kinds: [...(record?.kinds || [])], successKinds: [...(record?.successKinds || [])]};
   const hints = evt.hintsUsed || 0;
-  const weight = evidenceWeight({hintsUsed: hints, workedExample: hints >= 3});
+  // help lowers the weight of a success; a miss counts in full, help or not
+  const weight = evt.success === 1 ? evidenceWeight({hintsUsed: hints, workedExample: hints >= WORKED_EXAMPLE_HINTS}) : 1;
   const pGuess = evt.objectType === 'mission' ? DEFAULT_PARAMS.pGuessChoice : DEFAULT_PARAMS.pGuessOpen;
   r.pKnown = update(r.pKnown, evt.success === 1, {pGuess}, weight);
   r.evidenceCount += 1;
@@ -98,6 +111,7 @@ export function applyEvent(record, evt) {
   if (evt.success === 1 && evt.independent === 1 && hints === 0) {
     const day = String(evt.at).slice(0, 10);
     if (!r.independentDays.includes(day)) r.independentDays.push(day);
+    if (!r.successKinds.includes(kind)) r.successKinds.push(kind);
   }
   r.lastAt = evt.at;
   r.state = stateOf(r);
@@ -108,7 +122,10 @@ export function applyEvent(record, evt) {
 /** Guardians see a band, never the number: low below 0.6, medium below 0.85, high from 0.85. Null with no evidence. */
 export function confidenceBand(record) {
   if (!record || !record.evidenceCount) return null;
-  return record.pKnown >= 0.85 ? 'high' : record.pKnown >= 0.6 ? 'medium' : 'low';
+  const state = record.state || stateOf(record);
+  // "high" only once the child has also succeeded alone; otherwise a guardian could read "high" next to "getting stronger"
+  if (record.pKnown >= 0.85 && ['NEARLY_MASTERED', 'MASTERED', 'NEEDS_REVIEW'].includes(state)) return 'high';
+  return record.pKnown >= 0.6 ? 'medium' : 'low';
 }
 
 /** The binding contract shape (kit/14_CONTRACTS/contracts.d.ts Mastery). For server use only, never sent to a child. */
