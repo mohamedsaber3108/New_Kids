@@ -2,17 +2,18 @@
 
 **What got done overnight**
 - T005 (UI quality gate and first page fixes): ticked as PARTIAL. Merged: UI-00 tools (#57), UI-01 landing page (#58), UI-03 header and footer (#59), UI-04 contrast and UI-05 type, targets and digits (#60), UI-02 partial (#61). All 23 public pages pass the UI gate at 320, 375 and 1280 px in Arabic and English (184 checks, 0 failures).
-- T006 (skill mastery): built, reviewed twice by three reviewers, evidence written. Its PR opens after #61 merges (it is built on it). Adds migration 12.
+- T006 skill mastery (#62), T007 evidence-based assessment (#63), T008 spaced review with FSRS (#64): merged. Migrations 12, 13, 14.
+- T009 next best action: PR #65 open, CI running. T010 activity registry and anti-gaming: built and reviewed, its PR opens after #65 merges (migration 15). T011 Elo and item analysis: built, reviewed twice by three reviewers (all PASS), evidence written; its PR opens after T010 merges (migration 16).
 - Live on the server: still release 726c5d2 (T001 to T004). Nothing new was deployed; the agent does not deploy.
 
 **What is blocked and why**
 - UI-02 colours and fonts: needs your D-UI-1 choice (see the table below). Everything else continues.
-- 70 kit tasks (T007 to T076) are not started. Each needs about 1.5 hours (build, three reviews, 40 minutes of CI). This is the honest pace.
+- 65 kit tasks (T012 to T076) are not started. Each needs about 1.5 hours (build, three reviews, 40 minutes of CI). This is the honest pace.
 
 **What you need to do**
 1. Answer D-UI-1, D36, D42 (table below).
 2. Add the UI gate CI job (`docs/execution/ci-ui-gate.yml.txt`).
-3. Deploy when you want (commands below): it ships the new landing page, header, footer, contrast and, after T006 merges, migration 12.
+3. Deploy when you want (commands below): it ships the new landing page, header, footer, contrast and migrations 12 to 14 (16 once T009 to T011 merge).
 
 ## Needs from me
 | What | Where it is used | What to provide |
@@ -34,6 +35,11 @@
 - The floating chat pill is removed from public pages only. The header call to action reads "ابدأ كولي أمر" and links to `/signup`.
 - The logo word "Kids" uses a mix of two kit tokens to reach 4.5:1 (the kit has no gold token).
 - T006: a hint lowers how much a right answer counts, never the learning step; a miss counts in full; "mastered" needs two kinds of independent success; a parent sees "high" only after an independent success; migration 12 rebuilds mastery from past events.
+- T007: a simulation with an evidence model is assessed only by its observables; guess chance 0.5 per observation.
+- T008: ts-fsrs 5.4.2 (6.x needs Node 24, the host has Node 22); a review moves the schedule only when due, under the daily cap, not within 12 h.
+- T009: one main action and up to two other choices; remediation goes to the deepest gap; labels invite ("جرّب").
+- T010: XP drops only for repeats of an item already done fully right that day; coin cap per day A 6, B 8, C 10, D 12; flag codes never reach the child.
+- T011: item flags use the rubric table (02_quality_rubric.md) that P-41 names, not MDR-36 (MDR-36 still names E23 with looser numbers; kit owner may align it). No flag under 20 learners. Gamed answers move no rating; an item rating moves on a learner's first answer only. "This is wrong" reports per item are not measurable yet (reports have no item id); a later task adds it (default taken, owner may change).
 
 ## Deploy commands
 Run on the production server (EC2 Instance Connect), in order. They take the newest `main`, so they include every merged task. Nothing here turns a feature flag on.
