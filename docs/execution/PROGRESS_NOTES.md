@@ -81,3 +81,10 @@ cd /opt/usam-new && sudo docker compose exec -T usam-kids-api node server/verify
 
 Nothing to set by hand for these tasks: no new secret, port, domain or security group. Migrations run by themselves at start-up (migration 12 arrives with T006).
 
+
+## 2026-12-16: T015 merged (partial)
+- PR #72 merged to `main` as `db5d381`: versioned CMS (migration 19), version-pinned sessions, rollback, emergency retire, admin page `/admin/content`. Tracker ticked PARTIAL.
+- Open in T015: schema-aware editor per activity kind, band-specific preview, `pillar` level, four-eyes review (needs more than one staff role), CMS-aware search and analytics, drift banner on the page.
+- Decision taken: mission payloads accept only known fields; other kinds use a deny-list. Free-text `source` and `reviewedBy` stay free text.
+- The live server is still on `726c5d2` (T001-T004). `DEPLOY.md` now targets `main` with migrations 12 to 19. The owner runs it with a snapshot.
+- Next: T016.

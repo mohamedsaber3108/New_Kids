@@ -23,7 +23,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T014 P-34 سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات) (requires P-33) PARTIAL: batch 1 of 4, runtime and key safety; batches 2-4 and kit sample schema gaps open
 
 ## 3-control-base (Admin base: CMS, roles, vault, bindings (moved before the factory))
-- [ ] T015 P-22 CMS بالنسخ والمصدر (requires P-34) PARTIAL: versions, workflow, pinning, rollback and import done; schema-aware editor per activity kind, band-specific preview, pillar level and a separate reviewer role are open
+- [x] T015 P-22 CMS بالنسخ والمصدر (requires P-34) PARTIAL: versions, workflow, pinning, rollback and import done; schema-aware editor per activity kind, band-specific preview, pillar level and a separate reviewer role are open
 - [ ] T016 P-63 مركز التحكم الإداري (1): الهيكل، والأدوار، والمصادقة الثنائية، والسجل، وخزنة الأسرار (E35) (requires P-22)
 - [ ] T017 P-67 مركز التحكم (5): غرفة المحركات، والأتمتة، والتنبيهات، والنظرة الحية (E35) (requires P-63)
 

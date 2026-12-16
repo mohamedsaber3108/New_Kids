@@ -1,20 +1,20 @@
 # USAM Kids — deploy runbook
 
-Last verified: 2026-12-15. This file is the handover from the Kiro agent. The agent does not deploy and does not touch AWS.
+Last verified: 2026-12-16. This file is the handover from the Kiro agent. The agent does not deploy and does not touch AWS.
 
 ## What is ready
 
 - Repository: `https://github.com/mohamedsaber3108/New_Kids`.
 - Deploy branch: `main`.
-- Current `main` head: `8f09d9d8e25cb8549948ea3f342391311368149e` (T013, PR #69). It includes T001-T013. T014 is NOT in `main`.
+- Current `main` head at the time of writing: `db5d381c70be0b28c1b5e41eb8df6d88f95234da` (T015, PR #72). It includes T001-T015. The deploy command below always takes `origin/main`, so check the head with `git rev-parse origin/main` on the server.
 - Current live release: `726c5d29ed5bc850fa10cd6a6f4750d8aeb2592b` (T001-T004 only).
-- Migrations on `main`: through 17. T014's migration 18 is not merged, so it is not part of this deploy.
-- T005, T012 and T013 are merged with documented partials (UI-02 colours, P-34 mission-runtime callers, P-34 level-project link). The site still works; the unfinished parts are not visible as completed features.
+- Migrations on `main`: through 19 (18: mission step progress for T014, 19: versioned CMS content for T015). The release script applies 12 to 19.
+- T005, T012, T013, T014 and T015 are merged with documented partials (UI-02 colours, P-34 mission-runtime callers and level-project link, T014 batch 1 of 4 activity types, T015 schema-aware editor, band preview and pillar level). The site still works; the unfinished parts are not visible as completed features.
 
 ## Before you start
 
 1. Take an AWS snapshot of the `New_kids` instance volume from the EC2 console. Wait until it says `Completed`. Note the snapshot id.
-2. Do not deploy T014 yet. Its branch is `kit/t014-p-34`; it has not passed final review and has no merged PR.
+2. Migration 19 adds a table and two columns to `learning_sessions`. The release script tests it on a copy first. To undo it, restore the backup the script takes; rolling migration 19 back loses any CMS content authored after the deploy.
 3. No new secrets, ports, security groups or DNS records are needed. The site keeps ports 80/443. Do not open new inbound ports.
 4. The server does not need the AWS CLI when you take the snapshot by hand. The commands below use `SKIP_SNAPSHOT=I_ACCEPT_NO_SNAPSHOT` only because you took the snapshot manually.
 
@@ -42,7 +42,7 @@ RELEASE_FROM="$LIVE" deploy/release.sh "$TARGET" 2>&1 | tee .deploy/release-real
 '
 ```
 
-There is no separate `npm install` step: the Docker build runs `npm ci` inside the image. The release script applies migrations 12 to 17 on a copy first, then on the live database, and restarts the containers through Docker Compose.
+There is no separate `npm install` step: the Docker build runs `npm ci` inside the image. The release script applies migrations 12 to 19 on a copy first, then on the live database, and restarts the containers through Docker Compose.
 
 ## 3. Verify the site is live
 
