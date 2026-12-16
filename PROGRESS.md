@@ -109,7 +109,7 @@ Nothing to set by hand for these tasks: no new secret, port, domain or security 
 - ✅ T014 P-34: سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات)
 
 ### 3-control-base Admin base: CMS, roles, vault, bindings (moved before the factory)
-- ❌ T015 P-22: CMS بالنسخ والمصدر
+- 🟡 T015 P-22: CMS بالنسخ والمصدر
 - ❌ T016 P-63: مركز التحكم الإداري (1): الهيكل، والأدوار، والمصادقة الثنائية، والسجل، وخزنة الأسرار (E35)
 - ❌ T017 P-67: مركز التحكم (5): غرفة المحركات، والأتمتة، والتنبيهات، والنظرة الحية (E35)
 

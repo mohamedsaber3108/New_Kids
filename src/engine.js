@@ -8,11 +8,16 @@ import {scoreAgeChallenge} from './age-challenges.js';
 import {gradeLevel} from './grades.js';
 
 export const DAY=86_400_000;
-export function scoreMission(missionId,answers){
-  const mission=missions.find(m=>m.id===missionId);
+export function scoreMissionData(mission,answers){
   if(!mission||!Array.isArray(answers)||answers.length!==mission.questions.length||answers.some((a,i)=>!Number.isInteger(a)||a<0||a>=mission.questions[i].optionsEn.length))throw new Error('invalid_attempt');
   const detail=answers.map((choice,i)=>({question:i,choice,correct:choice===mission.questions[i].answer}));
-  return {missionId,score:detail.filter(d=>d.correct).length,total:detail.length,detail,world:mission.world,skill:mission.skillEn};
+  return {missionId:mission.id,score:detail.filter(d=>d.correct).length,total:detail.length,detail,world:mission.world,skill:mission.skillEn};
+}
+
+export function scoreMission(missionId,answers){
+  const mission=missions.find(m=>m.id===missionId);
+  if(!mission)throw new Error('invalid_attempt');
+  return scoreMissionData(mission,answers);
 }
 
 export function reviewIntervalDays(score,total,attemptNumber){

@@ -469,6 +469,57 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS mission_step_progress');
     },
   },
+  {
+    version: 19,
+    name: 'content_items',
+    // T015 (P-22): versioned CMS content and version-pinned learner sessions.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS content_items(
+        id TEXT NOT NULL,
+        version INTEGER NOT NULL CHECK(version >= 1),
+        parent_id TEXT,
+        kind TEXT NOT NULL CHECK(kind IN ('world','skill','mission','activity')),
+        title_ar TEXT NOT NULL,
+        title_en TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('DRAFT','PEDAGOGY_REVIEW','SAFETY_REVIEW','PUBLISHED','RETIRED')),
+        source TEXT NOT NULL DEFAULT '',
+        license TEXT NOT NULL DEFAULT '',
+        attribution TEXT NOT NULL DEFAULT '',
+        ai_generated INTEGER NOT NULL DEFAULT 0 CHECK(ai_generated IN (0,1)),
+        reviewed_by TEXT NOT NULL DEFAULT '',
+        created_by TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY(id, version)
+      );
+      CREATE INDEX IF NOT EXISTS content_items_parent ON content_items(parent_id, kind, status);
+      CREATE INDEX IF NOT EXISTS content_items_kind ON content_items(kind, id, version DESC);
+      CREATE TRIGGER IF NOT EXISTS content_items_frozen_update BEFORE UPDATE ON content_items
+        WHEN OLD.status IN ('PUBLISHED','RETIRED')
+         AND NOT (OLD.status = 'PUBLISHED' AND NEW.status = 'RETIRED' AND NEW.id IS OLD.id AND NEW.version IS OLD.version
+           AND NEW.parent_id IS OLD.parent_id AND NEW.kind IS OLD.kind AND NEW.title_ar IS OLD.title_ar AND NEW.title_en IS OLD.title_en
+           AND NEW.payload_json IS OLD.payload_json AND NEW.source IS OLD.source AND NEW.license IS OLD.license
+           AND NEW.attribution IS OLD.attribution AND NEW.ai_generated IS OLD.ai_generated AND NEW.reviewed_by IS OLD.reviewed_by
+           AND NEW.created_by IS OLD.created_by AND NEW.created_at IS OLD.created_at)
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+      CREATE TRIGGER IF NOT EXISTS content_items_publish_path BEFORE UPDATE ON content_items
+        WHEN NEW.status = 'PUBLISHED' AND OLD.status <> 'SAFETY_REVIEW' AND OLD.status <> 'PUBLISHED'
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+      CREATE TRIGGER IF NOT EXISTS content_items_frozen_delete BEFORE DELETE ON content_items
+        WHEN OLD.status IN ('PUBLISHED','RETIRED')
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`);
+      const cols = db.prepare('PRAGMA table_info(learning_sessions)').all().map(c => c.name);
+      if (!cols.includes('content_version')) db.exec('ALTER TABLE learning_sessions ADD COLUMN content_version INTEGER');
+      if (!cols.includes('content_snapshot')) db.exec('ALTER TABLE learning_sessions ADD COLUMN content_snapshot TEXT');
+    },
+    // Note: down() drops content_items, so any authored CMS content is lost. Take a backup first.
+    down(db) {
+      db.exec('ALTER TABLE learning_sessions DROP COLUMN content_snapshot');
+      db.exec('ALTER TABLE learning_sessions DROP COLUMN content_version');
+      db.exec('DROP TABLE IF EXISTS content_items');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
