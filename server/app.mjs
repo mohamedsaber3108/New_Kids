@@ -59,7 +59,7 @@ function json(res,code,value,headers={}){res.writeHead(code,{'Content-Type':'app
 function fail(res,code,error){json(res,code,{error})}
 function parseCookies(header=''){return Object.fromEntries(header.split(';').map(s=>s.trim().split('=')).filter(a=>a.length===2))}
 function cookie(token,secure){return 'kids_session='+token+'; HttpOnly; Path=/; SameSite=Strict; Max-Age=604800'+(secure?'; Secure':'')}
-async function body(req){if(req._jsonBody!==undefined)return req._jsonBody;if(!(req.headers['content-type']||'').startsWith('application/json'))throw Object.assign(new Error('json_required'),{status:415});let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>16384)throw Object.assign(new Error('body_too_large'),{status:413});chunks.push(chunk)}try{const parsed=JSON.parse(Buffer.concat(chunks).toString('utf8'));req._jsonBody=parsed;return parsed}catch{throw Object.assign(new Error('invalid_json'),{status:400})}}
+async function body(req,limit=16384){if(req._jsonBody!==undefined)return req._jsonBody;if(!(req.headers['content-type']||'').startsWith('application/json'))throw Object.assign(new Error('json_required'),{status:415});let chunks=[],size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)throw Object.assign(new Error('body_too_large'),{status:413});chunks.push(chunk)}try{const parsed=JSON.parse(Buffer.concat(chunks).toString('utf8'));req._jsonBody=parsed;return parsed}catch{throw Object.assign(new Error('invalid_json'),{status:400})}}
 const validNickname=s=>typeof s==='string'&&s.trim().length>=2&&s.trim().length<=28&&!/[<>\r\n]/.test(s);
 const validPassword=s=>typeof s==='string'&&s.length>=12&&s.length<=128;
 // Child-privacy filter for free text (projects, notes, milestones, reflections, goals, chat).
@@ -278,7 +278,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
-        if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,requireRole,audit,now,id,missions}))return;
+        if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
         if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions);return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
@@ -390,8 +390,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const b=await body(req),day=now().slice(0,10);let world,itemId,step=null,sessionId=null,key;
           if(b.source==='MISSION'){
             if(typeof b.sessionId!=='string'||!/^session-[a-f0-9-]+$/.test(b.sessionId)||!Number.isInteger(b.step))return fail(res,400,'invalid_hint');
-            const row=db.prepare('SELECT mission_id,answers_json FROM learning_sessions WHERE id=? AND learner_id=?').get(b.sessionId,s.learner_id);if(!row)return fail(res,404,'session_not_found');
-            const m=missions.find(x=>x.id===row.mission_id),answered=JSON.parse(row.answers_json).length;
+            const row=db.prepare('SELECT mission_id,answers_json,content_snapshot FROM learning_sessions WHERE id=? AND learner_id=?').get(b.sessionId,s.learner_id);if(!row)return fail(res,404,'session_not_found');
+            const m=row.content_snapshot?JSON.parse(row.content_snapshot):runtimeMission(db,row.mission_id,missions)?.mission,answered=JSON.parse(row.answers_json).length;
             // step may equal the current question, or the one just answered (hint request racing the answer save).
             if(!m||b.step<0||b.step>=m.questions.length||b.step>answered||!m.questions[b.step].hintAr)return fail(res,400,'invalid_hint');
             world=m.world;itemId=m.id;step=b.step;sessionId=b.sessionId;key='MISSION:'+sessionId+':'+step;
@@ -445,8 +445,10 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='POST'&&p==='/api/learning-sessions'){
           if(!requireRole(res,s,['LEARNER']))return;
-          const b=await body(req);const resolved=runtimeMission(db,b.missionId,missions);if(!['MISSION','PRACTICE'].includes(b.mode)||!resolved)return fail(res,400,'invalid_session');
+          const b=await body(req);if(!['MISSION','PRACTICE'].includes(b.mode)||typeof b.missionId!=='string')return fail(res,400,'invalid_session');
           let sessionRow=db.prepare("SELECT * FROM learning_sessions WHERE learner_id=? AND mission_id=? AND mode=? AND status='IN_PROGRESS' ORDER BY updated_at DESC LIMIT 1").get(s.learner_id,b.missionId,b.mode);
+          // An in-progress session is resumed even if the mission was retired since (it carries its own snapshot).
+          const resolved=sessionRow?null:runtimeMission(db,b.missionId,missions);if(!sessionRow&&!resolved)return fail(res,400,'invalid_session');
           if(!sessionRow){const sessionId='session-'+id(),at=now();db.prepare('INSERT INTO learning_sessions(id,learner_id,mission_id,mode,status,answers_json,attempt_id,created_at,updated_at,content_version,content_snapshot) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(sessionId,s.learner_id,b.missionId,b.mode,'IN_PROGRESS','[]',null,at,at,resolved.version,JSON.stringify(resolved.mission));emit(s.learner_id,{verb:'started',objectType:'session',objectId:sessionId,sessionId,source:b.mode.toLowerCase(),dedupeKey:'session-start:'+sessionId});sessionRow=db.prepare('SELECT * FROM learning_sessions WHERE id=?').get(sessionId)}
           return json(res,200,{session:{id:sessionRow.id,missionId:sessionRow.mission_id,mode:sessionRow.mode,status:sessionRow.status,answers:JSON.parse(sessionRow.answers_json),attemptId:sessionRow.attempt_id,contentVersion:sessionRow.content_version}});
         }

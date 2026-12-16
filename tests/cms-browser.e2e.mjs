@@ -50,9 +50,13 @@ try {
   const guardianCtx = await browser.newContext({viewport: {width: 390, height: 900}});
   await guardianCtx.addCookies([{name: 'kids_session', value: guardian.split('=')[1], url: base, httpOnly: true, sameSite: 'Lax'}]);
   const gp = await guardianCtx.newPage();
+  const cmsStatuses = [];
+  gp.on('response', r => { if (r.url().includes('/api/admin/content')) cmsStatuses.push(r.status()); });
   await gp.goto(base + '/admin/content', {waitUntil: 'networkidle'});
   await gp.waitForTimeout(800);
   ok('a guardian does not get the CMS', await gp.locator('.admin-cms').count() === 0);
+  ok('a guardian sees a refusal page instead', await gp.locator('.empty, [role=alert], .auth-card, form').count() > 0);
+  ok('a guardian never gets CMS data from the API', !cmsStatuses.includes(200));
   await guardianCtx.close();
 } finally {
   await browser.close();

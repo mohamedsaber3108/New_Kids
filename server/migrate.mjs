@@ -494,9 +494,23 @@ export const migrations = [
         PRIMARY KEY(id, version)
       );
       CREATE INDEX IF NOT EXISTS content_items_parent ON content_items(parent_id, kind, status);
-      ALTER TABLE learning_sessions ADD COLUMN content_version INTEGER;
-      ALTER TABLE learning_sessions ADD COLUMN content_snapshot TEXT;`);
+      CREATE INDEX IF NOT EXISTS content_items_kind ON content_items(kind, id, version DESC);
+      CREATE TRIGGER IF NOT EXISTS content_items_frozen_update BEFORE UPDATE ON content_items
+        WHEN OLD.status IN ('PUBLISHED','RETIRED')
+         AND NOT (OLD.status = 'PUBLISHED' AND NEW.status = 'RETIRED' AND NEW.id IS OLD.id AND NEW.version IS OLD.version
+           AND NEW.parent_id IS OLD.parent_id AND NEW.kind IS OLD.kind AND NEW.title_ar IS OLD.title_ar AND NEW.title_en IS OLD.title_en
+           AND NEW.payload_json IS OLD.payload_json AND NEW.source IS OLD.source AND NEW.license IS OLD.license
+           AND NEW.attribution IS OLD.attribution AND NEW.ai_generated IS OLD.ai_generated AND NEW.reviewed_by IS OLD.reviewed_by
+           AND NEW.created_by IS OLD.created_by AND NEW.created_at IS OLD.created_at)
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+      CREATE TRIGGER IF NOT EXISTS content_items_frozen_delete BEFORE DELETE ON content_items
+        WHEN OLD.status IN ('PUBLISHED','RETIRED')
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`);
+      const cols = db.prepare('PRAGMA table_info(learning_sessions)').all().map(c => c.name);
+      if (!cols.includes('content_version')) db.exec('ALTER TABLE learning_sessions ADD COLUMN content_version INTEGER');
+      if (!cols.includes('content_snapshot')) db.exec('ALTER TABLE learning_sessions ADD COLUMN content_snapshot TEXT');
     },
+    // Note: down() drops content_items, so any authored CMS content is lost. Take a backup first.
     down(db) {
       db.exec('ALTER TABLE learning_sessions DROP COLUMN content_snapshot');
       db.exec('ALTER TABLE learning_sessions DROP COLUMN content_version');
