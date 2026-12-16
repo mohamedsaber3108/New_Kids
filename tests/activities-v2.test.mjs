@@ -146,7 +146,7 @@ test('scorers reject duplicate and over-selected answers', () => {
   const sortWrong = scoreActivityV2('sort', keys.sort, {bins: {b1: ['i2'], b2: ['i1']}});
   assert.equal(sortWrong.correct, false);
   assert.ok(sortWrong.partial < 1);
-  const arabicDigits = scoreActivityV2('cloze', {blanks: {f1: '٣'}}, {answers: {f1: '3'}});
+  const arabicDigits = scoreActivityV2('cloze', {blanks: {f1: '\u0663'}}, {answers: {f1: '3'}});
   assert.equal(arabicDigits.correct, true);
   const strict = scoreActivityV2('cloze', {blanks: {f1: 'مدرسة'}}, {answers: {f1: 'مدرسه'}});
   assert.equal(strict.correct, false, 'spelling is strict by default');

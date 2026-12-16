@@ -9,8 +9,8 @@ const choices = value => Array.isArray(value) && value.length >= 2 && value.leng
 const sameSet = (a, b) => a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
 const norm = value => String(value ?? '').normalize('NFKC')
   .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-  .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
-  .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+  .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+  .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
   .trim().toLowerCase();
 const normLenient = value => norm(value)
   .replace(/[إأآا]/g, 'ا')
