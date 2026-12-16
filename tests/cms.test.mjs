@@ -372,3 +372,64 @@ test('answer-like keys are removed at every depth of a learner payload', async (
     assert.ok(text.includes('"keep":"ok"'), 'other fields stay');
   } finally { await t.stop(); }
 });
+
+test('emergency retire: an open draft cannot keep live content online', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'eme-m', mission('eme-m'));
+    assert.equal((await T(t, '/api/admin/content/eme-m/fork', 'POST', t.admin, {})).status, 201);
+    const again = await T(t, '/api/admin/content/eme-m/fork', 'POST', t.admin, {});
+    assert.equal(again.status, 200, 'a second fork returns the same draft');
+    assert.equal(again.data.created, false);
+    assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM audit WHERE action='CONTENT_FORKED' AND target_id LIKE 'eme-m@v%'").get().n, 1, 'only the real fork is audited');
+    assert.ok((await T(t, '/api/catalog', 'GET')).data.missions.some(m => m.id === 'eme-m'));
+    assert.equal((await T(t, '/api/admin/content/eme-m/transition', 'POST', t.admin, {to: 'RETIRED'})).status, 200);
+    assert.ok(!(await T(t, '/api/catalog', 'GET')).data.missions.some(m => m.id === 'eme-m'), 'offline at once');
+    assert.equal((await T(t, '/api/learning-sessions', 'POST', t.kid, {missionId: 'eme-m', mode: 'MISSION'})).status, 400);
+    const row = t.app.db.prepare("SELECT version,status FROM content_items WHERE id='eme-m' ORDER BY version").all();
+    assert.deepEqual(row.map(r => r.status), ['RETIRED', 'DRAFT'], 'the live version is retired, the draft stays a draft');
+    assert.ok(t.app.db.prepare("SELECT 1 FROM audit WHERE action='CONTENT_RETIRED' AND target_id LIKE 'eme-m@v1:%'").get(), 'audited against the retired version');
+    assert.equal((await T(t, '/api/admin/content/nothing-here/transition', 'POST', t.admin, {to: 'RETIRED'})).status, 404);
+    await T(t, '/api/admin/content', 'POST', t.admin, {id: 'never-live', kind: 'mission', titleAr: 'ع', titleEn: 'T', payload: mission('never-live')});
+    assert.equal((await T(t, '/api/admin/content/never-live/transition', 'POST', t.admin, {to: 'RETIRED'})).status, 409, 'a draft that never went live cannot be retired');
+  } finally { await t.stop(); }
+});
+
+test('input edges: paging values, reserved ids, non-object bodies, option types', async () => {
+  const t = await start();
+  try {
+    for (const q of ['limit=1.5', 'offset=2.5', 'offset=Infinity', 'offset=1e30', 'limit=abc', 'limit=-3']) assert.equal((await T(t, '/api/admin/content/tree?' + q, 'GET', t.admin)).status, 200, q);
+    for (const id of ['tree', 'import']) assert.equal((await T(t, '/api/admin/content', 'POST', t.admin, {id, kind: 'mission', titleAr: 'ع', titleEn: 'T', payload: mission(id)})).status, 400, id);
+    await publish(t, 'edge-m', mission('edge-m'));
+    for (const path of ['transition', 'rollback']) assert.equal((await t.call('/api/admin/content/edge-m/' + path, {method: 'POST', cookie: t.admin, body: []})).status, 400, path);
+    const bad = mission('edge-bad'); bad.questions[0].optionsEn = [{x: 1}, 'B']; bad.questions[0].hintAr = {x: 1};
+    assert.equal((await T(t, '/api/admin/content', 'POST', t.admin, {id: 'edge-bad', kind: 'mission', titleAr: 'ع', titleEn: 'T', payload: bad})).status, 422);
+  } finally { await t.stop(); }
+});
+
+test('the catalog keeps the order of the JS mission list, CMS-only missions come last', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'aaa-first', mission('aaa-first'));
+    const ids = (await T(t, '/api/catalog', 'GET')).data.missions.map(m => m.id);
+    assert.deepEqual(ids.slice(0, missions.length), missions.map(m => m.id));
+    assert.equal(ids[ids.length - 1], 'aaa-first');
+  } finally { await t.stop(); }
+});
+
+test('every write route is audited with the version', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'aud-m', mission('aud-m'));
+    await T(t, '/api/admin/content/aud-m/fork', 'POST', t.admin, {});
+    await T(t, '/api/admin/content/aud-m', 'PATCH', t.admin, {titleEn: 'Edited'});
+    await T(t, '/api/admin/content/aud-m/transition', 'POST', t.admin, {to: 'RETIRED'});
+    await publish(t, 'aud-r', mission('aud-r'));
+    await T(t, '/api/admin/content/aud-r/transition', 'POST', t.admin, {to: 'RETIRED'});
+    await T(t, '/api/admin/content/aud-r/rollback', 'POST', t.admin, {version: 1});
+    await T(t, '/api/admin/content/import', 'POST', t.admin, {});
+    const actions = t.app.db.prepare("SELECT action,target_id FROM audit WHERE target_type='content'").all();
+    for (const a of ['CONTENT_FORKED', 'CONTENT_UPDATED', 'CONTENT_RETIRED', 'CONTENT_ROLLBACK', 'CONTENT_IMPORT']) assert.ok(actions.some(x => x.action === a), 'audited ' + a);
+    assert.ok(actions.filter(x => x.action !== 'CONTENT_IMPORT').every(x => /@v\d+/.test(x.target_id)), 'every content audit row carries a version');
+  } finally { await t.stop(); }
+});

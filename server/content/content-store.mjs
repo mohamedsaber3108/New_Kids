@@ -37,7 +37,8 @@ export function listVersions(db, id) {
   return db.prepare('SELECT id,version,status,title_ar,title_en,source,license,attribution,ai_generated,reviewed_by,created_at,updated_at FROM content_items WHERE id=? ORDER BY version').all(id);
 }
 export function tree(db, limit = 500, offset = 0) {
-  const l = Math.min(Math.max(Number(limit) || 500, 1), 1000), o = Math.max(Number(offset) || 0, 0);
+  const int = (v, d) => { const n = v === null || v === undefined || v === '' ? NaN : Math.trunc(Number(v)); return Number.isFinite(n) ? n : d; };
+  const l = Math.min(Math.max(int(limit, 500), 1), 1000), o = Math.min(Math.max(int(offset, 0), 0), 1e9);
   return db.prepare('SELECT id,version,parent_id,kind,title_ar,title_en,status,updated_at FROM content_items ORDER BY kind,title_en,id,version LIMIT ? OFFSET ?').all(l, o);
 }
 
@@ -53,6 +54,8 @@ export function validateMissionPayload(id, payload) {
     if (!Array.isArray(optionsAr) || !Array.isArray(optionsEn) || optionsAr.length !== optionsEn.length || optionsEn.length < 2 || optionsEn.length > 6) throw new Error('invalid_questions');
     if (!Number.isInteger(answer) || answer < 0 || answer >= optionsEn.length) throw new Error('invalid_questions');
     if (typeof q.ar !== 'string' || typeof q.en !== 'string' || !q.ar || !q.en) throw new Error('invalid_questions');
+    if (![...optionsAr, ...optionsEn].every(o => typeof o === 'string' && o)) throw new Error('invalid_questions');
+    for (const h of ['hintAr', 'hintEn', 'explainAr', 'explainEn']) if (q[h] !== undefined && typeof q[h] !== 'string') throw new Error('invalid_questions');
   }
 }
 
@@ -124,10 +127,10 @@ export function forkDraft(db, id, at, actor) {
   return inTransaction(db, () => {
     const current = latestVersion(db, id);
     if (!current) throw new Error('not_found');
-    if (current.status === 'DRAFT') return row(current);
+    if (current.status === 'DRAFT') return {item: row(current), created: false};
     if (!['PUBLISHED', 'RETIRED'].includes(current.status)) throw new Error('open_draft');
     copyRow(db, id, current.version + 1, 'DRAFT', current, at, actor);
-    return getContent(db, id);
+    return {item: getContent(db, id), created: true};
   });
 }
 
@@ -143,6 +146,14 @@ export function transition(db, id, to, at) {
     const current = latestVersion(db, id);
     if (!current) throw new Error('not_found');
     if (current.status === 'RETIRED') throw new Error('immutable');
+    if (to === 'RETIRED' && ['DRAFT', 'PEDAGOGY_REVIEW', 'SAFETY_REVIEW'].includes(current.status)) {
+      // Emergency retire: an open draft must never keep unsafe live content online. The live published row goes offline.
+      const live = liveRow(db.prepare('SELECT * FROM content_items WHERE id=? ORDER BY version DESC').all(id));
+      if (!live) throw new Error('invalid_transition');
+      const r = db.prepare("UPDATE content_items SET status='RETIRED',updated_at=? WHERE id=? AND version=? AND status='PUBLISHED'").run(at, id, live.version);
+      if (r.changes !== 1) throw new Error('version_conflict');
+      return {...getContent(db, id), retiredVersion: live.version};
+    }
     if (!CONTENT_STATUSES.includes(to) || !(TRANSITIONS[current.status] || []).includes(to)) throw new Error('invalid_transition');
     if (to === 'PUBLISHED') assertPublishable(current);
     const r = db.prepare('UPDATE content_items SET status=?,updated_at=? WHERE id=? AND version=? AND status=?').run(to, at, id, current.version, current.status);
@@ -196,7 +207,9 @@ export function publishedMissions(db, fallback = []) {
     try { out.push(publicPayload(JSON.parse(live.payload_json))); } catch { /* one bad row never takes the catalog down */ }
   }
   for (const m of fallback) if (!(byId.has(m.id) && decided(byId.get(m.id)))) out.push(publicPayload(m));
-  return out;
+  // Keep the order of the JS list so the catalog does not shuffle; CMS-only missions follow in id order.
+  const position = new Map(fallback.map((m, i) => [m.id, i]));
+  return out.map((m, i) => [m, i]).sort((a, b) => (position.get(a[0].id) ?? 1e9) - (position.get(b[0].id) ?? 1e9) || a[1] - b[1]).map(x => x[0]);
 }
 
 /** Full mission for server-side scoring: the live version, or the JS mission when the CMS has no decided row. */
