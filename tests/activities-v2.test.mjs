@@ -8,7 +8,7 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createApp} from '../server/app.mjs';
 import {BATCH_1, activityType, publicView, scoreActivityV2} from '../server/engines/activities/registry.mjs';
-import {setMissionCatalog, missionPublic, scoreStep, resumeStep, hintFor} from '../server/engines/activities/runtime.mjs';
+import {setMissionCatalog, getMission, missionPublic, scoreStep, resumeStep, hintFor} from '../server/engines/activities/runtime.mjs';
 import {loadMissionCatalog} from '../server/engines/activities/catalog.mjs';
 import {validateSchema} from '../server/engines/activities/schema.mjs';
 
@@ -181,6 +181,20 @@ test('v1 missions and legacy hints are not captured by the v2 runtime', async ()
   } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); setMissionCatalog([]); }
 });
 
+test('catalog rejects key-leaking hints and true/false reasons without a key', () => {
+  const leaky = fixture();
+  leaky.steps[7].activity.hints = [{ar: 'الإجابة Paris', en: 'The answer is Paris'}];
+  setMissionCatalog([leaky]);
+  assert.equal(getMission(leaky.id), null, 'a hint that names the answer is not served');
+  const wrongReason = fixture();
+  wrongReason.keys.k3 = {answer: true};
+  setMissionCatalog([wrongReason]);
+  assert.equal(getMission(wrongReason.id), null, 'a why_options payload without correct_why_id is not served');
+  setMissionCatalog([fixture()]);
+  assert.ok(getMission('code.L02.test-mission'));
+});
+
+
 test('public mission: no key refs or key objects in the payload', () => {
   const pub = missionPublic(fixture());
   const text = JSON.stringify(pub);
@@ -305,6 +319,8 @@ test('http: public mission, answer, progress, resume and hint ladder', async () 
     assert.equal(completed, 1, 'one completion event at the end');
     await call('/api/learner/missions/code.L02.test-mission/steps/9/answer', {method: 'POST', cookie: kid, body: {response: goodAnswers.reflect}});
     assert.equal(app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2' AND verb='completed'").get().n, 1, 'a replay does not add another completion event');
+    const completedRow = app.db.prepare("SELECT hints_used FROM learning_events WHERE source='mission_v2' AND verb='completed'").get();
+    assert.equal(completedRow.hints_used, 2, 'completion carries the hints used across the mission');
     assert.equal(app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2' AND verb='hinted'").get().n, 2, 'hint events are recorded once per rung');
     assert.equal(app.db.prepare("SELECT count(*) AS n FROM hint_events WHERE source='MISSION' AND item_id='code.L02.test-mission'").get().n, 2, 'v2 hints also appear in the guardian hint counters');
     let saw429 = false;

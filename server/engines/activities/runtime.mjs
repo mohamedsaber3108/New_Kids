@@ -4,18 +4,44 @@ import {activityType, publicView, scoreActivityV2, BATCH_1, assertNoKeys} from '
 
 const catalog = new Map();
 
+function hintLeaksKey(mission) {
+  const values = [];
+  for (const step of mission.steps || []) {
+    const ref = step.activity?.answer_key_ref;
+    const key = ref ? mission.keys?.[ref] : step.activity?.keys;
+    if (!key) continue;
+    const collect = v => {
+      if (Array.isArray(v)) { for (const x of v) collect(x); return; }
+      if (v && typeof v === 'object') { for (const x of Object.values(v)) collect(x); return; }
+      if (typeof v === 'string' && v.length > 2) values.push(v.toLowerCase());
+    };
+    collect(key);
+  }
+  for (const step of mission.steps || []) {
+    for (const hint of step.activity?.hints || []) {
+      for (const text of [hint?.ar, hint?.en]) {
+        if (typeof text !== 'string') continue;
+        const lower = text.toLowerCase();
+        if (values.some(v => lower.includes(v))) return true;
+      }
+    }
+  }
+  return false;
+}
+
 export function setMissionCatalog(missions) {
   catalog.clear();
   for (const m of missions || []) {
     if (!m || !m.id) continue;
     const steps = [...(m.steps || [])].map((s, i) => ({...s, n: Number.isInteger(s.n) ? s.n : i + 1})).sort((a, b) => a.n - b.n);
+    const normalized = {...m, steps};
     const valid = steps.every(s => {
       if (s.activity?.type !== 'true_false_why') return true;
       const key = s.activity.answer_key_ref ? m.keys?.[s.activity.answer_key_ref] : s.activity.keys;
       const reasons = s.activity.payload?.why_options;
-      return !key?.correct_why_id || (Array.isArray(reasons) && reasons.some(r => r.id === key.correct_why_id));
+      return Array.isArray(reasons) && typeof key?.correct_why_id === 'string' && reasons.some(r => r.id === key.correct_why_id);
     });
-    if (valid) catalog.set(m.id, {...m, steps});
+    if (valid && !hintLeaksKey(normalized)) catalog.set(m.id, normalized);
   }
 }
 
@@ -81,6 +107,7 @@ export function scoreStep(mission, n, response, hintsUsed = 0) {
   const ref = step.activity?.answer_key_ref;
   const key = ref ? mission.keys?.[ref] : step.activity?.keys;
   if (!key) throw new Error('missing_key');
+  if (step.activity.type === 'true_false_why' && Array.isArray(step.activity.payload?.why_options) && !key.correct_why_id) throw new Error('missing_key');
   return scoreActivityV2(step.activity.type, key, response, {hintsUsed});
 }
 

@@ -26,6 +26,7 @@ export function Activity({activity, lang, tr, onResponse, band}) {
   const [announcement, setAnnouncement] = useState('');
   const type = activity.type;
   const respond = next => { setValue(next); onResponse(next); };
+  useEffect(() => { if (type === 'order') onResponse({order: activity.payload.items.map(i => i.id)}); }, []);
   if (type === 'choose_one') return <Choice options={p.options} value={value?.optionId} onChange={id => respond({optionId: id})} lang={lang} name="choose_one" ariaLabel={tr('اختر إجابة', 'Choose an answer')}/>;
   if (type === 'choose_many') return <Choice multi options={p.options} value={value?.optionIds || []} onChange={ids => respond({optionIds: ids})} lang={lang} name="choose_many" ariaLabel={tr('اختر الإجابات', 'Choose the answers')}/>;
   if (type === 'choose_with_reason') return <div>
@@ -42,21 +43,22 @@ export function Activity({activity, lang, tr, onResponse, band}) {
   </div>;
   if (type === 'order') {
     const items = p.items;
-    const order = value || items.map(i => i.id);
+    const order = value?.order || items.map(i => i.id);
     const move = (index, delta) => {
       const next = [...order]; const to = index + delta;
       if (to < 0 || to >= next.length) return;
       [next[index], next[to]] = [next[to], next[index]];
       setAnnouncement(tr('الموضع', 'Position') + ' ' + (to + 1) + ' / ' + next.length);
-      respond(next);
+      respond({order: next});
     };
+    const itemText = id => (lang === 'ar' ? items.find(x => x.id === id)?.text?.ar : items.find(x => x.id === id)?.text?.en) || items.find(x => x.id === id)?.label || id;
     return <div>
       <p role="status" aria-live="polite" className="mv2-live">{announcement}</p>
-      <ol className="mv2-order">
-      {order.map((id, i) => <li key={id}><span>{(lang === 'ar' ? items.find(x => x.id === id)?.text?.ar : items.find(x => x.id === id)?.text?.en) || items.find(x => x.id === id)?.label || id}</span>
+      <ol className="mv2-order" aria-label={tr('رتّب العناصر', 'Order the items')}>
+      {order.map((id, i) => <li key={id}><span>{itemText(id)}</span>
         <span className="mv2-order-buttons">
-          <button type="button" aria-label={tr('حرّك لأعلى', 'Move up')} aria-disabled={i === 0} onClick={() => { if (i > 0) move(i, -1); }}>↑</button>
-          <button type="button" aria-label={tr('حرّك لأسفل', 'Move down')} aria-disabled={i === order.length - 1} onClick={() => { if (i < order.length - 1) move(i, 1); }}>↓</button>
+          <button type="button" aria-label={tr('حرّك لأعلى', 'Move up') + ': ' + itemText(id)} aria-disabled={i === 0} onClick={() => { if (i > 0) move(i, -1); }}>↑</button>
+          <button type="button" aria-label={tr('حرّك لأسفل', 'Move down') + ': ' + itemText(id)} aria-disabled={i === order.length - 1} onClick={() => { if (i < order.length - 1) move(i, 1); }}>↓</button>
         </span></li>)}
     </ol>
     </div>;
@@ -131,8 +133,9 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
       if (p.resume === null) setDone(true); else setStepN(p.resume);
       const current = p.steps?.find(x => x.step === p.resume);
       const stepInfo = m.mission.steps.find(x => x.n === p.resume);
+      if (current?.hint?.text) setHint(current.hint);
       if (current && stepInfo && current.hintsUsed >= stepInfo.activity.hints_count) setHintDone(true);
-    }).catch(e => { if (live) setLoadError(e.message); });
+    }).catch(() => { if (live) setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
     return () => { live = false; };
   }, [missionId]);
 
@@ -157,8 +160,10 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
     setError('');
     try {
       const next = await api('/hints', {method: 'POST', body: {mission_id: missionId, step: stepN}});
-      setHint(next);
-      if (!next || next.rung === null) setHintDone(true);
+      if (next && next.rung != null) {
+        setHint(next);
+        if (next.rung >= step.activity.hints_count) setHintDone(true);
+      } else setHintDone(true);
     } catch (e) { setError(e.message); }
   }
 

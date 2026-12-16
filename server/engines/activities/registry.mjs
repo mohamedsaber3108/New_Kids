@@ -73,7 +73,6 @@ function scoreMany(key, response) {
 
 function scoreTrueWhy(key, response) {
   if (typeof key?.answer !== 'boolean' && typeof key?.correct !== 'boolean') throw new Error('missing_key');
-  if (key?.why_options && !key?.correct_why_id) throw new Error('missing_key');
   const expected = typeof key.answer === 'boolean' ? key.answer : key.correct;
   const value = response?.value;
   const valueRight = typeof value === 'boolean' && value === expected;
