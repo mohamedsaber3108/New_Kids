@@ -17,6 +17,15 @@ const normLenient = value => norm(value)
   .replace(/ى/g, 'ي')
   .replace(/ة/g, 'ه');
 
+function shuffle(items, seedText) {
+  const out = [...items];
+  let seed = 0;
+  for (const ch of seedText) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const next = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
+
 const FORBIDDEN_KEY_NAMES = new Set(['answer', 'answer_key_ref', 'answers', 'blanks', 'correct', 'correct_id', 'correct_ids', 'correct_why_id', 'distractor_misconceptions', 'hints_used', 'key', 'keys', 'misconception', 'misconception_id', 'misconceptions', 'reason_quality', 'rubric', 'solution']);
 export function assertNoKeys(value, path = 'payload') {  if (Array.isArray(value)) { value.forEach((v, i) => assertNoKeys(v, path + '[' + i + ']')); return; }
   if (!value || typeof value !== 'object') return;
@@ -185,7 +194,7 @@ const TYPES = {
   },
   true_false_why: {
     archetype: 'A1_pick', bands: 'ABCD',
-    validatePayload: p => validateCommon(p, 'true_false_why', ['options', 'multi']) && choices(p.options),
+    validatePayload: p => validateCommon(p, 'true_false_why', ['options', 'multi']) && choices(p.options) && choices(p.why_options),
     score: (key, response) => scoreTrueWhy(key, response),
     a11y: ['keyboard choice', 'reason choices reachable', 'no colour-only feedback'],
   },
@@ -241,9 +250,9 @@ export function publicView(type, payload) {
   if (!plugin.validatePayload(payload)) throw new Error('invalid_payload');
   assertNoKeys(payload);
   const copy = JSON.parse(JSON.stringify(payload));
-  // The authored order must not be the shown order: a correct answer can never be copied from the screen.
+  // A deterministic shuffle per payload, stable across reloads and never the authored order.
   if ((type === 'order' || type === 'sort') && Array.isArray(copy.items) && copy.items.length > 1) {
-    copy.items = [...copy.items.slice(1), copy.items[0]];
+    copy.items = shuffle(copy.items, type + ':' + copy.items.map(i => i.id).join(','));
   }
   return copy;
 }

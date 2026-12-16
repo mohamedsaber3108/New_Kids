@@ -4,8 +4,8 @@ import React, {useEffect, useState} from 'react';
 import {api} from '../api.js';
 import './mission-player-v2.css';
 
-function Choice({options, value, onChange, multi = false, lang, name}) {
-  return <div className="mv2-choices" role={multi ? 'group' : 'radiogroup'} aria-label={name}>
+function Choice({options, value, onChange, multi = false, lang, name, ariaLabel}) {
+  return <div className="mv2-choices" role={multi ? 'group' : 'radiogroup'} aria-label={ariaLabel}>
     {options.map(o => {
       const label = o.text ? (lang === 'ar' ? o.text.ar : o.text.en) : o.label;
       const selected = multi ? (value || []).includes(o.id) : value === o.id;
@@ -20,25 +20,25 @@ function Choice({options, value, onChange, multi = false, lang, name}) {
   </div>;
 }
 
-export function Activity({activity, lang, tr, onResponse}) {
+export function Activity({activity, lang, tr, onResponse, band}) {
   const p = activity.payload;
   const [value, setValue] = useState(null);
   const [announcement, setAnnouncement] = useState('');
   const type = activity.type;
   const respond = next => { setValue(next); onResponse(next); };
-  if (type === 'choose_one') return <Choice options={p.options} value={value?.optionId} onChange={id => respond({optionId: id})} lang={lang} name="choose_one"/>;
-  if (type === 'choose_many') return <Choice multi options={p.options} value={value?.optionIds || []} onChange={ids => respond({optionIds: ids})} lang={lang} name="choose_many"/>;
+  if (type === 'choose_one') return <Choice options={p.options} value={value?.optionId} onChange={id => respond({optionId: id})} lang={lang} name="choose_one" ariaLabel={tr('اختر إجابة', 'Choose an answer')}/>;
+  if (type === 'choose_many') return <Choice multi options={p.options} value={value?.optionIds || []} onChange={ids => respond({optionIds: ids})} lang={lang} name="choose_many" ariaLabel={tr('اختر الإجابات', 'Choose the answers')}/>;
   if (type === 'choose_with_reason') return <div>
-    <Choice options={p.options} value={value?.optionId} onChange={id => respond({...value, optionId: id})} lang={lang} name="choose_with_reason_option"/>
+    <Choice options={p.options} value={value?.optionId} onChange={id => respond({...value, optionId: id})} lang={lang} name="choose_with_reason_option" ariaLabel={tr('اختر إجابة', 'Choose an answer')}/>
     <fieldset><legend>{tr('لماذا؟', 'Why?')}</legend>
-      <Choice options={p.reasons} value={value?.reasonId} onChange={id => respond({...value, reasonId: id})} lang={lang} name="choose_with_reason_reason"/></fieldset>
+      <Choice options={p.reasons} value={value?.reasonId} onChange={id => respond({...value, reasonId: id})} lang={lang} name="choose_with_reason_reason" ariaLabel={tr('اختر السبب', 'Choose the reason')}/></fieldset>
   </div>;
   if (type === 'true_false_why') return <div>
-    <div className="mv2-choices" role="radiogroup">
+    <div className="mv2-choices" role="radiogroup" aria-label={tr('صح أو خطأ', 'True or false')}>
       {[true, false].map(v => <label key={String(v)} className="mv2-choice"><input type="radio" name="tf" checked={value?.value === v} onChange={() => respond({...value, value: v})}/><span>{v ? tr('صح', 'True') : tr('خطأ', 'False')}</span></label>)}
     </div>
     {p.why_options?.length > 0 && <fieldset><legend>{tr('لماذا؟', 'Why?')}</legend>
-      <Choice options={p.why_options} value={value?.whyId} onChange={id => respond({...value, whyId: id})} lang={lang} name="true_false_why_reason"/></fieldset>}
+      <Choice options={p.why_options} value={value?.whyId} onChange={id => respond({...value, whyId: id})} lang={lang} name="true_false_why_reason" ariaLabel={tr('اختر السبب', 'Choose the reason')}/></fieldset>}
   </div>;
   if (type === 'order') {
     const items = p.items;
@@ -97,14 +97,14 @@ export function Activity({activity, lang, tr, onResponse}) {
     </label>)}
   </div>;
   if (type === 'reflect') {
-    const faces = p.mode === 'reflect_faces';
+    const faces = p.mode === 'reflect_faces' || band === 'A';
     return <div className="mv2-fields">
       {faces && <div className="mv2-choices" role="radiogroup" aria-label={tr('كيف كان الأمر؟', 'How did it go?')}>
         {['😀', '😐', '😟'].map((face, i) => <label key={face} className="mv2-choice"><input type="radio" name="reflect_face" aria-label={[tr('سعيد', 'happy'), tr('عادي', 'okay'), tr('قلق', 'worried')][i]} checked={value?.choice === face} onChange={() => respond({choice: face})}/><span aria-hidden="true">{face}</span></label>)}
       </div>}
-      <label>{tr('تأمّل (اختياري)', 'Reflect (optional)')}
-        <textarea rows={3} value={value?.text || ''} onChange={e => respond({...value, text: e.target.value})}/>
-      </label>
+      {!faces && <label>{tr('تأمّل (اختياري)', 'Reflect (optional)')}
+        <textarea rows={3} value={value?.text || ''} onChange={e => respond({choice: value?.choice, text: e.target.value})}/>
+      </label>}
       <p className="mv2-privacy">{tr('هذا خاص بك وبأسرتك. لا تكتب اسمك أو مدرستك.', 'This stays with you and your family. Do not write your name or school.')}</p>
       <button type="button" className="btn outline" onClick={() => respond({skipped: true})}>{tr('تخطَّ الآن', 'Skip for now')}</button>
     </div>;
@@ -129,6 +129,9 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
       if (!live) return;
       setMission(m.mission);
       if (p.resume === null) setDone(true); else setStepN(p.resume);
+      const current = p.steps?.find(x => x.step === p.resume);
+      const stepInfo = m.mission.steps.find(x => x.n === p.resume);
+      if (current && stepInfo && current.hintsUsed >= stepInfo.activity.hints_count) setHintDone(true);
     }).catch(e => { if (live) setLoadError(e.message); });
     return () => { live = false; };
   }, [missionId]);
@@ -151,6 +154,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
   }
 
   async function nextHint() {
+    setError('');
     try {
       const next = await api('/hints', {method: 'POST', body: {mission_id: missionId, step: stepN}});
       setHint(next);
@@ -163,7 +167,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
     <h2>{lang === 'ar' ? step.say?.ar : step.say?.en}</h2>
     <p className="mv2-stem">{lang === 'ar' ? step.activity.payload.stem?.ar : step.activity.payload.stem?.en}</p>
     {step.activity.prompt && <p>{lang === 'ar' ? step.activity.prompt.ar : step.activity.prompt.en}</p>}
-    <Activity key={stepN} activity={step.activity} lang={lang} tr={tr} onResponse={r => { setResponse(r); setFeedback(null); }}/>
+    <Activity key={stepN} activity={step.activity} lang={lang} tr={tr} band={mission.band} onResponse={r => { setResponse(r); setFeedback(null); setError(''); }}/>
     {feedback?.feedback && <p role="status" className="mv2-feedback">{lang === 'ar' ? feedback.feedback.ar : feedback.feedback.en}</p>}
     {hint?.text && <p className="mv2-hint" role="note">{lang === 'ar' ? hint.text.ar : hint.text.en}</p>}
     {error && <p role="alert" className="mv2-error">{tr('لنحاول مرة أخرى.', 'Let’s try again.')}</p>}

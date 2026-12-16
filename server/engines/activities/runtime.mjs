@@ -9,7 +9,13 @@ export function setMissionCatalog(missions) {
   for (const m of missions || []) {
     if (!m || !m.id) continue;
     const steps = [...(m.steps || [])].map((s, i) => ({...s, n: Number.isInteger(s.n) ? s.n : i + 1})).sort((a, b) => a.n - b.n);
-    catalog.set(m.id, {...m, steps});
+    const valid = steps.every(s => {
+      if (s.activity?.type !== 'true_false_why') return true;
+      const key = s.activity.answer_key_ref ? m.keys?.[s.activity.answer_key_ref] : s.activity.keys;
+      const reasons = s.activity.payload?.why_options;
+      return !key?.correct_why_id || (Array.isArray(reasons) && reasons.some(r => r.id === key.correct_why_id));
+    });
+    if (valid) catalog.set(m.id, {...m, steps});
   }
 }
 

@@ -15,7 +15,7 @@ import {validateSchema} from '../server/engines/activities/schema.mjs';
 const payload = {
   choose_one: {type: 'choose_one', stem: {ar: 'س', en: 'q'}, options: [{id: 'o1', text: {ar: 'أ', en: 'a'}}, {id: 'o2', text: {ar: 'ب', en: 'b'}}], multi: false},
   choose_many: {type: 'choose_many', stem: {ar: 'س', en: 'q'}, options: [{id: 'o1', text: {ar: 'أ', en: 'a'}}, {id: 'o2', text: {ar: 'ب', en: 'b'}}, {id: 'o3', text: {ar: 'ج', en: 'c'}}], multi: true},
-  true_false_why: {type: 'true_false_why', stem: {ar: 'س', en: 'q'}, options: [{id: 'true', text: {ar: 'صح', en: 'True'}}, {id: 'false', text: {ar: 'خطأ', en: 'False'}}], multi: false, why_options: [{id: 'w1', text: {ar: 'ل', en: 'w'}}]},
+  true_false_why: {type: 'true_false_why', stem: {ar: 'س', en: 'q'}, options: [{id: 'true', text: {ar: 'صح', en: 'True'}}, {id: 'false', text: {ar: 'خطأ', en: 'False'}}], multi: false, why_options: [{id: 'w1', text: {ar: 'ل', en: 'w'}}, {id: 'w2', text: {ar: 'م', en: 'x'}}]},
   choose_with_reason: {type: 'choose_with_reason', stem: {ar: 'س', en: 'q'}, options: [{id: 'o1', text: {ar: 'أ', en: 'a'}}, {id: 'o2', text: {ar: 'ب', en: 'b'}}], reasons: [{id: 'r1', text: {ar: 'قوي', en: 'strong'}}, {id: 'r2', text: {ar: 'ضعيف', en: 'weak'}}]},
   order: {type: 'order', stem: {ar: 'س', en: 'q'}, items: [{id: 'i1', text: {ar: '1', en: '1'}}, {id: 'i2', text: {ar: '2', en: '2'}}, {id: 'i3', text: {ar: '3', en: '3'}}], mode: 'order'},
   sort: {type: 'sort', stem: {ar: 'س', en: 'q'}, items: [{id: 'i1', text: {ar: '1', en: '1'}}, {id: 'i2', text: {ar: '2', en: '2'}}, {id: 'i3', text: {ar: '3', en: '3'}}], mode: 'bins', targets: [{id: 'b1', text: {ar: 'أ', en: 'a'}}, {id: 'b2', text: {ar: 'ب', en: 'b'}}]},
@@ -148,6 +148,10 @@ test('scorers reject duplicate and over-selected answers', () => {
   assert.ok(sortWrong.partial < 1);
   const arabicDigits = scoreActivityV2('cloze', {blanks: {f1: '٣'}}, {answers: {f1: '3'}});
   assert.equal(arabicDigits.correct, true);
+  const strict = scoreActivityV2('cloze', {blanks: {f1: 'مدرسة'}}, {answers: {f1: 'مدرسه'}});
+  assert.equal(strict.correct, false, 'spelling is strict by default');
+  const lenient = scoreActivityV2('cloze', {blanks: {f1: 'مدرسة'}, normalize: 'lenient'}, {answers: {f1: 'مدرسه'}});
+  assert.equal(lenient.correct, true, 'a key can opt into lenient matching');
 });
 
 test('v1 missions and legacy hints are not captured by the v2 runtime', async () => {
@@ -191,6 +195,11 @@ test('public mission: no key refs or key objects in the payload', () => {
   const pub2 = missionPublic(fixture());
   const orderStep = pub2.steps.find(s => s.activity.type === 'order');
   assert.notDeepEqual(orderStep.activity.payload.items.map(i => i.id), keys.order.solution.order, 'the screen never starts in the solution order');
+  const rotated = fixture();
+  rotated.steps[4].activity.payload = {...payload.order, items: [payload.order.items[2], payload.order.items[0], payload.order.items[1]]};
+  rotated.keys.k5 = {solution: {order: ['i1', 'i2', 'i3']}};
+  const pub3 = missionPublic(rotated);
+  assert.notDeepEqual(pub3.steps[4].activity.payload.items.map(i => i.id), ['i1', 'i2', 'i3'], 'a rotation of the solution is still moved');
 });
 
 test('step scoring and resume use the server key', () => {
@@ -297,6 +306,13 @@ test('http: public mission, answer, progress, resume and hint ladder', async () 
     await call('/api/learner/missions/code.L02.test-mission/steps/9/answer', {method: 'POST', cookie: kid, body: {response: goodAnswers.reflect}});
     assert.equal(app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2' AND verb='completed'").get().n, 1, 'a replay does not add another completion event');
     assert.equal(app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE source='mission_v2' AND verb='hinted'").get().n, 2, 'hint events are recorded once per rung');
+    assert.equal(app.db.prepare("SELECT count(*) AS n FROM hint_events WHERE source='MISSION' AND item_id='code.L02.test-mission'").get().n, 2, 'v2 hints also appear in the guardian hint counters');
+    let saw429 = false;
+    for (let i = 0; i < 70 && !saw429; i++) {
+      const r = await call('/api/learner/missions/code.L02.test-mission/steps/1/answer', {method: 'POST', cookie: kid, body: {response: {optionId: 'o1'}}});
+      if (r.status === 429) saw429 = true;
+    }
+    assert.ok(saw429, 'the answer route is rate limited');
     const g2 = (await call('/api/auth/login', {method: 'POST', body: {email: 'v2@example.test', password: 'Guardian-Password-123'}})).cookie;
     assert.equal((await call('/api/learner/missions/code.L02.test-mission', {cookie: g2})).status, 403);
     assert.equal((await call('/api/learner/missions/missing', {cookie: kid})).status, 404);

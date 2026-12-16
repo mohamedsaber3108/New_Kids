@@ -8,10 +8,11 @@ const mission = {
   skill_ids: [], title: {ar: 'متصفح', en: 'Browser'}, objective: {ar: 'يتعلم', en: 'Learn'}, companion: 'codey',
   steps: [
     {n: 1, step: 'hook', say: {ar: 'اختر', en: 'Pick'}, activity: {type: 'choose_one', payload: {type: 'choose_one', stem: {ar: 'اختر الإجابة', en: 'Pick the answer'}, options: [{id: 'o1', text: {ar: 'صح', en: 'Right'}}, {id: 'o2', text: {ar: 'خطأ', en: 'Wrong'}}], multi: false}, answer_key_ref: 'k1', hints: [{ar: 'فكّر', en: 'Think'}]}},
-    {n: 2, step: 'try', say: {ar: 'املأ', en: 'Fill'}, activity: {type: 'cloze', payload: {type: 'cloze', stem: {ar: 'اكتب الكلمة', en: 'Type the word'}, fields: [{id: 'f1', label: {ar: 'الكلمة', en: 'Word'}, kind: 'text'}]}, answer_key_ref: 'k2'}},
-    {n: 3, step: 'reflect', say: {ar: 'تأمل', en: 'Reflect'}, activity: {type: 'reflect', payload: {type: 'reflect', stem: {ar: 'ماذا تعلمت؟', en: 'What did you learn?'}, mode: 'reflect_text'}, answer_key_ref: 'k3'}},
+    {n: 2, step: 'try', say: {ar: 'صح أم خطأ', en: 'True or false'}, activity: {type: 'true_false_why', payload: {type: 'true_false_why', stem: {ar: 'هل هذا صحيح؟', en: 'Is it true?'}, options: [{id: 'true', text: {ar: 'صح', en: 'True'}}, {id: 'false', text: {ar: 'خطأ', en: 'False'}}], multi: false, why_options: [{id: 'w1', text: {ar: 'لأنه صحيح', en: 'Because it is right'}}, {id: 'w2', text: {ar: 'لأنه سهل', en: 'Because it is easy'}}]}, answer_key_ref: 'k2'}},
+    {n: 3, step: 'try', say: {ar: 'املأ', en: 'Fill'}, activity: {type: 'cloze', payload: {type: 'cloze', stem: {ar: 'اكتب الكلمة', en: 'Type the word'}, fields: [{id: 'f1', label: {ar: 'الكلمة', en: 'Word'}, kind: 'text'}]}, answer_key_ref: 'k3'}},
+    {n: 4, step: 'reflect', say: {ar: 'تأمل', en: 'Reflect'}, activity: {type: 'reflect', payload: {type: 'reflect', stem: {ar: 'ماذا تعلمت؟', en: 'What did you learn?'}, mode: 'reflect_text'}, answer_key_ref: 'k4'}},
   ],
-  keys: {k1: {correct_ids: ['o1']}, k2: {blanks: {f1: 'Paris'}}, k3: {rubric: ['anything']}},
+  keys: {k1: {correct_ids: ['o1']}, k2: {answer: true, correct_why_id: 'w1'}, k3: {blanks: {f1: 'Paris'}}, k4: {rubric: ['anything']}},
   provenance: {source: 'authored', license: 'owner'}, review: {status: 'published'},
 };
 setMissionCatalog([mission]);
@@ -45,8 +46,13 @@ try {
   ok('the stem is shown', (await page.locator('.mv2-stem').innerText()).includes('Pick the answer'));
   await page.locator('.mv2-choice input[type=radio]').first().check();
   await page.getByRole('button', {name: 'Check'}).click();
+  await page.waitForSelector('text=Is it true?');
+  ok('choose_one answer shape is accepted and advances', await page.locator('.mv2-stem').innerText() === 'Is it true?');
+  await page.locator('input[name=tf]').first().check();
+  await page.locator('input[name=true_false_why_reason]').first().check();
+  await page.getByRole('button', {name: 'Check'}).click();
   await page.waitForSelector('text=Type the word');
-  ok('choose_one answer shape is accepted and advances', true);
+  ok('true_false_why reason is accepted', true);
   const field = page.locator('.mv2-fields input').first();
   await field.fill('Paris');
   ok('cloze input keeps typed text', await field.inputValue() === 'Paris', await field.inputValue());

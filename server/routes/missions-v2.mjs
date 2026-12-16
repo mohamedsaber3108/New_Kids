@@ -15,9 +15,9 @@ function stepRow(db, learnerId, missionId, step) {
   return db.prepare('SELECT correct,hints_used,attempts FROM mission_step_progress WHERE learner_id=? AND mission_id=? AND step=?').get(learnerId, missionId, step);
 }
 
-/** h: db, s, method, p, req, res, json, fail, body, requireRole, now, emit, privateInfo, limited */
+/** h: db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited */
 export async function handleMissionV2Routes(h) {
-  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, privateInfo, limited} = h;
+  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited} = h;
   if (method === 'POST' && p === '/api/hints') {
     if (!requireRole(res, s, ['LEARNER'])) return true;
     const b = await body(req);
@@ -35,6 +35,8 @@ export async function handleMissionV2Routes(h) {
       .run(s.learner_id, mission.id, stepN, '{}', 0, Math.min(4, used + 1), now());
     const skills = Array.isArray(mission.skill_ids) ? mission.skill_ids : [];
     if (skills.length) emit(s.learner_id, {verb: 'hinted', objectType: 'mission', objectId: mission.id, step: stepN, success: null, hintsUsed: hint.rung, independent: false, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + mission.id + ':' + stepN + ':hint:' + hint.rung});
+    db.prepare('INSERT OR IGNORE INTO hint_events(id,learner_id,source,world,item_id,step,session_id,dedupe_key,created_at) VALUES(?,?,?,?,?,?,?,?,?)')
+      .run(id(), s.learner_id, 'MISSION', mission.domain || 'mission', mission.id, stepN, null, 'mission-v2:' + mission.id + ':' + stepN + ':hint:' + hint.rung, now());
     return json(res, 200, hint), true;
   }
   const match = p.match(/^\/api\/learner\/missions\/([^/]+)(?:\/(steps)\/(\d+)\/(answer)|\/(progress))?$/);
@@ -56,7 +58,7 @@ export async function handleMissionV2Routes(h) {
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
     const rows = progressRows(db, s.learner_id, missionId);
-    return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts})), resume: resumeStep(mission, rows)}), true;
+    return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: resumeStep(mission, rows)}), true;
   }
 
   if (method === 'POST' && action === 'answer') {
@@ -95,7 +97,8 @@ export async function handleMissionV2Routes(h) {
     const rows = progressRows(db, s.learner_id, missionId);
     const resume = resumeStep(mission, rows);
     if (resume === null && !wasComplete && skills.length) {
-      emit(s.learner_id, {verb: 'completed', objectType: 'mission', objectId: missionId, success: 1, hintsUsed, independent: hintsUsed === 0, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':complete:' + s.learner_id});
+      const totalHints = rows.reduce((sum, r) => sum + (r.hints_used || 0), 0);
+      emit(s.learner_id, {verb: 'completed', objectType: 'mission', objectId: missionId, success: 1, hintsUsed: totalHints, independent: totalHints === 0, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':complete:' + s.learner_id});
     }
     return json(res, 200, {
       correct: result.correct,
