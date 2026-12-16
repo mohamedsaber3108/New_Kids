@@ -152,7 +152,7 @@ export function transition(db, id, to, at) {
       if (!live) throw new Error('invalid_transition');
       const r = db.prepare("UPDATE content_items SET status='RETIRED',updated_at=? WHERE id=? AND version=? AND status='PUBLISHED'").run(at, id, live.version);
       if (r.changes !== 1) throw new Error('version_conflict');
-      return {...getContent(db, id), retiredVersion: live.version};
+      return {...getContent(db, id), retiredVersion: live.version, retired: true};
     }
     if (!CONTENT_STATUSES.includes(to) || !(TRANSITIONS[current.status] || []).includes(to)) throw new Error('invalid_transition');
     if (to === 'PUBLISHED') assertPublishable(current);
@@ -244,7 +244,10 @@ export function importDrift(db, missions) {
   const drift = [];
   for (const m of missions || []) {
     const r = db.prepare("SELECT payload_json FROM content_items WHERE id=? AND version=1 AND created_by='import'").get(m.id);
-    if (r && hashOf(JSON.parse(r.payload_json)) !== hashOf(m)) drift.push(m.id);
+    if (!r || hashOf(JSON.parse(r.payload_json)) === hashOf(m)) continue;
+    // Once an admin has published or retired a newer version, the difference is handled.
+    if (db.prepare("SELECT 1 FROM content_items WHERE id=? AND version>1 AND status IN ('PUBLISHED','RETIRED')").get(m.id)) continue;
+    drift.push(m.id);
   }
   return drift;
 }

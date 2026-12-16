@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createApp} from '../server/app.mjs';
 import {missions} from '../src/data.js';
 import {migrations, rollbackMigration} from '../server/migrate.mjs';
-import {TRANSITIONS, CONTENT_STATUSES} from '../server/content/content-store.mjs';
+import {TRANSITIONS, CONTENT_STATUSES, validateMissionPayload} from '../server/content/content-store.mjs';
 
 async function start() {
   const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123', moderatorEmail: 'mod@example.test', moderatorPassword: 'Moderator-Password-123'});
@@ -429,7 +429,34 @@ test('every write route is audited with the version', async () => {
     await T(t, '/api/admin/content/aud-r/rollback', 'POST', t.admin, {version: 1});
     await T(t, '/api/admin/content/import', 'POST', t.admin, {});
     const actions = t.app.db.prepare("SELECT action,target_id FROM audit WHERE target_type='content'").all();
-    for (const a of ['CONTENT_FORKED', 'CONTENT_UPDATED', 'CONTENT_RETIRED', 'CONTENT_ROLLBACK', 'CONTENT_IMPORT']) assert.ok(actions.some(x => x.action === a), 'audited ' + a);
+    for (const a of ['CONTENT_CREATED', 'CONTENT_PEDAGOGY_REVIEW', 'CONTENT_SAFETY_REVIEW', 'CONTENT_PUBLISHED', 'CONTENT_FORKED', 'CONTENT_UPDATED', 'CONTENT_RETIRED', 'CONTENT_ROLLBACK', 'CONTENT_IMPORT']) assert.ok(actions.some(x => x.action === a), 'audited ' + a);
     assert.ok(actions.filter(x => x.action !== 'CONTENT_IMPORT').every(x => /@v\d+/.test(x.target_id)), 'every content audit row carries a version');
+  } finally { await t.stop(); }
+});
+
+test('retire during review, republish brings it back, rollback waits for the open draft, drift clears, imported missions validate', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'rr-m', mission('rr-m'));
+    await T(t, '/api/admin/content/rr-m/fork', 'POST', t.admin, {});
+    await T(t, '/api/admin/content/rr-m/transition', 'POST', t.admin, {to: 'PEDAGOGY_REVIEW'});
+    await T(t, '/api/admin/content/rr-m/transition', 'POST', t.admin, {to: 'SAFETY_REVIEW'});
+    const gone = await T(t, '/api/admin/content/rr-m/transition', 'POST', t.admin, {to: 'RETIRED'});
+    assert.equal(gone.status, 200);
+    assert.equal(gone.data.item.retired, true);
+    assert.ok(!(await T(t, '/api/catalog', 'GET')).data.missions.some(m => m.id === 'rr-m'));
+    assert.equal((await T(t, '/api/admin/content/rr-m/rollback', 'POST', t.admin, {version: 1})).status, 409, 'open draft blocks rollback');
+    assert.equal((await T(t, '/api/admin/content/rr-m/transition', 'POST', t.admin, {to: 'PUBLISHED'})).status, 200);
+    assert.ok((await T(t, '/api/catalog', 'GET')).data.missions.some(m => m.id === 'rr-m'), 'publishing the draft brings it back');
+    // drift: a JS mission changed after import is reported, then cleared by a newer published version
+    const m0 = missions[0];
+    t.app.db.exec('DROP TRIGGER content_items_frozen_update');
+    t.app.db.prepare("UPDATE content_items SET payload_json=? WHERE id=? AND version=1").run(JSON.stringify({...m0, en: 'Old'}), m0.id);
+    assert.ok((await T(t, '/api/admin/content/tree', 'GET', t.admin)).data.drift.includes(m0.id));
+    await T(t, '/api/admin/content/' + m0.id + '/fork', 'POST', t.admin, {});
+    await cycle(t, m0.id);
+    assert.ok(!(await T(t, '/api/admin/content/tree', 'GET', t.admin)).data.drift.includes(m0.id));
+    // every imported JS mission passes the validator used on fork and publish
+    for (const m of missions) assert.doesNotThrow(() => validateMissionPayload(m.id, m), m.id);
   } finally { await t.stop(); }
 });

@@ -1,5 +1,5 @@
-// T015 (P-22): real browser check of the admin CMS. The admin creates a draft, edits it, moves it through review,
-// and sees the learner preview without answer keys. A guardian cannot open the page.
+// T015 (P-22): real browser check of the admin CMS. An API-created draft is opened, edited and moved through review in the browser,
+// and the learner preview is checked without answer keys. A guardian cannot open the page.
 import {chromium} from 'playwright';
 import {createApp} from '../server/app.mjs';
 
