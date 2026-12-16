@@ -1,0 +1,15 @@
+.admin-cms{max-width:1400px}
+.cms-layout{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:var(--usam-space-24)}
+.cms-tree{display:grid;gap:var(--usam-space-8);align-content:start}
+.cms-node{display:grid;gap:var(--usam-space-4);text-align:start;border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);padding:var(--usam-space-8);background:var(--usam-surface);color:var(--usam-ink)}
+.cms-node small{color:var(--usam-ink-muted)}
+.cms-editor{display:grid;gap:var(--usam-space-16)}
+.cms-form{display:grid;gap:var(--usam-space-12)}
+.cms-form label{display:grid;gap:var(--usam-space-4)}
+.cms-form input,.cms-form textarea,.cms-form select{border:1px solid var(--usam-line);border-radius:var(--usam-radius-sm);padding:var(--usam-space-8);background:var(--usam-surface);color:var(--usam-ink)}
+.cms-form .cms-check{display:flex;align-items:center;gap:var(--usam-space-8)}
+.cms-note{color:var(--usam-ink-muted)}
+.cms-workflow,.cms-preview,.cms-versions{display:flex;gap:var(--usam-space-8);align-items:center;flex-wrap:wrap}
+.cms-preview pre{inline-size:100%;max-block-size:320px;overflow:auto;background:var(--usam-surface);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);padding:var(--usam-space-12)}
+.cms-version{display:flex;gap:var(--usam-space-12);align-items:center}
+@media(max-width:800px){.cms-layout{grid-template-columns:1fr}}

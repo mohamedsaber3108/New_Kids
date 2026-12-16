@@ -469,6 +469,40 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS mission_step_progress');
     },
   },
+  {
+    version: 19,
+    name: 'content_items',
+    // T015 (P-22): versioned CMS content and version-pinned learner sessions.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS content_items(
+        id TEXT NOT NULL,
+        version INTEGER NOT NULL CHECK(version >= 1),
+        parent_id TEXT,
+        kind TEXT NOT NULL CHECK(kind IN ('world','skill','mission','activity')),
+        title_ar TEXT NOT NULL,
+        title_en TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('DRAFT','PEDAGOGY_REVIEW','SAFETY_REVIEW','PUBLISHED','RETIRED')),
+        source TEXT NOT NULL DEFAULT '',
+        license TEXT NOT NULL DEFAULT '',
+        attribution TEXT NOT NULL DEFAULT '',
+        ai_generated INTEGER NOT NULL DEFAULT 0 CHECK(ai_generated IN (0,1)),
+        reviewed_by TEXT NOT NULL DEFAULT '',
+        created_by TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY(id, version)
+      );
+      CREATE INDEX IF NOT EXISTS content_items_parent ON content_items(parent_id, kind, status);
+      ALTER TABLE learning_sessions ADD COLUMN content_version INTEGER;
+      ALTER TABLE learning_sessions ADD COLUMN content_snapshot TEXT;`);
+    },
+    down(db) {
+      db.exec('ALTER TABLE learning_sessions DROP COLUMN content_snapshot');
+      db.exec('ALTER TABLE learning_sessions DROP COLUMN content_version');
+      db.exec('DROP TABLE IF EXISTS content_items');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
