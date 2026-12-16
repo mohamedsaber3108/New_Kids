@@ -45,11 +45,13 @@ export function tree(db, limit = 500, offset = 0) {
 const MISSION_KEYS = new Set(['id', 'world', 'ar', 'en', 'objectiveAr', 'objectiveEn', 'duration', 'skillAr', 'skillEn', 'level', 'questions', 'lessonAr', 'lessonEn', 'exampleAr', 'exampleEn', 'challengeAr', 'challengeEn']);
 const QUESTION_KEYS = new Set(['ar', 'en', 'optionsAr', 'optionsEn', 'answer', 'hintAr', 'hintEn', 'explainAr', 'explainEn']);
 // Payloads of every kind must not carry personal data or secrets.
-const SENSITIVE_KEY = /(e-?mail|pass(word|wd)|token|secret|api-?key|learner-?id|guardian-?id|session)/i;
+const SENSITIVE_KEY = /(e-?mail|passw|passcode|pwd|token|secret|apikey|accesskey|privatekey|credential|authoriz|bearer|learnerid|guardianid|session|phone)/i;
+const EMAIL_VALUE = /[^\s@]+@[^\s@]+\.[A-Za-z]{2,}/;
 function assertNoSensitiveKeys(v, depth = 0) {
   if (depth > 20) throw new Error('invalid_payload');
+  if (typeof v === 'string') { if (EMAIL_VALUE.test(v)) throw new Error('invalid_payload'); return; }
   if (Array.isArray(v)) return v.forEach(x => assertNoSensitiveKeys(x, depth + 1));
-  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (SENSITIVE_KEY.test(k.replace(/_/g, '-'))) throw new Error('invalid_payload'); assertNoSensitiveKeys(x, depth + 1); }
+  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (SENSITIVE_KEY.test(k.toLowerCase().replace(/[^a-z0-9]/g, ''))) throw new Error('invalid_payload'); assertNoSensitiveKeys(x, depth + 1); }
 }
 
 /** One mission payload in the shape the learner runtime scores. Used on create, patch and publish. */
@@ -58,6 +60,8 @@ export function validateMissionPayload(id, payload) {
   if (payload.id !== id) throw new Error('payload_id_mismatch');
   // Only the known mission fields are allowed, so an answer key under a new name can never be stored.
   if (Object.keys(payload).some(k => !MISSION_KEYS.has(k))) throw new Error('invalid_payload');
+  for (const k of ['objectiveAr', 'objectiveEn', 'skillAr', 'lessonAr', 'lessonEn', 'exampleAr', 'exampleEn', 'challengeAr', 'challengeEn']) if (payload[k] !== undefined && typeof payload[k] !== 'string') throw new Error('invalid_payload');
+  if (payload.level !== undefined && !Number.isFinite(payload.level)) throw new Error('invalid_payload');
   for (const k of ['ar', 'en', 'skillEn']) if (typeof payload[k] !== 'string' || !payload[k]) throw new Error('invalid_payload');
   if (typeof payload.world !== 'string' || !payload.world) throw new Error('invalid_payload');
   if (!Array.isArray(payload.questions) || payload.questions.length < 1 || payload.questions.length > 20) throw new Error('invalid_questions');

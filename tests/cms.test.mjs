@@ -517,3 +517,31 @@ test('the admin catalog keeps answers for staff; learners and audit rows never s
     assert.ok(!JSON.stringify(bad.data).includes(marker), 'error bodies hold fixed codes only');
   } finally { await t.stop(); }
 });
+
+test('secret-like keys and email values are refused in any spelling, on create and on patch', async () => {
+  const t = await start();
+  try {
+    let n = 0;
+    for (const key of ['api key', 'api.key', 'e.mail', 'Pass Word', 'passcode', 'pwd', 'credential', 'Authorization', 'bearer', 'private-key', 'access_key', 'phone']) {
+      const r = await T(t, '/api/admin/content', 'POST', t.admin, {id: 'spell-' + (n++), kind: 'activity', titleAr: '\u0639', titleEn: 'T', payload: {[key]: 'x'}});
+      assert.equal(r.status, 422, key);
+    }
+    assert.equal((await T(t, '/api/admin/content', 'POST', t.admin, {id: 'val-email', kind: 'activity', titleAr: '\u0639', titleEn: 'T', payload: {note: 'write to child@example.test'}})).status, 422, 'email in a value');
+    const ok = await T(t, '/api/admin/content', 'POST', t.admin, {id: 'patch-me', kind: 'activity', titleAr: '\u0639', titleEn: 'T', payload: {note: 'fine'}});
+    assert.equal(ok.status, 201);
+    assert.equal((await T(t, '/api/admin/content/patch-me', 'PATCH', t.admin, {payload: {note: 'fine', 'API Key': 'x'}})).status, 422, 'patch is checked too');
+    assert.equal((await T(t, '/api/admin/content/patch-me', 'PATCH', t.admin, {payload: {note: 'a@b.test'}})).status, 422);
+    const deep = {}; let cur = deep; for (let i = 0; i < 25; i++) { cur.x = {}; cur = cur.x; }
+    assert.equal((await T(t, '/api/admin/content/patch-me', 'PATCH', t.admin, {payload: deep})).status, 422, 'depth over 20');
+  } finally { await t.stop(); }
+});
+
+test('mission text fields must be strings', async () => {
+  const t = await start();
+  try {
+    const m = mission('typed-m'); m.lessonEn = {nested: {a: 1}};
+    assert.equal((await T(t, '/api/admin/content', 'POST', t.admin, {id: 'typed-m', kind: 'mission', titleAr: '\u0639', titleEn: 'T', payload: m})).status, 422);
+    const l = mission('typed-l'); l.level = 'high';
+    assert.equal((await T(t, '/api/admin/content', 'POST', t.admin, {id: 'typed-l', kind: 'mission', titleAr: '\u0639', titleEn: 'T', payload: l})).status, 422);
+  } finally { await t.stop(); }
+});

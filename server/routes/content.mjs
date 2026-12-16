@@ -17,7 +17,7 @@ function problem(e) {
   if (BAD_REQUEST.has(code)) return [400, code];
   if (/UNIQUE|PRIMARY KEY/i.test(String(code))) return [409, 'version_conflict'];
   if (/content_frozen/.test(String(code))) return [409, 'immutable'];
-  console.error('content route error:', String(code).slice(0, 120));
+  console.error('content route error:', e?.name || 'unknown');
   return [500, 'server_error'];
 }
 

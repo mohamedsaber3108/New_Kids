@@ -1,5 +1,5 @@
 // T015 (P-22): admin CMS. Tree, editor, preview, workflow and versions.
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {api} from '../api.js';
 import './admin-cms.css';
 
@@ -15,9 +15,10 @@ export function AdminCms({tr, lang, nav}) {
   const [error, setError] = useState('');
   const [saved, setSaved] = useState('');
   const [busy, setBusy] = useState(false);
-  const ERRORS = {metadata_required: tr('المصدر والترخيص والنسب والمراجع مطلوبة قبل النشر', 'Source, license, attribution and reviewer are required before publishing'), open_draft: tr('توجد مسودة مفتوحة لهذا العنصر', 'This item has an open draft'), not_draft: tr('هذه النسخة لم تعد مسودة', 'This version is no longer a draft'), invalid_transition: tr('هذا الانتقال غير مسموح', 'This step is not allowed'), invalid_payload: tr('الحمولة غير صالحة', 'The payload is not valid'), invalid_questions: tr('الأسئلة غير صالحة', 'The questions are not valid'), already_live: tr('هذه النسخة منشورة الآن', 'This version is already live'), rate_limited: tr('محاولات كثيرة، انتظر قليلًا', 'Too many requests, wait a moment')};
+  const lock = useRef(false);
+  const ERRORS = {metadata_required: tr('المصدر والترخيص والنسب والمراجع مطلوبة قبل النشر', 'Source, license, attribution and reviewer are required before publishing'), open_draft: tr('توجد مسودة مفتوحة لهذا العنصر', 'This item has an open draft'), not_draft: tr('هذه النسخة لم تعد مسودة', 'This version is no longer a draft'), invalid_transition: tr('هذا الانتقال غير مسموح', 'This step is not allowed'), invalid_payload: tr('الحمولة غير صالحة', 'The payload is not valid'), invalid_questions: tr('الأسئلة غير صالحة', 'The questions are not valid'), already_live: tr('هذه النسخة منشورة الآن', 'This version is already live'), rate_limited: tr('محاولات كثيرة، انتظر قليلًا', 'Too many requests, wait a moment'), payload_id_mismatch: tr('معرّف الحمولة لا يطابق العنصر', 'The payload id does not match the item'), payload_too_large: tr('الحمولة كبيرة جدًا', 'The payload is too large'), immutable: tr('هذه النسخة مقفلة', 'This version is locked'), not_published: tr('هذه النسخة لم تُنشر', 'This version was never published'), version_conflict: tr('تغيّرت النسخة، أعد التحميل', 'The version changed, reload'), exists: tr('المعرّف مستخدم', 'This id is already used'), invalid_fields: tr('بعض الحقول غير صالحة', 'Some fields are not valid'), invalid_parent: tr('العنصر الأب غير صالح', 'The parent is not valid'), server_error: tr('حدث خطأ في الخادم', 'A server error happened')};
   const fail = e => setError(ERRORS[e.message] || e.message);
-  const act = async (fn) => { if (busy) return; setBusy(true); setError(''); setSaved(''); try { await fn(); } catch (e) { fail(e); } finally { setBusy(false); } };
+  const act = async (fn) => { if (lock.current) return; lock.current = true; setBusy(true); setError(''); setSaved(''); try { await fn(); } catch (e) { fail(e); } finally { lock.current = false; setBusy(false); } };
 
   const loadTree = () => api('/admin/content/tree').then(d => setNodes(d.nodes)).catch(fail);
   useEffect(() => { loadTree(); }, []);
@@ -38,18 +39,14 @@ export function AdminCms({tr, lang, nav}) {
     } catch (e) { fail(e); }
   }
 
-  async function save() {
-    if (!selected || !form) return;
-    setError(''); setSaved('');
+  const save = () => selected && form && act(async () => {
     let payload;
     try { payload = JSON.parse(form.payload); } catch { setError(tr('صيغة JSON غير صحيحة', 'Invalid JSON')); return; }
-    try {
-      const body = {...form, payload, aiGenerated: !!form.aiGenerated};
-      const result = await api('/admin/content/' + selected.id, {method: 'PATCH', body});
-      setSelected(result.item); setSaved(tr('حُفظت المسودة', 'Draft saved'));
-      await loadTree();
-    } catch (e) { fail(e); }
-  }
+    const body = {...form, payload, aiGenerated: !!form.aiGenerated};
+    const result = await api('/admin/content/' + selected.id, {method: 'PATCH', body});
+    setSelected(result.item); setSaved(tr('حُفظت المسودة', 'Draft saved'));
+    await loadTree();
+  });
 
   const create = () => act(async () => {
     {
@@ -70,13 +67,13 @@ export function AdminCms({tr, lang, nav}) {
     try { const p = await api('/admin/content/' + selected.id + '/preview?band=' + band); setPreview(p.payload); } catch (e) { fail(e); }
   }
 
-  const nodeRow = (n) => <button key={n.id + n.version} className="cms-node" aria-current={selected?.id === n.id ? 'true' : undefined} onClick={() => open(n.id)}>
+  const nodeRow = (n) => <button key={n.id} className="cms-node" aria-current={selected?.id === n.id ? 'true' : undefined} onClick={() => open(n.id)}>
     <span>{lang === 'ar' ? n.title_ar : n.title_en}</span><small>{n.kind} · v{n.version} · {n.status}</small>
   </button>;
 
   function branch(parent, depth) {
     const list = children.get(parent) || [];
-    return list.map(n => <div key={n.id + n.version}>
+    return list.map(n => <div key={n.id}>
       {nodeRow(n)}{branch(n.id, depth + 1)}
     </div>);
   }
@@ -88,7 +85,7 @@ export function AdminCms({tr, lang, nav}) {
     {saved && <p role="status" className="form-success">{saved}</p>}
     <div className="cms-layout">
       <aside className="cms-tree">
-        <button className="btn primary" onClick={create}>{tr('عنصر جديد', 'New item')}</button>
+        <button className="btn primary" onClick={create} disabled={busy}>{tr('عنصر جديد', 'New item')}</button>
         {branch('root', 0)}
       </aside>
       <section className="cms-editor">
