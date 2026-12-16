@@ -55,7 +55,7 @@ try {
   await gp.goto(base + '/admin/content', {waitUntil: 'networkidle'});
   await gp.waitForTimeout(800);
   ok('a guardian does not get the CMS', await gp.locator('.admin-cms').count() === 0);
-  ok('a guardian sees a refusal page instead', await gp.locator('.empty, [role=alert], .auth-card, form').count() > 0);
+  ok('a guardian sees a refusal page instead', await gp.locator('.empty h1, .empty, [role=alert]').count() > 0 && await gp.locator('.admin-cms, textarea').count() === 0);
   ok('a guardian never gets CMS data from the API', !cmsStatuses.includes(200));
   await guardianCtx.close();
 } finally {
