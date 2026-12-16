@@ -503,6 +503,9 @@ export const migrations = [
            AND NEW.attribution IS OLD.attribution AND NEW.ai_generated IS OLD.ai_generated AND NEW.reviewed_by IS OLD.reviewed_by
            AND NEW.created_by IS OLD.created_by AND NEW.created_at IS OLD.created_at)
         BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+      CREATE TRIGGER IF NOT EXISTS content_items_publish_path BEFORE UPDATE ON content_items
+        WHEN NEW.status = 'PUBLISHED' AND OLD.status <> 'SAFETY_REVIEW' AND OLD.status <> 'PUBLISHED'
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
       CREATE TRIGGER IF NOT EXISTS content_items_frozen_delete BEFORE DELETE ON content_items
         WHEN OLD.status IN ('PUBLISHED','RETIRED')
         BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`);

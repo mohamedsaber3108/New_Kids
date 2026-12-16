@@ -39,17 +39,31 @@ export function listVersions(db, id) {
 export function tree(db, limit = 500, offset = 0) {
   const int = (v, d) => { const n = v === null || v === undefined || v === '' ? NaN : Math.trunc(Number(v)); return Number.isFinite(n) ? n : d; };
   const l = Math.min(Math.max(int(limit, 500), 1), 1000), o = Math.min(Math.max(int(offset, 0), 0), 1e9);
-  return db.prepare('SELECT id,version,parent_id,kind,title_ar,title_en,status,updated_at FROM content_items ORDER BY kind,title_en,id,version LIMIT ? OFFSET ?').all(l, o);
+  return db.prepare('SELECT id,version,parent_id,kind,title_ar,title_en,status,updated_at FROM content_items c WHERE version=(SELECT max(version) FROM content_items WHERE id=c.id) ORDER BY kind,title_en,id LIMIT ? OFFSET ?').all(l, o);
+}
+
+const MISSION_KEYS = new Set(['id', 'world', 'ar', 'en', 'objectiveAr', 'objectiveEn', 'duration', 'skillAr', 'skillEn', 'level', 'questions', 'lessonAr', 'lessonEn', 'exampleAr', 'exampleEn', 'challengeAr', 'challengeEn']);
+const QUESTION_KEYS = new Set(['ar', 'en', 'optionsAr', 'optionsEn', 'answer', 'hintAr', 'hintEn', 'explainAr', 'explainEn']);
+// Payloads of every kind must not carry personal data or secrets.
+const SENSITIVE_KEY = /(e-?mail|pass(word|wd)|token|secret|api-?key|learner-?id|guardian-?id|session)/i;
+function assertNoSensitiveKeys(v, depth = 0) {
+  if (depth > 20) throw new Error('invalid_payload');
+  if (Array.isArray(v)) return v.forEach(x => assertNoSensitiveKeys(x, depth + 1));
+  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (SENSITIVE_KEY.test(k.replace(/_/g, '-'))) throw new Error('invalid_payload'); assertNoSensitiveKeys(x, depth + 1); }
 }
 
 /** One mission payload in the shape the learner runtime scores. Used on create, patch and publish. */
 export function validateMissionPayload(id, payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('invalid_payload');
   if (payload.id !== id) throw new Error('payload_id_mismatch');
+  // Only the known mission fields are allowed, so an answer key under a new name can never be stored.
+  if (Object.keys(payload).some(k => !MISSION_KEYS.has(k))) throw new Error('invalid_payload');
+  for (const k of ['ar', 'en', 'skillEn']) if (typeof payload[k] !== 'string' || !payload[k]) throw new Error('invalid_payload');
   if (typeof payload.world !== 'string' || !payload.world) throw new Error('invalid_payload');
   if (!Array.isArray(payload.questions) || payload.questions.length < 1 || payload.questions.length > 20) throw new Error('invalid_questions');
   for (const q of payload.questions) {
     if (!q || typeof q !== 'object') throw new Error('invalid_questions');
+    if (Object.keys(q).some(k => !QUESTION_KEYS.has(k))) throw new Error('invalid_questions');
     const {optionsAr, optionsEn, answer} = q;
     if (!Array.isArray(optionsAr) || !Array.isArray(optionsEn) || optionsAr.length !== optionsEn.length || optionsEn.length < 2 || optionsEn.length > 6) throw new Error('invalid_questions');
     if (!Number.isInteger(answer) || answer < 0 || answer >= optionsEn.length) throw new Error('invalid_questions');
@@ -74,6 +88,7 @@ function checkFields(db, id, f) {
       if (cur.parent_id === id || cur.id === id) throw new Error('invalid_parent');
     }
   }
+  if (f.payload !== undefined) assertNoSensitiveKeys(f.payload);
   if (f.payload !== undefined && Buffer.byteLength(JSON.stringify(f.payload ?? {})) > LIMITS.payloadBytes) throw new Error('payload_too_large');
 }
 
@@ -169,6 +184,7 @@ export function rollback(db, id, version, at, actor) {
     if (!source || !['PUBLISHED', 'RETIRED'].includes(source.status)) throw new Error('not_published');
     const latest = latestVersion(db, id);
     if (!['PUBLISHED', 'RETIRED'].includes(latest.status)) throw new Error('open_draft');
+    if (source.version === latest.version && latest.status === 'PUBLISHED') throw new Error('already_live');
     assertPublishable(source);
     copyRow(db, id, latest.version + 1, 'PUBLISHED', source, at, actor);
     return getContent(db, id);
@@ -176,11 +192,12 @@ export function rollback(db, id, version, at, actor) {
 }
 
 const HIDDEN_KEYS = new Set(['answer', 'answers', 'answer_key_ref', 'blanks', 'correct', 'correct_id', 'correct_ids', 'correct_why_id', 'distractor_misconceptions', 'key', 'keys', 'misconception', 'misconception_id', 'misconceptions', 'reason_quality', 'rubric', 'solution']);
+const HIDDEN_PATTERN = /(answer|correct|solution|expected|rubric)/i;
 /** The learner view: every answer-like key is removed at any depth. */
 export function publicPayload(payload) {
   const strip = v => {
     if (Array.isArray(v)) return v.map(strip);
-    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => !HIDDEN_KEYS.has(k.toLowerCase())).map(([k, x]) => [k, strip(x)]));
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => !HIDDEN_KEYS.has(k.toLowerCase()) && !HIDDEN_PATTERN.test(k)).map(([k, x]) => [k, strip(x)]));
     return v;
   };
   return strip(payload ?? {});
@@ -194,7 +211,8 @@ function liveRow(rows) {
 const decided = rows => rows.some(r => r.status === 'PUBLISHED' || r.status === 'RETIRED');
 
 /** Listed missions: live CMS rows, then the JS missions the CMS has no decided row for. */
-export function publishedMissions(db, fallback = []) {
+export function publishedMissions(db, fallback = [], {raw = false} = {}) {
+  const view = raw ? m => m : publicPayload;
   const byId = new Map();
   for (const r of db.prepare("SELECT * FROM content_items WHERE kind='mission' ORDER BY id,version DESC").all()) {
     if (!byId.has(r.id)) byId.set(r.id, []);
@@ -204,9 +222,9 @@ export function publishedMissions(db, fallback = []) {
   for (const rows of byId.values()) {
     const live = liveRow(rows);
     if (!live) continue;
-    try { out.push(publicPayload(JSON.parse(live.payload_json))); } catch { /* one bad row never takes the catalog down */ }
+    try { out.push(view(JSON.parse(live.payload_json))); } catch { /* one bad row never takes the catalog down */ }
   }
-  for (const m of fallback) if (!(byId.has(m.id) && decided(byId.get(m.id)))) out.push(publicPayload(m));
+  for (const m of fallback) if (!(byId.has(m.id) && decided(byId.get(m.id)))) out.push(view(m));
   // Keep the order of the JS list so the catalog does not shuffle; CMS-only missions follow in id order.
   const position = new Map(fallback.map((m, i) => [m.id, i]));
   return out.map((m, i) => [m, i]).sort((a, b) => (position.get(a[0].id) ?? 1e9) - (position.get(b[0].id) ?? 1e9) || a[1] - b[1]).map(x => x[0]);

@@ -4,7 +4,7 @@ import {CONTENT_KINDS, BANDS, tree, listVersions, getContent, createDraft, updat
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,80}$/;
 const BODY_LIMIT = 262144;
 const RESERVED_IDS = new Set(['tree', 'import']);
-const CONFLICT = new Set(['not_draft', 'immutable', 'invalid_transition', 'open_draft', 'not_published', 'version_conflict', 'exists']);
+const CONFLICT = new Set(['not_draft', 'immutable', 'invalid_transition', 'open_draft', 'not_published', 'already_live', 'version_conflict', 'exists']);
 const UNPROCESSABLE = new Set(['metadata_required', 'invalid_payload', 'invalid_questions', 'payload_id_mismatch', 'payload_too_large']);
 const BAD_REQUEST = new Set(['invalid_fields', 'invalid_parent', 'invalid_kind']);
 
@@ -17,13 +17,14 @@ function problem(e) {
   if (BAD_REQUEST.has(code)) return [400, code];
   if (/UNIQUE|PRIMARY KEY/i.test(String(code))) return [409, 'version_conflict'];
   if (/content_frozen/.test(String(code))) return [409, 'immutable'];
+  console.error('content route error:', String(code).slice(0, 120));
   return [500, 'server_error'];
 }
 
 /** h: db, s, method, p, url, req, res, json, fail, body, requireRole, audit, now, id, missions, limited */
 export async function handleContentRoutes(h) {
   const {db, s, method, p, url, req, res, json, fail, body, requireRole, audit, now, id, missions, limited} = h;
-  if (!p.startsWith('/api/admin/content')) return false;
+  if (p !== '/api/admin/content' && !p.startsWith('/api/admin/content/')) return false;
   if (!requireRole(res, s, ['ADMIN'])) return true;
   const write = method !== 'GET';
   if (write && limited('content-write:' + s.user_id, 120)) return fail(res, 429, 'rate_limited'), true;
@@ -31,7 +32,7 @@ export async function handleContentRoutes(h) {
 
   if (method === 'POST' && p === '/api/admin/content/import') {
     const count = importExistingContent(db, missions, now());
-    audit(s.user_id, 'CONTENT_IMPORT', 'content', 'import');
+    audit(s.user_id, 'CONTENT_IMPORT', 'content', 'import:' + count);
     return json(res, 200, {imported: count}), true;
   }
   if (method === 'GET' && p === '/api/admin/content/tree') {
@@ -107,8 +108,9 @@ export async function handleContentRoutes(h) {
     const b = await body(req, BODY_LIMIT);
     if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(res, 400, 'invalid_fields'), true;
     try {
+      if (!Number.isInteger(b.version) || b.version < 1) return fail(res, 400, 'invalid_fields'), true;
       const next = rollback(db, back[1], b.version, now(), s.user_id);
-      audit(s.user_id, 'CONTENT_ROLLBACK', 'content', back[1] + '@v' + next.version + ':from_v' + Number(b.version));
+      audit(s.user_id, 'CONTENT_ROLLBACK', 'content', back[1] + '@v' + next.version + ':from_v' + b.version);
       return json(res, 201, {item: next}), true;
     } catch (e) { return fromError(e); }
   }

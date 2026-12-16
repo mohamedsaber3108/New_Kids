@@ -361,15 +361,19 @@ test('hints work on a mission that exists only in the CMS', async () => {
   } finally { await t.stop(); }
 });
 
-test('answer-like keys are removed at every depth of a learner payload', async () => {
+test('answer-like keys are removed at every depth, and missions only accept known fields', async () => {
   const t = await start();
   try {
-    const m = mission('deep-m');
-    m.questions[0].extra = {nested: [{correct: 1, answers: [1], solution: 's', rubric: 'r', keep: 'ok'}]};
-    await publish(t, 'deep-m', m);
-    const text = JSON.stringify((await T(t, '/api/catalog', 'GET')).data.missions.find(x => x.id === 'deep-m'));
-    for (const key of ['answer', 'correct', 'answers', 'solution', 'rubric']) assert.ok(!text.includes('"' + key + '":'), key + ' must be stripped');
+    const made = await T(t, '/api/admin/content', 'POST', t.admin, {id: 'deep-a', kind: 'activity', titleAr: '\u0639', titleEn: 'A', payload: {steps: [{correct: 1, answers: [1], solution: 's', rubric: 'r', correctIndex: 2, expectedText: 'x', keep: 'ok'}]}});
+    assert.equal(made.status, 201, JSON.stringify(made.data));
+    const text = JSON.stringify((await T(t, '/api/admin/content/deep-a/preview', 'GET', t.admin)).data);
+    for (const key of ['correct', 'answers', 'solution', 'rubric', 'correctIndex', 'expectedText']) assert.ok(!text.includes('"' + key + '":'), key + ' must be stripped');
     assert.ok(text.includes('"keep":"ok"'), 'other fields stay');
+    // A mission cannot carry an answer under a new name: unknown fields are refused on write.
+    const extra = mission('deep-m'); extra.questions[0].correctIndex = 1;
+    assert.equal((await T(t, '/api/admin/content', 'POST', t.admin, {id: 'deep-m', kind: 'mission', titleAr: '\u0639', titleEn: 'T', payload: extra})).status, 422);
+    const top = mission('deep-m2'); top.answerKey = [1, 0];
+    assert.equal((await T(t, '/api/admin/content', 'POST', t.admin, {id: 'deep-m2', kind: 'mission', titleAr: '\u0639', titleEn: 'T', payload: top})).status, 422);
   } finally { await t.stop(); }
 });
 
@@ -458,5 +462,58 @@ test('retire during review, republish brings it back, rollback waits for the ope
     assert.ok(!(await T(t, '/api/admin/content/tree', 'GET', t.admin)).data.drift.includes(m0.id));
     // every imported JS mission passes the validator used on fork and publish
     for (const m of missions) assert.doesNotThrow(() => validateMissionPayload(m.id, m), m.id);
+  } finally { await t.stop(); }
+});
+
+test('the tree shows one node per item, not one per version', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'one-node', mission('one-node'));
+    await T(t, '/api/admin/content/one-node/fork', 'POST', t.admin, {});
+    const nodes = (await T(t, '/api/admin/content/tree', 'GET', t.admin)).data.nodes.filter(n => n.id === 'one-node');
+    assert.equal(nodes.length, 1);
+    assert.equal(nodes[0].version, 2, 'the newest version');
+  } finally { await t.stop(); }
+});
+
+test('rollback refuses the version that is already live and a non-integer version', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'live-m', mission('live-m'));
+    assert.equal((await T(t, '/api/admin/content/live-m/rollback', 'POST', t.admin, {version: 1})).status, 409, 'already live');
+    for (const version of ['1', 1.5, 0, -1, null]) assert.equal((await T(t, '/api/admin/content/live-m/rollback', 'POST', t.admin, {version})).status, 400, String(version));
+  } finally { await t.stop(); }
+});
+
+test('payloads of any kind cannot carry personal data or secret-like keys', async () => {
+  const t = await start();
+  try {
+    for (const key of ['email', 'learner_id', 'password', 'apiKey', 'authToken', 'sessionId']) {
+      const r = await T(t, '/api/admin/content', 'POST', t.admin, {id: 'sens-' + key.toLowerCase().replace(/_/g, ''), kind: 'activity', titleAr: '\u0639', titleEn: 'T', payload: {deep: [{[key]: 'x'}]}});
+      assert.equal(r.status, 422, key);
+    }
+  } finally { await t.stop(); }
+});
+
+test('the admin catalog keeps answers for staff; learners and audit rows never see payload text or the snapshot', async () => {
+  const t = await start();
+  try {
+    const marker = 'MARKER-' + 'a1b2c3d4';
+    const m = mission('mk-m'); m.en = marker;
+    const made = await T(t, '/api/admin/content', 'POST', t.admin, {id: 'mk-m', kind: 'mission', titleAr: '\u0639', titleEn: marker, payload: m, source: marker, license: 'owner', attribution: 'USAM', reviewedBy: 'reviewer'});
+    assert.equal(made.status, 201);
+    await cycle(t, 'mk-m');
+    const admin = (await T(t, '/api/admin/catalog', 'GET', t.admin)).data.missions;
+    assert.equal(admin.find(x => x.id === 'mk-m').questions[0].answer, 1, 'staff still see the answer in the studio list');
+    const s = (await T(t, '/api/learning-sessions', 'POST', t.kid, {missionId: 'mk-m', mode: 'MISSION'})).data.session;
+    const mine = [await T(t, '/api/learning-sessions/' + s.id, 'GET', t.kid), await T(t, '/api/learning-sessions', 'POST', t.kid, {missionId: 'mk-m', mode: 'MISSION'}), await T(t, '/api/learning-sessions/' + s.id, 'PATCH', t.kid, {choice: 1}), await T(t, '/api/guardian/children/' + t.learnerId + '/export', 'GET', t.guardian), await T(t, '/api/catalog', 'GET')];
+    for (const r of mine) {
+      const text = JSON.stringify(r.data);
+      assert.ok(!text.includes('content_snapshot') && !text.includes('contentSnapshot'), 'no snapshot in a learner or guardian response');
+      assert.ok(!text.includes('"answer":'), 'no answer key');
+    }
+    for (const row of t.app.db.prepare('SELECT target_id,action FROM audit').all()) assert.ok(!row.target_id.includes(marker) && !row.action.includes(marker), 'audit rows hold ids and versions only');
+    const bad = await T(t, '/api/admin/content/mk-m/transition', 'POST', t.admin, {to: 'PUBLISHED'});
+    assert.ok(!JSON.stringify(bad.data).includes(marker), 'error bodies hold fixed codes only');
   } finally { await t.stop(); }
 });
