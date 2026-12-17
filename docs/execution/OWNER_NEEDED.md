@@ -13,3 +13,4 @@ Only items that need the owner. The agent keeps working with the safe default st
 | O7 | Turn on any feature flag in production | Production change | All flags stay OFF | per task |
 | O8 | Delete the 28 old merged branches on GitHub | Deleting branches | Left as they are | GitHub |
 | O9 | The kit checker (`kiro_checker.mjs`) needs `[x]` for required tasks. Partial tasks are listed in the tracker's "Merged index" section so it passes. Confirm this reading | Kit rule | Merged index section | `KIT_TRACKER.md` |
+| O10 | Distress words in a child's free text (Arabic and English): what to flag, who is told (guardian, moderator), and the calm message the child sees. This touches child safety and what is stored | A decision | Nothing is flagged yet. Free text is private, refused when it holds contact details, and gives no mastery | OPEN_GAPS G20 |

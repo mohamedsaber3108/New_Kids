@@ -8,7 +8,7 @@ FINISHED needs this table to have no `open` row.
 | G1 | UI-02: kit colours and fonts. Default D-UI-1: keep the live look, moved into the kit tokens | T005 | UI-24 clean-up, T074 | open |
 | G2 | Mission runtime asks the pedagogy engine for the mode and plays the steps in that order | T012 | none | closed (T012 gap PR) |
 | G3 | Level project counts as passed: no definition of "passed" and no level projects exist yet (specs are `projects.jsonl`; the factory builds them). Default: a level completes only by 2 of 3 skills MASTERED | T013 | content factory phase | blocked (needs level projects and a pass rule) |
-| G4 | Activity types: batch 1 of 4 done (9 of 66). Batches 2, 3 and 4 not started | T014 | all content tasks, coverage gate P-69 | open |
+| G4 | Activity types: batches 1 to 3 done (23 of 66). Open: block_puzzle (needs Blockly, P-08), debug_fix (needs a code sandbox), batch 4 (AI labs, simulations, situations, submit types and the rest of the 66), audio playback for listen_choose, numeric_checks, canvas and table fields, symbolic equivalence for equation_build | T014 | all content tasks, coverage gate P-69 | open |
 | G5 | Kit sample missions use `review.status: "approved"`, which the kit mission schema enum rejects (recorded, kit not edited) | T014 | T014 batch 2 | open |
 | G6 | CMS editor is not schema-aware per activity kind (edits JSON) | T015 | T014 batches 2-4 | open |
 | G7 | CMS preview echoes the band, does not render band-specific content | T015 | T014 batches 2-4 | open |
@@ -24,3 +24,4 @@ FINISHED needs this table to have no `open` row.
 | G17 | Auto deploy (`deploy/auto-release.sh`, timer, setup doc). Code and tests are merged with the auto deploy PR; the owner still has to do the one-time setup (OWNER_NEEDED O2) | CI | live sha = main | closed in code, owner step open |
 | G18 | Reviewer round 2 was not re-reviewed for T015 (security-architect, secrets engineer, code reviewer). Fixes are covered by tests | T015 | none | open (low) |
 | G19 | P-42 helpers with no caller yet: `fadedExampleStage`, `productiveFailureRescue` (comparison view), `interleaveSet`, `freeChoiceSet` (home screen), `inquiryCircleViews`. The mode can also change mid-mission when a flag or the band changes; freezing it needs a stored column (a data decision) | T012 | home screen task, T014 batches 2-4 | open |
+| G20 | Free text steps (write_short, plan_builder, reflect text): a child may write distress or self-harm words. There is no keyword screen and no guardian alert. Needs a design with the owner (what is flagged, who is told, wording for the child) | T014 | T016, safety tasks | open (owner decision, OWNER_NEEDED O10) |
