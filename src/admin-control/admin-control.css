@@ -6,7 +6,7 @@
 .ctl-search kbd{border:1px solid var(--usam-line);border-radius:var(--usam-radius-sm);padding:0 var(--usam-space-4);font-size:.8em}
 .ctl-section{display:block;inline-size:100%;text-align:start;border:1px solid transparent;border-radius:var(--usam-radius-md);padding:var(--usam-space-8) var(--usam-space-12);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .ctl-section:hover{background:var(--usam-surface)}
-.ctl-section:focus-visible{outline:2px solid var(--usam-focus,currentColor);outline-offset:2px}
+.ctl-section:focus-visible{outline:2px solid var(--usam-focus);outline-offset:2px}
 .ctl-section[aria-current=page]{border-color:var(--usam-line);background:var(--usam-surface);font-weight:600}
 .ctl-section.is-off{cursor:default;opacity:.7}
 .ctl-section.is-off small{display:block;color:var(--usam-ink-muted)}
@@ -26,8 +26,8 @@
 .ctl-table{border-collapse:collapse;inline-size:100%}
 .ctl-table th,.ctl-table td{border-block-end:1px solid var(--usam-line);padding:var(--usam-space-8);text-align:start}
 .ctl-actions{display:flex;gap:var(--usam-space-8);flex-wrap:wrap}
-.ctl-palette-shade{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;justify-items:center;align-items:start;padding-block-start:var(--usam-space-64);z-index:50}
-.ctl-palette{inline-size:min(560px,92vw);background:var(--usam-surface,#fff);color:inherit;border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);padding:var(--usam-space-12)}
+.ctl-palette-shade{position:fixed;inset:0;background:color-mix(in srgb,var(--usam-ink) 45%,transparent);display:grid;justify-items:center;align-items:start;padding-block-start:var(--usam-space-64);z-index:50}
+.ctl-palette{inline-size:min(560px,92vw);background:var(--usam-bg);color:inherit;border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);padding:var(--usam-space-12)}
 .ctl-palette [cmdk-input]{inline-size:100%;border:1px solid var(--usam-line);border-radius:var(--usam-radius-sm);padding:var(--usam-space-8);background:inherit;color:inherit;font:inherit;margin-block-end:var(--usam-space-8)}
 .ctl-palette [cmdk-list]{max-block-size:320px;overflow:auto}
 .ctl-palette [cmdk-item]{padding:var(--usam-space-8) var(--usam-space-12);border-radius:var(--usam-radius-sm);cursor:pointer}
