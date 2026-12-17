@@ -652,8 +652,9 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const target=staffRoleWrite[1],b=(await body(req))||{},role=String(b.role||'');
           if(!Object.hasOwn(STAFF_TO_USER_ROLE,role))return fail(res,400,'invalid_staff_role');
           if(target===s.user_id)return fail(res,409,'cannot_change_own_role');
-          // Making someone OWNER or SUPER_ADMIN always needs a fresh step-up in this session, whatever the flag says.
-          if(TOP_ROLES.includes(role)&&!stepUpActive(db,s.user_id,s.session_hash))return fail(res,403,'step_up_required');
+          // Making someone a top role, or taking a top role away, always needs a fresh step-up in this session, whatever the flag says (a stolen session cannot demote the other owners).
+          const currentRole=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role;
+          if((TOP_ROLES.includes(role)||TOP_ROLES.includes(currentRole))&&!stepUpActive(db,s.user_id,s.session_hash))return fail(res,403,'step_up_required');
           const u=db.prepare("SELECT id,role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!u)return fail(res,404,'staff_not_found');
           // Re-check inside one synchronous transaction (no await between the checks and the write), so two
           // SUPER_ADMINs demoting each other at the same time cannot both pass: the second finds it is no
@@ -663,6 +664,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(!TOP_ROLES.includes(staffRole(s))){db.exec('ROLLBACK');return fail(res,403,'super_admin_required')}
           const t=db.prepare("SELECT role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!t){db.exec('ROLLBACK');return fail(res,404,'staff_not_found')}
           before=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role||STAFF_ROLE_DEFAULT[t.role];
+          if((TOP_ROLES.includes(role)||TOP_ROLES.includes(before))&&!stepUpActive(db,s.user_id,s.session_hash)){db.exec('ROLLBACK');return fail(res,403,'step_up_required')}
           if(TOP_ROLES.includes(before)&&!TOP_ROLES.includes(role)&&db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role IN ('SUPER_ADMIN','OWNER') AND u.role='ADMIN' AND r.user_id<>?").get(target).n<1){db.exec('ROLLBACK');return fail(res,409,'last_super_admin')}
           db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);clearStepUp(db,target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
           return json(res,200,{id:target,staffRole:role,role:STAFF_TO_USER_ROLE[role]});

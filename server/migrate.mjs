@@ -550,7 +550,8 @@ export const migrations = [
       db.exec(`CREATE TABLE IF NOT EXISTS staff_2fa_attempts(
         user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
         failures INTEGER NOT NULL DEFAULT 0,
-        locked_until_ms INTEGER NOT NULL DEFAULT 0
+        locked_until_ms INTEGER NOT NULL DEFAULT 0,
+        last_failure_ms INTEGER NOT NULL DEFAULT 0
       )`);
     },
     // Down: staff with a new role move to ADMIN (the closest role they could safely hold), the old CHECK returns, and the two-factor

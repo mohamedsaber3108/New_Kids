@@ -6,7 +6,7 @@ import {generateSecret, generateURI, verify} from 'otplib';
 import {encrypt, decrypt} from './vault.mjs';
 
 export const ISSUER = 'USAM Kids';
-export const FREE_TRIES = 5, LOCK_BASE_MS = 30000, LOCK_MAX_MS = 3600000;
+export const FREE_TRIES = 5, LOCK_BASE_MS = 30000, LOCK_MAX_MS = 3600000, DECAY_MS = 24 * 3600 * 1000;
 const CODE = /^\d{6}$/;
 const aad = userId => 'totp:' + userId;
 const problem = code => Object.assign(new Error(code), {code});
@@ -29,9 +29,12 @@ export function createTotp({db, key: masterKey, now = () => new Date().toISOStri
     },
     /** Counts one wrong password or code. Returns the new number of failures. */
     recordFailure(userId) {
-      const failures = (db.prepare('SELECT failures FROM staff_2fa_attempts WHERE user_id=?').get(userId)?.failures || 0) + 1;
+      const prev = db.prepare('SELECT failures, last_failure_ms FROM staff_2fa_attempts WHERE user_id=?').get(userId);
+      // Old failures fade: nothing counted in the last 24 hours means a fresh start.
+      const stale = prev && prev.last_failure_ms < clock() - DECAY_MS;
+      const failures = (prev && !stale ? prev.failures : 0) + 1;
       const until = failures > FREE_TRIES ? clock() + lockFor(failures) : 0;
-      db.prepare('INSERT INTO staff_2fa_attempts(user_id,failures,locked_until_ms) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET failures=excluded.failures,locked_until_ms=excluded.locked_until_ms').run(userId, failures, until);
+      db.prepare('INSERT INTO staff_2fa_attempts(user_id,failures,locked_until_ms,last_failure_ms) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET failures=excluded.failures,locked_until_ms=excluded.locked_until_ms,last_failure_ms=excluded.last_failure_ms').run(userId, failures, until, clock());
       return failures;
     },
     clearFailures: userId => db.prepare('DELETE FROM staff_2fa_attempts WHERE user_id=?').run(userId).changes,

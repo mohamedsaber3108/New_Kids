@@ -114,7 +114,7 @@ test('two SUPER_ADMINs demoting each other at the same time: one wins, at least 
 });
 
 test('the in-transaction checks: a caller demoted after the first check is refused; the last SUPER_ADMIN cannot be demoted',async()=>{
- const {app,call,login}=await start();
+ const {app,call,login,stepUp}=await start();
  try{
   const a=await login('admin@x.test',ADMIN_PW),aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
   const bId=app.db.prepare("SELECT id FROM users WHERE email='mod@x.test'").get().id;
@@ -125,6 +125,7 @@ test('the in-transaction checks: a caller demoted after the first check is refus
   assert.equal((await call('/api/admin/staff/'+aId+'/role',{method:'PUT',cookie:b,body:{role:'SUPPORT'}})).status,403);
   assert.equal(app.db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(aId).role,'SUPER_ADMIN');
   // a demoting b (whose SUPER_ADMIN row does not count): a stays the only real SUPER_ADMIN, which is allowed.
+  await stepUp(a,ADMIN_PW);
   assert.equal((await call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SAFETY_MODERATOR'}})).status,200);
   const src=(await import('node:fs')).readFileSync(new URL('../server/app.mjs',import.meta.url),'utf8');
   const route=src.slice(src.indexOf("if(method==='PUT'&&staffRoleWrite)"),src.indexOf('return json(res,200,{id:target,staffRole:role'));

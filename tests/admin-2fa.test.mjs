@@ -303,3 +303,30 @@ test('a lost master key: enrolled staff get 503 at sign-in, not a crash and not 
     } finally { await orphan.stop(); }
   } finally { await t.stop(); }
 });
+
+test('taking a top role away needs a step-up too, even with the flag OFF', async () => {
+  const t = await start();
+  try {
+    const owner = await t.staff('OWNER');
+    t.addStaff('FINANCE');
+    t.app.db.prepare("UPDATE staff_roles SET role='OWNER' WHERE user_id='u-FINANCE'").run();
+    const demote = () => t.call('/api/admin/staff/u-FINANCE/role', {method: 'PUT', cookie: owner, body: {role: 'SUPPORT'}});
+    const early = await demote();
+    assert.equal(early.status, 403); assert.equal(early.data.error, 'step_up_required');
+    assert.equal(t.app.db.prepare("SELECT role FROM staff_roles WHERE user_id='u-FINANCE'").get().role, 'OWNER', 'nothing changed');
+    await t.call('/api/admin/security/step-up', {method: 'POST', cookie: owner, body: {password: ADMIN_PW}});
+    assert.equal((await demote()).status, 200);
+  } finally { await t.stop(); }
+});
+
+test('old wrong tries fade: after a day without a failure the counter starts again', async () => {
+  const t = await start();
+  try {
+    await t.enrol('OWNER');
+    for (let i = 0; i < 4; i++) await t.login('OWNER', '000000');
+    assert.equal(t.app.db.prepare("SELECT failures FROM staff_2fa_attempts WHERE user_id='u-OWNER'").get().failures, 4);
+    t.app.db.prepare("UPDATE staff_2fa_attempts SET last_failure_ms=? WHERE user_id='u-OWNER'").run(Date.now() - 25 * 3600 * 1000);
+    await t.login('OWNER', '000000');
+    assert.equal(t.app.db.prepare("SELECT failures FROM staff_2fa_attempts WHERE user_id='u-OWNER'").get().failures, 1);
+  } finally { await t.stop(); }
+});
