@@ -85,12 +85,16 @@ export function createGeneratorRegistry({db, definitions, audit, now = () => new
       const d = need(id);
       if (!Number.isInteger(version) || version < 1 || !Number.isInteger(seeds) || seeds < 0 || typeof passed !== 'boolean') throw problem('invalid_run');
       inTransaction(() => {
+        const wasOn = state(d.id)?.enabled === 1;
         db.prepare('INSERT INTO generator_state(generator_id,enabled,tested_version,tested_seeds,tests_passed,tested_at,updated_by,updated_at) VALUES(?,0,?,?,?,?,?,?) ON CONFLICT(generator_id) DO UPDATE SET tested_version=excluded.tested_version,tested_seeds=excluded.tested_seeds,tests_passed=excluded.tests_passed,tested_at=excluded.tested_at,updated_by=excluded.updated_by,updated_at=excluded.updated_at')
           .run(d.id, version, seeds, passed ? 1 : 0, now(), actor, now());
-        // A new result that does not pass for the current version switches the generator off: it must not keep serving the gate on an old pass.
-        if (!(passed && version === d.version && seeds >= REQUIRED_SEEDS)) db.prepare('UPDATE generator_state SET enabled=0 WHERE generator_id=?').run(d.id);
+        audit?.(actor, 'GENERATOR_TESTED:' + (passed ? 'pass' : 'fail') + ':v' + version, 'generator', d.id);
+        // A new result that does not pass for the current version switches the generator off (and says so in the audit): it must not keep serving the gate on an old pass.
+        if (!(passed && version === d.version && seeds >= REQUIRED_SEEDS)) {
+          db.prepare('UPDATE generator_state SET enabled=0, enabled_version=NULL WHERE generator_id=?').run(d.id);
+          if (wasOn) audit?.(actor, 'GENERATOR_DISABLED', 'generator', d.id);
+        }
       });
-      audit?.(actor, 'GENERATOR_TESTED:' + (passed ? 'pass' : 'fail') + ':v' + version, 'generator', d.id);
       return api.get(d.id);
     },
 

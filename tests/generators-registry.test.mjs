@@ -106,13 +106,14 @@ test('state: a generator starts OFF and untested, counts only after a passing ru
 });
 
 test('state: a failed or short or old run switches the generator off at once, and a new version needs a new run', () => {
-  const {db, registry} = setup();
+  const {db, registry, log} = setup();
   try {
     registry.recordPropertyRun('math.base_ten.a', {version: 1, seeds: REQUIRED_SEEDS, passed: true});
     registry.setEnabled('math.base_ten.a', true, {actor: 'u1', reason: 'ready to go live'});
     assert.equal(registry.eligible().length, 1);
     registry.recordPropertyRun('math.base_ten.a', {version: 1, seeds: REQUIRED_SEEDS, passed: false});
     assert.equal(registry.get('math.base_ten.a').enabled, false, 'a failed run switches it off');
+    assert.deepEqual(log.slice(-2).map(x => x[1]), ['GENERATOR_TESTED:fail:v1', 'GENERATOR_DISABLED'], 'and the audit says it was switched off');
     assert.deepEqual(registry.eligible(), []);
     registry.recordPropertyRun('math.base_ten.a', {version: 1, seeds: REQUIRED_SEEDS, passed: true});
     assert.equal(registry.get('math.base_ten.a').enabled, false, 'passing again does not switch it back on by itself');
