@@ -1,7 +1,7 @@
 // T014 (P-34) batch 2: odd_one_out, estimate, timeline, categorize_table, rank, listen_choose, write_short, plan_builder.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {BATCH_1, BATCH_2, SUPPORTED_TYPES, activityType, publicView, scoreActivityV2} from '../server/engines/activities/registry.mjs';
+import {BATCH_1, BATCH_2, BATCH_3, SUPPORTED_TYPES, activityType, publicView, scoreActivityV2} from '../server/engines/activities/registry.mjs';
 import {setMissionCatalog, missionPublic, scoreStep} from '../server/engines/activities/runtime.mjs';
 import {createApp} from '../server/app.mjs';
 
@@ -44,7 +44,7 @@ const good = {
 test('batch 2 lists the eight types, batch 1 is unchanged, and every type has an archetype, bands and an accessibility path', () => {
   assert.deepEqual(BATCH_2, ['odd_one_out', 'estimate', 'timeline', 'categorize_table', 'rank', 'listen_choose', 'write_short', 'plan_builder']);
   assert.equal(BATCH_1.length, 9);
-  assert.deepEqual(SUPPORTED_TYPES, [...BATCH_1, ...BATCH_2]);
+  assert.deepEqual(SUPPORTED_TYPES, [...BATCH_1, ...BATCH_2, ...BATCH_3]);
   for (const id of BATCH_2) {
     const type = activityType(id);
     assert.ok(type.archetype && type.bands.length > 0 && type.a11y.length > 0, id);
@@ -53,7 +53,7 @@ test('batch 2 lists the eight types, batch 1 is unchanged, and every type has an
   }
   assert.ok(activityType('listen_choose').a11y.includes('text transcript for every sound'), 'a sound always has a text alternative');
   assert.ok(activityType('listen_choose').a11y.includes('no autoplay'));
-  assert.equal(activityType('parsons'), null, 'batch 3 types are not supported yet');
+  assert.equal(activityType('debug_fix'), null, 'a type that is still deferred is not supported');
 });
 
 test('batch 2 payload validation rejects missing or malformed fields', () => {
@@ -155,7 +155,7 @@ function mission(id) {
   return {id, schema_version: 2, version: 1, domain: 'code', level: 2, band: 'C', kind: 'practice', skill_ids: ['code.L02.s1'], title: bi('اختبار', 'Test'), objective: bi('يتعلم', 'Learn'), companion: 'codey', estimated_minutes: 10, steps, keys: Object.fromEntries(BATCH_2.map((t, i) => ['k' + (i + 1), keys[t]])), provenance: {source: 'authored', license: 'owner'}, review: {status: 'published'}};
 }
 
-test('a mission of batch 2 steps is public without keys and is scored step by step; batch 3 types are refused', () => {
+test('a mission of batch 2 steps is public without keys and is scored step by step; deferred types are refused', () => {
   const m = mission('code.L02.batch2');
   setMissionCatalog([m]);
   try {
@@ -163,8 +163,8 @@ test('a mission of batch 2 steps is public without keys and is scored step by st
     assert.equal(pub.steps.length, 8);
     assert.doesNotMatch(JSON.stringify(pub), /answer_key_ref|correct_ids|"solution"|"rubric"|tolerance|equivalents|distractor/);
     BATCH_2.forEach((type, i) => assert.equal(scoreStep(m, i + 1, good[type]).correct, true, type));
-    const wrong = {...m, steps: [{...m.steps[0], activity: {...m.steps[0].activity, type: 'parsons'}}]};
-    assert.throws(() => missionPublic(wrong), /unsupported_activity_type:parsons/);
+    const wrong = {...m, steps: [{...m.steps[0], activity: {...m.steps[0].activity, type: 'debug_fix'}}]};
+    assert.throws(() => missionPublic(wrong), /unsupported_activity_type:debug_fix/);
   } finally { setMissionCatalog([]); }
 });
 

@@ -34,7 +34,7 @@ function shuffle(items, seedText) {
   return out;
 }
 
-const FORBIDDEN_KEY_NAMES = new Set(['answer', 'answer_key_ref', 'answers', 'blanks', 'correct', 'correct_id', 'correct_ids', 'correct_why_id', 'distractor_misconceptions', 'hints_used', 'key', 'keys', 'misconception', 'misconception_id', 'misconceptions', 'reason_quality', 'rubric', 'solution', 'target', 'tolerance', 'equivalents', 'numeric_checks']);
+const FORBIDDEN_KEY_NAMES = new Set(['answer', 'answer_key_ref', 'answers', 'blanks', 'correct', 'correct_id', 'correct_ids', 'correct_why_id', 'distractor_misconceptions', 'hints_used', 'key', 'keys', 'misconception', 'misconception_id', 'misconceptions', 'reason_quality', 'rubric', 'solution', 'target', 'tolerance', 'equivalents', 'numeric_checks', 'hidden_tests', 'reference_solution', 'required_concepts', 'accepted_alternatives', 'distractor_ids']);
 export function assertNoKeys(value, path = 'payload') {  if (Array.isArray(value)) { value.forEach((v, i) => assertNoKeys(v, path + '[' + i + ']')); return; }
   if (!value || typeof value !== 'object') return;
   for (const [k, v] of Object.entries(value)) {
@@ -228,6 +228,31 @@ function scoreMake(key, response, payload) {
   return {...base, correct: true, partial: 1, evidence_weight: 0.25};
 }
 
+// Batch 3 (T014): pieces put into numbered slots (sentence, argument, equation, pattern), and a typed program output.
+function scoreAssemble(key, response) {
+  const solution = ids(key?.solution) ? key.solution : [];
+  const alternatives = Array.isArray(key?.accepted_alternatives) ? key.accepted_alternatives.filter(ids) : [];
+  const got = ids(response?.slots) ? response.slots : [];
+  const distinct = new Set(got).size === got.length;
+  const all = [solution, ...alternatives].filter(a => a.length > 0);
+  if (!all.length) return {correct: false, partial: 0, evidence_weight: 0};
+  const correct = distinct && all.some(a => a.length === got.length && a.every((id, i) => id === got[i]));
+  const best = all.reduce((m, a) => Math.max(m, a.filter((id, i) => got[i] === id).length / a.length), 0);
+  const partial = distinct ? best : 0;
+  return {correct, partial: correct ? 1 : partial, evidence_weight: correct ? 1 : partial * 0.5};
+}
+
+const outputText = value => String(value ?? '').normalize('NFKC').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\r\n?/g, '\n').split('\n').map(l => l.trim().replace(/\s+/g, ' ')).join('\n').trim();
+function scorePredict(key, response) {
+  const accepted = (Array.isArray(key?.hidden_tests) ? key.hidden_tests : []).map(t => t?.expected).filter(x => typeof x === 'string' && x.trim() !== '');
+  const text = typeof response?.text === 'string' && response.text.length <= 2000 ? outputText(response.text) : '';
+  if (!accepted.length || !text) return {correct: false, partial: 0, evidence_weight: 0};
+  const correct = accepted.some(x => outputText(x) === text);
+  return {correct, partial: correct ? 1 : 0, evidence_weight: correct ? 1 : 0};
+}
+
+const assemblePalette = p => Array.isArray(p.palette) && p.palette.length >= 2 && p.palette.length <= 16 && p.palette.every(i => ok(i) && typeof i.id === 'string' && /^i[0-9]{1,2}$/.test(i.id) && bi(i.text)) && new Set(p.palette.map(i => i.id)).size === p.palette.length;
+const assembleOk = p => assemblePalette(p) && Number.isInteger(p.slots) && p.slots >= 1 && p.slots <= p.palette.length && p.grid === undefined;
 const arrangeItems = p => Array.isArray(p.items) && p.items.length >= 3 && p.items.length <= 10 && p.items.every(i => ok(i) && typeof i.id === 'string' && bi(i.text));
 const makeFields = p => Array.isArray(p.fields) && p.fields.length >= 1 && p.fields.length <= 8 && p.fields.every(f => ok(f) && typeof f.id === 'string' && bi(f.label) && ['text', 'number', 'choice', 'blank'].includes(f.kind) && (f.kind !== 'choice' || choices(f.options)));
 
@@ -335,6 +360,42 @@ const TYPES = {
     score: (key, response, payload) => scoreMake(key, response, payload),
     a11y: ['labelled inputs', 'step by step fields', 'private by default', 'no voice or drawing required'],
   },
+  sentence_puzzle: {
+    archetype: 'A4_assemble', bands: 'ABC',
+    validatePayload: p => validateCommon(p, 'sentence_puzzle', ['palette', 'slots']) && assembleOk(p),
+    score: (key, response) => scoreAssemble(key, response),
+    a11y: ['a select for every slot', 'keyboard complete', 'no drag required', 'slot position announced'],
+  },
+  argument_puzzle: {
+    archetype: 'A4_assemble', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'argument_puzzle', ['palette', 'slots']) && assembleOk(p),
+    score: (key, response) => scoreAssemble(key, response),
+    a11y: ['a select for every slot', 'keyboard complete', 'no drag required', 'slot position announced'],
+  },
+  equation_build: {
+    archetype: 'A4_assemble', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'equation_build', ['palette', 'slots']) && assembleOk(p),
+    score: (key, response) => scoreAssemble(key, response),
+    a11y: ['a select for every slot', 'keyboard complete', 'no drag required', 'pieces read as numbers and signs'],
+  },
+  pattern_build: {
+    archetype: 'A4_assemble', bands: 'ABC',
+    validatePayload: p => validateCommon(p, 'pattern_build', ['palette', 'slots']) && assembleOk(p),
+    score: (key, response) => scoreAssemble(key, response),
+    a11y: ['a select for every slot', 'keyboard complete', 'pieces have text names, not only colours', 'no drag required'],
+  },
+  parsons: {
+    archetype: 'A3_arrange', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'parsons', ['items', 'mode']) && arrangeItems(p) && p.mode === 'order',
+    score: (key, response) => scoreArrange(key, response),
+    a11y: ['up/down buttons', 'position announced', 'code lines read in order', 'no drag required'],
+  },
+  predict_output: {
+    archetype: 'A6_code_run', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'predict_output', ['surface', 'starter']) && ['pseudo', 'python', 'math_expr'].includes(p.surface) && typeof p.starter === 'string' && p.starter.length > 0 && p.starter.length <= 2000 && (p.visible_tests === undefined || (Array.isArray(p.visible_tests) && p.visible_tests.length <= 5 && p.visible_tests.every(t => ok(t) && typeof t.input === 'string' && typeof t.expected === 'string'))),
+    score: (key, response) => scorePredict(key, response),
+    a11y: ['code is text, readable by a screen reader', 'labelled answer box', 'nothing is run', 'no timer'],
+  },
   reflect: {
     archetype: 'A10_submit_reflect', bands: 'ABCD',
     validatePayload: p => validateCommon(p, 'reflect', ['mode']) && ['upload', 'project', 'record', 'read_aloud', 'reflect_faces', 'reflect_text', 'routine', 'family'].includes(p.mode),
@@ -346,7 +407,10 @@ const TYPES = {
 export const BATCH_1 = Object.freeze(['choose_one', 'choose_many', 'true_false_why', 'choose_with_reason', 'order', 'sort', 'match', 'cloze', 'reflect']);
 export const BATCH_2 = Object.freeze(['odd_one_out', 'estimate', 'timeline', 'categorize_table', 'rank', 'listen_choose', 'write_short', 'plan_builder']);
 /** Every type the runtime can play. A type of a later batch is refused until it is added here. */
-export const SUPPORTED_TYPES = Object.freeze([...BATCH_1, ...BATCH_2]);
+export const BATCH_3 = Object.freeze(['sentence_puzzle', 'argument_puzzle', 'equation_build', 'pattern_build', 'parsons', 'predict_output']);
+/** Batch 3 types the runtime cannot play yet: block_puzzle needs Blockly (P-08), debug_fix needs a code sandbox. They stay refused. */
+export const BATCH_3_DEFERRED = Object.freeze(['block_puzzle', 'debug_fix']);
+export const SUPPORTED_TYPES = Object.freeze([...BATCH_1, ...BATCH_2, ...BATCH_3]);
 
 export function activityType(type) {
   const found = TYPES[type];
@@ -361,7 +425,10 @@ export function publicView(type, payload) {
   assertNoKeys(payload);
   const copy = JSON.parse(JSON.stringify(payload));
   // A deterministic shuffle per payload, stable across reloads and never the authored order.
-  if (['order', 'sort', 'timeline', 'rank', 'categorize_table'].includes(type) && Array.isArray(copy.items) && copy.items.length > 1) {
+  if (['sentence_puzzle', 'argument_puzzle', 'equation_build', 'pattern_build'].includes(type) && Array.isArray(copy.palette) && copy.palette.length > 1) {
+    copy.palette = shuffle(copy.palette, type + ':' + copy.palette.map(i => i.id).join(','));
+  }
+  if (['order', 'sort', 'timeline', 'rank', 'categorize_table', 'parsons'].includes(type) && Array.isArray(copy.items) && copy.items.length > 1) {
     copy.items = shuffle(copy.items, type + ':' + copy.items.map(i => i.id).join(','));
   }
   return copy;

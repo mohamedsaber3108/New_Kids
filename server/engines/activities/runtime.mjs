@@ -78,7 +78,7 @@ export function missionPublic(mission) {
     assertNoKeys(s.say || {}, 'step.say');
     if (s.activity.prompt) assertNoKeys(s.activity.prompt, 'step.prompt');
     const payload = publicView(type, s.activity.payload);
-    if (type === 'order' || type === 'timeline' || type === 'rank') {
+    if (type === 'order' || type === 'timeline' || type === 'rank' || type === 'parsons') {
       const ref = s.activity.answer_key_ref;
       avoidSolvedOrder(payload, ref ? mission.keys?.[ref] : s.activity.keys);
     }
