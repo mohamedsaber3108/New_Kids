@@ -32,7 +32,7 @@ const DEFS = {
   E22: {paths: ['server/engines/monthly-report.mjs'], mode: 'queue_email', detail: 'queue email; show in admin outbox'},
   E23: {paths: ['server/engines/item-analysis.mjs'], mode: 'last_report', detail: 'show the last report; run no new analysis'},
   E24: {tables: ['feature_flags', 'experiment_drafts'], mode: 'flags_only', detail: 'keep flags; run no experiment'},
-  E25: {paths: ['server/routes/content.mjs'], enforced: true, mode: 'js_content_only', detail: 'serve the built-in missions only; ignore CMS versions'},
+  E25: {paths: ['server/routes/content.mjs'], enforced: true, mode: 'js_content_only', detail: 'serve the built-in missions only; ignore CMS versions (a session already started keeps its pinned copy)'},
   E26: {tables: ['feature_flags'], enforced: true, mode: 'captions_only', detail: 'play pre-rendered V0 clip; else captions only'},
   E27: {paths: [], mode: 'online_only', detail: 'no offline cache; the app works online'},
   E28: {paths: [], mode: 'default_contrast', detail: 'use the default contrast and size'},

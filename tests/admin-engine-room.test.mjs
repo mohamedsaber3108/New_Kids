@@ -159,11 +159,43 @@ test('enforced pause E17: the live tutor is skipped and the child gets the appro
     const ask = () => t.call('/api/assist', {method: 'POST', cookie: kid.learner, body: {message: 'help me with loops', companionId: 'codey'}});
     const before = await ask();
     assert.equal(before.status, 200, JSON.stringify(before.data)); assert.equal(before.data.mode, 'LIVE_AI'); assert.equal(live, 1);
+    assert.ok((await t.call('/api/admin/engines/E17', {cookie: admin})).data.engine.lastRun, 'a good live answer is a run on the card');
+    const controls = () => t.call('/api/guardian/children/' + kid.learnerId + '/controls', {cookie: kid.guardian});
+    assert.equal((await controls()).data.controls.liveAiAvailable, true);
     await t.call('/api/admin/engines/E17/pause', {method: 'POST', cookie: admin, body: {reason: 'tutor gave a wrong answer'}});
+    assert.equal((await controls()).data.controls.liveAiAvailable, false, 'guardians are not offered a tutor that is paused');
     const paused = await ask();
     assert.equal(paused.data.mode, 'GUIDED_RULES'); assert.equal(live, 1, 'the provider was not called');
     await t.call('/api/admin/engines/E17/resume', {method: 'POST', cookie: admin, body: {reason: 'tutor checked again'}});
     assert.equal((await ask()).data.mode, 'LIVE_AI');
+  } finally { await t.stop(); }
+});
+
+test('E17 feeds the engine room: a provider failure and a blocked reply are counted errors, and the error threshold can pause the tutor', async () => {
+  let reason = 'error';
+  const t = await startAdminApp({aiGuide: async () => ({ok: false, reason})});
+  try {
+    const admin = await t.staff('ADMIN'), kid = t.mintLearner({liveAi: true});
+    await t.call('/api/admin/engines/E17/config', {method: 'PUT', cookie: admin, body: {values: {error_pause_threshold: 3}, reason: 'pause after three failures'}});
+    const ask = () => t.call('/api/assist', {method: 'POST', cookie: kid.learner, body: {message: 'help me with loops', companionId: 'codey'}});
+    assert.equal((await ask()).data.mode, 'GUIDED_RULES', 'the child still gets rule-based help');
+    reason = 'blocked_output'; await ask();
+    reason = 'limit'; await ask();
+    assert.equal((await t.call('/api/admin/engines/E17', {cookie: admin})).data.engine.errors.lastHour, 2, 'a limit is not an error');
+    reason = 'error'; await ask();
+    const card = (await t.call('/api/admin/engines/E17', {cookie: admin})).data.engine;
+    assert.equal(card.status, 'paused'); assert.match(card.pausedReason, /automatic/);
+  } finally { await t.stop(); }
+});
+
+test('the cost ledger accepts fixed words and ids only: a key-shaped or free text value is refused', async () => {
+  const t = await startAdminApp();
+  try {
+    const room = createEngineRoom({db: t.app.db, audit: () => {}});
+    const ok = {engine_id: 'E14', role: 'writer', tuple: 'provider-1/model.v2:q4', cost_usd: 0.5, batch_id: 'batch_2026-12-17'};
+    room.ledger.record(ok);
+    for (const bad of [{role: 'Writer With Spaces'}, {role: 'sk-live-abc'}, {tuple: 'sk-live-' + 'a1B2c3D4'.repeat(12)}, {tuple: 'has space'}, {tuple: ''}, {batch_id: 'a b'}, {batch_id: 'x'.repeat(61)}]) assert.throws(() => room.ledger.record({...ok, ...bad}), /invalid_cost/, JSON.stringify(bad));
+    assert.equal(t.app.db.prepare('SELECT count(*) AS n FROM cost_ledger').get().n, 1);
   } finally { await t.stop(); }
 });
 
@@ -175,14 +207,26 @@ test('enforced pause E25: CMS-only missions disappear while the CMS engine is pa
     const made = await t.call('/api/admin/content', {method: 'POST', cookie: admin, body: {id, kind: 'mission', titleAr: 'عنوان', titleEn: 'Title', payload, source: 'authored', license: 'owner', attribution: 'USAM', reviewedBy: 'reviewer'}});
     assert.equal(made.status, 201, JSON.stringify(made.data));
     for (const to of ['PEDAGOGY_REVIEW', 'SAFETY_REVIEW', 'PUBLISHED']) assert.equal((await t.call('/api/admin/content/' + id + '/transition', {method: 'POST', cookie: admin, body: {to}})).status, 200, to);
+    const kid = t.mintLearner();
     const ids = async () => (await t.call('/api/admin/curriculum', {cookie: admin})).data.missions.map(m => m.id);
+    const catalogIds = async () => (await t.call('/api/catalog', {cookie: kid.learner})).data.missions.map(m => m.id);
+    const attempt = () => t.call('/api/attempts', {method: 'POST', cookie: kid.learner, body: {missionId: id, answers: payload.questions.map(() => 0)}});
     assert.ok((await ids()).includes(id), 'served while active');
+    assert.ok((await catalogIds()).includes(id), 'in the learner catalog while active');
+    assert.ok((await attempt()).status < 400, 'a child can answer it while active');
     await t.call('/api/admin/engines/E25/pause', {method: 'POST', cookie: admin, body: {reason: 'bad content published by mistake'}});
     const paused = await ids();
     assert.ok(!paused.includes(id), 'the CMS mission is gone while paused');
     assert.equal(paused.length, missions.length, 'the built-in list is complete');
+    assert.ok(!(await catalogIds()).includes(id), 'gone from the learner catalog too');
+    assert.equal((await catalogIds()).length, missions.length);
+    const refused = await attempt();
+    assert.equal(refused.status, 400); assert.equal(refused.data.error, 'invalid_attempt', 'and it cannot be scored while paused');
+    const builtIn = await t.call('/api/attempts', {method: 'POST', cookie: kid.learner, body: {missionId: missions[0].id, answers: missions[0].questions.map(() => 0)}});
+    assert.ok(builtIn.status < 400, 'built-in missions still work: ' + JSON.stringify(builtIn.data));
     await t.call('/api/admin/engines/E25/resume', {method: 'POST', cookie: admin, body: {reason: 'content fixed'}});
     assert.ok((await ids()).includes(id));
+    assert.ok((await catalogIds()).includes(id));
   } finally { await t.stop(); }
 });
 

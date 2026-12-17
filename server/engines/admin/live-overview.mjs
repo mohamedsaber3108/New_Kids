@@ -12,17 +12,20 @@ export const bucket = n => (n > 0 && n < PRIVACY_MIN ? {value: null, hidden: tru
 export function liveOverview({db, room, alerts, now = () => new Date().toISOString()}) {
   const at = Date.parse(now()), today = dayStart(at), recent = new Date(at - ACTIVE_WINDOW_MS).toISOString();
   const activeLearners = db.prepare('SELECT count(DISTINCT learner_id) AS n FROM learning_events WHERE at>=?').get(recent).n;
-  const minutes = db.prepare('SELECT COALESCE(SUM(duration_ms),0) AS ms FROM learning_events WHERE at>=? AND duration_ms>0').get(today).ms / 60000;
+  // Minutes are shown only when at least PRIVACY_MIN children are behind them (today, and again for each hour), so one child's time is never visible.
+  const today_ = db.prepare('SELECT COALESCE(SUM(duration_ms),0) AS ms, count(DISTINCT learner_id) AS kids FROM learning_events WHERE at>=? AND duration_ms>0').get(today);
+  const minutes = today_.kids >= PRIVACY_MIN ? today_.ms / 60000 : null;
   const masteries = db.prepare("SELECT count(*) AS n FROM skill_mastery WHERE state='MASTERED' AND updated_at>=?").get(today).n;
   // Hourly learning minutes for the day, for the small chart: 24 numbers, no child data.
   const byHour = Array.from({length: 24}, () => 0);
-  for (const r of db.prepare("SELECT substr(at,12,2) AS h, COALESCE(SUM(duration_ms),0) AS ms FROM learning_events WHERE at>=? AND duration_ms>0 GROUP BY h").all(today)) byHour[Number(r.h)] = Math.round(r.ms / 60000);
+  for (const r of db.prepare("SELECT substr(at,12,2) AS h, COALESCE(SUM(duration_ms),0) AS ms, count(DISTINCT learner_id) AS kids FROM learning_events WHERE at>=? AND duration_ms>0 GROUP BY h").all(today)) byHour[Number(r.h)] = r.kids >= PRIVACY_MIN ? Math.round(r.ms / 60000) : null;
   const factoryEngines = ['E14', 'E15'].map(id => room.card(id));
   const factory = factoryEngines.some(c => c.status === 'paused') ? 'paused' : factoryEngines.every(c => c.built) ? 'running' : 'not_built';
   return {
     generatedAt: now(),
     activeLearners: {...bucket(activeLearners), windowMin: ACTIVE_WINDOW_MS / 60000},
-    learningMinutesToday: Math.round(minutes),
+    learningMinutesToday: minutes === null ? {value: null, hidden: true} : {value: Math.round(minutes), hidden: false},
+    // null for an hour with fewer than PRIVACY_MIN children; the chart draws it as empty.
     learningMinutesByHour: byHour,
     newMasteriesToday: bucket(masteries),
     factory: {status: factory, engines: factoryEngines.map(c => ({id: c.id, status: c.status, built: c.built}))},

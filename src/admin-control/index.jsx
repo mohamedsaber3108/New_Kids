@@ -45,6 +45,9 @@ const ERRORS = {
   dry_run_required: ['جرّب القاعدة بلا تنفيذ بعد آخر تعديل أولًا.', 'Dry-run the rule after the last edit first.'],
   dry_run_failed: ['فشلت تجربة القاعدة.', 'The dry-run failed.'],
   not_enabled: ['القاعدة غير مفعّلة.', 'The rule is not switched on.'],
+  automation_disabled: ['الأتمتة متوقفة: شغّل العلم AUTOMATION_ENABLED أولًا.', 'Automation is off: turn the AUTOMATION_ENABLED flag on first.'],
+  invalid_alert: ['قيمة تنبيه غير صحيحة.', 'An alert value is not valid.'],
+  invalid_flag: ['قيمة العلم غير صحيحة.', 'The flag value is not valid.'],
 };
 const PROVIDERS = ['ai', 'email', 'payments', 'voice', 'storage', 'other'];
 

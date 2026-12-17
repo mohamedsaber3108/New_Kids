@@ -2,7 +2,7 @@
 // An alert holds a fixed kind code and a few fixed params (an engine id, an item id, a number). Never child text, never a free message,
 // so the same alert is safe in the panel, in the audit trail and in an email. Email goes to staff accounts only, never to guardians or children.
 import {randomUUID} from 'node:crypto';
-import {dayStart, ERROR_WINDOW_MS} from './engine-room.mjs';
+import {dayStart} from './engine-room.mjs';
 
 const problem = code => Object.assign(new Error(code), {code});
 
@@ -85,7 +85,7 @@ export function createAlerts({db, audit, now = () => new Date().toISOString(), r
     evaluate() {
       let created = 0;
       const t = api.thresholds(), at = Date.parse(now());
-      const windowMs = t.error_spike_window_min.value * 60000 || ERROR_WINDOW_MS;
+      const windowMs = t.error_spike_window_min.value * 60000;
       for (const id of room.list()) {
         const n = room.errorsSince(id, at - windowMs);
         if (n >= t.error_spike_count.value && api.raise({kind: 'error_spike', engineId: id, params: {errors: n, window_min: t.error_spike_window_min.value}, dedupeKey: 'error_spike:' + id}).created) created++;
@@ -105,8 +105,11 @@ export function createAlerts({db, audit, now = () => new Date().toISOString(), r
       const rows = db.prepare('SELECT id, kind FROM alerts WHERE email_status IS NULL AND created_at>=? ORDER BY created_at LIMIT 20').all(since);
       let sent = 0, failed = 0;
       for (const row of rows) {
+        // No provider or public address yet: leave the alert unsent, so it still goes out (within 24 hours) once they exist.
         const to = api.recipients();
-        if (!emailSender || !publicOrigin || !to.length) { db.prepare("UPDATE alerts SET email_status='unavailable' WHERE id=?").run(row.id); continue; }
+        if (!emailSender || !publicOrigin || !to.length) continue;
+        // Claim the alert first: a second overlapping run finds it taken and sends nothing.
+        if (db.prepare("UPDATE alerts SET email_status='sending' WHERE id=? AND email_status IS NULL").run(row.id).changes !== 1) continue;
         let ok = 0;
         for (const address of to) {
           try { await emailSender({to: address, alertKind: row.kind, alertUrl: publicOrigin.replace(/\/$/, '') + '/admin/control/live'}); ok++; } catch { log({level: 'error', msg: 'alert_email_failed', kind: row.kind}); }

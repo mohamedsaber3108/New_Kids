@@ -21,15 +21,15 @@ const REFRESH_MS = 60000;
 
 /** Inline bar chart of the learning minutes per hour. The same numbers are in a table for screen readers. */
 function Hours({tr, values}) {
-  const max = Math.max(1, ...values);
+  const max = Math.max(1, ...values.map(v => v || 0));
   const label = tr('دقائق التعلم في كل ساعة اليوم', 'Learning minutes in each hour today');
   return <figure className="ctl-chart">
     <svg viewBox="0 0 240 60" role="img" aria-label={label} preserveAspectRatio="none">
-      {values.map((v, h) => <rect key={h} x={h * 10 + 1} y={60 - (v / max) * 56} width="8" height={(v / max) * 56} className="ctl-bar"/>)}
+      {values.map((v, h) => <rect key={h} x={h * 10 + 1} y={60 - ((v || 0) / max) * 56} width="8" height={((v || 0) / max) * 56} className="ctl-bar"/>)}
     </svg>
     <figcaption>{label}</figcaption>
     <table className="sr-only"><caption>{label}</caption><thead><tr><th scope="col">{tr('الساعة', 'Hour')}</th><th scope="col">{tr('دقائق', 'Minutes')}</th></tr></thead>
-      <tbody>{values.map((v, h) => <tr key={h}><td>{h}</td><td>{v}</td></tr>)}</tbody></table>
+      <tbody>{values.map((v, h) => <tr key={h}><td>{h}</td><td>{v === null ? tr('أقل من 5 أطفال', 'Fewer than 5 children') : v}</td></tr>)}</tbody></table>
   </figure>;
 }
 
@@ -67,7 +67,7 @@ export function Live({tr, say, status}) {
     {!o ? <p>{tr('جارٍ التحميل…', 'Loading…')}</p> : <>
       <ul className="ctl-stats" aria-label={tr('مؤشرات اليوم', 'Today numbers')}>
         <Stat title={tr('أطفال نشطون الآن', 'Active children now')}>{count(o.activeLearners)}</Stat>
-        <Stat title={tr('دقائق التعلم اليوم', 'Learning minutes today')}>{o.learningMinutesToday}</Stat>
+        <Stat title={tr('دقائق التعلم اليوم', 'Learning minutes today')}>{count(o.learningMinutesToday)}</Stat>
         <Stat title={tr('إتقان جديد اليوم', 'New masteries today')}>{count(o.newMasteriesToday)}</Stat>
         <Stat title={tr('صحة المصنع', 'Factory health')}>{pick(FACTORY[o.factory.status] || FACTORY.not_built)}</Stat>
         <Stat title={tr('التكلفة اليوم', 'Cost today')}><bdi dir="ltr">${o.costTodayUsd.toFixed(2)}</bdi></Stat>

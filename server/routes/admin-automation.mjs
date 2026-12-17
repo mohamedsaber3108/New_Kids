@@ -4,7 +4,7 @@ import {liveOverview} from '../engines/admin/live-overview.mjs';
 
 const KNOWN = {
   not_found: 404, unknown_template: 400, invalid_params: 400, invalid_name: 400, invalid_interval: 400, invalid_threshold: 400, invalid_alert: 400,
-  too_many_rules: 409, dry_run_required: 409, dry_run_failed: 409, not_enabled: 409,
+  too_many_rules: 409, dry_run_required: 409, dry_run_failed: 409, not_enabled: 409, automation_disabled: 409,
 };
 
 /** h: db, s, method, p, req, res, json, fail, body, limited, room, alerts, automations, now */

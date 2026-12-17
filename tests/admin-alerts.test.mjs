@@ -101,11 +101,16 @@ test('email: no provider, no public address, a failing provider and an old alert
     const none = modules(t, {flags: {ADMIN_ALERT_EMAILS: true}});
     none.alerts.raise({kind: 'error_spike', engineId: 'E23', params: {errors: 5}, dedupeKey: 'a1'});
     assert.deepEqual(await none.alerts.deliverPending(), {sent: 0, failed: 0, skipped: false});
-    assert.equal(none.alerts.list()[0].emailStatus, 'unavailable', 'no provider: shown in the panel only');
+    assert.equal(none.alerts.list()[0].emailStatus, null, 'no provider: shown in the panel only, and left unsent');
     const noOrigin = modules(t, {flags: {ADMIN_ALERT_EMAILS: true}, emailSender: async () => {}});
     noOrigin.alerts.raise({kind: 'error_spike', engineId: 'E22', params: {errors: 5}, dedupeKey: 'a2'});
     await noOrigin.alerts.deliverPending();
-    assert.equal(noOrigin.alerts.list().find(a => a.engineId === 'E22').emailStatus, 'unavailable', 'no public address for the link');
+    assert.equal(noOrigin.alerts.list().find(a => a.engineId === 'E22').emailStatus, null, 'no public address for the link: left unsent');
+    // once a provider and a public address exist, the same alerts go out
+    const sentLater = [];
+    const later = modules(t, {flags: {ADMIN_ALERT_EMAILS: true}, publicOrigin: 'https://kids.example.test', emailSender: async msg => { sentLater.push(msg.alertKind); }});
+    assert.deepEqual(await later.alerts.deliverPending(), {sent: 2, failed: 0, skipped: false});
+    assert.deepEqual(sentLater, ['error_spike', 'error_spike'], 'one message for the one staff account, per alert');
     let tries = 0;
     const failing = modules(t, {flags: {ADMIN_ALERT_EMAILS: true}, publicOrigin: 'https://kids.example.test', emailSender: async () => { tries++; throw new Error('email_delivery_failed'); }});
     failing.alerts.raise({kind: 'voice_rerender', params: {line_id: 'l1'}, dedupeKey: 'a3'});
@@ -118,6 +123,31 @@ test('email: no provider, no public address, a failing provider and an old alert
     assert.deepEqual(await late.alerts.deliverPending(), {sent: 0, failed: 0, skipped: false});
     assert.equal(late.alerts.list().find(a => a.kind === 'automation_failed').emailStatus, null);
   } finally { await t.stop(); }
+});
+
+test('email: two overlapping delivery runs send each alert once (the first claims it), and the scheduler itself does not overlap', async () => {
+  let calls = 0, release;
+  const gate = new Promise(r => { release = r; });
+  const t = await startAdminApp();
+  try {
+    const m = modules(t, {flags: {ADMIN_ALERT_EMAILS: true}, publicOrigin: 'https://kids.example.test', emailSender: async () => { calls++; await gate; }});
+    m.alerts.raise({kind: 'error_spike', engineId: 'E23', params: {errors: 5}, dedupeKey: 'ov1'});
+    const first = m.alerts.deliverPending();
+    const second = m.alerts.deliverPending();
+    release();
+    const [a, b] = await Promise.all([first, second]);
+    assert.equal(a.sent + b.sent, 1, 'one run sent it, the other found it claimed');
+    assert.equal(calls, 1, 'one staff account, one message');
+  } finally { await t.stop(); }
+  const slow = await startAdminApp({emailSender: async () => { await new Promise(r => setTimeout(r, 150)); }, publicOrigin: 'https://kids.example.test'});
+  try {
+    slow.flag('ADMIN_ALERT_EMAILS', true);
+    const row = id => slow.app.db.prepare("INSERT INTO alerts(id,kind,severity,engine_id,params_json,dedupe_key,created_at) VALUES(?,?,?,?,?,?,?)").run('alert-' + id, 'error_spike', 'warning', 'E23', '{}', 'k' + id, new Date().toISOString());
+    row('aaaa1111');
+    const [x, y] = await Promise.all([slow.app.runScheduled(), slow.app.runScheduled()]);
+    assert.ok([x, y].some(r => r.busy === true), 'the second scheduled run is skipped while the first works');
+    assert.equal(slow.app.db.prepare("SELECT email_status FROM alerts WHERE id='alert-aaaa1111'").get().email_status, 'sent');
+  } finally { await slow.stop(); }
 });
 
 test('the scheduler: threshold alerts and emails only run with their own flags ON', async () => {

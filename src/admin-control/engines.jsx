@@ -16,7 +16,7 @@ function Detail({tr, say, id, onChanged}) {
   const [reason, setReason] = useState('');
   const [values, setValues] = useState({});
   const [busy, setBusy] = useState(false);
-  const load = () => api('/admin/engines/' + id).then(d => { setData(d); setValues(Object.fromEntries(Object.entries(d.engine.config.values).map(([k, v]) => [k, String(v)]))); }).catch(e => setError(say(e.message)));
+  const load = () => api('/admin/engines/' + id).then(d => { if (d.engine.id !== id) return; setError(''); setData(d); setValues(Object.fromEntries(Object.entries(d.engine.config.values).map(([k, v]) => [k, String(v)]))); }).catch(e => setError(say(e.message)));
   useEffect(() => { setData(null); setError(''); setNotice(''); setReason(''); load(); }, [id]);
   if (!data) return error ? <p role="alert" className="form-error">{error}</p> : <p>{tr('جارٍ التحميل…', 'Loading…')}</p>;
   const e = data.engine, schema = e.config.schema, paused = e.status === 'paused';
@@ -58,7 +58,7 @@ function Detail({tr, say, id, onChanged}) {
       <ol className="ctl-history">
         {data.configHistory.map(h => <li key={h.version}>
           <span>v{h.version} · <bdi dir="ltr">{new Date(h.createdAt).toLocaleString()}</bdi> · {h.reason}</span>
-          {h.version !== e.config.version && <button type="button" className="btn outline" disabled={busy || !reasonOk} onClick={() => rollback(h.version)} aria-label={tr('أعد إلى النسخة ', 'Roll back to version ') + h.version}>{tr('أعد إلى هذه', 'Roll back')}</button>}
+          {h.version !== e.config.version && <button type="button" className="btn outline" disabled={busy || !reasonOk} onClick={() => rollback(h.version)} aria-label={tr('أعد إلى هذه النسخة ', 'Roll back to version ') + h.version}>{tr('أعد إلى هذه', 'Roll back')}</button>}
         </li>)}
       </ol>
     </>}

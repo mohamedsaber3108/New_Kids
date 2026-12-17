@@ -8,7 +8,7 @@ import {createAlerts} from '../server/engines/admin/alerts.mjs';
 import {createAutomations, createFacts, TEMPLATES, cleanRuleParams, MAX_RULES, MAX_ACTIONS_PER_RUN} from '../server/engines/admin/automations.mjs';
 
 /** Builds the modules around the app database with a clock the test controls. */
-function modules(t, {facts, flags = {}} = {}) {
+function modules(t, {facts, flags = {AUTOMATION_ENABLED: true}} = {}) {
   let clock = Date.parse('2026-12-17T10:00:00.000Z');
   const now = () => new Date(clock).toISOString();
   const audit = (actor, action, type, id) => t.app.db.prepare('INSERT INTO audit VALUES(?,?,?,?,?,?)').run(randomUUID(), actor, action, type, id, now());
@@ -99,6 +99,23 @@ test('pause_over_cost: reaching the cap pauses that engine with the reason, aler
   } finally { await t.stop(); }
 });
 
+test('pause_over_cost: an engine that staff resumed today is not paused again by the rule, until the next day', async () => {
+  const t = await startAdminApp();
+  try {
+    const m = modules(t);
+    const rule = m.automations.create({template: 'pause_over_cost', name: 'Factory cap', params: {engine_id: 'E14', cap_usd: 3}, actor: 'u1'});
+    m.room.ledger.record({engine_id: 'E14', role: 'writer', tuple: 'p/m', cost_usd: 5});
+    m.automations.dryRun(rule.id, 'u1'); m.automations.enable(rule.id, 'u1');
+    assert.equal(m.automations.runRule(rule.id).executed, 1);
+    m.room.resume('E14', {actor: 'u-staff', reason: 'the owner checked the spend'});
+    assert.equal(m.automations.runRule(rule.id).matched, 0, 'the person decided; the rule leaves it alone today');
+    assert.equal(m.room.isActive('E14'), true);
+    m.advance(24 * 3600 * 1000);
+    m.room.ledger.record({engine_id: 'E14', role: 'writer', tuple: 'p/m', cost_usd: 5});
+    assert.equal(m.automations.runRule(rule.id).executed, 1, 'a new day, a new cap');
+  } finally { await t.stop(); }
+});
+
 test('alert_on_error_spike: errors in the window raise one alert per engine; fewer do not', async () => {
   const t = await startAdminApp();
   try {
@@ -165,11 +182,12 @@ test('every execution is audited and recorded, dry or real; a failing rule is re
 test('the scheduler runs enabled rules only when AUTOMATION_ENABLED is ON, and respects each rule interval', async () => {
   const t = await startAdminApp();
   try {
-    const m = modules(t);
+    const m = modules(t, {flags: {}});
     const rule = m.automations.create({template: 'alert_on_error_spike', name: 'Spikes', params: {count: 1}, intervalMin: 10, actor: 'u1'});
     m.automations.dryRun(rule.id, 'u1'); m.automations.enable(rule.id, 'u1');
     m.room.recordError('E23', 'timeout');
     assert.equal(m.automations.tick(), 0, 'flag OFF: nothing runs by itself');
+    assert.throws(() => m.automations.runRule(rule.id), /automation_disabled/, 'flag OFF: not even "run now"');
     assert.equal(m.automations.get(rule.id).lastRunAt, null);
     m.flags.AUTOMATION_ENABLED = true;
     assert.equal(m.automations.tick(), 1);
@@ -203,6 +221,8 @@ test('over HTTP: roles, validation, the full flow and the rule limit', async () 
     assert.equal((await post('/api/admin/automation/rules/' + id + '/run', {})).data.error, 'not_enabled');
     assert.equal((await post('/api/admin/automation/rules/' + id + '/dry-run', {})).data.result.dry, true);
     assert.equal((await post('/api/admin/automation/rules/' + id + '/enable', {})).data.rule.enabled, true);
+    assert.equal((await post('/api/admin/automation/rules/' + id + '/run', {})).data.error, 'automation_disabled', 'the flag is OFF');
+    t.flag('AUTOMATION_ENABLED', true);
     assert.equal((await post('/api/admin/automation/rules/' + id + '/run', {})).status, 200);
     assert.equal((await t.call('/api/admin/automation/rules/' + id + '/runs', {cookie: admin})).data.runs.length, 2);
     assert.equal((await t.call('/api/admin/automation/rules/rule-00000000', {cookie: admin})).status, 404);

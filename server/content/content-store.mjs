@@ -215,10 +215,11 @@ function liveRow(rows) {
 const decided = rows => rows.some(r => r.status === 'PUBLISHED' || r.status === 'RETIRED');
 
 /** Listed missions: live CMS rows, then the JS missions the CMS has no decided row for. */
-export function publishedMissions(db, fallback = [], {raw = false} = {}) {
+export function publishedMissions(db, fallback = [], {raw = false, builtInOnly = false} = {}) {
   const view = raw ? m => m : publicPayload;
   const byId = new Map();
-  for (const r of db.prepare("SELECT * FROM content_items WHERE kind='mission' ORDER BY id,version DESC").all()) {
+  // builtInOnly (the CMS engine E25 is paused): the JS list alone, in the same view, with no CMS row read.
+  for (const r of builtInOnly ? [] : db.prepare("SELECT * FROM content_items WHERE kind='mission' ORDER BY id,version DESC").all()) {
     if (!byId.has(r.id)) byId.set(r.id, []);
     byId.get(r.id).push(r);
   }
@@ -235,8 +236,8 @@ export function publishedMissions(db, fallback = [], {raw = false} = {}) {
 }
 
 /** Full mission for server-side scoring: the live version, or the JS mission when the CMS has no decided row. */
-export function runtimeMission(db, id, fallback = []) {
-  const rows = db.prepare("SELECT * FROM content_items WHERE id=? AND kind='mission' ORDER BY version DESC").all(id);
+export function runtimeMission(db, id, fallback = [], {builtInOnly = false} = {}) {
+  const rows = builtInOnly ? [] : db.prepare("SELECT * FROM content_items WHERE id=? AND kind='mission' ORDER BY version DESC").all(id);
   if (decided(rows)) {
     const live = liveRow(rows);
     if (!live) return null;

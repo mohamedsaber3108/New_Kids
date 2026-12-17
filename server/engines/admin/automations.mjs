@@ -3,7 +3,7 @@
 // changes nothing) after its last edit before it can be switched on. Every execution, dry or real, is audited.
 // No action here changes what a child sees on its own: actions are "raise an alert" and "pause an engine" (which is reversible and audited).
 import {randomUUID} from 'node:crypto';
-import {MODULES} from './engine-room.mjs';
+import {MODULES, dayStart} from './engine-room.mjs';
 
 const problem = code => Object.assign(new Error(code), {code});
 export const MAX_RULES = 50, MAX_ACTIONS_PER_RUN = 20;
@@ -29,7 +29,7 @@ export const TEMPLATES = Object.freeze({
   // Today's cost of one engine reached the cap: pause that engine (its documented fallback applies) and tell staff.
   pause_over_cost: {
     params: {engine_id: {type: 'engine', default: 'E14'}, cap_usd: {type: 'number', min: 0.01, max: 10000, default: 10}},
-    evaluate: (facts, p) => { const spent = facts.spentToday(p.engine_id); return spent >= p.cap_usd ? [{engine_id: p.engine_id, spent_usd: round(spent)}] : []; },
+    evaluate: (facts, p) => { if (facts.resumedByStaffToday(p.engine_id)) return []; const spent = facts.spentToday(p.engine_id); return spent >= p.cap_usd ? [{engine_id: p.engine_id, spent_usd: round(spent)}] : []; },
     actionFor: m => ({type: 'pause_engine', engine_id: m.engine_id, reason: 'automation: daily cost cap reached'}),
   },
   alert_on_error_spike: {
@@ -66,6 +66,8 @@ export function createFacts({db, room, now = () => new Date().toISOString(), voi
         .map(r => ({item_id: r.item_id, n: r.n, rate: r.s / r.t}));
     },
     spentToday: engineId => room.ledger.spentToday(engineId),
+    // A person resumed this engine today: the cost rule leaves it alone until tomorrow (the staff decision wins over the rule).
+    resumedByStaffToday: engineId => !!db.prepare("SELECT 1 FROM engine_state WHERE engine_id=? AND enabled=1 AND updated_by<>'system' AND updated_at>=?").get(engineId, dayStart(now())),
     engineIds: () => room.list(),
     errorsSince: (id, windowMin) => room.errorsSince(id, Date.parse(now()) - windowMin * 60000),
     voiceTextChanges,
@@ -152,13 +154,15 @@ export function createAutomations({db, audit, now = () => new Date().toISOString
     runRule(id, actor = 'system') {
       const r = need(id);
       if (r.enabled !== 1) throw problem('not_enabled');
+      // Nothing here acts by itself or by hand until the owner turned AUTOMATION_ENABLED on (a dry-run always works).
+      if (!flagOn('AUTOMATION_ENABLED')) throw problem('automation_disabled');
       let out, done = 0, ok = true;
       try {
         out = compute(r);
         for (const action of out.actions) if (execute(action, r.id)) done++;
       } catch {
         ok = false; out = out || {matched: 0, actions: [], truncated: false};
-        alerts.raise({kind: 'automation_failed', params: {rule: r.id.slice(-8)}, dedupeKey: 'automation_failed:' + r.id});
+        try { alerts.raise({kind: 'automation_failed', params: {rule: r.id.slice(-8)}, dedupeKey: 'automation_failed:' + r.id}); } catch { /* the failure is still recorded below */ }
       }
       record(r, false, out, ok);
       db.prepare('UPDATE automation_rules SET last_run_at=? WHERE id=?').run(now(), id);

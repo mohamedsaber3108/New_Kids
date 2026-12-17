@@ -9,13 +9,13 @@ import {liveOverview, bucket, PRIVACY_MIN} from '../server/engines/admin/live-ov
 
 const NOW = '2026-12-17T10:00:00.000Z';
 
-function seedLearners(t, n) {
+function seedLearners(t, n, start = 0) {
   const at = NOW, out = [];
   for (let i = 0; i < n; i++) {
     const gid = randomUUID(), lid = randomUUID();
-    t.app.db.prepare('INSERT INTO users(id,role,email,password_hash,display_name,guardian_approved_at,created_at) VALUES(?,?,?,?,?,?,?)').run(gid, 'GUARDIAN', 'parent' + i + '@private.example', 'x', 'ParentName' + i, at, at);
-    t.app.db.prepare('INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,created_at) VALUES(?,?,?,?,?,?)').run(lid, gid, 'KidNick' + i, '10-12', 10, at);
-    out.push({gid, lid, nickname: 'KidNick' + i, email: 'parent' + i + '@private.example', name: 'ParentName' + i});
+    t.app.db.prepare('INSERT INTO users(id,role,email,password_hash,display_name,guardian_approved_at,created_at) VALUES(?,?,?,?,?,?,?)').run(gid, 'GUARDIAN', 'parent' + (i + start) + '@private.example', 'x', 'ParentName' + (i + start), at, at);
+    t.app.db.prepare('INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,created_at) VALUES(?,?,?,?,?,?)').run(lid, gid, 'KidNick' + (i + start), '10-12', 10, at);
+    out.push({gid, lid, nickname: 'KidNick' + (i + start), email: 'parent' + (i + start) + '@private.example', name: 'ParentName' + (i + start)});
   }
   return out;
 }
@@ -47,9 +47,10 @@ test('the numbers: active learners, minutes today, hourly minutes, new masteries
     m.room.pause('E15', {actor: 'u1', reason: 'checking the factory'});
     const o = liveOverview({db: t.app.db, room: m.room, alerts: m.alerts, now: m.now});
     assert.deepEqual(o.activeLearners, {value: 6, hidden: false, windowMin: 15});
-    assert.equal(o.learningMinutesToday, 8, '6 x 1 + 2 minutes, yesterday is not counted');
-    assert.equal(o.learningMinutesByHour.length, 24); assert.equal(o.learningMinutesByHour[9], 6); assert.equal(o.learningMinutesByHour[3], 2);
-    assert.equal(o.learningMinutesByHour.reduce((a, b) => a + b, 0), 8);
+    assert.deepEqual(o.learningMinutesToday, {value: 8, hidden: false}, '6 x 1 + 2 minutes (7 children), yesterday is not counted');
+    assert.equal(o.learningMinutesByHour.length, 24); assert.equal(o.learningMinutesByHour[9], 6, '6 children in hour 9');
+    assert.equal(o.learningMinutesByHour[3], null, 'one child alone in hour 3: no number');
+    assert.equal(o.learningMinutesByHour[4], 0, 'an empty hour is 0');
     assert.deepEqual(o.newMasteriesToday, {value: 6, hidden: false});
     assert.equal(o.costTodayUsd, 1.23);
     assert.deepEqual(o.incidents, {openReports: 1, openAlerts: 1, pausedEngines: 1});
@@ -68,6 +69,14 @@ test('small groups are hidden: fewer than five active children show no number', 
     for (const k of kids) event(t, k.lid, '2026-12-17T09:55:00.000Z', 1000);
     const o = liveOverview({db: t.app.db, room: m.room, alerts: m.alerts, now: m.now});
     assert.deepEqual(o.activeLearners, {value: null, hidden: true, windowMin: 15});
+    assert.deepEqual(o.learningMinutesToday, {value: null, hidden: true}, '3 children: no minutes');
+    assert.ok(o.learningMinutesByHour.every(v => v === null || v === 0), 'no hour shows the time of fewer than 5 children');
+    // one child alone, then four: still hidden; the fifth child makes the number appear
+    const more = seedLearners(t, 2, 10);
+    event(t, more[0].lid, '2026-12-17T09:56:00.000Z', 1000);
+    assert.equal(liveOverview({db: t.app.db, room: m.room, alerts: m.alerts, now: m.now}).learningMinutesToday.hidden, true, '4 children');
+    event(t, more[1].lid, '2026-12-17T09:57:00.000Z', 1000);
+    assert.equal(liveOverview({db: t.app.db, room: m.room, alerts: m.alerts, now: m.now}).learningMinutesToday.hidden, false, '5 children');
     assert.equal(o.factory.status, 'not_built', 'the factory engines are not built yet');
   } finally { await t.stop(); }
 });

@@ -143,7 +143,9 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   // T015 gap G10: server-side readers see the live CMS content (published versions first, then the JS list). Raw payloads, never sent to a child as is.
   // The result holds answer keys: read fields one by one, never spread a mission into a learner response.
   // T017: with the CMS engine (E25) paused, only the built-in missions are served (its documented safe behaviour).
-  const liveMissions=()=>engineRoomActive('E25')?publishedMissions(db,missions,{raw:true}):[...missions];
+  const liveMissions=()=>publishedMissions(db,missions,{raw:true,...cmsMode()});
+  // With E25 paused every learner-facing and scoring read uses the built-in missions only (a session already started keeps its pinned copy).
+  const cmsMode=()=>engineRoomActive('E25')?{}:{builtInOnly:true};
   const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
   // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
   const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
@@ -169,7 +171,18 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   {const gap=engineCompleteness();if(gap.missing.length||gap.extra.length)throw new Error('engine_registry_mismatch:'+gap.missing.concat(gap.extra).join(','))}
   const room=createEngineRoom({db,audit,now}),alerts=createAlerts({db,audit,now,room,emailSender,publicOrigin,flagOn,log:providerLog}),automations=createAutomations({db,audit,now,room,alerts,flagOn});
   /** One scheduled step (the server calls it every minute): rules, threshold checks, alert emails. Each part is off until its flag is ON. */
-  async function runScheduled(){let rules=0,created=0,mail=null;try{rules=automations.tick()}catch{/* a broken rule never stops the rest */}if(flagOn('ADMIN_ALERTS_ENABLED')){try{created=alerts.evaluate()}catch{/* ignore */}}try{mail=await alerts.deliverPending()}catch{/* ignore */}return {rules,alertsCreated:created,mail}}
+  let scheduledBusy=false;
+  async function runScheduled(){
+    if(scheduledBusy)return {rules:0,alertsCreated:0,mail:null,busy:true};
+    scheduledBusy=true;let rules=0,created=0,mail=null;
+    const failed=step=>providerLog({level:'error',msg:'scheduled_step_failed',step});
+    try{
+      try{rules=automations.tick()}catch{failed('automation')}
+      if(flagOn('ADMIN_ALERTS_ENABLED')){try{created=alerts.evaluate()}catch{failed('alerts')}}
+      try{mail=await alerts.deliverPending()}catch{failed('email')}
+    }finally{scheduledBusy=false}
+    return {rules,alertsCreated:created,mail};
+  }
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run('VOICE_PLAYBACK',1,now());
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(BAND_FLAG,0,now());
   seedPedagogyFlags(db,now()); // T012: one flag per teaching mode, all OFF
@@ -316,7 +329,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
-        if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions);return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
+        if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions,cmsMode());return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
         if(method==='GET'&&p==='/api/auth/me')return json(res,200,s?{authenticated:true,role:s.learner_id?'LEARNER':s.role,name:s.display_name,email:s.learner_id?undefined:s.email,learnerId:s.learner_id,guardianApproved:!!s.guardian_approved_at,emailVerified:!!s.email_verified_at,emailVerificationRequired:requireEmailVerification,staffRole:staffRole(s)}:{authenticated:false});
         if(method==='PATCH'&&p==='/api/guardian/account'){
           if(!requireRole(res,s,['GUARDIAN']))return;const b=await body(req);
@@ -435,7 +448,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(b.source==='MISSION'){
             if(typeof b.sessionId!=='string'||!/^session-[a-f0-9-]+$/.test(b.sessionId)||!Number.isInteger(b.step))return fail(res,400,'invalid_hint');
             const row=db.prepare('SELECT mission_id,answers_json,content_snapshot FROM learning_sessions WHERE id=? AND learner_id=?').get(b.sessionId,s.learner_id);if(!row)return fail(res,404,'session_not_found');
-            const m=row.content_snapshot?JSON.parse(row.content_snapshot):runtimeMission(db,row.mission_id,missions)?.mission,answered=JSON.parse(row.answers_json).length;
+            const m=row.content_snapshot?JSON.parse(row.content_snapshot):runtimeMission(db,row.mission_id,missions,cmsMode())?.mission,answered=JSON.parse(row.answers_json).length;
             // step may equal the current question, or the one just answered (hint request racing the answer save).
             if(!m||b.step<0||b.step>=m.questions.length||b.step>answered||!m.questions[b.step].hintAr)return fail(res,400,'invalid_hint');
             world=m.world;itemId=m.id;step=b.step;sessionId=b.sessionId;key='MISSION:'+sessionId+':'+step;
@@ -479,7 +492,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='POST'&&p==='/api/attempts'){
           if(!requireRole(res,s,['LEARNER']))return;if(limited('attempt:'+s.learner_id,40))return fail(res,429,'rate_limited');
-          const b=await body(req);let result;try{const resolved=runtimeMission(db,b.missionId,missions);if(!resolved)throw new Error('invalid_attempt');result=scoreMissionData(resolved.mission,b.answers)}catch{return fail(res,400,'invalid_attempt')}
+          const b=await body(req);let result;try{const resolved=runtimeMission(db,b.missionId,missions,cmsMode());if(!resolved)throw new Error('invalid_attempt');result=scoreMissionData(resolved.mission,b.answers)}catch{return fail(res,400,'invalid_attempt')}
           const count=db.prepare('SELECT count(*) AS n FROM attempts WHERE learner_id=? AND mission_id=?').get(s.learner_id,b.missionId).n+1,at=now();
           const next=nextReviewAt(at,result.score,result.total,count),attemptId=id();
           const attemptHints=hintsFor(s.learner_id,"session_id IS NULL AND item_id=? AND created_at>COALESCE((SELECT max(created_at) FROM attempts WHERE learner_id=? AND mission_id=?),'')",b.missionId,s.learner_id,b.missionId);
@@ -492,7 +505,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const b=await body(req);if(!['MISSION','PRACTICE'].includes(b.mode)||typeof b.missionId!=='string')return fail(res,400,'invalid_session');
           let sessionRow=db.prepare("SELECT * FROM learning_sessions WHERE learner_id=? AND mission_id=? AND mode=? AND status='IN_PROGRESS' ORDER BY updated_at DESC LIMIT 1").get(s.learner_id,b.missionId,b.mode);
           // An in-progress session is resumed even if the mission was retired since (it carries its own snapshot).
-          const resolved=sessionRow?null:runtimeMission(db,b.missionId,missions);if(!sessionRow&&!resolved)return fail(res,400,'invalid_session');
+          const resolved=sessionRow?null:runtimeMission(db,b.missionId,missions,cmsMode());if(!sessionRow&&!resolved)return fail(res,400,'invalid_session');
           if(!sessionRow){const sessionId='session-'+id(),at=now();db.prepare('INSERT INTO learning_sessions(id,learner_id,mission_id,mode,status,answers_json,attempt_id,created_at,updated_at,content_version,content_snapshot) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(sessionId,s.learner_id,b.missionId,b.mode,'IN_PROGRESS','[]',null,at,at,resolved.version,JSON.stringify(resolved.mission));emit(s.learner_id,{verb:'started',objectType:'session',objectId:sessionId,sessionId,source:b.mode.toLowerCase(),dedupeKey:'session-start:'+sessionId});sessionRow=db.prepare('SELECT * FROM learning_sessions WHERE id=?').get(sessionId)}
           return json(res,200,{session:{id:sessionRow.id,missionId:sessionRow.mission_id,mode:sessionRow.mode,status:sessionRow.status,answers:JSON.parse(sessionRow.answers_json),attemptId:sessionRow.attempt_id,contentVersion:sessionRow.content_version}});
         }
@@ -617,6 +630,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
             if(!session(req))return fail(res,401,'sign_in_required'); // consent withdrawn or child deleted mid-call
             const still=learnerControls(s.learner_id);
             if(!still.guidesEnabled)return fail(res,403,'guides_disabled_by_guardian');
+            // E17 feeds the engine room: a good answer is a run; a provider failure or a blocked reply is a counted error (fixed codes only).
+            if(live.ok)room.recordRun('E17');else if(live.reason==='error'||live.reason==='blocked_output')room.recordError('E17',live.reason==='error'?'provider_error':'blocked_output');
             if(live.ok&&still.liveAiAllowed){reply=live.reply;mode='LIVE_AI'}
             else fallback=(controller.signal.aborted||!still.liveAiAllowed)?'consent_revoked':live.reason;
           }
@@ -637,8 +652,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         const parentChild=p.match(/^\/api\/parents\/children\/([^/]+)\/(dashboard|progress|activity|reflections|safety|time-limits|monthly-report)$/);if(parentChild){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,parentChild[1]))return;const learnerId=parentChild[1],view=parentChild[2],shot=snapshot(learnerId);if(method==='GET'){if(view==='monthly-report'){const current=cairoMonth(),raw=url.searchParams.get('month'),month=raw===null?current:raw;if(!validReportMonth(month))return fail(res,400,'invalid_month');const {end}=monthBounds(month),{start}=monthBounds(previousMonth(month)),from=new Date(start).toISOString(),to=new Date(end).toISOString();const usageByDay=db.prepare('SELECT day,count(*) AS minutes FROM learner_usage_minutes WHERE learner_id=? AND day>=? AND day<=? GROUP BY day').all(learnerId,from.slice(0,10),to.slice(0,10));const hintEvents=db.prepare('SELECT source,world,item_id AS itemId,created_at AS at FROM hint_events WHERE learner_id=? AND created_at>=? AND created_at<?').all(learnerId,from,to);return json(res,200,{...monthlyReport({evidence:shot.evidence,projects:shot.projects,usageByDay,hintEvents,worlds,worldOfMission:worldLookup(),month,authoritativeMastery:shot.mastery}),currentMonth:current})}if(view==='dashboard')return json(res,200,{...shot,insights:guardianInsights(learnerId,shot)});if(view==='progress')return json(res,200,{completed:shot.completed,mastery:shot.mastery,recommendation:shot.recommendation,dailyGoal:shot.dailyGoalProgress,insights:guardianInsights(learnerId,shot)});if(view==='activity')return json(res,200,{evidence:shot.evidence,usage:timeLimitStatus(learnerId)});if(view==='reflections')return json(res,200,{reflections:db.prepare("SELECT p.id AS projectId,p.title,n.body,n.updated_at AS updatedAt FROM project_notes n JOIN projects p ON p.id=n.project_id WHERE p.learner_id=? AND n.stage='REFLECTION' ORDER BY n.updated_at DESC").all(learnerId)});if(view==='safety')return json(res,200,{controls:learnerControls(learnerId),timeLimits:timeLimitStatus(learnerId)})}if(method==='POST'&&view==='time-limits'){const b=await body(req);if(!Number.isInteger(b.dailyMinutes)||b.dailyMinutes<10||b.dailyMinutes>240||!Number.isInteger(b.weeklyMinutes)||b.weeklyMinutes<30||b.weeklyMinutes>1200||b.weeklyMinutes<b.dailyMinutes||!Number.isInteger(b.bedtimeHour)||b.bedtimeHour<0||b.bedtimeHour>23)return fail(res,400,'invalid_time_limits');db.prepare('INSERT INTO learner_time_limits VALUES(?,?,?,?,?) ON CONFLICT(learner_id) DO UPDATE SET daily_minutes=excluded.daily_minutes,weekly_minutes=excluded.weekly_minutes,bedtime_hour=excluded.bedtime_hour,updated_at=excluded.updated_at').run(learnerId,b.dailyMinutes,b.weeklyMinutes,b.bedtimeHour,now());return json(res,200,{timeLimits:timeLimits(learnerId),status:timeLimitStatus(learnerId)})}}
         const controlsRoute=p.match(/^\/api\/guardian\/children\/([^/]+)\/controls$/);
         if(controlsRoute){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,controlsRoute[1]))return;
-          if(method==='GET')return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide}});
-          if(method==='PATCH'){const b=await body(req);if(typeof b.guidesEnabled!=='boolean'||typeof b.voiceEnabled!=='boolean'||(b.liveAiAllowed!==undefined&&typeof b.liveAiAllowed!=='boolean'))return fail(res,400,'invalid_controls');const keepLiveAi=b.liveAiAllowed===undefined?(learnerControls(controlsRoute[1]).liveAiAllowed?1:0):(b.liveAiAllowed?1:0);db.prepare('INSERT INTO learner_controls(learner_id,guides_enabled,voice_enabled,updated_at,live_ai_allowed) VALUES(?,?,?,?,?) ON CONFLICT(learner_id) DO UPDATE SET guides_enabled=excluded.guides_enabled,voice_enabled=excluded.voice_enabled,live_ai_allowed=excluded.live_ai_allowed,updated_at=excluded.updated_at').run(controlsRoute[1],b.guidesEnabled?1:0,b.voiceEnabled?1:0,now(),keepLiveAi);audit(s.user_id,b.liveAiAllowed===undefined?'LEARNER_CONTROLS_UPDATED':'LEARNER_LIVE_AI_'+(b.liveAiAllowed?'ALLOWED':'REVOKED'),'learner',controlsRoute[1]);if(!keepLiveAi||!b.guidesEnabled)abortLiveAI(controlsRoute[1]);return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide}})}
+          if(method==='GET')return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide&&engineRoomActive('E17')}});
+          if(method==='PATCH'){const b=await body(req);if(typeof b.guidesEnabled!=='boolean'||typeof b.voiceEnabled!=='boolean'||(b.liveAiAllowed!==undefined&&typeof b.liveAiAllowed!=='boolean'))return fail(res,400,'invalid_controls');const keepLiveAi=b.liveAiAllowed===undefined?(learnerControls(controlsRoute[1]).liveAiAllowed?1:0):(b.liveAiAllowed?1:0);db.prepare('INSERT INTO learner_controls(learner_id,guides_enabled,voice_enabled,updated_at,live_ai_allowed) VALUES(?,?,?,?,?) ON CONFLICT(learner_id) DO UPDATE SET guides_enabled=excluded.guides_enabled,voice_enabled=excluded.voice_enabled,live_ai_allowed=excluded.live_ai_allowed,updated_at=excluded.updated_at').run(controlsRoute[1],b.guidesEnabled?1:0,b.voiceEnabled?1:0,now(),keepLiveAi);audit(s.user_id,b.liveAiAllowed===undefined?'LEARNER_CONTROLS_UPDATED':'LEARNER_LIVE_AI_'+(b.liveAiAllowed?'ALLOWED':'REVOKED'),'learner',controlsRoute[1]);if(!keepLiveAi||!b.guidesEnabled)abortLiveAI(controlsRoute[1]);return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide&&engineRoomActive('E17')}})}
         }
         const timeLimitsRoute=p.match(/^\/api\/guardian\/children\/([^/]+)\/time-limits$/);
         if(timeLimitsRoute){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,timeLimitsRoute[1]))return;

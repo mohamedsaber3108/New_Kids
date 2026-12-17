@@ -119,7 +119,7 @@ export async function handleAdminSecurityRoutes(h) {
       if (!requireStepUp()) return true;
       const b = await body(req);
       if (typeof b?.enabled !== 'boolean') return fail(res, 400, 'invalid_flag'), true;
-      db.prepare('UPDATE feature_flags SET enabled=?, updated_at=? WHERE key=?').run(b.enabled ? 1 : 0, h.now(), flagsRoute[1]);
+      if (db.prepare('UPDATE feature_flags SET enabled=?, updated_at=? WHERE key=?').run(b.enabled ? 1 : 0, h.now(), flagsRoute[1]).changes !== 1) return fail(res, 404, 'not_found'), true;
       audit(s.user_id, 'FLAG_SET:' + flagsRoute[1] + ':' + (b.enabled ? 'on' : 'off'), 'feature_flag', flagsRoute[1]);
       return json(res, 200, {key: flagsRoute[1], enabled: b.enabled}), true;
     }
