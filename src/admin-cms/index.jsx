@@ -86,7 +86,7 @@ export function AdminCms({tr, lang, nav}) {
     <h1>{tr('نظام المحتوى', 'Content CMS')}</h1>
     {error && <div role="alert" className="form-error">{error}</div>}
     {saved && <p role="status" className="form-success">{saved}</p>}
-    {drift.length > 0 && <p role="status" className="cms-note">{tr('تغيّر ملف المهمات الأصلي بعد الاستيراد لهذه المهمات، والمتعلمون يرون النسخة المستوردة. لتغييرها أنشئ مسودة وانشرها: ', 'The original mission file changed after import for these missions. Learners see the imported version. To change it, create a draft and publish: ')}<span dir="ltr">{drift.join(', ')}</span></p>}
+    {drift.length > 0 && <p role="note" className="cms-note">{tr('تغيّر ملف المهمات الأصلي بعد الاستيراد لهذه المهمات، والمتعلمون يرون النسخة المستوردة. لتغييرها أنشئ مسودة وانشرها: ', 'The original mission file changed after import for these missions. Learners see the imported version. To change it, create a draft and publish: ')}<bdi dir="ltr">{drift.join(', ')}</bdi></p>}
     <div className="cms-layout">
       <aside className="cms-tree">
         <button className="btn primary" onClick={create} disabled={busy}>{tr('عنصر جديد', 'New item')}</button>

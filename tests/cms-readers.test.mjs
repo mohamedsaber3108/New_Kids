@@ -21,7 +21,7 @@ async function start() {
   const guardian = await login('rd@example.test', 'Guardian-Password-123');
   const learnerId = (await call('/api/guardians/learners', {method: 'POST', cookie: guardian, body: {nickname: 'Reader Kid', ageYear: 10}})).data.id;
   const kid = (await call('/api/guardians/learners/' + learnerId + '/enter', {method: 'POST', cookie: await login('rd@example.test', 'Guardian-Password-123'), body: {}})).cookie;
-  return {app, call, admin, kid, stop: () => new Promise(r => app.server.close(() => { app.db.close(); r(); }))};
+  return {app, call, admin, kid, guardian, learnerId, stop: () => new Promise(r => app.server.close(() => { app.db.close(); r(); }))};
 }
 
 const mission = id => ({id, world: 'coding', level: 1, ar: 'رحلة المريخ الفريدة', en: 'Unique Mars Trip', objectiveAr: 'هدف', objectiveEn: 'Goal', skillEn: 'Loops', questions: [
@@ -91,5 +91,35 @@ test('the project curriculum context lists CMS missions of the project world', a
     assert.equal(ctx.status, 200, JSON.stringify(ctx.data));
     assert.ok(ctx.data.missions.some(m => m.id === 'mars-ctx'));
     assert.ok(!JSON.stringify(ctx.data).includes('"answer"'), 'no answer keys');
+  } finally { await t.stop(); }
+});
+
+test('the monthly report and the guardian dashboard count work on a CMS-only mission in its world', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'mars-rep', mission('mars-rep'));
+    assert.equal((await t.call('/api/attempts', {method: 'POST', cookie: t.kid, body: {missionId: 'mars-rep', answers: [1]}})).status, 201);
+    const report = await t.call('/api/parents/children/' + t.learnerId + '/monthly-report', {cookie: t.guardian});
+    assert.equal(report.status, 200);
+    const coding = report.data.byWorld.find(w => w.worldId === 'coding');
+    assert.equal(coding.activities, 1, 'the CMS-only mission is counted in its world');
+    assert.equal(coding.averageScore, 1);
+    const dash = await t.call('/api/parents/children/' + t.learnerId + '/dashboard', {cookie: t.guardian});
+    assert.equal(dash.status, 200);
+    assert.notEqual((dash.data.insights?.worlds || dash.data.worlds).coding.status, 'NOT_STARTED', 'the dashboard sees the evidence too');
+  } finally { await t.stop(); }
+});
+
+test('learner responses built from live missions never carry an answer, a solution or an explanation', async () => {
+  const t = await start();
+  try {
+    await publish(t, 'mars-leak', mission('mars-leak'));
+    const made = await t.call('/api/projects', {method: 'POST', cookie: t.kid, body: {title: 'My coding project', body: 'A small plan for a coding game about space', world: 'coding'}});
+    const id = made.data.project?.id || made.data.id;
+    const responses = [await t.call('/api/search?q=Mars', {cookie: t.kid}), await t.call('/api/projects/' + id + '/curriculum-context', {cookie: t.kid}), await t.call('/api/assist', {method: 'POST', cookie: t.kid, body: {message: 'hint please', companionId: 'azouz', missionId: 'mars-leak'}})];
+    for (const r of responses) {
+      assert.equal(r.status, 200, JSON.stringify(r.data));
+      assert.doesNotMatch(JSON.stringify(r.data), /"(answer|correct\w*|solution|rubric|explain\w*)"\s*:/i);
+    }
   } finally { await t.stop(); }
 });
