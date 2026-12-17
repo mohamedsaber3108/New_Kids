@@ -130,3 +130,19 @@ export function inquiryCircleViews(mission) {
   const v = Array.isArray(mission?.viewpoints) ? mission.viewpoints : [];
   return v.length >= 3 ? v.slice(0, 3).map(x => ({ companion: x.companion, text: x.text })) : [];
 }
+
+/**
+ * Step order for a mode (the mission grammar steps are hook, predict, explore, try, hint, apply, explain, make, reflect).
+ * Only productive_failure changes the order: the learner's attempts (try) come before the explanation (explore), Sinha & Kapur 2021.
+ * Every other mode keeps the grammar order. Nothing is added or dropped; steps keep their numbers. Pure.
+ * steps: [{n, step}]. Returns the step numbers in the order to play them.
+ */
+export function stepOrder(mode, steps) {
+  const list = [...(steps || [])].sort((a, b) => a.n - b.n);
+  if (mode !== 'productive_failure') return list.map(s => s.n);
+  const rest = list.filter(s => s.step !== 'try');
+  const at = rest.findIndex(s => s.step === 'explore');
+  const tries = list.filter(s => s.step === 'try');
+  if (at < 0 || !tries.length) return list.map(s => s.n);
+  return [...rest.slice(0, at), ...tries, ...rest.slice(at)].map(s => s.n);
+}

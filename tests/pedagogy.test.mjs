@@ -129,7 +129,7 @@ test('the engine has no clock, randomness, database or autostart', async () => {
   const {readFileSync} = await import('node:fs');
   const src = readFileSync(new URL('../server/engines/pedagogy.mjs', import.meta.url), 'utf8');
   assert.ok(!/^import\s/m.test(src), 'the module imports nothing');
-  assert.deepEqual(Object.keys(await import('../server/engines/pedagogy.mjs')).sort(), ['FREE_CHOICE_SIZE','INTERLEAVE_SIZE','MODE_FLAGS','MODES','RESCUE_AFTER','chooseMode','fadedExampleStage','freeChoiceSet','inquiryCircleViews','interleaveSet','productiveFailureRescue','wantedMode'].sort());
+  assert.deepEqual(Object.keys(await import('../server/engines/pedagogy.mjs')).sort(), ['FREE_CHOICE_SIZE','INTERLEAVE_SIZE','MODE_FLAGS','MODES','RESCUE_AFTER','chooseMode','fadedExampleStage','freeChoiceSet','inquiryCircleViews','interleaveSet','productiveFailureRescue','stepOrder','wantedMode'].sort());
   assert.deepEqual(chooseMode('NOT_STARTED', 'A', {}, ALL_ON), chooseMode('NOT_STARTED', 'A', {}, ALL_ON));
   assert.ok(!/Math\.random|Date\.now|new Date|autostart/i.test(src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')));
 });

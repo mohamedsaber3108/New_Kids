@@ -37,6 +37,7 @@ wait_healthy() {
 
 start_release() {
   git checkout --quiet --detach "$1" &&
+  export APP_COMMIT="$(git rev-parse HEAD)" &&
   docker compose build &&
   docker compose up -d --remove-orphans
 }
