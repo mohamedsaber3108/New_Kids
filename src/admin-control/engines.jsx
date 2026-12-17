@@ -1,6 +1,6 @@
 // T017 (P-67): the engine room. A card per engine (E01 to E35), and for the chosen one: pause with a written reason, the documented safe
 // behaviour, the config (versioned, with rollback). A pause that is not enforced yet says so plainly.
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {api} from '../api.js';
 
 const STATUS = {active: ['يعمل', 'Active'], paused: ['موقوف', 'Paused']};
@@ -16,7 +16,9 @@ function Detail({tr, say, id, onChanged}) {
   const [reason, setReason] = useState('');
   const [values, setValues] = useState({});
   const [busy, setBusy] = useState(false);
-  const load = () => api('/admin/engines/' + id).then(d => { if (d.engine.id !== id) return; setError(''); setData(d); setValues(Object.fromEntries(Object.entries(d.engine.config.values).map(([k, v]) => [k, String(v)]))); }).catch(e => setError(say(e.message)));
+  const current = useRef(id);
+  current.current = id;
+  const load = () => api('/admin/engines/' + id).then(d => { if (d.engine.id !== id) return; setError(''); setData(d); setValues(Object.fromEntries(Object.entries(d.engine.config.values).map(([k, v]) => [k, String(v)]))); }).catch(e => { if (current.current === id) setError(say(e.message)); });
   useEffect(() => { setData(null); setError(''); setNotice(''); setReason(''); load(); }, [id]);
   if (!data) return error ? <p role="alert" className="form-error">{error}</p> : <p>{tr('جارٍ التحميل…', 'Loading…')}</p>;
   const e = data.engine, schema = e.config.schema, paused = e.status === 'paused';

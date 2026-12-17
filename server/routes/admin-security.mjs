@@ -120,6 +120,8 @@ export async function handleAdminSecurityRoutes(h) {
       const b = await body(req);
       if (typeof b?.enabled !== 'boolean') return fail(res, 400, 'invalid_flag'), true;
       if (db.prepare('UPDATE feature_flags SET enabled=?, updated_at=? WHERE key=?').run(b.enabled ? 1 : 0, h.now(), flagsRoute[1]).changes !== 1) return fail(res, 404, 'not_found'), true;
+      // Turning short staff sessions ON also shortens the sessions staff already hold: none outlives two hours from now (the flag is for safety, so it must not wait for old cookies to expire).
+      if (flagsRoute[1] === 'ADMIN_SHORT_SESSIONS' && b.enabled) db.prepare("UPDATE sessions SET expires_at=MIN(expires_at,?) WHERE learner_id IS NULL AND user_id IN (SELECT id FROM users WHERE role IN ('ADMIN','MODERATOR'))").run(Date.now() + 2 * 3600 * 1000);
       audit(s.user_id, 'FLAG_SET:' + flagsRoute[1] + ':' + (b.enabled ? 'on' : 'off'), 'feature_flag', flagsRoute[1]);
       return json(res, 200, {key: flagsRoute[1], enabled: b.enabled}), true;
     }
