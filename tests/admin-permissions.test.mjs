@@ -36,6 +36,10 @@ const MATRIX = [
   ['GET', '/api/admin/automation/rules', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
   ['POST', '/api/admin/automation/rules', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
   ['POST', '/api/admin/automation/rules/rule-1/enable', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
+  // T018: the generator registry and the coverage gate: CONTENT_LEAD reads, only ADMIN and the top roles switch.
+  ['GET', '/api/admin/generators', ['OWNER', 'SUPER_ADMIN', 'ADMIN', 'CONTENT_LEAD']],
+  ['GET', '/api/admin/generators/gate/math/1', ['OWNER', 'SUPER_ADMIN', 'ADMIN', 'CONTENT_LEAD']],
+  ['POST', '/api/admin/generators/math.base_ten.a/enable', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
   ['GET', '/api/admin/guardians/pending', ['OWNER', 'SUPER_ADMIN', 'ADMIN', 'SUPPORT']],
   ['POST', '/api/admin/guardians/g1/approve', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
   ['GET', '/api/admin/curriculum', ['OWNER', 'SUPER_ADMIN', 'ADMIN', 'CONTENT_LEAD', 'CONTENT_EDITOR']],
@@ -86,7 +90,7 @@ test('the old allow-lists answer exactly as before for the five old roles', () =
     for (const role of ['SUPER_ADMIN', 'ADMIN', 'CONTENT_EDITOR', 'SUPPORT', 'SAFETY_MODERATOR']) {
       // The new security routes did not exist before; they are the only difference.
       if (path.startsWith('/api/admin/security/') || path.startsWith('/api/admin/secrets') || path.includes('/totp/')) continue;
-      if (/^\/api\/admin\/(live|alerts|engines|automation)(\/|$)/.test(path)) continue; // T017 routes did not exist before
+      if (/^\/api\/admin\/(live|alerts|engines|automation|generators)(\/|$)/.test(path)) continue; // T017 and T018 routes did not exist before
       if (path.startsWith('/api/admin/staff') || path.startsWith('/api/admin/prices')) continue; // ADMIN reaches the handler for staff routes (same answer as before, the handler decides)
       assert.equal(routeAllowed(role, method, path), old(role, method, path), role + ' ' + method + ' ' + path);
     }

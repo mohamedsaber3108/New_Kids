@@ -12,6 +12,7 @@ COPY src/narratives.js ./src/
 COPY src/age-challenges.js src/platform-engines.js src/grades.js src/presentation.js ./src/
 COPY shared/data/skills.json shared/data/design_tokens.json ./shared/data/
 COPY shared/data/engine_registry.json ./shared/data/
+COPY shared/data/activity_catalog.md shared/data/constitution.json ./shared/data/
 COPY server ./server
 RUN mkdir /data && chown node:node /data
 USER node

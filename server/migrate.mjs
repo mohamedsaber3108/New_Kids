@@ -670,6 +670,26 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS automation_rules');
     },
   },
+  {
+    version: 24,
+    name: 'generator_state',
+    // T018 (P-69): the switch and the last property-test result of each registered generator. The definitions themselves are code.
+    // No row means OFF and untested, so a generator counts for the coverage gate only after a passing run and an admin switch.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS generator_state(
+        generator_id TEXT PRIMARY KEY,
+        enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),
+        tested_version INTEGER CHECK(tested_version IS NULL OR tested_version >= 1),
+        tested_seeds INTEGER NOT NULL DEFAULT 0 CHECK(tested_seeds >= 0),
+        tests_passed INTEGER NOT NULL DEFAULT 0 CHECK(tests_passed IN (0,1)),
+        tested_at TEXT, updated_by TEXT, updated_at TEXT NOT NULL
+      )`);
+    },
+    // Down: removes the table. Every generator is then OFF and untested, which is the starting state.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS generator_state');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

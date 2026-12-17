@@ -43,7 +43,7 @@ try {
   await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
   await page.waitForSelector('.admin-control .ctl-nav', {timeout: 15000});
   ok('the sidebar lists the 14 sections', await page.locator('.ctl-nav ol > li').count() === 14);
-  ok('every section of the owner that has a page is a button, the others say what they wait for', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 9 && (await page.locator('.ctl-nav .is-off small').first().innerText()).includes('soon P-64'));
+  ok('every section of the owner that has a page is a button, the others say what they wait for', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 10 && (await page.locator('.ctl-nav .is-off small').first().innerText()).includes('soon P-64'));
   ok('the role is shown', (await page.locator('.ctl-main').innerText()).includes('OWNER'));
   await page.keyboard.press('Control+k');
   await page.waitForSelector('[cmdk-input]', {timeout: 5000});
@@ -172,6 +172,20 @@ try {
   ok('automation: no horizontal overflow at 1280', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await ctx.close();
 
+  // ---- T018: the generator registry and the coverage gate ----
+  ({ctx, page} = await open(owner));
+  await page.goto(base + '/admin/control/generators', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-matrix', {timeout: 15000});
+  ok('generators: a matrix of 7 domains and 4 bands, every cell red while no generator exists', await page.locator('.ctl-matrix tbody tr').count() === 7 && await page.locator('.ctl-matrix td.is-red').count() === 28 && await page.locator('.ctl-matrix td.is-green').count() === 0);
+  ok('generators: the empty registry says so, and the totals say 0 of 168', (await page.locator('.ctl-main').innerText()).includes('No generator is registered yet') && (await page.locator('[role=status]', {hasText: 'Green levels'}).innerText()).includes('0 / 168'));
+  ok('generators: the gate of a level lists its missing skills and types', (await page.locator('.ctl-gate').innerText()).includes('a batch is refused') && (await page.locator('.ctl-gate').innerText()).includes('math.L01.s1'));
+  await page.getByLabel(/Level/).fill('7');
+  await page.getByLabel('Domain').selectOption('life');
+  await page.waitForFunction(() => document.querySelector('.ctl-gate')?.innerText.includes('situation'), null, {timeout: 10000});
+  ok('generators: another level and domain shows its own mandatory types (situation x2 for life)', (await page.locator('.ctl-gate').innerText()).includes('situation ×2'));
+  ok('generators: no horizontal overflow at 1280', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  await ctx.close();
+
   // ---- ADMIN: no vault, no prices ----
   ({ctx, page} = await open(adminRole));
   await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
@@ -196,7 +210,7 @@ try {
   ({ctx, page} = await open(lead));
   await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
   await page.waitForSelector('.ctl-nav');
-  ok('CONTENT_LEAD: only the content sections and the overview are open', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 2);
+  ok('CONTENT_LEAD: only the content sections, the generator registry and the overview are open', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 3);
   await ctx.close();
 
   // ---- Arabic, RTL, 390px ----
@@ -213,6 +227,9 @@ try {
   await page.goto(base + '/admin/control/live', {waitUntil: 'networkidle'});
   await page.waitForSelector('.ctl-stats');
   ok('live overview in Arabic at 390: no horizontal overflow', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  await page.goto(base + '/admin/control/generators', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-matrix');
+  ok('generators in Arabic at 390: right to left and no horizontal overflow', await page.evaluate(() => getComputedStyle(document.querySelector('.admin-control')).direction === 'rtl' && document.documentElement.scrollWidth <= window.innerWidth + 1));
   await page.goto(base + '/admin/control/automation', {waitUntil: 'networkidle'});
   await page.waitForSelector('.ctl-rules');
   ok('automation in Arabic at 390: no horizontal overflow', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
