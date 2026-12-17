@@ -17,6 +17,14 @@ const normLenient = value => norm(value)
   .replace(/ى/g, 'ي')
   .replace(/ة/g, 'ه');
 
+// A number typed by a child: Arabic-Indic digits, Arabic or Latin decimal separator, thousands marks and spaces. Nothing else (no 1e3, 0x10).
+function parseNumber(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : NaN;
+  if (typeof value !== 'string') return NaN;
+  const text = norm(value).replace(/[\u066C\s]/g, '').replace(/[\u066B\u060C,]/g, '.');
+  return /^-?\d+(\.\d+)?$/.test(text) ? Number(text) : NaN;
+}
+
 function shuffle(items, seedText) {
   const out = [...items];
   let seed = 0;
@@ -26,7 +34,7 @@ function shuffle(items, seedText) {
   return out;
 }
 
-const FORBIDDEN_KEY_NAMES = new Set(['answer', 'answer_key_ref', 'answers', 'blanks', 'correct', 'correct_id', 'correct_ids', 'correct_why_id', 'distractor_misconceptions', 'hints_used', 'key', 'keys', 'misconception', 'misconception_id', 'misconceptions', 'reason_quality', 'rubric', 'solution']);
+const FORBIDDEN_KEY_NAMES = new Set(['answer', 'answer_key_ref', 'answers', 'blanks', 'correct', 'correct_id', 'correct_ids', 'correct_why_id', 'distractor_misconceptions', 'hints_used', 'key', 'keys', 'misconception', 'misconception_id', 'misconceptions', 'reason_quality', 'rubric', 'solution', 'target', 'tolerance', 'equivalents', 'numeric_checks']);
 export function assertNoKeys(value, path = 'payload') {  if (Array.isArray(value)) { value.forEach((v, i) => assertNoKeys(v, path + '[' + i + ']')); return; }
   if (!value || typeof value !== 'object') return;
   for (const [k, v] of Object.entries(value)) {
@@ -118,12 +126,12 @@ function scoreArrange(key, response) {
 function scoreBins(key, response) {
   const solution = key?.solution?.bins || key?.solution?.groups || key?.bins || key?.groups || {};
   const got = ok(response?.bins) ? response.bins : {};
-  const expected = {};
+  const expected = Object.create(null);
   for (const [bin, items] of Object.entries(solution)) for (const id of items || []) {
     if (expected[id]) return {correct: false, partial: 0, evidence_weight: 0};
     expected[id] = bin;
   }
-  const actual = {};
+  const actual = Object.create(null);
   let duplicates = false;
   for (const [bin, items] of Object.entries(got)) {
     if (!Array.isArray(items)) { duplicates = true; continue; }
@@ -173,11 +181,12 @@ function scoreReflect(_key, response) {
 
 // Batch 2 (T014): estimate, and the two free-text "make" types.
 function scoreEstimate(key, response) {
-  const target = Number(key?.target);
-  const tolerance = Number.isFinite(Number(key?.tolerance)) ? Math.max(0, Number(key.tolerance)) : 0;
+  // A key must carry a real number target; a missing or non-number target never marks anything right.
+  const target = typeof key?.target === 'number' && Number.isFinite(key.target) ? key.target : NaN;
+  const tolerance = typeof key?.tolerance === 'number' && Number.isFinite(key.tolerance) ? Math.max(0, key.tolerance) : 0;
   const text = typeof response?.text === 'string' ? response.text : null;
   if (text !== null && Array.isArray(key?.equivalents) && key.equivalents.some(x => norm(x) === norm(text))) return {correct: true, partial: 1, evidence_weight: 1};
-  const value = typeof response?.value === 'number' ? response.value : (typeof response?.value === 'string' && response.value.trim() !== '' ? Number(norm(response.value)) : NaN);
+  const value = parseNumber(response?.value);
   if (!Number.isFinite(target) || !Number.isFinite(value)) return {correct: false, partial: 0, evidence_weight: 0};
   const distance = Math.abs(value - target);
   const correct = distance <= tolerance;
@@ -188,24 +197,35 @@ function scoreEstimate(key, response) {
 // Free text is never marked right or wrong by the server (the rubric is for the human or council review, and an AI never decides mastery).
 // The step is complete when every field has an answer within its word limit; blanks, when the key has them, must match like cloze.
 // Completion carries the small evidence weight of a reflection (0.25). numeric_checks are not supported yet and are ignored.
+const FIELD_MAX_CHARS = 300;
+const realText = value => /[\p{L}\p{N}]/u.test(value) && !(value.length >= 3 && /^(.)\1*$/u.test(value));
 function scoreMake(key, response, payload) {
   const fields = Array.isArray(payload?.fields) ? payload.fields : [];
   const answers = ok(response?.answers) ? response.answers : {};
   const text = id => (typeof answers[id] === 'string' || typeof answers[id] === 'number') ? String(answers[id]).trim() : '';
+  const seen = new Set();
   const complete = fields.length > 0 && fields.every(f => {
     const value = text(f.id);
-    if (!value) return false;
-    if (Number.isInteger(f.max_words) && f.max_words > 0 && value.split(/\s+/).length > f.max_words) return false;
-    if (f.kind === 'choice' && !(f.options || []).some(o => o.id === value)) return false;
-    if (f.kind === 'number' && !Number.isFinite(Number(norm(value)))) return false;
+    if (!value || value.length > FIELD_MAX_CHARS) return false;
+    if (f.kind === 'choice') return (f.options || []).some(o => o.id === value);
+    if (f.kind === 'number') return Number.isFinite(parseNumber(value));
+    // Free text: a real word is needed, not one repeated character or a copy of another field.
+    if (!realText(value)) return false;
+    const words = value.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w));
+    if (Number.isInteger(f.max_words) && f.max_words > 0 && words.length > f.max_words) return false;
+    const copy = norm(value);
+    if (seen.has(copy)) return false;
+    seen.add(copy);
     return true;
   });
-  if (!complete) return {correct: false, partial: 0, evidence_weight: 0};
+  // Completion only: this never reaches mastery (the route skips mastery events for these types) and never judges the content.
+  const base = {completion_only: true};
+  if (!complete) return {...base, correct: false, partial: 0, evidence_weight: 0, incomplete: true};
   const blanks = ok(key?.blanks) ? key.blanks : {};
   const checked = Object.keys(blanks);
   const right = checked.filter(id => (Array.isArray(blanks[id]) ? blanks[id] : [blanks[id]]).some(x => norm(x) === norm(answers[id]))).length;
-  if (checked.length && right < checked.length) return {correct: false, partial: right / checked.length, evidence_weight: right / checked.length * 0.25};
-  return {correct: true, partial: 1, evidence_weight: 0.25};
+  if (checked.length && right < checked.length) return {...base, correct: false, partial: right / checked.length, evidence_weight: right / checked.length * 0.25};
+  return {...base, correct: true, partial: 1, evidence_weight: 0.25};
 }
 
 const arrangeItems = p => Array.isArray(p.items) && p.items.length >= 3 && p.items.length <= 10 && p.items.every(i => ok(i) && typeof i.id === 'string' && bi(i.text));
@@ -359,7 +379,8 @@ export function scoreActivityV2(type, key, response, options = {}) {
     partial: Math.max(0, Math.min(1, Number(result.partial) || 0)),
     evidence_weight: hintsUsed > 0 ? Math.min(weight, 0.5) : weight,
     ...(result.skipped ? {skipped: true} : {}),
+    ...(result.completion_only ? {completion_only: true} : {}),
     ...(result.misconception_id ? {misconception_id: result.misconception_id} : {}),
-    feedback_state: result.correct ? 'correct' : result.partial > 0 ? 'near_miss' : 'incorrect',
+    feedback_state: result.correct ? 'correct' : result.incomplete ? 'incomplete' : result.partial > 0 ? 'near_miss' : 'incorrect',
   };
 }

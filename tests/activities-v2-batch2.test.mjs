@@ -212,3 +212,91 @@ test('network: batch 2 mission over HTTP never sends a key, resumes, scores, and
     assert.doesNotMatch(stored.response_json, /a@b\.test/, 'refused text is never stored');
   } finally { await t.stop(); setMissionCatalog([]); }
 });
+
+test('review fixes: Arabic and comma decimals, strict key types, key names refused in payloads', () => {
+  const s = (response, key = keys.estimate) => scoreActivityV2('estimate', key, response);
+  assert.equal(s({value: '\u0665\u0662\u066B\u0660'}).correct, true, 'Arabic decimal separator: 52.0');
+  assert.equal(s({value: '52,0'}).correct, true, 'comma decimal');
+  assert.equal(s({value: '\u0665\u0662\u060C\u0660'}).correct, true, 'Arabic comma');
+  assert.equal(s({value: '5\u066C0'}).correct, true, 'thousands mark is dropped');
+  for (const bad of ['0x32', '1e3', '0b11', '5 0 x', '--5', '5.', '.5', '1,2,3']) assert.equal(s({value: bad}).correct, false, bad);
+  assert.equal(s({value: '0'}, {target: null, tolerance: 5}).correct, false, 'a null target is not zero');
+  assert.equal(s({value: '0'}, {target: '', tolerance: 5}).correct, false, 'an empty target is not zero');
+  assert.equal(s({value: '50'}, {target: '50', tolerance: 5}).correct, false, 'a text target is a broken key');
+  assert.equal(s({value: '58'}, {target: 50, tolerance: '10'}).correct, false, 'a text tolerance counts as zero');
+  for (const name of ['target', 'tolerance', 'equivalents', 'numeric_checks']) assert.throws(() => publicView('odd_one_out', {...payload.odd_one_out, [name]: 1}), /key_leak/, name + ' in a payload is refused');
+  assert.doesNotThrow(() => publicView('categorize_table', payload.categorize_table), 'targets (columns) is still allowed');
+});
+
+test('review fixes: free text needs real words, a limit per field and no copies; incomplete is not wrong', () => {
+  const s = answers => scoreActivityV2('write_short', keys.write_short, {answers}, {payload: payload.write_short});
+  const base = {f2: '3'};
+  assert.equal(s({...base, f1: 'aaa'}).correct, false, 'one repeated character');
+  assert.equal(s({...base, f1: '...'}).correct, false, 'only punctuation');
+  assert.equal(s({...base, f1: '\u200F \u200F'}).correct, false, 'only invisible marks');
+  assert.equal(s({...base, f1: 'x'.repeat(301)}).correct, false, 'over 300 characters');
+  assert.equal(s({...base, f1: 'good idea'}).correct, true);
+  assert.equal(s({...base, f1: 'fine'}).feedback_state, 'correct');
+  assert.equal(s({...base, f1: ''}).feedback_state, 'incomplete', 'an empty field is incomplete, not wrong');
+  assert.equal(s({}).feedback_state, 'incomplete');
+  assert.equal(s({...base, f1: 'good idea'}).completion_only, true, 'marked completion only');
+  const two = {type: 'plan_builder', stem: bi('س', 'q'), fields: [{id: 'a', label: bi('ع', 'c'), kind: 'text'}, {id: 'b', label: bi('ع', 'c'), kind: 'text'}]};
+  const copy = answers => scoreActivityV2('plan_builder', {rubric: ['x', 'y']}, {answers}, {payload: two});
+  assert.equal(copy({a: 'same words', b: ' Same Words '}).correct, false, 'a field copied into another');
+  assert.equal(copy({a: 'first idea', b: 'second idea'}).correct, true);
+  assert.equal(copy({a: '\u0641\u0643\u0631\u0629 \u0623\u0648\u0644\u0649', b: '\u0641\u0643\u0631\u0629 \u062B\u0627\u0646\u064A\u0629'}).correct, true, 'Arabic text');
+  const limited = {type: 'write_short', stem: bi('س', 'q'), fields: [{id: 'a', label: bi('ع', 'c'), kind: 'text', max_words: 3}]};
+  const words = text => scoreActivityV2('write_short', {rubric: ['x', 'y']}, {answers: {a: text}}, {payload: limited}).correct;
+  assert.equal(words('one  two   three'), true, 'extra spaces do not add words');
+  assert.equal(words('one two three four'), false);
+  assert.equal(words('one \u200F two three'), true, 'an invisible mark is not a word');
+});
+
+test('review fixes: accessibility paths and prototype-like item ids', () => {
+  assert.equal(scoreActivityV2('listen_choose', keys.listen_choose, {optionId: 'o1'}).correct, true, 'a text pick is enough, no audio needed');
+  assert.equal(scoreActivityV2('rank', keys.rank, {order: ['i4', 'i3', 'i2', 'i1']}).correct, true, 'buttons produce the same response as dragging would');
+  const key = {solution: {bins: {a: ['constructor', 'toString'], b: ['__proto__x']}}};
+  assert.equal(scoreActivityV2('categorize_table', key, {bins: {a: ['constructor', 'toString'], b: ['__proto__x']}}).correct, true, 'item ids named like object members');
+  assert.equal(scoreActivityV2('categorize_table', key, {bins: {a: ['constructor'], b: ['toString', '__proto__x']}}).correct, false);
+});
+
+test('review fixes: free text gives no mastery evidence and refuses links, handles and long digit runs', async () => {
+  setMissionCatalog([mission('code.L02.batch2-private')]);
+  const t = await start(12);
+  try {
+    const answer = (n, response) => t.call('/api/learner/missions/code.L02.batch2-private/steps/' + n + '/answer', {method: 'POST', cookie: t.kid, body: {response}});
+    for (const n of [1, 2, 3, 4, 5, 6]) await answer(n, good[BATCH_2[n - 1]]);
+    const before = t.app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE verb='answered' AND object_id='code.L02.batch2-private'").get().n;
+    assert.ok(before >= 6, 'the scored steps give evidence');
+    for (const text of ['see https://x.example/me', 'visit www.site.org', 'follow @someone here', 'call 0123 456 7890', 'my id 123456789']) {
+      const r = await answer(7, {answers: {f1: text, f2: '3'}});
+      assert.equal(r.status, 400, text);
+      assert.equal(r.data.error, 'private_information', text);
+    }
+    const done = await answer(7, good.write_short);
+    assert.equal(done.data.correct, true);
+    assert.equal(await answer(8, {answers: {f1: '', f2: ''}}).then(r => r.data.feedback_state), 'incomplete');
+    assert.equal((await answer(8, {answers: {f1: '', f2: ''}})).data.feedback.en, 'Fill in every field, then press Check.');
+    await answer(8, good.plan_builder);
+    const after = t.app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE verb='answered' AND object_id='code.L02.batch2-private'").get().n;
+    assert.equal(after, before, 'the two free text steps added no mastery evidence');
+    const stored = t.app.db.prepare("SELECT response_json FROM mission_step_progress WHERE mission_id='code.L02.batch2-private' AND step=7").get();
+    assert.doesNotMatch(stored.response_json, /https|www|@someone|0123/);
+  } finally { await t.stop(); setMissionCatalog([]); }
+});
+
+test('review fixes: the content loader refuses a mission that uses a type outside its band', async () => {
+  const {bandViolation, loadMissionCatalog} = await import('../server/engines/activities/catalog.mjs');
+  const {writeFileSync, mkdtempSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const ok = mission('code.L02.band-ok');
+  const tooYoung = {...mission('code.L02.band-a'), band: 'A'};
+  const tooOld = {...mission('code.L02.band-d'), band: 'D', steps: mission('x').steps.filter(s => s.activity.type === 'listen_choose')};
+  assert.equal(bandViolation(ok), null);
+  assert.equal(bandViolation(tooYoung), 'timeline', 'timeline is for bands B to D');
+  assert.equal(bandViolation(tooOld), 'listen_choose', 'listen_choose is for bands A to C');
+  const file = join(mkdtempSync(join(tmpdir(), 'usam-band-')), 'missions.json');
+  writeFileSync(file, JSON.stringify([ok, tooYoung, tooOld]));
+  try { assert.equal(loadMissionCatalog(file), 1, 'only the allowed mission is loaded'); } finally { setMissionCatalog([]); }
+});

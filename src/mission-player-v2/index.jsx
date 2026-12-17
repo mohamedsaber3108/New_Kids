@@ -103,10 +103,10 @@ export function Activity({activity, lang, tr, onResponse, band}) {
     const current = value?.value ?? '';
     return <div className="mv2-fields">
       <label>{tr('تقديرك', 'Your estimate')}
-        <input type="number" inputMode="decimal" min={min} max={max} step={step} value={current} onChange={e => respond({value: e.target.value === '' ? '' : Number(e.target.value)})}/>
+        <input type="number" inputMode="decimal" min={min} max={max} step={step} value={current} onChange={e => respond({value: e.target.value})}/>
       </label>
       <label>{tr('اسحب للتقدير', 'Slide to estimate')} ({min} - {max})
-        <input type="range" min={min} max={max} step={step} value={current === '' ? min : current} onChange={e => respond({value: Number(e.target.value)})}/>
+        <input type="range" min={min} max={max} step={step} value={current === '' ? min : current} onChange={e => respond({value: e.target.value})}/>
       </label>
     </div>;
   }
@@ -118,8 +118,8 @@ export function Activity({activity, lang, tr, onResponse, band}) {
           {f.options.map(o => <option key={o.id} value={o.id}>{lang === 'ar' ? o.text.ar : o.text.en}</option>)}
         </select>
         : f.kind === 'text'
-          ? <textarea rows={3} value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>
-          : <input type={f.kind === 'number' ? 'number' : 'text'} value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>}
+          ? <textarea rows={3} maxLength={300} value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>
+          : <input type={f.kind === 'number' ? 'number' : 'text'} maxLength={300} value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>}
     </label>)}
     <p className="mv2-privacy">{tr('هذا خاص بك وبأسرتك. لا تكتب اسمك أو مدرستك.', 'This stays with you and your family. Do not write your name or school.')}</p>
   </div>;

@@ -11,6 +11,7 @@ const FEEDBACK = {
   correct: {ar: 'أحسنت، إجابتك صحيحة.', en: 'Well done, that is correct.'},
   near_miss: {ar: 'قريب. جرّب مرة أخرى.', en: 'Close. Try once more.'},
   incorrect: {ar: 'لننظر في طريقة أخرى.', en: 'Let’s look at another way.'},
+  incomplete: {ar: 'أكمل كل الحقول ثم اضغط تحقق.', en: 'Fill in every field, then press Check.'},
   // After two tries on an attempt step: the move to the explanation must not read as failure.
   rescued: {ar: 'كانت صعبة. لنرَ معًا كيف تعمل.', en: 'That was a hard one. Let’s see how it works together.'},
 };
@@ -51,6 +52,9 @@ function navigationRows(mission, rows, mode) {
   if (mode !== 'productive_failure') return rows;
   return rows.map(r => (!r.correct && r.attempts >= RESCUE_AFTER && stepOf(mission, r.step)?.step === 'try') ? {...r, correct: 1} : r);
 }
+
+// Free text is also refused when it holds a link, a social handle or a long run of digits (an address or phone number written another way).
+const EXTRA_PRIVATE = /https?:|www\.|[A-Za-z0-9._-]@[A-Za-z0-9]|(^|[\s"'])@\w{3,}|\d[\d\s().-]{6,}\d/i;
 
 function progressRows(db, learnerId, missionId) {
   return db.prepare('SELECT step,correct,hints_used,attempts FROM mission_step_progress WHERE learner_id=? AND mission_id=? ORDER BY step').all(learnerId, missionId);
@@ -122,7 +126,7 @@ export async function handleMissionV2Routes(h) {
     try { result = scoreStep(mission, stepN, b.response, hintsUsed); } catch (e) {
       return fail(res, e.message === 'missing_key' ? 422 : 400, e.message === 'missing_key' ? 'mission_key_missing' : 'invalid_step'), true;
     }
-    if (step.activity.type !== 'reflect' && privateInfo?.test(JSON.stringify(b.response))) return fail(res, 400, 'private_information'), true;
+    if (step.activity.type !== 'reflect' && (privateInfo?.test(JSON.stringify(b.response)) || (result.completion_only && EXTRA_PRIVATE.test(JSON.stringify(b.response))))) return fail(res, 400, 'private_information'), true;
     const attemptNo = (prior?.attempts || 0) + 1;
     const stored = step.activity.type === 'reflect' ? '{}' : JSON.stringify(b.response);
     const rowsBefore = progressRows(db, s.learner_id, missionId);
@@ -132,7 +136,8 @@ export async function handleMissionV2Routes(h) {
       .run(s.learner_id, missionId, stepN, stored, result.correct ? 1 : 0, hintsUsed, attemptNo, now());
     const skills = Array.isArray(mission.skill_ids) ? mission.skill_ids : [];
     const wasCorrect = !!prior?.correct;
-    if (skills.length && step.activity.type !== 'reflect') {
+    // Free text steps (completion only) give no mastery evidence: a child cannot earn mastery by typing.
+    if (skills.length && step.activity.type !== 'reflect' && !result.completion_only) {
       if (result.correct && !wasCorrect) {
         emit(s.learner_id, {verb: 'answered', objectType: 'mission', objectId: missionId, step: stepN, success: 1, hintsUsed, independent: hintsUsed === 0 && result.evidence_weight >= 0.75, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':' + stepN + ':correct'});
       } else if (!result.correct && !wasCorrect) {
