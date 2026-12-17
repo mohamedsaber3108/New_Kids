@@ -3,6 +3,9 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Command} from 'cmdk';
 import {api} from '../api.js';
+import {Live} from './live.jsx';
+import {Engines} from './engines.jsx';
+import {Automation} from './automation.jsx';
 import './admin-control.css';
 
 const ERRORS = {
@@ -32,11 +35,21 @@ const ERRORS = {
   invalid_name: ['الاسم: حروف صغيرة وأرقام و - _ . فقط.', 'Name: lower case letters, digits and - _ . only.'],
   rate_limited: ['محاولات كثيرة، انتظر قليلًا.', 'Too many tries, wait a moment.'],
   forbidden: ['هذا الإجراء ليس لدورك.', 'This action is not for your role.'],
+  reason_required: ['اكتب سببًا من 5 أحرف على الأقل.', 'Write a reason of at least 5 characters.'],
+  invalid_config: ['قيمة إعداد غير صحيحة.', 'A config value is not valid.'],
+  unknown_template: ['قالب غير معروف.', 'Unknown template.'],
+  invalid_params: ['قيمة غير صحيحة في القاعدة.', 'A value in the rule is not valid.'],
+  invalid_interval: ['المدة بين 5 و1440 دقيقة.', 'The interval is 5 to 1440 minutes.'],
+  invalid_threshold: ['العتبة خارج المدى المسموح.', 'The threshold is outside the allowed range.'],
+  too_many_rules: ['وصلت للحد الأقصى من القواعد.', 'You reached the maximum number of rules.'],
+  dry_run_required: ['جرّب القاعدة بلا تنفيذ بعد آخر تعديل أولًا.', 'Dry-run the rule after the last edit first.'],
+  dry_run_failed: ['فشلت تجربة القاعدة.', 'The dry-run failed.'],
+  not_enabled: ['القاعدة غير مفعّلة.', 'The rule is not switched on.'],
 };
 const PROVIDERS = ['ai', 'email', 'payments', 'voice', 'storage', 'other'];
 
 export function AdminControl({tr, lang, nav, path}) {
-  const view = path === '/admin/control/secrets' ? 'secrets' : path === '/admin/control/security' ? 'security' : 'home';
+  const view = {'/admin/control/secrets': 'secrets', '/admin/control/security': 'security', '/admin/control/live': 'live', '/admin/control/engines': 'engines', '/admin/control/automation': 'automation'}[path.replace(/\/$/, '')] || 'home';
   const [status, setStatus] = useState(null);
   const [error, setError] = useState('');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -98,7 +111,10 @@ export function AdminControl({tr, lang, nav, path}) {
         {!status ? <p>{tr('جارٍ التحميل…', 'Loading…')}</p>
           : view === 'secrets' ? <Secrets tr={tr} lang={lang} say={say} status={status} refresh={refresh}/>
           : view === 'security' ? <Security tr={tr} say={say} status={status} refresh={refresh}/>
-          : <Home tr={tr} status={status} nav={nav} label={label}/>}
+          : view === 'live' ? <Live tr={tr} say={say} status={status}/>
+          : view === 'engines' ? <Engines tr={tr} say={say}/>
+          : view === 'automation' ? <Automation tr={tr} say={say}/>
+          : <Home tr={tr} say={say} status={status} refresh={refresh} nav={nav} label={label}/>}
       </section>
     </div>
     {paletteOpen && <div className="ctl-palette-shade" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) closePalette(); }}>
@@ -115,10 +131,47 @@ export function AdminControl({tr, lang, nav, path}) {
   </div>;
 }
 
-function Home({tr, status, nav, label}) {
+const FLAGS = {
+  STAFF_2FA_REQUIRED: ['إلزام المصادقة الثنائية للطاقم', 'Require two-factor for staff'],
+  ADMIN_STEP_UP_REQUIRED: ['إلزام تأكيد الهوية لتغيير الأدوار', 'Require step-up for role changes'],
+  ADMIN_SHORT_SESSIONS: ['جلسات الطاقم ساعتان', 'Staff sessions last 2 hours'],
+  AUTOMATION_ENABLED: ['تشغيل قواعد الأتمتة تلقائيًا', 'Run automation rules by themselves'],
+  ADMIN_ALERTS_ENABLED: ['فحص عتبات التنبيه تلقائيًا', 'Check alert thresholds automatically'],
+  ADMIN_ALERT_EMAILS: ['إرسال التنبيهات بالبريد للطاقم', 'Send alerts by email to staff'],
+};
+
+/** The six control center flags. Only a top role sees this; a change needs a fresh step-up. */
+function Flags({tr, say, status, refresh}) {
+  const [flags, setFlags] = useState(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const load = () => api('/admin/control-flags').then(d => setFlags(d.flags)).catch(e => setError(say(e.message)));
+  useEffect(() => { load(); }, []);
+  const set = async (key, enabled) => {
+    if (busy) return;
+    if (!window.confirm(enabled ? tr('تشغيل هذا العلم يغيّر سلوك الإنتاج. متابعة؟', 'Turning this flag on changes production behaviour. Continue?') : tr('إيقاف هذا العلم. متابعة؟', 'Turn this flag off. Continue?'))) return;
+    setBusy(true); setError('');
+    try { await api('/admin/control-flags/' + key, {method: 'PATCH', body: {enabled}}); await load(); await refresh(); } catch (e) { setError(say(e.message)); } finally { setBusy(false); }
+  };
+  return <section className="ctl-stack" aria-label={tr('أعلام مركز التحكم', 'Control center flags')}>
+    <h2>{tr('أعلام مركز التحكم', 'Control center flags')}</h2>
+    <p className="ctl-note">{tr('كلها متوقفة افتراضيًا، ولا يتغير شيء حتى تشغّلها. التغيير يحتاج تأكيد الهوية.', 'All are off by default and nothing changes until you turn one on. A change needs a fresh identity check.')}</p>
+    {error && <p role="alert" className="form-error">{error}</p>}
+    <StepUp tr={tr} say={say} status={status} refresh={refresh}/>
+    <ul className="ctl-flags">
+      {(flags || []).map(x => <li key={x.key}>
+        <span>{tr(...(FLAGS[x.key] || [x.key, x.key]))} <small className="ctl-note"><bdi dir="ltr">{x.key}</bdi></small></span>
+        <button type="button" className="btn outline" role="switch" aria-checked={x.enabled} disabled={busy || !status.stepUp.active} onClick={() => set(x.key, !x.enabled)} aria-label={tr(...(FLAGS[x.key] || [x.key, x.key]))}>{x.enabled ? tr('مفعّل', 'On') : tr('متوقف', 'Off')}</button>
+      </li>)}
+    </ul>
+  </section>;
+}
+
+function Home({tr, say, status, refresh, nav, label}) {
   return <div>
     <p>{tr('دورك: ', 'Your role: ')}<strong dir="ltr">{status.staffRole}</strong></p>
     {status.twoFactor.required && !status.twoFactor.enrolled && <p role="alert" className="form-error">{tr('المصادقة الثنائية مطلوبة. فعّلها من "أمان حسابي".', 'Two-factor is required. Turn it on in "My account security".')}</p>}
+    {['OWNER', 'SUPER_ADMIN'].includes(status.staffRole) && <Flags tr={tr} say={say} status={status} refresh={refresh}/>}
     <ul className="ctl-cards">
       {status.sections.map(x => <li key={x.id} className={x.allowed && x.ready ? 'is-on' : 'is-off'}>
         <h2>{label(x)}</h2>

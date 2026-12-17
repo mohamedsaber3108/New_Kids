@@ -22,7 +22,8 @@ export async function handleAdminSecurityRoutes(h) {
   const security = p.startsWith('/api/admin/security/');
   const secrets = p === '/api/admin/secrets' || p.startsWith('/api/admin/secrets/');
   const resetTotp = p.match(/^\/api\/admin\/staff\/([^/]+)\/totp\/reset$/);
-  if (!security && !secrets && !resetTotp) return false;
+  const flagsRoute = p.match(/^\/api\/admin\/control-flags(?:\/([A-Z0-9_]+))?$/);
+  if (!security && !secrets && !resetTotp && !flagsRoute) return false;
   if (!s || s.learner_id) return fail(res, 401, 'sign_in_required'), true;
   if (!['ADMIN', 'MODERATOR'].includes(s.role)) return fail(res, 403, 'forbidden'), true;
   res.setHeader('Cache-Control', 'no-store');
@@ -107,6 +108,22 @@ export async function handleAdminSecurityRoutes(h) {
     clearStepUp(db, target.id);
     audit(s.user_id, 'TWO_FACTOR_RESET', 'user', target.id);
     return json(res, 200, {reset: true}), true;
+  }
+
+  // ---- control center flags (permission flags.manage, top roles only, step-up for a change) ----
+  if (flagsRoute) {
+    const keys = h.controlFlags || [];
+    if (method === 'GET' && !flagsRoute[1]) return json(res, 200, {flags: keys.map(key => ({key, enabled: flagOn(key), updatedAt: db.prepare('SELECT updated_at FROM feature_flags WHERE key=?').get(key)?.updated_at || null}))}), true;
+    if (method === 'PATCH' && flagsRoute[1]) {
+      if (!keys.includes(flagsRoute[1])) return fail(res, 404, 'not_found'), true;
+      if (!requireStepUp()) return true;
+      const b = await body(req);
+      if (typeof b?.enabled !== 'boolean') return fail(res, 400, 'invalid_flag'), true;
+      db.prepare('UPDATE feature_flags SET enabled=?, updated_at=? WHERE key=?').run(b.enabled ? 1 : 0, h.now(), flagsRoute[1]);
+      audit(s.user_id, 'FLAG_SET:' + flagsRoute[1] + ':' + (b.enabled ? 'on' : 'off'), 'feature_flag', flagsRoute[1]);
+      return json(res, 200, {key: flagsRoute[1], enabled: b.enabled}), true;
+    }
+    return false;
   }
 
   // ---- secrets (permission secrets.manage, top roles only) ----

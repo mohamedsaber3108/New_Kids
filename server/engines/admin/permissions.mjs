@@ -7,7 +7,7 @@ export const STAFF_ROLES = Object.freeze(['OWNER', 'SUPER_ADMIN', 'ADMIN', 'CONT
 export const TOP_ROLES = Object.freeze(['OWNER', 'SUPER_ADMIN']);
 
 /** Permissions only the top roles hold. ADMIN has every other permission, as it has every admin route today. */
-const TOP_ONLY = new Set(['secrets.manage', 'roles.manage', 'prices.write']);
+const TOP_ONLY = new Set(['secrets.manage', 'roles.manage', 'prices.write', 'flags.manage']);
 
 const SELF = 'security.self';
 export const ROLE_PERMISSIONS = Object.freeze({
@@ -28,6 +28,8 @@ export const ROLE_PERMISSIONS = Object.freeze({
 export const ROUTES = Object.freeze([
   ['*', /^\/api\/admin\/security(\/|$)/, SELF],
   ['*', /^\/api\/admin\/secrets(\/|$)/, 'secrets.manage'],
+  // T017: turning one of the control center flags on or off (production behaviour) is a top role action and needs a fresh step-up.
+  ['*', /^\/api\/admin\/control-flags(\/|$)/, 'flags.manage'],
   ['GET', /^\/api\/admin\/staff$/, 'roles.read'],
   // ADMIN reaches the handler, which answers 403 super_admin_required (the answer that existed before). Narrow roles are refused here.
   ['PUT', /^\/api\/admin\/staff\/[^/]+\/role$/, 'roles.write'],
@@ -37,6 +39,13 @@ export const ROUTES = Object.freeze([
   ['GET', /^\/api\/admin\/finance(\/|$)/, 'finance.read'],
   ['*', /^\/api\/admin\/content(\/|$)/, 'content.cms'],
   ['GET', /^\/api\/admin\/overview$/, 'overview.read'],
+  // T017: live overview and alerts are readable with overview.read; engine room, automation and alert writes are for ADMIN and the top roles.
+  ['GET', /^\/api\/admin\/live$/, 'overview.read'],
+  ['GET', /^\/api\/admin\/alerts(\/|$)/, 'overview.read'],
+  ['*', /^\/api\/admin\/alerts(\/|$)/, 'alerts.manage'],
+  ['GET', /^\/api\/admin\/engines(\/|$)/, 'engines.read'],
+  ['*', /^\/api\/admin\/engines(\/|$)/, 'engines.manage'],
+  ['*', /^\/api\/admin\/automation(\/|$)/, 'automation.manage'],
   ['GET', /^\/api\/admin\/guardians\/pending$/, 'guardians.read'],
   ['*', /^\/api\/admin\/guardians(\/|$)/, 'guardians.manage'],
   ['GET', /^\/api\/admin\/curriculum$/, 'catalog.read'],
@@ -72,14 +81,14 @@ export function routeAllowed(role, method, path) {
 }
 
 /** Permissions that need a fresh step-up (password, and the code when enrolled) before the action. */
-export const STEP_UP_PERMISSIONS = Object.freeze(new Set(['secrets.manage', 'roles.write', 'roles.manage', 'prices.write']));
+export const STEP_UP_PERMISSIONS = Object.freeze(new Set(['secrets.manage', 'roles.write', 'roles.manage', 'prices.write', 'flags.manage']));
 
 /**
  * The 14 sections of the control center (kit 06_ENGINES/02_admin_control_center.md section 3).
  * `ready` is true when a page exists today; the others show as "coming with" the named prompt and are not links.
  */
 export const SECTIONS = Object.freeze([
-  {id: 'overview', permission: 'overview.read', path: '/admin', ready: true, ar: 'النظرة العامة', en: 'Overview'},
+  {id: 'overview', permission: 'overview.read', path: '/admin/control/live', ready: true, ar: 'النظرة العامة', en: 'Overview'},
   {id: 'users', permission: 'guardians.read', path: '/admin/guardians', ready: true, ar: 'المستخدمون', en: 'Users'},
   {id: 'invites', permission: 'admin.all', path: null, ready: false, soon: 'P-64', ar: 'الدعوات والإيميلات', en: 'Invites and emails'},
   {id: 'plans', permission: 'prices.write', path: null, ready: false, soon: 'P-65', ar: 'الباقات والأسعار', en: 'Plans and prices'},
@@ -88,8 +97,8 @@ export const SECTIONS = Object.freeze([
   {id: 'generators', permission: 'content.cms', path: null, ready: false, soon: 'P-66', ar: 'سجل المولّدات', en: 'Generator registry'},
   {id: 'items', permission: 'content.cms', path: '/admin/content', ready: true, ar: 'العناصر', en: 'Items'},
   {id: 'voice', permission: 'content.cms', path: null, ready: false, soon: 'P-66', ar: 'الصوت', en: 'Voice'},
-  {id: 'engines', permission: 'admin.all', path: null, ready: false, soon: 'P-67', ar: 'غرفة المحركات', en: 'Engine room'},
-  {id: 'automation', permission: 'admin.all', path: null, ready: false, soon: 'P-67', ar: 'الأتمتة', en: 'Automation'},
+  {id: 'engines', permission: 'engines.read', path: '/admin/control/engines', ready: true, ar: 'غرفة المحركات', en: 'Engine room'},
+  {id: 'automation', permission: 'automation.manage', path: '/admin/control/automation', ready: true, ar: 'الأتمتة', en: 'Automation'},
   {id: 'flags', permission: 'admin.all', path: '/admin/feature-flags', ready: true, ar: 'الأعلام والتجارب', en: 'Flags and experiments'},
   {id: 'safety', permission: 'moderation.work', path: '/moderator', ready: true, ar: 'الأمان والإشراف والخصوصية', en: 'Safety, moderation, privacy'},
   {id: 'audit', permission: 'audit.read', path: '/admin/audit', ready: true, ar: 'السجل والصحة والنسخ الاحتياطي', en: 'Audit, health, backups'},

@@ -43,7 +43,7 @@ try {
   await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
   await page.waitForSelector('.admin-control .ctl-nav', {timeout: 15000});
   ok('the sidebar lists the 14 sections', await page.locator('.ctl-nav ol > li').count() === 14);
-  ok('every section of the owner that has a page is a button, the others say what they wait for', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 7 && (await page.locator('.ctl-nav .is-off small').first().innerText()).includes('soon P-64'));
+  ok('every section of the owner that has a page is a button, the others say what they wait for', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 9 && (await page.locator('.ctl-nav .is-off small').first().innerText()).includes('soon P-64'));
   ok('the role is shown', (await page.locator('.ctl-main').innerText()).includes('OWNER'));
   await page.keyboard.press('Control+k');
   await page.waitForSelector('[cmdk-input]', {timeout: 5000});
@@ -93,7 +93,83 @@ try {
   ok('Tab moves from the search button to the first section', await page.evaluate(() => document.activeElement?.classList.contains('ctl-section')));
   await page.keyboard.press('Enter');
   await page.waitForTimeout(500);
-  ok('Enter on a section goes to its page', page.url().endsWith('/admin'));
+  ok('Enter on a section goes to its page (the live overview is the first section)', page.url().endsWith('/admin/control/live'));
+  await ctx.close();
+
+  // ---- the control flags (a separate top-role session, so the vault page above still starts without a step-up) ----
+  {
+    const second = await staff('SUPER_ADMIN');
+    ({ctx, page} = await open(second));
+    await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
+    await page.waitForSelector('.ctl-flags', {timeout: 15000});
+  ok('control flags: six switches, all off, and they are locked until the identity is confirmed', await page.locator('.ctl-flags li').count() === 6 && await page.locator('.ctl-flags [role=switch][aria-checked=true]').count() === 0 && await page.locator('.ctl-flags [role=switch]').first().isDisabled());
+  await page.locator('.ctl-main input[type=password]').first().fill(PW);
+  await page.getByRole('button', {name: 'Confirm'}).click();
+  await page.waitForSelector('text=Identity confirmed', {timeout: 10000});
+  page.once('dialog', d => d.accept());
+  await page.getByRole('switch', {name: 'Run automation rules by themselves'}).click();
+  await page.waitForSelector('[role=switch][aria-checked=true]', {timeout: 10000});
+  ok('control flags: a switch turns a flag on after the step-up and a confirmation', app.db.prepare("SELECT enabled FROM feature_flags WHERE key='AUTOMATION_ENABLED'").get().enabled === 1);
+  app.db.prepare("UPDATE feature_flags SET enabled=0 WHERE key='AUTOMATION_ENABLED'").run();
+    await ctx.close();
+  }
+
+  // ---- T017: live overview, engine room, automation ----
+  ({ctx, page} = await open(owner));
+  const seedKid = () => { const at = new Date().toISOString(), gid = 'g-live', lid = 'l-live'; app.db.prepare('INSERT OR IGNORE INTO users(id,role,email,password_hash,display_name,guardian_approved_at,created_at) VALUES(?,?,?,?,?,?,?)').run(gid, 'GUARDIAN', 'live@example.test', 'x', 'Live Parent', at, at); app.db.prepare('INSERT OR IGNORE INTO learners(id,guardian_id,nickname,age_band,age_year,created_at) VALUES(?,?,?,?,?,?)').run(lid, gid, 'LiveNickname', '10-12', 10, at); app.db.prepare("INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,duration_ms,dedupe_key) VALUES(?,?,?,'answered','mission','m1',60000,?)").run('ev-' + Math.random(), lid, at, 'd-' + Math.random()); };
+  seedKid();
+  app.db.prepare("INSERT INTO alerts(id,kind,severity,engine_id,params_json,dedupe_key,created_at) VALUES('alert-11111111','error_spike','warning','E23','{\"errors\":6}','ui1',?)").run(new Date().toISOString());
+  await page.goto(base + '/admin/control/live', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-stats', {timeout: 15000});
+  ok('live overview: eight numbers and the chart', await page.locator('.ctl-stat').count() === 8 && await page.locator('svg[role=img]').count() === 1);
+  ok('live overview: a group under five shows no number', (await page.locator('.ctl-stat', {hasText: 'Active children now'}).innerText()).includes('Fewer than 5'));
+  ok('live overview: no child name or id in the page', !(await page.content()).includes('LiveNickname') && !(await page.content()).includes('l-live') && !(await page.content()).includes('Live Parent'));
+  ok('live overview: the alert is listed in words', (await page.locator('.ctl-alerts').innerText()).includes('spike of errors'));
+  await page.getByRole('button', {name: /Acknowledge alert/}).click();
+  await page.waitForSelector('text=No open alerts', {timeout: 10000});
+  ok('live overview: acknowledging removes the alert', await page.locator('.ctl-alert').count() === 0);
+  await page.getByRole('spinbutton', {name: 'Errors that raise an alert'}).fill('9');
+  await page.getByRole('button', {name: /Save Errors that raise an alert/}).click();
+  await page.waitForSelector('text=The threshold is saved', {timeout: 10000});
+  ok('live overview: a threshold can be changed', app.db.prepare("SELECT value FROM alert_thresholds WHERE key='error_spike_count'").get().value === 9);
+  ok('live overview: no horizontal overflow at 1280', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+
+  await page.goto(base + '/admin/control/engines', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-engines', {timeout: 15000});
+  ok('engine room: a card for each of the 35 engines', await page.locator('.ctl-engine').count() === 35);
+  await page.locator('.ctl-engine-btn', {hasText: 'Live Socratic tutor'}).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForSelector('.ctl-detail', {timeout: 10000});
+  ok('engine room: the keyboard opens the detail with the documented fallback and the enforced note', (await page.locator('.ctl-detail').innerText()).includes('approved hint ladder') && (await page.locator('.ctl-detail').innerText()).includes('Applied now in the app'));
+  ok('engine room: pause needs a reason first', await page.getByRole('button', {name: 'Pause'}).isDisabled());
+  await page.getByLabel('Reason (written to the audit log)').fill('drill from the browser test');
+  await page.getByRole('button', {name: 'Pause'}).click();
+  await page.waitForSelector('text=The engine is paused', {timeout: 10000});
+  ok('engine room: the engine is paused in the database and on the card', app.db.prepare("SELECT enabled FROM engine_state WHERE engine_id='E17'").get().enabled === 0 && (await page.locator('.ctl-engine.is-paused').count()) === 1);
+  await page.getByLabel('Reason (written to the audit log)').fill('drill finished in the browser');
+  await page.getByRole('button', {name: 'Resume'}).click();
+  await page.waitForSelector('text=The engine is running again', {timeout: 10000});
+  ok('engine room: resume works', app.db.prepare("SELECT enabled FROM engine_state WHERE engine_id='E17'").get().enabled === 1);
+  await page.getByLabel('Reason (written to the audit log)').fill('first config in the browser');
+  await page.getByLabel(/Errors in one hour that pause it/).fill('4');
+  await page.getByRole('button', {name: 'Save a new version'}).click();
+  await page.waitForSelector('text=A new config version is saved', {timeout: 10000});
+  ok('engine room: a config version is saved and listed', app.db.prepare("SELECT count(*) AS n FROM engine_config_versions WHERE engine_id='E17'").get().n === 1 && await page.locator('.ctl-history li').count() === 1);
+  ok('engine room: no horizontal overflow at 1280', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+
+  await page.goto(base + '/admin/control/automation', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-rules', {timeout: 15000});
+  await page.getByLabel('Name', {exact: true}).fill('Spike watch UI');
+  await page.getByRole('button', {name: 'Make the rule'}).click();
+  await page.waitForSelector('.ctl-rule', {timeout: 10000});
+  ok('automation: the rule is made and cannot be switched on before a try-out', await page.getByRole('button', {name: /Switch on the rule/}).isDisabled());
+  await page.getByRole('button', {name: /Try the rule without doing anything/}).click();
+  await page.waitForSelector('.ctl-dry', {timeout: 10000});
+  ok('automation: the dry-run reports and changes nothing', (await page.locator('.ctl-dry').innerText()).includes('Try-out result') && app.db.prepare('SELECT count(*) AS n FROM alerts WHERE acked_at IS NULL').get().n === 0);
+  await page.getByRole('button', {name: /Switch on the rule/}).click();
+  await page.waitForSelector('text=The rule is on', {timeout: 10000});
+  ok('automation: after the try-out the rule can be switched on', app.db.prepare('SELECT enabled FROM automation_rules').get().enabled === 1);
+  ok('automation: no horizontal overflow at 1280', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await ctx.close();
 
   // ---- ADMIN: no vault, no prices ----
@@ -129,6 +205,17 @@ try {
   await page.waitForSelector('.ctl-nav');
   ok('Arabic labels and right to left', (await page.locator('.ctl-nav ol > li').first().innerText()).includes('النظرة العامة') && await page.evaluate(() => getComputedStyle(document.querySelector('.admin-control')).direction === 'rtl'));
   ok('no horizontal overflow at 390', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  await page.goto(base + '/admin/control/engines', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-engines', {timeout: 15000});
+  await page.locator('.ctl-engine-btn').first().click();
+  await page.waitForSelector('.ctl-detail');
+  ok('engine room in Arabic at 390: right to left and no horizontal overflow', await page.evaluate(() => getComputedStyle(document.querySelector('.admin-control')).direction === 'rtl' && document.documentElement.scrollWidth <= window.innerWidth + 1));
+  await page.goto(base + '/admin/control/live', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-stats');
+  ok('live overview in Arabic at 390: no horizontal overflow', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  await page.goto(base + '/admin/control/automation', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.ctl-rules');
+  ok('automation in Arabic at 390: no horizontal overflow', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await ctx.close();
 } finally {
   await browser.close();

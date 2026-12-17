@@ -330,3 +330,28 @@ test('old wrong tries fade: after a day without a failure the counter starts aga
     assert.equal(t.app.db.prepare("SELECT failures FROM staff_2fa_attempts WHERE user_id='u-OWNER'").get().failures, 1);
   } finally { await t.stop(); }
 });
+
+test('control center flags: only a top role changes them, with a fresh step-up, audited; the list shows all six, all OFF', async () => {
+  const t = await start();
+  try {
+    const owner = await t.staff('OWNER'), admin = await t.staff('ADMIN'), support = await t.staff('SUPPORT');
+    const KEYS = ['STAFF_2FA_REQUIRED', 'ADMIN_STEP_UP_REQUIRED', 'ADMIN_SHORT_SESSIONS', 'AUTOMATION_ENABLED', 'ADMIN_ALERTS_ENABLED', 'ADMIN_ALERT_EMAILS'];
+    const list = await t.call('/api/admin/control-flags', {cookie: owner});
+    assert.deepEqual(list.data.flags.map(x => x.key), KEYS); assert.ok(list.data.flags.every(x => x.enabled === false));
+    const patch = (cookie, key, body) => t.call('/api/admin/control-flags/' + key, {method: 'PATCH', cookie, body});
+    assert.equal((await t.call('/api/admin/control-flags', {cookie: admin})).status, 403, 'ADMIN cannot even read');
+    assert.equal((await patch(admin, 'AUTOMATION_ENABLED', {enabled: true})).status, 403);
+    assert.equal((await patch(support, 'AUTOMATION_ENABLED', {enabled: true})).status, 403);
+    const early = await patch(owner, 'AUTOMATION_ENABLED', {enabled: true});
+    assert.equal(early.status, 403); assert.equal(early.data.error, 'step_up_required');
+    await t.call('/api/admin/security/step-up', {method: 'POST', cookie: owner, body: {password: ADMIN_PW}});
+    assert.equal((await patch(owner, 'VOICE_PLAYBACK', {enabled: false})).status, 404, 'only the control center flags');
+    assert.equal((await patch(owner, 'NOPE', {enabled: true})).status, 404);
+    for (const bad of [{}, {enabled: 'yes'}, {enabled: 1}]) assert.equal((await patch(owner, 'AUTOMATION_ENABLED', bad)).status, 400, JSON.stringify(bad));
+    assert.equal((await patch(owner, 'AUTOMATION_ENABLED', {enabled: true})).status, 200);
+    assert.equal(t.app.db.prepare("SELECT enabled FROM feature_flags WHERE key='AUTOMATION_ENABLED'").get().enabled, 1);
+    assert.ok(t.app.db.prepare("SELECT 1 FROM audit WHERE action='FLAG_SET:AUTOMATION_ENABLED:on'").get());
+    assert.equal((await t.call('/api/admin/control-flags', {cookie: owner})).data.flags.find(x => x.key === 'AUTOMATION_ENABLED').enabled, true);
+    assert.equal(t.app.db.prepare("SELECT enabled FROM feature_flags WHERE key='VOICE_PLAYBACK'").get().enabled, 1, 'other flags untouched');
+  } finally { await t.stop(); }
+});

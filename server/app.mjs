@@ -20,6 +20,11 @@ import {handleAdminSecurityRoutes,stepUpActive,clearStepUp} from './routes/admin
 import {routeAllowed,permissionFor,STEP_UP_PERMISSIONS,TOP_ROLES} from './engines/admin/permissions.mjs';
 import {createVault,masterKey} from './engines/admin/vault.mjs';
 import {createTotp} from './engines/admin/totp.mjs';
+import {createEngineRoom,completeness as engineCompleteness} from './engines/admin/engine-room.mjs';
+import {createAlerts} from './engines/admin/alerts.mjs';
+import {createAutomations} from './engines/admin/automations.mjs';
+import {handleAdminEngineRoutes} from './routes/admin-engines.mjs';
+import {handleAdminAutomationRoutes} from './routes/admin-automation.mjs';
 import {publishedMissions, runtimeMission, importExistingContent} from './content/content-store.mjs';
 import {loadMissionCatalog} from './engines/activities/catalog.mjs';
 import {seedLevels} from './content/curriculum/levels.mjs';
@@ -137,10 +142,12 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const db=openDatabase(database);
   // T015 gap G10: server-side readers see the live CMS content (published versions first, then the JS list). Raw payloads, never sent to a child as is.
   // The result holds answer keys: read fields one by one, never spread a mission into a learner response.
-  const liveMissions=()=>publishedMissions(db,missions,{raw:true});
+  // T017: with the CMS engine (E25) paused, only the built-in missions are served (its documented safe behaviour).
+  const liveMissions=()=>engineRoomActive('E25')?publishedMissions(db,missions,{raw:true}):[...missions];
+  const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
   // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
   const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
-  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS'];
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS'];
   for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
   const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
   // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
@@ -158,6 +165,11 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   if(!emailSender&&emailSettings)emailSender=createEmailSender(emailSettings,{db,log:providerLog,fetchImpl});
   if(!aiGuide&&aiSettings)aiGuide=createAIGuide(aiSettings,{db,privateInfo,log:providerLog,fetchImpl});
   const requireEmailVerification=!!emailSender&&!!publicOrigin;
+  // T017: engine room, alerts and automation. The registry must be fully covered or the boot stops (the kit's registerEngine rule).
+  {const gap=engineCompleteness();if(gap.missing.length||gap.extra.length)throw new Error('engine_registry_mismatch:'+gap.missing.concat(gap.extra).join(','))}
+  const room=createEngineRoom({db,audit,now}),alerts=createAlerts({db,audit,now,room,emailSender,publicOrigin,flagOn,log:providerLog}),automations=createAutomations({db,audit,now,room,alerts,flagOn});
+  /** One scheduled step (the server calls it every minute): rules, threshold checks, alert emails. Each part is off until its flag is ON. */
+  async function runScheduled(){let rules=0,created=0,mail=null;try{rules=automations.tick()}catch{/* a broken rule never stops the rest */}if(flagOn('ADMIN_ALERTS_ENABLED')){try{created=alerts.evaluate()}catch{/* ignore */}}try{mail=await alerts.deliverPending()}catch{/* ignore */}return {rules,alertsCreated:created,mail}}
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run('VOICE_PLAYBACK',1,now());
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(BAND_FLAG,0,now());
   seedPedagogyFlags(db,now()); // T012: one flag per teaching mode, all OFF
@@ -289,13 +301,15 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method!=='GET'&&method!=='HEAD'){const origin=req.headers.origin;if((publicOrigin&&origin!==publicOrigin)||(!publicOrigin&&origin&&origin!==new URL((req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host).origin)){return fail(res,403,'origin_mismatch')}}
         if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,commit:liveCommit,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
         if(method==='GET'&&p==='/api/health/ready'){db.prepare('SELECT 1 AS ok').get();return json(res,200,{ok:true,ready:true,service:'usam-kids-api',requestId});}
-        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled,guardianConsentRequired,experienceBands:bandEnabled(db)});
+        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db)});
         const s=session(req);
         const learningMutation=s?.learner_id&&method!=='GET'&&method!=='HEAD'&&/^\/api\/(placement|attempts|learning-sessions|activities|projects|assist|hints|learner\/preferences|learner\/missions)/.test(p);
         if(learningMutation&&!timeLimitStatus(s.learner_id).allowed)return fail(res,403,'learning_time_paused');
         // The staff gate (permission matrix, 2FA and step-up flags) runs once, here, before any admin or moderation route, including the delegated modules.
         if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id){const denied=staffGate(s,method,p);if(denied)return fail(res,denied.status,denied.code)}
-        if(await handleAdminSecurityRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,vault,totp,passwordMatches:passwordMatchesAsync,flagOn,staffRole}))return;
+        if(await handleAdminSecurityRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,vault,totp,passwordMatches:passwordMatchesAsync,flagOn,staffRole,controlFlags:ADMIN_FLAGS,now}))return;
+        if(await handleAdminEngineRoutes({s,method,p,req,res,json,fail,body,limited,room}))return;
+        if(await handleAdminAutomationRoutes({db,s,method,p,req,res,json,fail,body,limited,room,alerts,automations,now}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
@@ -595,7 +609,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           // Live AI only when the operator configured a provider AND this child's guardian opted in.
           // Any failure (limit, unsafe input/output, provider error) falls back to rule-based guidance.
           let reply=guidance.reply,mode='GUIDED_RULES',fallback;
-          if(aiGuide&&learnerControls(s.learner_id).liveAiAllowed){
+          if(aiGuide&&engineRoomActive('E17')&&learnerControls(s.learner_id).liveAiAllowed){
             const learnerRow=db.prepare('SELECT age_band FROM learners WHERE id=?').get(s.learner_id),companion=companions.find(c=>c.id===b.companionId),mission=liveList.find(m=>m.id===b.missionId);
             const controller=new AbortController();if(!aiInflight.has(s.learner_id))aiInflight.set(s.learner_id,new Set());aiInflight.get(s.learner_id).add(controller);
             let live;try{live=await aiGuide({learnerId:s.learner_id,message:b.message.trim(),companion:companion.en,companionId:companion.id,missionWorld:mission?.world,ageBand:learnerRow?.age_band||'7-15',missionTitle:mission?.en,signal:controller.signal})}finally{aiInflight.get(s.learner_id)?.delete(controller)}
@@ -761,7 +775,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     }catch(e){if(e.status)return fail(res,e.status,e.message);console.error('API error',requestId,e?.message);fail(res,500,'server_error')}
   }
   const server=http.createServer(handler);
-  return {server,db,cleanupExpired,close:()=>{server.close();db.close()}};
+  return {server,db,cleanupExpired,runScheduled,close:()=>{server.close();db.close()}};
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
@@ -779,6 +793,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   // Hourly cleanup of expired sessions and one-time tokens (also once at startup).
   const sweep=()=>{try{const removed=app.cleanupExpired();if(removed.sessions||removed.resets||removed.verifications||removed.auditReads)log({level:'info',msg:'expired_records_removed',...removed})}catch(e){log({level:'error',msg:'cleanup_failed',detail:e?.message})}};
   sweep();const sweeper=setInterval(sweep,3600_000);sweeper.unref();
+  // T017: automation rules, threshold alerts and alert emails, once a minute (each is off until its own flag is ON).
+  const scheduled=setInterval(()=>{app.runScheduled().catch(e=>log({level:'error',msg:'scheduled_failed',detail:e?.message}))},60_000);scheduled.unref();
   app.server.listen(config.port,'0.0.0.0',()=>log({level:'info',msg:'listening',port:config.port,production:config.production}));
   // Graceful shutdown: stop accepting connections, then close SQLite so the WAL is checkpointed.
   let stopping=false;
