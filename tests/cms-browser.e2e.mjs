@@ -30,14 +30,15 @@ try {
   await page.waitForSelector('.admin-cms', {timeout: 15000});
   await page.getByRole('button', {name: /Browser draft/}).click();
   await page.waitForSelector('.cms-form');
-  ok('the item opens with its status and version', (await page.locator('.cms-editor > p').first().innerText()).includes('DRAFT'));
+  ok('the item opens with its status and version', (await page.locator('.cms-editor > p').first().innerText()).match(/Draft|مسودة/) && (await page.locator('.cms-editor > p').first().innerText()).includes('v1'));
   await page.locator('.cms-form label:has-text("English title") input').fill('Edited in the browser');
   await page.getByRole('button', {name: 'Save draft'}).click();
   await page.waitForSelector('.form-success');
   const stored = app.db.prepare("SELECT title_en FROM content_items WHERE id='browser-draft'").get();
   ok('the edit is saved on the server', stored.title_en === 'Edited in the browser', stored);
-  await page.getByRole('button', {name: 'PEDAGOGY_REVIEW'}).click();
-  await page.waitForFunction(() => document.querySelector('.cms-editor > p')?.textContent.includes('PEDAGOGY_REVIEW'));
+  await page.getByRole('button', {name: /Pedagogy review|مراجعة تربوية/}).click();
+  await page.waitForFunction(() => /Pedagogy review|مراجعة تربوية/.test(document.querySelector('.cms-editor > p')?.textContent || ''));
+  ok('status names are words, not raw codes', !(await page.locator('.admin-cms').innerText()).includes('PEDAGOGY_REVIEW'));
   ok('the workflow moves to pedagogy review', app.db.prepare("SELECT status FROM content_items WHERE id='browser-draft'").get().status === 'PEDAGOGY_REVIEW');
   ok('a reviewed item can no longer be saved as a draft', await page.getByRole('button', {name: 'Save draft'}).isDisabled());
   await page.getByRole('button', {name: 'Preview'}).click();

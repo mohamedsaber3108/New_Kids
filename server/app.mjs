@@ -117,10 +117,10 @@ const privateInfo={test(value){
   let joined=text,prev;do{prev=joined;joined=joined.replace(/(\d{2,})[\s\-.()]+(?=\(?\d{2,})/g,'$1').replace(/\((\d{2,})\)/g,'$1')}while(joined!==prev);
   return /\d{9,}/.test(joined);
 }};
-function safeGuidance(message,companionId,missionId){
+function safeGuidance(message,companionId,missionId,missionList=missions){
   if(privateInfo.test(message)||sharesIdentity(message)||/(password|كلمة السر|عنواني|رقم تليفوني)/i.test(message)){const lang=replyLang(message);return {state:'RESTRICTED',lang,reply:RESTRICTED_REPLY[lang]}}
   const guide=companions.find(c=>c.id===companionId)||companions[0];
-  const mission=missions.find(m=>m.id===missionId);
+  const mission=missionList.find(m=>m.id===missionId);
   if(/(hint|تلميح|ساعد)/i.test(message)&&mission)return {state:'SAFE',reply:mission.questions[0].hintAr};
   const prompts={azouz:'ما الذي تعرفه بالفعل؟ اختر فكرة واحدة وجرّبها.',luma:'جرب جملة إنجليزية قصيرة ثم غيّر كلمة فيها.',codey:'قسّم المشكلة إلى خطوات ثم اختبر كل خطوة.',nova:'كيف تتأكد من المعلومة من مصدر موثوق؟',mira:'تخيل بداية مختلفة، ثم اسأل ماذا سيتغير.',adam:'من يحتاج هذا الحل؟ وما أبسط تجربة يمكنك عملها؟',zein:'ما أصغر خطوة تستطيع إنهاءها الآن؟',rami:'ما ملاحظتك؟ اكتب توقعًا ثم فكر في اختبار آمن.',faris:'حدد المشكلة ثم قارن حلين بدليل واحد.',tala:'ما الفكرة التي فهمتها من النص؟ احكها بجملة قصيرة.',byte:'اقرأ الأوامر بالترتيب: أين تختلف النتيجة عما توقعت؟',nour:'ما الذي نجح في محاولتك، وما الذي ستغيره؟',rex:'ابدأ بالجزء الذي تعرفه، ثم اطلب تلميحًا للجزء الصعب.',zara:'من سيستخدم فكرتك؟ ما الشيء الذي يمكن توضيحه؟',atlas:'أي مشكلة حقيقية يمكن أن تطبق عليها ما تعلمته؟'};
   return {state:'SAFE',reply:prompts[guide.id]||prompts.azouz};
@@ -130,6 +130,8 @@ function safeGuidance(message,companionId,missionId){
 const liveCommit=/^[0-9a-f]{7,40}$/.test(process.env.APP_COMMIT||'')?process.env.APP_COMMIT:'unknown';
 export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch}={}){
   const db=openDatabase(database);
+  // T015 gap G10: server-side readers see the live CMS content (published versions first, then the JS list). Raw payloads, never sent to a child as is.
+  const liveMissions=()=>publishedMissions(db,missions,{raw:true});
   seedSkills(db);
   importExistingContent(db,missions,now());
   // T007: every simulation must have an evidence model; a damaged models file stops the boot
@@ -158,7 +160,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   }
   // Guardian-only learning insights (never added to learner-facing responses).
   function guardianInsights(learnerId,shot){
-    const worldOfMission=missionId=>missions.find(m=>m.id===missionId)?.world;
+    const worldOfMission=missionId=>liveMissions().find(m=>m.id===missionId)?.world;
     const since=new Date(Date.now()-6*86400000).toISOString().slice(0,10);
     const usageByDay=db.prepare('SELECT day,count(*) AS minutes FROM learner_usage_minutes WHERE learner_id=? AND day>=? GROUP BY day').all(learnerId,since);
     const hintSince=new Date(Date.now()-27*86400000).toISOString().slice(0,10)+'T00:00:00.000Z';
@@ -505,7 +507,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         const projectCapability=p.match(/^\/api\/projects\/([^/]+)\/(curriculum-context|showcase|milestones|research-notes|collaborators)(?:\/([^/]+))?$/);
         if(projectCapability){if(!requireRole(res,s,['LEARNER']))return;const project=db.prepare('SELECT id,title,body,world,visibility,created_at AS at,updated_at AS updatedAt FROM projects WHERE id=? AND learner_id=?').get(projectCapability[1],s.learner_id);if(!project)return fail(res,404,'project_not_found');const capability=projectCapability[2],itemId=projectCapability[3];
-          if(capability==='curriculum-context'&&method==='GET')return json(res,200,{projectId:project.id,worldId:project.world,missions:missions.filter(m=>m.world===project.world).map(m=>({id:m.id,level:m.level,objectiveAr:m.objectiveAr,objectiveEn:m.objectiveEn}))});
+          if(capability==='curriculum-context'&&method==='GET')return json(res,200,{projectId:project.id,worldId:project.world,missions:liveMissions().filter(m=>m.world===project.world).map(m=>({id:m.id,level:m.level,objectiveAr:m.objectiveAr,objectiveEn:m.objectiveEn}))});
           if(capability==='showcase'&&method==='POST'){db.prepare("INSERT INTO project_showcase_requests VALUES(?,'PENDING',?) ON CONFLICT(project_id) DO UPDATE SET status='PENDING',requested_at=excluded.requested_at").run(project.id,now());audit(s.user_id,'PROJECT_SHOWCASE_REQUESTED','project',project.id);return json(res,202,{status:'PENDING',visibility:'PRIVATE_UNTIL_MODERATED'})}
           if(capability==='collaborators'){if(method==='GET')return json(res,200,{collaborators:[],mode:'DISABLED_FOR_CHILD_SAFETY'});return fail(res,403,'child_collaboration_disabled')}
           if(capability==='research-notes'){if(method==='GET')return json(res,200,{notes:db.prepare("SELECT stage,body,updated_at AS updatedAt FROM project_notes WHERE project_id=? AND stage='RESEARCH'").all(project.id)});if(method==='POST'){const b=await body(req);if(typeof b.body!=='string'||b.body.trim().length<10||b.body.length>2500||privateInfo.test(b.body))return fail(res,400,'invalid_note_or_private_information');db.prepare("INSERT INTO project_notes VALUES(?,'RESEARCH',?,?) ON CONFLICT(project_id,stage) DO UPDATE SET body=excluded.body,updated_at=excluded.updated_at").run(project.id,b.body.trim(),now());emit(s.learner_id,{verb:'reflected',objectType:'project_note',objectId:project.id,source:'note_research',dedupeKey:'note:'+project.id+':RESEARCH:'+contentKey(b.body.trim())});return json(res,201,{saved:true})}}
@@ -558,7 +560,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method==='POST'&&p==='/api/assist'){
           if(!requireRole(res,s,['LEARNER']))return;if(!learnerControls(s.learner_id).guidesEnabled)return fail(res,403,'guides_disabled_by_guardian');if(limited('assist:'+s.learner_id,20))return fail(res,429,'rate_limited');
           const b=await body(req);if(typeof b.message!=='string'||b.message.length<1||b.message.length>240||!companions.some(c=>c.id===b.companionId))return fail(res,400,'invalid_message');
-          const guidance=safeGuidance(b.message,b.companionId,b.missionId);
+          const guidance=safeGuidance(b.message,b.companionId,b.missionId,liveMissions());
           if(guidance.state==='RESTRICTED')return json(res,200,{...guidance,mode:'GUIDED_RULES'});
           let conversationId=b.conversationId;
           if(conversationId){const existing=db.prepare('SELECT id FROM conversations WHERE id=? AND learner_id=? AND companion_id=?').get(conversationId,s.learner_id,b.companionId);if(!existing)return fail(res,404,'conversation_not_found')}
@@ -568,7 +570,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           // Any failure (limit, unsafe input/output, provider error) falls back to rule-based guidance.
           let reply=guidance.reply,mode='GUIDED_RULES',fallback;
           if(aiGuide&&learnerControls(s.learner_id).liveAiAllowed){
-            const learnerRow=db.prepare('SELECT age_band FROM learners WHERE id=?').get(s.learner_id),companion=companions.find(c=>c.id===b.companionId),mission=missions.find(m=>m.id===b.missionId);
+            const learnerRow=db.prepare('SELECT age_band FROM learners WHERE id=?').get(s.learner_id),companion=companions.find(c=>c.id===b.companionId),mission=liveMissions().find(m=>m.id===b.missionId);
             const controller=new AbortController();if(!aiInflight.has(s.learner_id))aiInflight.set(s.learner_id,new Set());aiInflight.get(s.learner_id).add(controller);
             let live;try{live=await aiGuide({learnerId:s.learner_id,message:b.message.trim(),companion:companion.en,companionId:companion.id,missionWorld:mission?.world,ageBand:learnerRow?.age_band||'7-15',missionTitle:mission?.en,signal:controller.signal})}finally{aiInflight.get(s.learner_id)?.delete(controller)}
             // Re-check consent AFTER the provider answered: a revocation during the call wins.
@@ -582,7 +584,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           return json(res,200,{state:guidance.state,reply,mode,...(fallback?{fallback}:{}),conversationId});
         }
         if(method==='GET'&&p==='/api/conversations'){if(!requireRole(res,s,['LEARNER']))return;return json(res,200,{conversations:db.prepare('SELECT id,companion_id AS companionId,created_at AS at,updated_at AS updatedAt FROM conversations WHERE learner_id=? ORDER BY updated_at DESC LIMIT 50').all(s.learner_id)})}
-        if(method==='GET'&&p==='/api/search'){if(!requireRole(res,s,['LEARNER']))return;const query=String(url.searchParams.get('q')||'').trim().toLocaleLowerCase();if(query.length>80)return fail(res,400,'invalid_search');const match=value=>!query||String(value||'').toLocaleLowerCase().includes(query),shot=snapshot(s.learner_id),results=[...worlds.filter(w=>match(w.ar+' '+w.en+' '+w.subjectAr+' '+w.subjectEn)).map(w=>({id:w.id,type:'WORLD',titleAr:w.ar,titleEn:w.en,path:'/app/worlds/'+w.id})),...missions.filter(m=>match(m.ar+' '+m.en+' '+m.objectiveAr+' '+m.objectiveEn)).map(m=>({id:m.id,type:'MISSION',titleAr:m.ar,titleEn:m.en,path:'/app/missions/'+m.id})),...shot.projects.filter(project=>match(project.title+' '+project.body)).map(project=>({id:project.id,type:'PRIVATE_PROJECT',titleAr:project.title,titleEn:project.title,path:'/app/projects/'+project.id}))].slice(0,50);return json(res,200,{query,results,privateScope:true})}
+        if(method==='GET'&&p==='/api/search'){if(!requireRole(res,s,['LEARNER']))return;const query=String(url.searchParams.get('q')||'').trim().toLocaleLowerCase();if(query.length>80)return fail(res,400,'invalid_search');const match=value=>!query||String(value||'').toLocaleLowerCase().includes(query),shot=snapshot(s.learner_id),results=[...worlds.filter(w=>match(w.ar+' '+w.en+' '+w.subjectAr+' '+w.subjectEn)).map(w=>({id:w.id,type:'WORLD',titleAr:w.ar,titleEn:w.en,path:'/app/worlds/'+w.id})),...liveMissions().filter(m=>match(m.ar+' '+m.en+' '+m.objectiveAr+' '+m.objectiveEn)).map(m=>({id:m.id,type:'MISSION',titleAr:m.ar,titleEn:m.en,path:'/app/missions/'+m.id})),...shot.projects.filter(project=>match(project.title+' '+project.body)).map(project=>({id:project.id,type:'PRIVATE_PROJECT',titleAr:project.title,titleEn:project.title,path:'/app/projects/'+project.id}))].slice(0,50);return json(res,200,{query,results,privateScope:true})}
         if(method==='GET'&&p==='/api/notifications'){if(!requireRole(res,s,['LEARNER']))return;const shot=snapshot(s.learner_id),current=new Date(),items=[...shot.attempts.filter(a=>a.nextReviewAt&&new Date(a.nextReviewAt)<=current).slice(0,10).map(a=>({id:'review-'+a.id,type:'REVIEW_DUE',missionId:a.missionId,path:'/app/practice/start/'+a.missionId})),...shot.projects.slice(0,5).map(project=>({id:'project-'+project.id,type:'PROJECT_SAVED',title:project.title,path:'/app/projects/'+project.id}))];return json(res,200,{notifications:items,generatedAt:now(),privateScope:true})}
         const conversationRoute=p.match(/^\/api\/conversations\/([^/]+)$/);
         if(method==='GET'&&conversationRoute){if(!requireRole(res,s,['LEARNER']))return;const row=db.prepare('SELECT id,companion_id AS companionId,created_at AS at FROM conversations WHERE id=? AND learner_id=?').get(conversationRoute[1],s.learner_id);if(!row)return fail(res,404,'conversation_not_found');return json(res,200,{conversation:row,messages:db.prepare('SELECT message,reply,created_at AS at FROM conversation_messages WHERE conversation_id=? ORDER BY created_at ASC LIMIT 100').all(row.id)})}
@@ -648,7 +650,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method==='GET'&&p==='/api/admin/guardians/pending'){if(!requireRole(res,s,['ADMIN']))return;return json(res,200,{guardians:db.prepare('SELECT id,email,display_name,created_at,email_verified_at FROM users WHERE role=? AND guardian_approved_at IS NULL').all('GUARDIAN')})}
         const approve=p.match(/^\/api\/admin\/guardians\/([^/]+)\/approve$/);
         if(method==='POST'&&approve){if(!requireRole(res,s,['ADMIN']))return;const b=await body(req);if(b.attestation!==true)return fail(res,400,'attestation_required');const guardian=db.prepare('SELECT id,email_verified_at FROM users WHERE id=? AND role=?').get(approve[1],'GUARDIAN');if(!guardian)return fail(res,404,'guardian_not_found');if(requireEmailVerification&&!guardian.email_verified_at)return fail(res,409,'email_verification_required');let result=db.prepare('UPDATE users SET guardian_approved_at=? WHERE id=? AND role=? AND guardian_approved_at IS NULL').run(now(),approve[1],'GUARDIAN');if(!result.changes)return fail(res,404,'guardian_not_found');audit(s.user_id,'GUARDIAN_APPROVED','user',approve[1]);return json(res,200,{approved:true})}
-        if(method==='GET'&&p==='/api/admin/curriculum'){if(!requireRole(res,s,['ADMIN']))return;return json(res,200,{worlds,missions:missions.map(({questions,...m})=>({...m,questionsCount:questions.length})),drafts:db.prepare('SELECT * FROM curriculum_drafts ORDER BY created_at DESC').all()})}
+        if(method==='GET'&&p==='/api/admin/curriculum'){if(!requireRole(res,s,['ADMIN']))return;return json(res,200,{worlds,missions:liveMissions().map(({questions,...m})=>({...m,questionsCount:questions.length})),drafts:db.prepare('SELECT * FROM curriculum_drafts ORDER BY created_at DESC').all()})}
         if(method==='GET'&&p==='/api/admin/catalog'){if(!requireRole(res,s,['ADMIN']))return;return json(res,200,{worlds,missions:publishedMissions(db,missions,{raw:true}),companions,drafts:db.prepare('SELECT * FROM curriculum_drafts ORDER BY created_at DESC').all(),analytics:{attemptsByWorld:db.prepare('SELECT substr(mission_id,1,instr(mission_id,\'-\')-1) AS world,count(*) AS attempts,round(avg(CAST(score AS REAL)/total)*100) AS average_percent FROM attempts GROUP BY world').all(),activitiesByKind:db.prepare('SELECT kind,count(*) AS total FROM activities GROUP BY kind').all(),projectsByWorld:db.prepare('SELECT world,count(*) AS total FROM projects GROUP BY world').all()}})}
         if(method==='GET'&&p==='/api/admin/agents'){
           if(!requireRole(res,s,['ADMIN']))return;
@@ -659,7 +661,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method==='GET'&&p==='/api/admin/analytics/item-analysis'){
           if(!requireRole(res,s,['ADMIN']))return;
           if(limited('item-analysis:'+s.user_id,10))return fail(res,429,'rate_limited'); // a full scan of attempts per call
-          return json(res,200,itemAnalysisReport(db,missions,PRIVACY_MIN_COHORT,new Date(now())));
+          return json(res,200,itemAnalysisReport(db,liveMissions(),PRIVACY_MIN_COHORT,new Date(now())));
         }
         if(method==='GET'&&p==='/api/admin/analytics/pedagogy-modes'){
           if(!requireRole(res,s,['ADMIN']))return;
@@ -690,7 +692,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const uniqueDays=new Map(),daily=new Map();for(const row of rows){const day=row.at.slice(0,10);if(!uniqueDays.has(row.learner_id))uniqueDays.set(row.learner_id,new Set());uniqueDays.get(row.learner_id).add(day);if(!daily.has(day))daily.set(day,new Set());daily.get(day).add(row.learner_id)}
           const today=Date.now(),activeWithin=days=>new Set(rows.filter(row=>new Date(row.at).getTime()>=today-days*86400000).map(row=>row.learner_id)).size;
           const difficulty=db.prepare('SELECT mission_id AS missionId,count(*) AS attempts,round(avg(CAST(score AS REAL)/total)*100) AS averagePercent FROM attempts GROUP BY mission_id ORDER BY averagePercent ASC').all();
-          const wrong=new Map();for(const attempt of db.prepare('SELECT mission_id,answers_json FROM attempts').all()){const mission=missions.find(m=>m.id===attempt.mission_id);if(!mission)continue;const answers=JSON.parse(attempt.answers_json);mission.questions.forEach((q,index)=>{if(answers[index]!==q.answer){const key=mission.id+':'+index;wrong.set(key,(wrong.get(key)||0)+1)}})}
+          const wrong=new Map(),allMissions=liveMissions();for(const attempt of db.prepare('SELECT mission_id,answers_json FROM attempts').all()){const mission=allMissions.find(m=>m.id===attempt.mission_id);if(!mission)continue;const answers=JSON.parse(attempt.answers_json);mission.questions.forEach((q,index)=>{if(answers[index]!==q.answer){const key=mission.id+':'+index;wrong.set(key,(wrong.get(key)||0)+1)}})}
           const misconceptions=[...wrong].map(([key,count])=>{const [missionId,index]=key.split(':');return {missionId,questionIndex:Number(index),wrongCount:count}}).sort((a,b)=>b.wrongCount-a.wrongCount).slice(0,20);
           const interventionCandidates=db.prepare('SELECT learner_id AS learnerId,count(*) AS attempts,round(avg(CAST(score AS REAL)/total)*100) AS averagePercent FROM attempts GROUP BY learner_id HAVING count(*)>=2 AND avg(CAST(score AS REAL)/total)<0.6 ORDER BY averagePercent ASC LIMIT 30').all();
           return json(res,200,{activity:{daily:[...daily].sort(([a],[b])=>b.localeCompare(a)).slice(0,30).map(([day,learners])=>({day,activeLearners:learners.size})),dailyActive:activeWithin(1),weeklyActive:activeWithin(7),monthlyActive:activeWithin(30),returningLearners:[...uniqueDays.values()].filter(days=>days.size>=2).length,everActive:uniqueDays.size,retentionCohorts:retentionCohorts(rows,today)},difficulty,misconceptions,interventionCandidates,projects:db.prepare('SELECT world,count(*) AS total FROM projects GROUP BY world').all()});
