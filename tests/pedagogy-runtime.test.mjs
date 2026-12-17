@@ -137,8 +137,12 @@ test('safety: a child who keeps answering the attempt wrongly still reaches the 
     assert.equal(first.data.rescued, false);
     const second = await answer(t, 'code.L02.ped-rescue', 3, 'o2');
     assert.equal(second.data.rescued, true, 'two wrong tries: the rescue');
+    assert.match(second.data.feedback.en, /hard one/, 'the move to the explanation is not framed as failure');
+    assert.equal(first.data.feedback.en.includes('hard one'), false);
     assert.equal(second.data.resume, 2, 'the explanation comes next');
-    assert.equal((await t.call('/api/learner/missions/code.L02.ped-rescue/progress', {cookie: t.kid})).data.resume, 2, 'a reload agrees');
+    const prog = await t.call('/api/learner/missions/code.L02.ped-rescue/progress', {cookie: t.kid});
+    assert.equal(prog.data.resume, 2, 'a reload agrees');
+    assert.equal(prog.data.steps.find(x => x.step === 3).correct, false, 'progress still shows the attempt as not correct');
     assert.equal((await answer(t, 'code.L02.ped-rescue', 2)).data.resume, 4);
     const last = await answer(t, 'code.L02.ped-rescue', 4);
     assert.equal(last.data.resume, null, 'the mission ends for the child');

@@ -11,6 +11,8 @@ const FEEDBACK = {
   correct: {ar: 'أحسنت، إجابتك صحيحة.', en: 'Well done, that is correct.'},
   near_miss: {ar: 'قريب. جرّب مرة أخرى.', en: 'Close. Try once more.'},
   incorrect: {ar: 'لننظر في طريقة أخرى.', en: 'Let’s look at another way.'},
+  // After two tries on an attempt step: the move to the explanation must not read as failure.
+  rescued: {ar: 'كانت صعبة. لنرَ معًا كيف تعمل.', en: 'That was a hard one. Let’s see how it works together.'},
 };
 
 /**
@@ -150,7 +152,7 @@ export async function handleMissionV2Routes(h) {
     return json(res, 200, {
       correct: result.correct,
       feedback_state: result.feedback_state,
-      feedback: FEEDBACK[result.feedback_state],
+      feedback: rescued ? FEEDBACK.rescued : FEEDBACK[result.feedback_state],
       next_hint_available: !!hintFor(mission, stepN, hintsUsed),
       rescued,
       resume,
