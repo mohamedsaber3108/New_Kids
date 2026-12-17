@@ -232,22 +232,62 @@ function scoreMake(key, response, payload) {
 function scoreAssemble(key, response) {
   const solution = ids(key?.solution) ? key.solution : [];
   const alternatives = Array.isArray(key?.accepted_alternatives) ? key.accepted_alternatives.filter(ids) : [];
-  const got = ids(response?.slots) ? response.slots : [];
-  const distinct = new Set(got).size === got.length;
+  const got = ids(response?.slots) && response.slots.length <= 16 && response.slots.every(x => x.length <= 8) ? response.slots : [];
   const all = [solution, ...alternatives].filter(a => a.length > 0);
-  if (!all.length) return {correct: false, partial: 0, evidence_weight: 0};
-  const correct = distinct && all.some(a => a.length === got.length && a.every((id, i) => id === got[i]));
-  const best = all.reduce((m, a) => Math.max(m, a.filter((id, i) => got[i] === id).length / a.length), 0);
-  const partial = distinct ? best : 0;
-  return {correct, partial: correct ? 1 : partial, evidence_weight: correct ? 1 : partial * 0.5};
+  // All or nothing: no per-slot score, so a child cannot find the answer slot by slot, and a wrong try gives no mastery evidence.
+  const correct = got.length > 0 && new Set(got).size === got.length && all.some(a => a.length === got.length && a.every((id, i) => id === got[i]));
+  return {correct, partial: correct ? 1 : 0, evidence_weight: correct ? 1 : 0};
 }
 
-const outputText = value => String(value ?? '').normalize('NFKC').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/\r\n?/g, '\n').split('\n').map(l => l.trim().replace(/\s+/g, ' ')).join('\n').trim();
+// equation_build: a true equation made of exactly the pieces of the key solution counts, in any order the child found.
+// Pieces are read from their English text (digits, + - * / x, brackets, =). A small parser, no eval, no library.
+function evaluateSide(tokens) {
+  let pos = 0;
+  const peek = () => tokens[pos];
+  function number() {
+    if (peek() === '(') { pos++; const v = expr(); if (peek() !== ')') return NaN; pos++; return v; }
+    if (peek() === '-') { pos++; return -number(); }
+    const t = peek(); pos++;
+    return typeof t === 'string' && /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
+  }
+  function term() { let v = number(); while (peek() === '*' || peek() === '/') { const op = tokens[pos++]; const r = number(); v = op === '*' ? v * r : (r === 0 ? NaN : v / r); } return v; }
+  function expr() { let v = term(); while (peek() === '+' || peek() === '-') { const op = tokens[pos++]; const r = term(); v = op === '+' ? v + r : v - r; } return v; }
+  const value = expr();
+  return pos === tokens.length ? value : NaN;
+}
+function pieceTokens(text) {
+  const t = norm(text).replace(/[\u00D7x]/g, '*').replace(/[\u00F7]/g, '/').replace(/[\u2212\u2013]/g, '-').replace(/\s+/g, '');
+  return t.match(/\d+(\.\d+)?|[-+*/()=]/g) && t.replace(/\d+(\.\d+)?|[-+*/()=]/g, '') === '' ? t.match(/\d+(\.\d+)?|[-+*/()=]/g) : null;
+}
+function scoreEquation(key, response, payload) {
+  const exact = scoreAssemble(key, response);
+  if (exact.correct) return exact;
+  const solution = ids(key?.solution) ? key.solution : [];
+  const got = ids(response?.slots) && response.slots.length <= 16 && response.slots.every(x => x.length <= 8) ? response.slots : [];
+  const palette = Array.isArray(payload?.palette) ? payload.palette : [];
+  if (!solution.length || got.length !== solution.length || new Set(got).size !== got.length || !sameSet(got, solution)) return exact;
+  const tokens = [];
+  for (const id of got) {
+    const piece = palette.find(x => x.id === id);
+    const parts = piece ? pieceTokens(piece.text?.en) : null;
+    if (!parts) return exact;
+    tokens.push(...parts);
+  }
+  if (tokens.filter(t => t === '=').length !== 1) return exact;
+  const at = tokens.indexOf('=');
+  const left = evaluateSide(tokens.slice(0, at)), right = evaluateSide(tokens.slice(at + 1));
+  const correct = Number.isFinite(left) && Number.isFinite(right) && Math.abs(left - right) < 1e-9;
+  return {correct, partial: correct ? 1 : 0, evidence_weight: correct ? 1 : 0};
+}
+
+const outputText = value => String(value ?? '').normalize('NFKC').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0)).replace(/\r\n?/g, '\n').split('\n').map(l => l.trim().replace(/\s+/g, ' ')).join('\n').trim();
 function scorePredict(key, response) {
   const accepted = (Array.isArray(key?.hidden_tests) ? key.hidden_tests : []).map(t => t?.expected).filter(x => typeof x === 'string' && x.trim() !== '');
   const text = typeof response?.text === 'string' && response.text.length <= 2000 ? outputText(response.text) : '';
   if (!accepted.length || !text) return {correct: false, partial: 0, evidence_weight: 0};
-  const correct = accepted.some(x => outputText(x) === text);
+  // A child who types the quotes of print("hi") is not wrong: one pair of matching outer quotes is ignored.
+  const unquoted = /^(['"]).*\1$/s.test(text) && text.length >= 2 ? text.slice(1, -1) : text;
+  const correct = accepted.some(x => outputText(x) === text || outputText(x) === unquoted);
   return {correct, partial: correct ? 1 : 0, evidence_weight: correct ? 1 : 0};
 }
 
@@ -375,7 +415,7 @@ const TYPES = {
   equation_build: {
     archetype: 'A4_assemble', bands: 'BCD',
     validatePayload: p => validateCommon(p, 'equation_build', ['palette', 'slots']) && assembleOk(p),
-    score: (key, response) => scoreAssemble(key, response),
+    score: (key, response, payload) => scoreEquation(key, response, payload),
     a11y: ['a select for every slot', 'keyboard complete', 'no drag required', 'pieces read as numbers and signs'],
   },
   pattern_build: {

@@ -61,11 +61,17 @@ function orderSolution(key) {
 }
 
 function avoidSolvedOrder(payload, key) {
-  const solution = orderSolution(key);
-  if (!solution || !Array.isArray(payload?.items) || payload.items.length < 2) return;
-  const ids = payload.items.map(i => i.id);
-  if (ids.length === solution.length && ids.every((id, i) => id === solution[i])) {
-    [payload.items[0], payload.items[1]] = [payload.items[1], payload.items[0]];
+  // The shuffled public order must never be an accepted answer (order types: the items; assemble types: the palette without distractors).
+  const accepted = [orderSolution(key), ...(Array.isArray(key?.accepted_alternatives) ? key.accepted_alternatives : [])].filter(Array.isArray);
+  for (const field of ['items', 'palette']) {
+    const list = payload?.[field];
+    if (!accepted.length || !Array.isArray(list) || list.length < 2) continue;
+    const same = () => accepted.some(a => { const ids = list.map(i => i.id).filter(id => a.includes(id)); return ids.length === a.length && ids.every((id, i) => id === a[i]); });
+    // Swap two pieces that belong to the answer (a distractor in front must not hide a solved order).
+    const answerAt = () => list.map((item, i) => (accepted.some(a => a.includes(item.id)) ? i : -1)).filter(i => i >= 0);
+    const swap = (x, y) => { [list[x], list[y]] = [list[y], list[x]]; };
+    if (same()) { const at = answerAt(); if (at.length >= 2) swap(at[0], at[1]); }
+    if (same()) { const at = answerAt(); if (at.length >= 2) swap(at[0], at[at.length - 1]); }
   }
 }
 
@@ -78,7 +84,7 @@ export function missionPublic(mission) {
     assertNoKeys(s.say || {}, 'step.say');
     if (s.activity.prompt) assertNoKeys(s.activity.prompt, 'step.prompt');
     const payload = publicView(type, s.activity.payload);
-    if (type === 'order' || type === 'timeline' || type === 'rank' || type === 'parsons') {
+    if (['order', 'timeline', 'rank', 'parsons', 'sentence_puzzle', 'argument_puzzle', 'equation_build', 'pattern_build'].includes(type)) {
       const ref = s.activity.answer_key_ref;
       avoidSolvedOrder(payload, ref ? mission.keys?.[ref] : s.activity.keys);
     }

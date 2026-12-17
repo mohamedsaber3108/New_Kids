@@ -99,7 +99,7 @@ export function Activity({activity, lang, tr, onResponse, band}) {
     </label>)}
   </div>;
   if (['sentence_puzzle', 'argument_puzzle', 'equation_build', 'pattern_build'].includes(type)) {
-    const chosen = value?.slots || Array(p.slots).fill('');
+    const chosen = Array.from({length: p.slots}, (_, i) => value?.slots?.[i] || '');
     const place = (index, id) => { const next = [...chosen]; next[index] = id; respond({slots: next}); };
     const label = id => { const piece = p.palette.find(x => x.id === id); return piece ? (lang === 'ar' ? piece.text.ar : piece.text.en) : ''; };
     const ready = chosen.every(Boolean);
@@ -115,9 +115,9 @@ export function Activity({activity, lang, tr, onResponse, band}) {
   }
   if (type === 'predict_output') return <div className="mv2-fields">
     <pre dir="ltr" aria-label={tr('الكود', 'The code')}>{p.starter}</pre>
-    {(p.visible_tests || []).length > 0 && <ul dir="ltr">{p.visible_tests.map((t, i) => <li key={i}>{t.input} {'->'} {t.expected}</li>)}</ul>}
+    {(p.visible_tests || []).filter(t => t.input).length > 0 && <ul dir="ltr" aria-label={tr('مدخلات للتجربة', 'Inputs')}>{p.visible_tests.filter(t => t.input).map((t, i) => <li key={i}>{t.input}</li>)}</ul>}
     <label>{tr('ماذا سيطبع الكود؟', 'What will the code print?')}
-      <input dir="ltr" type="text" maxLength={300} value={value?.text || ''} onChange={e => respond({text: e.target.value})}/>
+      <textarea dir="ltr" rows={3} maxLength={2000} value={value?.text || ''} onChange={e => respond({text: e.target.value})}/>
     </label>
     <p className="mv2-privacy">{tr('لن نشغّل الكود. فكّر ثم اكتب ما تتوقعه.', 'Nothing is run. Think, then type what you expect.')}</p>
   </div>;

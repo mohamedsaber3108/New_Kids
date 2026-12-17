@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {BATCH_1, BATCH_2, BATCH_3, BATCH_3_DEFERRED, SUPPORTED_TYPES, activityType, publicView, scoreActivityV2} from '../server/engines/activities/registry.mjs';
 import {setMissionCatalog, missionPublic, scoreStep} from '../server/engines/activities/runtime.mjs';
-import {bandViolation} from '../server/engines/activities/catalog.mjs';
+import {bandViolation, missionProblems} from '../server/engines/activities/catalog.mjs';
 import {createApp} from '../server/app.mjs';
 
 const bi = (ar, en) => ({ar, en});
@@ -15,15 +15,15 @@ const lines = [piece(1, 'x = 2'), piece(2, 'y = x + 1'), piece(3, 'print(y)')];
 const payload = {
   sentence_puzzle: {type: 'sentence_puzzle', stem: bi('ركّب', 'Build'), palette, slots: 3},
   argument_puzzle: {type: 'argument_puzzle', stem: bi('ركّب', 'Build'), palette, slots: 3},
-  equation_build: {type: 'equation_build', stem: bi('ركّب', 'Build'), palette: [piece(1, '2'), piece(2, '+'), piece(3, '3'), piece(4, '=')], slots: 3},
+  equation_build: {type: 'equation_build', stem: bi('ركّب', 'Build'), palette: [piece(1, '2'), piece(2, '+'), piece(3, '3'), piece(4, '='), piece(5, '5'), piece(6, '6')], slots: 5},
   pattern_build: {type: 'pattern_build', stem: bi('أكمل', 'Complete'), palette, slots: 2},
   parsons: {type: 'parsons', stem: bi('رتب', 'Order the code'), items: lines, mode: 'order'},
-  predict_output: {type: 'predict_output', stem: bi('توقع', 'Predict'), surface: 'python', starter: 'x = 2\ny = x + 1\nprint(y)', visible_tests: [{input: '', expected: '3'}]},
+  predict_output: {type: 'predict_output', stem: bi('توقع', 'Predict'), surface: 'python', starter: 'x = 2\ny = x + 1\nprint(y)', visible_tests: [{input: 'x = 5', expected: '6'}]},
 };
 const keys = {
   sentence_puzzle: {solution: ['i1', 'i2', 'i3'], accepted_alternatives: [['i1', 'i3', 'i2']], distractor_ids: ['i4']},
   argument_puzzle: {solution: ['i1', 'i2', 'i3']},
-  equation_build: {solution: ['i1', 'i2', 'i3'], accepted_alternatives: [['i3', 'i2', 'i1']]},
+  equation_build: {solution: ['i1', 'i2', 'i3', 'i4', 'i5']},
   pattern_build: {solution: ['i1', 'i2']},
   parsons: {solution: {order: ['i1', 'i2', 'i3']}},
   predict_output: {hidden_tests: [{expected: '3'}, {expected: 'three'}]},
@@ -31,7 +31,7 @@ const keys = {
 const good = {
   sentence_puzzle: {slots: ['i1', 'i2', 'i3']},
   argument_puzzle: {slots: ['i1', 'i2', 'i3']},
-  equation_build: {slots: ['i1', 'i2', 'i3']},
+  equation_build: {slots: ['i1', 'i2', 'i3', 'i4', 'i5']},
   pattern_build: {slots: ['i1', 'i2']},
   parsons: {order: ['i1', 'i2', 'i3']},
   predict_output: {text: '3'},
@@ -71,22 +71,48 @@ test('batch 3 payload validation', () => {
   for (const name of ['hidden_tests', 'reference_solution', 'required_concepts', 'accepted_alternatives', 'distractor_ids']) assert.throws(() => publicView('predict_output', {...payload.predict_output, [name]: []}), /key_leak/, name);
 });
 
-test('assemble scorers: exact, accepted alternatives, partial by position, no repeated piece, wrong length', () => {
-  for (const id of ['sentence_puzzle', 'argument_puzzle', 'equation_build', 'pattern_build']) assert.equal(scoreActivityV2(id, keys[id], good[id]).correct, true, id);
+test('assemble scorers: exact or an accepted alternative, all or nothing, no repeated piece, bad shapes', () => {
+  for (const id of ['sentence_puzzle', 'argument_puzzle', 'pattern_build']) assert.equal(scoreActivityV2(id, keys[id], good[id]).correct, true, id);
   const s = slots => scoreActivityV2('sentence_puzzle', keys.sentence_puzzle, {slots});
   assert.equal(s(['i1', 'i3', 'i2']).correct, true, 'an accepted alternative order');
-  assert.equal(s(['i1', 'i2', 'i4']).correct, false, 'a distractor in the last slot');
-  assert.equal(s(['i1', 'i2', 'i4']).feedback_state, 'near_miss');
-  assert.ok(Math.abs(s(['i1', 'i2', 'i4']).partial - 2 / 3) < 1e-9);
-  assert.equal(s(['i4', 'i4', 'i4']).correct, false);
-  assert.equal(s(['i1', 'i1', 'i2']).partial, 0, 'a piece used twice scores nothing');
+  assert.equal(s(['i1', 'i2', 'i3']).evidence_weight, 1);
+  const wrong = s(['i1', 'i2', 'i4']);
+  assert.equal(wrong.correct, false);
+  assert.equal(wrong.partial, 0, 'no per-slot score: the child cannot find the answer slot by slot');
+  assert.equal(wrong.evidence_weight, 0, 'a wrong try gives no evidence');
+  assert.equal(wrong.feedback_state, 'incorrect');
+  assert.equal(s(['i1', 'i2', 'i4']).misconception_id, undefined);
+  assert.equal(s(['i1', 'i1', 'i2']).correct, false, 'a piece used twice');
   assert.equal(s(['i1', 'i2']).correct, false, 'too few slots');
   assert.equal(s(['i1', 'i2', 'i3', 'i4']).correct, false, 'too many slots');
+  assert.equal(s(['i1', 'i2', 'i3', '']).correct, false, 'an empty slot');
   assert.equal(s([]).correct, false);
+  assert.equal(s(Array(100).fill('i1')).correct, false, 'a huge list is refused without work');
+  assert.equal(s(['i1', 'x'.repeat(50), 'i3']).correct, false, 'a long id is refused');
   assert.equal(scoreActivityV2('sentence_puzzle', {}, {slots: ['i1']}).correct, false, 'a key without a solution never marks right');
-  assert.equal(scoreActivityV2('equation_build', keys.equation_build, {slots: ['i3', 'i2', 'i1']}).correct, true, '3+2 = 2+3 by the accepted alternative');
-  assert.equal(scoreActivityV2('equation_build', keys.equation_build, {slots: ['i2', 'i1', 'i3']}).correct, false);
   assert.equal(scoreActivityV2('sentence_puzzle', keys.sentence_puzzle, {slots: 'i1'}).correct, false, 'a text instead of a list');
+  assert.equal(scoreActivityV2('sentence_puzzle', keys.sentence_puzzle, {slots: ['__proto__', 'constructor', 'toString']}).correct, false, 'prototype-like ids');
+});
+
+test('equation_build: any true equation made of the key pieces counts (symbolic check, no library, no eval)', () => {
+  const eq = (slots, extra = {}) => scoreActivityV2('equation_build', {...keys.equation_build, ...extra}, {slots}, {payload: payload.equation_build});
+  assert.equal(eq(['i1', 'i2', 'i3', 'i4', 'i5']).correct, true, '2 + 3 = 5 (the key order)');
+  assert.equal(eq(['i5', 'i4', 'i1', 'i2', 'i3']).correct, true, '5 = 2 + 3 (not listed in the key)');
+  assert.equal(eq(['i3', 'i2', 'i1', 'i4', 'i5']).correct, true, '3 + 2 = 5');
+  assert.equal(eq(['i1', 'i2', 'i3', 'i5', 'i4']).correct, false, '2 + 3 5 = (no equation)');
+  assert.equal(eq(['i1', 'i4', 'i2', 'i3', 'i5']).correct, false, '2 = + 3 5 (not well formed)');
+  assert.equal(eq(['i1', 'i2', 'i3', 'i4', 'i6']).correct, false, 'a piece that is not in the key');
+  assert.equal(eq(['i1', 'i2', 'i3', 'i4']).correct, false, 'too few pieces');
+  assert.equal(scoreActivityV2('equation_build', {solution: ['i1', 'i2', 'i3', 'i4', 'i6']}, {slots: ['i1', 'i2', 'i3', 'i4', 'i6']}, {payload: payload.equation_build}).correct, true, 'the exact key order is accepted even when the sum is false (the key is the author\'s word)');
+  const ops = {type: 'equation_build', stem: bi('س', 'q'), palette: [piece(1, '6'), piece(2, '\u00F7'), piece(3, '2'), piece(4, '='), piece(5, '3'), piece(6, '(')], slots: 5};
+  const k = {solution: ['i1', 'i2', 'i3', 'i4', 'i5']};
+  const o = slots => scoreActivityV2('equation_build', k, {slots}, {payload: ops}).correct;
+  assert.equal(o(['i5', 'i4', 'i1', 'i2', 'i3']), true, '3 = 6 \u00F7 2');
+  assert.equal(o(['i1', 'i4', 'i3', 'i2', 'i5']), false, '6 = 2 \u00F7 3 is false');
+  const zero = {type: 'equation_build', stem: bi('س', 'q'), palette: [piece(1, '1'), piece(2, '/'), piece(3, '0'), piece(4, '='), piece(5, '0')], slots: 5};
+  assert.equal(scoreActivityV2('equation_build', {solution: ['i1', 'i2', 'i3', 'i4', 'i5']}, {slots: ['i5', 'i4', 'i1', 'i2', 'i3']}, {payload: zero}).correct, false, 'division by zero is never an equation');
+  const words = {type: 'equation_build', stem: bi('س', 'q'), palette: [piece(1, 'alert(1)'), piece(2, '='), piece(3, '1'), piece(4, 'x')], slots: 3};
+  assert.equal(scoreActivityV2('equation_build', {solution: ['i3', 'i2', 'i4']}, {slots: ['i4', 'i2', 'i3']}, {payload: words}).correct, false, 'text that is not numbers and signs is not evaluated');
 });
 
 test('parsons uses the order scorer; predict_output compares the typed output exactly after clean-up', () => {
@@ -100,6 +126,10 @@ test('parsons uses the order scorer; predict_output compares the typed output ex
   assert.equal(p('Three').correct, false, 'output is case sensitive');
   assert.equal(p('4').correct, false);
   assert.equal(p('').correct, false);
+  assert.equal(p('\u06F3').correct, true, 'Persian digit');
+  assert.equal(scoreActivityV2('predict_output', {hidden_tests: [{expected: 'hi'}]}, {text: '"hi"'}).correct, true, 'quotes typed around the output');
+  assert.equal(scoreActivityV2('predict_output', {hidden_tests: [{expected: 'hi'}]}, {text: "'hi'"}).correct, true);
+  assert.equal(scoreActivityV2('predict_output', {hidden_tests: [{expected: 'hi'}]}, {text: '"hi'}).correct, false, 'unbalanced quotes');
   assert.equal(p('3'.repeat(2001)).correct, false, 'too long');
   const multi = {hidden_tests: [{expected: 'a b\nc'}]};
   assert.equal(scoreActivityV2('predict_output', multi, {text: 'a   b \r\n c'}).correct, true, 'line ends and spaces are cleaned up');
@@ -112,7 +142,7 @@ test('public views carry no key; pieces are shuffled but keep every piece and ar
   for (const id of BATCH_3) assert.doesNotMatch(JSON.stringify(publicView(id, payload[id])), /"(solution|hidden_tests|accepted_alternatives|distractor_ids|reference_solution|required_concepts|correct\w*)"\s*:/, id);
   for (const id of ['sentence_puzzle', 'argument_puzzle', 'equation_build', 'pattern_build']) {
     const view = publicView(id, payload[id]);
-    assert.deepEqual(view.palette.map(x => x.id).sort(), ['i1', 'i2', 'i3', 'i4'], id);
+    assert.deepEqual(view.palette.map(x => x.id).sort(), payload[id].palette.map(x => x.id).sort(), id);
     assert.deepEqual(publicView(id, payload[id]).palette, view.palette, id + ' is stable');
   }
   assert.deepEqual(publicView('parsons', payload.parsons).items.map(x => x.id).sort(), ['i1', 'i2', 'i3']);
@@ -175,4 +205,48 @@ test('network: a batch 3 mission over HTTP sends no key, scores each step and re
     const progress = await call('/api/learner/missions/code.L02.batch3-http/progress', {cookie: kid});
     assert.equal(progress.data.resume, null, 'the mission is complete');
   } finally { await new Promise(r => app.server.close(() => { app.db.close(); r(); })); setMissionCatalog([]); }
+});
+
+test('shuffled pieces never show an accepted order', () => {
+  const m = id => ({id, schema_version: 2, band: 'C', steps: [{n: 1, step: 'try', activity: {type: 'sentence_puzzle', payload: {type: 'sentence_puzzle', stem: bi('\u0633', 'q'), palette: [piece(1, 'a'), piece(2, 'b')], slots: 2}, answer_key_ref: 'k1', hints: [bi('\u0641', 'h')]}}], keys: {k1: {solution: ['i1', 'i2'], accepted_alternatives: [['i2', 'i1']]}}});
+  // every order of a 2-piece palette is an accepted answer here, so the check must not loop or throw
+  assert.doesNotThrow(() => missionPublic(m('x.one')));
+  let shown = 0;
+  for (let n = 0; n < 40; n++) {
+    const mission = m('x.m' + n);
+    mission.steps[0].activity.payload.palette = [piece(1, 'a'), piece(2, 'b'), piece(3, 'c' + n)];
+    mission.keys.k1 = {solution: ['i1', 'i2', 'i3'], distractor_ids: []};
+    delete mission.keys.k1.accepted_alternatives;
+    mission.steps[0].activity.payload.slots = 3;
+    const view = missionPublic(mission).steps[0].activity.payload.palette.map(x => x.id);
+    assert.notDeepEqual(view, ['i1', 'i2', 'i3'], 'the solved order is not shown');
+    shown++;
+  }
+  assert.equal(shown, 40);
+  const withDistractor = m('x.d');
+  withDistractor.steps[0].activity.payload.palette = [piece(1, 'a'), piece(2, 'b'), piece(4, 'x')];
+  withDistractor.keys.k1 = {solution: ['i1', 'i2'], distractor_ids: ['i4']};
+  assert.notDeepEqual(missionPublic(withDistractor).steps[0].activity.payload.palette.map(x => x.id).filter(id => id !== 'i4'), ['i1', 'i2'], 'a distractor does not hide the solved order');
+});
+
+test('mission lint: bands, hints for puzzles, keys that fit the payload, no answer in the visible tests', () => {
+  const base = () => ({id: 'x.lint', schema_version: 2, band: 'C', steps: BATCH_3.map((type, i) => ({n: i + 1, step: 'try', activity: {type, payload: JSON.parse(JSON.stringify(payload[type])), answer_key_ref: 'k' + (i + 1), hints: [bi('\u0641', 'h')]}})), keys: Object.fromEntries(BATCH_3.map((t, i) => ['k' + (i + 1), JSON.parse(JSON.stringify(keys[t]))]))});
+  const problem = m => missionProblems(m).map(x => x.problem);
+  assert.deepEqual(problem(base()), [], 'a good mission has no problem');
+  let m = base(); m.steps[0].activity.hints = [];
+  assert.deepEqual(problem(m), ['hint_missing'], 'a puzzle step without a hint');
+  m = base(); m.keys.k1.solution = ['i1', 'i2'];
+  assert.deepEqual(problem(m), ['key_does_not_fit_payload'], 'a solution shorter than the slots');
+  m = base(); m.keys.k2.solution = ['i1', 'i2', 'i9'];
+  assert.deepEqual(problem(m), ['key_does_not_fit_payload'], 'a piece that is not in the palette');
+  m = base(); m.keys.k3.accepted_alternatives = [['i1', 'i1', 'i2', 'i3', 'i4']];
+  assert.ok(problem(m).includes('key_does_not_fit_payload'), 'a repeated piece in an alternative');
+  m = base(); m.keys.k6 = {hidden_tests: []};
+  assert.deepEqual(problem(m), ['key_without_expected_output']);
+  m = base(); m.steps[5].activity.payload.visible_tests = [{input: 'x = 5', expected: ' 3 '}];
+  assert.deepEqual(problem(m), ['visible_test_shows_the_answer'], 'the visible test gives the hidden output');
+  m = base(); m.steps[5].activity.payload.visible_tests = [{input: 'x = 5', expected: '99'}];
+  assert.deepEqual(problem(m), [], 'a visible example that is not the answer is fine');
+  m = base(); m.band = 'A';
+  assert.ok(problem(m).some(x => x.startsWith('band_not_allowed')));
 });

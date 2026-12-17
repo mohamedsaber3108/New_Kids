@@ -9,11 +9,13 @@ const mission = {
   id: 'code.L02.browser-batch3', schema_version: 2, version: 1, domain: 'code', level: 2, band: 'C', kind: 'practice',
   skill_ids: [], title: bi('متصفح', 'Browser'), objective: bi('يتعلم', 'Learn'), companion: 'codey',
   steps: [
-    {n: 1, step: 'hook', say: bi('ركّب', 'Build'), activity: {type: 'sentence_puzzle', payload: {type: 'sentence_puzzle', stem: bi('ركّب الجملة', 'Build the sentence'), palette: [piece(1, 'The'), piece(2, 'cat'), piece(3, 'sleeps'), piece(4, 'purple')], slots: 3}, answer_key_ref: 'k1', hints: []}},
-    {n: 2, step: 'try', say: bi('رتّب', 'Order'), activity: {type: 'parsons', payload: {type: 'parsons', stem: bi('رتّب الأسطر', 'Order the lines'), items: [piece(1, 'x = 2'), piece(2, 'y = x + 1'), piece(3, 'print(y)')], mode: 'order'}, answer_key_ref: 'k2', hints: []}},
-    {n: 3, step: 'try', say: bi('توقع', 'Predict'), activity: {type: 'predict_output', payload: {type: 'predict_output', stem: bi('ماذا يطبع؟', 'What does it print?'), surface: 'python', starter: 'x = 2\ny = x + 1\nprint(y)'}, answer_key_ref: 'k3', hints: []}},
+    {n: 1, step: 'hook', say: bi('ركّب', 'Build'), activity: {type: 'sentence_puzzle', payload: {type: 'sentence_puzzle', stem: bi('ركّب الجملة', 'Build the sentence'), palette: [piece(1, 'The'), piece(2, 'cat'), piece(3, 'sleeps'), piece(4, 'purple')], slots: 3}, answer_key_ref: 'k1', hints: [bi('فكّر', 'Think')]}},
+    {n: 2, step: 'try', say: bi('رتّب', 'Order'), activity: {type: 'parsons', payload: {type: 'parsons', stem: bi('رتّب الأسطر', 'Order the lines'), items: [piece(1, 'x = 2'), piece(2, 'y = x + 1'), piece(3, 'print(y)')], mode: 'order'}, answer_key_ref: 'k2', hints: [bi('فكّر', 'Think')]}},
+    {n: 3, step: 'try', say: bi('ركّب', 'Equation'), activity: {type: 'equation_build', payload: {type: 'equation_build', stem: bi('ركّب معادلة', 'Build an equation'), palette: [piece(1, '2'), piece(2, '+'), piece(3, '3'), piece(4, '='), piece(5, '5')], slots: 5}, answer_key_ref: 'k4', hints: [bi('فكّر', 'Think')]}},
+    {n: 4, step: 'try', say: bi('أكمل', 'Pattern'), activity: {type: 'pattern_build', payload: {type: 'pattern_build', stem: bi('أكمل النمط', 'Complete the pattern'), palette: [piece(1, 'red'), piece(2, 'blue'), piece(3, 'green')], slots: 2}, answer_key_ref: 'k5', hints: [bi('فكّر', 'Think')]}},
+    {n: 5, step: 'try', say: bi('توقع', 'Predict'), activity: {type: 'predict_output', payload: {type: 'predict_output', stem: bi('ماذا يطبع؟', 'What does it print?'), surface: 'python', starter: 'x = 2\ny = x + 1\nprint(y)', visible_tests: [{input: 'x = 5', expected: '6'}]}, answer_key_ref: 'k3', hints: [bi('فكّر', 'Think')]}},
   ],
-  keys: {k1: {solution: ['i1', 'i2', 'i3'], distractor_ids: ['i4']}, k2: {solution: {order: ['i1', 'i2', 'i3']}}, k3: {hidden_tests: [{expected: '3'}]}},
+  keys: {k1: {solution: ['i1', 'i2', 'i3'], distractor_ids: ['i4']}, k2: {solution: {order: ['i1', 'i2', 'i3']}}, k3: {hidden_tests: [{expected: '3'}]}, k4: {solution: ['i1', 'i2', 'i3', 'i4', 'i5']}, k5: {solution: ['i1', 'i2']}},
   provenance: {source: 'authored', license: 'owner'}, review: {status: 'published'},
 };
 setMissionCatalog([mission]);
@@ -64,9 +66,16 @@ try {
   }
   ok('code lines can be ordered with the buttons only', (await listOrder()).join('|') === want.join('|'), await listOrder());
   await check();
-  ok('the right order advances to the prediction', (await stem()).includes('What does it print?'));
+  ok('the right order advances to the equation', (await stem()).includes('Build an equation'));
+  const eqSlot = (n, label) => page.locator('label', {hasText: 'Slot ' + n + ' /'}).locator('select').selectOption({label});
+  for (const [n, label] of [[1, '5'], [2, '='], [3, '2'], [4, '+'], [5, '3']]) await eqSlot(n, label);
+  await check();
+  ok('5 = 2 + 3 is accepted although the key lists 2 + 3 = 5', (await stem()).includes('Complete the pattern'));
+  await eqSlot(1, 'red'); await eqSlot(2, 'blue'); await check();
+  ok('the pattern step advances to the prediction', (await stem()).includes('What does it print?'));
   ok('the code is shown as text and nothing is run', (await page.locator('pre').innerText()).includes('print(y)') && (await page.getByText('Nothing is run').count()) === 1);
-  const box = page.locator('input[type=text]');
+  ok('a visible example shows its input and never its expected output', (await page.locator('ul').innerText()).includes('x = 5') && !(await page.locator('.mv2').innerText()).includes('-> 6'));
+  const box = page.locator('textarea');
   await box.fill('4'); await check();
   ok('a wrong prediction keeps the child on the step', (await stem()).includes('What does it print?'));
   await box.fill('3'); await check();
