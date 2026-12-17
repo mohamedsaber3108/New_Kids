@@ -126,6 +126,8 @@ function safeGuidance(message,companionId,missionId){
   return {state:'SAFE',reply:prompts[guide.id]||prompts.azouz};
 }
 
+// The commit this build was started from (set by deploy/deploy.sh as APP_COMMIT). Only a hex sha is ever shown.
+const liveCommit=/^[0-9a-f]{7,40}$/.test(process.env.APP_COMMIT||'')?process.env.APP_COMMIT:'unknown';
 export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch}={}){
   const db=openDatabase(database);
   seedSkills(db);
@@ -267,7 +269,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           return json(res,200,{received:true,applied:true});
         }
         if(method!=='GET'&&method!=='HEAD'){const origin=req.headers.origin;if((publicOrigin&&origin!==publicOrigin)||(!publicOrigin&&origin&&origin!==new URL((req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host).origin)){return fail(res,403,'origin_mismatch')}}
-        if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
+        if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,commit:liveCommit,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
         if(method==='GET'&&p==='/api/health/ready'){db.prepare('SELECT 1 AS ok').get();return json(res,200,{ok:true,ready:true,service:'usam-kids-api',requestId});}
         if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled,guardianConsentRequired,experienceBands:bandEnabled(db)});
         const s=session(req);

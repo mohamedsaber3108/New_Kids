@@ -28,6 +28,9 @@ Where deploys can run: this Kiro host (`ip-172-31-43-214`) has no Docker, no `/o
 `ec2:DescribeInstances`. It cannot reach production or take snapshots. A deploy needs the production host, with the aws CLI,
 an instance role allowed `ec2:CreateSnapshot`, and `SNAPSHOT_VOLUME_ID` set. Until then each merged task is queued here.
 
+## Automatic deploys
+When the nightly auto release is on (`docs/execution/AUTO_DEPLOY_SETUP.md`), each deploy is a row in `.deploy/auto-deploys.log` on the server (date, sha, snapshot id, result) and `/api/health` shows the live `commit`. The agent confirms the live sha from outside and writes it here. Until the owner enables the timer, nothing deploys by itself.
+
 ## Merged, not deployed
 
 T005 to T015 are merged to `main` (head at 2026-12-17: `d7844e732ca75a5829a2d0a61c3765b401c846c9`, migrations 12 to 19) and are not deployed. Live is `726c5d2` (T001 to T004, the release tools). T005, T012, T013, T014 and T015 are partial (see OPEN_GAPS.md).

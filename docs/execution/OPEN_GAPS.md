@@ -21,5 +21,5 @@ FINISHED needs this table to have no `open` row.
 | G14 | CMS `source`, `attribution`, `reviewedBy` are free text; a pasted token inside a text value is not detected | T015 | T016 vault | open |
 | G15 | Triggers do not block direct SQL INSERT or INSERT OR REPLACE of content rows | T015 | none | open (low) |
 | G16 | CI: browser gates were one 39.5 min step. Fixed by `docs/execution/ci.next.yml.txt`, which the owner must copy into `.github/workflows/ci.yml` (the agent has no workflow scope) | CI | all tasks | in progress (owner step) |
-| G17 | Auto deploy (`deploy/auto-release.sh`, timer, docs) | CI | live sha = main | in progress |
+| G17 | Auto deploy (`deploy/auto-release.sh`, timer, setup doc). Code and tests are merged with the auto deploy PR; the owner still has to do the one-time setup (OWNER_NEEDED O2) | CI | live sha = main | closed in code, owner step open |
 | G18 | Reviewer round 2 was not re-reviewed for T015 (security-architect, secrets engineer, code reviewer). Fixes are covered by tests | T015 | none | open (low) |

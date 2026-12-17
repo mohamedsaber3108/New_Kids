@@ -1,0 +1,17 @@
+# Install: copy to /etc/systemd/system/, then follow docs/execution/AUTO_DEPLOY_SETUP.md.
+# The unit only runs deploy/auto-release.sh, which runs deploy/release.sh (backup, snapshot, migration test, health check, rollback).
+[Unit]
+Description=USAM_New automatic release (newest main commit with a green verify run)
+Wants=docker.service network-online.target
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/usam-new
+# Holds SNAPSHOT_VOLUME_ID (not a secret). No other value belongs here.
+EnvironmentFile=/etc/usam/auto-release.env
+ExecStart=/opt/usam-new/deploy/auto-release.sh
+TimeoutStartSec=3600
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=false
