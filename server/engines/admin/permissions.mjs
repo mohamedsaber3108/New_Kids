@@ -33,7 +33,8 @@ export const ROUTES = Object.freeze([
   ['PUT', /^\/api\/admin\/staff\/[^/]+\/role$/, 'roles.write'],
   ['*', /^\/api\/admin\/staff(\/|$)/, 'roles.manage'],
   ['*', /^\/api\/admin\/(prices|plans|coupons)(\/|$)/, 'prices.write'],
-  ['*', /^\/api\/admin\/finance(\/|$)/, 'finance.read'],
+  // Finance staff read only; a write falls through to 'admin.all' (not theirs).
+  ['GET', /^\/api\/admin\/finance(\/|$)/, 'finance.read'],
   ['*', /^\/api\/admin\/content(\/|$)/, 'content.cms'],
   ['GET', /^\/api\/admin\/overview$/, 'overview.read'],
   ['GET', /^\/api\/admin\/guardians\/pending$/, 'guardians.read'],

@@ -16,7 +16,7 @@ import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
-import {handleAdminSecurityRoutes,stepUpActive} from './routes/admin-security.mjs';
+import {handleAdminSecurityRoutes,stepUpActive,clearStepUp} from './routes/admin-security.mjs';
 import {routeAllowed,permissionFor,STEP_UP_PERMISSIONS,TOP_ROLES} from './engines/admin/permissions.mjs';
 import {createVault,masterKey} from './engines/admin/vault.mjs';
 import {createTotp} from './engines/admin/totp.mjs';
@@ -167,7 +167,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   }
   // ADM-02 part B: with no SUPER_ADMIN at all, the configured admin account becomes the first one,
   // so the role write route is usable. It never adds a second one or overrides a chosen role.
-  if(adminEmail&&!db.prepare("SELECT 1 FROM staff_roles WHERE role='SUPER_ADMIN' LIMIT 1").get()){const boot=db.prepare("SELECT id FROM users WHERE email=? AND role='ADMIN'").get(adminEmail.toLowerCase());if(boot){db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','system',?) ON CONFLICT(user_id) DO UPDATE SET role='SUPER_ADMIN',granted_by='system',granted_at=excluded.granted_at").run(boot.id,now());audit('system','STAFF_ROLE_BOOTSTRAP_SUPER_ADMIN','user',boot.id)}}
+  if(adminEmail&&!db.prepare("SELECT 1 FROM staff_roles WHERE role IN ('SUPER_ADMIN','OWNER') LIMIT 1").get()){const boot=db.prepare("SELECT id FROM users WHERE email=? AND role='ADMIN'").get(adminEmail.toLowerCase());if(boot){db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','system',?) ON CONFLICT(user_id) DO UPDATE SET role='SUPER_ADMIN',granted_by='system',granted_at=excluded.granted_at").run(boot.id,now());audit('system','STAFF_ROLE_BOOTSTRAP_SUPER_ADMIN','user',boot.id)}}
   // Staff moderator provisioning (the /moderator desk needs a real MODERATOR account).
   // Idempotent by email: never overwrites an existing account or its password.
   if(moderatorEmail&&moderatorPassword&&!db.prepare('SELECT id FROM users WHERE email=?').get(moderatorEmail.toLowerCase())){
@@ -230,7 +230,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   // Retention (default taken, owner may change): read rows are kept 365 days, then cleanupExpired removes them.
   const AUDIT_READ_RETENTION_DAYS=365;
   function auditRead(actor,action,type,target){const since=new Date(Date.now()-600000).toISOString();if(db.prepare('SELECT 1 FROM audit WHERE actor_id=? AND action=? AND target_type=? AND target_id=? AND created_at>=? LIMIT 1').get(actor,action,type,target,since))return;audit(actor,action,type,target)}
-  function session(req){const token=parseCookies(req.headers.cookie).kids_session;if(!token)return null;let row=db.prepare('SELECT s.user_id,s.learner_id,u.role,u.email,u.display_name,u.guardian_approved_at,u.email_verified_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').get(hash(token),Date.now());return row||null}
+  function session(req){const token=parseCookies(req.headers.cookie).kids_session;if(!token)return null;let row=db.prepare('SELECT s.token_hash AS session_hash,s.user_id,s.learner_id,u.role,u.email,u.display_name,u.guardian_approved_at,u.email_verified_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').get(hash(token),Date.now());return row||null}
   // ADM-02 part A: the staff role of a signed-in staff user. A row in staff_roles wins; without one the
   // default follows users.role. Guardians and children have no staff role (null).
   const STAFF_ROLE_DEFAULT={ADMIN:'ADMIN',MODERATOR:'SAFETY_MODERATOR'};
@@ -246,7 +246,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     if(!role)return null;
     if(flagOn('STAFF_2FA_REQUIRED')&&!path.startsWith('/api/admin/security/')&&!totp.enrolled(session.user_id))return {status:403,code:'two_factor_setup_required'};
     const permission=permissionFor(method,path);
-    if(method!=='GET'&&STEP_UP_PERMISSIONS.has(permission)&&permission!=='secrets.manage'&&flagOn('ADMIN_STEP_UP_REQUIRED')&&!stepUpActive(db,session.user_id))return {status:403,code:'step_up_required'};
+    if(method!=='GET'&&STEP_UP_PERMISSIONS.has(permission)&&permission!=='secrets.manage'&&flagOn('ADMIN_STEP_UP_REQUIRED')&&!stepUpActive(db,session.user_id,session.session_hash))return {status:403,code:'step_up_required'};
     return null;
   }
   function staffRole(session){if(!session||session.learner_id||!STAFF_ROLE_DEFAULT[session.role])return null;const row=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(session.user_id);return row?row.role:(STAFF_ROLE_DEFAULT[session.role]||null)}
@@ -293,7 +293,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         const s=session(req);
         const learningMutation=s?.learner_id&&method!=='GET'&&method!=='HEAD'&&/^\/api\/(placement|attempts|learning-sessions|activities|projects|assist|hints|learner\/preferences|learner\/missions)/.test(p);
         if(learningMutation&&!timeLimitStatus(s.learner_id).allowed)return fail(res,403,'learning_time_paused');
-        // The staff gate below (narrow roles) sits further down, after routes that came earlier. The routes of the modules delegated from here must not skip it.
+        // The staff gate (permission matrix, 2FA and step-up flags) runs once, here, before any admin or moderation route, including the delegated modules.
         if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id){const denied=staffGate(s,method,p);if(denied)return fail(res,denied.status,denied.code)}
         if(await handleAdminSecurityRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,vault,totp,passwordMatches:passwordMatchesAsync,flagOn,staffRole}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
@@ -351,8 +351,10 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const staff=u.role==='ADMIN'||u.role==='MODERATOR';
           if(staff&&totp.enrolled(u.id)){
             if(limited('login2fa:'+u.id,10))return fail(res,429,'rate_limited');
-            if(typeof b.code!=='string'||!b.code)return fail(res,401,'two_factor_required');
-            if(!(await totp.check(u.id,b.code)))return fail(res,401,'invalid_code');
+            if(typeof b.code!=='string'||!b.code)return fail(res,401,'code_required');
+            let codeOk;
+            try{codeOk=await totp.check(u.id,b.code)}catch(e){if(e?.code==='two_factor_locked')return fail(res,429,'two_factor_locked');if(e?.code==='two_factor_not_configured')return fail(res,503,'two_factor_not_configured');throw e}
+            if(!codeOk){audit(u.id,'TWO_FACTOR_FAILED','user',u.id);return fail(res,401,'invalid_code')}
           }
           newSession(res,u.id,null,staff&&flagOn('ADMIN_SHORT_SESSIONS')?7200000:604800000);return json(res,200,{role:u.role,name:u.display_name,guardianApproved:!!u.guardian_approved_at});
         }
@@ -374,7 +376,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(resetHash,row.user_id);db.prepare('DELETE FROM password_resets WHERE user_id=?').run(row.user_id);db.prepare('DELETE FROM sessions WHERE user_id=?').run(row.user_id);audit(row.user_id,'PASSWORD_RESET','user',row.user_id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}
           return json(res,200,{reset:true});
         }
-        if(method==='POST'&&p==='/api/auth/logout'){if(s&&s.learner_id)return fail(res,403,'parent_gate_required');if(s){const token=parseCookies(req.headers.cookie).kids_session;db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(token))}res.setHeader('Set-Cookie','kids_session=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0'+(secureCookies?'; Secure':''));return json(res,200,{ok:true})}
+        if(method==='POST'&&p==='/api/auth/logout'){if(s&&s.learner_id)return fail(res,403,'parent_gate_required');if(s){const token=parseCookies(req.headers.cookie).kids_session;db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(token));db.prepare('DELETE FROM staff_stepup WHERE session_hash=?').run(hash(token))}res.setHeader('Set-Cookie','kids_session=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0'+(secureCookies?'; Secure':''));return json(res,200,{ok:true})}
         if(p==='/api/guardian/consent'){
           if(!requireRole(res,s,['GUARDIAN']))return;
           if(method==='GET'){const current=db.prepare('SELECT policy_version AS policyVersion,attested_at AS attestedAt,withdrawn_at AS withdrawnAt FROM guardian_consents WHERE guardian_id=? ORDER BY attested_at DESC LIMIT 1').get(s.user_id)||null;return json(res,200,{required:guardianConsentRequired,policyVersion:'2026-10-child-service-v1',current})}
@@ -641,7 +643,6 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         const remove=p.match(/^\/api\/guardian\/children\/([^/]+)$/);
         if(method==='DELETE'&&remove){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,remove[1]))return;const b=await body(req);if(b.confirm!==remove[1])return fail(res,400,'confirmation_required');abortLiveAI(remove[1]);db.prepare('DELETE FROM learners WHERE id=? AND guardian_id=?').run(remove[1],s.user_id);audit(s.user_id,'LEARNER_DELETED','learner',remove[1]);return json(res,200,{deleted:true})}
-        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id){const denied=staffGate(s,method,p);if(denied)return fail(res,denied.status,denied.code)}
         if(method==='GET'&&p==='/api/admin/staff'){if(!requireRole(res,s,['ADMIN']))return;if(![...TOP_ROLES,'ADMIN'].includes(staffRole(s)))return fail(res,403,'forbidden');return json(res,200,{staff:db.prepare("SELECT u.id,u.display_name AS name,u.email,u.role,r.role AS staffRole FROM users u LEFT JOIN staff_roles r ON r.user_id=u.id WHERE u.role IN ('ADMIN','MODERATOR') ORDER BY u.created_at").all().map(x=>({...x,staffRole:x.staffRole||STAFF_ROLE_DEFAULT[x.role]}))})}
         const staffRoleWrite=p.match(/^\/api\/admin\/staff\/([^/]+)\/role$/);
         if(method==='PUT'&&staffRoleWrite){
@@ -651,6 +652,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const target=staffRoleWrite[1],b=(await body(req))||{},role=String(b.role||'');
           if(!Object.hasOwn(STAFF_TO_USER_ROLE,role))return fail(res,400,'invalid_staff_role');
           if(target===s.user_id)return fail(res,409,'cannot_change_own_role');
+          // Making someone OWNER or SUPER_ADMIN always needs a fresh step-up in this session, whatever the flag says.
+          if(TOP_ROLES.includes(role)&&!stepUpActive(db,s.user_id,s.session_hash))return fail(res,403,'step_up_required');
           const u=db.prepare("SELECT id,role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!u)return fail(res,404,'staff_not_found');
           // Re-check inside one synchronous transaction (no await between the checks and the write), so two
           // SUPER_ADMINs demoting each other at the same time cannot both pass: the second finds it is no
@@ -661,7 +664,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const t=db.prepare("SELECT role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!t){db.exec('ROLLBACK');return fail(res,404,'staff_not_found')}
           before=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role||STAFF_ROLE_DEFAULT[t.role];
           if(TOP_ROLES.includes(before)&&!TOP_ROLES.includes(role)&&db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role IN ('SUPER_ADMIN','OWNER') AND u.role='ADMIN' AND r.user_id<>?").get(target).n<1){db.exec('ROLLBACK');return fail(res,409,'last_super_admin')}
-          db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
+          db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);clearStepUp(db,target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
           return json(res,200,{id:target,staffRole:role,role:STAFF_TO_USER_ROLE[role]});
         }
         if(method==='GET'&&p==='/api/moderation/queue'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;auditRead(s.user_id,'STAFF_READ_REPORTS','report_read','queue');return json(res,200,{reports:db.prepare('SELECT id,reason,status,created_at FROM reports WHERE status=? ORDER BY created_at ASC').all('OPEN')})}

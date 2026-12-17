@@ -540,15 +540,25 @@ export const migrations = [
         secret_enc TEXT NOT NULL, iv TEXT NOT NULL, tag TEXT NOT NULL,
         confirmed_at TEXT, last_step INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL
       )`);
+      // The step-up belongs to one session (a stolen session in another place does not inherit it).
       db.exec(`CREATE TABLE IF NOT EXISTS staff_stepup(
         user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        session_hash TEXT NOT NULL,
         until_ms INTEGER NOT NULL
+      )`);
+      // One shared counter of wrong codes per person (login, step-up, confirm, disable) with a lock that grows.
+      db.exec(`CREATE TABLE IF NOT EXISTS staff_2fa_attempts(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        failures INTEGER NOT NULL DEFAULT 0,
+        locked_until_ms INTEGER NOT NULL DEFAULT 0
       )`);
     },
     // Down: staff with a new role move to ADMIN (the closest role they could safely hold), the old CHECK returns, and the two-factor
     // tables are removed. A staff user then signs in with the password only.
     down(db) {
-      db.exec("UPDATE staff_roles SET role='ADMIN' WHERE role IN ('OWNER','CONTENT_LEAD','FINANCE')");
+      // OWNER becomes SUPER_ADMIN (the old name with the same rights) so a roll back never leaves nobody able to change roles.
+      db.exec("UPDATE staff_roles SET role='SUPER_ADMIN' WHERE role='OWNER'");
+      db.exec("UPDATE staff_roles SET role='ADMIN' WHERE role IN ('CONTENT_LEAD','FINANCE')");
       db.exec(`CREATE TABLE staff_roles_old(
         user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
         role TEXT NOT NULL CHECK(role IN ('SUPER_ADMIN','ADMIN','CONTENT_EDITOR','SAFETY_MODERATOR','SUPPORT')),
@@ -558,6 +568,7 @@ export const migrations = [
       db.exec('INSERT INTO staff_roles_old(user_id,role,granted_by,granted_at) SELECT user_id,role,granted_by,granted_at FROM staff_roles');
       db.exec('DROP TABLE staff_roles');
       db.exec('ALTER TABLE staff_roles_old RENAME TO staff_roles');
+      db.exec('DROP TABLE IF EXISTS staff_2fa_attempts');
       db.exec('DROP TABLE IF EXISTS staff_stepup');
       db.exec('DROP TABLE IF EXISTS staff_totp');
     },
@@ -576,7 +587,8 @@ export const migrations = [
         status TEXT NOT NULL CHECK(status IN ('PENDING','ACTIVE','RETIRING','DISABLED')),
         version INTEGER NOT NULL CHECK(version >= 1),
         created_by TEXT, created_at TEXT NOT NULL,
-        retire_at TEXT, last_test_at TEXT, last_test_ok INTEGER CHECK(last_test_ok IS NULL OR last_test_ok IN (0,1))
+        retire_at TEXT, last_test_at TEXT, last_test_ok INTEGER CHECK(last_test_ok IS NULL OR last_test_ok IN (0,1)),
+        disabled_at TEXT
       )`);
       db.exec('CREATE INDEX IF NOT EXISTS secrets_lookup ON secrets(provider, name, status)');
     },

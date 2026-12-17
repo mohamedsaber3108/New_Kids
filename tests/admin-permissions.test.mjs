@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {createApp} from '../server/app.mjs';
-import {STAFF_ROLES, TOP_ROLES, can, permissionFor, routeAllowed, SECTIONS, sectionsFor, STEP_UP_PERMISSIONS} from '../server/engines/admin/permissions.mjs';
+import {STAFF_ROLES, TOP_ROLES, can, permissionFor, routeAllowed, SECTIONS, sectionsFor, STEP_UP_PERMISSIONS, ROUTES} from '../server/engines/admin/permissions.mjs';
 
 const ADMIN_PW = 'Admin-Password-Long-123';
 
@@ -111,7 +111,8 @@ test('every admin and moderation path written in server/ has a row, or is knowin
   const open = [...found].filter(path => permissionFor('GET', path) === 'admin.all' && !ADMIN_ALL.has(path));
   const known = ['/api/admin/curriculum/coverage', '/api/admin/insights', '/api/admin/operations', '/api/admin/integrations', '/api/admin/agents', '/api/admin/experiments', '/api/admin/feature-flags', '/api/admin/analytics', '/api/admin/curriculum/drafts'];
   for (const path of open) assert.ok(known.some(k => path === k || path.startsWith(k)), 'no permission row and not on the admin.all list: ' + path);
-  for (const path of found) assert.ok(['admin.all', 'moderation.work'].includes(permissionFor('GET', path)) || typeof permissionFor('GET', path) === 'string', path);
+  const permissions = new Set([...ROUTES.map(r => r[2]), 'admin.all', 'moderation.work']);
+  for (const path of found) assert.ok(permissions.has(permissionFor('GET', path)), 'unknown permission for ' + path);
 });
 
 test('the 14 sections: ids are unique, every one names a permission, and the shell shows what a role may open', () => {
@@ -188,7 +189,13 @@ test('OWNER changes roles, ADMIN cannot, the new roles can be granted, and the l
     const owner = await t.staff('OWNER');
     const admin = await t.staff('ADMIN');
     const lead = t.app.db.prepare("SELECT id FROM users WHERE email='admin@example.test'").get().id;
-    const put = (cookie, target, role) => t.call('/api/admin/staff/' + target + '/role', {method: 'PUT', cookie, body: {role}});
+    const put = async (cookie, target, role) => {
+      if (['OWNER', 'SUPER_ADMIN'].includes(role) && cookie === owner) await t.call('/api/admin/security/step-up', {method: 'POST', cookie, body: {password: ADMIN_PW}});
+      return t.call('/api/admin/staff/' + target + '/role', {method: 'PUT', cookie, body: {role}});
+    };
+    const refused = await t.call('/api/admin/staff/u-SUPPORT/role', {method: 'PUT', cookie: owner, body: {role: 'OWNER'}});
+    assert.equal(refused.data.error, 'step_up_required', 'a top role is never granted without a step-up');
+    assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM staff_roles WHERE user_id='u-SUPPORT'").get().n, 0, 'nothing was written');
     assert.equal((await put(admin, 'u-FINANCE', 'FINANCE')).data?.error ?? (await put(admin, 'u-FINANCE', 'FINANCE')).status, 'super_admin_required', 'ADMIN gets the old answer');
     for (const role of ['CONTENT_LEAD', 'FINANCE', 'OWNER', 'ADMIN']) {
       await t.staff('SUPPORT');
@@ -206,6 +213,7 @@ test('OWNER changes roles, ADMIN cannot, the new roles can be granted, and the l
     assert.equal(second.status, 200);
     t.app.db.prepare("INSERT OR REPLACE INTO staff_roles(user_id,role,granted_by,granted_at) VALUES('u-ADMIN','OWNER','x','t')").run();
     assert.equal((await put(owner, 'u-ADMIN', 'ADMIN')).status, 200, 'another top role exists (the caller)');
-    assert.ok(ownerId);
+    const tops = t.app.db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role IN ('OWNER','SUPER_ADMIN') AND u.role='ADMIN'").get().n;
+    assert.ok(tops >= 1, 'at least one top role is left: ' + tops + ' ' + ownerId);
   } finally { await t.stop(); }
 });

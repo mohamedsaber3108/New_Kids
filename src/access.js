@@ -19,8 +19,12 @@ export function homeFor(role){
   return {ADMIN:'/admin',MODERATOR:'/moderator',GUARDIAN:'/guardian',LEARNER:'/app'}[role]||'/';
 }
 
+// Every staff role manages their own second factor, so the security page is open to moderators too (the API decides the rest).
+export const SECURITY_PAGE=/^\/admin\/control\/security\/?$/;
+
 export function canAccess(role,path){
   const area=areaOf(path);
+  if(SECURITY_PAGE.test(String(path||''))&&role==='MODERATOR')return true;
   return area==='public'||(AREA_ROLES[area]||[]).includes(role);
 }
 

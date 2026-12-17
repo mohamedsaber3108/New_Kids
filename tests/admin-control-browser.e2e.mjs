@@ -22,6 +22,10 @@ const staff = async role => {
   app.db.prepare('INSERT OR REPLACE INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?)').run('u-' + role, role, 'x', new Date().toISOString());
   return (await call('/api/auth/login', {method: 'POST', body: {email, password: PW}})).cookie;
 };
+const moderatorSession = async () => {
+  app.db.prepare('INSERT OR IGNORE INTO users(id,role,email,password_hash,display_name,created_at) VALUES(?,?,?,?,?,?)').run('u-mod', 'MODERATOR', 'mod-ui@example.test', hash, 'Mod', new Date().toISOString());
+  return (await call('/api/auth/login', {method: 'POST', body: {email: 'mod-ui@example.test', password: PW}})).cookie;
+};
 const owner = await staff('OWNER'), adminRole = await staff('ADMIN'), lead = await staff('CONTENT_LEAD');
 
 const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
@@ -52,6 +56,10 @@ try {
   ok('the palette is closed after choosing', await page.locator('[cmdk-input]').count() === 0);
   await page.keyboard.press('Control+k');
   await page.waitForSelector('[cmdk-input]');
+  const insidePalette = () => page.evaluate(() => !!document.activeElement?.closest('.ctl-palette'));
+  let trapped = true;
+  for (let i = 0; i < 6; i++) { await page.keyboard.press(i % 2 ? 'Shift+Tab' : 'Tab'); trapped = trapped && await insidePalette(); }
+  ok('Tab and Shift+Tab stay inside the open palette', trapped);
   await page.keyboard.press('Escape');
   ok('Escape closes the palette', await page.locator('[cmdk-input]').count() === 0);
 
@@ -72,7 +80,7 @@ try {
   ok('every table action has an accessible name with the secret name', await page.getByRole('button', {name: /Test connection ai api_key v1/}).count() === 1);
   await page.getByRole('button', {name: /Test connection ai api_key v1/}).click();
   await page.waitForSelector('text=no test for this provider', {timeout: 10000});
-  ok('a provider without a test says so', true);
+  ok('a provider without a test says so', await page.locator('text=no test for this provider').count() === 1);
   ok('no horizontal overflow at 1280', await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   await ctx.close();
 
@@ -97,6 +105,15 @@ try {
   await page.waitForSelector('.ctl-main');
   await page.waitForTimeout(500);
   ok('ADMIN: opening the vault page directly shows a refusal and no table rows', (await page.locator('.ctl-main [role=alert]').first().innerText()).length > 0 && await page.locator('.ctl-table tbody tr td:has-text("api_key")').count() === 0);
+  await ctx.close();
+
+  // ---- a moderator reaches the security page (own two-factor) and nothing else of the control center ----
+  ({ctx, page} = await open(await moderatorSession()));
+  await page.goto(base + '/admin/control/security', {waitUntil: 'networkidle'});
+  await page.waitForSelector('text=My account security', {timeout: 15000});
+  ok('MODERATOR: the security page opens and offers to start two-factor', await page.getByRole('button', {name: 'Start'}).count() === 1 && await page.getByLabel('Password').count() >= 1);
+  await page.goto(base + '/admin/control/secrets', {waitUntil: 'networkidle'});
+  ok('MODERATOR: the vault page is not available', await page.locator('.ctl-table').count() === 0);
   await ctx.close();
 
   // ---- CONTENT_LEAD sees only content sections ----

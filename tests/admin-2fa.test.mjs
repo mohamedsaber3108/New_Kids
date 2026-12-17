@@ -29,7 +29,7 @@ async function start(options = {}) {
   const forget = role => app.db.prepare('UPDATE staff_totp SET last_step=0 WHERE user_id=?').run('u-' + role);
   const enrol = async role => {
     const cookie = await staff(role);
-    const made = await call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {}});
+    const made = await call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {password: ADMIN_PW}});
     assert.equal(made.status, 200, JSON.stringify(made.data));
     const confirmed = await call('/api/admin/security/totp/confirm', {method: 'POST', cookie, body: {code: await code(made.data.secret)}});
     assert.equal(confirmed.status, 200, JSON.stringify(confirmed.data));
@@ -57,16 +57,17 @@ test('enrol: setup shows the secret one time, a wrong code fails, the right code
   const t = await start();
   try {
     const cookie = await t.staff('OWNER');
-    const made = await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {}});
+    const made = await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {password: ADMIN_PW}});
     assert.match(made.data.secret, /^[A-Z2-7]{16,}$/);
     assert.match(made.data.otpauthUri, /^otpauth:\/\/totp\/USAM%20Kids:/);
     assert.doesNotMatch(JSON.stringify(t.app.db.prepare('SELECT * FROM staff_totp').all()), new RegExp(made.data.secret), 'the stored secret is encrypted');
     assert.equal((await t.call('/api/admin/security/totp/confirm', {method: 'POST', cookie, body: {code: '000000'}})).status, 400);
-    for (const bad of ['', 'abcdef', '12345', '1234567', null, 123456, {}]) assert.equal((await t.call('/api/admin/security/totp/confirm', {method: 'POST', cookie, body: {code: bad}})).status, 400, String(bad));
+    for (const bad of ['', 'abcdef', '12345', '1234567', null, 123456, {}]) { t.app.db.prepare('DELETE FROM staff_2fa_attempts').run(); assert.equal((await t.call('/api/admin/security/totp/confirm', {method: 'POST', cookie, body: {code: bad}})).status, 400, String(bad)); }
+    t.app.db.prepare('DELETE FROM staff_2fa_attempts').run();
     assert.equal((await t.call('/api/admin/security/status', {cookie})).data.twoFactor.enrolled, false, 'not enrolled before a good code');
     assert.equal((await t.call('/api/admin/security/totp/confirm', {method: 'POST', cookie, body: {code: await t.code(made.data.secret)}})).status, 200);
     assert.equal((await t.call('/api/admin/security/status', {cookie})).data.twoFactor.enrolled, true);
-    assert.equal((await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {}})).data.error, 'already_enrolled', 'no second secret over an enrolled one');
+    assert.equal((await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {password: ADMIN_PW}})).data.error, 'already_enrolled', 'no second secret over an enrolled one');
     assert.ok(t.app.db.prepare("SELECT 1 FROM audit WHERE action='TWO_FACTOR_ENROLLED'").get());
   } finally { await t.stop(); }
 });
@@ -77,10 +78,11 @@ test('login: an enrolled user needs the code; a missing, wrong or reused code ma
     const {secret} = await t.enrol('OWNER');
     const sessionsBefore = t.app.db.prepare("SELECT count(*) AS n FROM sessions WHERE user_id='u-OWNER'").get().n;
     const none = await t.login('OWNER');
-    assert.equal(none.status, 401); assert.equal(none.data.error, 'two_factor_required'); assert.equal(none.setCookie, null, 'no cookie');
+    assert.equal(none.status, 401); assert.equal(none.data.error, 'code_required'); assert.equal(none.setCookie, null, 'no cookie');
     const wrong = await t.login('OWNER', '000000');
     assert.equal(wrong.status, 401); assert.equal(wrong.data.error, 'invalid_code'); assert.equal(wrong.setCookie, null);
     assert.equal((await t.login('OWNER', 'not-a-code')).status, 401);
+    t.app.db.prepare('DELETE FROM staff_2fa_attempts').run();
     assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM sessions WHERE user_id='u-OWNER'").get().n, sessionsBefore, 'no session was made');
     const good = await t.code(secret);
     const ok = await t.login('OWNER', good);
@@ -102,7 +104,7 @@ test('a guardian is never asked for a code', async () => {
     assert.equal((await t.call('/api/auth/login', {method: 'POST', body: {email: 'g2f@example.test', password: 'Guardian-Password-123'}})).status, 200);
     const guardianCookie = (await t.call('/api/auth/login', {method: 'POST', body: {email: 'g2f@example.test', password: 'Guardian-Password-123'}})).cookie;
     for (const path of ['/api/admin/security/status']) assert.ok([401, 403].includes((await t.call(path, {cookie: guardianCookie})).status));
-    assert.equal((await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie: guardianCookie, body: {}})).status >= 401, true);
+    assert.equal((await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie: guardianCookie, body: {password: ADMIN_PW}})).status >= 401, true);
   } finally { await t.stop(); }
 });
 
@@ -131,7 +133,7 @@ test('STAFF_2FA_REQUIRED: staff without a second factor can only enrol; enrolled
     assert.equal((await t.call('/api/admin/content/tree', {cookie})).data.error, 'two_factor_setup_required');
     assert.equal((await t.call('/api/admin/security/status', {cookie})).status, 200, 'the enrolment route stays open');
     assert.equal((await t.call('/api/admin/security/status', {cookie})).data.twoFactor.required, true);
-    const made = await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {}});
+    const made = await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {password: ADMIN_PW}});
     assert.equal(made.status, 200);
     assert.equal((await t.call('/api/admin/security/totp/confirm', {method: 'POST', cookie, body: {code: await t.code(made.data.secret)}})).status, 200);
     assert.equal((await t.call('/api/admin/overview', {cookie})).status, 200, 'enrolled: through');
@@ -208,9 +210,96 @@ test('without a master key two-factor cannot start (503) and sign-in is unchange
   try {
     const cookie = await t.staff('OWNER');
     assert.ok(cookie);
-    const r = await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {}});
+    const r = await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {password: ADMIN_PW}});
     assert.equal(r.status, 503); assert.equal(r.data.error, 'two_factor_not_configured');
     assert.equal((await t.call('/api/admin/security/status', {cookie})).data.twoFactor.available, false);
     assert.equal((await t.login('OWNER')).status, 200);
+  } finally { await t.stop(); }
+});
+
+test('setup needs the password; a wrong password counts as a failure and is audited', async () => {
+  const t = await start();
+  try {
+    const cookie = await t.staff('OWNER');
+    const bad = await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {password: 'wrong-password-999'}});
+    assert.equal(bad.status, 401);
+    assert.equal(t.app.db.prepare('SELECT count(*) AS n FROM staff_totp').get().n, 0, 'no secret was made');
+    assert.equal((await t.call('/api/admin/security/totp/setup', {method: 'POST', cookie, body: {}})).status, 401);
+    assert.equal(t.app.db.prepare("SELECT failures FROM staff_2fa_attempts WHERE user_id='u-OWNER'").get().failures, 2);
+    assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM audit WHERE action='STEP_UP_FAILED'").get().n, 2);
+  } finally { await t.stop(); }
+});
+
+test('a session cookie from another place does not inherit a step-up; logout and a reset end it', async () => {
+  const t = await start();
+  try {
+    const first = await t.staff('OWNER');
+    const second = (await t.login('OWNER')).cookie;
+    assert.notEqual(first, second);
+    await t.call('/api/admin/security/step-up', {method: 'POST', cookie: first, body: {password: ADMIN_PW}});
+    assert.equal((await t.call('/api/admin/security/status', {cookie: first})).data.stepUp.active, true);
+    assert.equal((await t.call('/api/admin/security/status', {cookie: second})).data.stepUp.active, false, 'the other session has none');
+    assert.equal((await t.call('/api/admin/secrets', {method: 'POST', cookie: second, body: {provider: 'ai', name: 'k', value: 'x'.repeat(20)}})).data.error, 'step_up_required');
+    await t.call('/api/auth/logout', {method: 'POST', cookie: first});
+    assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM staff_stepup WHERE user_id='u-OWNER'").get().n, 0, 'logout removed it');
+  } finally { await t.stop(); }
+});
+
+test('wrong codes share one counter: five free tries, then a lock that also stops the right code', async () => {
+  const t = await start();
+  try {
+    const {secret} = await t.enrol('OWNER');
+    for (let i = 0; i < 5; i++) assert.equal((await t.login('OWNER', '000000')).status, 401, 'try ' + (i + 1));
+    const sixth = await t.login('OWNER', '000000');
+    assert.equal(sixth.status, 401);
+    const locked = await t.login('OWNER', await t.code(secret));
+    assert.equal(locked.status, 429); assert.equal(locked.data.error, 'two_factor_locked'); assert.equal(locked.setCookie, null);
+    // step-up and disable are locked by the same counter
+    const cookie = await t.staff('SUPPORT');
+    assert.ok(cookie);
+    const row = t.app.db.prepare("SELECT failures, locked_until_ms FROM staff_2fa_attempts WHERE user_id='u-OWNER'").get();
+    assert.equal(row.failures, 6); assert.ok(row.locked_until_ms > Date.now());
+    assert.ok(t.app.db.prepare("SELECT count(*) AS n FROM audit WHERE action='TWO_FACTOR_FAILED'").get().n >= 6);
+    // the lock ends by time; a good code then clears the counter
+    t.app.db.prepare("UPDATE staff_2fa_attempts SET locked_until_ms=1 WHERE user_id='u-OWNER'").run();
+    assert.equal((await t.login('OWNER', await t.code(secret))).status, 200);
+    assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM staff_2fa_attempts WHERE user_id='u-OWNER'").get().n, 0);
+  } finally { await t.stop(); }
+});
+
+test('a reset removes the target sessions and step-up; granting OWNER always needs a step-up', async () => {
+  const u = await start();
+  try {
+    const owner = await u.staff('OWNER');
+    u.addStaff('SUPPORT');
+    const sup = (await u.login('SUPPORT')).cookie;
+    assert.ok(sup);
+    // OWNER grant: needs a step-up even with the flag OFF
+    const grant = () => u.call('/api/admin/staff/u-SUPPORT/role', {method: 'PUT', cookie: owner, body: {role: 'OWNER'}});
+    assert.equal((await grant()).data.error, 'step_up_required');
+    await u.call('/api/admin/security/step-up', {method: 'POST', cookie: owner, body: {password: ADMIN_PW}});
+    assert.equal((await grant()).status, 200);
+    assert.equal(u.app.db.prepare("SELECT count(*) AS n FROM staff_stepup WHERE user_id='u-SUPPORT'").get().n, 0);
+    // a reset ends the target sessions (the target keeps a session from before)
+    u.addStaff('FINANCE');
+    const reset = await u.call('/api/admin/staff/u-SUPPORT/totp/reset', {method: 'POST', cookie: owner, body: {}});
+    assert.equal(reset.status, 200);
+    assert.equal(u.app.db.prepare("SELECT count(*) AS n FROM sessions WHERE user_id='u-SUPPORT'").get().n, 0, 'target sessions are gone');
+  } finally { await u.stop(); }
+});
+
+test('a lost master key: enrolled staff get 503 at sign-in, not a crash and not a session', async () => {
+  const t = await start();
+  try {
+    await t.enrol('OWNER');
+    const orphan = await start({vaultKey: null});
+    try {
+      // copy the enrolment row into an app that has no key
+      const row = t.app.db.prepare("SELECT * FROM staff_totp WHERE user_id='u-OWNER'").get();
+      orphan.addStaff('OWNER');
+      orphan.app.db.prepare('INSERT INTO staff_totp(user_id,secret_enc,iv,tag,confirmed_at,last_step,created_at) VALUES(?,?,?,?,?,?,?)').run('u-OWNER', row.secret_enc, row.iv, row.tag, row.confirmed_at, 0, row.created_at);
+      const r = await orphan.login('OWNER', '123456');
+      assert.equal(r.status, 503); assert.equal(r.data.error, 'two_factor_not_configured'); assert.equal(r.setCookie, null);
+    } finally { await orphan.stop(); }
   } finally { await t.stop(); }
 });

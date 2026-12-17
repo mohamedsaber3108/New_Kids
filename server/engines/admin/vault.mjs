@@ -5,16 +5,19 @@ import {createCipheriv, createDecipheriv, randomBytes, randomUUID} from 'node:cr
 
 export const SECRET_PROVIDERS = Object.freeze(['ai', 'email', 'payments', 'voice', 'storage', 'other']);
 export const OVERLAP_MS = 24 * 3600 * 1000;
+/** A switched-off value keeps only its metadata row (no ciphertext) for this long, so the history stays readable; then the row goes. */
+export const TOMBSTONE_MS = 30 * 24 * 3600 * 1000;
 const NAME = /^[a-z0-9][a-z0-9_.-]{0,59}$/;
-const MIN_LENGTH = 8, MAX_LENGTH = 4096;
-const PUBLIC_COLUMNS = 'id,provider,name,last4,status,version,created_by,created_at,retire_at,last_test_at,last_test_ok';
+const MIN_LENGTH = 16, MAX_LENGTH = 4096;
+const PUBLIC_COLUMNS = 'id,provider,name,last4,status,version,created_by,created_at,retire_at,last_test_at,last_test_ok,disabled_at';
 
 /** Master key reader. One function, so AWS Secrets Manager or KMS can replace it later (decision D19). Returns a 32 byte Buffer or null. */
 export function masterKey(env = process.env) {
   const raw = env.VAULT_MASTER_KEY;
   if (typeof raw !== 'string' || !raw) return null;
-  const key = Buffer.from(raw, 'base64');
-  return key.length === 32 ? key : null;
+  // Strict: exactly 32 bytes in canonical base64 (43 characters and one '='). A key that only decodes to 32 bytes by accident is refused.
+  if (!/^[A-Za-z0-9+/]{43}=$/.test(raw)) return null;
+  return Buffer.from(raw, 'base64');
 }
 
 export function encrypt(key, plaintext, aad) {
@@ -39,7 +42,9 @@ const problem = code => Object.assign(new Error(code), {code});
  * createVault({db, key, now, testers}).
  * testers: {provider: async ({name, value}) => ({ok, detail?})}. A provider without a tester can be activated only with an explicit "untested" confirmation.
  */
-export function createVault({db, key, now = () => new Date().toISOString(), testers = {}}) {
+export function createVault({db, key, now = () => new Date().toISOString(), testers = {}, warn = (...a) => console.warn(...a)}) {
+  // Values that could not be decrypted (wrong key, damaged row). Names only, never a value. The status route shows this as 'degraded'.
+  const broken = new Set();
   const available = () => !!key;
   const need = () => { if (!key) throw problem('vault_not_configured'); };
   const get = id => db.prepare('SELECT * FROM secrets WHERE id=?').get(id);
@@ -61,10 +66,14 @@ export function createVault({db, key, now = () => new Date().toISOString(), test
     return id;
   }
 
+  // Overwrites the ciphertext, so a switched-off value cannot be read again even from a copy of the database made later.
+  const wipe = (where, ...args) => db.prepare(`UPDATE secrets SET status='DISABLED', ciphertext='', iv='', tag='', disabled_at=COALESCE(disabled_at, ?) WHERE ${where}`).run(now(), ...args);
+
   const inTransaction = fn => { db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { if (db.isTransaction) db.exec('ROLLBACK'); throw e; } };
 
   return {
     available,
+    degraded: () => [...broken],
     list: () => db.prepare(`SELECT ${PUBLIC_COLUMNS} FROM secrets ORDER BY provider,name,version DESC`).all(),
     get: meta,
 
@@ -82,7 +91,7 @@ export function createVault({db, key, now = () => new Date().toISOString(), test
       need(); check(provider, name, value);
       return inTransaction(() => {
         if (!row(provider, name, 'ACTIVE')) throw problem('no_active_secret');
-        db.prepare("UPDATE secrets SET status='DISABLED' WHERE provider=? AND name=? AND status='PENDING'").run(provider, name);
+        wipe("provider=? AND name=? AND status='PENDING'", provider, name);
         return meta(insert(provider, name, value, 'PENDING', actor));
       });
     },
@@ -127,18 +136,22 @@ export function createVault({db, key, now = () => new Date().toISOString(), test
       });
     },
 
-    disable(id) {
+    /** Switching off the ACTIVE value stops the provider, so it needs confirm:true. The value is wiped; the metadata row stays for the retention time. */
+    disable(id, {confirm = false} = {}) {
       need();
       const r = get(id);
       if (!r) throw problem('not_found');
-      db.prepare("UPDATE secrets SET status='DISABLED' WHERE id=?").run(id);
+      if (r.status === 'ACTIVE' && confirm !== true) throw problem('confirm_required');
+      wipe('id=?', id);
+      broken.delete(r.provider + ':' + r.name);
       return meta(id);
     },
 
-    /** Removes values whose overlap window ended and values that were switched off. Returns how many rows went. */
+    /** A value whose overlap window ended is wiped; a switched-off row is deleted only after the retention time. Returns how many rows went. */
     sweep() {
       const at = now();
-      return db.prepare("DELETE FROM secrets WHERE (status='RETIRING' AND retire_at<=?) OR status='DISABLED'").run(at).changes;
+      const wiped = wipe("status='RETIRING' AND retire_at<=?", at).changes;
+      return wiped + db.prepare("DELETE FROM secrets WHERE status='DISABLED' AND disabled_at<=?").run(new Date(Date.parse(at) - TOMBSTONE_MS).toISOString()).changes;
     },
 
     /** The plaintext of the active value, for the providers inside the server. Never sent to a client. Null when there is none or the vault is off. */
@@ -146,7 +159,10 @@ export function createVault({db, key, now = () => new Date().toISOString(), test
       if (!key) return null;
       const r = row(provider, name, 'ACTIVE');
       if (!r) return null;
-      try { return decrypt(key, r, aadOf(r)); } catch { return null; }
+      try { return decrypt(key, r, aadOf(r)); } catch {
+        if (!broken.has(provider + ':' + name)) { broken.add(provider + ':' + name); warn('vault_decrypt_failed', provider + ':' + name + ' v' + r.version); }
+        return null;
+      }
     },
   };
 }
