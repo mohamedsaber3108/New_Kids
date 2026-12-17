@@ -14,9 +14,9 @@ FINISHED needs this table to have no `open` row.
 | G7 | CMS preview echoes the band, does not render band-specific content | T015 | T014 batches 2-4 | open |
 | G8 | CMS tree has no `pillar` level | T015 | T016 | open |
 | G9 | No four-eyes review: one ADMIN can run every stage and rollback. Needs the new roles from T016 | T015 | T016 | open |
-| G10 | Search, companion guidance, curriculum and wrong-answer analytics still read the JS mission list, so CMS edits and CMS-only missions are not seen there | T015 | T016 | open |
-| G11 | Drift list (JS file changed after import) is returned by the tree API but not shown on the page | T015 | T016 | open |
-| G12 | CMS page shows status names untranslated, some error codes raw | T015 | T016 | open |
+| G10 | The learner app (`src/main.jsx`) still opens missions from the JS file, so CMS-only missions are not openable by a child. Server readers (search, curriculum, insights, item analysis, companion hint) are done | T015 | T014 batches 2-4, content factory | open (server part closed in the T015 gap PR) |
+| G11 | Drift list shown on the CMS page | T015 | T016 | closed (T015 gap PR) |
+| G12 | CMS page status names and error codes in words | T015 | T016 | closed (T015 gap PR) |
 | G13 | Sessions created before migration 19 have no snapshot and use live content | T015 | none | open (low) |
 | G14 | CMS `source`, `attribution`, `reviewedBy` are free text; a pasted token inside a text value is not detected | T015 | T016 vault | open |
 | G15 | Triggers do not block direct SQL INSERT or INSERT OR REPLACE of content rows | T015 | none | open (low) |

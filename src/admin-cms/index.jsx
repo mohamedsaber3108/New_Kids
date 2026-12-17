@@ -15,12 +15,15 @@ export function AdminCms({tr, lang, nav}) {
   const [error, setError] = useState('');
   const [saved, setSaved] = useState('');
   const [busy, setBusy] = useState(false);
+  const [drift, setDrift] = useState([]);
   const lock = useRef(false);
   const ERRORS = {metadata_required: tr('المصدر والترخيص والنسب والمراجع مطلوبة قبل النشر', 'Source, license, attribution and reviewer are required before publishing'), open_draft: tr('توجد مسودة مفتوحة لهذا العنصر', 'This item has an open draft'), not_draft: tr('هذه النسخة لم تعد مسودة', 'This version is no longer a draft'), invalid_transition: tr('هذا الانتقال غير مسموح', 'This step is not allowed'), invalid_payload: tr('الحمولة غير صالحة', 'The payload is not valid'), invalid_questions: tr('الأسئلة غير صالحة', 'The questions are not valid'), already_live: tr('هذه النسخة منشورة الآن', 'This version is already live'), rate_limited: tr('محاولات كثيرة، انتظر قليلًا', 'Too many requests, wait a moment'), payload_id_mismatch: tr('معرّف الحمولة لا يطابق العنصر', 'The payload id does not match the item'), payload_too_large: tr('الحمولة كبيرة جدًا', 'The payload is too large'), immutable: tr('هذه النسخة مقفلة', 'This version is locked'), not_published: tr('هذه النسخة لم تُنشر', 'This version was never published'), version_conflict: tr('تغيّرت النسخة، أعد التحميل', 'The version changed, reload'), exists: tr('المعرّف مستخدم', 'This id is already used'), invalid_fields: tr('بعض الحقول غير صالحة', 'Some fields are not valid'), invalid_parent: tr('العنصر الأب غير صالح', 'The parent is not valid'), server_error: tr('حدث خطأ في الخادم', 'A server error happened')};
-  const fail = e => setError(ERRORS[e.message] || e.message);
+  const STATUS = {DRAFT: tr('مسودة', 'Draft'), PEDAGOGY_REVIEW: tr('مراجعة تربوية', 'Pedagogy review'), SAFETY_REVIEW: tr('مراجعة الأمان', 'Safety review'), PUBLISHED: tr('منشور', 'Published'), RETIRED: tr('موقوف', 'Retired')};
+  const statusLabel = st => STATUS[st] || st;
+  const fail = e => setError(ERRORS[e.message] || tr('حدث خطأ غير متوقع', 'Something unexpected happened'));
   const act = async (fn) => { if (lock.current) return; lock.current = true; setBusy(true); setError(''); setSaved(''); try { await fn(); } catch (e) { fail(e); } finally { lock.current = false; setBusy(false); } };
 
-  const loadTree = () => api('/admin/content/tree').then(d => setNodes(d.nodes)).catch(fail);
+  const loadTree = () => api('/admin/content/tree').then(d => { setNodes(d.nodes); setDrift(d.drift || []); }).catch(fail);
   useEffect(() => { loadTree(); }, []);
 
   const children = useMemo(() => {
@@ -68,7 +71,7 @@ export function AdminCms({tr, lang, nav}) {
   }
 
   const nodeRow = (n) => <button key={n.id} className="cms-node" aria-current={selected?.id === n.id ? 'true' : undefined} onClick={() => open(n.id)}>
-    <span>{lang === 'ar' ? n.title_ar : n.title_en}</span><small>{n.kind} · v{n.version} · {n.status}</small>
+    <span>{lang === 'ar' ? n.title_ar : n.title_en}</span><small>{n.kind} · v{n.version} · {statusLabel(n.status)}</small>
   </button>;
 
   function branch(parent, depth) {
@@ -83,6 +86,7 @@ export function AdminCms({tr, lang, nav}) {
     <h1>{tr('نظام المحتوى', 'Content CMS')}</h1>
     {error && <div role="alert" className="form-error">{error}</div>}
     {saved && <p role="status" className="form-success">{saved}</p>}
+    {drift.length > 0 && <p role="note" className="cms-note">{tr('تغيّر ملف المهمات الأصلي بعد الاستيراد لهذه المهمات، والمتعلمون يرون النسخة المستوردة. لتغييرها أنشئ مسودة وانشرها: ', 'The original mission file changed after import for these missions. Learners see the imported version. To change it, create a draft and publish: ')}<bdi dir="ltr">{drift.join(', ')}</bdi></p>}
     <div className="cms-layout">
       <aside className="cms-tree">
         <button className="btn primary" onClick={create} disabled={busy}>{tr('عنصر جديد', 'New item')}</button>
@@ -91,7 +95,7 @@ export function AdminCms({tr, lang, nav}) {
       <section className="cms-editor">
         {!selected || !form ? <p>{tr('اختر عنصرًا من الشجرة.', 'Choose an item from the tree.')}</p> : <>
           <h2>{lang === 'ar' ? selected.title_ar : selected.title_en}</h2>
-          <p>{selected.kind} · v{selected.version} · {selected.status}</p>
+          <p>{selected.kind} · v{selected.version} · {statusLabel(selected.status)}</p>
           {selected.status !== 'DRAFT' && <button className="btn outline" onClick={fork}>{tr('أنشئ مسودة جديدة', 'Create a new draft')}</button>}
           <div className="cms-form">
             <label>{tr('العنوان بالعربية', 'Arabic title')}<input value={form.titleAr} onChange={e => setForm({...form, titleAr: e.target.value})}/></label>
@@ -108,7 +112,7 @@ export function AdminCms({tr, lang, nav}) {
           </div>
           <div className="cms-workflow">
             <h3>{tr('سير المراجعة', 'Workflow')}</h3>
-            {NEXT[selected.status] && <button className="btn outline" onClick={() => move(NEXT[selected.status])}>{NEXT[selected.status]}</button>}
+            {NEXT[selected.status] && <button className="btn outline" onClick={() => move(NEXT[selected.status])}>{statusLabel(NEXT[selected.status])}</button>}
             {selected.status !== 'DRAFT' && <button className="btn outline" onClick={() => move('DRAFT')}>{tr('أعد إلى مسودة', 'Return to draft')}</button>}
             {(selected.status === 'PUBLISHED' || (selected.status !== 'RETIRED' && versions.some(v => v.status === 'PUBLISHED'))) && <button className="btn outline" onClick={() => move('RETIRED')}>{tr('أوقف النشر', 'Retire the live version')}</button>}
           </div>
@@ -120,7 +124,7 @@ export function AdminCms({tr, lang, nav}) {
           </div>
           <div className="cms-versions">
             <h3>{tr('النسخ', 'Versions')}</h3>
-            {versions.map(v => <div key={v.version} className="cms-version"><span>v{v.version} · {v.status}</span>{['PUBLISHED', 'RETIRED'].includes(v.status) && !(v.status === 'PUBLISHED' && v.version === selected.version) && <button className="btn outline" aria-label={tr('استعد النسخة ', 'Roll back to version ') + v.version} onClick={() => rollback(v.version)}>{tr('استعد هذه النسخة', 'Roll back to this version')}</button>}</div>)}
+            {versions.map(v => <div key={v.version} className="cms-version"><span>v{v.version} · {statusLabel(v.status)}</span>{['PUBLISHED', 'RETIRED'].includes(v.status) && !(v.status === 'PUBLISHED' && v.version === selected.version) && <button className="btn outline" aria-label={tr('استعد النسخة ', 'Roll back to version ') + v.version} onClick={() => rollback(v.version)}>{tr('استعد هذه النسخة', 'Roll back to this version')}</button>}</div>)}
           </div>
         </>}
       </section>
