@@ -1,6 +1,6 @@
 // T014 (P-34): Mission Public view, step scoring, resume and hints for schema_version >= 2 missions.
 // Keys stay here. `publicView` builds the only shape a browser may receive.
-import {activityType, publicView, scoreActivityV2, BATCH_1, assertNoKeys} from './registry.mjs';
+import {activityType, publicView, scoreActivityV2, SUPPORTED_TYPES, assertNoKeys} from './registry.mjs';
 
 const catalog = new Map();
 
@@ -74,11 +74,11 @@ export function missionPublic(mission) {
   assertNoKeys(mission.say || {}, 'mission.say');
   const steps = [...(mission.steps || [])].sort((a, b) => (a.n || 0) - (b.n || 0)).map((s, i) => {
     const type = s.activity?.type;
-    if (!BATCH_1.includes(type)) throw new Error('unsupported_activity_type:' + type);
+    if (!SUPPORTED_TYPES.includes(type)) throw new Error('unsupported_activity_type:' + type);
     assertNoKeys(s.say || {}, 'step.say');
     if (s.activity.prompt) assertNoKeys(s.activity.prompt, 'step.prompt');
     const payload = publicView(type, s.activity.payload);
-    if (type === 'order') {
+    if (type === 'order' || type === 'timeline' || type === 'rank') {
       const ref = s.activity.answer_key_ref;
       avoidSolvedOrder(payload, ref ? mission.keys?.[ref] : s.activity.keys);
     }
@@ -108,7 +108,7 @@ export function scoreStep(mission, n, response, hintsUsed = 0) {
   const key = ref ? mission.keys?.[ref] : step.activity?.keys;
   if (!key) throw new Error('missing_key');
   if (step.activity.type === 'true_false_why' && Array.isArray(step.activity.payload?.why_options) && !key.correct_why_id) throw new Error('missing_key');
-  return scoreActivityV2(step.activity.type, key, response, {hintsUsed});
+  return scoreActivityV2(step.activity.type, key, response, {hintsUsed, payload: step.activity.payload});
 }
 
 /** Resume: the first step without a correct answer; null when every step is done. */

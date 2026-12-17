@@ -26,8 +26,8 @@ export function Activity({activity, lang, tr, onResponse, band}) {
   const [announcement, setAnnouncement] = useState('');
   const type = activity.type;
   const respond = next => { setValue(next); onResponse(next); };
-  useEffect(() => { if (type === 'order') onResponse({order: activity.payload.items.map(i => i.id)}); }, []);
-  if (type === 'choose_one') return <Choice options={p.options} value={value?.optionId} onChange={id => respond({optionId: id})} lang={lang} name="choose_one" ariaLabel={tr('اختر إجابة', 'Choose an answer')}/>;
+  useEffect(() => { if (['order', 'timeline', 'rank'].includes(type)) onResponse({order: activity.payload.items.map(i => i.id)}); }, []);
+  if (['choose_one', 'odd_one_out', 'listen_choose'].includes(type)) return <Choice options={p.options} value={value?.optionId} onChange={id => respond({optionId: id})} lang={lang} name={type} ariaLabel={tr('اختر إجابة', 'Choose an answer')}/>;
   if (type === 'choose_many') return <Choice multi options={p.options} value={value?.optionIds || []} onChange={ids => respond({optionIds: ids})} lang={lang} name="choose_many" ariaLabel={tr('اختر الإجابات', 'Choose the answers')}/>;
   if (type === 'choose_with_reason') return <div>
     <Choice options={p.options} value={value?.optionId} onChange={id => respond({...value, optionId: id})} lang={lang} name="choose_with_reason_option" ariaLabel={tr('اختر إجابة', 'Choose an answer')}/>
@@ -41,7 +41,7 @@ export function Activity({activity, lang, tr, onResponse, band}) {
     {p.why_options?.length > 0 && <fieldset><legend>{tr('لماذا؟', 'Why?')}</legend>
       <Choice options={p.why_options} value={value?.whyId} onChange={id => respond({...value, whyId: id})} lang={lang} name="true_false_why_reason" ariaLabel={tr('اختر السبب', 'Choose the reason')}/></fieldset>}
   </div>;
-  if (type === 'order') {
+  if (type === 'order' || type === 'timeline' || type === 'rank') {
     const items = p.items;
     const order = value?.order || items.map(i => i.id);
     const move = (index, delta) => {
@@ -63,7 +63,7 @@ export function Activity({activity, lang, tr, onResponse, band}) {
     </ol>
     </div>;
   }
-  if (type === 'sort') {
+  if (type === 'sort' || type === 'categorize_table') {
     const assignments = value?.bins || {};
     const choose = (itemId, targetId) => {
       const bins = {};
@@ -97,6 +97,31 @@ export function Activity({activity, lang, tr, onResponse, band}) {
     {(p.fields || []).map(f => <label key={f.id}>{lang === 'ar' ? f.label.ar : f.label.en}
       <input type={f.kind === 'number' ? 'number' : 'text'} value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>
     </label>)}
+  </div>;
+  if (type === 'estimate') {
+    const {min, max} = p.tool, step = p.tool.step || 1;
+    const current = value?.value ?? '';
+    return <div className="mv2-fields">
+      <label>{tr('تقديرك', 'Your estimate')}
+        <input type="number" inputMode="decimal" min={min} max={max} step={step} value={current} onChange={e => respond({value: e.target.value === '' ? '' : Number(e.target.value)})}/>
+      </label>
+      <label>{tr('اسحب للتقدير', 'Slide to estimate')} ({min} - {max})
+        <input type="range" min={min} max={max} step={step} value={current === '' ? min : current} onChange={e => respond({value: Number(e.target.value)})}/>
+      </label>
+    </div>;
+  }
+  if (type === 'write_short' || type === 'plan_builder') return <div className="mv2-fields">
+    {(p.fields || []).map(f => <label key={f.id}>{lang === 'ar' ? f.label.ar : f.label.en}{f.max_words ? ' (' + tr('حتى', 'up to') + ' ' + f.max_words + ' ' + tr('كلمة', 'words') + ')' : ''}
+      {f.kind === 'choice'
+        ? <select value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}>
+          <option value="">{tr('اختر', 'Choose')}</option>
+          {f.options.map(o => <option key={o.id} value={o.id}>{lang === 'ar' ? o.text.ar : o.text.en}</option>)}
+        </select>
+        : f.kind === 'text'
+          ? <textarea rows={3} value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>
+          : <input type={f.kind === 'number' ? 'number' : 'text'} value={value?.answers?.[f.id] || ''} onChange={e => respond({...value, answers: {...(value?.answers || {}), [f.id]: e.target.value}})}/>}
+    </label>)}
+    <p className="mv2-privacy">{tr('هذا خاص بك وبأسرتك. لا تكتب اسمك أو مدرستك.', 'This stays with you and your family. Do not write your name or school.')}</p>
   </div>;
   if (type === 'reflect') {
     const faces = p.mode === 'reflect_faces' || band === 'A';

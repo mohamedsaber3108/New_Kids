@@ -171,6 +171,46 @@ function scoreReflect(_key, response) {
   return {correct: true, skipped: !done, partial: done ? 1 : 0, evidence_weight: done ? 0.25 : 0};
 }
 
+// Batch 2 (T014): estimate, and the two free-text "make" types.
+function scoreEstimate(key, response) {
+  const target = Number(key?.target);
+  const tolerance = Number.isFinite(Number(key?.tolerance)) ? Math.max(0, Number(key.tolerance)) : 0;
+  const text = typeof response?.text === 'string' ? response.text : null;
+  if (text !== null && Array.isArray(key?.equivalents) && key.equivalents.some(x => norm(x) === norm(text))) return {correct: true, partial: 1, evidence_weight: 1};
+  const value = typeof response?.value === 'number' ? response.value : (typeof response?.value === 'string' && response.value.trim() !== '' ? Number(norm(response.value)) : NaN);
+  if (!Number.isFinite(target) || !Number.isFinite(value)) return {correct: false, partial: 0, evidence_weight: 0};
+  const distance = Math.abs(value - target);
+  const correct = distance <= tolerance;
+  const near = !correct && tolerance > 0 && distance <= tolerance * 2;
+  return {correct, partial: correct ? 1 : near ? 0.5 : 0, evidence_weight: correct ? 1 : near ? 0.25 : 0};
+}
+
+// Free text is never marked right or wrong by the server (the rubric is for the human or council review, and an AI never decides mastery).
+// The step is complete when every field has an answer within its word limit; blanks, when the key has them, must match like cloze.
+// Completion carries the small evidence weight of a reflection (0.25). numeric_checks are not supported yet and are ignored.
+function scoreMake(key, response, payload) {
+  const fields = Array.isArray(payload?.fields) ? payload.fields : [];
+  const answers = ok(response?.answers) ? response.answers : {};
+  const text = id => (typeof answers[id] === 'string' || typeof answers[id] === 'number') ? String(answers[id]).trim() : '';
+  const complete = fields.length > 0 && fields.every(f => {
+    const value = text(f.id);
+    if (!value) return false;
+    if (Number.isInteger(f.max_words) && f.max_words > 0 && value.split(/\s+/).length > f.max_words) return false;
+    if (f.kind === 'choice' && !(f.options || []).some(o => o.id === value)) return false;
+    if (f.kind === 'number' && !Number.isFinite(Number(norm(value)))) return false;
+    return true;
+  });
+  if (!complete) return {correct: false, partial: 0, evidence_weight: 0};
+  const blanks = ok(key?.blanks) ? key.blanks : {};
+  const checked = Object.keys(blanks);
+  const right = checked.filter(id => (Array.isArray(blanks[id]) ? blanks[id] : [blanks[id]]).some(x => norm(x) === norm(answers[id]))).length;
+  if (checked.length && right < checked.length) return {correct: false, partial: right / checked.length, evidence_weight: right / checked.length * 0.25};
+  return {correct: true, partial: 1, evidence_weight: 0.25};
+}
+
+const arrangeItems = p => Array.isArray(p.items) && p.items.length >= 3 && p.items.length <= 10 && p.items.every(i => ok(i) && typeof i.id === 'string' && bi(i.text));
+const makeFields = p => Array.isArray(p.fields) && p.fields.length >= 1 && p.fields.length <= 8 && p.fields.every(f => ok(f) && typeof f.id === 'string' && bi(f.label) && ['text', 'number', 'choice', 'blank'].includes(f.kind) && (f.kind !== 'choice' || choices(f.options)));
+
 function validateCommon(payload, type, required) {
   if (!ok(payload) || payload.type !== type) return false;
   for (const field of required) if (!(field in payload)) return false;
@@ -227,6 +267,54 @@ const TYPES = {
     score: (key, response) => scoreCloze(key, response),
     a11y: ['labelled inputs', 'keyboard complete', 'error text not colour only'],
   },
+  odd_one_out: {
+    archetype: 'A1_pick', bands: 'ABCD',
+    validatePayload: p => validateCommon(p, 'odd_one_out', ['options', 'multi']) && choices(p.options),
+    score: (key, response) => scorePick(key, response),
+    a11y: ['keyboard radio group', 'visible focus', 'text alternative for media'],
+  },
+  listen_choose: {
+    archetype: 'A1_pick', bands: 'ABC',
+    validatePayload: p => validateCommon(p, 'listen_choose', ['options', 'multi']) && choices(p.options),
+    score: (key, response) => scorePick(key, response),
+    a11y: ['text transcript for every sound', 'no autoplay', 'keyboard radio group', 'visible focus'],
+  },
+  timeline: {
+    archetype: 'A3_arrange', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'timeline', ['items', 'mode']) && arrangeItems(p) && p.mode === 'order',
+    score: (key, response) => scoreArrange(key, response),
+    a11y: ['up/down buttons', 'position announced', 'no drag required'],
+  },
+  rank: {
+    archetype: 'A3_arrange', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'rank', ['items', 'mode']) && arrangeItems(p) && ['rank', 'order'].includes(p.mode),
+    score: (key, response) => scoreArrange(key, response),
+    a11y: ['up/down buttons', 'position announced', 'no drag required'],
+  },
+  categorize_table: {
+    archetype: 'A3_arrange', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'categorize_table', ['items', 'mode']) && arrangeItems(p) && ['bins', 'table'].includes(p.mode) && Array.isArray(p.targets) && p.targets.length >= 2 && p.targets.every(t => ok(t) && typeof t.id === 'string' && bi(t.text)),
+    score: (key, response) => scoreBins(key, response),
+    a11y: ['keyboard bin selection', 'group labels', 'no drag required'],
+  },
+  estimate: {
+    archetype: 'A5_manipulate', bands: 'ABCD',
+    validatePayload: p => validateCommon(p, 'estimate', ['tool']) && ok(p.tool) && ['estimate_slider', 'number_line'].includes(p.tool.kind) && Number.isFinite(p.tool.min) && Number.isFinite(p.tool.max) && p.tool.min < p.tool.max && (p.tool.step === undefined || p.tool.step > 0),
+    score: (key, response) => scoreEstimate(key, response),
+    a11y: ['number input beside the slider', 'keyboard arrows', 'value announced'],
+  },
+  write_short: {
+    archetype: 'A9_make', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'write_short', ['fields']) && makeFields(p),
+    score: (key, response, payload) => scoreMake(key, response, payload),
+    a11y: ['labelled inputs', 'word limit stated', 'private by default', 'no voice or drawing required'],
+  },
+  plan_builder: {
+    archetype: 'A9_make', bands: 'BCD',
+    validatePayload: p => validateCommon(p, 'plan_builder', ['fields']) && makeFields(p),
+    score: (key, response, payload) => scoreMake(key, response, payload),
+    a11y: ['labelled inputs', 'step by step fields', 'private by default', 'no voice or drawing required'],
+  },
   reflect: {
     archetype: 'A10_submit_reflect', bands: 'ABCD',
     validatePayload: p => validateCommon(p, 'reflect', ['mode']) && ['upload', 'project', 'record', 'read_aloud', 'reflect_faces', 'reflect_text', 'routine', 'family'].includes(p.mode),
@@ -235,7 +323,10 @@ const TYPES = {
   },
 };
 
-export const BATCH_1 = Object.freeze(Object.keys(TYPES));
+export const BATCH_1 = Object.freeze(['choose_one', 'choose_many', 'true_false_why', 'choose_with_reason', 'order', 'sort', 'match', 'cloze', 'reflect']);
+export const BATCH_2 = Object.freeze(['odd_one_out', 'estimate', 'timeline', 'categorize_table', 'rank', 'listen_choose', 'write_short', 'plan_builder']);
+/** Every type the runtime can play. A type of a later batch is refused until it is added here. */
+export const SUPPORTED_TYPES = Object.freeze([...BATCH_1, ...BATCH_2]);
 
 export function activityType(type) {
   const found = TYPES[type];
@@ -250,7 +341,7 @@ export function publicView(type, payload) {
   assertNoKeys(payload);
   const copy = JSON.parse(JSON.stringify(payload));
   // A deterministic shuffle per payload, stable across reloads and never the authored order.
-  if ((type === 'order' || type === 'sort') && Array.isArray(copy.items) && copy.items.length > 1) {
+  if (['order', 'sort', 'timeline', 'rank', 'categorize_table'].includes(type) && Array.isArray(copy.items) && copy.items.length > 1) {
     copy.items = shuffle(copy.items, type + ':' + copy.items.map(i => i.id).join(','));
   }
   return copy;
@@ -260,7 +351,7 @@ export function scoreActivityV2(type, key, response, options = {}) {
   const plugin = activityType(type);
   if (!plugin) throw new Error('unknown_activity_type');
   if (!ok(response)) throw new Error('invalid_response');
-  const result = plugin.score(key || {}, response);
+  const result = plugin.score(key || {}, response, options.payload);
   const hintsUsed = Number.isInteger(options.hintsUsed) && options.hintsUsed > 0 ? options.hintsUsed : 0;
   const weight = Math.max(0, Math.min(1, Number(result.evidence_weight) || 0));
   return {
