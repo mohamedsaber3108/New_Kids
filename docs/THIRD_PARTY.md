@@ -18,5 +18,7 @@ Dev-only. None of this ships in the browser bundle or the API image.
 | pixelmatch | 8.0.0 | ISC | screenshot compare |
 | pngjs | 7.0.0 | MIT | PNG read and write for the compare |
 | @lhci/cli | 0.17.0 | Apache-2.0 | Lighthouse in `npm run ui:gate:full` |
+| otplib | 13.6.0 | MIT | Staff two-factor codes (T016, runs in the API) |
+| cmdk | 1.1.1 | MIT | The Ctrl+K command palette of the control center (T016) |
 
 Agent skills copied into `.kiro/skills/` are listed with their commit and licence in `.kiro/skills/THIRD_PARTY.md`.

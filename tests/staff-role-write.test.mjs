@@ -124,7 +124,7 @@ test('the in-transaction checks: a caller demoted after the first check is refus
   const src=(await import('node:fs')).readFileSync(new URL('../server/app.mjs',import.meta.url),'utf8');
   const route=src.slice(src.indexOf("if(method==='PUT'&&staffRoleWrite)"),src.indexOf('return json(res,200,{id:target,staffRole:role'));
   const tx=route.slice(route.indexOf("db.exec('BEGIN')"));
-  assert.match(tx,/if\(staffRole\(s\)!=='SUPER_ADMIN'\)\{db\.exec\('ROLLBACK'\)/,'caller re-checked inside the transaction');
+  assert.match(tx,/if\(!TOP_ROLES\.includes\(staffRole\(s\)\)\)\{db\.exec\('ROLLBACK'\)/,'caller (a top role) re-checked inside the transaction');
   assert.match(tx,/last_super_admin/,'zero-SUPER_ADMIN guard inside the transaction');
   assert.doesNotMatch(tx,/await /,'no await between the checks and the write');
  }finally{app.close()}

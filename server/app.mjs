@@ -16,6 +16,10 @@ import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
+import {handleAdminSecurityRoutes,stepUpActive} from './routes/admin-security.mjs';
+import {routeAllowed,permissionFor,STEP_UP_PERMISSIONS,TOP_ROLES} from './engines/admin/permissions.mjs';
+import {createVault,masterKey} from './engines/admin/vault.mjs';
+import {createTotp} from './engines/admin/totp.mjs';
 import {publishedMissions, runtimeMission, importExistingContent} from './content/content-store.mjs';
 import {loadMissionCatalog} from './engines/activities/catalog.mjs';
 import {seedLevels} from './content/curriculum/levels.mjs';
@@ -129,11 +133,19 @@ function safeGuidance(message,companionId,missionId,missionList=missions){
 
 // The commit this build was started from (set by deploy/deploy.sh as APP_COMMIT). Only a hex sha is ever shown.
 const liveCommit=/^[0-9a-f]{7,40}$/.test(process.env.APP_COMMIT||'')?process.env.APP_COMMIT:'unknown';
-export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch}={}){
+export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch,vaultKey=masterKey(),vaultTesters={}}={}){
   const db=openDatabase(database);
   // T015 gap G10: server-side readers see the live CMS content (published versions first, then the JS list). Raw payloads, never sent to a child as is.
   // The result holds answer keys: read fields one by one, never spread a mission into a learner response.
   const liveMissions=()=>publishedMissions(db,missions,{raw:true});
+  // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
+  const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS'];
+  for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
+  const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
+  // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
+  const vaultFirst=(settings,provider,name,field)=>{if(!settings)return settings;const copy={...settings},fallback=settings[field];Object.defineProperty(copy,field,{enumerable:true,configurable:true,get:()=>vault.resolve(provider,name)??fallback});return copy};
+  emailSettings=vaultFirst(emailSettings,'email','api_token','token');aiSettings=vaultFirst(aiSettings,'ai','api_key','key');paymentSettings=vaultFirst(paymentSettings,'payments','webhook_secret','webhookSecret');
   // One id-to-world map per request, so a report with many evidence rows reads the content once.
   const worldLookup=()=>{const map=new Map(liveMissions().map(m=>[m.id,m.world]));return missionId=>map.get(missionId)};
   seedSkills(db);
@@ -176,6 +188,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   function abortLiveAI(learnerId){const set=aiInflight.get(learnerId);if(set)for(const c of set)c.abort();aiInflight.delete(learnerId)}
   // Removes expired sessions and one-time tokens. Returns counts; safe to run repeatedly.
   function cleanupExpired(at=Date.now()){
+    try{vault.sweep()}catch{/* the vault table is optional until the migration ran */}
     const auditReads=db.prepare("DELETE FROM audit WHERE target_type IN ('report_read','insights_read','audit_read') AND created_at<?").run(new Date(at-AUDIT_READ_RETENTION_DAYS*86400000).toISOString()).changes;
     const sessions=db.prepare('DELETE FROM sessions WHERE expires_at<=?').run(at).changes;
     const resets=db.prepare('DELETE FROM password_resets WHERE expires_at<=?').run(at).changes;
@@ -223,24 +236,23 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const STAFF_ROLE_DEFAULT={ADMIN:'ADMIN',MODERATOR:'SAFETY_MODERATOR'};
   // ADM-02 part B: the one fixed mapping from a staff role to the coarse users.role. Setting a staff
   // role always writes both, in one transaction, so they never disagree.
-  const STAFF_TO_USER_ROLE={SUPER_ADMIN:'ADMIN',ADMIN:'ADMIN',CONTENT_EDITOR:'ADMIN',SUPPORT:'ADMIN',SAFETY_MODERATOR:'MODERATOR'};
-  // Deny by default for the narrow staff roles. SUPER_ADMIN and ADMIN keep every admin route they have
-  // today; SAFETY_MODERATOR keeps the moderation routes. CONTENT_EDITOR and SUPPORT reach only these.
-  const NARROW_STAFF_ALLOW={
-    CONTENT_EDITOR:['GET /api/admin/curriculum','GET /api/admin/catalog','POST /api/admin/curriculum/drafts'],
-    SUPPORT:['GET /api/admin/overview','GET /api/admin/guardians/pending']
-  };
-  function staffRouteAllowed(role,method,path){
-    if(!role)return true;// not staff: the route's own requireRole decides
-    if(path.startsWith('/api/moderation/'))return ['SUPER_ADMIN','ADMIN','SAFETY_MODERATOR'].includes(role);
-    if(!path.startsWith('/api/admin/'))return true;
-    if(role==='SUPER_ADMIN'||role==='ADMIN')return true;
-    return (NARROW_STAFF_ALLOW[role]||[]).includes(method+' '+path);
+  const STAFF_TO_USER_ROLE={OWNER:'ADMIN',SUPER_ADMIN:'ADMIN',ADMIN:'ADMIN',CONTENT_LEAD:'ADMIN',CONTENT_EDITOR:'ADMIN',SUPPORT:'ADMIN',FINANCE:'ADMIN',SAFETY_MODERATOR:'MODERATOR'};
+  // T016: the permission matrix (server/engines/admin/permissions.mjs) decides every admin and moderation route. The old narrow allow-lists give the same answers there.
+  function staffRouteAllowed(role,method,path){return routeAllowed(role,method,path)}
+  // The staff gate: the permission matrix first, then the two flags (both OFF by default): staff without two-factor are limited to enrolment, and role changes need a fresh step-up.
+  function staffGate(session,method,path){
+    const role=staffRole(session);
+    if(!staffRouteAllowed(role,method,path))return {status:403,code:'forbidden'};
+    if(!role)return null;
+    if(flagOn('STAFF_2FA_REQUIRED')&&!path.startsWith('/api/admin/security/')&&!totp.enrolled(session.user_id))return {status:403,code:'two_factor_setup_required'};
+    const permission=permissionFor(method,path);
+    if(method!=='GET'&&STEP_UP_PERMISSIONS.has(permission)&&permission!=='secrets.manage'&&flagOn('ADMIN_STEP_UP_REQUIRED')&&!stepUpActive(db,session.user_id))return {status:403,code:'step_up_required'};
+    return null;
   }
   function staffRole(session){if(!session||session.learner_id||!STAFF_ROLE_DEFAULT[session.role])return null;const row=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(session.user_id);return row?row.role:(STAFF_ROLE_DEFAULT[session.role]||null)}
   function requireRole(res,session,roles){if(!session){fail(res,401,'sign_in_required');return false}let role=session.learner_id?'LEARNER':session.role;if(!roles.includes(role)){fail(res,403,'forbidden');return false}return true}
   function linked(res,s,learnerId){if(!s){fail(res,401,'sign_in_required');return false}if(s.learner_id===learnerId)return true;if(s.role==='GUARDIAN'&&!s.learner_id&&db.prepare('SELECT id FROM learners WHERE id=? AND guardian_id=?').get(learnerId,s.user_id))return true;fail(res,403,'learner_not_linked');return false}
-  function newSession(res,userId,learnerId=null){const token=randomBytes(32).toString('base64url');db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(hash(token),userId,learnerId,Date.now()+604800000,now());res.setHeader('Set-Cookie',cookie(token,secureCookies))}
+  function newSession(res,userId,learnerId=null,ttlMs=604800000){const token=randomBytes(32).toString('base64url');db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(hash(token),userId,learnerId,Date.now()+ttlMs,now());res.setHeader('Set-Cookie',cookie(token,secureCookies))}
   async function sendVerification(user){const token=randomBytes(32).toString('base64url');db.prepare('DELETE FROM email_verifications WHERE user_id=?').run(user.id);db.prepare('INSERT INTO email_verifications VALUES(?,?,?,?)').run(hash(token),user.id,Date.now()+86400000,now());try{await emailSender({to:user.email,verificationUrl:publicOrigin.replace(/\/$/,'')+'/verify?token='+encodeURIComponent(token)})}catch(e){db.prepare('DELETE FROM email_verifications WHERE token_hash=?').run(hash(token));throw e}}
   function goalProgress(learnerId,goal){const today=new Date(),weekday=(today.getUTCDay()+6)%7,weekStart=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),today.getUTCDate()-weekday)).toISOString();const completed=goal?db.prepare('SELECT count(DISTINCT mission_id) AS n FROM attempts WHERE learner_id=? AND mission_id LIKE ? AND created_at>=?').get(learnerId,goal.focusWorld+'-%',weekStart).n:0;return {weekStart,completed,target:goal?.weeklyMissions||0,remaining:Math.max(0,(goal?.weeklyMissions||0)-completed),met:!!goal&&completed>=goal.weeklyMissions,rule:'DISTINCT_FOCUS_MISSIONS_UTC_WEEK'}}
   function learnerControls(learnerId){const row=db.prepare('SELECT guides_enabled,voice_enabled,live_ai_allowed,updated_at FROM learner_controls WHERE learner_id=?').get(learnerId);return {guidesEnabled:row?!!row.guides_enabled:true,voiceEnabled:row?!!row.voice_enabled:true,liveAiAllowed:row?!!row.live_ai_allowed:false,updatedAt:row?.updated_at||null}}
@@ -282,7 +294,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         const learningMutation=s?.learner_id&&method!=='GET'&&method!=='HEAD'&&/^\/api\/(placement|attempts|learning-sessions|activities|projects|assist|hints|learner\/preferences|learner\/missions)/.test(p);
         if(learningMutation&&!timeLimitStatus(s.learner_id).allowed)return fail(res,403,'learning_time_paused');
         // The staff gate below (narrow roles) sits further down, after routes that came earlier. The routes of the modules delegated from here must not skip it.
-        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id&&!staffRouteAllowed(staffRole(s),method,p))return fail(res,403,'forbidden');
+        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id){const denied=staffGate(s,method,p);if(denied)return fail(res,denied.status,denied.code)}
+        if(await handleAdminSecurityRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,vault,totp,passwordMatches:passwordMatchesAsync,flagOn,staffRole}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
@@ -334,7 +347,14 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(limited('login:'+clientIp(req),10))return fail(res,429,'rate_limited');
           const b=await body(req),u=db.prepare('SELECT * FROM users WHERE email=?').get(String(b.email||'').trim().toLowerCase());
           const matches=await passwordMatchesAsync(String(b.password||''),u?u.password_hash:DUMMY_HASH);if(!u||!matches)return fail(res,401,'invalid_credentials');
-          newSession(res,u.id);return json(res,200,{role:u.role,name:u.display_name,guardianApproved:!!u.guardian_approved_at});
+          // T016: staff who enrolled two-factor must give the code (a wrong or missing code makes no session). Staff sessions are shorter when the flag is on.
+          const staff=u.role==='ADMIN'||u.role==='MODERATOR';
+          if(staff&&totp.enrolled(u.id)){
+            if(limited('login2fa:'+u.id,10))return fail(res,429,'rate_limited');
+            if(typeof b.code!=='string'||!b.code)return fail(res,401,'two_factor_required');
+            if(!(await totp.check(u.id,b.code)))return fail(res,401,'invalid_code');
+          }
+          newSession(res,u.id,null,staff&&flagOn('ADMIN_SHORT_SESSIONS')?7200000:604800000);return json(res,200,{role:u.role,name:u.display_name,guardianApproved:!!u.guardian_approved_at});
         }
         if(method==='POST'&&p==='/api/auth/forgot-password'){
           if(limited('recovery:'+clientIp(req),3))return fail(res,429,'rate_limited');
@@ -621,13 +641,13 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         const remove=p.match(/^\/api\/guardian\/children\/([^/]+)$/);
         if(method==='DELETE'&&remove){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,remove[1]))return;const b=await body(req);if(b.confirm!==remove[1])return fail(res,400,'confirmation_required');abortLiveAI(remove[1]);db.prepare('DELETE FROM learners WHERE id=? AND guardian_id=?').run(remove[1],s.user_id);audit(s.user_id,'LEARNER_DELETED','learner',remove[1]);return json(res,200,{deleted:true})}
-        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id&&!staffRouteAllowed(staffRole(s),method,p))return fail(res,403,'forbidden');
-        if(method==='GET'&&p==='/api/admin/staff'){if(!requireRole(res,s,['ADMIN']))return;if(!['SUPER_ADMIN','ADMIN'].includes(staffRole(s)))return fail(res,403,'forbidden');return json(res,200,{staff:db.prepare("SELECT u.id,u.display_name AS name,u.email,u.role,r.role AS staffRole FROM users u LEFT JOIN staff_roles r ON r.user_id=u.id WHERE u.role IN ('ADMIN','MODERATOR') ORDER BY u.created_at").all().map(x=>({...x,staffRole:x.staffRole||STAFF_ROLE_DEFAULT[x.role]}))})}
+        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id){const denied=staffGate(s,method,p);if(denied)return fail(res,denied.status,denied.code)}
+        if(method==='GET'&&p==='/api/admin/staff'){if(!requireRole(res,s,['ADMIN']))return;if(![...TOP_ROLES,'ADMIN'].includes(staffRole(s)))return fail(res,403,'forbidden');return json(res,200,{staff:db.prepare("SELECT u.id,u.display_name AS name,u.email,u.role,r.role AS staffRole FROM users u LEFT JOIN staff_roles r ON r.user_id=u.id WHERE u.role IN ('ADMIN','MODERATOR') ORDER BY u.created_at").all().map(x=>({...x,staffRole:x.staffRole||STAFF_ROLE_DEFAULT[x.role]}))})}
         const staffRoleWrite=p.match(/^\/api\/admin\/staff\/([^/]+)\/role$/);
         if(method==='PUT'&&staffRoleWrite){
           // Only a SUPER_ADMIN may set a staff role. Targets are staff accounts only (never guardians or
           // children); nobody changes their own role, so the last SUPER_ADMIN cannot lock everyone out.
-          if(!requireRole(res,s,['ADMIN']))return;if(staffRole(s)!=='SUPER_ADMIN')return fail(res,403,'super_admin_required');
+          if(!requireRole(res,s,['ADMIN']))return;if(!TOP_ROLES.includes(staffRole(s)))return fail(res,403,'super_admin_required');
           const target=staffRoleWrite[1],b=(await body(req))||{},role=String(b.role||'');
           if(!Object.hasOwn(STAFF_TO_USER_ROLE,role))return fail(res,400,'invalid_staff_role');
           if(target===s.user_id)return fail(res,409,'cannot_change_own_role');
@@ -637,10 +657,10 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           // longer SUPER_ADMIN. A demotion that would leave no SUPER_ADMIN is refused as well.
           let before;
           db.exec('BEGIN');try{
-          if(staffRole(s)!=='SUPER_ADMIN'){db.exec('ROLLBACK');return fail(res,403,'super_admin_required')}
+          if(!TOP_ROLES.includes(staffRole(s))){db.exec('ROLLBACK');return fail(res,403,'super_admin_required')}
           const t=db.prepare("SELECT role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!t){db.exec('ROLLBACK');return fail(res,404,'staff_not_found')}
           before=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role||STAFF_ROLE_DEFAULT[t.role];
-          if(before==='SUPER_ADMIN'&&role!=='SUPER_ADMIN'&&db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role='SUPER_ADMIN' AND u.role='ADMIN' AND r.user_id<>?").get(target).n<1){db.exec('ROLLBACK');return fail(res,409,'last_super_admin')}
+          if(TOP_ROLES.includes(before)&&!TOP_ROLES.includes(role)&&db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role IN ('SUPER_ADMIN','OWNER') AND u.role='ADMIN' AND r.user_id<>?").get(target).n<1){db.exec('ROLLBACK');return fail(res,409,'last_super_admin')}
           db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
           return json(res,200,{id:target,staffRole:role,role:STAFF_TO_USER_ROLE[role]});
         }

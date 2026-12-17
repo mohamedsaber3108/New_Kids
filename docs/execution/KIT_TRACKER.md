@@ -24,7 +24,7 @@ Blocked tasks are written as `blocked: D-x`.
 
 ## 3-control-base (Admin base: CMS, roles, vault, bindings (moved before the factory))
 - [~] T015 P-22 CMS بالنسخ والمصدر (requires P-34) PARTIAL: versions, workflow, pinning, rollback and import done; schema-aware editor per activity kind, band-specific preview, pillar level and a separate reviewer role are open
-- [ ] T016 P-63 مركز التحكم الإداري (1): الهيكل، والأدوار، والمصادقة الثنائية، والسجل، وخزنة الأسرار (E35) (requires P-22)
+- [~] T016 P-63 مركز التحكم الإداري (1): الهيكل، والأدوار، والمصادقة الثنائية، والسجل، وخزنة الأسرار (E35) (requires P-22) PARTIAL: roles, permission matrix, TOTP, step-up, vault and the 14 section shell with Ctrl+K are done; live cards, recovery codes, new-device alert and KMS key are open
 - [ ] T017 P-67 مركز التحكم (5): غرفة المحركات، والأتمتة، والتنبيهات، والنظرة الحية (E35) (requires P-63)
 
 ## 4-generators-factory (Generators and server content factory)
@@ -107,3 +107,4 @@ The kit checker requires `[x]` for every required task. Under AUTOPILOT a `[~]` 
 - [x] T013 P-33 merged (partial, see OPEN_GAPS.md)
 - [x] T014 P-34 merged (partial, see OPEN_GAPS.md)
 - [x] T015 P-22 merged (partial, see OPEN_GAPS.md)
+- [x] T016 P-63 merged (partial, see OPEN_GAPS.md)

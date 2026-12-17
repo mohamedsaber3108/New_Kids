@@ -1,0 +1,203 @@
+// T016 (P-63): the admin control center. Sidebar of 14 sections, a Ctrl+K command palette (cmdk), the two-factor page and the secrets vault.
+// A stored secret is never shown: the page can write a value, then it shows the last 4 characters only.
+import React, {useEffect, useMemo, useRef, useState} from 'react';
+import {Command} from 'cmdk';
+import {api} from '../api.js';
+import './admin-control.css';
+
+const ERRORS = {
+  step_up_required: ['أكّد هويتك أولًا (كلمة السر والرمز).', 'Confirm your identity first (password and code).'],
+  vault_not_configured: ['الخزنة غير مفعّلة: لم يُضبط مفتاح الخادم.', 'The vault is off: the server key is not set.'],
+  two_factor_not_configured: ['المصادقة الثنائية غير مفعّلة: لم يُضبط مفتاح الخادم.', 'Two-factor is off: the server key is not set.'],
+  invalid_code: ['الرمز غير صحيح.', 'The code is not correct.'],
+  invalid_credentials: ['كلمة السر غير صحيحة.', 'The password is not correct.'],
+  exists: ['توجد قيمة لهذا الاسم. اختر "استبدال".', 'A value exists for this name. Choose "Replace".'],
+  no_active_secret: ['لا توجد قيمة حالية لاستبدالها.', 'There is no current value to replace.'],
+  test_required: ['اختبر القيمة الجديدة أولًا، أو أكّد التفعيل بلا اختبار.', 'Test the new value first, or confirm activation without a test.'],
+  test_failed: ['فشل الاختبار، لا يمكن التفعيل.', 'The test failed, it cannot be activated.'],
+  not_pending: ['هذه القيمة ليست بانتظار التفعيل.', 'This value is not waiting to be activated.'],
+  not_restorable: ['انتهت مهلة الـ 24 ساعة لهذه القيمة.', 'The 24 hour window for this value is over.'],
+  already_enrolled: ['المصادقة الثنائية مفعّلة بالفعل.', 'Two-factor is already on.'],
+  two_factor_required: ['المصادقة الثنائية مطلوبة ولا يمكن إيقافها.', 'Two-factor is required and cannot be switched off.'],
+  invalid_value: ['القيمة قصيرة أو طويلة أو فيها سطر جديد.', 'The value is too short, too long or has a new line.'],
+  invalid_name: ['الاسم: حروف صغيرة وأرقام و - _ . فقط.', 'Name: lower case letters, digits and - _ . only.'],
+  rate_limited: ['محاولات كثيرة، انتظر قليلًا.', 'Too many tries, wait a moment.'],
+  forbidden: ['هذا الإجراء ليس لدورك.', 'This action is not for your role.'],
+};
+const PROVIDERS = ['ai', 'email', 'payments', 'voice', 'storage', 'other'];
+
+export function AdminControl({tr, lang, nav, path}) {
+  const view = path === '/admin/control/secrets' ? 'secrets' : path === '/admin/control/security' ? 'security' : 'home';
+  const [status, setStatus] = useState(null);
+  const [error, setError] = useState('');
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const opener = useRef(null);
+  const inputRef = useRef(null);
+  useEffect(() => { if (paletteOpen) inputRef.current?.focus(); }, [paletteOpen]);
+  const say = code => { const m = ERRORS[code]; return m ? tr(m[0], m[1]) : tr('حدث خطأ غير متوقع', 'Something unexpected happened'); };
+  const refresh = () => api('/admin/security/status').then(setStatus).catch(e => setError(say(e.message)));
+  useEffect(() => { refresh(); }, []);
+  useEffect(() => {
+    const onKey = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); opener.current = document.activeElement; setPaletteOpen(open => !open); } };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+  useEffect(() => {
+    if (!paletteOpen) return undefined;
+    const onEsc = e => { if (e.key === 'Escape') { setPaletteOpen(false); setTimeout(() => opener.current?.focus?.(), 0); } };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [paletteOpen]);
+  const closePalette = () => { setPaletteOpen(false); setTimeout(() => opener.current?.focus?.(), 0); };
+  const sections = status?.sections || [];
+  const go = target => { closePalette(); nav(target); };
+  const label = x => (lang === 'ar' ? x.ar : x.en);
+  const items = useMemo(() => [
+    ...sections.filter(x => x.allowed && x.ready).map(x => ({id: x.id, text: label(x), path: x.path})),
+    {id: 'security', text: tr('الأمان والمصادقة الثنائية', 'Security and two-factor'), path: '/admin/control/security'},
+    {id: 'home', text: tr('مركز التحكم', 'Control center'), path: '/admin/control'},
+  ], [sections, lang]);
+
+  return <div className="app-content admin-control">
+    <h1>{tr('مركز التحكم', 'Control center')}</h1>
+    {error && <div role="alert" className="form-error">{error}</div>}
+    <div className="ctl-layout">
+      <nav className="ctl-nav" aria-label={tr('أقسام اللوحة', 'Control center sections')}>
+        <button type="button" className="btn outline ctl-search" onClick={() => { opener.current = document.activeElement; setPaletteOpen(true); }} aria-keyshortcuts="Control+K">{tr('بحث سريع', 'Quick search')} <kbd>Ctrl K</kbd></button>
+        <ol>
+          {sections.map(x => <li key={x.id}>
+            {x.allowed && x.ready
+              ? <button type="button" className="ctl-section" aria-current={path === x.path ? 'page' : undefined} onClick={() => nav(x.path)}>{label(x)}</button>
+              : <span className="ctl-section is-off" aria-disabled="true">{label(x)} <small>{!x.allowed ? tr('ليس لدورك', 'not for your role') : tr('قريبًا', 'soon') + ' ' + x.soon}</small></span>}
+          </li>)}
+        </ol>
+        <button type="button" className="ctl-section" aria-current={view === 'security' ? 'page' : undefined} onClick={() => nav('/admin/control/security')}>{tr('أمان حسابي', 'My account security')}</button>
+      </nav>
+      <section className="ctl-main">
+        {!status ? <p>{tr('جارٍ التحميل…', 'Loading…')}</p>
+          : view === 'secrets' ? <Secrets tr={tr} lang={lang} say={say} status={status} refresh={refresh}/>
+          : view === 'security' ? <Security tr={tr} say={say} status={status} refresh={refresh}/>
+          : <Home tr={tr} status={status} nav={nav} label={label}/>}
+      </section>
+    </div>
+    {paletteOpen && <div className="ctl-palette-shade" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) closePalette(); }}>
+      <div className="ctl-palette" role="dialog" aria-modal="true" aria-label={tr('بحث سريع', 'Quick search')}>
+        <Command label={tr('بحث سريع', 'Quick search')}>
+          <Command.Input ref={inputRef} placeholder={tr('اكتب اسم قسم…', 'Type a section name…')} aria-label={tr('ابحث', 'Search')}/>
+          <Command.List>
+            <Command.Empty>{tr('لا نتائج', 'No results')}</Command.Empty>
+            {items.map(x => <Command.Item key={x.id} value={x.text} onSelect={() => go(x.path)}>{x.text}</Command.Item>)}
+          </Command.List>
+        </Command>
+      </div>
+    </div>}
+  </div>;
+}
+
+function Home({tr, status, nav, label}) {
+  return <div>
+    <p>{tr('دورك: ', 'Your role: ')}<strong dir="ltr">{status.staffRole}</strong></p>
+    {status.twoFactor.required && !status.twoFactor.enrolled && <p role="alert" className="form-error">{tr('المصادقة الثنائية مطلوبة. فعّلها من "أمان حسابي".', 'Two-factor is required. Turn it on in "My account security".')}</p>}
+    <ul className="ctl-cards">
+      {status.sections.map(x => <li key={x.id} className={x.allowed && x.ready ? 'is-on' : 'is-off'}>
+        <h2>{label(x)}</h2>
+        {x.allowed && x.ready ? <button type="button" className="btn outline" onClick={() => nav(x.path)}>{tr('افتح', 'Open')}</button>
+          : <p className="ctl-note">{!x.allowed ? tr('ليس لدورك.', 'Not for your role.') : tr('قريبًا مع ', 'Coming with ') + x.soon}</p>}
+      </li>)}
+    </ul>
+  </div>;
+}
+
+function StepUp({tr, say, status, refresh}) {
+  const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  if (status.stepUp.active) return <p role="status" className="ctl-note">{tr('هويتك مؤكدة حتى ', 'Identity confirmed until ')}<bdi dir="ltr">{new Date(status.stepUp.until).toLocaleTimeString()}</bdi></p>;
+  const submit = async e => {
+    e.preventDefault(); if (busy) return; setBusy(true); setError('');
+    try { await api('/admin/security/step-up', {method: 'POST', body: {password, ...(status.twoFactor.enrolled ? {code} : {})}}); setPassword(''); setCode(''); await refresh(); } catch (err) { setError(say(err.message)); } finally { setBusy(false); }
+  };
+  return <form className="ctl-form" onSubmit={submit}>
+    <h3>{tr('تأكيد الهوية', 'Confirm your identity')}</h3>
+    <label>{tr('كلمة السر', 'Password')}<input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required/></label>
+    {status.twoFactor.enrolled && <label>{tr('رمز التطبيق', 'App code')}<input dir="ltr" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value)} required/></label>}
+    {error && <p role="alert" className="form-error">{error}</p>}
+    <button className="btn primary" disabled={busy}>{tr('أكّد', 'Confirm')}</button>
+  </form>;
+}
+
+function Security({tr, say, status, refresh}) {
+  const [made, setMade] = useState(null);
+  const [code, setCode] = useState('');
+  const [error, setError] = useState('');
+  const [done, setDone] = useState('');
+  const start = async () => { setError(''); try { setMade(await api('/admin/security/totp/setup', {method: 'POST', body: {}})); } catch (e) { setError(say(e.message)); } };
+  const confirm = async e => { e.preventDefault(); setError(''); try { await api('/admin/security/totp/confirm', {method: 'POST', body: {code}}); setMade(null); setCode(''); setDone(tr('تم تفعيل المصادقة الثنائية.', 'Two-factor is on.')); await refresh(); } catch (err) { setError(say(err.message)); } };
+  return <div className="ctl-stack">
+    <h2>{tr('أمان حسابي', 'My account security')}</h2>
+    {done && <p role="status" className="form-success">{done}</p>}
+    {error && <p role="alert" className="form-error">{error}</p>}
+    <p>{tr('المصادقة الثنائية: ', 'Two-factor: ')}<strong>{status.twoFactor.enrolled ? tr('مفعّلة', 'on') : tr('غير مفعّلة', 'off')}</strong>{status.twoFactor.required ? ' · ' + tr('مطلوبة', 'required') : ''}</p>
+    {!status.twoFactor.available && <p className="ctl-note">{tr('غير متاحة: لم يُضبط مفتاح الخادم.', 'Not available: the server key is not set.')}</p>}
+    {status.twoFactor.available && !status.twoFactor.enrolled && !made && <button type="button" className="btn primary" onClick={start}>{tr('ابدأ التفعيل', 'Start')}</button>}
+    {made && <form className="ctl-form" onSubmit={confirm}>
+      <p>{tr('أضف هذا المفتاح إلى تطبيق المصادقة. يظهر مرة واحدة فقط.', 'Add this key to your authenticator app. It is shown one time only.')}</p>
+      <code dir="ltr" className="ctl-secret">{made.secret}</code>
+      <label>{tr('رابط التطبيق', 'App link')}<input dir="ltr" readOnly value={made.otpauthUri}/></label>
+      <label>{tr('الرمز المكوّن من 6 أرقام', '6 digit code')}<input dir="ltr" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value)} required/></label>
+      <button className="btn primary">{tr('أكّد', 'Confirm')}</button>
+    </form>}
+    <StepUp tr={tr} say={say} status={status} refresh={refresh}/>
+  </div>;
+}
+
+function Secrets({tr, lang, say, status, refresh}) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [form, setForm] = useState({provider: 'ai', name: '', value: '', replace: false});
+  const [busy, setBusy] = useState(false);
+  const load = () => api('/admin/secrets').then(setData).catch(e => setError(say(e.message)));
+  useEffect(() => { load(); }, []);
+  const act = async fn => { if (busy) return; setBusy(true); setError(''); setNotice(''); try { await fn(); await load(); await refresh(); } catch (e) { setError(say(e.message)); } finally { setBusy(false); } };
+  const submit = e => { e.preventDefault(); act(async () => { await api(form.replace ? '/admin/secrets/rotate' : '/admin/secrets', {method: 'POST', body: {provider: form.provider, name: form.name, value: form.value}}); setForm({...form, value: ''}); setNotice(tr('حُفظت القيمة. لن تظهر مرة أخرى.', 'The value is saved. It will not be shown again.')); }); };
+  const post = (id, what, body = {}) => act(async () => { const out = await api('/admin/secrets/' + id + '/' + what, {method: 'POST', body}); if (what === 'test') setNotice(out.ok === true ? tr('نجح الاختبار.', 'The test passed.') : out.ok === false ? tr('فشل الاختبار.', 'The test failed.') : tr('لا يوجد اختبار لهذا المزود.', 'There is no test for this provider.')); });
+  const statusWord = {ACTIVE: tr('نشط', 'Active'), PENDING: tr('بانتظار التفعيل', 'Waiting'), RETIRING: tr('موقوف 24 ساعة', 'Off, kept 24 hours'), DISABLED: tr('معطّل', 'Disabled')};
+  return <div className="ctl-stack">
+    <h2>{tr('المزودون والمفاتيح', 'Providers and keys')}</h2>
+    <p className="ctl-note">{tr('القيم تُكتب ولا تُقرأ. نعرض آخر 4 أحرف فقط.', 'Values are written, never read. Only the last 4 characters are shown.')}</p>
+    {data && !data.vaultAvailable && <p role="alert" className="form-error">{say('vault_not_configured')}</p>}
+    {error && <p role="alert" className="form-error">{error}</p>}
+    {notice && <p role="status" className="form-success">{notice}</p>}
+    <StepUp tr={tr} say={say} status={status} refresh={refresh}/>
+    <div className="ctl-table-wrap">
+      <table className="ctl-table">
+        <caption className="sr-only">{tr('القيم المحفوظة', 'Stored values')}</caption>
+        <thead><tr><th scope="col">{tr('المزود', 'Provider')}</th><th scope="col">{tr('الاسم', 'Name')}</th><th scope="col">{tr('النسخة', 'Version')}</th><th scope="col">{tr('آخر 4', 'Last 4')}</th><th scope="col">{tr('الحالة', 'Status')}</th><th scope="col">{tr('إجراءات', 'Actions')}</th></tr></thead>
+        <tbody>
+          {(data?.secrets || []).map(x => <tr key={x.id}>
+            <td>{x.provider}</td><td dir="ltr">{x.name}</td><td>v{x.version}</td><td dir="ltr">…{x.last4}</td>
+            <td>{statusWord[x.status]}{x.last_test_ok === 1 ? ' ✓' : x.last_test_ok === 0 ? ' ✗' : ''}</td>
+            <td className="ctl-actions">
+              <button type="button" className="btn outline" disabled={busy} onClick={() => post(x.id, 'test')} aria-label={tr('اختبر الاتصال ', 'Test connection ') + x.provider + ' ' + x.name + ' v' + x.version}>{tr('اختبر', 'Test')}</button>
+              {x.status === 'PENDING' && <button type="button" className="btn outline" disabled={busy} onClick={() => post(x.id, 'activate', {untested: x.last_test_ok === null})} aria-label={tr('فعّل ', 'Activate ') + x.name + ' v' + x.version}>{tr('فعّل', 'Activate')}</button>}
+              {x.status === 'RETIRING' && <button type="button" className="btn outline" disabled={busy} onClick={() => post(x.id, 'restore')} aria-label={tr('أعد ', 'Restore ') + x.name + ' v' + x.version}>{tr('أعد', 'Restore')}</button>}
+              {x.status !== 'DISABLED' && <button type="button" className="btn outline" disabled={busy} onClick={() => post(x.id, 'disable')} aria-label={tr('عطّل ', 'Disable ') + x.name + ' v' + x.version}>{tr('عطّل', 'Disable')}</button>}
+            </td>
+          </tr>)}
+          {data && data.secrets.length === 0 && <tr><td colSpan={6}>{tr('لا توجد قيم بعد.', 'No values yet.')}</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <form className="ctl-form" onSubmit={submit}>
+      <h3>{form.replace ? tr('استبدال قيمة', 'Replace a value') : tr('إضافة قيمة', 'Add a value')}</h3>
+      <label>{tr('المزود', 'Provider')}<select value={form.provider} onChange={e => setForm({...form, provider: e.target.value})}>{PROVIDERS.map(p => <option key={p} value={p}>{p}</option>)}</select></label>
+      <label>{tr('الاسم', 'Name')}<input dir="ltr" value={form.name} onChange={e => setForm({...form, name: e.target.value})} placeholder="api_key" required/></label>
+      <label>{tr('القيمة', 'Value')}<input dir="ltr" type="password" autoComplete="off" value={form.value} onChange={e => setForm({...form, value: e.target.value})} required/></label>
+      <label className="ctl-check"><input type="checkbox" checked={form.replace} onChange={e => setForm({...form, replace: e.target.checked})}/>{tr('استبدال قيمة موجودة (تنتظر الاختبار والتفعيل)', 'Replace an existing value (it waits for a test and activation)')}</label>
+      <button className="btn primary" disabled={busy || !status.stepUp.active}>{tr('احفظ', 'Save')}</button>
+      {!status.stepUp.active && <p className="ctl-note">{tr('أكّد هويتك أعلاه أولًا.', 'Confirm your identity above first.')}</p>}
+    </form>
+  </div>;
+}

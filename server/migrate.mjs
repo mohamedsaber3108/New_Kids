@@ -520,6 +520,71 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS content_items');
     },
   },
+  {
+    version: 20,
+    name: 'admin_security',
+    // T016 (P-63): three more staff roles (OWNER, CONTENT_LEAD, FINANCE), staff two-factor and the step-up window.
+    // SQLite cannot change a CHECK, so staff_roles is rebuilt with the wider list and every row is copied.
+    up(db) {
+      db.exec(`CREATE TABLE staff_roles_new(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        role TEXT NOT NULL CHECK(role IN ('OWNER','SUPER_ADMIN','ADMIN','CONTENT_LEAD','CONTENT_EDITOR','SUPPORT','FINANCE','SAFETY_MODERATOR')),
+        granted_by TEXT,
+        granted_at TEXT NOT NULL
+      )`);
+      db.exec('INSERT INTO staff_roles_new(user_id,role,granted_by,granted_at) SELECT user_id,role,granted_by,granted_at FROM staff_roles');
+      db.exec('DROP TABLE staff_roles');
+      db.exec('ALTER TABLE staff_roles_new RENAME TO staff_roles');
+      db.exec(`CREATE TABLE IF NOT EXISTS staff_totp(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        secret_enc TEXT NOT NULL, iv TEXT NOT NULL, tag TEXT NOT NULL,
+        confirmed_at TEXT, last_step INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL
+      )`);
+      db.exec(`CREATE TABLE IF NOT EXISTS staff_stepup(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        until_ms INTEGER NOT NULL
+      )`);
+    },
+    // Down: staff with a new role move to ADMIN (the closest role they could safely hold), the old CHECK returns, and the two-factor
+    // tables are removed. A staff user then signs in with the password only.
+    down(db) {
+      db.exec("UPDATE staff_roles SET role='ADMIN' WHERE role IN ('OWNER','CONTENT_LEAD','FINANCE')");
+      db.exec(`CREATE TABLE staff_roles_old(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        role TEXT NOT NULL CHECK(role IN ('SUPER_ADMIN','ADMIN','CONTENT_EDITOR','SAFETY_MODERATOR','SUPPORT')),
+        granted_by TEXT,
+        granted_at TEXT NOT NULL
+      )`);
+      db.exec('INSERT INTO staff_roles_old(user_id,role,granted_by,granted_at) SELECT user_id,role,granted_by,granted_at FROM staff_roles');
+      db.exec('DROP TABLE staff_roles');
+      db.exec('ALTER TABLE staff_roles_old RENAME TO staff_roles');
+      db.exec('DROP TABLE IF EXISTS staff_stepup');
+      db.exec('DROP TABLE IF EXISTS staff_totp');
+    },
+  },
+  {
+    version: 21,
+    name: 'secrets_vault',
+    // T016 (P-63): the secrets vault. Only ciphertext is stored (AES-256-GCM). The master key is never in the database.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS secrets(
+        id TEXT PRIMARY KEY,
+        provider TEXT NOT NULL CHECK(provider IN ('ai','email','payments','voice','storage','other')),
+        name TEXT NOT NULL,
+        ciphertext TEXT NOT NULL, iv TEXT NOT NULL, tag TEXT NOT NULL,
+        last4 TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('PENDING','ACTIVE','RETIRING','DISABLED')),
+        version INTEGER NOT NULL CHECK(version >= 1),
+        created_by TEXT, created_at TEXT NOT NULL,
+        retire_at TEXT, last_test_at TEXT, last_test_ok INTEGER CHECK(last_test_ok IS NULL OR last_test_ok IN (0,1))
+      )`);
+      db.exec('CREATE INDEX IF NOT EXISTS secrets_lookup ON secrets(provider, name, status)');
+    },
+    // Down: removes the table. Every stored secret is lost; the provider environment variables keep working, so enter the values again after a roll forward.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS secrets');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

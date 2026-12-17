@@ -13,7 +13,7 @@ FINISHED needs this table to have no `open` row.
 | G6 | CMS editor is not schema-aware per activity kind (edits JSON) | T015 | T014 batches 2-4 | open |
 | G7 | CMS preview echoes the band, does not render band-specific content | T015 | T014 batches 2-4 | open |
 | G8 | CMS tree has no `pillar` level | T015 | T016 | open |
-| G9 | No four-eyes review: one ADMIN can run every stage and rollback. Needs the new roles from T016 | T015 | T016 | open |
+| G9 | No four-eyes review: one person can run every CMS stage and rollback. The roles now exist (T016); the rule that a different person reviews and publishes is not built | T015 | T016 | open |
 | G10 | The learner app (`src/main.jsx`) still opens missions from the JS file, so CMS-only missions are not openable by a child. Server readers (search, curriculum, insights, item analysis, companion hint) are done | T015 | T014 batches 2-4, content factory | open (server part closed in the T015 gap PR) |
 | G11 | Drift list shown on the CMS page | T015 | T016 | closed (T015 gap PR) |
 | G12 | CMS page status names and error codes in words | T015 | T016 | closed (T015 gap PR) |
@@ -25,3 +25,8 @@ FINISHED needs this table to have no `open` row.
 | G18 | Reviewer round 2 was not re-reviewed for T015 (security-architect, secrets engineer, code reviewer). Fixes are covered by tests | T015 | none | open (low) |
 | G19 | P-42 helpers with no caller yet: `fadedExampleStage`, `productiveFailureRescue` (comparison view), `interleaveSet`, `freeChoiceSet` (home screen), `inquiryCircleViews`. The mode can also change mid-mission when a flag or the band changes; freezing it needs a stored column (a data decision) | T012 | home screen task, T014 batches 2-4 | open |
 | G20 | Free text steps (write_short, plan_builder, reflect text): a child may write distress or self-harm words. There is no keyword screen and no guardian alert. Needs a design with the owner (what is flagged, who is told, wording for the child) | T014 | T016, safety tasks | open (owner decision, OWNER_NEEDED O10) |
+| G21 | Control center: live cards (numbers that update), the 14 sections that wait for P-64 to P-67, per-section search of users, missions and engines in the palette | T016 | P-64 to P-67 | open |
+| G22 | Staff two-factor: no recovery codes (an owner resets another person; a lost owner code needs the database owner), no alert for a sign-in from a new device, no screen for moderators (they enrol by the API only), no QR code (the key and the link are shown as text) | T016 | T017 alerts | open |
+| G23 | Vault: the master key comes from the environment (`VAULT_MASTER_KEY`); AWS Secrets Manager or KMS (D19) is not wired. Provider test-connection functions exist only as an injection point (`vaultTesters`), none is written for ai, email, payments, voice or storage yet | T016 | provider tasks | open |
+| G24 | Providers read the vault for the secret only; their non-secret settings (provider name, sender address, base URL) still come from the environment, and a provider with no environment settings is not started from the vault alone | T016 | provider tasks | open |
+| G25 | Step-up for deletes: no admin delete route exists yet; the rule is in the matrix for the routes that arrive with P-64 | T016 | P-64 | open |
