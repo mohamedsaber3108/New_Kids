@@ -1,11 +1,36 @@
 // T014 (P-34): schema_version >= 2 mission runtime routes. Keys never leave this module's callers.
 import {getMission, isV2, missionPublic, scoreStep, resumeStep, hintFor} from '../engines/activities/runtime.mjs';
+import {chooseMode, stepOrder} from '../engines/pedagogy.mjs';
+import {readPedagogyFlags} from '../engines/pedagogy-store.mjs';
+import {readRecord} from '../engines/mastery-store.mjs';
+import {stateOf} from '../engines/mastery-skill.mjs';
+import {BAND_LETTER} from '../engines/review.mjs';
+import {getPresentation} from './band.mjs';
 
 const FEEDBACK = {
   correct: {ar: 'أحسنت، إجابتك صحيحة.', en: 'Well done, that is correct.'},
   near_miss: {ar: 'قريب. جرّب مرة أخرى.', en: 'Close. Try once more.'},
   incorrect: {ar: 'لننظر في طريقة أخرى.', en: 'Let’s look at another way.'},
 };
+
+/**
+ * T012 gap: the runtime asks the pedagogy engine for the mode of this child and mission, and plays the steps in that order.
+ * The mode comes from the child's state in the mission's first skill and the child's band; the owner's mode flags apply
+ * (all OFF by default, so the result is `practice` and the grammar order until the owner turns a mode on).
+ * Nothing is stored. `conceptual` and `priorKnowledge` are read from the
+ * authored mission when it sets them; absent means false.
+ */
+export function pedagogyFor(db, learnerId, mission) {
+  const skillId = Array.isArray(mission.skill_ids) ? mission.skill_ids[0] : null;
+  let state = skillId ? stateOf(readRecord(db, learnerId, skillId)) : 'NOT_STARTED';
+  // The mode must not flip while the child plays. If no evidence for this skill comes from anything but this mission,
+  // the skill was new when the mission began, whatever this mission has done to the state since.
+  if (state !== 'NOT_STARTED' && !db.prepare("SELECT 1 FROM learning_events WHERE learner_id=? AND skill_ids LIKE ? AND NOT (object_type='mission' AND object_id=?) LIMIT 1").get(learnerId, '%"' + skillId + '"%', mission.id)) state = 'NOT_STARTED';
+  const band = BAND_LETTER[getPresentation(db, learnerId)?.band] || 'A';
+  const meta = {conceptual: mission.conceptual === true, priorKnowledge: mission.prior_knowledge === true};
+  const mode = chooseMode(state, band, meta, readPedagogyFlags(db));
+  return {mode, order: stepOrder(mode, (mission.steps || []).map((x, i) => ({n: x.n || i + 1, step: x.step})))};
+}
 
 function progressRows(db, learnerId, missionId) {
   return db.prepare('SELECT step,correct,hints_used,attempts FROM mission_step_progress WHERE learner_id=? AND mission_id=? ORDER BY step').all(learnerId, missionId);
@@ -50,7 +75,7 @@ export async function handleMissionV2Routes(h) {
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
     let pub;
     try { pub = missionPublic(mission); } catch { return fail(res, 422, 'mission_not_supported'), true; }
-    return json(res, 200, {mission: pub}), true;
+    return json(res, 200, {mission: pub, pedagogy: pedagogyFor(db, s.learner_id, mission)}), true;
   }
 
   if (method === 'GET' && action === 'progress') {
@@ -58,7 +83,7 @@ export async function handleMissionV2Routes(h) {
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
     const rows = progressRows(db, s.learner_id, missionId);
-    return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: resumeStep(mission, rows)}), true;
+    return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: resumeStep(mission, rows, pedagogyFor(db, s.learner_id, mission).order)}), true;
   }
 
   if (method === 'POST' && action === 'answer') {
@@ -95,7 +120,8 @@ export async function handleMissionV2Routes(h) {
       }
     }
     const rows = progressRows(db, s.learner_id, missionId);
-    const resume = resumeStep(mission, rows);
+    // Same rule as GET progress (state after this answer's events), so a reload never disagrees with the answer's next step.
+    const resume = resumeStep(mission, rows, pedagogyFor(db, s.learner_id, mission).order);
     if (resume === null && !wasComplete && skills.length) {
       const totalHints = rows.reduce((sum, r) => sum + (r.hints_used || 0), 0);
       emit(s.learner_id, {verb: 'completed', objectType: 'mission', objectId: missionId, success: 1, hintsUsed: totalHints, independent: totalHints === 0, skillIds: skills, source: 'mission_v2', dedupeKey: 'mission-v2:' + missionId + ':complete:' + s.learner_id});

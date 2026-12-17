@@ -112,12 +112,12 @@ export function scoreStep(mission, n, response, hintsUsed = 0) {
 }
 
 /** Resume: the first step without a correct answer; null when every step is done. */
-export function resumeStep(mission, progressRows) {
+export function resumeStep(mission, progressRows, order = null) {
   const done = new Set((progressRows || []).filter(r => r.correct).map(r => Number(r.step)));
-  for (const [i, step] of (mission.steps || []).entries()) {
-    const n = step.n || i + 1;
-    if (!done.has(n)) return n;
-  }
+  const numbers = (mission.steps || []).map((step, i) => step.n || i + 1);
+  // order (from the pedagogy engine) must be a permutation of the step numbers; anything else is ignored.
+  const valid = Array.isArray(order) && order.length === numbers.length && numbers.every(n => order.includes(n));
+  for (const n of valid ? order : numbers) if (!done.has(n)) return n;
   return null;
 }
 

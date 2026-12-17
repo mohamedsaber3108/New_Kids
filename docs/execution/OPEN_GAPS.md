@@ -6,8 +6,8 @@ FINISHED needs this table to have no `open` row.
 | # | Gap | Task | Needed by | Status |
 |---|---|---|---|---|
 | G1 | UI-02: kit colours and fonts. Default D-UI-1: keep the live look, moved into the kit tokens | T005 | UI-24 clean-up, T074 | open |
-| G2 | Mission runtime does not call the pedagogy mode engine (P-34 now exists) | T012 | T014 batches 2-4 | open |
-| G3 | Level path to project link (needs the mission runtime) | T013 | T014 batches 2-4 | open |
+| G2 | Mission runtime asks the pedagogy engine for the mode and plays the steps in that order | T012 | T014 batches 2-4 | closed (T012 gap PR) |
+| G3 | Level project counts as passed: no definition of "passed" and no level projects exist yet (specs are `projects.jsonl`; the factory builds them). Default: a level completes only by 2 of 3 skills MASTERED | T013 | content factory phase | blocked (needs level projects and a pass rule) |
 | G4 | Activity types: batch 1 of 4 done (9 of 66). Batches 2, 3 and 4 not started | T014 | all content tasks, coverage gate P-69 | open |
 | G5 | Kit sample missions use `review.status: "approved"`, which the kit mission schema enum rejects (recorded, kit not edited) | T014 | T014 batch 2 | open |
 | G6 | CMS editor is not schema-aware per activity kind (edits JSON) | T015 | T014 batches 2-4 | open |
