@@ -83,6 +83,16 @@ async function sweep(role,cookie,starts){
 try{
  await browser.viewport(1280);
  await cdp('Page.navigate',{url:base+'/'});await waitFor("document.readyState==='complete'");await evaluate("localStorage.setItem('usamkids-lang','en')");
+ // Proof mode: NAV_REPEAT=20 runs only the "My space" scenario 20 times in a row (no blind retries: every pass must succeed).
+ if(process.env.NAV_REPEAT){
+  const n=Number(process.env.NAV_REPEAT);await browser.setCookie(base,await login(PARENT));let good=0;
+  for(let i=0;i<n;i++){
+   await open('/');await waitFor("[...document.querySelectorAll('button, a[href]')].some(x=>x.textContent.trim()==='My space')",20000);await clickText('My space');
+   await waitFor("location.pathname==='/guardian'",20000);await settle();const st=await state();
+   if(st.path==='/guardian'&&!st.login)good++;else console.log('  FAIL run '+(i+1)+': '+JSON.stringify(st));
+  }
+  console.log(`MYSPACE REPEAT: ${good}/${n} passed`);await browser.close();await new Promise(r=>app.server.close(r));app.db.close();process.exit(good===n?0:1);
+ }
  const before=results.filter(x=>!x).length;
  const anon=await sweep('visitor',null,['/','/worlds','/parents']);
  await sweep('guardian',guardian,['/guardian','/guardian/goals','/']);
@@ -101,7 +111,11 @@ try{
  await submitLogin(PARENT);s=await state();
  ok('after sign-in the guardian lands on the page they asked for',s.path==='/guardian/goals'&&!s.login,JSON.stringify(s));
  // Session persists across public <-> private navigation and full reloads.
- await open('/');await clickText('My space');await settle();s=await state();
+ // Wait for the state we expect (the header link exists once the session is known, then the route changes), never a fixed time.
+ await open('/');
+ const linkReady="[...document.querySelectorAll('button, a[href]')].some(x=>x.textContent.trim()==='My space')";
+ await waitFor(linkReady,20000);await clickText('My space');
+ await waitFor("location.pathname==='/guardian'",20000);await settle();s=await state();
  ok('public page shows "My space" and it returns to the dashboard without signing in',s.path==='/guardian'&&!s.login,JSON.stringify(s));
  await open('/guardian/settings');s=await state();
  ok('full page reload keeps the session',s.path==='/guardian/settings'&&!s.login,JSON.stringify(s));

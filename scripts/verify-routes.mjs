@@ -93,6 +93,11 @@ browser.on('Network.requestWillBeSent',p=>{try{if(new URL(p.request.url).pathnam
 browser.on('Network.loadingFinished',p=>inflight.delete(p.requestId));browser.on('Network.loadingFailed',p=>inflight.delete(p.requestId));
 async function settle(){let quiet=0;for(let i=0;i<50&&quiet<3;i++){await sleep(120);quiet=inflight.size===0?quiet+1:0}}
 
+// ROUTE_SHARD=i/n (i from 1) visits every n-th route of the flat list, so CI can run the shards in parallel.
+// The detector controls run in every shard. Shards together cover each route exactly once.
+const [shardIndex,shardCount]=(process.env.ROUTE_SHARD||'1/1').split('/').map(Number);
+if(!(shardCount>=1&&shardIndex>=1&&shardIndex<=shardCount))throw new Error('ROUTE_SHARD must look like 2/4');
+let flat=0;
 let visited=0;
 try{
  await browser.viewport(1280);
@@ -102,6 +107,7 @@ try{
    await browser.cdp('Page.navigate',{url:base+'/'});await browser.waitFor("document.readyState==='complete'");
    await browser.evaluate(`localStorage.setItem('usamkids-lang','${lang}')`);
    for(const path of list){
+    if(role!=='controls'&&(flat++%shardCount)!==shardIndex-1)continue;
     current={role,lang,path,issues:[]};
     await browser.cdp('Page.navigate',{url:base+path});await browser.waitFor("document.readyState==='complete'");
     await browser.waitFor("document.querySelector('#root')?.children.length>0",8000);await sleep(150);await settle();
@@ -125,5 +131,5 @@ const controlsOk=controlFindings.length>0&&flagged('/app/missions/does-not-exist
 console.log(controlsOk?'  PASS detector controls flagged (2 not-found pages + 1 API 404)':'  FAIL detector controls were not flagged: '+JSON.stringify(controlFindings));
 for(const e of expectationFailures)console.log('  FAIL expectation: '+e);
 for(const f of findings)console.log(`  ISSUE [${f.lang} ${f.role}] ${f.path}\n      - ${f.issues.join('\n      - ')}`);
-console.log(`\nROUTES RESULT: ${visited} route visits, ${visited-findings.length} clean, ${findings.length} with issues, ${expectationFailures.length} expectation failures`);
+console.log(`\nROUTES RESULT${shardCount>1?' (shard '+shardIndex+'/'+shardCount+')':''}: ${visited} route visits, ${visited-findings.length} clean, ${findings.length} with issues, ${expectationFailures.length} expectation failures`);
 process.exit(findings.length||expectationFailures.length||!controlsOk?1:0);
