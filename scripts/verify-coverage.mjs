@@ -4,8 +4,9 @@
 //  3. Computes the design coverage: what the registered definitions would cover if every one were enabled and tested. The real gate adds the
 //     database state (enabled and a passing run); an admin sees it in the control center.
 //  4. Writes docs/execution/evidence/coverage-gate-latest.json (no time in it, so a rerun changes nothing when nothing changed).
+//     With `--check` (what `npm run verify` uses) it writes nothing and fails when the committed file differs: run `npm run verify:coverage` and commit it.
 //  5. `--require-green math:1,code:7` exits 1 if any named level is not green by design. A content batch job uses it before it starts.
-import {writeFileSync} from 'node:fs';
+import {writeFileSync, readFileSync, existsSync} from 'node:fs';
 import {GENERATOR_DEFINITIONS} from '../server/engines/generators/definitions.mjs';
 import {CATALOG_TYPES} from '../server/engines/generators/catalog-types.mjs';
 import {MANDATORY, unsatisfiable} from '../server/engines/generators/mandatory-types.mjs';
@@ -17,6 +18,7 @@ for (const [domain, reqs] of Object.entries(MANDATORY)) for (const r of reqs) fo
 
 const matrix = coverageMatrix([...GENERATOR_DEFINITIONS]);
 const report = {
+  note: 'DESIGN coverage: what the registered definitions would cover if every one were enabled and tested. The live gate also needs the database state (an admin switch and a passing 10,000 seed run); see the control center.',
   generators: GENERATOR_DEFINITIONS.length,
   levels: matrix.totals.levels,
   greenByDesign: matrix.totals.green,
@@ -24,13 +26,15 @@ const report = {
   cells: matrix.cells,
   redLevels: matrix.levels.filter(l => !l.green).map(l => ({domain: l.domain, level: l.level, band: l.band, missingSkills: l.missingSkills.length, missingTypes: l.missingTypes.map(t => t.any.join('|') + (t.need > 1 ? ' x' + t.need : ''))})),
 };
-writeFileSync(new URL('../docs/execution/evidence/coverage-gate-latest.json', import.meta.url), JSON.stringify(report, null, 1) + '\n');
+const reportFile = new URL('../docs/execution/evidence/coverage-gate-latest.json', import.meta.url), reportText = JSON.stringify(report, null, 1) + '\n';
+if (process.argv.includes('--check')) { if (!existsSync(reportFile) || readFileSync(reportFile, 'utf8') !== reportText) problems.push('docs/execution/evidence/coverage-gate-latest.json is out of date: run npm run verify:coverage and commit it'); }
+else writeFileSync(reportFile, reportText);
 
 const flag = process.argv.indexOf('--require-green');
 if (flag > -1) {
   for (const item of String(process.argv[flag + 1] || '').split(',').filter(Boolean)) {
     const [domain, level] = item.split(':');
-    try { if (!levelGate({domain, level: Number(level), eligible: [...GENERATOR_DEFINITIONS]}).green) problems.push('level ' + item + ' is not green'); } catch { problems.push('level ' + item + ' is not a level'); }
+    try { if (!levelGate({domain, level: Number(level), eligible: [...GENERATOR_DEFINITIONS]}).green) problems.push('level ' + item + ' is not green BY DESIGN (the registered definitions do not cover it)'); } catch { problems.push('level ' + item + ' is not a level'); }
   }
 }
 

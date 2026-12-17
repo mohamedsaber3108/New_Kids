@@ -55,7 +55,7 @@ test('a good definition is accepted and returned frozen; each bad field is refus
     [{bands: ['B', 'C']}, /bands/], [{bands: ['E']}, /bands/], [{bands: []}, /bands/], [{skills: []}, /skills/], [{skills: ['nope.L01.s1']}, /unknown skill/], [{skills: ['code.L01.s1']}, /outside the listed domains/],
     [{skills: ['math.L07.s1']}, /outside the listed bands/], [{kind: 'LLM'}, /kind/], [{version: 0}, /version/], [{version: 1.5}, /version/], [{capacity: 0}, /capacity/],
     [{kind: 'TEMPLATE_FAMILY', capacity: 2}, /template family/], [{constitution_checks: []}, /constitution_checks/], [{constitution_checks: ['ZZ99']}, /constitution_checks/],
-    [{owner: 'someone'}, /owner/], [{owner: 'P-7'}, /owner/], [{id: 'gpt-math-gen'}, /model name/], [{owner: 'P-37', id: 'claude.math.a'}, /model name/],
+    [{owner: 'someone'}, /owner/], [{skills: ['math.L01.s1', 'math.L01.s1']}, /skills/], [{constitution_checks: ['U01', 'claude-check']}, /constitution_checks|model name/], [{owner: 'P-7'}, /owner/], [{id: 'gpt-math-gen'}, /model name/], [{owner: 'P-37', id: 'claude.math.a'}, /model name/],
   ];
   for (const [extra, pattern] of cases) assert.throws(() => validateDefinition(good(extra)), pattern, JSON.stringify(extra));
   for (const notRow of [null, undefined, 'x', 5, []]) assert.throws(() => validateDefinition(notRow), /invalid_generator/);
@@ -96,8 +96,10 @@ test('state: a generator starts OFF and untested, counts only after a passing ru
     for (const reason of [undefined, '', 'no', 'x'.repeat(301), 5]) assert.throws(() => registry.setEnabled('math.base_ten.a', true, {actor: 'u1', reason}), /reason_required/);
     assert.equal(registry.setEnabled('math.base_ten.a', true, {actor: 'u1', reason: 'ready to go live'}).enabled, true);
     assert.equal(registry.eligible().length, 1);
-    assert.deepEqual(log.map(x => x[1]), ['GENERATOR_TESTED:pass:v1', 'GENERATOR_TESTED:fail:v1', 'GENERATOR_TESTED:pass:v1', 'GENERATOR_ENABLED'], 'every run and every switch is audited');
-    assert.ok(log.some(x => x[1] === 'GENERATOR_ENABLED' && x[0] === 'u1' && x[3] === 'math.base_ten.a'));
+    assert.deepEqual(log.map(x => x[1]), ['GENERATOR_TESTED:pass:v1', 'GENERATOR_TESTED:fail:v1', 'GENERATOR_TESTED:pass:v1', 'GENERATOR_ENABLED:v1'], 'every run and every switch is audited');
+    assert.ok(log.some(x => x[1] === 'GENERATOR_ENABLED:v1' && x[0] === 'u1' && x[3] === 'math.base_ten.a'));
+    assert.equal(registry.setEnabled('math.base_ten.a', true, {actor: 'u1', reason: 'the same switch again'}).changed, false, 'repeating a switch changes nothing');
+    assert.equal(log.filter(x => x[1].startsWith('GENERATOR_ENABLED')).length, 1, 'and writes no second audit row');
     assert.equal(registry.setEnabled('math.base_ten.a', false, {actor: 'u1', reason: 'taking it off for a fix'}).enabled, false);
     assert.deepEqual(registry.eligible(), []);
   } finally { db.close(); }
@@ -129,9 +131,9 @@ test('state: a failed or short or old run switches the generator off at once, an
 
 test('testsPassing and isEligible are exact: enabled, passed, current version, enough seeds', () => {
   const def = validateDefinition(good({version: 3}));
-  const state = (over = {}) => ({enabled: 1, tests_passed: 1, tested_version: 3, tested_seeds: REQUIRED_SEEDS, ...over});
+  const state = (over = {}) => ({enabled: 1, enabled_version: 3, tests_passed: 1, tested_version: 3, tested_seeds: REQUIRED_SEEDS, ...over});
   assert.equal(isEligible(def, state()), true);
-  for (const over of [{enabled: 0}, {tests_passed: 0}, {tested_version: 2}, {tested_version: 4}, {tested_seeds: REQUIRED_SEEDS - 1}]) assert.equal(isEligible(def, state(over)), false, JSON.stringify(over));
+  for (const over of [{enabled: 0}, {enabled_version: 2}, {enabled_version: null}, {tests_passed: 0}, {tested_version: 2}, {tested_version: 4}, {tested_seeds: REQUIRED_SEEDS - 1}]) assert.equal(isEligible(def, state(over)), false, JSON.stringify(over));
   assert.equal(isEligible(def, null), false); assert.equal(testsPassing(def, undefined), false);
 });
 
@@ -143,5 +145,51 @@ test('migration 24 adds generator_state and its down step removes it', () => {
     assert.equal(migrations.at(-1).version >= 24, true);
     rollbackMigration(db, 24);
     assert.equal(db.prepare("SELECT 1 FROM sqlite_master WHERE name='generator_state'").get(), undefined);
+  } finally { db.close(); }
+});
+
+test('the registry checks any list it is given, not only the shipped one', () => {
+  const db = openDatabase(':memory:');
+  try {
+    for (const rows of [[good({kind: 'LLM'})], [good(), good()], [good({id: 'gpt.math.a'})], [{id: 'math.base_ten.a'}]]) assert.throws(() => createGeneratorRegistry({db, definitions: rows, audit: () => {}}), /invalid_generator/);
+    assert.equal(createGeneratorRegistry({db, definitions: [good()], audit: () => {}}).list().length, 1);
+  } finally { db.close(); }
+});
+
+test('no model name in the generator code, definitions or scripts', () => {
+  const files = ['catalog-types.mjs', 'mandatory-types.mjs', 'generator-registry.mjs', 'definitions.mjs', 'coverage-gate.mjs'].map(f => '../server/engines/generators/' + f).concat(['../server/routes/admin-generators.mjs', '../scripts/verify-coverage.mjs']);
+  for (const f of files) {
+    const text = readFileSync(new URL(f, import.meta.url), 'utf8').split('\n').filter(line => !/MODEL_NAME|the code never names a model|model name/i.test(line)).join('\n');
+    assert.doesNotMatch(text, /\b(gpt-?\d|claude|llama|gemini|qwen|mistral|deepseek|sonnet|haiku|anthropic|openai)\b/i, f);
+    assert.doesNotMatch(text, /Math\.random/, f + ' uses the seeded generator, never Math.random');
+  }
+});
+
+test('a new version needs a new switch: an old switch does not carry over, even after a passing run of the new version', () => {
+  const {db, registry} = setup([good({version: 1})]);
+  try {
+    registry.recordPropertyRun('math.base_ten.a', {version: 1, seeds: REQUIRED_SEEDS, passed: true});
+    registry.setEnabled('math.base_ten.a', true, {actor: 'u1', reason: 'version 1 goes live'});
+    assert.equal(registry.eligible().length, 1);
+    // the definition moves to version 2 (a new registry over the same database, as after a deploy)
+    const v2 = createGeneratorRegistry({db, definitions: loadDefinitions([good({version: 2})]), audit: () => {}});
+    assert.equal(v2.eligible().length, 0, 'the old pass and the old switch are for version 1');
+    v2.recordPropertyRun('math.base_ten.a', {version: 2, seeds: REQUIRED_SEEDS, passed: true});
+    assert.equal(v2.get('math.base_ten.a').tests.status, 'passing');
+    assert.equal(v2.eligible().length, 0, 'a passing run alone does not switch version 2 on: a person must');
+    v2.setEnabled('math.base_ten.a', true, {actor: 'u1', reason: 'version 2 goes live'});
+    assert.equal(v2.eligible().length, 1);
+  } finally { db.close(); }
+});
+
+test('the test status words follow one order: failing beats stale beats too few seeds', () => {
+  const {db, registry} = setup([good({version: 2})]);
+  try {
+    registry.recordPropertyRun('math.base_ten.a', {version: 1, seeds: REQUIRED_SEEDS, passed: false});
+    assert.equal(registry.get('math.base_ten.a').tests.status, 'failing', 'a failed run is failing even for an old version');
+    registry.recordPropertyRun('math.base_ten.a', {version: 1, seeds: 50, passed: true});
+    assert.equal(registry.get('math.base_ten.a').tests.status, 'stale');
+    registry.recordPropertyRun('math.base_ten.a', {version: 2, seeds: 50, passed: true});
+    assert.equal(registry.get('math.base_ten.a').tests.status, 'too_few_seeds');
   } finally { db.close(); }
 });

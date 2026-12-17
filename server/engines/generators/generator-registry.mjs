@@ -42,7 +42,7 @@ export function validateDefinition(d) {
   if (d.kind === 'TEMPLATE_FAMILY' && d.capacity < MIN_FAMILY_CAPACITY) bad('a template family needs capacity >= ' + MIN_FAMILY_CAPACITY);
   if (!Array.isArray(d.constitution_checks) || !d.constitution_checks.length || !d.constitution_checks.every(c => CHECKS.has(c))) bad('constitution_checks (every id must exist in the constitution, and the list is not empty)');
   if (typeof d.owner !== 'string' || !OWNER.test(d.owner)) bad('owner (a prompt id such as P-37)');
-  for (const field of ['id', 'owner', 'activity_type']) if (MODEL_NAME.test(d[field])) bad('a model name in ' + field);
+  for (const [field, value] of Object.entries(d)) for (const text of [].concat(value).filter(v => typeof v === 'string')) if (MODEL_NAME.test(text)) bad('a model name in ' + field);
   return Object.freeze({id: d.id, activity_type: d.activity_type, domains: [...d.domains], bands: [...d.bands], skills: [...d.skills], kind: d.kind, version: d.version, capacity: d.capacity, constitution_checks: [...d.constitution_checks], owner: d.owner});
 }
 
@@ -59,17 +59,19 @@ export function loadDefinitions(list) {
 
 /** True when the last property run is for the current version, passed, and used enough seeds. */
 export const testsPassing = (def, state) => !!state && state.tests_passed === 1 && state.tested_version === def.version && state.tested_seeds >= REQUIRED_SEEDS;
-/** True when the generator counts for the coverage gate. */
-export const isEligible = (def, state) => !!state && state.enabled === 1 && testsPassing(def, state);
+/** True when the generator counts for the coverage gate: switched on FOR THIS VERSION by a person, and tested for it. A version change needs a new switch. */
+export const isEligible = (def, state) => !!state && state.enabled === 1 && state.enabled_version === def.version && testsPassing(def, state);
 
 export function createGeneratorRegistry({db, definitions, audit, now = () => new Date().toISOString()}) {
-  const defs = new Map(definitions.map(d => [d.id, d]));
+  // Whatever list is passed (a test, a future caller) goes through the same checks as the shipped one.
+  const defs = new Map(loadDefinitions(definitions).map(d => [d.id, d]));
+  const inTransaction = fn => { if (db.isTransaction) return fn(); db.exec('BEGIN IMMEDIATE'); try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { if (db.isTransaction) db.exec('ROLLBACK'); throw e; } };
   const state = id => db.prepare('SELECT * FROM generator_state WHERE generator_id=?').get(id) || null;
   const need = id => { const d = typeof id === 'string' ? defs.get(id) : null; if (!d) throw problem('not_found'); return d; };
   const cleanReason = r => { const t = typeof r === 'string' ? r.trim() : ''; if (t.length < 5 || t.length > 300) throw problem('reason_required'); return t; };
   const view = d => {
     const s = state(d.id);
-    return {...d, enabled: !!s && s.enabled === 1, tests: {status: !s || !s.tested_at ? 'not_run' : testsPassing(d, s) ? 'passing' : s.tested_version !== d.version ? 'stale' : s.tests_passed === 1 ? 'too_few_seeds' : 'failing', seeds: s?.tested_seeds ?? 0, version: s?.tested_version ?? null, at: s?.tested_at ?? null}, eligible: isEligible(d, s)};
+    return {...d, enabled: !!s && s.enabled === 1, tests: {status: !s || !s.tested_at ? 'not_run' : s.tests_passed !== 1 ? 'failing' : s.tested_version !== d.version ? 'stale' : s.tested_seeds < REQUIRED_SEEDS ? 'too_few_seeds' : 'passing', seeds: s?.tested_seeds ?? 0, version: s?.tested_version ?? null, at: s?.tested_at ?? null}, eligible: isEligible(d, s)};
   };
   const api = {
     definitions: () => [...defs.values()],
@@ -82,10 +84,12 @@ export function createGeneratorRegistry({db, definitions, audit, now = () => new
     recordPropertyRun(id, {version, seeds, passed}, actor = 'system') {
       const d = need(id);
       if (!Number.isInteger(version) || version < 1 || !Number.isInteger(seeds) || seeds < 0 || typeof passed !== 'boolean') throw problem('invalid_run');
-      db.prepare('INSERT INTO generator_state(generator_id,enabled,tested_version,tested_seeds,tests_passed,tested_at,updated_by,updated_at) VALUES(?,0,?,?,?,?,?,?) ON CONFLICT(generator_id) DO UPDATE SET tested_version=excluded.tested_version,tested_seeds=excluded.tested_seeds,tests_passed=excluded.tests_passed,tested_at=excluded.tested_at,updated_by=excluded.updated_by,updated_at=excluded.updated_at')
-        .run(d.id, version, seeds, passed ? 1 : 0, now(), actor, now());
-      // A new result that does not pass for the current version switches the generator off: it must not keep serving the gate on an old pass.
-      if (!(passed && version === d.version && seeds >= REQUIRED_SEEDS)) db.prepare('UPDATE generator_state SET enabled=0 WHERE generator_id=?').run(d.id);
+      inTransaction(() => {
+        db.prepare('INSERT INTO generator_state(generator_id,enabled,tested_version,tested_seeds,tests_passed,tested_at,updated_by,updated_at) VALUES(?,0,?,?,?,?,?,?) ON CONFLICT(generator_id) DO UPDATE SET tested_version=excluded.tested_version,tested_seeds=excluded.tested_seeds,tests_passed=excluded.tests_passed,tested_at=excluded.tested_at,updated_by=excluded.updated_by,updated_at=excluded.updated_at')
+          .run(d.id, version, seeds, passed ? 1 : 0, now(), actor, now());
+        // A new result that does not pass for the current version switches the generator off: it must not keep serving the gate on an old pass.
+        if (!(passed && version === d.version && seeds >= REQUIRED_SEEDS)) db.prepare('UPDATE generator_state SET enabled=0 WHERE generator_id=?').run(d.id);
+      });
       audit?.(actor, 'GENERATOR_TESTED:' + (passed ? 'pass' : 'fail') + ':v' + version, 'generator', d.id);
       return api.get(d.id);
     },
@@ -93,10 +97,15 @@ export function createGeneratorRegistry({db, definitions, audit, now = () => new
     setEnabled(id, enabled, {actor, reason}) {
       const d = need(id), why = cleanReason(reason);
       if (typeof enabled !== 'boolean') throw problem('invalid_run');
-      if (enabled && !testsPassing(d, state(id))) throw problem('tests_required');
-      db.prepare('INSERT INTO generator_state(generator_id,enabled,updated_by,updated_at) VALUES(?,?,?,?) ON CONFLICT(generator_id) DO UPDATE SET enabled=excluded.enabled,updated_by=excluded.updated_by,updated_at=excluded.updated_at').run(d.id, enabled ? 1 : 0, actor, now());
-      audit?.(actor, enabled ? 'GENERATOR_ENABLED' : 'GENERATOR_DISABLED', 'generator', d.id);
-      return {...api.get(d.id), reason: why};
+      // The check and the write are one step, so a run that lands in between cannot slip past it. Repeating the same switch writes and audits nothing.
+      return inTransaction(() => {
+        if (enabled && !testsPassing(d, state(id))) throw problem('tests_required');
+        const before = state(id);
+        if ((before?.enabled === 1 && before.enabled_version === d.version) === enabled) return {...api.get(d.id), reason: why, changed: false};
+        db.prepare('INSERT INTO generator_state(generator_id,enabled,enabled_version,updated_by,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(generator_id) DO UPDATE SET enabled=excluded.enabled,enabled_version=excluded.enabled_version,updated_by=excluded.updated_by,updated_at=excluded.updated_at').run(d.id, enabled ? 1 : 0, enabled ? d.version : null, actor, now());
+        audit?.(actor, enabled ? 'GENERATOR_ENABLED:v' + d.version : 'GENERATOR_DISABLED', 'generator', d.id);
+        return {...api.get(d.id), reason: why, changed: true};
+      });
     },
   };
   return api;

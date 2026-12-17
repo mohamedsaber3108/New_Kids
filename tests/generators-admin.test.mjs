@@ -45,7 +45,7 @@ test('the registry and the gate follow the switch: test run, enable with a reaso
     assert.equal((await t.call('/api/admin/generators/gate/math/1', {cookie: admin})).data.allowed, false);
     assert.equal((await t.call('/api/admin/generators/nope.nope.nope/enable', {method: 'POST', cookie: admin, body: {reason: 'a generator that is missing'}})).status, 404);
     const actions = t.app.db.prepare("SELECT action FROM audit WHERE target_type='generator' ORDER BY rowid").all().map(r => r.action);
-    assert.deepEqual(actions, ['GENERATOR_TESTED:pass:v1', 'GENERATOR_ENABLED', 'GENERATOR_DISABLED']);
+    assert.deepEqual(actions, ['GENERATOR_TESTED:pass:v1', 'GENERATOR_ENABLED:v1', 'GENERATOR_DISABLED']);
     assert.equal((await t.call('/api/admin/generators/math.base_ten.a/enable', {method: 'POST', cookie: admin, body: {reason: 'from another website'}, origin: 'https://evil.example'})).status, 403);
     assert.equal(t.app.db.prepare('SELECT enabled FROM generator_state').get().enabled, 0, 'the refused write changed nothing');
   } finally { await t.stop(); }

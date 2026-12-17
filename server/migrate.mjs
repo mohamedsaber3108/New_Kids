@@ -679,6 +679,7 @@ export const migrations = [
       db.exec(`CREATE TABLE IF NOT EXISTS generator_state(
         generator_id TEXT PRIMARY KEY,
         enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),
+        enabled_version INTEGER CHECK(enabled_version IS NULL OR enabled_version >= 1),
         tested_version INTEGER CHECK(tested_version IS NULL OR tested_version >= 1),
         tested_seeds INTEGER NOT NULL DEFAULT 0 CHECK(tested_seeds >= 0),
         tests_passed INTEGER NOT NULL DEFAULT 0 CHECK(tests_passed IN (0,1)),

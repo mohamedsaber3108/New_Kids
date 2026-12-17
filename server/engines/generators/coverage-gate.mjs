@@ -16,7 +16,10 @@ export function levelGate({domain, level, eligible}) {
   const skills = skillsOf(domain, level);
   if (!DOMAINS.includes(domain) || !skills.length) throw problem('invalid_level');
   const band = skills[0].band;
-  const usable = eligible.filter(g => g.domains.includes(domain) && g.bands.includes(band));
+  // One generator counts once (by id), and only if it works for this domain and band AND names at least one skill of this level:
+  // a generator made for level 7 must not hold up the mandatory types of level 8.
+  const levelSkills = new Set(skills.map(s => s.id));
+  const usable = [...new Map(eligible.map(g => [g.id, g])).values()].filter(g => g.domains.includes(domain) && g.bands.includes(band) && g.skills.some(id => levelSkills.has(id)));
   const covered = new Set(usable.flatMap(g => g.skills));
   const missingSkills = skills.filter(s => !covered.has(s.id)).map(s => s.id);
   const missingTypes = [];
@@ -24,7 +27,7 @@ export function levelGate({domain, level, eligible}) {
     const have = usable.filter(g => req.any.includes(g.activity_type)).length;
     if (have < req.need) missingTypes.push({any: req.any, need: req.need, have});
   }
-  return {domain, level, band, skills: skills.length, missingSkills, missingTypes, green: !missingSkills.length && !missingTypes.length};
+  return {domain, level, band, skills: skills.length, missingSkills, missingTypes, green: !missingSkills.length && !missingTypes.length, generators: usable.map(g => ({id: g.id, version: g.version}))};
 }
 
 /** Every level of every domain (168), and the sums per domain and band. */

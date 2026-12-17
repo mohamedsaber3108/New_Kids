@@ -12,6 +12,7 @@ export async function handleAdminGeneratorRoutes(h) {
   const match = p.match(/^\/api\/admin\/generators(?:\/(gate)(?:\/([a-z]+)\/(\d{1,2}))?|\/([a-z][a-z0-9_.-]{2,59})\/(enable|disable))?$/);
   if (!match) return false;
   if (!s || s.learner_id) return fail(res, 401, 'sign_in_required'), true;
+  // users.role is the coarse role (every staff role except the moderator is ADMIN there); the permission matrix already decided which staff role may reach which path.
   if (!['ADMIN', 'MODERATOR'].includes(s.role)) return fail(res, 403, 'forbidden'), true;
   res.setHeader('Cache-Control', 'no-store');
   const [, gate, domain, level, id, action] = match;

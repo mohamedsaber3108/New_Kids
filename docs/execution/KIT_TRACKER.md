@@ -28,7 +28,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [~] T017 P-67 مركز التحكم (5): غرفة المحركات، والأتمتة، والتنبيهات، والنظرة الحية (E35) (requires P-63) PARTIAL: engine room (35 cards, versioned config, documented fallback per engine), automation (4 safe templates, dry-run first), alerts (panel, thresholds, staff email behind a flag) and the live overview (aggregates only) are done; pause is enforced for E17, E25 and E26 only, the voice template has no data source, ECharts is not installed
 
 ## 4-generators-factory (Generators and server content factory)
-- [x] T018 P-69 المولّدات أولًا: سجل المولّدات وبوابة التغطية قبل أي محتوى (E14 توسعة) (requires P-67)
+- [~] T018 P-69 المولّدات أولًا: سجل المولّدات وبوابة التغطية قبل أي محتوى (E14 توسعة) (requires P-67) PARTIAL: registry, coverage gate (all 168 levels red, no generator exists yet), CI job and admin screen are done; nothing calls the batch check until P-71, the P-66 rule is not enforced, two section J conflicts are skipped
 - [ ] T019 P-37 إطار المولّدات + مولّدات الرياضيات (requires P-69)
 - [ ] T020 P-38 مولّدات البرمجة: متاهات بمفهوم مطلوب + توقع الناتج + الإصلاح (requires P-37)
 - [ ] T021 P-39 مولّدات التفكير والإنجليزية والذكاء الاصطناعي (requires P-38)
@@ -109,3 +109,4 @@ The kit checker requires `[x]` for every required task. Under AUTOPILOT a `[~]` 
 - [x] T015 P-22 merged (partial, see OPEN_GAPS.md)
 - [x] T016 P-63 merged (partial, see OPEN_GAPS.md)
 - [x] T017 P-67 merged (partial, see OPEN_GAPS.md)
+- [x] T018 P-69 merged (partial, see OPEN_GAPS.md)
