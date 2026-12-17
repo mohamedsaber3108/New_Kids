@@ -3,7 +3,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../server/app.mjs';
 import {stepOrder} from '../server/engines/pedagogy.mjs';
-import {setMissionCatalog, resumeStep} from '../server/engines/activities/runtime.mjs';
+import {setMissionCatalog, resumeStep, getMission} from '../server/engines/activities/runtime.mjs';
+import {pedagogyFor} from '../server/routes/missions-v2.mjs';
 
 const steps = list => list.map((step, i) => ({n: i + 1, step}));
 const GRAMMAR = ['hook', 'predict', 'explore', 'try', 'try', 'hint', 'apply', 'explain', 'make', 'reflect'];
@@ -59,10 +60,11 @@ async function start(ageYear) {
   const guardian = await login('ped@example.test', 'Guardian-Password-123');
   const learnerId = (await call('/api/guardians/learners', {method: 'POST', cookie: guardian, body: {nickname: 'Ped Kid', ageYear}})).data.id;
   const kid = (await call('/api/guardians/learners/' + learnerId + '/enter', {method: 'POST', cookie: await login('ped@example.test', 'Guardian-Password-123'), body: {}})).cookie;
-  return {app, call, kid, stop: () => new Promise(r => app.server.close(() => { app.db.close(); r(); }))};
+  return {app, call, kid, learnerId, stop: () => new Promise(r => app.server.close(() => { app.db.close(); r(); }))};
 }
 const setFlag = (t, key, on) => t.app.db.prepare('UPDATE feature_flags SET enabled=? WHERE key=?').run(on ? 1 : 0, key);
-const answer = (t, id, n) => t.call('/api/learner/missions/' + id + '/steps/' + n + '/answer', {method: 'POST', cookie: t.kid, body: {response: {optionId: 'o1'}}});
+const answer = (t, id, n, optionId = 'o1') => t.call('/api/learner/missions/' + id + '/steps/' + n + '/answer', {method: 'POST', cookie: t.kid, body: {response: {optionId}}});
+const ped = (t, id) => pedagogyFor(t.app.db, t.learnerId, getMission(id));
 
 test('runtime: mode flags OFF means practice and the grammar order', async () => {
   setMissionCatalog([mission('code.L02.ped-off')]);
@@ -70,7 +72,8 @@ test('runtime: mode flags OFF means practice and the grammar order', async () =>
   try {
     const m = await t.call('/api/learner/missions/code.L02.ped-off', {cookie: t.kid});
     assert.equal(m.status, 200);
-    assert.deepEqual(m.data.pedagogy, {mode: 'practice', order: [1, 2, 3, 4]});
+    assert.deepEqual(m.data.pedagogy, {order: [1, 2, 3, 4]}, 'the child gets the order only, never the mode label');
+    assert.deepEqual(ped(t, 'code.L02.ped-off'), {mode: 'practice', order: [1, 2, 3, 4]});
     const a = await answer(t, 'code.L02.ped-off', 1);
     assert.equal(a.data.resume, 2);
   } finally { await t.stop(); setMissionCatalog([]); }
@@ -82,7 +85,8 @@ test('runtime: band C, new skill, conceptual mission, flag ON: the attempt comes
   try {
     setFlag(t, 'PEDAGOGY_PRODUCTIVE_FAILURE', true);
     const m = await t.call('/api/learner/missions/code.L02.ped-on', {cookie: t.kid});
-    assert.deepEqual(m.data.pedagogy, {mode: 'productive_failure', order: [1, 3, 2, 4]});
+    assert.deepEqual(m.data.pedagogy, {order: [1, 3, 2, 4]});
+    assert.deepEqual(ped(t, 'code.L02.ped-on'), {mode: 'productive_failure', order: [1, 3, 2, 4]});
     assert.equal((await t.call('/api/learner/missions/code.L02.ped-on/progress', {cookie: t.kid})).data.resume, 1);
     const a = await answer(t, 'code.L02.ped-on', 1);
     assert.equal(a.data.resume, 3, 'the child tries (step 3) before the explanation (step 2)');
@@ -102,7 +106,8 @@ test('runtime: band A gets a worked example mode and the grammar order; the mode
     setFlag(t, 'PEDAGOGY_WORKED_EXAMPLE', true);
     setFlag(t, 'PEDAGOGY_PRODUCTIVE_FAILURE', true);
     const m = await t.call('/api/learner/missions/code.L02.ped-a', {cookie: t.kid});
-    assert.deepEqual(m.data.pedagogy, {mode: 'worked_example', order: [1, 2, 3, 4]});
+    assert.deepEqual(m.data.pedagogy, {order: [1, 2, 3, 4]});
+    assert.deepEqual(ped(t, 'code.L02.ped-a'), {mode: 'worked_example', order: [1, 2, 3, 4]});
     assert.equal((await t.call('/api/learner/missions/code.L02.ped-a', {})).status, 401, 'signed out callers get nothing');
     assert.ok(!JSON.stringify(m.data).includes('correct_ids'), 'no answer keys');
   } finally { await t.stop(); setMissionCatalog([]); }
@@ -113,10 +118,58 @@ test('runtime: evidence from another mission makes the skill no longer new, so n
   const t = await start(12);
   try {
     setFlag(t, 'PEDAGOGY_PRODUCTIVE_FAILURE', true);
-    assert.equal((await t.call('/api/learner/missions/code.L02.second', {cookie: t.kid})).data.pedagogy.mode, 'productive_failure', 'new skill');
+    assert.equal(ped(t, 'code.L02.second').mode, 'productive_failure', 'new skill');
     await answer(t, 'code.L02.first', 1);
-    const m = await t.call('/api/learner/missions/code.L02.second', {cookie: t.kid});
-    assert.deepEqual(m.data.pedagogy, {mode: 'practice', order: [1, 2, 3, 4]}, 'the skill has evidence from another mission');
-    assert.equal((await t.call('/api/learner/missions/code.L02.first', {cookie: t.kid})).data.pedagogy.mode, 'productive_failure', 'the mission that made the evidence keeps its mode');
+    assert.deepEqual(ped(t, 'code.L02.second'), {mode: 'practice', order: [1, 2, 3, 4]}, 'the skill has evidence from another mission');
+    assert.equal(ped(t, 'code.L02.first').mode, 'productive_failure', 'the mission that made the evidence keeps its mode');
+  } finally { await t.stop(); setMissionCatalog([]); }
+});
+
+test('safety: a child who keeps answering the attempt wrongly still reaches the explanation, with no mastery credit and no completion', async () => {
+  setMissionCatalog([mission('code.L02.ped-rescue')]);
+  const t = await start(12);
+  try {
+    setFlag(t, 'PEDAGOGY_PRODUCTIVE_FAILURE', true);
+    assert.equal((await answer(t, 'code.L02.ped-rescue', 1)).data.resume, 3);
+    const first = await answer(t, 'code.L02.ped-rescue', 3, 'o2');
+    assert.equal(first.data.correct, false);
+    assert.equal(first.data.resume, 3, 'one wrong try: the child tries again');
+    assert.equal(first.data.rescued, false);
+    const second = await answer(t, 'code.L02.ped-rescue', 3, 'o2');
+    assert.equal(second.data.rescued, true, 'two wrong tries: the rescue');
+    assert.equal(second.data.resume, 2, 'the explanation comes next');
+    assert.equal((await t.call('/api/learner/missions/code.L02.ped-rescue/progress', {cookie: t.kid})).data.resume, 2, 'a reload agrees');
+    assert.equal((await answer(t, 'code.L02.ped-rescue', 2)).data.resume, 4);
+    const last = await answer(t, 'code.L02.ped-rescue', 4);
+    assert.equal(last.data.resume, null, 'the mission ends for the child');
+    const step3 = t.app.db.prepare("SELECT correct FROM mission_step_progress WHERE mission_id='code.L02.ped-rescue' AND step=3").get();
+    assert.equal(step3.correct, 0, 'the attempt stays wrong: no credit');
+    assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM learning_events WHERE verb='completed' AND object_id='code.L02.ped-rescue'").get().n, 0, 'no completion credit');
+  } finally { await t.stop(); setMissionCatalog([]); }
+});
+
+test('safety: a mission whose attempt steps have no hint is never played attempt-first', async () => {
+  const m = mission('code.L02.ped-nohint');
+  m.steps[2].activity.hints = [];
+  setMissionCatalog([m]);
+  const t = await start(12);
+  try {
+    setFlag(t, 'PEDAGOGY_PRODUCTIVE_FAILURE', true);
+    assert.deepEqual(ped(t, 'code.L02.ped-nohint'), {mode: 'practice', order: [1, 2, 3, 4]});
+  } finally { await t.stop(); setMissionCatalog([]); }
+});
+
+test('runtime: a mission that is not marked conceptual is not played attempt-first, and a broken mission falls back instead of failing', async () => {
+  const m = mission('code.L02.ped-plain');
+  delete m.conceptual;
+  setMissionCatalog([m]);
+  const t = await start(12);
+  try {
+    setFlag(t, 'PEDAGOGY_PRODUCTIVE_FAILURE', true);
+    assert.equal(ped(t, 'code.L02.ped-plain').mode, 'practice', 'band C, new skill, not conceptual: guided exploration is OFF, so practice');
+    setFlag(t, 'PEDAGOGY_GUIDED_EXPLORE', true);
+    assert.equal(ped(t, 'code.L02.ped-plain').mode, 'guided_explore');
+    assert.deepEqual(ped(t, 'code.L02.ped-plain').order, [1, 2, 3, 4], 'grammar order');
+    assert.deepEqual(pedagogyFor(t.app.db, t.learnerId, {id: 'x', steps: 'not a list', skill_ids: 5}), {mode: 'practice', order: []}, 'bad input never throws');
   } finally { await t.stop(); setMissionCatalog([]); }
 });
