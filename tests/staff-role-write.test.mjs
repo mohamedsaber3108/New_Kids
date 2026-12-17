@@ -11,7 +11,9 @@ async function start(){
  const base='http://127.0.0.1:'+app.server.address().port;
  const call=async(path,{method='GET',body,cookie}={})=>{const res=await fetch(base+path,{method,headers:{...(body?{'Content-Type':'application/json'}:{}),...(method!=='GET'?{Origin:base}:{}),...(cookie?{Cookie:cookie}:{})},body:body?JSON.stringify(body):undefined});let data=null;try{data=await res.json()}catch{}return {status:res.status,data,cookie:res.headers.get('set-cookie')?.split(';')[0]}};
  const login=async(email,password)=>(await call('/api/auth/login',{method:'POST',body:{email,password}})).cookie;
- return {app,call,login};
+ // Granting a top role needs a fresh step-up in the caller's session (T016).
+ const stepUp=async(cookie,password)=>{const r=await call('/api/admin/security/step-up',{method:'POST',cookie,body:{password}});assert.equal(r.status,200,JSON.stringify(r.data))};
+ return {app,call,login,stepUp};
 }
 
 test('only a SUPER_ADMIN sets a staff role; both tables change together; the change is audited',async()=>{
@@ -87,13 +89,15 @@ test('deny by default: narrow staff roles reach only their listed routes',async(
 });
 
 test('two SUPER_ADMINs demoting each other at the same time: one wins, at least one SUPER_ADMIN stays',async()=>{
- const {app,call,login}=await start();
+ const {app,call,login,stepUp}=await start();
  try{
   const a=await login('admin@x.test',ADMIN_PW),aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
   const bId=app.db.prepare("SELECT id FROM users WHERE email='mod@x.test'").get().id;
+  await stepUp(a,ADMIN_PW);
   assert.equal((await call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SUPER_ADMIN'}})).status,200);
   const b=await login('mod@x.test',MOD_PW);
   for(let round=0;round<5;round++){
+   await stepUp(a,ADMIN_PW);await stepUp(b,MOD_PW);
    const [x,y]=await Promise.all([
     call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SUPPORT'}}),
     call('/api/admin/staff/'+aId+'/role',{method:'PUT',cookie:b,body:{role:'SUPPORT'}})
@@ -104,12 +108,13 @@ test('two SUPER_ADMINs demoting each other at the same time: one wins, at least 
    // reset: the winner promotes the loser again
    const win=x.status===200?a:b,loserId=x.status===200?bId:aId;
    assert.equal((await call('/api/admin/staff/'+loserId+'/role',{method:'PUT',cookie:win,body:{role:'SUPER_ADMIN'}})).status,200);
+   assert.equal(app.db.prepare('SELECT count(*) AS n FROM staff_stepup WHERE user_id=?').get(loserId).n,0,'the demoted person lost any step-up');
   }
  }finally{app.close()}
 });
 
 test('the in-transaction checks: a caller demoted after the first check is refused; the last SUPER_ADMIN cannot be demoted',async()=>{
- const {app,call,login}=await start();
+ const {app,call,login,stepUp}=await start();
  try{
   const a=await login('admin@x.test',ADMIN_PW),aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
   const bId=app.db.prepare("SELECT id FROM users WHERE email='mod@x.test'").get().id;
@@ -120,11 +125,12 @@ test('the in-transaction checks: a caller demoted after the first check is refus
   assert.equal((await call('/api/admin/staff/'+aId+'/role',{method:'PUT',cookie:b,body:{role:'SUPPORT'}})).status,403);
   assert.equal(app.db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(aId).role,'SUPER_ADMIN');
   // a demoting b (whose SUPER_ADMIN row does not count): a stays the only real SUPER_ADMIN, which is allowed.
+  await stepUp(a,ADMIN_PW);
   assert.equal((await call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SAFETY_MODERATOR'}})).status,200);
   const src=(await import('node:fs')).readFileSync(new URL('../server/app.mjs',import.meta.url),'utf8');
   const route=src.slice(src.indexOf("if(method==='PUT'&&staffRoleWrite)"),src.indexOf('return json(res,200,{id:target,staffRole:role'));
   const tx=route.slice(route.indexOf("db.exec('BEGIN')"));
-  assert.match(tx,/if\(staffRole\(s\)!=='SUPER_ADMIN'\)\{db\.exec\('ROLLBACK'\)/,'caller re-checked inside the transaction');
+  assert.match(tx,/if\(!TOP_ROLES\.includes\(staffRole\(s\)\)\)\{db\.exec\('ROLLBACK'\)/,'caller (a top role) re-checked inside the transaction');
   assert.match(tx,/last_super_admin/,'zero-SUPER_ADMIN guard inside the transaction');
   assert.doesNotMatch(tx,/await /,'no await between the checks and the write');
  }finally{app.close()}

@@ -520,6 +520,156 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS content_items');
     },
   },
+  {
+    version: 20,
+    name: 'admin_security',
+    // T016 (P-63): three more staff roles (OWNER, CONTENT_LEAD, FINANCE), staff two-factor and the step-up window.
+    // SQLite cannot change a CHECK, so staff_roles is rebuilt with the wider list and every row is copied.
+    up(db) {
+      db.exec(`CREATE TABLE staff_roles_new(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        role TEXT NOT NULL CHECK(role IN ('OWNER','SUPER_ADMIN','ADMIN','CONTENT_LEAD','CONTENT_EDITOR','SUPPORT','FINANCE','SAFETY_MODERATOR')),
+        granted_by TEXT,
+        granted_at TEXT NOT NULL
+      )`);
+      db.exec('INSERT INTO staff_roles_new(user_id,role,granted_by,granted_at) SELECT user_id,role,granted_by,granted_at FROM staff_roles');
+      db.exec('DROP TABLE staff_roles');
+      db.exec('ALTER TABLE staff_roles_new RENAME TO staff_roles');
+      db.exec(`CREATE TABLE IF NOT EXISTS staff_totp(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        secret_enc TEXT NOT NULL, iv TEXT NOT NULL, tag TEXT NOT NULL,
+        confirmed_at TEXT, last_step INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL
+      )`);
+      // The step-up belongs to one session (a stolen session in another place does not inherit it).
+      db.exec(`CREATE TABLE IF NOT EXISTS staff_stepup(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        session_hash TEXT NOT NULL,
+        until_ms INTEGER NOT NULL
+      )`);
+      // One shared counter of wrong codes per person (login, step-up, confirm, disable) with a lock that grows.
+      db.exec(`CREATE TABLE IF NOT EXISTS staff_2fa_attempts(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        failures INTEGER NOT NULL DEFAULT 0,
+        locked_until_ms INTEGER NOT NULL DEFAULT 0,
+        last_failure_ms INTEGER NOT NULL DEFAULT 0
+      )`);
+    },
+    // Down: staff with a new role move to ADMIN (the closest role they could safely hold), the old CHECK returns, and the two-factor
+    // tables are removed. A staff user then signs in with the password only.
+    down(db) {
+      // OWNER becomes SUPER_ADMIN (the old name with the same rights) so a roll back never leaves nobody able to change roles.
+      db.exec("UPDATE staff_roles SET role='SUPER_ADMIN' WHERE role='OWNER'");
+      db.exec("UPDATE staff_roles SET role='ADMIN' WHERE role IN ('CONTENT_LEAD','FINANCE')");
+      db.exec(`CREATE TABLE staff_roles_old(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        role TEXT NOT NULL CHECK(role IN ('SUPER_ADMIN','ADMIN','CONTENT_EDITOR','SAFETY_MODERATOR','SUPPORT')),
+        granted_by TEXT,
+        granted_at TEXT NOT NULL
+      )`);
+      db.exec('INSERT INTO staff_roles_old(user_id,role,granted_by,granted_at) SELECT user_id,role,granted_by,granted_at FROM staff_roles');
+      db.exec('DROP TABLE staff_roles');
+      db.exec('ALTER TABLE staff_roles_old RENAME TO staff_roles');
+      db.exec('DROP TABLE IF EXISTS staff_2fa_attempts');
+      db.exec('DROP TABLE IF EXISTS staff_stepup');
+      db.exec('DROP TABLE IF EXISTS staff_totp');
+    },
+  },
+  {
+    version: 21,
+    name: 'secrets_vault',
+    // T016 (P-63): the secrets vault. Only ciphertext is stored (AES-256-GCM). The master key is never in the database.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS secrets(
+        id TEXT PRIMARY KEY,
+        provider TEXT NOT NULL CHECK(provider IN ('ai','email','payments','voice','storage','other')),
+        name TEXT NOT NULL,
+        ciphertext TEXT NOT NULL, iv TEXT NOT NULL, tag TEXT NOT NULL,
+        last4 TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('PENDING','ACTIVE','RETIRING','DISABLED')),
+        version INTEGER NOT NULL CHECK(version >= 1),
+        created_by TEXT, created_at TEXT NOT NULL,
+        retire_at TEXT, last_test_at TEXT, last_test_ok INTEGER CHECK(last_test_ok IS NULL OR last_test_ok IN (0,1)),
+        disabled_at TEXT
+      )`);
+      db.exec('CREATE INDEX IF NOT EXISTS secrets_lookup ON secrets(provider, name, status)');
+    },
+    // Down: removes the table. Every stored secret is lost; the provider environment variables keep working, so enter the values again after a roll forward.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS secrets');
+    },
+  },
+  {
+    version: 22,
+    name: 'engine_room',
+    // T017 (P-67): engine room. No row in engine_state means the engine is active, so the app behaves as before until staff pause one.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS engine_state(
+        engine_id TEXT PRIMARY KEY CHECK(engine_id GLOB 'E[0-9][0-9]'),
+        enabled INTEGER NOT NULL CHECK(enabled IN (0,1)),
+        reason TEXT, updated_by TEXT, updated_at TEXT NOT NULL
+      )`);
+      db.exec(`CREATE TABLE IF NOT EXISTS engine_config_versions(
+        engine_id TEXT NOT NULL, version INTEGER NOT NULL CHECK(version >= 1),
+        config_json TEXT NOT NULL, reason TEXT NOT NULL, created_by TEXT, created_at TEXT NOT NULL,
+        PRIMARY KEY(engine_id, version)
+      )`);
+      // detail is a fixed short code, never child text.
+      db.exec(`CREATE TABLE IF NOT EXISTS engine_events(
+        id TEXT PRIMARY KEY, engine_id TEXT NOT NULL,
+        kind TEXT NOT NULL CHECK(kind IN ('run','error','pause','resume','config')),
+        detail TEXT, at TEXT NOT NULL
+      )`);
+      db.exec('CREATE INDEX IF NOT EXISTS engine_events_lookup ON engine_events(engine_id, kind, at)');
+      db.exec(`CREATE TABLE IF NOT EXISTS cost_ledger(
+        id TEXT PRIMARY KEY, engine_id TEXT NOT NULL, role TEXT NOT NULL, tuple TEXT NOT NULL,
+        cost_usd REAL NOT NULL CHECK(cost_usd >= 0), batch_id TEXT, at TEXT NOT NULL
+      )`);
+      db.exec('CREATE INDEX IF NOT EXISTS cost_ledger_lookup ON cost_ledger(engine_id, role, at)');
+    },
+    // Down: removes the four tables. Engines then run as before (no pause rows), config history and the cost ledger are lost.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS cost_ledger');
+      db.exec('DROP TABLE IF EXISTS engine_events');
+      db.exec('DROP TABLE IF EXISTS engine_config_versions');
+      db.exec('DROP TABLE IF EXISTS engine_state');
+    },
+  },
+  {
+    version: 23,
+    name: 'automation_alerts',
+    // T017 (P-67): automation rules (safe templates only), their runs, alerts and the editable thresholds.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS automation_rules(
+        id TEXT PRIMARY KEY, template TEXT NOT NULL, name TEXT NOT NULL, params_json TEXT NOT NULL,
+        interval_min INTEGER NOT NULL CHECK(interval_min BETWEEN 5 AND 1440),
+        enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),
+        updated_at TEXT NOT NULL, last_dry_run_at TEXT, last_dry_run_ok INTEGER CHECK(last_dry_run_ok IS NULL OR last_dry_run_ok IN (0,1)),
+        last_run_at TEXT, created_by TEXT
+      )`);
+      db.exec(`CREATE TABLE IF NOT EXISTS automation_runs(
+        id TEXT PRIMARY KEY, rule_id TEXT NOT NULL REFERENCES automation_rules(id) ON DELETE CASCADE,
+        dry INTEGER NOT NULL CHECK(dry IN (0,1)), matched INTEGER NOT NULL, actions_json TEXT NOT NULL,
+        ok INTEGER NOT NULL CHECK(ok IN (0,1)), at TEXT NOT NULL
+      )`);
+      db.exec('CREATE INDEX IF NOT EXISTS automation_runs_rule ON automation_runs(rule_id, at)');
+      // params_json holds fixed codes and ids only (an engine id, an item id, a number), never child text.
+      db.exec(`CREATE TABLE IF NOT EXISTS alerts(
+        id TEXT PRIMARY KEY, kind TEXT NOT NULL, severity TEXT NOT NULL CHECK(severity IN ('info','warning','critical')),
+        engine_id TEXT, params_json TEXT NOT NULL, dedupe_key TEXT NOT NULL,
+        created_at TEXT NOT NULL, acked_at TEXT, acked_by TEXT, email_status TEXT
+      )`);
+      db.exec('CREATE UNIQUE INDEX IF NOT EXISTS alerts_dedupe_open ON alerts(dedupe_key) WHERE acked_at IS NULL');
+      db.exec(`CREATE TABLE IF NOT EXISTS alert_thresholds(
+        key TEXT PRIMARY KEY, value REAL NOT NULL, updated_by TEXT, updated_at TEXT NOT NULL
+      )`);
+    },
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS alert_thresholds');
+      db.exec('DROP TABLE IF EXISTS alerts');
+      db.exec('DROP TABLE IF EXISTS automation_runs');
+      db.exec('DROP TABLE IF EXISTS automation_rules');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

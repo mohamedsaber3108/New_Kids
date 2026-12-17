@@ -16,6 +16,15 @@ import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
+import {handleAdminSecurityRoutes,stepUpActive,clearStepUp} from './routes/admin-security.mjs';
+import {routeAllowed,permissionFor,STEP_UP_PERMISSIONS,TOP_ROLES} from './engines/admin/permissions.mjs';
+import {createVault,masterKey} from './engines/admin/vault.mjs';
+import {createTotp} from './engines/admin/totp.mjs';
+import {createEngineRoom,completeness as engineCompleteness} from './engines/admin/engine-room.mjs';
+import {createAlerts} from './engines/admin/alerts.mjs';
+import {createAutomations} from './engines/admin/automations.mjs';
+import {handleAdminEngineRoutes} from './routes/admin-engines.mjs';
+import {handleAdminAutomationRoutes} from './routes/admin-automation.mjs';
 import {publishedMissions, runtimeMission, importExistingContent} from './content/content-store.mjs';
 import {loadMissionCatalog} from './engines/activities/catalog.mjs';
 import {seedLevels} from './content/curriculum/levels.mjs';
@@ -129,11 +138,23 @@ function safeGuidance(message,companionId,missionId,missionList=missions){
 
 // The commit this build was started from (set by deploy/deploy.sh as APP_COMMIT). Only a hex sha is ever shown.
 const liveCommit=/^[0-9a-f]{7,40}$/.test(process.env.APP_COMMIT||'')?process.env.APP_COMMIT:'unknown';
-export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch}={}){
+export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch,vaultKey=masterKey(),vaultTesters={}}={}){
   const db=openDatabase(database);
   // T015 gap G10: server-side readers see the live CMS content (published versions first, then the JS list). Raw payloads, never sent to a child as is.
   // The result holds answer keys: read fields one by one, never spread a mission into a learner response.
-  const liveMissions=()=>publishedMissions(db,missions,{raw:true});
+  // T017: with the CMS engine (E25) paused, only the built-in missions are served (its documented safe behaviour).
+  const liveMissions=()=>publishedMissions(db,missions,{raw:true,...cmsMode()});
+  // With E25 paused every learner-facing and scoring read uses the built-in missions only (a session already started keeps its pinned copy).
+  const cmsMode=()=>engineRoomActive('E25')?{}:{builtInOnly:true};
+  const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
+  // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
+  const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS'];
+  for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
+  const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
+  // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
+  const vaultFirst=(settings,provider,name,field)=>{if(!settings)return settings;const copy={...settings},fallback=settings[field];Object.defineProperty(copy,field,{enumerable:true,configurable:true,get:()=>vault.resolve(provider,name)??fallback});return copy};
+  emailSettings=vaultFirst(emailSettings,'email','api_token','token');aiSettings=vaultFirst(aiSettings,'ai','api_key','key');paymentSettings=vaultFirst(paymentSettings,'payments','webhook_secret','webhookSecret');
   // One id-to-world map per request, so a report with many evidence rows reads the content once.
   const worldLookup=()=>{const map=new Map(liveMissions().map(m=>[m.id,m.world]));return missionId=>map.get(missionId)};
   seedSkills(db);
@@ -146,6 +167,22 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   if(!emailSender&&emailSettings)emailSender=createEmailSender(emailSettings,{db,log:providerLog,fetchImpl});
   if(!aiGuide&&aiSettings)aiGuide=createAIGuide(aiSettings,{db,privateInfo,log:providerLog,fetchImpl});
   const requireEmailVerification=!!emailSender&&!!publicOrigin;
+  // T017: engine room, alerts and automation. The registry must be fully covered or the boot stops (the kit's registerEngine rule).
+  {const gap=engineCompleteness();if(gap.missing.length||gap.extra.length)throw new Error('engine_registry_mismatch:'+gap.missing.concat(gap.extra).join(','))}
+  const room=createEngineRoom({db,audit,now}),alerts=createAlerts({db,audit,now,room,emailSender,publicOrigin,flagOn,log:providerLog}),automations=createAutomations({db,audit,now,room,alerts,flagOn});
+  /** One scheduled step (the server calls it every minute): rules, threshold checks, alert emails. Each part is off until its flag is ON. */
+  let scheduledBusy=false;
+  async function runScheduled(){
+    if(scheduledBusy)return {rules:0,alertsCreated:0,mail:null,busy:true};
+    scheduledBusy=true;let rules=0,created=0,mail=null;
+    const failed=step=>providerLog({level:'error',msg:'scheduled_step_failed',step});
+    try{
+      try{rules=automations.tick()}catch{failed('automation')}
+      if(flagOn('ADMIN_ALERTS_ENABLED')){try{created=alerts.evaluate()}catch{failed('alerts')}}
+      try{mail=await alerts.deliverPending()}catch{failed('email')}
+    }finally{scheduledBusy=false}
+    return {rules,alertsCreated:created,mail};
+  }
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run('VOICE_PLAYBACK',1,now());
   db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(BAND_FLAG,0,now());
   seedPedagogyFlags(db,now()); // T012: one flag per teaching mode, all OFF
@@ -155,7 +192,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   }
   // ADM-02 part B: with no SUPER_ADMIN at all, the configured admin account becomes the first one,
   // so the role write route is usable. It never adds a second one or overrides a chosen role.
-  if(adminEmail&&!db.prepare("SELECT 1 FROM staff_roles WHERE role='SUPER_ADMIN' LIMIT 1").get()){const boot=db.prepare("SELECT id FROM users WHERE email=? AND role='ADMIN'").get(adminEmail.toLowerCase());if(boot){db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','system',?) ON CONFLICT(user_id) DO UPDATE SET role='SUPER_ADMIN',granted_by='system',granted_at=excluded.granted_at").run(boot.id,now());audit('system','STAFF_ROLE_BOOTSTRAP_SUPER_ADMIN','user',boot.id)}}
+  if(adminEmail&&!db.prepare("SELECT 1 FROM staff_roles WHERE role IN ('SUPER_ADMIN','OWNER') LIMIT 1").get()){const boot=db.prepare("SELECT id FROM users WHERE email=? AND role='ADMIN'").get(adminEmail.toLowerCase());if(boot){db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','system',?) ON CONFLICT(user_id) DO UPDATE SET role='SUPER_ADMIN',granted_by='system',granted_at=excluded.granted_at").run(boot.id,now());audit('system','STAFF_ROLE_BOOTSTRAP_SUPER_ADMIN','user',boot.id)}}
   // Staff moderator provisioning (the /moderator desk needs a real MODERATOR account).
   // Idempotent by email: never overwrites an existing account or its password.
   if(moderatorEmail&&moderatorPassword&&!db.prepare('SELECT id FROM users WHERE email=?').get(moderatorEmail.toLowerCase())){
@@ -176,6 +213,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   function abortLiveAI(learnerId){const set=aiInflight.get(learnerId);if(set)for(const c of set)c.abort();aiInflight.delete(learnerId)}
   // Removes expired sessions and one-time tokens. Returns counts; safe to run repeatedly.
   function cleanupExpired(at=Date.now()){
+    try{vault.sweep()}catch{/* the vault table is optional until the migration ran */}
     const auditReads=db.prepare("DELETE FROM audit WHERE target_type IN ('report_read','insights_read','audit_read') AND created_at<?").run(new Date(at-AUDIT_READ_RETENTION_DAYS*86400000).toISOString()).changes;
     const sessions=db.prepare('DELETE FROM sessions WHERE expires_at<=?').run(at).changes;
     const resets=db.prepare('DELETE FROM password_resets WHERE expires_at<=?').run(at).changes;
@@ -217,30 +255,29 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   // Retention (default taken, owner may change): read rows are kept 365 days, then cleanupExpired removes them.
   const AUDIT_READ_RETENTION_DAYS=365;
   function auditRead(actor,action,type,target){const since=new Date(Date.now()-600000).toISOString();if(db.prepare('SELECT 1 FROM audit WHERE actor_id=? AND action=? AND target_type=? AND target_id=? AND created_at>=? LIMIT 1').get(actor,action,type,target,since))return;audit(actor,action,type,target)}
-  function session(req){const token=parseCookies(req.headers.cookie).kids_session;if(!token)return null;let row=db.prepare('SELECT s.user_id,s.learner_id,u.role,u.email,u.display_name,u.guardian_approved_at,u.email_verified_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').get(hash(token),Date.now());return row||null}
+  function session(req){const token=parseCookies(req.headers.cookie).kids_session;if(!token)return null;let row=db.prepare('SELECT s.token_hash AS session_hash,s.user_id,s.learner_id,u.role,u.email,u.display_name,u.guardian_approved_at,u.email_verified_at FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').get(hash(token),Date.now());return row||null}
   // ADM-02 part A: the staff role of a signed-in staff user. A row in staff_roles wins; without one the
   // default follows users.role. Guardians and children have no staff role (null).
   const STAFF_ROLE_DEFAULT={ADMIN:'ADMIN',MODERATOR:'SAFETY_MODERATOR'};
   // ADM-02 part B: the one fixed mapping from a staff role to the coarse users.role. Setting a staff
   // role always writes both, in one transaction, so they never disagree.
-  const STAFF_TO_USER_ROLE={SUPER_ADMIN:'ADMIN',ADMIN:'ADMIN',CONTENT_EDITOR:'ADMIN',SUPPORT:'ADMIN',SAFETY_MODERATOR:'MODERATOR'};
-  // Deny by default for the narrow staff roles. SUPER_ADMIN and ADMIN keep every admin route they have
-  // today; SAFETY_MODERATOR keeps the moderation routes. CONTENT_EDITOR and SUPPORT reach only these.
-  const NARROW_STAFF_ALLOW={
-    CONTENT_EDITOR:['GET /api/admin/curriculum','GET /api/admin/catalog','POST /api/admin/curriculum/drafts'],
-    SUPPORT:['GET /api/admin/overview','GET /api/admin/guardians/pending']
-  };
-  function staffRouteAllowed(role,method,path){
-    if(!role)return true;// not staff: the route's own requireRole decides
-    if(path.startsWith('/api/moderation/'))return ['SUPER_ADMIN','ADMIN','SAFETY_MODERATOR'].includes(role);
-    if(!path.startsWith('/api/admin/'))return true;
-    if(role==='SUPER_ADMIN'||role==='ADMIN')return true;
-    return (NARROW_STAFF_ALLOW[role]||[]).includes(method+' '+path);
+  const STAFF_TO_USER_ROLE={OWNER:'ADMIN',SUPER_ADMIN:'ADMIN',ADMIN:'ADMIN',CONTENT_LEAD:'ADMIN',CONTENT_EDITOR:'ADMIN',SUPPORT:'ADMIN',FINANCE:'ADMIN',SAFETY_MODERATOR:'MODERATOR'};
+  // T016: the permission matrix (server/engines/admin/permissions.mjs) decides every admin and moderation route. The old narrow allow-lists give the same answers there.
+  function staffRouteAllowed(role,method,path){return routeAllowed(role,method,path)}
+  // The staff gate: the permission matrix first, then the two flags (both OFF by default): staff without two-factor are limited to enrolment, and role changes need a fresh step-up.
+  function staffGate(session,method,path){
+    const role=staffRole(session);
+    if(!staffRouteAllowed(role,method,path))return {status:403,code:'forbidden'};
+    if(!role)return null;
+    if(flagOn('STAFF_2FA_REQUIRED')&&!path.startsWith('/api/admin/security/')&&!totp.enrolled(session.user_id))return {status:403,code:'two_factor_setup_required'};
+    const permission=permissionFor(method,path);
+    if(method!=='GET'&&STEP_UP_PERMISSIONS.has(permission)&&permission!=='secrets.manage'&&flagOn('ADMIN_STEP_UP_REQUIRED')&&!stepUpActive(db,session.user_id,session.session_hash))return {status:403,code:'step_up_required'};
+    return null;
   }
   function staffRole(session){if(!session||session.learner_id||!STAFF_ROLE_DEFAULT[session.role])return null;const row=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(session.user_id);return row?row.role:(STAFF_ROLE_DEFAULT[session.role]||null)}
   function requireRole(res,session,roles){if(!session){fail(res,401,'sign_in_required');return false}let role=session.learner_id?'LEARNER':session.role;if(!roles.includes(role)){fail(res,403,'forbidden');return false}return true}
   function linked(res,s,learnerId){if(!s){fail(res,401,'sign_in_required');return false}if(s.learner_id===learnerId)return true;if(s.role==='GUARDIAN'&&!s.learner_id&&db.prepare('SELECT id FROM learners WHERE id=? AND guardian_id=?').get(learnerId,s.user_id))return true;fail(res,403,'learner_not_linked');return false}
-  function newSession(res,userId,learnerId=null){const token=randomBytes(32).toString('base64url');db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(hash(token),userId,learnerId,Date.now()+604800000,now());res.setHeader('Set-Cookie',cookie(token,secureCookies))}
+  function newSession(res,userId,learnerId=null,ttlMs=604800000){const token=randomBytes(32).toString('base64url');db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(hash(token),userId,learnerId,Date.now()+ttlMs,now());res.setHeader('Set-Cookie',cookie(token,secureCookies))}
   async function sendVerification(user){const token=randomBytes(32).toString('base64url');db.prepare('DELETE FROM email_verifications WHERE user_id=?').run(user.id);db.prepare('INSERT INTO email_verifications VALUES(?,?,?,?)').run(hash(token),user.id,Date.now()+86400000,now());try{await emailSender({to:user.email,verificationUrl:publicOrigin.replace(/\/$/,'')+'/verify?token='+encodeURIComponent(token)})}catch(e){db.prepare('DELETE FROM email_verifications WHERE token_hash=?').run(hash(token));throw e}}
   function goalProgress(learnerId,goal){const today=new Date(),weekday=(today.getUTCDay()+6)%7,weekStart=new Date(Date.UTC(today.getUTCFullYear(),today.getUTCMonth(),today.getUTCDate()-weekday)).toISOString();const completed=goal?db.prepare('SELECT count(DISTINCT mission_id) AS n FROM attempts WHERE learner_id=? AND mission_id LIKE ? AND created_at>=?').get(learnerId,goal.focusWorld+'-%',weekStart).n:0;return {weekStart,completed,target:goal?.weeklyMissions||0,remaining:Math.max(0,(goal?.weeklyMissions||0)-completed),met:!!goal&&completed>=goal.weeklyMissions,rule:'DISTINCT_FOCUS_MISSIONS_UTC_WEEK'}}
   function learnerControls(learnerId){const row=db.prepare('SELECT guides_enabled,voice_enabled,live_ai_allowed,updated_at FROM learner_controls WHERE learner_id=?').get(learnerId);return {guidesEnabled:row?!!row.guides_enabled:true,voiceEnabled:row?!!row.voice_enabled:true,liveAiAllowed:row?!!row.live_ai_allowed:false,updatedAt:row?.updated_at||null}}
@@ -277,19 +314,22 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method!=='GET'&&method!=='HEAD'){const origin=req.headers.origin;if((publicOrigin&&origin!==publicOrigin)||(!publicOrigin&&origin&&origin!==new URL((req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host).origin)){return fail(res,403,'origin_mismatch')}}
         if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,commit:liveCommit,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
         if(method==='GET'&&p==='/api/health/ready'){db.prepare('SELECT 1 AS ok').get();return json(res,200,{ok:true,ready:true,service:'usam-kids-api',requestId});}
-        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled,guardianConsentRequired,experienceBands:bandEnabled(db)});
+        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db)});
         const s=session(req);
         const learningMutation=s?.learner_id&&method!=='GET'&&method!=='HEAD'&&/^\/api\/(placement|attempts|learning-sessions|activities|projects|assist|hints|learner\/preferences|learner\/missions)/.test(p);
         if(learningMutation&&!timeLimitStatus(s.learner_id).allowed)return fail(res,403,'learning_time_paused');
-        // The staff gate below (narrow roles) sits further down, after routes that came earlier. The routes of the modules delegated from here must not skip it.
-        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id&&!staffRouteAllowed(staffRole(s),method,p))return fail(res,403,'forbidden');
+        // The staff gate (permission matrix, 2FA and step-up flags) runs once, here, before any admin or moderation route, including the delegated modules.
+        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id){const denied=staffGate(s,method,p);if(denied)return fail(res,denied.status,denied.code)}
+        if(await handleAdminSecurityRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,vault,totp,passwordMatches:passwordMatchesAsync,flagOn,staffRole,controlFlags:ADMIN_FLAGS,now}))return;
+        if(await handleAdminEngineRoutes({s,method,p,req,res,json,fail,body,limited,room}))return;
+        if(await handleAdminAutomationRoutes({db,s,method,p,req,res,json,fail,body,limited,room,alerts,automations,now}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
-        if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions);return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
+        if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions,cmsMode());return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
         if(method==='GET'&&p==='/api/auth/me')return json(res,200,s?{authenticated:true,role:s.learner_id?'LEARNER':s.role,name:s.display_name,email:s.learner_id?undefined:s.email,learnerId:s.learner_id,guardianApproved:!!s.guardian_approved_at,emailVerified:!!s.email_verified_at,emailVerificationRequired:requireEmailVerification,staffRole:staffRole(s)}:{authenticated:false});
         if(method==='PATCH'&&p==='/api/guardian/account'){
           if(!requireRole(res,s,['GUARDIAN']))return;const b=await body(req);
@@ -334,7 +374,16 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(limited('login:'+clientIp(req),10))return fail(res,429,'rate_limited');
           const b=await body(req),u=db.prepare('SELECT * FROM users WHERE email=?').get(String(b.email||'').trim().toLowerCase());
           const matches=await passwordMatchesAsync(String(b.password||''),u?u.password_hash:DUMMY_HASH);if(!u||!matches)return fail(res,401,'invalid_credentials');
-          newSession(res,u.id);return json(res,200,{role:u.role,name:u.display_name,guardianApproved:!!u.guardian_approved_at});
+          // T016: staff who enrolled two-factor must give the code (a wrong or missing code makes no session). Staff sessions are shorter when the flag is on.
+          const staff=u.role==='ADMIN'||u.role==='MODERATOR';
+          if(staff&&totp.enrolled(u.id)){
+            if(limited('login2fa:'+u.id,10))return fail(res,429,'rate_limited');
+            if(typeof b.code!=='string'||!b.code)return fail(res,401,'code_required');
+            let codeOk;
+            try{codeOk=await totp.check(u.id,b.code)}catch(e){if(e?.code==='two_factor_locked')return fail(res,429,'two_factor_locked');if(e?.code==='two_factor_not_configured')return fail(res,503,'two_factor_not_configured');throw e}
+            if(!codeOk){audit(u.id,'TWO_FACTOR_FAILED','user',u.id);return fail(res,401,'invalid_code')}
+          }
+          newSession(res,u.id,null,staff&&flagOn('ADMIN_SHORT_SESSIONS')?7200000:604800000);return json(res,200,{role:u.role,name:u.display_name,guardianApproved:!!u.guardian_approved_at});
         }
         if(method==='POST'&&p==='/api/auth/forgot-password'){
           if(limited('recovery:'+clientIp(req),3))return fail(res,429,'rate_limited');
@@ -354,7 +403,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(resetHash,row.user_id);db.prepare('DELETE FROM password_resets WHERE user_id=?').run(row.user_id);db.prepare('DELETE FROM sessions WHERE user_id=?').run(row.user_id);audit(row.user_id,'PASSWORD_RESET','user',row.user_id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}
           return json(res,200,{reset:true});
         }
-        if(method==='POST'&&p==='/api/auth/logout'){if(s&&s.learner_id)return fail(res,403,'parent_gate_required');if(s){const token=parseCookies(req.headers.cookie).kids_session;db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(token))}res.setHeader('Set-Cookie','kids_session=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0'+(secureCookies?'; Secure':''));return json(res,200,{ok:true})}
+        if(method==='POST'&&p==='/api/auth/logout'){if(s&&s.learner_id)return fail(res,403,'parent_gate_required');if(s){const token=parseCookies(req.headers.cookie).kids_session;db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(token));db.prepare('DELETE FROM staff_stepup WHERE session_hash=?').run(hash(token))}res.setHeader('Set-Cookie','kids_session=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0'+(secureCookies?'; Secure':''));return json(res,200,{ok:true})}
         if(p==='/api/guardian/consent'){
           if(!requireRole(res,s,['GUARDIAN']))return;
           if(method==='GET'){const current=db.prepare('SELECT policy_version AS policyVersion,attested_at AS attestedAt,withdrawn_at AS withdrawnAt FROM guardian_consents WHERE guardian_id=? ORDER BY attested_at DESC LIMIT 1').get(s.user_id)||null;return json(res,200,{required:guardianConsentRequired,policyVersion:'2026-10-child-service-v1',current})}
@@ -399,7 +448,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(b.source==='MISSION'){
             if(typeof b.sessionId!=='string'||!/^session-[a-f0-9-]+$/.test(b.sessionId)||!Number.isInteger(b.step))return fail(res,400,'invalid_hint');
             const row=db.prepare('SELECT mission_id,answers_json,content_snapshot FROM learning_sessions WHERE id=? AND learner_id=?').get(b.sessionId,s.learner_id);if(!row)return fail(res,404,'session_not_found');
-            const m=row.content_snapshot?JSON.parse(row.content_snapshot):runtimeMission(db,row.mission_id,missions)?.mission,answered=JSON.parse(row.answers_json).length;
+            const m=row.content_snapshot?JSON.parse(row.content_snapshot):runtimeMission(db,row.mission_id,missions,cmsMode())?.mission,answered=JSON.parse(row.answers_json).length;
             // step may equal the current question, or the one just answered (hint request racing the answer save).
             if(!m||b.step<0||b.step>=m.questions.length||b.step>answered||!m.questions[b.step].hintAr)return fail(res,400,'invalid_hint');
             world=m.world;itemId=m.id;step=b.step;sessionId=b.sessionId;key='MISSION:'+sessionId+':'+step;
@@ -443,7 +492,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='POST'&&p==='/api/attempts'){
           if(!requireRole(res,s,['LEARNER']))return;if(limited('attempt:'+s.learner_id,40))return fail(res,429,'rate_limited');
-          const b=await body(req);let result;try{const resolved=runtimeMission(db,b.missionId,missions);if(!resolved)throw new Error('invalid_attempt');result=scoreMissionData(resolved.mission,b.answers)}catch{return fail(res,400,'invalid_attempt')}
+          const b=await body(req);let result;try{const resolved=runtimeMission(db,b.missionId,missions,cmsMode());if(!resolved)throw new Error('invalid_attempt');result=scoreMissionData(resolved.mission,b.answers)}catch{return fail(res,400,'invalid_attempt')}
           const count=db.prepare('SELECT count(*) AS n FROM attempts WHERE learner_id=? AND mission_id=?').get(s.learner_id,b.missionId).n+1,at=now();
           const next=nextReviewAt(at,result.score,result.total,count),attemptId=id();
           const attemptHints=hintsFor(s.learner_id,"session_id IS NULL AND item_id=? AND created_at>COALESCE((SELECT max(created_at) FROM attempts WHERE learner_id=? AND mission_id=?),'')",b.missionId,s.learner_id,b.missionId);
@@ -456,7 +505,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const b=await body(req);if(!['MISSION','PRACTICE'].includes(b.mode)||typeof b.missionId!=='string')return fail(res,400,'invalid_session');
           let sessionRow=db.prepare("SELECT * FROM learning_sessions WHERE learner_id=? AND mission_id=? AND mode=? AND status='IN_PROGRESS' ORDER BY updated_at DESC LIMIT 1").get(s.learner_id,b.missionId,b.mode);
           // An in-progress session is resumed even if the mission was retired since (it carries its own snapshot).
-          const resolved=sessionRow?null:runtimeMission(db,b.missionId,missions);if(!sessionRow&&!resolved)return fail(res,400,'invalid_session');
+          const resolved=sessionRow?null:runtimeMission(db,b.missionId,missions,cmsMode());if(!sessionRow&&!resolved)return fail(res,400,'invalid_session');
           if(!sessionRow){const sessionId='session-'+id(),at=now();db.prepare('INSERT INTO learning_sessions(id,learner_id,mission_id,mode,status,answers_json,attempt_id,created_at,updated_at,content_version,content_snapshot) VALUES(?,?,?,?,?,?,?,?,?,?,?)').run(sessionId,s.learner_id,b.missionId,b.mode,'IN_PROGRESS','[]',null,at,at,resolved.version,JSON.stringify(resolved.mission));emit(s.learner_id,{verb:'started',objectType:'session',objectId:sessionId,sessionId,source:b.mode.toLowerCase(),dedupeKey:'session-start:'+sessionId});sessionRow=db.prepare('SELECT * FROM learning_sessions WHERE id=?').get(sessionId)}
           return json(res,200,{session:{id:sessionRow.id,missionId:sessionRow.mission_id,mode:sessionRow.mode,status:sessionRow.status,answers:JSON.parse(sessionRow.answers_json),attemptId:sessionRow.attempt_id,contentVersion:sessionRow.content_version}});
         }
@@ -573,7 +622,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           // Live AI only when the operator configured a provider AND this child's guardian opted in.
           // Any failure (limit, unsafe input/output, provider error) falls back to rule-based guidance.
           let reply=guidance.reply,mode='GUIDED_RULES',fallback;
-          if(aiGuide&&learnerControls(s.learner_id).liveAiAllowed){
+          if(aiGuide&&engineRoomActive('E17')&&learnerControls(s.learner_id).liveAiAllowed){
             const learnerRow=db.prepare('SELECT age_band FROM learners WHERE id=?').get(s.learner_id),companion=companions.find(c=>c.id===b.companionId),mission=liveList.find(m=>m.id===b.missionId);
             const controller=new AbortController();if(!aiInflight.has(s.learner_id))aiInflight.set(s.learner_id,new Set());aiInflight.get(s.learner_id).add(controller);
             let live;try{live=await aiGuide({learnerId:s.learner_id,message:b.message.trim(),companion:companion.en,companionId:companion.id,missionWorld:mission?.world,ageBand:learnerRow?.age_band||'7-15',missionTitle:mission?.en,signal:controller.signal})}finally{aiInflight.get(s.learner_id)?.delete(controller)}
@@ -581,6 +630,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
             if(!session(req))return fail(res,401,'sign_in_required'); // consent withdrawn or child deleted mid-call
             const still=learnerControls(s.learner_id);
             if(!still.guidesEnabled)return fail(res,403,'guides_disabled_by_guardian');
+            // E17 feeds the engine room: a good answer is a run; a provider failure or a blocked reply is a counted error (fixed codes only).
+            try{if(live.ok)room.recordRun('E17');else if(live.reason==='error'||live.reason==='blocked_output')room.recordError('E17',live.reason==='error'?'provider_error':'blocked_output')}catch{providerLog({level:'error',msg:'engine_room_feed_failed',engine:'E17'})}
             if(live.ok&&still.liveAiAllowed){reply=live.reply;mode='LIVE_AI'}
             else fallback=(controller.signal.aborted||!still.liveAiAllowed)?'consent_revoked':live.reason;
           }
@@ -601,8 +652,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         const parentChild=p.match(/^\/api\/parents\/children\/([^/]+)\/(dashboard|progress|activity|reflections|safety|time-limits|monthly-report)$/);if(parentChild){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,parentChild[1]))return;const learnerId=parentChild[1],view=parentChild[2],shot=snapshot(learnerId);if(method==='GET'){if(view==='monthly-report'){const current=cairoMonth(),raw=url.searchParams.get('month'),month=raw===null?current:raw;if(!validReportMonth(month))return fail(res,400,'invalid_month');const {end}=monthBounds(month),{start}=monthBounds(previousMonth(month)),from=new Date(start).toISOString(),to=new Date(end).toISOString();const usageByDay=db.prepare('SELECT day,count(*) AS minutes FROM learner_usage_minutes WHERE learner_id=? AND day>=? AND day<=? GROUP BY day').all(learnerId,from.slice(0,10),to.slice(0,10));const hintEvents=db.prepare('SELECT source,world,item_id AS itemId,created_at AS at FROM hint_events WHERE learner_id=? AND created_at>=? AND created_at<?').all(learnerId,from,to);return json(res,200,{...monthlyReport({evidence:shot.evidence,projects:shot.projects,usageByDay,hintEvents,worlds,worldOfMission:worldLookup(),month,authoritativeMastery:shot.mastery}),currentMonth:current})}if(view==='dashboard')return json(res,200,{...shot,insights:guardianInsights(learnerId,shot)});if(view==='progress')return json(res,200,{completed:shot.completed,mastery:shot.mastery,recommendation:shot.recommendation,dailyGoal:shot.dailyGoalProgress,insights:guardianInsights(learnerId,shot)});if(view==='activity')return json(res,200,{evidence:shot.evidence,usage:timeLimitStatus(learnerId)});if(view==='reflections')return json(res,200,{reflections:db.prepare("SELECT p.id AS projectId,p.title,n.body,n.updated_at AS updatedAt FROM project_notes n JOIN projects p ON p.id=n.project_id WHERE p.learner_id=? AND n.stage='REFLECTION' ORDER BY n.updated_at DESC").all(learnerId)});if(view==='safety')return json(res,200,{controls:learnerControls(learnerId),timeLimits:timeLimitStatus(learnerId)})}if(method==='POST'&&view==='time-limits'){const b=await body(req);if(!Number.isInteger(b.dailyMinutes)||b.dailyMinutes<10||b.dailyMinutes>240||!Number.isInteger(b.weeklyMinutes)||b.weeklyMinutes<30||b.weeklyMinutes>1200||b.weeklyMinutes<b.dailyMinutes||!Number.isInteger(b.bedtimeHour)||b.bedtimeHour<0||b.bedtimeHour>23)return fail(res,400,'invalid_time_limits');db.prepare('INSERT INTO learner_time_limits VALUES(?,?,?,?,?) ON CONFLICT(learner_id) DO UPDATE SET daily_minutes=excluded.daily_minutes,weekly_minutes=excluded.weekly_minutes,bedtime_hour=excluded.bedtime_hour,updated_at=excluded.updated_at').run(learnerId,b.dailyMinutes,b.weeklyMinutes,b.bedtimeHour,now());return json(res,200,{timeLimits:timeLimits(learnerId),status:timeLimitStatus(learnerId)})}}
         const controlsRoute=p.match(/^\/api\/guardian\/children\/([^/]+)\/controls$/);
         if(controlsRoute){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,controlsRoute[1]))return;
-          if(method==='GET')return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide}});
-          if(method==='PATCH'){const b=await body(req);if(typeof b.guidesEnabled!=='boolean'||typeof b.voiceEnabled!=='boolean'||(b.liveAiAllowed!==undefined&&typeof b.liveAiAllowed!=='boolean'))return fail(res,400,'invalid_controls');const keepLiveAi=b.liveAiAllowed===undefined?(learnerControls(controlsRoute[1]).liveAiAllowed?1:0):(b.liveAiAllowed?1:0);db.prepare('INSERT INTO learner_controls(learner_id,guides_enabled,voice_enabled,updated_at,live_ai_allowed) VALUES(?,?,?,?,?) ON CONFLICT(learner_id) DO UPDATE SET guides_enabled=excluded.guides_enabled,voice_enabled=excluded.voice_enabled,live_ai_allowed=excluded.live_ai_allowed,updated_at=excluded.updated_at').run(controlsRoute[1],b.guidesEnabled?1:0,b.voiceEnabled?1:0,now(),keepLiveAi);audit(s.user_id,b.liveAiAllowed===undefined?'LEARNER_CONTROLS_UPDATED':'LEARNER_LIVE_AI_'+(b.liveAiAllowed?'ALLOWED':'REVOKED'),'learner',controlsRoute[1]);if(!keepLiveAi||!b.guidesEnabled)abortLiveAI(controlsRoute[1]);return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide}})}
+          if(method==='GET')return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide&&engineRoomActive('E17')}});
+          if(method==='PATCH'){const b=await body(req);if(typeof b.guidesEnabled!=='boolean'||typeof b.voiceEnabled!=='boolean'||(b.liveAiAllowed!==undefined&&typeof b.liveAiAllowed!=='boolean'))return fail(res,400,'invalid_controls');const keepLiveAi=b.liveAiAllowed===undefined?(learnerControls(controlsRoute[1]).liveAiAllowed?1:0):(b.liveAiAllowed?1:0);db.prepare('INSERT INTO learner_controls(learner_id,guides_enabled,voice_enabled,updated_at,live_ai_allowed) VALUES(?,?,?,?,?) ON CONFLICT(learner_id) DO UPDATE SET guides_enabled=excluded.guides_enabled,voice_enabled=excluded.voice_enabled,live_ai_allowed=excluded.live_ai_allowed,updated_at=excluded.updated_at').run(controlsRoute[1],b.guidesEnabled?1:0,b.voiceEnabled?1:0,now(),keepLiveAi);audit(s.user_id,b.liveAiAllowed===undefined?'LEARNER_CONTROLS_UPDATED':'LEARNER_LIVE_AI_'+(b.liveAiAllowed?'ALLOWED':'REVOKED'),'learner',controlsRoute[1]);if(!keepLiveAi||!b.guidesEnabled)abortLiveAI(controlsRoute[1]);return json(res,200,{controls:{...learnerControls(controlsRoute[1]),liveAiAvailable:!!aiGuide&&engineRoomActive('E17')}})}
         }
         const timeLimitsRoute=p.match(/^\/api\/guardian\/children\/([^/]+)\/time-limits$/);
         if(timeLimitsRoute){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,timeLimitsRoute[1]))return;
@@ -621,27 +672,30 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         const remove=p.match(/^\/api\/guardian\/children\/([^/]+)$/);
         if(method==='DELETE'&&remove){if(!requireRole(res,s,['GUARDIAN']))return;if(!linked(res,s,remove[1]))return;const b=await body(req);if(b.confirm!==remove[1])return fail(res,400,'confirmation_required');abortLiveAI(remove[1]);db.prepare('DELETE FROM learners WHERE id=? AND guardian_id=?').run(remove[1],s.user_id);audit(s.user_id,'LEARNER_DELETED','learner',remove[1]);return json(res,200,{deleted:true})}
-        if((p.startsWith('/api/admin/')||p.startsWith('/api/moderation/'))&&s&&!s.learner_id&&!staffRouteAllowed(staffRole(s),method,p))return fail(res,403,'forbidden');
-        if(method==='GET'&&p==='/api/admin/staff'){if(!requireRole(res,s,['ADMIN']))return;if(!['SUPER_ADMIN','ADMIN'].includes(staffRole(s)))return fail(res,403,'forbidden');return json(res,200,{staff:db.prepare("SELECT u.id,u.display_name AS name,u.email,u.role,r.role AS staffRole FROM users u LEFT JOIN staff_roles r ON r.user_id=u.id WHERE u.role IN ('ADMIN','MODERATOR') ORDER BY u.created_at").all().map(x=>({...x,staffRole:x.staffRole||STAFF_ROLE_DEFAULT[x.role]}))})}
+        if(method==='GET'&&p==='/api/admin/staff'){if(!requireRole(res,s,['ADMIN']))return;if(![...TOP_ROLES,'ADMIN'].includes(staffRole(s)))return fail(res,403,'forbidden');return json(res,200,{staff:db.prepare("SELECT u.id,u.display_name AS name,u.email,u.role,r.role AS staffRole FROM users u LEFT JOIN staff_roles r ON r.user_id=u.id WHERE u.role IN ('ADMIN','MODERATOR') ORDER BY u.created_at").all().map(x=>({...x,staffRole:x.staffRole||STAFF_ROLE_DEFAULT[x.role]}))})}
         const staffRoleWrite=p.match(/^\/api\/admin\/staff\/([^/]+)\/role$/);
         if(method==='PUT'&&staffRoleWrite){
           // Only a SUPER_ADMIN may set a staff role. Targets are staff accounts only (never guardians or
           // children); nobody changes their own role, so the last SUPER_ADMIN cannot lock everyone out.
-          if(!requireRole(res,s,['ADMIN']))return;if(staffRole(s)!=='SUPER_ADMIN')return fail(res,403,'super_admin_required');
+          if(!requireRole(res,s,['ADMIN']))return;if(!TOP_ROLES.includes(staffRole(s)))return fail(res,403,'super_admin_required');
           const target=staffRoleWrite[1],b=(await body(req))||{},role=String(b.role||'');
           if(!Object.hasOwn(STAFF_TO_USER_ROLE,role))return fail(res,400,'invalid_staff_role');
           if(target===s.user_id)return fail(res,409,'cannot_change_own_role');
+          // Making someone a top role, or taking a top role away, always needs a fresh step-up in this session, whatever the flag says (a stolen session cannot demote the other owners).
+          const currentRole=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role;
+          if((TOP_ROLES.includes(role)||TOP_ROLES.includes(currentRole))&&!stepUpActive(db,s.user_id,s.session_hash))return fail(res,403,'step_up_required');
           const u=db.prepare("SELECT id,role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!u)return fail(res,404,'staff_not_found');
           // Re-check inside one synchronous transaction (no await between the checks and the write), so two
           // SUPER_ADMINs demoting each other at the same time cannot both pass: the second finds it is no
           // longer SUPER_ADMIN. A demotion that would leave no SUPER_ADMIN is refused as well.
           let before;
           db.exec('BEGIN');try{
-          if(staffRole(s)!=='SUPER_ADMIN'){db.exec('ROLLBACK');return fail(res,403,'super_admin_required')}
+          if(!TOP_ROLES.includes(staffRole(s))){db.exec('ROLLBACK');return fail(res,403,'super_admin_required')}
           const t=db.prepare("SELECT role FROM users WHERE id=? AND role IN ('ADMIN','MODERATOR')").get(target);if(!t){db.exec('ROLLBACK');return fail(res,404,'staff_not_found')}
           before=db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(target)?.role||STAFF_ROLE_DEFAULT[t.role];
-          if(before==='SUPER_ADMIN'&&role!=='SUPER_ADMIN'&&db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role='SUPER_ADMIN' AND u.role='ADMIN' AND r.user_id<>?").get(target).n<1){db.exec('ROLLBACK');return fail(res,409,'last_super_admin')}
-          db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
+          if((TOP_ROLES.includes(role)||TOP_ROLES.includes(before))&&!stepUpActive(db,s.user_id,s.session_hash)){db.exec('ROLLBACK');return fail(res,403,'step_up_required')}
+          if(TOP_ROLES.includes(before)&&!TOP_ROLES.includes(role)&&db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role IN ('SUPER_ADMIN','OWNER') AND u.role='ADMIN' AND r.user_id<>?").get(target).n<1){db.exec('ROLLBACK');return fail(res,409,'last_super_admin')}
+          db.prepare('INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET role=excluded.role,granted_by=excluded.granted_by,granted_at=excluded.granted_at').run(target,role,s.user_id,now());db.prepare('UPDATE users SET role=? WHERE id=?').run(STAFF_TO_USER_ROLE[role],target);clearStepUp(db,target);audit(s.user_id,'STAFF_ROLE_SET:'+before+'->'+role,'user',target);db.exec('COMMIT')}catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
           return json(res,200,{id:target,staffRole:role,role:STAFF_TO_USER_ROLE[role]});
         }
         if(method==='GET'&&p==='/api/moderation/queue'){if(!requireRole(res,s,['MODERATOR','ADMIN']))return;auditRead(s.user_id,'STAFF_READ_REPORTS','report_read','queue');return json(res,200,{reports:db.prepare('SELECT id,reason,status,created_at FROM reports WHERE status=? ORDER BY created_at ASC').all('OPEN')})}
@@ -736,7 +790,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     }catch(e){if(e.status)return fail(res,e.status,e.message);console.error('API error',requestId,e?.message);fail(res,500,'server_error')}
   }
   const server=http.createServer(handler);
-  return {server,db,cleanupExpired,close:()=>{server.close();db.close()}};
+  return {server,db,cleanupExpired,runScheduled,close:()=>{server.close();db.close()}};
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
@@ -754,6 +808,8 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   // Hourly cleanup of expired sessions and one-time tokens (also once at startup).
   const sweep=()=>{try{const removed=app.cleanupExpired();if(removed.sessions||removed.resets||removed.verifications||removed.auditReads)log({level:'info',msg:'expired_records_removed',...removed})}catch(e){log({level:'error',msg:'cleanup_failed',detail:e?.message})}};
   sweep();const sweeper=setInterval(sweep,3600_000);sweeper.unref();
+  // T017: automation rules, threshold alerts and alert emails, once a minute (each is off until its own flag is ON).
+  const scheduled=setInterval(()=>{app.runScheduled().catch(e=>log({level:'error',msg:'scheduled_failed',detail:e?.message}))},60_000);scheduled.unref();
   app.server.listen(config.port,'0.0.0.0',()=>log({level:'info',msg:'listening',port:config.port,production:config.production}));
   // Graceful shutdown: stop accepting connections, then close SQLite so the WAL is checkpointed.
   let stopping=false;
