@@ -48,15 +48,25 @@ test('the numbers: active learners, minutes today, hourly minutes, new masteries
     const o = liveOverview({db: t.app.db, room: m.room, alerts: m.alerts, now: m.now});
     assert.deepEqual(o.activeLearners, {value: 6, hidden: false, windowMin: 15});
     assert.deepEqual(o.learningMinutesToday, {value: 8, hidden: false}, '6 x 1 + 2 minutes (7 children), yesterday is not counted');
-    assert.equal(o.learningMinutesByHour.length, 24); assert.equal(o.learningMinutesByHour[9], 6, '6 children in hour 9');
-    assert.equal(o.learningMinutesByHour[3], null, 'one child alone in hour 3: no number');
-    assert.equal(o.learningMinutesByHour[4], 0, 'an empty hour is 0');
+    assert.equal(o.learningMinutesByHour.length, 24);
+    assert.ok(o.learningMinutesByHour.every(v => v === null), 'hour 3 has one child, so the whole hourly series is hidden (the day total minus the hours would give that child back)');
     assert.deepEqual(o.newMasteriesToday, {value: 6, hidden: false});
     assert.equal(o.costTodayUsd, 1.23);
     assert.deepEqual(o.incidents, {openReports: 1, openAlerts: 1, pausedEngines: 1});
     assert.equal(o.factory.status, 'paused');
     assert.deepEqual(o.factory.engines.map(e => [e.id, e.status, e.built]), [['E14', 'active', false], ['E15', 'paused', false]]);
     assert.equal(o.generatedAt, NOW);
+  } finally { await t.stop(); }
+});
+
+test('hourly minutes show when every hour has at least five children, and the day total matches the hours', async () => {
+  const t = await startAdminApp();
+  try {
+    const kids = seedLearners(t, 6), m = modules(t);
+    for (const k of kids) { event(t, k.lid, '2026-12-17T09:55:00.000Z', 60000); event(t, k.lid, '2026-12-17T05:10:00.000Z', 120000); }
+    const o = liveOverview({db: t.app.db, room: m.room, alerts: m.alerts, now: m.now});
+    assert.equal(o.learningMinutesByHour[9], 6); assert.equal(o.learningMinutesByHour[5], 12); assert.equal(o.learningMinutesByHour[4], 0, 'an empty hour is 0');
+    assert.equal(o.learningMinutesByHour.reduce((a, b) => a + b, 0), o.learningMinutesToday.value);
   } finally { await t.stop(); }
 });
 

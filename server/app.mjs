@@ -631,7 +631,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
             const still=learnerControls(s.learner_id);
             if(!still.guidesEnabled)return fail(res,403,'guides_disabled_by_guardian');
             // E17 feeds the engine room: a good answer is a run; a provider failure or a blocked reply is a counted error (fixed codes only).
-            if(live.ok)room.recordRun('E17');else if(live.reason==='error'||live.reason==='blocked_output')room.recordError('E17',live.reason==='error'?'provider_error':'blocked_output');
+            try{if(live.ok)room.recordRun('E17');else if(live.reason==='error'||live.reason==='blocked_output')room.recordError('E17',live.reason==='error'?'provider_error':'blocked_output')}catch{providerLog({level:'error',msg:'engine_room_feed_failed',engine:'E17'})}
             if(live.ok&&still.liveAiAllowed){reply=live.reply;mode='LIVE_AI'}
             else fallback=(controller.signal.aborted||!still.liveAiAllowed)?'consent_revoked':live.reason;
           }

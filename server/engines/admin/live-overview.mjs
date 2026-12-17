@@ -18,7 +18,12 @@ export function liveOverview({db, room, alerts, now = () => new Date().toISOStri
   const masteries = db.prepare("SELECT count(*) AS n FROM skill_mastery WHERE state='MASTERED' AND updated_at>=?").get(today).n;
   // Hourly learning minutes for the day, for the small chart: 24 numbers, no child data.
   const byHour = Array.from({length: 24}, () => 0);
-  for (const r of db.prepare("SELECT substr(at,12,2) AS h, COALESCE(SUM(duration_ms),0) AS ms, count(DISTINCT learner_id) AS kids FROM learning_events WHERE at>=? AND duration_ms>0 GROUP BY h").all(today)) byHour[Number(r.h)] = r.kids >= PRIVACY_MIN ? Math.round(r.ms / 60000) : null;
+  let suppressed = false;
+  for (const r of db.prepare("SELECT substr(at,12,2) AS h, COALESCE(SUM(duration_ms),0) AS ms, count(DISTINCT learner_id) AS kids FROM learning_events WHERE at>=? AND duration_ms>0 GROUP BY h").all(today)) {
+    if (r.kids >= PRIVACY_MIN) byHour[Number(r.h)] = Math.round(r.ms / 60000); else { suppressed = true; byHour[Number(r.h)] = null; }
+  }
+  // If any hour is hidden, the whole series is hidden: the day total minus the visible hours would otherwise give the hidden hour back.
+  if (suppressed) byHour.fill(null);
   const factoryEngines = ['E14', 'E15'].map(id => room.card(id));
   const factory = factoryEngines.some(c => c.status === 'paused') ? 'paused' : factoryEngines.every(c => c.built) ? 'running' : 'not_built';
   return {
