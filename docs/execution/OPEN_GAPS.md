@@ -1,0 +1,25 @@
+# OPEN_GAPS
+
+Every gap in work that is merged as partial `[~]` or deferred. Status: `open`, `in progress`, `closed (PR)`. Work order: T012, T013, T014 (batches 2-4), T015 gaps first, then T016 onward. At each phase end, that phase's gaps are closed before the next phase.
+FINISHED needs this table to have no `open` row.
+
+| # | Gap | Task | Needed by | Status |
+|---|---|---|---|---|
+| G1 | UI-02: kit colours and fonts. Default D-UI-1: keep the live look, moved into the kit tokens | T005 | UI-24 clean-up, T074 | open |
+| G2 | Mission runtime does not call the pedagogy mode engine (P-34 now exists) | T012 | T014 batches 2-4 | open |
+| G3 | Level path to project link (needs the mission runtime) | T013 | T014 batches 2-4 | open |
+| G4 | Activity types: batch 1 of 4 done (9 of 66). Batches 2, 3 and 4 not started | T014 | all content tasks, coverage gate P-69 | open |
+| G5 | Kit sample missions use `review.status: "approved"`, which the kit mission schema enum rejects (recorded, kit not edited) | T014 | T014 batch 2 | open |
+| G6 | CMS editor is not schema-aware per activity kind (edits JSON) | T015 | T014 batches 2-4 | open |
+| G7 | CMS preview echoes the band, does not render band-specific content | T015 | T014 batches 2-4 | open |
+| G8 | CMS tree has no `pillar` level | T015 | T016 | open |
+| G9 | No four-eyes review: one ADMIN can run every stage and rollback. Needs the new roles from T016 | T015 | T016 | open |
+| G10 | Search, companion guidance, curriculum and wrong-answer analytics still read the JS mission list, so CMS edits and CMS-only missions are not seen there | T015 | T016 | open |
+| G11 | Drift list (JS file changed after import) is returned by the tree API but not shown on the page | T015 | T016 | open |
+| G12 | CMS page shows status names untranslated, some error codes raw | T015 | T016 | open |
+| G13 | Sessions created before migration 19 have no snapshot and use live content | T015 | none | open (low) |
+| G14 | CMS `source`, `attribution`, `reviewedBy` are free text; a pasted token inside a text value is not detected | T015 | T016 vault | open |
+| G15 | Triggers do not block direct SQL INSERT or INSERT OR REPLACE of content rows | T015 | none | open (low) |
+| G16 | CI: browser gates were one 39.5 min step. Fixed by `docs/execution/ci.next.yml.txt`, which the owner must copy into `.github/workflows/ci.yml` (the agent has no workflow scope) | CI | all tasks | in progress (owner step) |
+| G17 | Auto deploy (`deploy/auto-release.sh`, timer, docs) | CI | live sha = main | in progress |
+| G18 | Reviewer round 2 was not re-reviewed for T015 (security-architect, secrets engineer, code reviewer). Fixes are covered by tests | T015 | none | open (low) |

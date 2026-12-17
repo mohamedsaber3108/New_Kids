@@ -71,16 +71,16 @@ If the database itself is damaged, stop the containers and restore the AWS snaps
 
 ## What is not in this deploy
 
-- T014 (batch 1 activity registry and mission runtime). It is on `kit/t014-p-34`, unmerged. Do not deploy that branch.
-- T015-T076. Not started.
-- UI-02 colours and fonts (needs your D-UI-1 choice).
-- Level-project completion and the pedagogy caller (both wait for P-34).
-- T014 batch 2-4, 66 activity types total.
+- T016-T076: not started. Only T001-T015 are in `main`. Partial tasks `[~]`: T005, T012, T013, T014, T015 (gaps in `docs/execution/OPEN_GAPS.md`).
+- The live server is on `726c5d2` (T001-T004). `main` has T005-T015 on top. Nothing from them is live until the deploy runs.
+- UI-02 colours and fonts (default: keep the live look, moved into the kit tokens).
+- T014 batches 2-4 (57 of 66 activity types), the pedagogy caller and the level-project link.
 
 ## Manual items
 
 - D-UI-1: choose the kit palette and Baloo fonts, or keep the live green look and move it into the kit tokens.
 - D36: GPU spend for the content factory, yes/no and a monthly cap. Until then the factory uses a mock gateway.
 - D42: wheelchair companion, yes/no.
-- Add the UI gate CI job from `docs/execution/ci-ui-gate.yml.txt` to `.github/workflows/ui-gate.yml`; the agent token has no workflow scope.
+- Copy `docs/execution/ci.next.yml.txt` over `.github/workflows/ci.yml` (parallel browser jobs and the UI gate). The agent token has no workflow scope. The older `ci-ui-gate.yml.txt` is replaced by it.
+- Auto deploy setup (one time): `docs/execution/AUTO_DEPLOY_SETUP.md` (added with the auto deploy PR).
 - Rotate the AWS keys that were shared in chat, if that is still outstanding.

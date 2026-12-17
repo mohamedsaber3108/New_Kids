@@ -30,4 +30,4 @@ an instance role allowed `ec2:CreateSnapshot`, and `SNAPSHOT_VOLUME_ID` set. Unt
 
 ## Merged, not deployed
 
-None. T001 to T004 and the release tools went live on 2026-12-15 (see the table above).
+T005 to T015 are merged to `main` (head at 2026-12-17: `d7844e732ca75a5829a2d0a61c3765b401c846c9`, migrations 12 to 19) and are not deployed. Live is `726c5d2` (T001 to T004, the release tools). T005, T012, T013, T014 and T015 are partial (see OPEN_GAPS.md).
