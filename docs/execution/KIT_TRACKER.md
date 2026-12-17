@@ -20,7 +20,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T011 P-41 الصعوبة التكيفية (Elo) وتحليل البنود (requires P-07)
 - [x] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41). Engine, flags, admin report, and the mission runtime asks for the mode and plays the steps in that order. Helpers without a caller are in OPEN_GAPS G19
 - [~] T013 P-33 خريطة المستويات والتقدم والتسكين لكل محور (requires P-42) PARTIAL: level path, placement and guardian; level project link waits on P-34
-- [~] T014 P-34 سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات) (requires P-33) PARTIAL: batch 1 of 4, runtime and key safety; batches 2-4 and kit sample schema gaps open
+- [~] T014 P-34 سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات) (requires P-33) PARTIAL: batches 1 and 2 of 4 (17 of 66 types); batches 3-4 and kit sample schema gaps open
 
 ## 3-control-base (Admin base: CMS, roles, vault, bindings (moved before the factory))
 - [~] T015 P-22 CMS بالنسخ والمصدر (requires P-34) PARTIAL: versions, workflow, pinning, rollback and import done; schema-aware editor per activity kind, band-specific preview, pillar level and a separate reviewer role are open
