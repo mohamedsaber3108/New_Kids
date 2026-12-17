@@ -564,7 +564,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method==='POST'&&p==='/api/assist'){
           if(!requireRole(res,s,['LEARNER']))return;if(!learnerControls(s.learner_id).guidesEnabled)return fail(res,403,'guides_disabled_by_guardian');if(limited('assist:'+s.learner_id,20))return fail(res,429,'rate_limited');
           const b=await body(req);if(typeof b.message!=='string'||b.message.length<1||b.message.length>240||!companions.some(c=>c.id===b.companionId))return fail(res,400,'invalid_message');
-          const live=liveMissions(),guidance=safeGuidance(b.message,b.companionId,b.missionId,live);
+          const liveList=liveMissions(),guidance=safeGuidance(b.message,b.companionId,b.missionId,liveList);
           if(guidance.state==='RESTRICTED')return json(res,200,{...guidance,mode:'GUIDED_RULES'});
           let conversationId=b.conversationId;
           if(conversationId){const existing=db.prepare('SELECT id FROM conversations WHERE id=? AND learner_id=? AND companion_id=?').get(conversationId,s.learner_id,b.companionId);if(!existing)return fail(res,404,'conversation_not_found')}
@@ -574,7 +574,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           // Any failure (limit, unsafe input/output, provider error) falls back to rule-based guidance.
           let reply=guidance.reply,mode='GUIDED_RULES',fallback;
           if(aiGuide&&learnerControls(s.learner_id).liveAiAllowed){
-            const learnerRow=db.prepare('SELECT age_band FROM learners WHERE id=?').get(s.learner_id),companion=companions.find(c=>c.id===b.companionId),mission=live.find(m=>m.id===b.missionId);
+            const learnerRow=db.prepare('SELECT age_band FROM learners WHERE id=?').get(s.learner_id),companion=companions.find(c=>c.id===b.companionId),mission=liveList.find(m=>m.id===b.missionId);
             const controller=new AbortController();if(!aiInflight.has(s.learner_id))aiInflight.set(s.learner_id,new Set());aiInflight.get(s.learner_id).add(controller);
             let live;try{live=await aiGuide({learnerId:s.learner_id,message:b.message.trim(),companion:companion.en,companionId:companion.id,missionWorld:mission?.world,ageBand:learnerRow?.age_band||'7-15',missionTitle:mission?.en,signal:controller.signal})}finally{aiInflight.get(s.learner_id)?.delete(controller)}
             // Re-check consent AFTER the provider answered: a revocation during the call wins.
