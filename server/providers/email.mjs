@@ -33,7 +33,7 @@ export function renderEmail(template, url, kind = null) {
   const lines = template === 'staff-alert'
     ? [alertLines[0], alertLines[1], 'افتح لوحة التحكم لمعرفة التفاصيل. | Open the control center for details.']
     : template === 'password-reset'
-    ? ['طلبنا إعادة تعيين كلمة المرور لحسابك في USAM Kids. الرابط صالح لمدة ١٥ دقيقة ولمرة واحدة.',
+    ? ['طلبنا إعادة تعيين كلمة المرور لحسابك في USAM Kids. الرابط صالح لمدة 15 دقيقة ولمرة واحدة.',
        'A password reset was requested for your USAM Kids account. The link works once and expires in 15 minutes.',
        'إذا لم تطلب ذلك، تجاهل هذه الرسالة. | If you did not request this, ignore this email.']
     : ['شكرًا لتسجيلك في USAM Kids. أكّد بريدك لتتمكن من إنشاء ملفات أطفالك. الرابط صالح ليوم واحد.',

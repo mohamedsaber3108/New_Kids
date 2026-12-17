@@ -12,8 +12,8 @@ If the browser is missing: `rm ~/.cache/ms-playwright` (a dangling link to /tmp)
 A full `npm test` that prints nothing means it hung: run `node --test --test-reporter=spec tests/*.test.mjs` to see where.
 
 ## State at the time of writing
-- On `main`: T001-T004, T006-T012 `[x]`; T005, T013, T014, T015 `[~]`. CI repair, auto deploy code, T012 gap, T015 gap are merged.
-- Open PRs: #78 (T014 batch 2), #79 (T014 batch 3, contains #78). Merge #79 when green, close #78 as included.
+- On `main`: T001-T004, T006-T012 `[x]`; T005, T013, T014, T015 `[~]` (T014 batches 2 and 3 merged in #79). CI repair, auto deploy code, T012 gap, T015 gap are merged.
+- Open PRs: #80 (T016, admin control center 1) and the T017 PR (engine room, automation, alerts, live overview; stacked on #80, contains it). Merge #80 first when green, then the T017 PR after merging main into it. Tick T016 and T017 as `[~]` (partial, gaps G21 to G30).
 - T014 batch 4 depends on later prompts (AI labs, simulations, situations, submit types): it stays open in OPEN_GAPS G4. `block_puzzle` needs Blockly (P-08), `debug_fix` needs a code sandbox.
-- Next in order: T016 (P-63 admin control center 1: roles, TOTP, vault, shell). Existing staff roles live in `staff_roles` (SUPER_ADMIN, ADMIN, CONTENT_EDITOR, SAFETY_MODERATOR, SUPPORT); P-63 adds OWNER, CONTENT_LEAD, FINANCE.
+- Next in order after T017: T018 onward in `kit/12_EXECUTION/task_index.json` order. Control center flags (all OFF) are switched in the panel by a top role with a step-up (`/admin/control`).
 - Owner items: `OWNER_NEEDED.md` (O1 copy `ci.next.yml.txt`, O2 auto deploy setup, O10 distress words).
