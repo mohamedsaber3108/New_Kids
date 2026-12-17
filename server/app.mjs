@@ -25,6 +25,9 @@ import {createAlerts} from './engines/admin/alerts.mjs';
 import {createAutomations} from './engines/admin/automations.mjs';
 import {handleAdminEngineRoutes} from './routes/admin-engines.mjs';
 import {handleAdminAutomationRoutes} from './routes/admin-automation.mjs';
+import {handleAdminGeneratorRoutes} from './routes/admin-generators.mjs';
+import {createGeneratorRegistry} from './engines/generators/generator-registry.mjs';
+import {GENERATOR_DEFINITIONS} from './engines/generators/definitions.mjs';
 import {publishedMissions, runtimeMission, importExistingContent} from './content/content-store.mjs';
 import {loadMissionCatalog} from './engines/activities/catalog.mjs';
 import {seedLevels} from './content/curriculum/levels.mjs';
@@ -138,7 +141,7 @@ function safeGuidance(message,companionId,missionId,missionList=missions){
 
 // The commit this build was started from (set by deploy/deploy.sh as APP_COMMIT). Only a hex sha is ever shown.
 const liveCommit=/^[0-9a-f]{7,40}$/.test(process.env.APP_COMMIT||'')?process.env.APP_COMMIT:'unknown';
-export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch,vaultKey=masterKey(),vaultTesters={}}={}){
+export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch,vaultKey=masterKey(),vaultTesters={},generatorDefinitions=GENERATOR_DEFINITIONS}={}){
   const db=openDatabase(database);
   // T015 gap G10: server-side readers see the live CMS content (published versions first, then the JS list). Raw payloads, never sent to a child as is.
   // The result holds answer keys: read fields one by one, never spread a mission into a learner response.
@@ -170,6 +173,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   // T017: engine room, alerts and automation. The registry must be fully covered or the boot stops (the kit's registerEngine rule).
   {const gap=engineCompleteness();if(gap.missing.length||gap.extra.length)throw new Error('engine_registry_mismatch:'+gap.missing.concat(gap.extra).join(','))}
   const room=createEngineRoom({db,audit,now}),alerts=createAlerts({db,audit,now,room,emailSender,publicOrigin,flagOn,log:providerLog}),automations=createAutomations({db,audit,now,room,alerts,flagOn});
+  // T018: the generator registry and the coverage gate (definitions are code; the database keeps the switch and the last test result).
+  const generators=createGeneratorRegistry({db,definitions:generatorDefinitions,audit,now});
   /** One scheduled step (the server calls it every minute): rules, threshold checks, alert emails. Each part is off until its flag is ON. */
   let scheduledBusy=false;
   async function runScheduled(){
@@ -323,6 +328,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleAdminSecurityRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,vault,totp,passwordMatches:passwordMatchesAsync,flagOn,staffRole,controlFlags:ADMIN_FLAGS,now}))return;
         if(await handleAdminEngineRoutes({s,method,p,req,res,json,fail,body,limited,room}))return;
         if(await handleAdminAutomationRoutes({db,s,method,p,req,res,json,fail,body,limited,room,alerts,automations,now}))return;
+        if(await handleAdminGeneratorRoutes({s,method,p,req,res,json,fail,body,limited,generators}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
@@ -790,7 +796,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     }catch(e){if(e.status)return fail(res,e.status,e.message);console.error('API error',requestId,e?.message);fail(res,500,'server_error')}
   }
   const server=http.createServer(handler);
-  return {server,db,cleanupExpired,runScheduled,close:()=>{server.close();db.close()}};
+  return {server,db,cleanupExpired,runScheduled,generators,close:()=>{server.close();db.close()}};
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

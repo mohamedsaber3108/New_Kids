@@ -6,6 +6,7 @@ import {api} from '../api.js';
 import {Live} from './live.jsx';
 import {Engines} from './engines.jsx';
 import {Automation} from './automation.jsx';
+import {Generators} from './generators.jsx';
 import './admin-control.css';
 
 const ERRORS = {
@@ -46,13 +47,15 @@ const ERRORS = {
   dry_run_failed: ['فشلت تجربة القاعدة.', 'The dry-run failed.'],
   not_enabled: ['القاعدة غير مفعّلة.', 'The rule is not switched on.'],
   automation_disabled: ['الأتمتة متوقفة: شغّل العلم AUTOMATION_ENABLED أولًا.', 'Automation is off: turn the AUTOMATION_ENABLED flag on first.'],
+  tests_required: ['شغّل اختبار الخصائص (10 آلاف بذرة) لنسخة المولّد الحالية أولًا.', 'Run the property test (10,000 seeds) for the current version of the generator first.'],
+  invalid_level: ['محور أو مستوى غير صحيح.', 'The domain or level is not valid.'],
   invalid_alert: ['قيمة تنبيه غير صحيحة.', 'An alert value is not valid.'],
   invalid_flag: ['قيمة العلم غير صحيحة.', 'The flag value is not valid.'],
 };
 const PROVIDERS = ['ai', 'email', 'payments', 'voice', 'storage', 'other'];
 
 export function AdminControl({tr, lang, nav, path}) {
-  const view = {'/admin/control/secrets': 'secrets', '/admin/control/security': 'security', '/admin/control/live': 'live', '/admin/control/engines': 'engines', '/admin/control/automation': 'automation'}[path.replace(/\/$/, '')] || 'home';
+  const view = {'/admin/control/secrets': 'secrets', '/admin/control/security': 'security', '/admin/control/live': 'live', '/admin/control/engines': 'engines', '/admin/control/automation': 'automation', '/admin/control/generators': 'generators'}[path.replace(/\/$/, '')] || 'home';
   const [status, setStatus] = useState(null);
   const [error, setError] = useState('');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -117,6 +120,7 @@ export function AdminControl({tr, lang, nav, path}) {
           : view === 'live' ? <Live tr={tr} say={say} status={status}/>
           : view === 'engines' ? <Engines tr={tr} say={say}/>
           : view === 'automation' ? <Automation tr={tr} say={say}/>
+          : view === 'generators' ? <Generators tr={tr} say={say}/>
           : <Home tr={tr} say={say} status={status} refresh={refresh} nav={nav} label={label}/>}
       </section>
     </div>
