@@ -1,0 +1,4 @@
+# Scoped ignores for the gitleaks scan. One exact fingerprint per entry, with the reason on the line above. Never ignore a whole file or a rule.
+
+# tests/admin-vault.test.mjs line 15: the fake test value 'sk-live-ZZtop...' that the vault test writes and then proves is never returned. It is not a real key.
+92726278843e27d1257423ef33f11d6b08d2ae23:tests/admin-vault.test.mjs:generic-api-key:15
