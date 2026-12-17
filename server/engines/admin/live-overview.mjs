@@ -28,6 +28,7 @@ export function liveOverview({db, room, alerts, now = () => new Date().toISOStri
   const factory = factoryEngines.some(c => c.status === 'paused') ? 'paused' : factoryEngines.every(c => c.built) ? 'running' : 'not_built';
   return {
     generatedAt: now(),
+    privacyMin: PRIVACY_MIN,
     activeLearners: {...bucket(activeLearners), windowMin: ACTIVE_WINDOW_MS / 60000},
     learningMinutesToday: minutes === null ? {value: null, hidden: true} : {value: Math.round(minutes), hidden: false},
     // null for an hour with fewer than PRIVACY_MIN children; the chart draws it as empty.

@@ -91,11 +91,11 @@ test('deny by default: narrow staff roles reach only their listed routes',async(
 test('two SUPER_ADMINs demoting each other at the same time: one wins, at least one SUPER_ADMIN stays',async()=>{
  const {app,call,login,stepUp}=await start();
  try{
-  const a=await login('admin@x.test',ADMIN_PW),aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
+  let a=await login('admin@x.test',ADMIN_PW);const aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
   const bId=app.db.prepare("SELECT id FROM users WHERE email='mod@x.test'").get().id;
   await stepUp(a,ADMIN_PW);
   assert.equal((await call('/api/admin/staff/'+bId+'/role',{method:'PUT',cookie:a,body:{role:'SUPER_ADMIN'}})).status,200);
-  const b=await login('mod@x.test',MOD_PW);
+  let b=await login('mod@x.test',MOD_PW);
   for(let round=0;round<5;round++){
    await stepUp(a,ADMIN_PW);await stepUp(b,MOD_PW);
    const [x,y]=await Promise.all([
@@ -104,11 +104,13 @@ test('two SUPER_ADMINs demoting each other at the same time: one wins, at least 
    ]);
    const supers=app.db.prepare("SELECT count(*) AS n FROM staff_roles r JOIN users u ON u.id=r.user_id WHERE r.role='SUPER_ADMIN' AND u.role='ADMIN'").get().n;
    assert.ok(supers>=1,'round '+round+': '+supers+' SUPER_ADMIN left');
-   assert.deepEqual([x.status,y.status].sort(),[200,403],'exactly one demotion wins');
+   assert.equal([x.status,y.status].filter(c=>c===200).length,1,'exactly one demotion wins');assert.ok([x.status,y.status].filter(c=>c!==200).every(c=>c===401||c===403),'the other is refused (403, or 401 when its session already ended)');
    // reset: the winner promotes the loser again
    const win=x.status===200?a:b,loserId=x.status===200?bId:aId;
    assert.equal((await call('/api/admin/staff/'+loserId+'/role',{method:'PUT',cookie:win,body:{role:'SUPER_ADMIN'}})).status,200);
    assert.equal(app.db.prepare('SELECT count(*) AS n FROM staff_stepup WHERE user_id=?').get(loserId).n,0,'the demoted person lost any step-up');
+   // the demoted person was signed out by the role change: sign in again for the next round
+   if(loserId===bId)b=await login('mod@x.test',MOD_PW);else a=await login('admin@x.test',ADMIN_PW);
   }
  }finally{app.close()}
 });
@@ -116,11 +118,11 @@ test('two SUPER_ADMINs demoting each other at the same time: one wins, at least 
 test('the in-transaction checks: a caller demoted after the first check is refused; the last SUPER_ADMIN cannot be demoted',async()=>{
  const {app,call,login,stepUp}=await start();
  try{
-  const a=await login('admin@x.test',ADMIN_PW),aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
+  let a=await login('admin@x.test',ADMIN_PW);const aId=app.db.prepare("SELECT id FROM users WHERE email='admin@x.test'").get().id;
   const bId=app.db.prepare("SELECT id FROM users WHERE email='mod@x.test'").get().id;
   // Force the second SUPER_ADMIN row onto a user whose users.role is MODERATOR: it does not count.
   app.db.prepare("INSERT INTO staff_roles(user_id,role,granted_by,granted_at) VALUES(?,'SUPER_ADMIN','test','t') ON CONFLICT(user_id) DO UPDATE SET role='SUPER_ADMIN'").run(bId);
-  const b=await login('mod@x.test',MOD_PW);
+  let b=await login('mod@x.test',MOD_PW);
   // b is not a coarse ADMIN, so requireRole refuses it before anything else.
   assert.equal((await call('/api/admin/staff/'+aId+'/role',{method:'PUT',cookie:b,body:{role:'SUPPORT'}})).status,403);
   assert.equal(app.db.prepare('SELECT role FROM staff_roles WHERE user_id=?').get(aId).role,'SUPER_ADMIN');

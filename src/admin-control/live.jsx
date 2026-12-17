@@ -29,7 +29,7 @@ function Hours({tr, values}) {
     </svg>
     <figcaption>{label}</figcaption>
     <table className="sr-only"><caption>{label}</caption><thead><tr><th scope="col">{tr('الساعة', 'Hour')}</th><th scope="col">{tr('دقائق', 'Minutes')}</th></tr></thead>
-      <tbody>{values.map((v, h) => <tr key={h}><td>{h}</td><td>{v === null ? tr('أقل من 5 أطفال', 'Fewer than 5 children') : v}</td></tr>)}</tbody></table>
+      <tbody>{values.map((v, h) => <tr key={h}><td>{h}</td><td>{v === null ? tr('مخفي (أطفال أقل من الحد)', 'Hidden (too few children)') : v}</td></tr>)}</tbody></table>
   </figure>;
 }
 
@@ -57,7 +57,8 @@ export function Live({tr, say, status}) {
   const ack = id => act(() => api('/admin/alerts/' + id + '/ack', {method: 'POST', body: {}}));
   const save = key => act(async () => { await api('/admin/alerts/thresholds', {method: 'PUT', body: {key, value: Number(draft[key])}}); setNotice(tr('حُفظت العتبة.', 'The threshold is saved.')); await loadThresholds(); });
   const o = data?.overview;
-  const count = c => (c.hidden ? tr('أقل من 5', 'Fewer than 5') : c.value);
+  const min = o?.privacyMin ?? 5;
+  const count = c => (c.hidden ? tr('أقل من ' + min, 'Fewer than ' + min) : c.value);
   const pick = pair => tr(pair[0], pair[1]);
   return <div className="ctl-stack">
     <h2>{tr('النظرة العامة الحية', 'Live overview')}</h2>
