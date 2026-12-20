@@ -8,10 +8,17 @@ on:
 permissions:
   contents: read
 
+env:
+  CI: "1"
+  DO_NOT_TRACK: "1"
+  DISABLE_TELEMETRY: "1"
+  CHROME_PATH: /usr/bin/google-chrome
+
 jobs:
+  # Fast checks: audits, lint, unit tests (includes tests/dockerfile-src-copy.test.mjs), e2e, entrypoint, build, fonts.
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,23 +26,84 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      # Blocking: code that ships to browsers (react, react-dom, lucide-react, fonts; the API has no npm deps).
       - name: Audit shipped dependencies
         run: npm audit --omit=dev --audit-level=high
-      # Informational: build tooling (vite, eslint and friends) runs only on the build machine.
       - name: Audit build tooling (non-blocking)
         run: npm audit --audit-level=high || echo "::warning::build-tool advisories present; see log (not shipped to production)"
-      # Blocking (T-03): ESLint with jsx-a11y on src, recommended rules on server, scripts and tests.
       - name: Lint
         run: npm run lint
       - name: Unit, e2e, entrypoint, production build
         run: npm run verify
-      - name: Real-browser gates (headless Chrome)
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
-        run: npm run verify:ui
 
-  # Blocking (T-03): secret scan over the full git history. Never paste a found value anywhere.
+  # Browser gates that were one 39.5 minute step: the app shell, level path, mission player, CMS and forms.
+  browser-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Browser, level path, mission player, CMS
+        run: npm run verify:browser
+      - name: Forms
+        run: npm run verify:forms
+
+  # Every route in both languages, split in 6 shards. Each route is visited by exactly one shard.
+  routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Routes (shard ${{ matrix.shard }} of 6)
+        env:
+          ROUTE_SHARD: ${{ matrix.shard }}/6
+        run: npm run verify:routes
+
+  # Click sweep, gates and return-to-page (about 5 minutes).
+  navigation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Navigation
+        run: npm run verify:navigation
+
+  # UI gate against the committed baseline (fails only on regressions) and the impeccable budget.
+  ui-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: UI gate
+        run: npm run ui:gate:ci
+      - name: UI gate (impeccable budget)
+        run: npm run ui:gate:impeccable
+
+  # Blocking: secret scan over the full git history. Never paste a found value anywhere.
   secrets:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -63,3 +131,15 @@ jobs:
         run: bash -n deploy/backup.sh && bash -n deploy/deploy.sh
       - name: Real images through the proxy
         run: npm run verify:docker
+
+  # One required check. Green only when every job above is green. Auto deploy reads this run.
+  gate:
+    if: always()
+    needs: [verify, browser-core, routes, navigation, ui-gate, secrets, docker]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: All jobs must succeed
+        run: |
+          echo '${{ toJSON(needs) }}' | grep -q '"result": "\(failure\|cancelled\|skipped\)"' && { echo "a job did not succeed"; exit 1; }
+          echo "all green"
