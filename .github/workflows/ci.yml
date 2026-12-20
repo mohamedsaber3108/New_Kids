@@ -46,6 +46,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Playwright Chromium (used by the level-path, mission-player, CMS and UI gate tests)
+        run: npx playwright install --with-deps chromium
       - name: Browser, level path, mission player, CMS
         run: npm run verify:browser
       - name: Forms
@@ -98,6 +100,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Playwright Chromium (used by the level-path, mission-player, CMS and UI gate tests)
+        run: npx playwright install --with-deps chromium
       - name: UI gate
         run: npm run ui:gate:ci
       - name: UI gate (impeccable budget)
