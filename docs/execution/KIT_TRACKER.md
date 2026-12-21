@@ -105,7 +105,7 @@ Blocked tasks are written as `blocked: D-x`.
 One gap PR per partial task closes everything of that task that does not depend on a later task. Each is named in OPEN_GAPS.md as the closer of its rows. Not counted in the 76.
 
 - [x] GAP-T014 gap PR of T014: the distress screen (O10), flag OFF; what is left of T014 is in OPEN_GAPS.md
-- [ ] GAP-T015 gap PR of T015 (see OPEN_GAPS.md)
+- [x] GAP-T015 gap PR of T015: pillar level, four-eyes review (flag OFF), secret detection, insert guards, second review round
 - [ ] GAP-T016 gap PR of T016 (see OPEN_GAPS.md)
 - [ ] GAP-T017 gap PR of T017 (see OPEN_GAPS.md)
 - [ ] GAP-T018 gap PR of T018 (see OPEN_GAPS.md)

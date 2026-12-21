@@ -199,14 +199,13 @@ function assertPublishable(current) {
 }
 
 /**
- * Four eyes (GAP-T015, G9; only when the control flag CMS_FOUR_EYES is ON): the person who made or edited a draft does not approve its pedagogy review,
- * and the person who publishes is neither an author nor the pedagogy reviewer. The names are kept on the row: edited_by, pedagogy_by, safety_by.
+ * Four eyes (GAP-T015, G9; only when the control flag CMS_FOUR_EYES is ON): neither review step (pedagogy approval, publish) may be done by a person who made
+ * or edited the draft. One other person may do both review steps, so two staff are enough. The names are kept on the row: edited_by, pedagogy_by, safety_by.
  */
 function assertFourEyes(current, to, actor) {
   if (!actor) throw new Error('four_eyes_required');
-  const authors = [current.created_by, current.edited_by].filter(Boolean);
-  if (to === 'SAFETY_REVIEW' && authors.includes(actor)) throw new Error('four_eyes_required');
-  if (to === 'PUBLISHED' && (authors.includes(actor) || current.pedagogy_by === actor)) throw new Error('four_eyes_required');
+  if (!['SAFETY_REVIEW', 'PUBLISHED'].includes(to)) return;
+  if ([current.created_by, current.edited_by].filter(Boolean).includes(actor)) throw new Error('four_eyes_required');
 }
 
 export function transition(db, id, to, at, {actor = null, fourEyes = false} = {}) {
