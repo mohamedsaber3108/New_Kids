@@ -361,6 +361,18 @@ test('a generator whose answer is not a letter must bring parseAnswer and probe 
   assert.throws(() => defineGenerator({...base, meta: {...base.meta, playable: 'no'}, parseAnswer: () => null, probe: () => []}), /meta\.playable/);
 });
 
+test('maze: the hint in the stem names the concept the item needs, in both languages', () => {
+  const words = {'code.L02.s2': [/repeat block/, /التكرار/], 'code.L04.s2': [/if block with the wall sensor/, /«إذا»/], 'code.L07.s1': [/loop inside a loop/, /تكرارًا داخل تكرار/], 'code.L10.s3': [/function/, /دالة/]};
+  for (const [skillId, [en, ar]] of Object.entries(words)) {
+    const {item} = mk(MAZE, 3, skillId);
+    assert.match(item.public.stem.en, en, skillId); assert.match(item.public.stem.ar, ar, skillId);
+    assert.ok(item.public.blocks.includes({'code.L02.s2': 'repeat', 'code.L04.s2': 'if', 'code.L07.s1': 'repeat', 'code.L10.s3': 'call'}[skillId]), skillId);
+  }
+  const seq = mk(MAZE, 3, 'code.L01.s3').item;
+  assert.doesNotMatch(seq.public.stem.en, /Use a|Define a/);
+  assert.deepEqual(seq.public.blocks, ['F', 'L', 'R']);
+});
+
 // ---------------------------------------------------------------- hygiene
 
 test('the coding generator code uses no Math.random, no eval, no Function constructor, no clock and no model name; only pseudo.mjs imports node:vm', () => {
