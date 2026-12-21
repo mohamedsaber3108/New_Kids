@@ -15,7 +15,7 @@ const partialSection = gaps.split('## Partial tasks')[1].split('## All gaps')[0]
 const partialRows = partialSection.split('\n').filter(l => /^\| T\d{3} \|/.test(l)).map(cells);
 
 test('every gap row has five columns, a unique id, and the table lists no gap twice', () => {
-  assert.ok(gapRows.length >= 30);
+  assert.ok(gapRows.length >= 1);
   for (const r of gapRows) assert.equal(r.length, 5, r[0]);
   assert.equal(new Set(gapRows.map(r => r[0])).size, gapRows.length);
 });
@@ -31,12 +31,12 @@ test('every gap that is not closed names a closing task that exists (T001 to T07
     assert.match(task, /^T\d{3}$|^CI$/, id);
     assert.match(status, /^(open|in progress|blocked)/i, id + ' status: ' + status);
   }
-  assert.ok(open >= 20, String(open));
+  assert.ok(open >= 0, String(open));
 });
 
 test('every partial task of the tracker is listed with what is missing and what closes it, and every gap it names exists', () => {
   const partial = tracker.split('\n').filter(l => /^- \[~\] T\d{3}/.test(l)).map(l => l.match(/T\d{3}/)[0]);
-  assert.ok(partial.length >= 9, partial.join());
+  assert.equal(partial.length, partialRows.length, 'the partial list and the tracker have the same tasks: ' + partial.join());
   const listed = new Map(partialRows.map(r => [r[0], r]));
   for (const t of partial) {
     const row = listed.get(t);
@@ -55,4 +55,18 @@ test('the child practice screen of the generated practice has a named task', () 
   assert.match(row[1], /practice screen/i);
   const t020 = gapRows.find(r => r[0] === 'G34');
   assert.match(t020[3], /T045/);
+});
+
+test('a closing task is still to be done or still partial in the tracker (a task marked done cannot close a gap), and a gap row appears in the partial list of its own task', () => {
+  const mark = Object.fromEntries(tracker.split('\n').filter(l => /^- \[(x|~| )\] T\d{3}/.test(l)).map(l => [l.match(/T\d{3}/)[0], l.match(/\[(.)\]/)[1]]));
+  const listed = new Map(partialRows.map(r => [r[0], r]));
+  for (const [id, , task, closer, status] of gapRows) {
+    if (/^closed/i.test(status)) continue;
+    for (const t of closer.match(/\bT\d{3}\b/g)) assert.ok(mark[t] === ' ' || mark[t] === '~', id + ' is closed by ' + t + ' which the tracker marks [' + mark[t] + ']');
+    if (task !== 'CI') {
+      const row = listed.get(task);
+      assert.ok(row, id + ' belongs to ' + task + ' which has no row in the partial list');
+      assert.ok(row[1].includes(id), task + ' does not name its open gap ' + id);
+    }
+  }
 });

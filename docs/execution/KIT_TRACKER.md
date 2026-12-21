@@ -18,7 +18,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T009 P-06 التوصية v2 "الخطوة التالية الأفضل" (requires P-05)
 - [x] T010 P-07 سجل أنواع الأنشطة ومكافحة التلاعب (requires P-06)
 - [x] T011 P-41 الصعوبة التكيفية (Elo) وتحليل البنود (requires P-07)
-- [x] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41). Engine, flags, admin report, and the mission runtime asks for the mode and plays the steps in that order. Helpers without a caller are in OPEN_GAPS G19
+- [~] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41). Engine, flags, admin report, and the mission runtime asks for the mode and plays the steps in that order. Helpers without a caller are in OPEN_GAPS G19 PARTIAL: helpers with no caller yet (faded example, interleaving, free choice, inquiry circle) and the mission mode is not frozen per session (G19)
 - [~] T013 P-33 خريطة المستويات والتقدم والتسكين لكل محور (requires P-42) PARTIAL: level path, placement and guardian; level project link waits on P-34
 - [~] T014 P-34 سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات) (requires P-33) PARTIAL: batches 1 to 3 (23 of 66 types; block_puzzle and debug_fix deferred); batch 4 and kit sample schema gaps open
 
