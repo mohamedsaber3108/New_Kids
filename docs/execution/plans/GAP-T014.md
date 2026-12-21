@@ -16,8 +16,15 @@ One screen for every route where a signed-in child writes text. With the flag `D
 
 ## Data
 - Migration 26 (additive): `reports.urgent INTEGER NOT NULL DEFAULT 0`, `reports.source TEXT`; table `guardian_notices(id PK, guardian_id FK users, learner_id FK learners ON DELETE CASCADE, kind TEXT CHECK(kind IN ('CHILD_NEEDS_SUPPORT')), created_at, seen_at)`. An urgent report keeps the child's text in `reason` (staff only, like every report). A notice holds no text at all.
-- One urgent report and one notice per child per hour at most (a child who writes three sad lines does not flood the guardian or the desk); the calm message is shown every time.
-- Deleting a child deletes the child's urgent reports (the text is the child's data); other reports keep the old rule.
+- `reports.category` (`self_harm`, `danger`, `distress`; `CATEGORY_RANK`). One urgent report per child per hour for the same or a lower class; a MORE serious class always makes a new report (self harm after sadness is never hidden by the hour). The calm message is shown every time.
+- Guardian notice and email only for `self_harm` and `distress` (`GUARDIAN_CATEGORIES`). `danger` (abuse, being hurt) goes to the moderator desk only, because the adult may be the danger.
+- The moderator report keeps only the matched strings (`evidenceOf`, at most 3 of 400 characters), not the rest of the request.
+- Retention: urgent text is removed 30 days after the report is resolved; read guardian notices are deleted after 90 days (`cleanupExpired`).
+- Deleting a child deletes the child's urgent reports (the text is the child's data); the trigger `reports_urgent_with_child` writes an audit line `URGENT_REPORT_DELETED_WITH_CHILD:<status>`. Other reports keep the old rule.
+- A staff alert of kind `urgent_report` (critical, no text) is raised for the desk.
+
+## Review fixes (3 reviewers, round 1)
+Severity bypass by the hour window; joke and place guards (`JOKE_AFTER`, `CONTEXT_AFTER`, `PLACE_AFTER`, `LIFE_PLACE`, `SKILL_AFTER`); invisible characters; the `support` message is added to 4xx answers too (`req._support`); a malformed body is told apart from a screen error; the dialog is a real modal (portal, inert page, Escape, focus return, `aria-modal`, `tel:` link only for a plain 3 to 6 digit number); weariness phrases such as "I am tired of life" are `distress`, not `self_harm`.
 
 ## Flags
 `DISTRESS_SCREEN`, default OFF, a control center flag (top role plus step-up, like the others).

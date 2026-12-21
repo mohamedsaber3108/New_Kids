@@ -219,6 +219,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const aiInflight=new Map();
   function abortLiveAI(learnerId){const set=aiInflight.get(learnerId);if(set)for(const c of set)c.abort();aiInflight.delete(learnerId)}
   // Removes expired sessions and one-time tokens. Returns counts; safe to run repeatedly.
+  const URGENT_TEXT_RETENTION_DAYS=30,SEEN_NOTICE_RETENTION_DAYS=90;
   function cleanupExpired(at=Date.now()){
     try{vault.sweep()}catch{/* the vault table is optional until the migration ran */}
     const auditReads=db.prepare("DELETE FROM audit WHERE target_type IN ('report_read','insights_read','audit_read') AND created_at<?").run(new Date(at-AUDIT_READ_RETENTION_DAYS*86400000).toISOString()).changes;
@@ -226,7 +227,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     const resets=db.prepare('DELETE FROM password_resets WHERE expires_at<=?').run(at).changes;
     const verifications=db.prepare('DELETE FROM email_verifications WHERE expires_at<=?').run(at).changes;
     // GAP-T014 retention (default taken, the owner may change it): the child's text of an urgent report is removed 30 days after the case is resolved; a notice that was read is removed after 90 days.
-    try{db.prepare("UPDATE reports SET reason='[urgent text removed after the retention time]' WHERE urgent=1 AND status<>'OPEN' AND resolved_at<? AND reason NOT LIKE '[urgent text removed%'").run(new Date(at-30*86400000).toISOString());db.prepare('DELETE FROM guardian_notices WHERE seen_at IS NOT NULL AND seen_at<?').run(new Date(at-90*86400000).toISOString())}catch{/* the distress tables are optional until migration 26 ran */}
+    try{db.prepare("UPDATE reports SET reason='[urgent text removed after the retention time]' WHERE urgent=1 AND status<>'OPEN' AND resolved_at<? AND reason NOT LIKE '[urgent text removed%'").run(new Date(at-URGENT_TEXT_RETENTION_DAYS*86400000).toISOString());db.prepare('DELETE FROM guardian_notices WHERE seen_at IS NOT NULL AND seen_at<?').run(new Date(at-SEEN_NOTICE_RETENTION_DAYS*86400000).toISOString())}catch{/* the distress tables are optional until migration 26 ran */}
     return {sessions,resets,verifications,auditReads};
   }
   const rate=new Map();
