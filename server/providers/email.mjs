@@ -25,6 +25,7 @@ export const ALERT_TEXT = Object.freeze({
   voice_rerender: ['نص صوتي تغيّر ويحتاج إعادة تصنيع.', 'Voice text changed and needs a re-render.'],
   engine_paused_auto: ['أُوقف محرك تلقائيًا.', 'An engine was paused automatically.'],
   automation_failed: ['فشلت قاعدة أتمتة.', 'An automation rule failed.'],
+  urgent_report: ['بلاغ عاجل ينتظر مكتب المراجعة.', 'An urgent report is waiting at the review desk.'],
 });
 
 /** Bilingual (Arabic first) plain-text + HTML bodies. Links are escaped for HTML. */

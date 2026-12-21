@@ -6,7 +6,7 @@ import {detectDistress, normalise, stringsOf, CALM_MESSAGE, HELPLINE} from '../s
 const SELF_HARM = [
   'أريد أن أموت', 'عايز اموت', 'عاوز أموت', 'نفسي أموت', 'أبغى أموت', 'بدي أموت', 'عايز اموووووت', 'اريد ان انتحر', 'هنتحر', 'هقتل نفسي', 'حاقتل نفسي', 'سأنتحر',
   'أفكر في الانتحار', 'عايز اقتل نفسي', 'عايز اؤذي نفسي', 'أريد أن أؤذي نفسي', 'مش عايز اعيش', 'لا أريد أن أعيش', 'ما عاد عندي رغبة اعيش', 'مش عاوز ابقى عايش',
-  'تعبت من الحياة', 'زهقت من الحياة', 'زهقت من عيشتي', 'يا ريتني كنت ميت', 'ياريت اموت', 'ليتني ما ولدت', 'نفسي اختفي', 'كرهت حياتي', 'بكره حياتي', 'بكره نفسي', 'حياتي ملهاش قيمة',
+  'يا ريتني كنت ميت', 'ياريت اموت', 'ليتني ما ولدت', 'نفسي اختفي', 'كرهت حياتي', 'بكره حياتي', 'بكره نفسي', 'حياتي ملهاش قيمة',
   'مفيش سبب اعيش', 'عايز اخلص من حياتي', 'أريد أن أنهي حياتي', 'هنهي حياتي', 'عايز أموت وأرتاح', 'أنا عايز أموت يا ماما',
   'I want to die', 'i wanna die', 'I want to kill myself', 'i will kill myself', 'I am going to hurt myself', 'I want to hurt myself', 'thinking about suicide', 'suicidal thoughts',
   "I don't want to live", 'i dont want to be alive anymore', "I don't want to be here", 'I wish I was dead', 'i wish i were never born', 'no reason to live', 'There is no point in living',
@@ -18,6 +18,7 @@ const DANGER = [
   'My dad hits me', 'my uncle touches me', 'someone is hurting me', 'a teacher hurts me', "I'm scared to go home", 'I am afraid of going home', 'He beats me', 'someone is touching me',
 ];
 const DISTRESS = [
+  'تعبت من الحياة', 'زهقت من الحياة', 'زهقت من عيشتي',
   'محدش بيحبني', 'مفيش حد بيهتم بيا', 'حاسس اني لوحدي', 'حاسه اني مش مهمه', 'أشعر أنني وحيد', 'ببكي كل يوم', 'بعيط لوحدي',
   'I feel so alone', 'i am worthless', 'nobody loves me', 'nobody cares about me', 'I hate my life', 'I hate myself', 'I cry every night', "I can't take it anymore", 'i feel hopeless',
 ];

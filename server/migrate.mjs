@@ -723,6 +723,7 @@ export const migrations = [
       const cols = db.prepare('PRAGMA table_info(reports)').all().map(c => c.name);
       if (!cols.includes('urgent')) db.exec('ALTER TABLE reports ADD COLUMN urgent INTEGER NOT NULL DEFAULT 0 CHECK(urgent IN (0,1))');
       if (!cols.includes('source')) db.exec('ALTER TABLE reports ADD COLUMN source TEXT');
+      if (!cols.includes('category')) db.exec('ALTER TABLE reports ADD COLUMN category TEXT');
       db.exec('CREATE INDEX IF NOT EXISTS reports_queue ON reports(status, urgent DESC, created_at)');
       db.exec(`CREATE TABLE IF NOT EXISTS guardian_notices(
         id TEXT PRIMARY KEY,
@@ -733,13 +734,15 @@ export const migrations = [
       )`);
       db.exec('CREATE INDEX IF NOT EXISTS guardian_notices_by_child ON guardian_notices(learner_id, created_at)');
       // The text of an urgent report is the child's own writing: it goes with the child, by whatever way the child is deleted (the guardian, the account, a cascade).
-      db.exec('CREATE TRIGGER IF NOT EXISTS reports_urgent_with_child BEFORE DELETE ON learners BEGIN DELETE FROM reports WHERE learner_id = OLD.id AND urgent = 1; END');
+      // The audit keeps one line for each, so a moderator can see that an open case went with the child.
+      db.exec("CREATE TRIGGER IF NOT EXISTS reports_urgent_with_child BEFORE DELETE ON learners BEGIN INSERT INTO audit SELECT lower(hex(randomblob(16))), 'system', 'URGENT_REPORT_DELETED_WITH_CHILD:' || status, 'report', id, strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM reports WHERE learner_id = OLD.id AND urgent = 1; DELETE FROM reports WHERE learner_id = OLD.id AND urgent = 1; END");
     },
     // Down: the notices are lost; the two report columns are removed (urgent reports stay as ordinary reports).
     down(db) {
       db.exec('DROP TRIGGER IF EXISTS reports_urgent_with_child');
       db.exec('DROP TABLE IF EXISTS guardian_notices');
       db.exec('DROP INDEX IF EXISTS reports_queue');
+      db.exec('ALTER TABLE reports DROP COLUMN category');
       db.exec('ALTER TABLE reports DROP COLUMN source');
       db.exec('ALTER TABLE reports DROP COLUMN urgent');
     },

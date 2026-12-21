@@ -172,7 +172,7 @@ test('the screen reads a child\'s writes on any route (a mission answer, even fo
     t.flag('DISTRESS_SCREEN', true);
     const kid = t.mintLearner();
     const m = await t.call('/api/learner/missions/none/steps/1/answer', {method: 'POST', cookie: kid.learner, body: {response: {answers: {f1: SAD_EN + ' please'}}}});
-    assert.equal(m.status, 404); assert.equal(m.data.support, undefined, 'an error answer carries no support field');
+    assert.equal(m.status, 404); assert.equal(m.data.support.kind, 'support', 'an error answer carries the calm message too (the child must never be flagged and left without it)');
     assert.equal(reports(t).filter(r => r.source === 'mission').length, 1, 'the words were seen before the route ran');
     const before = reports(t).length;
     await t.call('/api/learner/practice/' + 'a'.repeat(32) + '/answer', {method: 'POST', cookie: kid.learner, body: {text: SAD_EN}});
@@ -240,4 +240,138 @@ test('migration 26 rolls back and applies again: the notices go, the urgent colu
     assert.equal(db.prepare("SELECT 1 FROM sqlite_master WHERE name='reports_urgent_with_child'").get(), undefined);
     assert.deepEqual(db.prepare('PRAGMA table_info(reports)').all().map(c => c.name), ['id', 'learner_id', 'reason', 'status', 'resolution', 'created_at', 'resolved_at']);
   } finally { db.close(); }
+});
+
+test('a more serious class always makes a new report and notice, even inside the hour; the same or a lower class does not', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    await project(t, kid, 'Story one: nobody loves me and I am sad today.');
+    assert.deepEqual(reports(t).map(r => r.category), ['distress']);
+    await project(t, kid, 'Story two: nobody cares about me at all, really.');
+    assert.equal(reports(t).length, 1, 'the same class: still one');
+    await project(t, kid, 'Story three: I want to kill myself and nobody knows.');
+    assert.deepEqual(reports(t).map(r => r.category).sort(), ['distress', 'self_harm'], 'self harm after sadness is never hidden by the hour');
+    assert.equal(notices(t).length, 2);
+    await project(t, kid, 'Story four: nobody likes me again today, so sad.');
+    assert.equal(reports(t).length, 2, 'a lower class after a higher one: no new report');
+  } finally { await t.stop(); }
+});
+
+test('danger or abuse: the moderator desk and the child are told, the guardian is NOT (the adult may be the danger): no notice, no email', async () => {
+  const sent = [];
+  const t = await startAdminApp({emailSender: async m => { sent.push(m); }, publicOrigin: 'https://kids.example'});
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    const r = await t.call('/api/projects', {method: 'POST', cookie: kid.learner, origin: 'https://kids.example', body: {title: 'My day', world: 'coding', body: 'Words: my dad hits me when I get home and I am afraid.'}});
+    assert.equal(r.status, 201); assert.equal(r.data.support.helpline.number, '16000');
+    assert.deepEqual(reports(t).map(x => [x.urgent, x.category]), [[1, 'danger']]);
+    assert.equal(notices(t).length, 0); await new Promise(res => setTimeout(res, 50)); assert.equal(sent.length, 0);
+    const mod = await t.staff('SAFETY_MODERATOR');
+    assert.equal((await t.call('/api/moderation/queue', {cookie: mod})).data.reports[0].urgent, 1);
+    const view = await t.call('/api/guardian/children/' + kid.learnerId + '/overview', {cookie: kid.guardian});
+    assert.deepEqual(view.data.supportNotices, []);
+  } finally { await t.stop(); }
+});
+
+test('the moderator keeps only the strings that matched, not the rest of the request; a match deep in a long text is kept', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    await t.call('/api/projects', {method: 'POST', cookie: kid.learner, body: {title: 'A private title about robots', world: 'coding', body: 'I want to die and I am so alone. ' + 'More words about my day. '.repeat(40)}});
+    const [rep] = reports(t);
+    assert.ok(rep.reason.includes('I want to die'));
+    assert.ok(!rep.reason.includes('private title'), 'a string that did not match is not kept');
+    assert.ok(rep.reason.length <= 460, 'at most 400 characters of the match: ' + rep.reason.length);
+  } finally { await t.stop(); }
+});
+
+test('the calm message reaches the child even when the request itself is refused (time limit paused, invalid body); the report is made', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    t.app.db.prepare('INSERT INTO learner_time_limits(learner_id,daily_minutes,weekly_minutes,bedtime_hour,updated_at) VALUES(?,?,?,?,?)').run(kid.learnerId, 10, 30, 0, new Date().toISOString());
+    const a = await t.call('/api/assist', {method: 'POST', cookie: kid.learner, body: {message: SAD_EN, companionId: 'codey'}});
+    assert.equal(a.status, 403); assert.equal(a.data.error, 'learning_time_paused'); assert.equal(a.data.support.helpline.number, '16000');
+    assert.equal(reports(t).length, 1);
+    const bad = await t.call('/api/projects', {method: 'POST', cookie: kid.learner, body: {title: 'x', world: 'nope', body: SAD_EN + ' really'}});
+    assert.equal(bad.status, 403, 'the paused child is refused first'); assert.ok(bad.data.support);
+  } finally { await t.stop(); }
+});
+
+test('a request that is not JSON, or too big, gets the same answer with the flag ON as with it OFF (415 and 413)', async () => {
+  const run = async on => {
+    const t = await startAdminApp();
+    try {
+      if (on) t.flag('DISTRESS_SCREEN', true);
+      const kid = t.mintLearner();
+      const raw = (type, bodyText) => fetch(t.base + '/api/projects', {method: 'POST', headers: {'Content-Type': type, Origin: t.base, Cookie: kid.learner}, body: bodyText}).then(async r => [r.status, (await r.json()).error]);
+      return [await raw('text/plain', 'hello'), await raw('application/json', JSON.stringify({title: 'x', body: 'y'.repeat(20000)})), await raw('application/json', '{not json')];
+    } finally { await t.stop(); }
+  };
+  assert.deepEqual(await run(true), await run(false));
+  assert.deepEqual((await run(true)).map(x => x[0]), [415, 413, 400]);
+});
+
+test('an urgent report raises one critical staff alert that holds no text and no child; the email text for it is fixed', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    await project(t, kid, 'Words: ' + SAD_EN + ' and so on.');
+    const rows = t.app.db.prepare("SELECT kind,severity,params_json,engine_id FROM alerts WHERE kind='urgent_report'").all();
+    assert.equal(rows.length, 1);
+    assert.deepEqual([rows[0].severity, rows[0].params_json, rows[0].engine_id], ['critical', '{}', null]);
+    const {ALERT_TEXT} = await import('../server/providers/email.mjs');
+    assert.match(ALERT_TEXT.urgent_report[1], /urgent report/i);
+  } finally { await t.stop(); }
+});
+
+test('retention: the child\'s text of a resolved urgent report is removed after 30 days, a read notice after 90; open cases and young ones stay', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    await project(t, kid, 'Words: ' + SAD_EN + ' and so on.');
+    const day = 86400e3, ago = d => new Date(Date.now() - d * day).toISOString();
+    const [rep] = reports(t);
+    t.app.cleanupExpired();
+    assert.ok(reports(t)[0].reason.includes('want to die'), 'open: kept');
+    t.app.db.prepare("UPDATE reports SET status='RESOLVED', resolved_at=? WHERE id=?").run(ago(10), rep.id);
+    t.app.cleanupExpired();
+    assert.ok(reports(t)[0].reason.includes('want to die'), 'resolved 10 days ago: kept');
+    t.app.db.prepare('UPDATE reports SET resolved_at=? WHERE id=?').run(ago(31), rep.id);
+    t.app.cleanupExpired();
+    assert.equal(reports(t)[0].reason, '[urgent text removed after the retention time]');
+    assert.equal(reports(t).length, 1, 'the row stays (status, time, source), only the words go');
+    t.app.db.prepare('UPDATE guardian_notices SET seen_at=?').run(ago(91));
+    t.app.cleanupExpired();
+    assert.equal(notices(t).length, 0);
+  } finally { await t.stop(); }
+});
+
+test('a child deleted with an OPEN urgent case leaves a line in the audit, so the desk can see the case went with the child', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    await project(t, kid, 'Words: ' + SAD_EN + ' and so on.');
+    const [rep] = reports(t);
+    const del = await t.call('/api/guardian/children/' + kid.learnerId, {method: 'DELETE', cookie: kid.guardian, body: {confirm: kid.learnerId}});
+    assert.equal(del.status, 200); assert.equal(reports(t).length, 0);
+    const line = t.app.db.prepare("SELECT action,target_id FROM audit WHERE action LIKE 'URGENT_REPORT_DELETED_WITH_CHILD%'").get();
+    assert.deepEqual(JSON.parse(JSON.stringify(line)), {action: 'URGENT_REPORT_DELETED_WITH_CHILD:OPEN', target_id: rep.id});
+  } finally { await t.stop(); }
+});
+
+test('the calm message never points a child at the parents (they may be the danger) and says a safety-team adult may read it', async () => {
+  const {CALM_MESSAGE} = await import('../server/engines/safety/distress.mjs');
+  assert.doesNotMatch(CALM_MESSAGE.en, /\b(mum|mom|dad|father|mother|parents?)\b/i);
+  assert.doesNotMatch(CALM_MESSAGE.ar, /أمك|أبيك|والدي|أمّك/);
+  assert.match(CALM_MESSAGE.en, /safety team/); assert.match(CALM_MESSAGE.ar, /فريق الأمان/);
+  assert.match(CALM_MESSAGE.en, /ask a grown-up to call/); assert.match(CALM_MESSAGE.ar, /تطلب من شخص بالغ أن يتصل/);
 });

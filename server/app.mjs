@@ -5,7 +5,7 @@ import {resolve,join,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {openDatabase} from './db.mjs';
 import {createEmailSender} from './providers/email.mjs';
-import {detectDistress,stringsOf,CALM_MESSAGE,HELPLINE} from './engines/safety/distress.mjs';
+import {evidenceOf,CALM_MESSAGE,HELPLINE,CATEGORY_RANK,GUARDIAN_CATEGORIES} from './engines/safety/distress.mjs';
 import {createAIGuide} from './providers/ai.mjs';
 import {verifyPaymentWebhook,entitlementFor,invalidPaymentEvent} from './providers/payments.mjs';
 import {worldInsights,weeklyActivity,hintSummary} from './engines/insights.mjs';
@@ -69,7 +69,7 @@ async function passwordMatchesAsync(p,h){try{const [salt,hex]=h.split(':');const
 const DUMMY_HASH=passwordHash(randomBytes(12).toString('hex'));
 loadMissionCatalog();
 const securityHeaders={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'strict-origin-when-cross-origin','Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=(), usb=()','Cross-Origin-Resource-Policy':'same-origin','Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"};
-function json(res,code,value,headers={}){const support=res.req?._support;if(support&&code<400&&value&&typeof value==='object'&&!Array.isArray(value)&&value.support===undefined)value={...value,support};res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...securityHeaders,...headers});res.end(JSON.stringify(value))}
+function json(res,code,value,headers={}){const support=res.req?._support;if(support&&value&&typeof value==='object'&&!Array.isArray(value)&&value.support===undefined)value={...value,support};res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...securityHeaders,...headers});res.end(JSON.stringify(value))}
 function fail(res,code,error){json(res,code,{error})}
 function parseCookies(header=''){return Object.fromEntries(header.split(';').map(s=>s.trim().split('=')).filter(a=>a.length===2))}
 function cookie(token,secure){return 'kids_session='+token+'; HttpOnly; Path=/; SameSite=Strict; Max-Age=604800'+(secure?'; Secure':'')}
@@ -225,6 +225,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     const sessions=db.prepare('DELETE FROM sessions WHERE expires_at<=?').run(at).changes;
     const resets=db.prepare('DELETE FROM password_resets WHERE expires_at<=?').run(at).changes;
     const verifications=db.prepare('DELETE FROM email_verifications WHERE expires_at<=?').run(at).changes;
+    // GAP-T014 retention (default taken, the owner may change it): the child's text of an urgent report is removed 30 days after the case is resolved; a notice that was read is removed after 90 days.
+    try{db.prepare("UPDATE reports SET reason='[urgent text removed after the retention time]' WHERE urgent=1 AND status<>'OPEN' AND resolved_at<? AND reason NOT LIKE '[urgent text removed%'").run(new Date(at-30*86400000).toISOString());db.prepare('DELETE FROM guardian_notices WHERE seen_at IS NOT NULL AND seen_at<?').run(new Date(at-90*86400000).toISOString())}catch{/* the distress tables are optional until migration 26 ran */}
     return {sessions,resets,verifications,auditReads};
   }
   const rate=new Map();
@@ -259,20 +261,26 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   function mailGuardianNotice(guardianId){if(!emailSender||!publicOrigin)return;const u=db.prepare('SELECT email FROM users WHERE id=?').get(guardianId);if(!u?.email)return;Promise.resolve().then(()=>emailSender({to:u.email,noticeUrl:publicOrigin.replace(/\/$/,'')+'/guardian',noticeKind:'child_support'})).catch(()=>providerLog({level:'error',msg:'guardian_notice_email_failed'}))}
   function screenChildText(learnerId,payload,source){
     if(!flagOn('DISTRESS_SCREEN'))return null;
-    const text=stringsOf(payload);if(!text)return null;
-    const found=detectDistress(text);if(!found.matched)return null;
+    const found=evidenceOf(payload);if(!found)return null;
     try{
       const at=now(),since=new Date(Date.parse(at)-3600000).toISOString();
-      if(!db.prepare('SELECT 1 FROM reports WHERE learner_id=? AND urgent=1 AND created_at>=? LIMIT 1').get(learnerId,since)){
-        const reportId=id(),learner=db.prepare('SELECT guardian_id FROM learners WHERE id=?').get(learnerId);
-        db.exec('BEGIN IMMEDIATE');
-        try{
-          db.prepare('INSERT INTO reports(id,learner_id,reason,status,created_at,urgent,source) VALUES(?,?,?,?,?,?,?)').run(reportId,learnerId,('[URGENT '+found.category+' / '+source+'] '+text).slice(0,1500),'OPEN',at,1,source);
-          if(learner)db.prepare('INSERT INTO guardian_notices(id,guardian_id,learner_id,kind,created_at) VALUES(?,?,?,?,?)').run(id(),learner.guardian_id,learnerId,'CHILD_NEEDS_SUPPORT',at);
+      db.exec('BEGIN IMMEDIATE');
+      let reportId=null,learner=null;
+      try{
+        // One urgent report an hour for the same or a lower class; a MORE serious class (self harm after sadness) always makes a new one.
+        const last=db.prepare('SELECT category FROM reports WHERE learner_id=? AND urgent=1 AND created_at>=?').all(learnerId,since);
+        if(!last.some(r=>(CATEGORY_RANK[r.category]??9)<=CATEGORY_RANK[found.category])){
+          reportId=id();learner=db.prepare('SELECT guardian_id FROM learners WHERE id=?').get(learnerId);
+          db.prepare('INSERT INTO reports(id,learner_id,reason,status,created_at,urgent,source,category) VALUES(?,?,?,?,?,?,?,?)').run(reportId,learnerId,('[URGENT '+found.category+' / '+source+'] '+found.text).slice(0,1500),'OPEN',at,1,source,found.category);
+          // The guardian is told for self harm and sadness. Never for danger or abuse: the person who is the danger may be in that house (the moderator desk handles it).
+          if(learner&&GUARDIAN_CATEGORIES.includes(found.category))db.prepare('INSERT INTO guardian_notices(id,guardian_id,learner_id,kind,created_at) VALUES(?,?,?,?,?)').run(id(),learner.guardian_id,learnerId,'CHILD_NEEDS_SUPPORT',at);
           audit('system','DISTRESS_FLAGGED','report',reportId);
-          db.exec('COMMIT');
-        }catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
-        if(learner)mailGuardianNotice(learner.guardian_id);
+        }
+        db.exec('COMMIT');
+      }catch(e){if(db.isTransaction)db.exec('ROLLBACK');throw e}
+      if(reportId){
+        try{alerts.raise({kind:'urgent_report',params:{},dedupeKey:'urgent_report:'+reportId})}catch{providerLog({level:'error',msg:'urgent_alert_failed'})}
+        if(learner&&GUARDIAN_CATEGORIES.includes(found.category))mailGuardianNotice(learner.guardian_id);
       }
     }catch{providerLog({level:'error',msg:'distress_screen_failed'})}
     return {kind:'support',message:CALM_MESSAGE,helpline:HELPLINE};
@@ -349,7 +357,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         const s=session(req);
         // GAP-T014: a child's JSON write is read once for distress words (flag DISTRESS_SCREEN). Practice answers are code outputs, not free text.
         if(s?.learner_id&&(method==='POST'||method==='PUT'||method==='PATCH')&&!p.startsWith('/api/learner/practice/')&&(req.headers['content-type']||'').startsWith('application/json')&&flagOn('DISTRESS_SCREEN')){
-          try{const b=await body(req);const support=screenChildText(s.learner_id,b,p.startsWith('/api/assist')?'companion':p.startsWith('/api/projects')?'project':p.startsWith('/api/learner/missions')?'mission':'activity');if(support)req._support=support}catch(e){req._bodyError=e}
+          let parsed;try{parsed=await body(req)}catch(e){req._bodyError=e}
+          if(parsed!==undefined){try{const support=screenChildText(s.learner_id,parsed,p.startsWith('/api/assist')?'companion':p.startsWith('/api/projects')?'project':p.startsWith('/api/learner/missions')?'mission':'activity');if(support)req._support=support}catch{providerLog({level:'error',msg:'distress_screen_failed'})}}
         }
         const learningMutation=s?.learner_id&&method!=='GET'&&method!=='HEAD'&&/^\/api\/(placement|attempts|learning-sessions|activities|projects|assist|hints|learner\/preferences|learner\/missions)/.test(p);
         if(learningMutation&&!timeLimitStatus(s.learner_id).allowed)return fail(res,403,'learning_time_paused');

@@ -9,6 +9,7 @@ const ALERT_TEXT = {
   voice_rerender: ['نص صوتي تغيّر ويحتاج إعادة تصنيع', 'Voice text changed and needs a re-render'],
   engine_paused_auto: ['أُوقف محرك تلقائيًا', 'An engine was paused automatically'],
   automation_failed: ['فشلت قاعدة أتمتة', 'An automation rule failed'],
+  urgent_report: ['بلاغ عاجل ينتظر مكتب المراجعة', 'An urgent report is waiting at the review desk'],
 };
 const SEVERITY = {info: ['معلومة', 'Info'], warning: ['تحذير', 'Warning'], critical: ['حرج', 'Critical']};
 const THRESHOLD_LABEL = {
