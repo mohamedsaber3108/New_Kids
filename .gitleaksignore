@@ -2,3 +2,9 @@
 
 # tests/admin-vault.test.mjs line 15: the fake test value 'sk-live-ZZtop...' that the vault test writes and then proves is never returned. It is not a real key.
 92726278843e27d1257423ef33f11d6b08d2ae23:tests/admin-vault.test.mjs:generic-api-key:15
+
+# tests/cms-gap.test.mjs line 166 (commit 27853b4): a made-up three part value in the list of fake secrets that `looksLikeSecret` must refuse. It is not a real token.
+27853b4b59625091a95121f698d27517f81b7a5a:tests/cms-gap.test.mjs:jwt:166
+
+# tests/cms-gap.test.mjs line 193 (commit 27853b4): the text 'AKIA' plus the letters A to P, a made-up access key id used to prove the CMS refuses it and never stores it. It is not a real key.
+27853b4b59625091a95121f698d27517f81b7a5a:tests/cms-gap.test.mjs:aws-access-token:193

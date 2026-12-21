@@ -154,7 +154,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
   // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
   const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
-  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN'];
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES'];
   for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
   const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
   // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
@@ -373,7 +373,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
-        if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions}))return;
+        if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions,flagOn}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
         if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions,cmsMode());return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
