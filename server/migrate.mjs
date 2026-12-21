@@ -732,9 +732,12 @@ export const migrations = [
         created_at TEXT NOT NULL, seen_at TEXT
       )`);
       db.exec('CREATE INDEX IF NOT EXISTS guardian_notices_by_child ON guardian_notices(learner_id, created_at)');
+      // The text of an urgent report is the child's own writing: it goes with the child, by whatever way the child is deleted (the guardian, the account, a cascade).
+      db.exec('CREATE TRIGGER IF NOT EXISTS reports_urgent_with_child BEFORE DELETE ON learners BEGIN DELETE FROM reports WHERE learner_id = OLD.id AND urgent = 1; END');
     },
     // Down: the notices are lost; the two report columns are removed (urgent reports stay as ordinary reports).
     down(db) {
+      db.exec('DROP TRIGGER IF EXISTS reports_urgent_with_child');
       db.exec('DROP TABLE IF EXISTS guardian_notices');
       db.exec('DROP INDEX IF EXISTS reports_queue');
       db.exec('ALTER TABLE reports DROP COLUMN source');
