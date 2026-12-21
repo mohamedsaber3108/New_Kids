@@ -5,7 +5,7 @@ import {resolve,join,extname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {openDatabase} from './db.mjs';
 import {createEmailSender} from './providers/email.mjs';
-import {evidenceOf,CALM_MESSAGE,HELPLINE,CATEGORY_RANK,GUARDIAN_CATEGORIES} from './engines/safety/distress.mjs';
+import {evidenceOf,CALM_MESSAGE,HELPLINE,GUARDIAN_CATEGORIES} from './engines/safety/distress.mjs';
 import {createAIGuide} from './providers/ai.mjs';
 import {verifyPaymentWebhook,entitlementFor,invalidPaymentEvent} from './providers/payments.mjs';
 import {worldInsights,weeklyActivity,hintSummary} from './engines/insights.mjs';
@@ -268,9 +268,9 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
       db.exec('BEGIN IMMEDIATE');
       let reportId=null,learner=null;
       try{
-        // One urgent report an hour for the same or a lower class; a MORE serious class (self harm after sadness) always makes a new one.
+        // One urgent report an hour for the same class. Sadness after self harm is covered by it; every other class is new (danger after self harm, self harm after sadness).
         const last=db.prepare('SELECT category FROM reports WHERE learner_id=? AND urgent=1 AND created_at>=?').all(learnerId,since);
-        if(!last.some(r=>(CATEGORY_RANK[r.category]??9)<=CATEGORY_RANK[found.category])){
+        if(!last.some(r=>r.category===found.category||(found.category==='distress'&&r.category==='self_harm'))){
           reportId=id();learner=db.prepare('SELECT guardian_id FROM learners WHERE id=?').get(learnerId);
           db.prepare('INSERT INTO reports(id,learner_id,reason,status,created_at,urgent,source,category) VALUES(?,?,?,?,?,?,?,?)').run(reportId,learnerId,('[URGENT '+found.category+' / '+source+'] '+found.text).slice(0,1500),'OPEN',at,1,source,found.category);
           // The guardian is told for self harm and sadness. Never for danger or abuse: the person who is the danger may be in that house (the moderator desk handles it).

@@ -29,7 +29,12 @@ Hour-window severity bypass, joke filter, invisible characters, evidence window,
 Danger not sent to the guardian, corpus, retention, wording, trigger audit line, urgent staff alert without text: all fixed and tested. The wording, the helpline confirmation and a DPIA note are owner items (O10).
 ### accessibility-reviewer: NEEDS WORK → fixed in 3047aa8
 Modal semantics, inert page, focus return, Escape, `aria-describedby`, call link only for a plain number, small screens, only for a learner, border token: all fixed; each is a check in the browser test.
-### testing-reality-checker: see the PR comment of the last review round (read-only run on the final commit)
+### testing-reality-checker: NEEDS WORK → fixed in the commit that follows e4e2fed
+- `server/app.mjs` hour window: danger after self harm inside an hour was dropped (rank compare). Fixed: one report per class; test "self harm and danger are separate classes".
+- `server/engines/safety/distress.mjs` scan limit: a phrase after 5000 characters, in the 61st string or 6 levels deep was not read. Fixed: no depth limit, 400 strings, 20000 characters; test "the whole request is read" (also checks the moderator window holds the match).
+- no-mastery proof used the companion only. Fixed: test "a scored route" runs a SIMULATION_CASE with a sad reflection and compares score, XP, mastery and table counts with an ordinary reflection.
+- Guardian sees a saved project's text (older design): already G37, closers T041 and T073; left open on purpose and told to the owner.
+- Fail open on an unexpected screen error: added to G37 (5).
 
 ## Rollback
 `rollbackMigration(db, 26)`; flag `DISTRESS_SCREEN` stays OFF (default); revert the PR. The debug_fix change only makes the generator stricter.

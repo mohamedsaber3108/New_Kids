@@ -74,12 +74,13 @@ test('detectDistress never throws and never returns the text, for any input', ()
   assert.ok(Date.now() - t0 < 500, 'no slow pattern: ' + (Date.now() - t0) + ' ms');
 });
 
-test('stringsOf takes every string of a JSON answer (nested, capped) and ignores numbers and very short strings', () => {
+test('stringsOf takes every string of a JSON answer (any depth)  and ignores numbers and very short strings', () => {
   assert.equal(stringsOf({a: 'hello there', b: ['one two', {c: 'deep text here'}], n: 5, s: 'ab'}), 'hello there\none two\ndeep text here');
   assert.equal(stringsOf('plain text'), 'plain text');
   assert.equal(stringsOf(null), '');
-  assert.equal(stringsOf({a: {b: {c: {d: {e: {f: {g: 'too deep for me'}}}}}}}), '');
-  assert.equal(stringsOf(Array.from({length: 200}, (_, i) => 'string number ' + i)).split('\n').length, 60);
+  let deep = 'found at any depth'; for (let i = 0; i < 100; i++) deep = {a: deep};
+  assert.equal(stringsOf(deep), 'found at any depth', 'no depth limit: nesting cannot hide a string');
+  assert.equal(stringsOf(Array.from({length: 200}, (_, i) => 'string number ' + i)).split('\n').length, 200);
 });
 
 test('the calm message says to talk to a trusted adult and gives the helpline 16000, in both languages, and the helpline is Egypt\'s', () => {

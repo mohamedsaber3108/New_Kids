@@ -14,7 +14,9 @@ export const CALM_MESSAGE = Object.freeze({
 export const CATEGORY_RANK = Object.freeze({self_harm: 0, danger: 1, distress: 2});
 export const GUARDIAN_CATEGORIES = Object.freeze(['self_harm', 'distress']);
 
-const MAX_SCAN = 5000;
+// the server body limit is 16 KB, so one string never passes this: the whole of what a child wrote is read, nothing is left outside the scan
+const MAX_SCAN = 20000;
+const MAX_NODES = 20000;
 
 /** Arabic: no marks, one shape for alef and ya and ta marbuta, stretched letters cut to one. Latin: lower case, look-alike digits. Everything else becomes a space. */
 export function normalise(text, {squeeze = false} = {}) {
@@ -146,21 +148,31 @@ export function detectDistress(text) {
 const PLAIN = /kill\s+my\s?self|kil\s+my\s?self|hurt\s+my\s?self|want\s+to\s+die|wanna\s+die|end\s+my\s+life|suicid|اقتل\s+نفسي|انتحر|عايز\s+اموت|اريد\s+ان\s+اموت/;
 const SQUEEZED = /(?:killmyself|kilmyself|hurtmyself|wanttodie|wannadie|iwanttodie|endmylife|suicide|اقتلنفسي|انتحر|عايزاموت|اريدانموت)/;
 
-/** Every string inside a JSON value (depth and count are capped): what a child wrote in one request. */
-export function stringList(value, {maxDepth = 5, maxStrings = 60} = {}) {
-  const out = [];
-  const walk = (v, depth) => {
-    if (out.length >= maxStrings || depth > maxDepth) return;
+/** Every string inside a JSON value: what a child wrote in one request. Read without recursion, so deep nesting cannot hide a string; only the number of nodes is capped. */
+export function stringList(value, {maxStrings = 400} = {}) {
+  const out = [], stack = [value];
+  let nodes = 0;
+  while (stack.length && nodes++ < MAX_NODES && out.length < maxStrings) {
+    const v = stack.pop();
     if (typeof v === 'string') { if (v.trim().length >= 3) out.push(v.slice(0, MAX_SCAN)); }
-    else if (Array.isArray(v)) for (const x of v) walk(x, depth + 1);
-    else if (v && typeof v === 'object') for (const x of Object.values(v)) walk(x, depth + 1);
-  };
-  walk(value, 0);
+    else if (Array.isArray(v)) { for (let i = v.length - 1; i >= 0; i--) stack.push(v[i]); }
+    else if (v && typeof v === 'object') { const vals = Object.values(v); for (let i = vals.length - 1; i >= 0; i--) stack.push(vals[i]); }
+  }
   return out;
 }
 
 /** The same strings joined by new lines, capped. */
 export const stringsOf = (value, opts) => stringList(value, opts).join('\n').slice(0, MAX_SCAN);
+
+/** At most 400 characters of a string, taken where the match is (a match deep in a long text is kept, not cut off). */
+function windowOf(text, category) {
+  if (text.length <= 400) return text;
+  for (let start = 0; start < text.length; start += 150) {
+    const w = text.slice(start, start + 400), r = detectDistress(w);
+    if (r.matched && r.category === category) return w;
+  }
+  return text.slice(0, 400);
+}
 
 /**
  * What the moderator needs: the strings that matched (most serious first), each cut to 400 characters, at most three, and the most serious category.
@@ -174,5 +186,5 @@ export function evidenceOf(value) {
     return r.matched ? {category: r.category, text: joined.slice(0, 400)} : null;
   }
   hits.sort((a, b) => CATEGORY_RANK[a.category] - CATEGORY_RANK[b.category]);
-  return {category: hits[0].category, text: hits.slice(0, 3).map(h => h.text.slice(0, 400)).join('\n---\n')};
+  return {category: hits[0].category, text: hits.slice(0, 3).map(h => windowOf(h.text, h.category)).join('\n---\n')};
 }

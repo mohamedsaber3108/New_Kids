@@ -16,7 +16,7 @@ One screen for every route where a signed-in child writes text. With the flag `D
 
 ## Data
 - Migration 26 (additive): `reports.urgent INTEGER NOT NULL DEFAULT 0`, `reports.source TEXT`; table `guardian_notices(id PK, guardian_id FK users, learner_id FK learners ON DELETE CASCADE, kind TEXT CHECK(kind IN ('CHILD_NEEDS_SUPPORT')), created_at, seen_at)`. An urgent report keeps the child's text in `reason` (staff only, like every report). A notice holds no text at all.
-- `reports.category` (`self_harm`, `danger`, `distress`; `CATEGORY_RANK`). One urgent report per child per hour for the same or a lower class; a MORE serious class always makes a new report (self harm after sadness is never hidden by the hour). The calm message is shown every time.
+- `reports.category` (`self_harm`, `danger`, `distress`; `CATEGORY_RANK`). One urgent report per child per hour for the same class; sadness after self harm is covered by the self harm report; every other class is new (danger after self harm, self harm after sadness, is never hidden by the hour). The whole request is read: no depth limit, up to 400 strings, 20000 characters a string (the body limit is 16 KB); the moderator keeps a 400 character window where the match is. The calm message is shown every time.
 - Guardian notice and email only for `self_harm` and `distress` (`GUARDIAN_CATEGORIES`). `danger` (abuse, being hurt) goes to the moderator desk only, because the adult may be the danger.
 - The moderator report keeps only the matched strings (`evidenceOf`, at most 3 of 400 characters), not the rest of the request.
 - Retention: urgent text is removed 30 days after the report is resolved; read guardian notices are deleted after 90 days (`cleanupExpired`).

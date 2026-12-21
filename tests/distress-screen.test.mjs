@@ -375,3 +375,59 @@ test('the calm message never points a child at the parents (they may be the dang
   assert.match(CALM_MESSAGE.en, /safety team/); assert.match(CALM_MESSAGE.ar, /فريق الأمان/);
   assert.match(CALM_MESSAGE.en, /ask a grown-up to call/); assert.match(CALM_MESSAGE.ar, /تطلب من شخص بالغ أن يتصل/);
 });
+
+// ---- reality-check round: the hour window, the scan limits, the scored route
+
+test('self harm and danger are separate classes: danger inside an hour of self harm (and the reverse) is never dropped; the same class twice is one report', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const kid = t.mintLearner();
+    await project(t, kid, 'Story one: ' + SAD_EN + ' and so on.');
+    await project(t, kid, 'Story two: my dad hits me when I get home and I am afraid.');
+    assert.deepEqual(reports(t).map(r => r.category).sort(), ['danger', 'self_harm']);
+    await project(t, kid, 'Story three: my uncle hits me every night, I am afraid of him.');
+    assert.equal(reports(t).length, 2, 'the same class again inside the hour: still two');
+    await project(t, kid, 'Story four: nobody likes me again today, so sad.');
+    assert.equal(reports(t).length, 2, 'sadness after self harm is covered by the self harm report');
+    assert.equal(notices(t).length, 1, 'only self harm told the guardian');
+  } finally { await t.stop(); }
+});
+
+test('the whole request is read: a phrase after 5000 characters, in a 300th string, or 100 levels deep is still found', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const long = t.mintLearner(), many = t.mintLearner(), deep = t.mintLearner();
+    await project(t, long, 'Nothing special here, just a day at school. '.repeat(140) + SAD_EN + '. The end.');
+    assert.equal(reports(t).filter(r => r.learner_id === long.learnerId).length, 1, 'after 5000 characters');
+    const rep = reports(t).find(r => r.learner_id === long.learnerId);
+    assert.ok(rep.reason.includes('want to die'), 'the kept window holds the match, not the first 400 characters');
+    const body = {title: 'My day', world: 'coding', body: 'plain text', extra: Array.from({length: 300}, (_, i) => i === 299 ? SAD_EN : 'plain words ' + i)};
+    await t.call('/api/projects', {method: 'POST', cookie: many.learner, body});
+    assert.equal(reports(t).filter(r => r.learner_id === many.learnerId).length, 1, 'the 300th string');
+    let nest = SAD_EN; for (let i = 0; i < 100; i++) nest = {a: nest};
+    await t.call('/api/projects', {method: 'POST', cookie: deep.learner, body: {title: 'My day', world: 'coding', body: 'plain text', extra: nest}});
+    assert.equal(reports(t).filter(r => r.learner_id === deep.learnerId).length, 1, '100 levels deep');
+  } finally { await t.stop(); }
+});
+
+test('a scored route: the same activity with a sad reflection scores and records exactly as with an ordinary one', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('DISTRESS_SCREEN', true);
+    const plain = t.mintLearner(), sad = t.mintLearner();
+    const post = (who, reflection) => t.call('/api/activities', {method: 'POST', cookie: who.learner, body: {kind: 'SIMULATION_CASE', payload: {id: 'paper-waste', choices: [0, 0, 1], reflection}}});
+    const count = (table, who) => t.app.db.prepare('SELECT count(*) AS n FROM ' + table + ' WHERE learner_id=?').get(who.learnerId).n;
+    const a = await post(plain, 'We measured first and compared numbers.');
+    const b = await post(sad, 'We measured first and ' + SAD_EN + '.');
+    assert.equal(a.status, b.status);
+    const strip = r => JSON.stringify({score: r.data.score, total: r.data.total, world: r.data.world, xp: r.data.snapshot.xp, gamification: r.data.snapshot.gamification, mastery: r.data.snapshot.mastery, recommendation: r.data.snapshot.recommendation});
+    assert.equal(strip(b), strip(a), 'the score and the answer are the same');
+    assert.equal(b.data.support.helpline.number, '16000'); assert.equal(a.data.support, undefined);
+    for (const table of ['learning_events', 'skill_mastery', 'elo_learner_skills']) {
+      try { assert.equal(count(table, sad), count(table, plain), table); } catch (e) { if (/no such column/.test(String(e.message))) continue; throw e; }
+    }
+    assert.equal(reports(t).filter(r => r.learner_id === sad.learnerId).length, 1);
+  } finally { await t.stop(); }
+});
