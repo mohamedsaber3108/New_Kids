@@ -13,6 +13,7 @@ export const TRANSITIONS = {
 };
 export const LIMITS = {title: 200, source: 2000, license: 200, attribution: 500, reviewedBy: 200, payloadBytes: 256 * 1024};
 export const BANDS = ['A', 'B', 'C', 'D'];
+const editorsOf = r => { try { const l = JSON.parse(r.editors_json || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
 
 const row = r => r ? ({...r, ai_generated: !!r.ai_generated, payload: JSON.parse(r.payload_json)}) : null;
 const isText = (v, max) => typeof v === 'string' && v.length <= max;
@@ -47,25 +48,40 @@ const QUESTION_KEYS = new Set(['ar', 'en', 'optionsAr', 'optionsEn', 'answer', '
 // Payloads of every kind must not carry personal data or secrets.
 const SENSITIVE_KEY = /(e-?mail|passw|passcode|pwd|token|secret|apikey|accesskey|privatekey|credential|authoriz|bearer|learnerid|guardianid|session|phone)/i;
 const EMAIL_VALUE = /[^\s@]+@[^\s@]+\.[A-Za-z]{2,}/;
-// GAP-T015 (G14): a pasted token or key in ANY text, in a payload value or in the free text fields (source, license, attribution, reviewer, titles).
-const TOKEN_SHAPES = [
-  /\bgh[pousr]_[A-Za-z0-9]{20,}/, /\bgithub_pat_[A-Za-z0-9_]{20,}/,
+// GAP-T015 (G14): a pasted key or password in ANY text, in a payload value or key or in the free text fields (source, license, attribution, reviewer, titles, ids).
+const SECRET_SHAPES = [
+  /\bgh[pousr]_[A-Za-z0-9]{20,}/, /\bgithub_pat_[A-Za-z0-9_]{20,}/, /\bglpat-[\w-]{20,}/, /\bnpm_[A-Za-z0-9]{30,}/, /\bpypi-[\w-]{40,}/,
   /\b(?:AKIA|ASIA|AGPA|AIDA|AROA)[0-9A-Z]{16}\b/,
-  /\bsk-[A-Za-z0-9_-]{20,}/, /\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}/, /\bxox[abprs]-[A-Za-z0-9-]{10,}/, /\bAIza[0-9A-Za-z_-]{30,}/,
+  /\bsk-[A-Za-z0-9_-]{20,}/, /\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}/, /\bwhsec_[A-Za-z0-9]{20,}/, /\bxox[abprs]-[A-Za-z0-9-]{10,}/, /\bAIza[0-9A-Za-z_-]{30,}/,
+  /\bSG\.[\w-]{16,}\.[\w-]{16,}/, /\bSK[0-9a-f]{32}\b/,
+  /hooks\.slack\.com\/services\/\w+\/\w+\/\w+/i, /discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]{20,}/i, /\b[\w-]{23,28}\.[\w-]{6}\.[\w-]{27,}\b/,
   /\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}/,
-  /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /"private_key"\s*:/, /AccountKey=[A-Za-z0-9+/=]{40,}/,
   /\bBearer\s+[A-Za-z0-9._~+/-]{20,}=*/i,
-  /\b[a-z][a-z0-9+.-]{1,20}:\/\/[^\s/:@]+:[^\s/@]+@/i,          // a password inside a URL
+  /\b[a-z][a-z0-9+.-]{1,20}:\/\/[^\s/:@]+:[^\s/@]+@/i,                                   // a password inside a URL
+  /\b(?:pass(?:word|wd|code)?|pwd|secret|token|api[-_ ]?key)\s*[:=]\s*["']?(?=\S*\d)(?=\S*[A-Za-z])[^\s"']{8,}/i,   // password: hunter2pass
+  /(?:aws|secret)[\w\s:="'-]{0,40}[=: "'\s]([A-Za-z0-9/+]{40})(?![A-Za-z0-9/+])/i,       // an AWS secret access key next to its name
 ];
+const STRICT_PREFIXES = 11;   // the first eleven shapes are specific prefixes; only these are tried again on text with spaces and dots taken out
+const HEX_LABEL = /(?:sha-?\d*|commit|checksum|hash|digest|md5|git|rev)\W{0,3}$/i;      // a labelled hash in a source line is a citation, not a secret
 const entropy = t => { const n = new Map(); for (const c of t) n.set(c, (n.get(c) || 0) + 1); let e = 0; for (const k of n.values()) { const q = k / t.length; e -= q * Math.log2(q); } return e; };
-/** True when the text holds something that looks like a secret: a known token shape, a long hex string, or a long random-looking run (mixed case and digits). */
+/** The same text with the usual disguises removed: invisible characters, Arabic-Indic digits, full-width forms. */
+const plain = t => t.normalize('NFKC').replace(/\p{Cf}/gu, '').replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660)).replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+/**
+ * True when the text holds something that looks like a secret: a known key shape (also when it was split by spaces or dots, or disguised with invisible
+ * characters or Arabic digits), a password or key written next to its name, a long unlabelled hex string, or a long random-looking run (many digits, upper and lower case).
+ */
 export function looksLikeSecret(text) {
   if (typeof text !== 'string' || text.length < 20) return false;
-  if (TOKEN_SHAPES.some(r => r.test(text))) return true;
-  if (/\b[0-9a-f]{40,}\b/i.test(text)) return true;
-  for (const run of text.match(/[A-Za-z0-9+_=-]{32,}/g) || []) {
-    const kinds = [/[a-z]/, /[A-Z]/, /[0-9]/].filter(r => r.test(run)).length;
-    if (kinds >= 3 && entropy(run) >= 3.8) return true;
+  const t = plain(text);
+  if (SECRET_SHAPES.some(r => r.test(t))) return true;
+  const squeezed = t.replace(/[\s.]+/g, '');
+  if (squeezed !== t && SECRET_SHAPES.slice(0, STRICT_PREFIXES).some(r => r.test(squeezed))) return true;
+  for (const m of t.matchAll(/\b[0-9a-f]{40,}\b/gi)) if (!HEX_LABEL.test(t.slice(Math.max(0, m.index - 14), m.index))) return true;
+  for (const run of t.match(/[A-Za-z0-9+_=-]{32,}/g) || []) {
+    const count = re => (run.match(re) || []).length;
+    const digits = count(/[0-9]/g);
+    if (count(/[a-z]/g) >= 4 && count(/[A-Z]/g) >= 4 && digits >= 4 && digits / run.length >= 0.1 && entropy(run) >= 3.8) return true;
   }
   return false;
 }
@@ -74,7 +90,7 @@ function assertNoSensitiveKeys(v, depth = 0) {
   if (depth > 20) throw new Error('invalid_payload');
   if (typeof v === 'string') { if (EMAIL_VALUE.test(v)) throw new Error('invalid_payload'); assertNoSecretText(v); return; }
   if (Array.isArray(v)) return v.forEach(x => assertNoSensitiveKeys(x, depth + 1));
-  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (SENSITIVE_KEY.test(k.toLowerCase().replace(/[^a-z0-9]/g, ''))) throw new Error('invalid_payload'); assertNoSensitiveKeys(x, depth + 1); }
+  if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (SENSITIVE_KEY.test(k.toLowerCase().replace(/[^a-z0-9]/g, ''))) throw new Error('invalid_payload'); assertNoSecretText(k); assertNoSensitiveKeys(x, depth + 1); }
 }
 
 /** One mission payload in the shape the learner runtime scores. Used on create, patch and publish. */
@@ -127,9 +143,9 @@ export function createDraft(db, {id, parentId = null, kind, titleAr, titleEn, pa
   return inTransaction(db, () => {
     checkFields(db, id, {titleAr, titleEn, source, license, attribution, reviewedBy, aiGenerated, parentId, payload, kind});
     if (kind === 'mission') validateMissionPayload(id, payload);
-    db.prepare(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by)
-      VALUES(?,1,?,?,?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?)`)
-      .run(id, parentId, kind, titleAr.trim(), titleEn.trim(), JSON.stringify(payload ?? {}), source, license, attribution, aiGenerated ? 1 : 0, reviewedBy, actor, at, at, actor);
+    db.prepare(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,editors_json)
+      VALUES(?,1,?,?,?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?,?)`)
+      .run(id, parentId, kind, titleAr.trim(), titleEn.trim(), JSON.stringify(payload ?? {}), source, license, attribution, aiGenerated ? 1 : 0, reviewedBy, actor, at, at, actor, JSON.stringify(actor ? [actor] : []));
     return getContent(db, id);
   });
 }
@@ -153,30 +169,34 @@ export function updateDraft(db, id, patch, at, actor = null) {
       reviewed_by: patch.reviewedBy ?? current.reviewed_by,
       parent_id: patch.parentId === undefined ? current.parent_id : patch.parentId,
       edited_by: actor ?? current.edited_by,
+      // every person who ever edited this draft stays on the list: the four-eyes rule excludes all of them, not only the last one
+      editors_json: JSON.stringify(actor && !editorsOf(current).includes(actor) ? [...editorsOf(current), actor] : editorsOf(current)),
     };
-    const r = db.prepare("UPDATE content_items SET title_ar=?,title_en=?,payload_json=?,source=?,license=?,attribution=?,ai_generated=?,reviewed_by=?,parent_id=?,edited_by=?,updated_at=? WHERE id=? AND version=? AND status='DRAFT'")
-      .run(next.title_ar, next.title_en, next.payload_json, next.source, next.license, next.attribution, next.ai_generated, next.reviewed_by, next.parent_id, next.edited_by, at, id, current.version);
+    const r = db.prepare("UPDATE content_items SET title_ar=?,title_en=?,payload_json=?,source=?,license=?,attribution=?,ai_generated=?,reviewed_by=?,parent_id=?,edited_by=?,editors_json=?,updated_at=? WHERE id=? AND version=? AND status='DRAFT'")
+      .run(next.title_ar, next.title_en, next.payload_json, next.source, next.license, next.attribution, next.ai_generated, next.reviewed_by, next.parent_id, next.edited_by, next.editors_json, at, id, current.version);
     if (r.changes !== 1) throw new Error('version_conflict');
     return getContent(db, id);
   });
 }
 
 /**
- * A new row copied from `src`. The table only accepts a first insert as DRAFT, so a PUBLISHED copy (a rollback) walks the same stages a person would:
- * DRAFT, SAFETY_REVIEW, PUBLISHED, inside the caller's transaction. `who` says whose names the new row keeps: a draft starts with no reviewer
- * (`editor` only), a restored version keeps the names of the people who reviewed the one it copies.
+ * A new row copied from `src`. The table only accepts a first insert as DRAFT, so a restored copy (`restore` true, used by a rollback) walks the same
+ * stages a person would, DRAFT, PEDAGOGY_REVIEW, SAFETY_REVIEW, PUBLISHED, inside the caller's transaction, and the table checks each step. A restored copy keeps the
+ * pedagogy reviewer and the editors of the version it copies; the person who restores it is the one who published it (safety_by). A fork is a plain draft with no reviewer.
  */
-function copyRow(db, id, version, status, src, at, actor) {
-  const keep = status === 'PUBLISHED';
-  db.prepare(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,pedagogy_by,safety_by)
-    VALUES(?,?,?,?,?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?,?,?)`)
-    .run(id, version, src.parent_id, src.kind, src.title_ar, src.title_en, src.payload_json, src.source, src.license, src.attribution, src.ai_generated, src.reviewed_by, actor, at, at, keep ? src.edited_by : actor, keep ? src.pedagogy_by : null, keep ? src.safety_by : null);
-  if (keep) {
-    for (const [from, to] of [['DRAFT', 'SAFETY_REVIEW'], ['SAFETY_REVIEW', 'PUBLISHED']]) {
-      const r = db.prepare('UPDATE content_items SET status=? WHERE id=? AND version=? AND status=?').run(to, id, version, from);
-      if (r.changes !== 1) throw new Error('version_conflict');
-    }
-  }
+function copyRow(db, id, version, restore, src, at, actor) {
+  const who = actor ?? 'system';
+  db.prepare(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,editors_json)
+    VALUES(?,?,?,?,?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?,?)`)
+    .run(id, version, src.parent_id, src.kind, src.title_ar, src.title_en, src.payload_json, src.source, src.license, src.attribution, src.ai_generated, src.reviewed_by, actor, at, at, restore ? src.edited_by : actor, restore ? (src.editors_json || '[]') : JSON.stringify(actor ? [actor] : []));
+  if (!restore) return;
+  const step = (from, to, set, ...args) => {
+    const r = db.prepare('UPDATE content_items SET status=?' + set + ' WHERE id=? AND version=? AND status=?').run(to, ...args, id, version, from);
+    if (r.changes !== 1) throw new Error('version_conflict');
+  };
+  step('DRAFT', 'PEDAGOGY_REVIEW', '');
+  step('PEDAGOGY_REVIEW', 'SAFETY_REVIEW', ',pedagogy_by=?', src.pedagogy_by ?? src.created_by ?? 'system');
+  step('SAFETY_REVIEW', 'PUBLISHED', ',safety_by=?', who);
 }
 
 /** A new DRAFT copy of the newest version. Not allowed while a review is open, so no review row is orphaned. */
@@ -186,7 +206,7 @@ export function forkDraft(db, id, at, actor) {
     if (!current) throw new Error('not_found');
     if (current.status === 'DRAFT') return {item: row(current), created: false};
     if (!['PUBLISHED', 'RETIRED'].includes(current.status)) throw new Error('open_draft');
-    copyRow(db, id, current.version + 1, 'DRAFT', current, at, actor);
+    copyRow(db, id, current.version + 1, false, current, at, actor);
     return {item: getContent(db, id), created: true};
   });
 }
@@ -205,7 +225,7 @@ function assertPublishable(current) {
 function assertFourEyes(current, to, actor) {
   if (!actor) throw new Error('four_eyes_required');
   if (!['SAFETY_REVIEW', 'PUBLISHED'].includes(to)) return;
-  if ([current.created_by, current.edited_by].filter(Boolean).includes(actor)) throw new Error('four_eyes_required');
+  if ([current.created_by, current.edited_by, ...editorsOf(current)].filter(Boolean).includes(actor)) throw new Error('four_eyes_required');
 }
 
 export function transition(db, id, to, at, {actor = null, fourEyes = false} = {}) {
@@ -225,8 +245,8 @@ export function transition(db, id, to, at, {actor = null, fourEyes = false} = {}
     if (to === 'PUBLISHED') assertPublishable(current);
     if (fourEyes) assertFourEyes(current, to, actor);
     // who did this stage is written with the move; a draft sent back starts again with no reviewer
-    const pedagogyBy = to === 'SAFETY_REVIEW' ? actor : to === 'DRAFT' ? null : current.pedagogy_by;
-    const safetyBy = to === 'PUBLISHED' ? actor : to === 'DRAFT' ? null : current.safety_by;
+    const pedagogyBy = to === 'SAFETY_REVIEW' ? (actor ?? 'system') : to === 'DRAFT' ? null : current.pedagogy_by;
+    const safetyBy = to === 'PUBLISHED' ? (actor ?? 'system') : to === 'DRAFT' ? null : current.safety_by;
     const r = db.prepare('UPDATE content_items SET status=?,updated_at=?,pedagogy_by=?,safety_by=? WHERE id=? AND version=? AND status=?').run(to, at, pedagogyBy, safetyBy, id, current.version, current.status);
     if (r.changes !== 1) throw new Error('version_conflict');
     return getContent(db, id);
@@ -234,7 +254,7 @@ export function transition(db, id, to, at, {actor = null, fourEyes = false} = {}
 }
 
 /** Restores an earlier published version as a NEW version. It is checked like a publish, and needs no open draft. */
-export function rollback(db, id, version, at, actor) {
+export function rollback(db, id, version, at, actor, {fourEyes = false} = {}) {
   return inTransaction(db, () => {
     const source = contentVersion(db, id, Number(version));
     if (!source || !['PUBLISHED', 'RETIRED'].includes(source.status)) throw new Error('not_published');
@@ -242,7 +262,9 @@ export function rollback(db, id, version, at, actor) {
     if (!['PUBLISHED', 'RETIRED'].includes(latest.status)) throw new Error('open_draft');
     if (source.version === latest.version && latest.status === 'PUBLISHED') throw new Error('already_live');
     assertPublishable(source);
-    copyRow(db, id, latest.version + 1, 'PUBLISHED', source, at, actor);
+    // a restore is a publish: with four eyes ON, someone who wrote or edited that version does not restore it alone
+    if (fourEyes) assertFourEyes(source, 'PUBLISHED', actor);
+    copyRow(db, id, latest.version + 1, true, source, at, actor);
     return getContent(db, id);
   });
 }
@@ -304,9 +326,9 @@ const hashOf = m => createHash('sha256').update(JSON.stringify(m)).digest('hex')
 /** One-time import of the JS content as published version 1. Returns the ids whose JS file changed since the import. */
 export function importExistingContent(db, missions, at) {
   const has = db.prepare('SELECT 1 FROM content_items WHERE id=? AND version=1');
-  const ins = db.prepare(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,pedagogy_by,safety_by)
-    VALUES(?,1,NULL,'mission',?,?,?,'DRAFT','import','owner','USAM Kids',0,'import','import',?,?,'import','import','import')`);
-  const step = db.prepare('UPDATE content_items SET status=? WHERE id=? AND version=1 AND status=?');
+  const ins = db.prepare(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,pedagogy_by,safety_by,editors_json)
+    VALUES(?,1,NULL,'mission',?,?,?,'DRAFT','import','owner','USAM Kids',0,'import','import',?,?,'import','import','import','["import"]')`);
+  const step = (id, from, to) => { if (db.prepare('UPDATE content_items SET status=? WHERE id=? AND version=1 AND status=?').run(to, id, from).changes !== 1) throw new Error('version_conflict'); };
   let count = 0;
   const run = fn => db.isTransaction ? fn() : inTransaction(db, fn);
   run(() => { for (const m of missions || []) {
@@ -315,8 +337,7 @@ export function importExistingContent(db, missions, at) {
     const titleEn = m.title?.en || m.titleEn || m.objectiveEn || m.id;
     // the table takes a first insert as DRAFT only; the import walks the stages like any other content
     ins.run(m.id, titleAr, titleEn, JSON.stringify(m), at, at);
-    step.run('SAFETY_REVIEW', m.id, 'DRAFT');
-    step.run('PUBLISHED', m.id, 'SAFETY_REVIEW');
+    step(m.id, 'DRAFT', 'PEDAGOGY_REVIEW'); step(m.id, 'PEDAGOGY_REVIEW', 'SAFETY_REVIEW'); step(m.id, 'SAFETY_REVIEW', 'PUBLISHED');
     count += 1;
   } });
   return count;

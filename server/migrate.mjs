@@ -55,6 +55,7 @@ const CONTENT_TABLE_27 = `CREATE TABLE content_items(
   edited_by TEXT,
   pedagogy_by TEXT,
   safety_by TEXT,
+  editors_json TEXT NOT NULL DEFAULT '[]',
   PRIMARY KEY(id, version)
 )`;
 const CONTENT_GUARDS_27 = `
@@ -67,10 +68,16 @@ const CONTENT_GUARDS_27 = `
        AND NEW.payload_json IS OLD.payload_json AND NEW.source IS OLD.source AND NEW.license IS OLD.license
        AND NEW.attribution IS OLD.attribution AND NEW.ai_generated IS OLD.ai_generated AND NEW.reviewed_by IS OLD.reviewed_by
        AND NEW.created_by IS OLD.created_by AND NEW.created_at IS OLD.created_at
-       AND NEW.edited_by IS OLD.edited_by AND NEW.pedagogy_by IS OLD.pedagogy_by AND NEW.safety_by IS OLD.safety_by)
+       AND NEW.edited_by IS OLD.edited_by AND NEW.pedagogy_by IS OLD.pedagogy_by AND NEW.safety_by IS OLD.safety_by AND NEW.editors_json IS OLD.editors_json)
     BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
-  CREATE TRIGGER IF NOT EXISTS content_items_publish_path BEFORE UPDATE ON content_items
-    WHEN NEW.status = 'PUBLISHED' AND OLD.status <> 'SAFETY_REVIEW' AND OLD.status <> 'PUBLISHED'
+  CREATE TRIGGER IF NOT EXISTS content_items_key_frozen BEFORE UPDATE ON content_items
+    WHEN NEW.id IS NOT OLD.id OR NEW.version IS NOT OLD.version
+    BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+  CREATE TRIGGER IF NOT EXISTS content_items_review_path BEFORE UPDATE ON content_items
+    WHEN NEW.status IS NOT OLD.status AND (
+      (NEW.status = 'PEDAGOGY_REVIEW' AND OLD.status <> 'DRAFT')
+      OR (NEW.status = 'SAFETY_REVIEW' AND (OLD.status <> 'PEDAGOGY_REVIEW' OR NEW.pedagogy_by IS NULL))
+      OR (NEW.status = 'PUBLISHED' AND (OLD.status <> 'SAFETY_REVIEW' OR NEW.safety_by IS NULL)))
     BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
   CREATE TRIGGER IF NOT EXISTS content_items_frozen_delete BEFORE DELETE ON content_items
     WHEN OLD.status IN ('PUBLISHED','RETIRED')
@@ -78,8 +85,8 @@ const CONTENT_GUARDS_27 = `
   CREATE TRIGGER IF NOT EXISTS content_items_insert_draft_only BEFORE INSERT ON content_items
     WHEN NEW.status <> 'DRAFT'
     BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
-  CREATE TRIGGER IF NOT EXISTS content_items_no_replace BEFORE INSERT ON content_items
-    WHEN EXISTS (SELECT 1 FROM content_items WHERE id = NEW.id AND version = NEW.version)
+  CREATE TRIGGER IF NOT EXISTS content_items_version_order BEFORE INSERT ON content_items
+    WHEN NEW.version <> COALESCE((SELECT max(version) FROM content_items WHERE id = NEW.id), 0) + 1
     BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`;
 
 export const migrations = [
@@ -808,8 +815,13 @@ export const migrations = [
       db.exec('DROP INDEX IF EXISTS content_items_parent');
       db.exec('DROP INDEX IF EXISTS content_items_kind');
       db.exec(CONTENT_TABLE_27);
-      db.exec(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,pedagogy_by,safety_by)
-        SELECT id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,created_by,NULL,NULL FROM content_items_before_27`);
+      // Rows made before this migration: the names of who reviewed them were not kept. A published or retired row gets its creator as the name (the import row, 'import'),
+      // so the guard "PUBLISHED needs a name" holds for them too; a draft in review gets none and its next move writes the name.
+      db.exec(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,pedagogy_by,safety_by,editors_json)
+        SELECT id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,created_by,
+          CASE WHEN status IN ('PUBLISHED','RETIRED') OR status = 'SAFETY_REVIEW' THEN COALESCE(created_by,'system') END,
+          CASE WHEN status IN ('PUBLISHED','RETIRED') THEN COALESCE(created_by,'system') END,
+          CASE WHEN created_by IS NULL THEN '[]' ELSE json_array(created_by) END FROM content_items_before_27`);
       db.exec('DROP TABLE content_items_before_27');
       db.exec(CONTENT_GUARDS_27);
     },

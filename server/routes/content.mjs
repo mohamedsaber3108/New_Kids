@@ -1,5 +1,5 @@
 // T015 (P-22): admin CMS routes. Every route is ADMIN only; every write is rate limited and audited as id@version.
-import {CONTENT_KINDS, BANDS, tree, listVersions, getContent, createDraft, updateDraft, forkDraft, transition, rollback, publicPayload, importExistingContent, importDrift} from '../content/content-store.mjs';
+import {CONTENT_KINDS, BANDS, looksLikeSecret, tree, listVersions, getContent, createDraft, updateDraft, forkDraft, transition, rollback, publicPayload, importExistingContent, importDrift} from '../content/content-store.mjs';
 
 const ID_RE = /^[a-z0-9][a-z0-9._-]{0,80}$/;
 const BODY_LIMIT = 262144;
@@ -65,6 +65,7 @@ export async function handleContentRoutes(h) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(res, 400, 'invalid_fields'), true;
     const cid = b.id === undefined ? 'c-' + id() : b.id;
     if (typeof cid !== 'string' || !ID_RE.test(cid) || RESERVED_IDS.has(cid) || !CONTENT_KINDS.includes(b.kind)) return fail(res, 400, 'invalid_fields'), true;
+    if (looksLikeSecret(cid)) return fail(res, 422, 'secret_detected'), true;   // an id is in every URL and audit line, so it is read too
     if (getContent(db, cid)) return fail(res, 409, 'exists'), true;
     try {
       const made = createDraft(db, {id: cid, parentId: b.parentId ?? null, kind: b.kind, titleAr: b.titleAr, titleEn: b.titleEn, payload: b.payload, source: b.source, license: b.license, attribution: b.attribution, aiGenerated: b.aiGenerated, reviewedBy: b.reviewedBy, actor: s.user_id, at: now()});
@@ -98,7 +99,7 @@ export async function handleContentRoutes(h) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(res, 400, 'invalid_fields'), true;
     try {
       const before = getContent(db, move[1]);
-      const next = transition(db, move[1], b.to, now(), {actor: s.user_id, fourEyes: typeof flagOn === 'function' && flagOn('CMS_FOUR_EYES')});
+      const next = transition(db, move[1], b.to, now(), {actor: s.user_id, fourEyes: flagOn('CMS_FOUR_EYES')});
       const retired = next.retiredVersion !== undefined;
       audit(s.user_id, retired ? 'CONTENT_RETIRED' : 'CONTENT_' + next.status, 'content', move[1] + '@v' + (retired ? next.retiredVersion : next.version) + ':from_' + (retired ? 'PUBLISHED' : before?.status || '?'));
       return json(res, 200, {item: next}), true;
@@ -111,7 +112,7 @@ export async function handleContentRoutes(h) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(res, 400, 'invalid_fields'), true;
     try {
       if (!Number.isInteger(b.version) || b.version < 1) return fail(res, 400, 'invalid_fields'), true;
-      const next = rollback(db, back[1], b.version, now(), s.user_id);
+      const next = rollback(db, back[1], b.version, now(), s.user_id, {fourEyes: flagOn('CMS_FOUR_EYES')});
       audit(s.user_id, 'CONTENT_ROLLBACK', 'content', back[1] + '@v' + next.version + ':from_v' + b.version);
       return json(res, 201, {item: next}), true;
     } catch (e) { return fromError(e); }
