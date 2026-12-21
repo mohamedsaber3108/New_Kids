@@ -87,7 +87,10 @@ export function defineGenerator(mod) {
   if (!Array.isArray(m.skills) || !m.skills.length || !m.skills.every(s => SKILL_BAND.has(s))) bad('meta.skills');
   const d = m.difficulty;
   if (!d || !Number.isInteger(d.min) || !Number.isInteger(d.max) || d.min < DIFFICULTY_RANGE.min || d.max > DIFFICULTY_RANGE.max || d.min >= d.max) bad('meta.difficulty');
-  if (!CATALOG_TYPES.has(m.activity) || !activityType(m.activity)) bad('meta.activity');
+  // `playable: false` is for a catalog type the runtime has no player for yet (maze_program waits for Blockly, T045): the generator exists, the practice route does not serve it.
+  const playable = m.playable !== false;
+  if (!CATALOG_TYPES.has(m.activity) || (playable && !activityType(m.activity))) bad('meta.activity');
+  if (m.playable !== undefined && typeof m.playable !== 'boolean') bad('meta.playable');
   for (const fn of ['generate', 'check', 'validate']) if (typeof mod[fn] !== 'function') bad(fn + ' is missing');
   // A draw that cannot make enough different wrong options returns null; the wrapper draws again from a seed derived from the first one
   // (still a pure function of the seed), so a seed gives one item and null is rare.
@@ -100,7 +103,13 @@ export function defineGenerator(mod) {
     }
     return null;
   };
-  return Object.freeze({meta: Object.freeze({...m, skills: [...m.skills], difficulty: {...d}}), generate, check: mod.check, validate: mod.validate});
+  for (const fn of ['parseAnswer', 'probe']) if (mod[fn] !== undefined && typeof mod[fn] !== 'function') bad(fn + ' is not a function');
+  // Only a pick-one item has a letter for an answer. Any other type must say what an answer looks like and how the property run checks it.
+  if (m.activity !== 'choose_one' && !(typeof mod.parseAnswer === 'function' && typeof mod.probe === 'function')) bad('parseAnswer and probe are needed for ' + m.activity);
+  // parseAnswer(body) -> the response the scorer takes, or null for a body that is not an answer (the route says 400). The default is the letter of an option.
+  // probe(item) -> a list of failure names (the property run's extra checks for a generator whose answer is not a letter).
+  const parseAnswer = mod.parseAnswer || (body => (body && typeof body === 'object' && Object.keys(body).length === 1 && typeof body.optionId === 'string' && /^[a-e]$/.test(body.optionId) ? body.optionId : null));
+  return Object.freeze({meta: Object.freeze({...m, playable, skills: [...m.skills], difficulty: {...d}}), generate, check: mod.check, validate: mod.validate, parseAnswer, probe: mod.probe || null});
 }
 
 // ---------------------------------------------------------------- items
@@ -182,6 +191,7 @@ export function validateItem(item, {generatorId, solve, visualNumbers = defaultV
 
 /** What the child sees INCLUDING the letters (id and text in letter order). The route stores it and checks it when the answer comes, so a letter always means the same option. */
 export function layoutHash(item) {
+  if (!item.public.options) return createHash('sha256').update('layout:' + JSON.stringify(item.public)).digest('hex').slice(0, 32);
   return createHash('sha256').update(JSON.stringify([item.public.stem, item.public.options.map(o => [o.id, o.text])])).digest('hex').slice(0, 32);
 }
 
@@ -198,6 +208,7 @@ export function defaultVisualNumbers(visual, out = []) {
 
 /** A fingerprint of what the child sees (the question and the option texts, not their letters). */
 export function publicHash(item) {
+  if (!item.public.options) return createHash('sha256').update(JSON.stringify(item.public)).digest('hex').slice(0, 32);
   return createHash('sha256').update(JSON.stringify([item.public.stem, item.public.options.map(o => o.text).sort((a, b) => (a.en < b.en ? -1 : a.en > b.en ? 1 : 0))])).digest('hex').slice(0, 32);
 }
 

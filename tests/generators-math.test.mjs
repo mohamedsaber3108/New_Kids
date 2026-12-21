@@ -5,22 +5,23 @@ import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import fc from 'fast-check';
-import {GENERATORS, GENERATOR_BY_ID, generatorsForSkill} from '../server/engines/generators/index.mjs';
+import {GENERATORS as ALL_GENERATORS, GENERATOR_BY_ID, generatorsForSkill} from '../server/engines/generators/index.mjs';
 import {runProperties, targetFor} from '../server/engines/generators/property-run.mjs';
 import {seedOf, bandOfSkill, publicHash, MISCONCEPTION_BY_ID, BAND_LIMITS} from '../server/engines/generators/framework.mjs';
 import {GENERATOR_DEFINITIONS} from '../server/engines/generators/definitions.mjs';
 import {REQUIRED_SEEDS} from '../server/engines/generators/generator-registry.mjs';
 import {activityType} from '../server/engines/activities/registry.mjs';
 
+const GENERATORS = ALL_GENERATORS.filter(g => g.meta.id.startsWith('gen.math.'));
 const mk = (g, i, skillId = g.meta.skills[0], target) => {
   const seed = seedOf({learnerId: 'l-test', skillId, dayIndex: 5, counter: i});
   return {seed, skillId, item: g.generate({seed, targetDifficulty: target ?? targetFor(g.meta, i), band: bandOfSkill(skillId), skillId})};
 };
 
-test('there are 8 generators, and their registry rows come from their own meta', () => {
+test('there are 8 math generators, and their registry rows come from their own meta', () => {
   assert.equal(GENERATORS.length, 8);
-  assert.deepEqual(GENERATORS.map(g => g.meta.id).sort(), GENERATOR_DEFINITIONS.map(d => d.id).sort());
-  for (const d of GENERATOR_DEFINITIONS) {
+  assert.deepEqual(GENERATORS.map(g => g.meta.id).sort(), GENERATOR_DEFINITIONS.filter(d => d.id.startsWith('gen.math.')).map(d => d.id).sort());
+  for (const d of GENERATOR_DEFINITIONS.filter(x => x.id.startsWith('gen.math.'))) {
     const g = GENERATOR_BY_ID.get(d.id);
     assert.deepEqual([d.version, d.skills, d.activity_type, d.kind], [g.meta.version, g.meta.skills, 'choose_one', 'CONSTRUCTIVE'], d.id);
   }
@@ -155,13 +156,13 @@ test('every misconception names an existing generator and has text in both langu
   for (const g of GENERATORS) assert.ok(items.filter(m => m.generator === g.meta.id).length >= 3, g.meta.id);
 });
 
-test('scripts/record-generator-runs.mjs --dry runs every generator, prints PASS for all and writes nothing; without a database file it refuses', async () => {
+test('scripts/record-generator-runs.mjs --dry runs every generator (8 math and 3 code), prints PASS for all and writes nothing; without a database file it refuses', async () => {
   const {spawnSync} = await import('node:child_process');
   const script = new URL('../scripts/record-generator-runs.mjs', import.meta.url).pathname;
   const dry = spawnSync(process.execPath, [script, '--dry'], {encoding: 'utf8'});
   assert.equal(dry.status, 0, dry.stderr);
-  assert.equal((dry.stdout.match(/: PASS \(/g) || []).length, 8);
-  assert.match(dry.stdout, /ALL 8 GENERATORS PASS \(dry run, nothing written\)/);
+  assert.equal((dry.stdout.match(/: PASS \(/g) || []).length, 11);
+  assert.match(dry.stdout, /ALL 11 GENERATORS PASS \(dry run, nothing written\)/);
   const none = spawnSync(process.execPath, [script], {encoding: 'utf8', env: {...process.env, DB_FILE: '/nonexistent/dir/none.db'}});
   assert.equal(none.status, 1); assert.match(none.stderr, /database file must exist/);
 });

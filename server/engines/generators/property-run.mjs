@@ -27,7 +27,10 @@ export function runProperties(generator, {seeds = REQUIRED_SEEDS, learnerId = 'p
     // the same seed, the same item (every 7th, to keep the run fast)
     if (c % 7 === 0 && JSON.stringify(generator.generate(args)) !== JSON.stringify(item)) fail('not_reproducible', {seed: args.seed});
     // the right option scores as right and a wrong option as wrong, with its misconception
-    if (c % 5 === 0) {
+    if (c % 5 === 0 && generator.probe) {
+      // a generator whose answer is not a letter (a program, a typed output) brings its own checks
+      for (const what of generator.probe(item)) fail(what, {seed: args.seed});
+    } else if (c % 5 === 0) {
       const right = item.key.correct_ids[0], wrong = item.distractors[0];
       if (!generator.check(item.key, right).correct) fail('right_option_not_scored_right', {seed: args.seed});
       const w = generator.check(item.key, wrong.option_id);

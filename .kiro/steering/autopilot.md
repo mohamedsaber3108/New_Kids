@@ -48,3 +48,21 @@ After every 5 merged tasks or at a phase end, max 10 lines: done / partial / not
 
 ## Finished means
 76 `[x]`, OPEN_GAPS empty, T076 launch gate passed, live sha = `main`.
+
+## Owner orders of 2026-12-21 (they refine the sections above)
+
+### Deploy
+- The owner deploys with ONE command. `deploy/now.sh` asks for the AWS snapshot id (snap-...), refuses without one, writes it to `.deploy/snapshots.log`, picks the newest green commit, runs `deploy/release.sh` (every protection stays), runs `scripts/record-generator-runs.mjs` in the API container when generators changed, saves the log in `.deploy/`, and prints only `DEPLOY OK` or `DEPLOY FAILED`, the live sha and what to send back. It never turns a feature flag on. Until it is on the server, give the same steps as one pasteable command with the exact sha filled in.
+- Ask for a deploy only at a phase end, after 5 merged tasks, or for a security or live-bug fix. Wait for green CI on `main` first. Then end the chat message with exactly this and nothing after it:
+  `DEPLOY NOW` / `Why: <one line>` / `Step 1: take an AWS snapshot of New_kids and wait for Completed.` / `Step 2: <one single command in a code block>` / `Expected last line: DEPLOY OK`.
+  If no deploy is needed, write `NO DEPLOY NEEDED`. Never send the owner to a doc file for deploy steps. Keep working while waiting.
+- Report every 5 merged tasks, max 10 lines, ending with DEPLOY NOW or NO DEPLOY NEEDED.
+
+### Partials
+- Every `[~]` task is listed in OPEN_GAPS.md (section "Partial tasks") with exactly what is missing and the task that closes it. No gap without a closing task (`tests/open-gaps.test.mjs`). Everything that does not depend on a later task is closed in a "gap PR of phase 4" before the phase ends. The child practice screen of the generated practice is closed by T048.
+
+### O10 decided (child distress words)
+- When a child's free text has distress or self-harm words (Arabic and English): tell the guardian (alert type only, never the child's text) and put the text in the moderator queue marked urgent. The child sees a calm message: talk to an adult you trust, plus the child helpline 16000 (Egypt). No penalty, no mastery change. Behind a flag that is OFF until the owner tests it.
+
+### Shell
+- Never chain commands that end in `rm -rf`: they wait for the owner's approval. Use separate steps and the scratch folder.

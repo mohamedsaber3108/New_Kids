@@ -18,7 +18,7 @@ Blocked tasks are written as `blocked: D-x`.
 - [x] T009 P-06 التوصية v2 "الخطوة التالية الأفضل" (requires P-05)
 - [x] T010 P-07 سجل أنواع الأنشطة ومكافحة التلاعب (requires P-06)
 - [x] T011 P-41 الصعوبة التكيفية (Elo) وتحليل البنود (requires P-07)
-- [x] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41). Engine, flags, admin report, and the mission runtime asks for the mode and plays the steps in that order. Helpers without a caller are in OPEN_GAPS G19
+- [~] T012 P-42 منسّق أنماط التعليم E30 (طرق المؤسسات كمحركات) (requires P-41). Engine, flags, admin report, and the mission runtime asks for the mode and plays the steps in that order. Helpers without a caller are in OPEN_GAPS G19 PARTIAL: helpers with no caller yet (faded example, interleaving, free choice, inquiry circle) and the mission mode is not frozen per session (G19)
 - [~] T013 P-33 خريطة المستويات والتقدم والتسكين لكل محور (requires P-42) PARTIAL: level path, placement and guardian; level project link waits on P-34
 - [~] T014 P-34 سجل أنواع الأنشطة v2 ومشغّل المهمات (كل أنواع الكتالوج: 66 نوعًا في v3.0 على دفعات) (requires P-33) PARTIAL: batches 1 to 3 (23 of 66 types; block_puzzle and debug_fix deferred); batch 4 and kit sample schema gaps open
 
@@ -30,7 +30,7 @@ Blocked tasks are written as `blocked: D-x`.
 ## 4-generators-factory (Generators and server content factory)
 - [~] T018 P-69 المولّدات أولًا: سجل المولّدات وبوابة التغطية قبل أي محتوى (E14 توسعة) (requires P-67) PARTIAL: registry, coverage gate (all 168 levels red, no generator exists yet), CI job and admin screen are done; nothing calls the batch check until P-71, the P-66 rule is not enforced, two section J conflicts are skipped
 - [~] T019 P-37 إطار المولّدات + مولّدات الرياضيات (requires P-69) PARTIAL: framework, 8 math generators (10,000 seed property run each), practice route behind a flag OFF; items are choose_one only so no level is green yet, other math families and the child screen are open (G32)
-- [ ] T020 P-38 مولّدات البرمجة: متاهات بمفهوم مطلوب + توقع الناتج + الإصلاح (requires P-37)
+- [~] T020 P-38 مولّدات البرمجة: متاهات بمفهوم مطلوب + توقع الناتج + الإصلاح (requires P-37) PARTIAL: maze (5 concepts, concept proven necessary by search), predict_output and debug_fix generators with 10,000 seed runs; the maze player and keyboard test (T045), the debug_fix edit type (T047) and the parsons generator are open (G34)
 - [ ] T021 P-39 مولّدات التفكير والإنجليزية والذكاء الاصطناعي (requires P-38)
 - [ ] T022 P-40 مصنع المحتوى: المدقق + مسودات الذكاء + مراحل المراجعة (requires P-39, P-22)
 - [ ] T023 P-50 محرك الدستور وقوائم الفحص (Checklist Engine) (requires P-40)
@@ -100,6 +100,18 @@ Blocked tasks are written as `blocked: D-x`.
 - [ ] T075 P-29 الشهادات القائمة على الأدلة (requires P-27)
 - [ ] T076 P-70 بوابة الإطلاق النهائية: اختبار الرحلة كاملة لكل فئة (requires P-29, ALL)
 
+## Gap PRs of phase 4 (owner order of 2026-12-21)
+
+One gap PR per partial task closes everything of that task that does not depend on a later task. Each is named in OPEN_GAPS.md as the closer of its rows. Not counted in the 76.
+
+- [ ] GAP-T014 gap PR of T014 (see OPEN_GAPS.md)
+- [ ] GAP-T015 gap PR of T015 (see OPEN_GAPS.md)
+- [ ] GAP-T016 gap PR of T016 (see OPEN_GAPS.md)
+- [ ] GAP-T017 gap PR of T017 (see OPEN_GAPS.md)
+- [ ] GAP-T018 gap PR of T018 (see OPEN_GAPS.md)
+- [ ] GAP-T019 gap PR of T019 (see OPEN_GAPS.md)
+- [ ] GAP-T020 gap PR of T020 (see OPEN_GAPS.md)
+
 ## Merged index (read by kiro_checker only)
 The kit checker requires `[x]` for every required task. Under AUTOPILOT a `[~]` task is merged but partial, so it is listed here as merged. This section is not progress: PROGRESS.md and every report read only the marks above this heading.
 - [x] T005 P-74 merged (partial, see OPEN_GAPS.md)
@@ -111,3 +123,4 @@ The kit checker requires `[x]` for every required task. Under AUTOPILOT a `[~]` 
 - [x] T017 P-67 merged (partial, see OPEN_GAPS.md)
 - [x] T018 P-69 merged (partial, see OPEN_GAPS.md)
 - [x] T019 P-37 merged (partial, see OPEN_GAPS.md)
+- [x] T020 P-38 merged (partial, see OPEN_GAPS.md)

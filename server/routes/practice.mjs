@@ -1,6 +1,6 @@
 // T019 (P-37): generated practice for a child. Two endpoints, behind the flag GENERATED_PRACTICE (OFF by default; with it OFF both answer 404):
 //   GET  /api/learner/practice/next?skill=<skill id>       a public item (no key, no seed, no misconception)
-//   POST /api/learner/practice/:itemToken/answer {optionId} scored on the server; the answer is recorded as learning evidence
+//   POST /api/learner/practice/:itemToken/answer {optionId} (a choice) or {text} (a typed output) scored on the server; the generator says what an answer looks like; the answer is recorded as learning evidence
 // A skill is served only by a generator that is switched on in the registry with a passing 10,000 seed run (the T018 gate). The client sends no seed and no
 // difficulty. The item is made again from the stored seed when the answer comes, so the key is never stored.
 import {randomBytes} from 'node:crypto';
@@ -33,7 +33,7 @@ export async function handlePracticeRoutes(h) {
     const skillId = url.searchParams.get('skill') || '';
     if (!SKILL.test(skillId) || !bandOfSkill(skillId)) return fail(res, 400, 'invalid_skill'), true;
     const eligible = new Map(generators.eligible().filter(d => d.skills.includes(skillId)).map(d => [d.id, d]));
-    const candidates = GENERATORS.filter(g => g.meta.skills.includes(skillId) && eligible.has(g.meta.id) && eligible.get(g.meta.id).version === g.meta.version);
+    const candidates = GENERATORS.filter(g => g.meta.playable && g.meta.skills.includes(skillId) && eligible.has(g.meta.id) && eligible.get(g.meta.id).version === g.meta.version);
     if (!candidates.length) return fail(res, 404, 'no_generator'), true;
     const band = bandOfSkill(skillId);
     // An item that was given and not answered is given again (a reload never makes a second item).
@@ -59,18 +59,19 @@ export async function handlePracticeRoutes(h) {
   // ---- answer
   if (method !== 'POST') return false;
   const b = await body(req);
-  if (!b || typeof b.optionId !== 'string' || !/^[a-e]$/.test(b.optionId)) return fail(res, 400, 'invalid_answer'), true;
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(res, 400, 'invalid_answer'), true;
   const row = db.prepare('SELECT * FROM practice_items WHERE token=? AND learner_id=?').get(answer[1], s.learner_id);
   if (!row) return fail(res, 404, 'not_found'), true;
   if (row.answered_at) return fail(res, 409, 'already_answered'), true;
   const generator = GENERATOR_BY_ID.get(row.generator_id);
   // An item is scored only while its generator is still switched on for that version, and only soon enough: a generator pulled for a defect stops scoring at once.
   const live = generators.eligible().some(d => d.id === row.generator_id && d.version === row.generator_version);
-  if (!generator || generator.meta.version !== row.generator_version || !live || Date.parse(at) - Date.parse(row.created_at) > ANSWER_MS) return fail(res, 409, 'item_expired'), true;
+  if (!generator || !generator.meta.playable || generator.meta.version !== row.generator_version || !live || Date.parse(at) - Date.parse(row.created_at) > ANSWER_MS) return fail(res, 409, 'item_expired'), true;
   const item = generator.generate({seed: row.seed, targetDifficulty: row.target, band: bandOfSkill(row.skill_id), skillId: row.skill_id});
   if (!item || layoutHash(item) !== row.layout_hash || publicHash(item) !== row.public_hash) return fail(res, 409, 'item_expired'), true;
-  if (!item.public.options.some(o => o.id === b.optionId)) return fail(res, 400, 'invalid_answer'), true;
-  const result = generator.check(item.key, b.optionId);
+  const response = generator.parseAnswer(b);
+  if (response === null || (item.public.options && !item.public.options.some(o => o.id === response))) return fail(res, 400, 'invalid_answer'), true;
+  const result = generator.check(item.key, response);
   db.exec('BEGIN IMMEDIATE');
   try {
     const done = db.prepare('UPDATE practice_items SET answered_at=?, correct=?, misconception_id=? WHERE token=? AND answered_at IS NULL').run(at, result.correct ? 1 : 0, result.misconception_id || null, row.token);
