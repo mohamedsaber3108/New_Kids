@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fc from 'fast-check';
 import {sizeOf, usedBlocks, validProgram, run, runStack, gridOf, F, L, R, repeat, LIMITS, MAX_STEPS} from '../server/engines/generators/code/blocks.mjs';
-import {reachable, shortestSteps, minBlocks, MAX_BODY, MAX_N} from '../server/engines/generators/code/search.mjs';
+import {reachable, shortestSteps, minBlocks, LIMITS_OF_SEARCH, MAX_N} from '../server/engines/generators/code/search.mjs';
 import * as pseudo from '../server/engines/generators/code/pseudo.mjs';
 import {TEMPLATES, instantiate, constantsOf} from '../server/engines/generators/code/bank.mjs';
 import {rngOf, seedOf} from '../server/engines/generators/framework.mjs';
@@ -92,7 +92,7 @@ test('minBlocks: the flat search is exact on small cases, loops make a straight 
   assert.equal(minBlocks(corner, {loops: false, bound: 20}), 5, 'F F R F F');
   const blocked = grid(3, 1, {x: 0, y: 0, dir: 1}, {x: 2, y: 0}, [[1, 0]]);
   assert.equal(minBlocks(blocked, {loops: true, bound: 30}), Infinity);
-  assert.ok(MAX_BODY >= 3 && MAX_N >= 6);
+  assert.ok(LIMITS_OF_SEARCH.cap1 >= 6 && MAX_N >= 9);
 });
 
 test('a loop-necessity claim is real: a corridor with a regular shape is solved by one loop, an irregular one is not', () => {
@@ -153,4 +153,28 @@ test('the bank: every template is valid, runs the same in both interpreters for 
 test('variable names are safe: none is a constant or a function of mathjs, and templates use at most the names they ask for', () => {
   for (const n of pseudo.SAFE_NAMES) assert.doesNotMatch(n, /^(i|e|pi|j|sum|count|max|min|mean|abs)$/);
   assert.equal(new Set(pseudo.SAFE_NAMES).size, pseudo.SAFE_NAMES.length);
+});
+
+test('minBlocks by depth: a corridor staircase with long treads needs the nested loop (depth 1 finds nothing within the limit, depth 2 finds the reference)', () => {
+  // E 3, S 2, E 3, S 2 as a corridor: reference repeat 2 [repeat 3 F, R, repeat 2 F, L] = 7 blocks
+  const ref = {main: [repeat(2, repeat(3, F), R, repeat(2, F), L)]};
+  const open = {w: 7, h: 5, start: {x: 0, y: 0, dir: 1}, goal: {x: 6, y: 4}, blocked: new Set()};
+  const probe = run(ref, open);
+  assert.ok(probe.reached || probe.status === 'ok');
+  const path = new Set(probe.path);
+  const blocked = new Set();
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) if (!path.has(x + ',' + y)) blocked.add(x + ',' + y);
+  const g = {w: 7, h: 5, start: {x: 0, y: 0, dir: 1}, goal: {x: probe.x, y: probe.y}, blocked};
+  assert.equal(sizeOf(ref), 7);
+  assert.equal(minBlocks(g, {depth: 0, bound: 7}), Infinity, 'flat');
+  assert.equal(minBlocks(g, {depth: 1, bound: 7}), Infinity, 'one level of loops: a flat body of the same loop is longer');
+  assert.ok(minBlocks(g, {depth: 2, bound: 7}) <= 7, 'two levels: the reference itself');
+  assert.equal(minBlocks(g, {loops: true, bound: 7}), minBlocks(g, {depth: 1, bound: 7}), 'loops:true is depth 1');
+});
+
+test('template expressions are checked at load: only numbers, names, + - * % comparisons and and/or/not', async () => {
+  const {checkExpression, TEMPLATES} = await import('../server/engines/generators/code/bank.mjs');
+  for (const ok of ['@v + $a', '@v > $t and @v < $u', '@k % 2 == 0', '@t * 2 - 1', '(@v + 1) * 2', '0']) assert.doesNotThrow(() => checkExpression(ok, 'test'), ok);
+  for (const bad of ['process.exit(1)', 'x; y', 'foo(1)', 'a = 1', 'x[0]', 'import("fs")', '@v.constructor', '"a" + "b"', 'sqrt(4)', '1 / 2 ; 3', '`x`', '@v ? 1 : 2']) assert.throws(() => checkExpression(bad, 'test'), /bad_template_expression/, bad);
+  assert.ok(TEMPLATES.length >= 14);
 });

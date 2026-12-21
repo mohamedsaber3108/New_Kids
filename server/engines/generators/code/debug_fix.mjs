@@ -127,7 +127,8 @@ export function mutations(ast) {
       if (where) out.push({kind: 'missing', n, edit: {op: 'delete', n}, undo: {op: 'insert', stmt: clone(s), where}});
     }
   });
-  return out;
+  // A change that leaves the line as it is (a constant of 0 made smaller, a repeat of 1 made smaller) is not a change: it is never offered.
+  return out.filter(m => m.edit.op !== 'patch' || lineText(applyText(ast, m.edit), m.n) !== lineText(ast, m.n));
 }
 
 export function applyText(ast, e) {

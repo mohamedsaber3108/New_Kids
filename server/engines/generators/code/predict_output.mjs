@@ -11,6 +11,11 @@ const MAX_NUMBER = {B: 999, C: 9999, D: 99999};
 const STEM = {ar: 'ما الذي يطبعه هذا البرنامج؟ اكتب الناتج، وكل سطر في سطر.', en: 'What does this program print? Type the output, one line for each line.'};
 
 export const norm = text => String(text ?? '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
+/**
+ * What a child typed, as comparable tokens: one per line, or separated by spaces or commas, any case, with or without quotes around a word.
+ * Every output of this generator is a list of single words or numbers, so "3 6 9", "3, 6, 9" and three lines are the same answer.
+ */
+export const tokens = text => String(text ?? '').toLowerCase().replace(/["'`]/g, '').split(/[\s,;]+/).filter(Boolean).join(' ');
 
 const clone = x => structuredClone(x);
 const firstOf = (ast, kinds) => {
@@ -48,16 +53,16 @@ export function generate({seed, targetDifficulty, band, skillId}) {
   if (out.some(l => /^-?\d+$/.test(l) && Math.abs(Number(l)) > cap)) return null;
   const expected = out.join('\n');
   // typical wrong outputs (different from the right one, each different from the others)
-  const wrong = {};
+  const wrong = Object.create(null);   // keyed by what a child types: never a plain object, a typed word like `constructor` must not find a function
   for (const m of misreadings(filled.ast)) {
     let text;
-    try { text = norm(run(m.ast).join('\n')); } catch { continue; }
-    if (text && text !== norm(expected) && !(text in wrong) && Object.keys(wrong).length < 4) wrong[text] = m.id;
+    try { text = tokens(run(m.ast).join('\n')); } catch { continue; }
+    if (text && text !== tokens(expected) && !Object.hasOwn(wrong, text) && Object.keys(wrong).length < 4) wrong[text] = m.id;
   }
   return {
     public: {type: 'predict_output', stem: STEM, surface: 'pseudo', starter: render(filled.ast)},
     key: {hidden_tests: [{expected}], wrong, params: {tpl: tpl.id, band, numbers: filled.numbers, names: filled.names, ast: filled.ast}},
-    distractors: Object.entries(wrong).map(([text, id]) => ({output: text, misconception_id: id})),
+    distractors: Object.entries(wrong).map(([text, id]) => ({output: text.split(' ').join('\n'), misconception_id: id})),
     difficulty: difficultyAt(meta, level),
   };
 }
@@ -66,8 +71,9 @@ export function generate({seed, targetDifficulty, band, skillId}) {
 export function check(key, response) {
   const text = typeof response === 'string' ? response : response?.text;
   const r = scoreActivityV2('predict_output', key, {text});
-  if (r.correct) return {correct: true};
-  const m = key.wrong?.[norm(text)];
+  const typed = tokens(text);
+  if (r.correct || (typed !== '' && typed === tokens(key.hidden_tests?.[0]?.expected))) return {correct: true};
+  const m = typeof text === 'string' && Object.hasOwn(key.wrong ?? {}, typed) ? key.wrong[typed] : null;
   return {correct: false, ...(m ? {misconception_id: m} : {})};
 }
 export function parseAnswer(body) {
@@ -83,7 +89,7 @@ export function validate(item) {
     out.solvable = run(params.ast).join('\n') === expected && runAsJavaScript(params.ast).join('\n') === expected && render(params.ast) === item.public.starter;
     // the registry scorer accepts the expected output (with spaces and a final newline around it), refuses every wrong output, and names the misreading
     const right = check(item.key, {text: expected + '\n'}).correct && check(item.key, {text: '  ' + expected.split('\n').join('  \n  ') + '  '}).correct;
-    const wrongOk = Object.entries(item.key.wrong).every(([text, id]) => { const c = check(item.key, {text}); return c.correct === false && c.misconception_id === id && norm(text) !== norm(expected); });
+    const wrongOk = Object.entries(item.key.wrong).every(([text, id]) => { const c = check(item.key, {text}); return c.correct === false && c.misconception_id === id && tokens(text) !== tokens(expected); });
     out.unique_or_all_accepted = right && wrongOk && check(item.key, {text: expected + ' 0'}).correct === false;
     // every number the child reads was drawn for this item, or is a constant of the template
     const allowed = new Set([...params.numbers.map(Number), ...constantsOf(tpl)]);

@@ -1,8 +1,27 @@
 // T020 (P-38): the authored bank of small programs (server/content/code_programs.json) and how a seed fills it.
 import {readFileSync} from 'node:fs';
+import {parse} from 'mathjs';
 import {SAFE_NAMES} from './pseudo.mjs';
 
 export const TEMPLATES = Object.freeze(JSON.parse(readFileSync(new URL('../../../content/code_programs.json', import.meta.url), 'utf8')).templates);
+/**
+ * Template expressions are text that mathjs reads and that is also pasted into JavaScript for the independent check. Only our own file is ever read, but the file is
+ * checked at load all the same: only numbers, names, + - * % comparisons and and/or/not. A function call, an assignment or an index would stop the server at start.
+ * (node:vm is not a security boundary; the protection is that no child text ever reaches it.)
+ */
+const OK_NODES = new Set(['OperatorNode', 'ConstantNode', 'SymbolNode', 'ParenthesisNode']);
+export function checkExpression(text, where) {
+  const plain = String(text).replace(/[@$][a-z]+/g, 'v');
+  if (!/^[\w\s+\-*%<>=!()]+$/.test(plain)) throw new Error('bad_template_expression: ' + where + ': ' + text);
+  parse(plain).traverse(node => { if (!OK_NODES.has(node.type)) throw new Error('bad_template_expression: ' + where + ': ' + text + ' (' + node.type + ')'); });
+}
+function checkProgram(list, where) {
+  for (const s of list) {
+    for (const k of ['e', 'c', 'n', 'from', 'to']) if (typeof s[k] === 'string') checkExpression(s[k], where + '.' + s.s + '.' + k);
+    for (const k of ['body', 'then', 'else']) if (s[k]) checkProgram(s[k], where);
+  }
+}
+for (const t of TEMPLATES) checkProgram(t.program, t.id);
 export const TEMPLATE_BY_ID = new Map(TEMPLATES.map(t => [t.id, t]));
 
 /** A whole number in [min, max] where the top of the range grows with the level (0 to 1): the easiest setting uses the lower 40%, the hardest all of it. */

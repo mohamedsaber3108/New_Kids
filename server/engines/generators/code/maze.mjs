@@ -11,10 +11,10 @@ import {reachable, minBlocks, shortestSteps} from './search.mjs';
 export const meta = {id: 'gen.code.maze', version: 1, skills: ['code.L01.s3', 'code.L02.s2', 'code.L04.s2', 'code.L07.s1', 'code.L10.s3'], difficulty: {min: 400, max: 1500}, activity: 'maze_program', playable: false};
 const CONCEPT = {'code.L01.s3': 'sequence', 'code.L02.s2': 'repeat', 'code.L04.s2': 'if_sensor', 'code.L07.s1': 'nested_repeat', 'code.L10.s3': 'function'};
 const FLAT = ['F', 'L', 'R'];
-export const ALLOWED = Object.freeze({sequence: FLAT, repeat: [...FLAT, 'repeat'], nested_repeat: [...FLAT, 'repeat'], if_sensor: [...FLAT, 'repeat', 'if'], function: [...FLAT, 'repeat', 'call']});
+export const ALLOWED = Object.freeze({sequence: FLAT, repeat: [...FLAT, 'repeat'], nested_repeat: [...FLAT, 'repeat'], if_sensor: [...FLAT, 'repeat', 'if'], function: [...FLAT, 'call']});     // the palette of the "reuse code" lesson has no repeat block: the child must define and call a function
 export const CAPS = Object.freeze({A: {w: 6, h: 6}, B: {w: 8, h: 8}, C: {w: 8, h: 8}});
-/** How many levels of repeat a program WITHOUT the concept may still use (see search.mjs): without `repeat` none; without nested repeat one; without if or function two. */
-const DEPTH = {repeat: 0, nested_repeat: 1, if_sensor: 2, function: 2};
+/** How many levels of repeat a program WITHOUT the concept may still use (see search.mjs): without `repeat` none; without nested repeat one; without if two; for the function lesson the palette has no repeat, so flat. */
+const DEPTH = {repeat: 0, nested_repeat: 1, if_sensor: 2, function: 0};
 const USED = {repeat: 'repeat', nested_repeat: 'nested_repeat', if_sensor: 'if', function: 'fn'};
 const HINT = {
   sequence: {ar: '', en: ''},
@@ -62,8 +62,7 @@ function nestedConcept(rng, level) {
 
 /**
  * Motifs of 4 to 6 blocks. The program calls one motif three times with a turn between the calls. A combination is kept only when its path does not cross
- * itself AND the search finds no one level loop program of at most the reference size on the corridor of that path (a regular spiral is not kept: a
- * `repeat` solves it without a function). Worked out once, when the module loads.
+ * itself AND the palette of the lesson (moves and call, no repeat) has no flat program of at most the reference size on the corridor of that path. Worked out once, when the module loads.
  */
 const MOTIFS = [[F, F, L, F, R], [F, R, F, F, L], [F, L, F, R, F], [F, F, R, F, L, F], [F, L, F, F, R], [F, R, F, L, F], [F, F, F, L, F], [F, F, R, F, F], [F, F, L, F, F], [F, L, F, F, F, R]];
 const FUNCTION_COMBOS = (() => {
@@ -79,7 +78,7 @@ const FUNCTION_COMBOS = (() => {
     const onPath = new Set(path.map(c => c.x + ',' + c.y)), blocked = new Set();
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!onPath.has(x + ',' + y)) blocked.add(x + ',' + y);
     const g = {w, h, start: {...path[0], dir: 0}, goal: path[path.length - 1], blocked};
-    if (minBlocks(g, {loops: true, bound: sizeOf(program)}) === Infinity) good.push({motif, turns: [a, b]});
+    if (minBlocks(g, {depth: 0, bound: sizeOf(program)}) === Infinity) good.push({motif, turns: [a, b]});
   }
   return good;
 })();
@@ -180,7 +179,7 @@ export function generate({seed, targetDifficulty, band, skillId}) {
     if (minBlocks(g, {depth: DEPTH[concept], bound: limit}) !== Infinity) return no('concept_not_needed');   // a program without the concept fits the limit: the concept is not necessary
   }
   const stem = {
-    ar: `برمج الروبوت ليصل إلى النجمة بما لا يزيد عن ${limit} قطع.${HINT[concept].ar}`,
+    ar: `برمج الروبوت ليصل إلى النجمة بما لا يزيد عن ${limit} ${limit <= 10 ? 'قطع' : 'قطعة'}.${HINT[concept].ar}`,
     en: `Program the robot to reach the star using at most ${limit} blocks.${HINT[concept].en}`,
   };
   return {

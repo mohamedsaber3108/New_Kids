@@ -97,14 +97,15 @@ for (const g of CODE) {
 // ---------------------------------------------------------------- the maze
 
 test('maze: the concept is NECESSARY for every item of the four concept skills (bounded search finds nothing within the block limit), and the reference uses the concept', () => {
-  const needs = {'code.L02.s2': {loops: false, uses: 'repeat'}, 'code.L04.s2': {loops: true, uses: 'if'}, 'code.L07.s1': {loops: true, uses: 'nested_repeat'}, 'code.L10.s3': {loops: true, uses: 'fn'}};
-  for (const [skillId, {loops}] of Object.entries(needs)) {
+  // what a program WITHOUT the concept may still use: nothing for repeat and for the function lesson (its palette has no repeat), one level of loops for nested repeat, two levels for if
+  const needs = {'code.L02.s2': {depth: 0}, 'code.L04.s2': {depth: 2}, 'code.L07.s1': {depth: 1}, 'code.L10.s3': {depth: 0}};
+  for (const [skillId, {depth}] of Object.entries(needs)) {
     let n = 0;
     for (let i = 0; i < 200; i++) {
       const {item} = mk(MAZE, i, skillId);
       if (!item) continue;
       const pub = item.public, g = gridOf({grid: pub.grid, obstacles: pub.obstacles, start: {...pub.start, dir: DIR_LETTER.indexOf(pub.start.dir)}, goal: pub.goal});
-      assert.equal(minBlocks(g, {loops, bound: pub.blockLimit}), Infinity, skillId + ' item ' + i);
+      assert.equal(minBlocks(g, {depth, bound: pub.blockLimit}), Infinity, skillId + ' item ' + i);
       const ref = item.key.params.ref;
       assert.equal(run(ref, g).reached && runStack(ref, g).reached, true);
       assert.equal(sizeOf(ref), pub.blockLimit);
@@ -277,6 +278,89 @@ test('debug_fix: stem and options agree with the program shown (the numbers the 
   }
 });
 
+
+// ---------------------------------------------------------------- review fixes (round 1)
+
+test('predict_output: a typed word that is also an object property (constructor, toString, __proto__) is just a wrong answer, never a misconception id', () => {
+  for (let i = 0; i < 60; i++) {
+    const {item} = mk(PREDICT, i, PREDICT.meta.skills[i % 6]);
+    if (!item) continue;
+    for (const text of ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf', 'prototype']) {
+      const r = PREDICT.check(item.key, {text});
+      assert.deepEqual(r, {correct: false}, text);
+    }
+  }
+});
+
+test('predict_output: one answer, many ways to type it: lines, spaces or commas, any case, quotes around words', () => {
+  let n = 0;
+  for (let i = 0; i < 200 && n < 60; i++) {
+    const {item} = mk(PREDICT, i, 'code.L08.s1');
+    if (!item) continue;
+    const expected = item.key.hidden_tests[0].expected, words = expected.split('\n');
+    for (const typed of [words.join(' '), words.join(', '), words.join('\n'), words.map(w => '"' + w + '"').join('\n'), expected.toUpperCase(), ' ' + words.join(' ,  ') + ' ']) assert.deepEqual(PREDICT.check(item.key, {text: typed}), {correct: true}, JSON.stringify(typed));
+    assert.equal(PREDICT.check(item.key, {text: words.join(' ') + ' extra'}).correct, false);
+    assert.equal(PREDICT.check(item.key, {text: ' , '}).correct, false);
+    n++;
+  }
+  assert.ok(n >= 30);
+});
+
+test('debug_fix: no option is a change that leaves its line as it is', () => {
+  let n = 0;
+  for (let i = 0; i < 200; i++) {
+    const {item} = mk(DEBUG, i, 'code.L16.s2');
+    if (!item) continue;
+    const lines = item.public.visual.lines;
+    for (const o of item.public.options) {
+      const m = o.text.en.match(/^Line (\d+) becomes: (.*)$/);
+      if (!m) continue;
+      const before = lines[Number(m[1]) - 1].text.trim().replace(/:$/, '');
+      assert.notEqual(m[2], before, o.text.en);
+      n++;
+    }
+  }
+  assert.ok(n > 100, String(n));
+});
+
+test('maze: nested repeat is truly needed (the same loop with a flat body is over the limit); the function lesson has no repeat block; the Arabic word for blocks follows the number', () => {
+  let nested = 0, fn = 0;
+  for (let i = 0; i < 150; i++) {
+    const a = mk(MAZE, i, 'code.L07.s1').item;
+    if (a) {
+      const ref = a.key.params.ref.main[0];
+      const flatBody = ref.body.flatMap(b => (b.b === 'repeat' ? Array.from({length: b.n}, () => b.body[0]) : [b]));
+      const flat = {main: [{b: 'repeat', n: ref.n, body: flatBody}]};
+      const c = MAZE.check(a.key, {program: flat});
+      assert.deepEqual(c, {correct: false, misconception_id: 'cm_too_many_blocks'}, JSON.stringify(flat));
+      nested++;
+    }
+    const b = mk(MAZE, i, 'code.L10.s3').item;
+    if (b) {
+      assert.ok(!b.public.blocks.includes('repeat') && b.public.blocks.includes('call'));
+      assert.deepEqual(MAZE.check(b.key, {program: {main: [{b: 'repeat', n: 2, body: [F]}]}}), {correct: false, misconception_id: 'cm_stopped_short'});
+      fn++;
+    }
+  }
+  assert.ok(nested > 80 && fn > 80, nested + ' ' + fn);
+  for (let i = 0; i < 200; i++) {
+    const {item} = mk(MAZE, i, 'code.L10.s3');
+    if (!item) continue;
+    const limit = item.public.blockLimit;
+    assert.ok(item.public.stem.ar.includes(limit + (limit <= 10 ? ' قطع.' : ' قطعة.')), item.public.stem.ar);
+  }
+});
+
+test('a generator whose answer is not a letter must bring parseAnswer and probe (the framework refuses it otherwise)', async () => {
+  const {defineGenerator} = await import('../server/engines/generators/framework.mjs');
+  const base = {meta: {id: 'gen.code.demo', version: 1, skills: ['code.L07.s3'], difficulty: {min: 500, max: 900}, activity: 'predict_output'}, generate: () => null, check: () => ({correct: false}), validate: () => ({})};
+  assert.throws(() => defineGenerator(base), /parseAnswer and probe are needed for predict_output/);
+  assert.throws(() => defineGenerator({...base, parseAnswer: () => null}), /parseAnswer and probe/);
+  assert.equal(defineGenerator({...base, parseAnswer: () => null, probe: () => []}).meta.playable, true);
+  assert.equal(defineGenerator({...base, meta: {...base.meta, activity: 'choose_one'}}).meta.id, 'gen.code.demo');
+  assert.throws(() => defineGenerator({...base, meta: {...base.meta, playable: 'no'}, parseAnswer: () => null, probe: () => []}), /meta\.playable/);
+});
+
 // ---------------------------------------------------------------- hygiene
 
 test('the coding generator code uses no Math.random, no eval, no Function constructor, no clock and no model name; only pseudo.mjs imports node:vm', () => {
@@ -307,4 +391,4 @@ test('golden: the first items of a fixed seed do not change between releases (a 
   assert.equal(digest, GOLDEN, 'a coding generator changed its output for the same seed; bump meta.version and update the digest on purpose');
 });
 
-const GOLDEN = '400f09dbb5ef7ff608d3c53ceb3fda1ece6467a6803d9060c559d22f5e0c92e8';
+const GOLDEN = 'fde5151302bdb1772c4aac2808ace4f978b771edef7d8fe0edf5b821ac762bd4';

@@ -104,6 +104,8 @@ export function defineGenerator(mod) {
     return null;
   };
   for (const fn of ['parseAnswer', 'probe']) if (mod[fn] !== undefined && typeof mod[fn] !== 'function') bad(fn + ' is not a function');
+  // Only a pick-one item has a letter for an answer. Any other type must say what an answer looks like and how the property run checks it.
+  if (m.activity !== 'choose_one' && !(typeof mod.parseAnswer === 'function' && typeof mod.probe === 'function')) bad('parseAnswer and probe are needed for ' + m.activity);
   // parseAnswer(body) -> the response the scorer takes, or null for a body that is not an answer (the route says 400). The default is the letter of an option.
   // probe(item) -> a list of failure names (the property run's extra checks for a generator whose answer is not a letter).
   const parseAnswer = mod.parseAnswer || (body => (body && typeof body === 'object' && Object.keys(body).length === 1 && typeof body.optionId === 'string' && /^[a-e]$/.test(body.optionId) ? body.optionId : null));
