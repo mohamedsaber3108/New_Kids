@@ -15,7 +15,7 @@ export function generate({seed, targetDifficulty, band}) {
     const p = rows * cols;
     return buildItem({
       rng, generatorId: ID, band, difficulty: difficultyAt(meta, level),
-      stem: bi(`في مصفوفة ${rows === 2 ? 'صفّان' : rows + ' صفوف'} في كل صف ${cols}. كم العدد الكلي؟`, `An array has ${rows} rows with ${cols} in each row. How many are there in all?`),
+      stem: bi(`في مصفوفة ${rows === 2 ? 'من صفّين' : rows + ' صفوف'} في كل صف ${cols}. كم العدد الكلي؟`, `An array has ${rows} rows with ${cols} in each row. How many are there in all?`),
       visual: {kind: 'array', rows, cols},
       correct: {canon: String(p), text: same(p), numbers: [p]},
       candidates: [

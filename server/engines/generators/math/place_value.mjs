@@ -35,7 +35,7 @@ export function generate({seed, targetDifficulty, band}) {
       stem: bi(`ما قيمة الرقم ${pick.d} في العدد ${stemN}؟`, `What is the value of the digit ${pick.d} in ${stemN}?`),
       correct: {canon: String(correct), text: same(fmt(correct)), numbers: [correct]},
       candidates: candidates.map(c => ({canon: String(c.value), text: same(fmt(c.value)), misconception: c.m, numbers: [c.value]})),
-      params: {form, N, d: pick.d, place: pick.place, numbers: [N]},
+      params: {form, N, d: pick.d, place: pick.place, numbers: [N, pick.d]},
     });
   }
   // parts: 400 + 30 + 7 (only the places that are not zero)

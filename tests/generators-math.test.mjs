@@ -34,8 +34,8 @@ for (const g of GENERATORS) {
     assert.deepEqual(r.failures, [], JSON.stringify(r.failures.slice(0, 3)));
     assert.equal(r.passed, true);
     assert.equal(r.seeds, REQUIRED_SEEDS);
-    assert.ok(r.nulls <= REQUIRED_SEEDS * 0.02, 'empty draws: ' + r.nulls);
-    assert.ok(r.made >= REQUIRED_SEEDS * 0.98);
+    assert.ok(r.nulls <= REQUIRED_SEEDS * 0.005, 'empty draws: ' + r.nulls);
+    assert.ok(r.made >= REQUIRED_SEEDS * 0.995);
     for (const [k, n] of Object.entries(r.distinct)) assert.equal(n, 200, k);
     assert.equal(Object.keys(r.distinct).length, g.meta.skills.length * 2);
   });
@@ -56,7 +56,7 @@ for (const g of GENERATORS) {
       for (const o of item.public.options) assert.ok(o.text.ar && o.text.en);
       assert.ok(item.public.stem.ar && item.public.stem.en);
     }
-    assert.ok(empties <= g.meta.skills.length * 300 * 0.02, 'empty draws ' + empties);
+    assert.ok(empties <= g.meta.skills.length * 300 * 0.01, 'empty draws ' + empties);
   });
 
   test(g.meta.id + ': every wrong option names a real misconception of this generator; the right option scores right; any other letter scores wrong with its misconception', () => {
@@ -86,6 +86,28 @@ for (const g of GENERATORS) {
     const leak = structuredClone(item); leak.public.stem = {...leak.public.stem, en: leak.public.stem.en + ' (correct answer)'};
     assert.equal(g.validate(leak).within_band_limits, false);
     assert.equal(g.validate({}).solvable, false);
+  });
+
+  test(g.meta.id + ': validate catches a stem or a picture that disagrees with the numbers the item was built from (mutation)', () => {
+    let tried = 0;
+    for (let i = 0; i < 40; i++) {
+      const {item} = mk(g, i);
+      if (!item) continue;
+      const stemNumber = /\d+/;
+      for (const lang of ['en', 'ar']) {
+        if (!stemNumber.test(item.public.stem[lang])) continue;
+        const m = structuredClone(item); m.public.stem[lang] = m.public.stem[lang].replace(stemNumber, d => String(Number(d) + 7777));
+        assert.equal(g.validate(m).within_band_limits, false, lang + ' stem: ' + item.public.stem[lang]); tried++;
+      }
+      if (item.public.visual) {
+        const m = structuredClone(item); let done = false;
+        const bump = o => { for (const k of Object.keys(o)) { if (done) return; if (typeof o[k] === 'number') { o[k] += 7777; done = true; } else if (o[k] && typeof o[k] === 'object') bump(o[k]); } };
+        bump(m.public.visual);
+        if (done) { assert.equal(g.validate(m).within_band_limits, false, 'picture ' + JSON.stringify(item.public.visual)); tried++; }
+      }
+      assert.deepEqual(g.validate(item), {solvable: true, unique_or_all_accepted: true, within_band_limits: true});
+    }
+    assert.ok(tried >= 40, 'mutations tried: ' + tried);
   });
 
   test(g.meta.id + ': the difficulty follows the target and the whole range is reached', () => {

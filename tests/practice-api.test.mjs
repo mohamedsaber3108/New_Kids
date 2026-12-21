@@ -318,15 +318,19 @@ test('every response says no-store and uses the error envelope, also 401, 403, 4
     const anon = await t.call('/api/learner/practice/next?skill=' + SKILL);
     assert.equal(anon.status, 401); assert.equal(anon.headers.get('cache-control'), 'no-store'); assert.equal(typeof anon.data.error, 'string');
     const guardian = await t.call('/api/learner/practice/next?skill=' + SKILL, {cookie: kid.guardian});
+    assert.equal(guardian.headers.get('cache-control'), 'no-store');
     assert.equal(guardian.status, 403); assert.equal(typeof guardian.data.error, 'string');
     const q = (await next(t, kid)).data;
     const foreign = await t.call('/api/learner/practice/' + q.itemToken + '/answer', {method: 'POST', cookie: kid.learner, body: {optionId: 'a'}, origin: 'https://evil.example'});
     assert.ok(foreign.status >= 400 && typeof foreign.data.error === 'string', 'a foreign origin is refused: ' + foreign.status);
+    let limited = null;
+    for (let i = 0; i < 95 && !limited; i++) { const r = await next(t, kid); if (r.status === 429) limited = r; }
+    assert.ok(limited, 'the rate limit answers 429'); assert.equal(limited.headers.get('cache-control'), 'no-store'); assert.equal(typeof limited.data.error, 'string');
     assert.equal(t.app.db.prepare('SELECT answered_at FROM practice_items WHERE token=?').get(q.itemToken).answered_at, null);
   } finally { await t.stop(); }
 });
 
-test('migration 25 rolls back: the table goes, the older tables stay, and it can be applied again', async () => {
+test('migration 25 rolls back: the table goes and the older tables stay; applied again, the table is back', async () => {
   const {openDatabase} = await import('../server/db.mjs');
   const {rollbackMigration} = await import('../server/migrate.mjs');
   const db = openDatabase(':memory:');
@@ -337,5 +341,8 @@ test('migration 25 rolls back: the table goes, the older tables stay, and it can
     assert.equal(db.prepare("SELECT 1 FROM sqlite_master WHERE name='practice_items'").get(), undefined);
     assert.ok(db.prepare("SELECT 1 FROM sqlite_master WHERE name='generator_state'").get(), 'migration 24 is untouched');
     assert.ok(db.prepare("SELECT 1 FROM sqlite_master WHERE name='learning_events'").get(), 'older tables are untouched');
+    const {migrations} = await import('../server/migrate.mjs');
+    migrations.find(m => m.version === 25).up(db);
+    assert.ok(db.prepare("SELECT 1 FROM sqlite_master WHERE name='practice_items'").get(), 'applied again');
   } finally { db.close(); }
 });

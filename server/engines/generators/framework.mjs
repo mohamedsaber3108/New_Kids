@@ -154,7 +154,7 @@ export function scoreChoice(key, answer) {
  * The checks every generator shares. `solve(params)` is the generator's own independent solver (mathjs or fraction.js) and returns the canonical
  * value of the right answer; it must not reuse the code that built the item.
  */
-export function validateItem(item, {generatorId, solve}) {
+export function validateItem(item, {generatorId, solve, visualNumbers = defaultVisualNumbers}) {
   const out = {solvable: false, unique_or_all_accepted: false, within_band_limits: false};
   try {
     const {params} = item.key, canon = params.canon, options = item.public.options;
@@ -169,6 +169,11 @@ export function validateItem(item, {generatorId, solve}) {
       && wrongIds.every(id => MISCONCEPTION_BY_ID.get(item.key.distractor_misconceptions[id])?.generator === generatorId)
       && item.distractors.length === wrongIds.length
       && activityType('choose_one').validatePayload(item.public);
+    // What the child reads must agree with what the key was made from: every number in the English stem, and every number in the picture,
+    // is one of the numbers the item was built from (the sign is ignored: "-4" is written as a minus and a 4).
+    const built = new Set((params.numbers || []).map(n => Math.abs(Number(n))));
+    const shown = [...numbersIn(item.public.stem?.en), ...numbersIn(item.public.stem?.ar), ...visualNumbers(item.public.visual)];
+    if (!shown.every(n => built.has(Math.abs(n)))) out.within_band_limits = false;
     try { assertNoKeys(item.public); } catch { out.within_band_limits = false; }
     if (/misconception|\banswer\b|correct|canon|seed|params/i.test(JSON.stringify(item.public))) out.within_band_limits = false;
   } catch { /* any exception means the item is not valid */ }
@@ -181,6 +186,15 @@ export function layoutHash(item) {
 }
 
 // ---------------------------------------------------------------- no duplicates for the child
+
+/** The numbers written in a text ("1,234" and "0.64" are one number each; "3/4" is two). */
+export const numbersIn = text => (String(text ?? '').replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(?:\.\d+)?/g) || []).map(Number);
+/** The numbers a picture shows: every number inside it. A generator whose picture shows a sum of parts passes its own reader to validateItem. */
+export function defaultVisualNumbers(visual, out = []) {
+  if (typeof visual === 'number') out.push(visual);
+  else if (visual && typeof visual === 'object') for (const v of Object.values(visual)) defaultVisualNumbers(v, out);
+  return out;
+}
 
 /** A fingerprint of what the child sees (the question and the option texts, not their letters). */
 export function publicHash(item) {
@@ -211,4 +225,6 @@ export function arCount(n, forms) {
   if (n === 2) return forms.two;
   return n === 1 ? '1 ' + forms.one : n <= 10 ? n + ' ' + forms.few : n + ' ' + forms.many;
 }
+/** The forms for a count that follows a verb or a preposition: the dual is كتابين, not كتابان. */
+export const obliqueForms = forms => ({...forms, two: forms.two_obl});
 export const enCount = (n, forms) => n + ' ' + (n === 1 ? forms.one : forms.many);

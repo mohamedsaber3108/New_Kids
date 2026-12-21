@@ -23,7 +23,7 @@ export function generate({seed, targetDifficulty, band, skillId}) {
       rng, generatorId: ID, band, difficulty: difficultyAt(meta, level), options: 3,
       stem: bi(`قارن بين ${x} و ${y}. أي عبارة صحيحة؟`, `Compare ${x} and ${y}. Which statement is true?`),
       visual: {kind: 'place_value_chart', first: x, second: y},
-      correct: {canon: right, text: text[right], numbers: [whole, t, hundredths]},
+      correct: {canon: right, text: text[right], numbers: [whole, t, hundredths, Number(x), Number(y)]},
       candidates: [
         {canon: xLarger ? 'y' : 'x', text: xLarger ? text.y : text.x, misconception: xLarger ? 'dp_longer_is_bigger' : 'dp_shorter_is_bigger', numbers: []},
         {canon: 'eq', text: text.eq, misconception: 'dp_equal_looks', numbers: []},

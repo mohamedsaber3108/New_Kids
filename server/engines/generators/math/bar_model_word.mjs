@@ -1,7 +1,7 @@
 // gen.math.bar_model_word: one-step word problems drawn as a bar model (math.L12.s2, band B).
 // Names and objects come only from the approved list server/content/contexts.json; no free text is generated.
 // Wrong options: the operation chosen from a keyword, only one number used, a place slipped, adding in a "times as many" problem.
-import {rngOf, levelOf, difficultyAt, buildItem, validateItem, pickByLevel, arCount, enCount, CONTEXTS} from '../framework.mjs';
+import {rngOf, levelOf, difficultyAt, buildItem, validateItem, pickByLevel, arCount, obliqueForms, enCount, CONTEXTS} from '../framework.mjs';
 import {math, same, bi, check} from './shared.mjs';
 
 export const meta = {id: 'gen.math.bar_model_word', version: 1, skills: ['math.L12.s2'], difficulty: {min: 600, max: 1400}, activity: 'choose_one'};
@@ -13,8 +13,8 @@ export function generate({seed, targetDifficulty, band}) {
   const g = who.g, pro = CONTEXTS.pronoun_en[g];
   const kind = pickByLevel(rng, level, [{name: 'total', center: 0.2}, {name: 'part', center: 0.5}, {name: 'times', center: 0.85}]).name;
   const top = 40 + Math.floor(level * 950);                 // numbers up to 40..990
-  const obl = {...what.ar, two: what.ar.two_obl};   // every count here follows a verb or a preposition: the dual is كتابين, not كتابان
-  const ar = n => arCount(n, obl), en = n => enCount(n, what.en);
+  // every count here follows a verb or a preposition, so the dual is the oblique one
+  const ar = n => arCount(n, obliqueForms(what.ar)), en = n => enCount(n, what.en);
   let stem, right, candidates, params, bars;
   if (kind === 'total') {
     const a = rng.int(10, top), b = rng.int(10, top);

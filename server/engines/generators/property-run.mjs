@@ -34,7 +34,7 @@ export function runProperties(generator, {seeds = REQUIRED_SEEDS, learnerId = 'p
       if (w.correct || w.misconception_id !== wrong.misconception_id) fail('wrong_option_scored', {seed: args.seed});
     }
   }
-  if (nulls > seeds * 0.02) fail('too_many_empty_draws', {nulls});
+  if (nulls > seeds * 0.005) fail('too_many_empty_draws', {nulls});
   const span = meta.difficulty.max - meta.difficulty.min;
   if (!(lo <= meta.difficulty.min + span * 0.1 && hi >= meta.difficulty.max - span * 0.1)) fail('difficulty_range_not_covered', {lo, hi});
   // 200 different items in a row (what the server serves: it skips what the child saw lately), at the easiest and at the hardest setting

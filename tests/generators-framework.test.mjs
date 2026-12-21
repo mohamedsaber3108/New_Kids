@@ -3,9 +3,10 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fc from 'fast-check';
 import {
-  seedOf, rngOf, levelOf, pickByLevel, difficultyAt, defineGenerator, buildItem, scoreChoice, validateItem, publicHash, nextDistinct, arCount, enCount,
+  seedOf, rngOf, obliqueForms, levelOf, pickByLevel, difficultyAt, defineGenerator, buildItem, scoreChoice, validateItem, publicHash, nextDistinct, arCount, enCount,
   BAND_LIMITS, CONTEXTS, MISCONCEPTIONS, MISCONCEPTION_BY_ID, bandOfSkill, RECENT_WINDOW,
 } from '../server/engines/generators/framework.mjs';
+import {readFileSync} from 'node:fs';
 import {GENERATORS} from '../server/engines/generators/index.mjs';
 
 const meta = {id: 'gen.math.demo', version: 1, skills: ['math.L01.s2'], difficulty: {min: 500, max: 900}, activity: 'choose_one'};
@@ -199,9 +200,13 @@ test('Arabic counts after a verb or a preposition use the oblique dual (كتاب
     const stem = item.public.stem.ar;
     for (const o of CONTEXTS.objects) { assert.ok(!stem.includes(o.ar.two + ' ') && !stem.includes(o.ar.two + '.'), stem); if (stem.includes(o.ar.two_obl)) twos++; }
   }
-  assert.equal(twos, 0, 'bar model counts start at 5, so a dual never shows today; the oblique form is there for the day it does');
+  assert.equal(twos, 0, 'bar model counts start at 5, so a dual never shows today');
   const book = CONTEXTS.objects.find(o => o.id === 'book');
-  assert.equal(arCount(2, {...book.ar, two: book.ar.two_obl}), 'كتابين');
+  assert.equal(arCount(2, obliqueForms(book.ar)), 'كتابين');
+  assert.equal(arCount(2, book.ar), 'كتابان', 'the plain form stays for a subject');
+  assert.equal(arCount(5, obliqueForms(book.ar)), '5 كتب');
+  const src = readFileSync(new URL('../server/engines/generators/math/bar_model_word.mjs', import.meta.url), 'utf8');
+  assert.match(src, /arCount\(n, obliqueForms\(what\.ar\)\)/, 'the bar model writes every count in the oblique form');
 });
 
 test('the x-on-both-sides skill always has x on both sides, and a 2 row array says صفّان', () => {
@@ -213,10 +218,14 @@ test('the x-on-both-sides skill always has x on both sides, and a 2 row array sa
     made++; assert.notEqual(item.key.params.rhs[0], 0); assert.notEqual(item.key.params.lhs[0], item.key.params.rhs[0]);
   }
   assert.ok(made > 1900);
+  let twoRows = 0;
   for (let i = 0; i < 3000; i++) {
     const item = arr.generate({seed: seedOf({learnerId: 'rows', skillId: 'math.L05.s2', dayIndex: 1, counter: i}), targetDifficulty: 500, band: 'A', skillId: 'math.L05.s2'});
-    if (item) assert.doesNotMatch(item.public.stem.ar, /\b2 صفوف/, item.public.stem.ar);
+    if (!item) continue;
+    assert.doesNotMatch(item.public.stem.ar, /\b2 صفوف/, item.public.stem.ar);
+    if (item.public.visual?.kind === 'array' && item.public.visual.rows === 2) { twoRows++; assert.match(item.public.stem.ar, /من صفّين/); }
   }
+  assert.ok(twoRows > 50, 'two row arrays do occur: ' + twoRows);
 });
 
 test('the Arabic and the English stem show the same numbers, for every generator', () => {

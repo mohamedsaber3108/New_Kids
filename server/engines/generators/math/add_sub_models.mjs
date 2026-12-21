@@ -40,5 +40,7 @@ export function generate({seed, targetDifficulty, band}) {
 }
 
 const solve = p => String(math.evaluate(`${p.a} ${p.add ? '+' : '-'} ${p.b}`));
-export const validate = item => validateItem(item, {generatorId: ID, solve});
+// The picture shows tens and ones: the numbers it shows are tens * 10 + ones.
+const visualNumbers = v => v && v.first ? [v.first.tens * 10 + v.first.ones, v.second.tens * 10 + v.second.ones] : [];
+export const validate = item => validateItem(item, {generatorId: ID, solve, visualNumbers});
 export {check};
