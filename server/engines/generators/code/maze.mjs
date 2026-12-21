@@ -13,6 +13,8 @@ const CONCEPT = {'code.L01.s3': 'sequence', 'code.L02.s2': 'repeat', 'code.L04.s
 const FLAT = ['F', 'L', 'R'];
 export const ALLOWED = Object.freeze({sequence: FLAT, repeat: [...FLAT, 'repeat'], nested_repeat: [...FLAT, 'repeat'], if_sensor: [...FLAT, 'repeat', 'if'], function: [...FLAT, 'repeat', 'call']});
 export const CAPS = Object.freeze({A: {w: 6, h: 6}, B: {w: 8, h: 8}, C: {w: 8, h: 8}});
+/** How many levels of repeat a program WITHOUT the concept may still use (see search.mjs): without `repeat` none; without nested repeat one; without if or function two. */
+const DEPTH = {repeat: 0, nested_repeat: 1, if_sensor: 2, function: 2};
 const USED = {repeat: 'repeat', nested_repeat: 'nested_repeat', if_sensor: 'if', function: 'fn'};
 const HINT = {
   sequence: {ar: '', en: ''},
@@ -52,9 +54,10 @@ function repeatConcept(rng, level) {
 }
 
 function nestedConcept(rng, level) {
+  // repeat 2 [ repeat k F, turn, repeat m F, other turn ]: a staircase with long treads. With k + m of 5 or more a flat body of the same loop is longer than the nested one.
   const turn = rng.chance(0.5) ? L : R;
-  const k = rng.int(2, 2 + (level > 0.5 ? 1 : 0)), t = rng.int(2, 3);
-  return {program: {main: [repeat(t, repeat(k, F), turn, repeat(k, F), opposite(turn))]}, obstacles: []};
+  const k = rng.int(3, 3 + (level > 0.5 ? 1 : 0)), m = rng.int(2, 3);
+  return {program: {main: [repeat(2, repeat(k, F), turn, repeat(m, F), opposite(turn))]}, obstacles: []};
 }
 
 /**
@@ -174,7 +177,7 @@ export function generate({seed, targetDifficulty, band, skillId}) {
   if (CORRIDOR.has(concept) && shortestSteps(g) !== path.length - 1) return no('shortcut');   // the path must be the only short way, or a program without the concept could cut across
   if (concept !== 'sequence') {
     if (!usedBlocks(program).has(USED[concept])) return no('concept_unused');
-    if (minBlocks(g, {loops: concept !== 'repeat', bound: limit}) !== Infinity) return no('concept_not_needed');   // a program without the concept fits the limit: the concept is not necessary
+    if (minBlocks(g, {depth: DEPTH[concept], bound: limit}) !== Infinity) return no('concept_not_needed');   // a program without the concept fits the limit: the concept is not necessary
   }
   const stem = {
     ar: `برمج الروبوت ليصل إلى النجمة بما لا يزيد عن ${limit} قطع.${HINT[concept].ar}`,
@@ -218,7 +221,7 @@ export function validate(item) {
     const refOk = validProgram(ref, {allowed: pub.blocks}) && sizeOf(ref) <= pub.blockLimit;
     out.solvable = refOk && reachable(g) && runStack(ref, g).reached && run(ref, g).reached && check(item.key, {program: ref}).correct === true;
     const concept = params.concept;
-    const needed = concept === 'sequence' ? true : usedBlocks(ref).has(USED[concept]) && minBlocks(g, {loops: concept !== 'repeat', bound: pub.blockLimit}) === Infinity;
+    const needed = concept === 'sequence' ? true : usedBlocks(ref).has(USED[concept]) && minBlocks(g, {depth: DEPTH[concept], bound: pub.blockLimit}) === Infinity;
     out.unique_or_all_accepted = needed && sizeOf(ref) === pub.blockLimit;
     const caps = CAPS[params.band];
     const inGrid = c => c.x >= 0 && c.y >= 0 && c.x < pub.grid.w && c.y < pub.grid.h;
