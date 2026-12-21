@@ -14,7 +14,7 @@
 #   5. saves the full log in .deploy/now-<time>.log and prints only a short ending: DEPLOY OK or DEPLOY FAILED, the live sha, and what to send back
 # It never turns on a feature flag and never edits the database itself. The owner's own snapshot replaces the snapshot step of release.sh (SKIP_SNAPSHOT is
 # passed to release.sh only after a valid snapshot id was typed and logged); without an id nothing starts.
-# Environment (all optional): GITHUB_REPO, GITHUB_API, HEALTH_URL, EXPECT_BANDS, API_SERVICE (default usam-kids-api), AWS_BIN (default aws).
+# Environment (all optional): GITHUB_REPO, GITHUB_API, NOW_HEALTH_URL, EXPECT_BANDS, API_SERVICE (default usam-kids-api), AWS_BIN (default aws).
 set -euo pipefail
 
 # The git checkout below moves this file while bash is still reading it, so run from a copy.
@@ -22,9 +22,11 @@ if [ -z "${USAM_NOW_REPO:-}" ]; then
   repo="$(cd "$(dirname "$0")/.." && pwd)"
   copy="$(mktemp)"
   cp "$0" "$copy"
-  USAM_NOW_REPO="$repo" exec bash "$copy" "$@"
+  USAM_NOW_REPO="$repo" USAM_NOW_COPY="$copy" exec bash "$copy" "$@"
 fi
-trap 'rm -f "$0"' EXIT
+# Delete only the copy this script made (never the checkout file, even when USAM_NOW_REPO was already set in the environment).
+trap '[ -n "${USAM_NOW_COPY:-}" ] && [ "$0" = "$USAM_NOW_COPY" ] && rm -f "$0"' EXIT
+trap '' HUP   # a dropped terminal must not stop a deploy half way
 cd "$USAM_NOW_REPO"
 
 state=.deploy
@@ -33,7 +35,7 @@ stamp="$(date -u +%Y%m%dT%H%M%SZ)"
 log="$state/now-$stamp.log"
 repo_name="${GITHUB_REPO:-mohamedsaber3108/New_Kids}"
 api="${GITHUB_API:-https://api.github.com}"
-health_url="${HEALTH_URL:-http://127.0.0.1:8080/api/health}"
+health_url="${NOW_HEALTH_URL:-http://127.0.0.1:8080/api/health}"   # not HEALTH_URL: that one is the ready check of deploy.sh
 service="${API_SERVICE:-usam-kids-api}"
 aws_bin="${AWS_BIN:-aws}"
 : >"$log"
@@ -41,26 +43,26 @@ aws_bin="${AWS_BIN:-aws}"
 # Every line goes to the log; only the short lines go to the screen.
 note() { echo "$(date -u +%H:%M:%S) $*" >>"$log"; }
 show() { echo "$*"; echo "$(date -u +%H:%M:%S) $*" >>"$log"; }
-live_sha() { cat "$state/current" 2>/dev/null || git rev-parse HEAD 2>/dev/null || echo unknown; }
+live_sha() { if [ -e "$state/current" ]; then cat "$state/current" 2>/dev/null; else git rev-parse HEAD 2>/dev/null || echo unknown; fi; }
 ledger() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) ${target:-none} ${snap:-no-snapshot} $1" >>"$state/now-deploys.log"; }
 failed() {
   # $1 = why (one line, also in the log)
   note "STOP: $1"
   ledger FAILED
   echo
-  echo "DEPLOY FAILED"
   echo "Reason: $1"
   echo "Live sha: $(live_sha)"
   echo "Send me: the last 60 lines of the log. Run:  tail -60 $log"
+  echo "DEPLOY FAILED"
   exit 1
 }
 refuse() {
   # nothing was started: no snapshot id, or nothing to deploy
   note "NOT STARTED: $1"
   echo
-  echo "DEPLOY NOT STARTED"
   echo "Reason: $1"
   echo "Live sha: $(live_sha)"
+  echo "DEPLOY NOT STARTED"
   exit 1
 }
 
@@ -98,6 +100,10 @@ done
 [ -n "$target" ] || refuse "no commit${wanted:+ $wanted} on origin/main has a green verify run"
 
 live="$(live_sha)"
+case "$live" in
+  [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*) ;;
+  *) refuse "the live release is not known ($state/current is empty or not a commit). Fix that first; nothing was changed" ;;
+esac
 if [ "$target" = "$live" ]; then
   note "target $target is already live"
   echo "NOTHING TO DEPLOY: $target is already live."
@@ -105,7 +111,7 @@ if [ "$target" = "$live" ]; then
 fi
 if git merge-base --is-ancestor "$target" "$live" 2>/dev/null; then
   note "target $target is older than live $live"
-  echo "NOTHING TO DEPLOY: the newest green commit ($target) is older than the live release ($live)."
+  echo "NOTHING TO DEPLOY: the commit ($target) is older than the live release ($live). To go back to an older release use: deploy/deploy.sh rollback"
   exit 0
 fi
 show "live $live -> target $target"
@@ -113,24 +119,32 @@ show "live $live -> target $target"
 # ---------------------------------------------------------------- 2. the snapshot (not asked in a dry run)
 snap=""
 if [ -z "$dry" ]; then
-  if [ -n "${DEPLOY_SNAPSHOT_ID:-}" ]; then snap="$DEPLOY_SNAPSHOT_ID"; else
-    printf 'AWS snapshot id of New_kids (snap-...), taken and Completed: '
-    IFS= read -r snap || snap=""
-  fi
+  printf 'AWS snapshot id of New_kids (snap-...), taken and Completed: '
+  IFS= read -r snap || snap=""
   snap="$(printf '%s' "$snap" | tr -d '[:space:]')"
   case "$snap" in
     snap-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]|snap-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]) ;;
     *) snap=""; refuse "a snapshot id like snap-0123456789abcdef0 is needed. Take the snapshot, wait for Completed, then run this again" ;;
   esac
   if command -v "$aws_bin" >/dev/null 2>&1; then
-    state_word="$($aws_bin ec2 describe-snapshots --snapshot-ids "$snap" --query 'Snapshots[0].State' --output text 2>>"$log" || true)"
-    case "$state_word" in
-      completed) note "snapshot $snap is completed (checked with the aws CLI)" ;;
-      pending|error|recoverable) refuse "snapshot $snap is $state_word, not completed. Wait for Completed, then run this again" ;;
-      *) note "snapshot $snap could not be checked with the aws CLI (answer: '${state_word:-nothing}'); trusting the id you typed" ;;
-    esac
+    # With the CLI the snapshot is checked: it exists, it is completed, it is recent, and (when SNAPSHOT_VOLUME_ID is set) it belongs to that volume.
+    if aws_out="$("$aws_bin" ec2 describe-snapshots --snapshot-ids "$snap" --query 'Snapshots[0].[State,VolumeId,StartTime]' --output text 2>&1)"; then aws_rc=0; else aws_rc=$?; fi
+    note "describe-snapshots ($aws_rc): $aws_out"
+    if [ "$aws_rc" -eq 0 ] && [ "$(printf '%s' "$aws_out" | awk '{print NF}')" -ge 3 ]; then
+      set -- $aws_out
+      snap_state="$1"; snap_volume="$2"; snap_time="$3"
+      [ "$snap_state" = "completed" ] || refuse "snapshot $snap is $snap_state, not completed. Wait for Completed, then run this again"
+      if [ -n "${SNAPSHOT_VOLUME_ID:-}" ] && [ "$snap_volume" != "$SNAPSHOT_VOLUME_ID" ]; then refuse "snapshot $snap is of volume $snap_volume, not of $SNAPSHOT_VOLUME_ID"; fi
+      started_at="$(date -d "$snap_time" +%s 2>/dev/null || echo 0)"
+      [ "$started_at" -gt 0 ] && [ $(( $(date +%s) - started_at )) -le 7200 ] || refuse "snapshot $snap was started more than 2 hours ago (or its time is unreadable). Take a fresh one"
+      note "snapshot $snap is completed, of volume $snap_volume, started $snap_time"
+    elif printf '%s' "$aws_out" | grep -q 'InvalidSnapshot'; then
+      refuse "snapshot $snap does not exist in this region (check the id and the region)"
+    else
+      show "WARNING: the snapshot id was NOT checked (the CLI here cannot read snapshots). I trust the id you typed: $snap"
+    fi
   else
-    note "snapshot $snap not checked: the aws CLI is not installed here; trusting the id you typed"
+    show "WARNING: the snapshot id was NOT checked (no CLI on this host). I trust the id you typed: $snap"
   fi
   echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $target $snap" >>"$state/snapshots.log"
   show "snapshot $snap written to $state/snapshots.log"
@@ -140,7 +154,7 @@ fi
 show "release started; the full log is $log"
 if [ -n "$dry" ]; then
   if DRY_RUN=1 SKIP_SNAPSHOT=I_ACCEPT_NO_SNAPSHOT RELEASE_FROM="$live" deploy/release.sh "$target" >>"$log" 2>&1; then
-    echo; echo "DRY RUN OK"; echo "Nothing went live. Live sha: $(live_sha)"; exit 0
+    echo; echo "Nothing went live. Live sha: $(live_sha)"; echo "DRY RUN OK"; exit 0
   fi
   failed "the dry run failed (steps 1 to 4 of release.sh)"
 fi
@@ -155,7 +169,8 @@ generators="not needed (no generator code changed)"
 changed="$(git diff --name-only "$live" "$target" -- server/engines/generators server/content scripts/record-generator-runs.mjs 2>>"$log")" || changed="unknown"
 if [ -n "$changed" ]; then
   if docker compose exec -T "$service" test -f scripts/record-generator-runs.mjs >>"$log" 2>&1; then
-    if docker compose exec -T "$service" node scripts/record-generator-runs.mjs >>"$log" 2>&1; then
+    echo "Recording the generator test results: this takes a few minutes..."
+    if docker compose exec -T "$service" timeout 900 node scripts/record-generator-runs.mjs >>"$log" 2>&1; then
       generators="recorded: every generator passed its 10,000 seed run (all stay OFF)"
     else
       generators="FAILED: a generator did not pass; it stays OFF (see the log)"
@@ -168,9 +183,12 @@ note "generators: $generators"
 
 ledger OK
 echo
-echo "DEPLOY OK"
 echo "Live sha: $target"
 echo "Snapshot: $snap"
 echo "Generators: $generators"
 echo "Feature flags: untouched"
-echo "Send me: the words DEPLOY OK and the live sha. (Log: $log)"
+case "$generators" in
+  FAILED*) echo "Send me: the live sha above AND the last 60 lines of the log. Run:  tail -60 $log" ;;
+  *) echo "Send me: the words DEPLOY OK and the live sha. (Log: $log)" ;;
+esac
+echo "DEPLOY OK"

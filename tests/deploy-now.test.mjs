@@ -48,9 +48,16 @@ exit 0
 const AWS = `#!/usr/bin/env bash
 echo "aws $*" >> "$STUB_LOG"
 case "$*" in
-  *describe-snapshots*) [ -z "$STUB_AWS_FAIL" ] || exit 1; echo "\${STUB_SNAP_STATE:-completed}"; exit 0;;
+  *describe-snapshots*)
+    [ -z "$STUB_AWS_NOTFOUND" ] || { echo "An error occurred (InvalidSnapshot.NotFound) when calling the DescribeSnapshots operation" >&2; exit 254; }
+    [ -z "$STUB_AWS_FAIL" ] || { echo "An error occurred (UnauthorizedOperation) when calling the DescribeSnapshots operation" >&2; exit 255; }
+    when="$(date -u -d "\${STUB_SNAP_AGE_MIN:-5} minutes ago" +%Y-%m-%dT%H:%M:%S.000Z)"
+    printf '%s\t%s\t%s\n' "\${STUB_SNAP_STATE:-completed}" "\${STUB_SNAP_VOLUME:-vol-0abc}" "$when"; exit 0;;
 esac
 exit 0
+`;
+const DF = `#!/usr/bin/env bash
+printf 'Filesystem 1024-blocks Used Available Capacity Mounted on\\n/dev/x 90000000 1000 89000000 2%% /\\n'
 `;
 const SNAP = 'snap-0123456789abcdef0';
 
@@ -75,8 +82,8 @@ function setup({withAws = true} = {}) {
   sh(work, 'checkout', '--quiet', '--detach', live);
   writeFileSync(join(work, '.env'), 'ADMIN_EMAIL=x\n'); chmodSync(join(work, '.env'), 0o600);
   mkdirSync(join(work, '.deploy')); writeFileSync(join(work, '.deploy', 'current'), live + '\n'); writeFileSync(join(work, '.deploy', 'previous'), live + '\n');
-  writeFileSync(join(bin, 'docker'), DOCKER); writeFileSync(join(bin, 'curl'), CURL); writeFileSync(join(bin, 'sleep'), '#!/usr/bin/env bash\nexit 0\n');
-  const tools = ['docker', 'curl', 'sleep'];
+  writeFileSync(join(bin, 'docker'), DOCKER); writeFileSync(join(bin, 'curl'), CURL); writeFileSync(join(bin, 'sleep'), '#!/usr/bin/env bash\nexit 0\n'); writeFileSync(join(bin, 'df'), DF);
+  const tools = ['docker', 'curl', 'sleep', 'df'];
   if (withAws) { writeFileSync(join(bin, 'aws'), AWS); tools.push('aws'); }
   for (const f of tools) chmodSync(join(bin, f), 0o755);
   return {dir, work, bin, live, middle, newest, log: join(dir, 'calls.log'), runsFile: join(dir, 'runs.json')};
@@ -84,7 +91,7 @@ function setup({withAws = true} = {}) {
 const runsJson = list => JSON.stringify({workflow_runs: list.map(([sha, conclusion = 'success', name = 'verify', branch = 'main']) => ({name, head_branch: branch, conclusion, head_sha: sha}))});
 function now(ctx, {runs, input = SNAP + '\n', args = [], env = {}}) {
   writeFileSync(ctx.runsFile, runs);
-  const clean = {...process.env}; delete clean.SKIP_SNAPSHOT; delete clean.DEPLOY_SNAPSHOT_ID; delete clean.DRY_RUN;
+  const clean = {...process.env}; delete clean.SKIP_SNAPSHOT; delete clean.DRY_RUN; delete clean.HEALTH_URL; delete clean.SNAPSHOT_VOLUME_ID;
   const r = spawnSync('bash', ['deploy/now.sh', ...args], {cwd: ctx.work, encoding: 'utf8', input, env: {...clean, PATH: ctx.bin + ':' + process.env.PATH, STUB_LOG: ctx.log, STUB_RUNS: ctx.runsFile, STUB_HEALTH_COMMIT: ctx.newest, ...env}});
   const calls = existsSync(ctx.log) ? readFileSync(ctx.log, 'utf8').split('\n').filter(Boolean) : [];
   const read = f => (existsSync(join(ctx.work, '.deploy', f)) ? readFileSync(join(ctx.work, '.deploy', f), 'utf8') : '');
@@ -128,7 +135,8 @@ test('now.sh: the screen shows only a short ending (DEPLOY OK, live sha, snapsho
   const ctx = setup();
   const r = now(ctx, {runs: runsJson([[ctx.newest]])});
   assert.equal(r.status, 0, r.out);
-  assert.match(r.stdout, /\nDEPLOY OK\nLive sha: [0-9a-f]{40}\nSnapshot: snap-0123456789abcdef0\n/);
+  assert.match(r.stdout, /\nLive sha: [0-9a-f]{40}\nSnapshot: snap-0123456789abcdef0\n/);
+  assert.equal(r.stdout.trimEnd().split('\n').at(-1), 'DEPLOY OK', 'the last line is DEPLOY OK');
   assert.match(r.stdout, /Send me: the words DEPLOY OK and the live sha/);
   assert.match(r.stdout, /Feature flags: untouched/);
   assert.doesNotMatch(r.stdout, /release: step|docker compose|deploy: /, 'the release chatter stays in the log');
@@ -175,7 +183,8 @@ test('now.sh: the generator recorder runs in the API container only when generat
   let r = now(ctx, {runs: runsJson([[ctx.newest]])});
   assert.equal(r.status, 0, r.out);
   assert.equal(recorder(r).length, 1);
-  assert.match(recorder(r)[0], /^docker compose exec -T usam-kids-api node scripts\/record-generator-runs\.mjs$/);
+  assert.match(recorder(r)[0], /^docker compose exec -T usam-kids-api timeout 900 node scripts\/record-generator-runs\.mjs$/);
+  assert.match(r.stdout, /Recording the generator test results: this takes a few minutes/);
   assert.ok(r.calls.findIndex(c => c.includes('verify-release')) < r.calls.findIndex(c => c.includes('record-generator-runs.mjs') && !c.includes('test -f')), 'after the release');
   assert.match(r.stdout, /Generators: recorded: every generator passed/);
   ctx = setup();
@@ -193,7 +202,8 @@ test('now.sh: a failing generator run does not fail the deploy but is said on th
   let ctx = setup();
   let r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {STUB_RECORD: '1'}});
   assert.equal(r.status, 0, r.out);
-  assert.match(r.stdout, /DEPLOY OK/); assert.match(r.stdout, /Generators: FAILED: a generator did not pass; it stays OFF/);
+  assert.equal(r.stdout.trimEnd().split('\n').at(-1), 'DEPLOY OK'); assert.match(r.stdout, /Generators: FAILED: a generator did not pass; it stays OFF/);
+  assert.match(r.stdout, /Send me: the live sha above AND the last 60 lines of the log/);
   ctx = setup();
   r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {STUB_RECORD_MISSING: '1'}});
   assert.equal(r.status, 0, r.out);
@@ -204,7 +214,8 @@ test('now.sh: a failed release prints DEPLOY FAILED with the live sha (the old o
   const ctx = setup();
   const r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {STUB_VERIFY: '1'}});
   assert.notEqual(r.status, 0);
-  assert.match(r.stdout, /\nDEPLOY FAILED\nReason: .+\nLive sha: [0-9a-f]{40}\nSend me: the last 60 lines of the log\. Run:\s{2}tail -60 \.deploy\/now-\d{8}T\d{6}Z\.log\n$/);
+  assert.match(r.stdout, /\nReason: .+\nLive sha: [0-9a-f]{40}\nSend me: the last 60 lines of the log\. Run:\s{2}tail -60 \.deploy\/now-\d{8}T\d{6}Z\.log\nDEPLOY FAILED\n$/);
+  assert.equal(r.stdout.trimEnd().split('\n').at(-1), 'DEPLOY FAILED', 'the last line is DEPLOY FAILED');
   assert.match(r.stdout, new RegExp('Live sha: ' + ctx.live));
   assert.equal(r.current, ctx.live, 'release.sh rolled back');
   assert.match(r.ledger, new RegExp(ctx.newest + ' ' + SNAP + ' FAILED'));
@@ -219,16 +230,68 @@ test('now.sh: when /api/health does not report the target after a release, it sa
   assert.match(r.stdout, /DEPLOY FAILED/); assert.match(r.stdout, /reports/);
 });
 
-test('now.sh: the snapshot is checked with the aws CLI when there is one: pending is refused, completed passes, an unreadable answer is trusted and written in the log; no aws CLI is fine', () => {
+test('now.sh: with the CLI the snapshot is really checked: pending, unknown, of another volume or older than 2 hours is refused; a good one passes', () => {
+  const refused = (env, pattern) => {
+    const ctx = setup();
+    const r = now(ctx, {runs: runsJson([[ctx.newest]]), env});
+    assert.notEqual(r.status, 0, JSON.stringify(env)); assert.match(r.out, pattern); assert.equal(started(r), false); assert.equal(r.snapshots, '');
+    assert.equal(r.stdout.trimEnd().split('\n').at(-1), 'DEPLOY NOT STARTED');
+  };
+  refused({STUB_SNAP_STATE: 'pending'}, /pending, not completed/);
+  refused({STUB_SNAP_STATE: 'error'}, /error, not completed/);
+  refused({STUB_AWS_NOTFOUND: '1'}, /does not exist in this region/);
+  refused({SNAPSHOT_VOLUME_ID: 'vol-0abc', STUB_SNAP_VOLUME: 'vol-0other'}, /is of volume vol-0other, not of vol-0abc/);
+  refused({STUB_SNAP_AGE_MIN: '181'}, /more than 2 hours ago/);
+  const ctx = setup();
+  const ok = now(ctx, {runs: runsJson([[ctx.newest]]), env: {SNAPSHOT_VOLUME_ID: 'vol-0abc', STUB_SNAP_AGE_MIN: '90'}});
+  assert.equal(ok.status, 0, ok.out); assert.match(ok.logText, /is completed, of volume vol-0abc/);
+  assert.doesNotMatch(ok.stdout, /WARNING/);
+});
+
+test('now.sh: when the CLI cannot read snapshots (no permission) or there is no CLI, the typed id is trusted but the screen SAYS so', () => {
   let ctx = setup();
-  let r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {STUB_SNAP_STATE: 'pending'}});
-  assert.notEqual(r.status, 0); assert.match(r.out, /pending, not completed/); assert.equal(started(r), false); assert.equal(r.snapshots, '');
-  ctx = setup();
-  r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {STUB_AWS_FAIL: '1'}});
-  assert.equal(r.status, 0, r.out); assert.match(r.logText, /could not be checked with the aws CLI/);
+  let r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {STUB_AWS_FAIL: '1'}});
+  assert.equal(r.status, 0, r.out); assert.match(r.stdout, /WARNING: the snapshot id was NOT checked \(the CLI here cannot read snapshots\)/);
   ctx = setup({withAws: false});
   r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {AWS_BIN: 'aws-is-not-installed-here'}});
-  assert.equal(r.status, 0, r.out); assert.match(r.logText, /not checked: the aws CLI is not installed/);
+  assert.equal(r.status, 0, r.out); assert.match(r.stdout, /WARNING: the snapshot id was NOT checked \(no CLI on this host\)/);
+});
+
+test('now.sh: an empty or unreadable .deploy/current stops everything (the live release must be known); a missing file falls back to the checkout', () => {
+  let ctx = setup();
+  writeFileSync(join(ctx.work, '.deploy', 'current'), '');
+  let r = now(ctx, {runs: runsJson([[ctx.newest]])});
+  assert.notEqual(r.status, 0); assert.match(r.out, /live release is not known/); assert.equal(started(r), false); assert.equal(r.snapshots, '');
+  assert.equal(r.stdout.trimEnd().split('\n').at(-1), 'DEPLOY NOT STARTED');
+  ctx = setup();
+  writeFileSync(join(ctx.work, '.deploy', 'current'), 'not-a-commit\n');
+  r = now(ctx, {runs: runsJson([[ctx.newest]])});
+  assert.notEqual(r.status, 0); assert.match(r.out, /live release is not known/);
+});
+
+test('now.sh: an HEALTH_URL in the shell (the ready check of deploy.sh) does not break the commit check; its own variable is NOW_HEALTH_URL', () => {
+  const ctx = setup();
+  const r = now(ctx, {runs: runsJson([[ctx.newest]]), env: {HEALTH_URL: 'http://127.0.0.1:8080/api/health/ready'}});
+  assert.equal(r.status, 0, r.out);
+  assert.match(readFileSync(join(root, 'deploy/now.sh'), 'utf8'), /NOW_HEALTH_URL/);
+});
+
+test('now.sh: it does not delete itself when USAM_NOW_REPO is already set in the environment (the copy trick is skipped), and it ignores a hang-up', () => {
+  const ctx = setup();
+  writeFileSync(ctx.runsFile, runsJson([[ctx.newest]]));
+  const script = join(ctx.work, 'deploy/now.sh');
+  const r = spawnSync('bash', [script], {cwd: ctx.work, encoding: 'utf8', input: SNAP + '\n', env: {...process.env, USAM_NOW_REPO: ctx.work, PATH: ctx.bin + ':' + process.env.PATH, STUB_LOG: ctx.log, STUB_RUNS: ctx.runsFile, STUB_HEALTH_COMMIT: ctx.newest}});
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.ok(existsSync(script) || sh(ctx.work, 'cat-file', '-e', 'HEAD:deploy/now.sh') === '', 'the checkout script was not deleted');
+  assert.match(readFileSync(join(root, 'deploy/now.sh'), 'utf8'), /trap '' HUP/);
+});
+
+test('now.sh: an older green sha says how to go back (deploy/deploy.sh rollback), and no variable can skip the question for the snapshot id', () => {
+  const ctx = setup();
+  writeFileSync(join(ctx.work, '.deploy', 'current'), ctx.newest + '\n');
+  const r = now(ctx, {runs: runsJson([[ctx.middle]]), args: [ctx.middle], input: ''});
+  assert.equal(r.status, 0, r.out); assert.match(r.out, /deploy\/deploy\.sh rollback/);
+  assert.doesNotMatch(readFileSync(join(root, 'deploy/now.sh'), 'utf8'), /DEPLOY_SNAPSHOT_ID/);
 });
 
 test('now.sh: DRY_RUN asks for no id, writes no snapshot line, goes through steps 1 to 4 of release.sh only, and prints DRY RUN OK', () => {
