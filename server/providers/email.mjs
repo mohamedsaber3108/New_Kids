@@ -14,6 +14,7 @@ const subject = {
   'email-verification': 'USAM Kids — أكّد بريدك الإلكتروني | Confirm your email',
   'password-reset': 'USAM Kids — إعادة تعيين كلمة المرور | Reset your password',
   'staff-alert': 'USAM Kids — تنبيه للفريق | Staff alert',
+  'guardian-notice': 'USAM Kids — رسالة مهمة | An important note',
 };
 
 // T017: fixed text for each alert kind (server/engines/admin/alerts.mjs keeps the same kinds). No data from the system goes into an alert email.
@@ -24,13 +25,19 @@ export const ALERT_TEXT = Object.freeze({
   voice_rerender: ['نص صوتي تغيّر ويحتاج إعادة تصنيع.', 'Voice text changed and needs a re-render.'],
   engine_paused_auto: ['أُوقف محرك تلقائيًا.', 'An engine was paused automatically.'],
   automation_failed: ['فشلت قاعدة أتمتة.', 'An automation rule failed.'],
+  urgent_report: ['بلاغ عاجل ينتظر مكتب المراجعة.', 'An urgent report is waiting at the review desk.'],
 });
 
 /** Bilingual (Arabic first) plain-text + HTML bodies. Links are escaped for HTML. */
 export function renderEmail(template, url, kind = null) {
   const escaped = String(url).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const alertLines = ALERT_TEXT[kind] || ['حدث تنبيه جديد في لوحة التحكم.', 'There is a new alert in the control center.'];
-  const lines = template === 'staff-alert'
+  const lines = template === 'guardian-notice'
+    // GAP-T014: fixed text. It names no child, quotes nothing the child wrote, and says nothing about what was found.
+    ? ['قد يحتاج طفلك إلى حديث هادئ معك اليوم. افتح لوحة ولي الأمر لمزيد من التفاصيل.',
+       'Your child may need a calm talk with you today. Open the guardian dashboard to read more.',
+       'خط نجدة الطفل في مصر: 16000. | Child Helpline in Egypt: 16000.']
+    : template === 'staff-alert'
     ? [alertLines[0], alertLines[1], 'افتح لوحة التحكم لمعرفة التفاصيل. | Open the control center for details.']
     : template === 'password-reset'
     ? ['طلبنا إعادة تعيين كلمة المرور لحسابك في USAM Kids. الرابط صالح لمدة 15 دقيقة ولمرة واحدة.',
@@ -51,7 +58,7 @@ export function buildRequest(provider, settings, {to, template, url, kind = null
   const mail = renderEmail(template, url, kind);
   if (provider === 'webhook') {
     // Backwards-compatible contract documented in README: {to, template, verificationUrl|resetUrl}.
-    const body = template === 'staff-alert' ? {to, template, alertUrl: url, alertKind: kind} : template === 'password-reset' ? {to, template, resetUrl: url} : {to, template, verificationUrl: url};
+    const body = template === 'guardian-notice' ? {to, template, noticeUrl: url, noticeKind: kind} : template === 'staff-alert' ? {to, template, alertUrl: url, alertKind: kind} : template === 'password-reset' ? {to, template, resetUrl: url} : {to, template, verificationUrl: url};
     return {url: settings.url, headers: {'Content-Type':'application/json', ...(settings.token ? {Authorization:'Bearer '+settings.token} : {})}, body: {...body, subject: mail.subject, text: mail.text, html: mail.html}};
   }
   if (provider === 'postmark') {
@@ -89,9 +96,9 @@ export function createEmailSender(settings, {db = null, log = () => {}, fetchImp
         .run(randomUUID(), row.template, createHash('sha256').update(String(row.to).toLowerCase()).digest('hex'), settings.provider, row.status, row.attempts, row.error || null, row.messageId || null, new Date().toISOString());
     } catch (e) { log({level:'error', msg:'email_delivery_log_failed', detail: e.message}); }
   };
-  return async function send({to, verificationUrl, resetUrl, alertUrl, alertKind}) {
-    const template = alertUrl ? 'staff-alert' : resetUrl ? 'password-reset' : 'email-verification';
-    const request = buildRequest(settings.provider, settings, {to, template, url: alertUrl || resetUrl || verificationUrl, kind: alertKind || null});
+  return async function send({to, verificationUrl, resetUrl, alertUrl, alertKind, noticeUrl, noticeKind}) {
+    const template = noticeUrl ? 'guardian-notice' : alertUrl ? 'staff-alert' : resetUrl ? 'password-reset' : 'email-verification';
+    const request = buildRequest(settings.provider, settings, {to, template, url: noticeUrl || alertUrl || resetUrl || verificationUrl, kind: noticeKind || alertKind || null});
     let lastError = 'unknown', made = 0;
     for (let attempt = 1; attempt <= retries + 1; attempt++) {
       made = attempt;

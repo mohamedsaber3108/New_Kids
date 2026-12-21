@@ -6,6 +6,8 @@ export async function api(path,{method='GET',body}={}){
   // A protected call answered "sign in required": the session expired or was revoked elsewhere.
   if(response.status===401&&data.error==='sign_in_required'&&typeof window!=='undefined')window.dispatchEvent(new CustomEvent('usam:signed-out'));
   if(!response.ok)throw new Error(data.error||'request_failed');
+  // GAP-T014: the server may add a calm message for the child (flag DISTRESS_SCREEN). It is shown by one component for every screen.
+  if(data&&data.support&&data.support.kind==='support'&&typeof window!=='undefined')window.dispatchEvent(new CustomEvent('usam:support',{detail:data.support}));
   return data;
 }
 // Browser-only demo (progress kept in localStorage) is for local development. Production builds

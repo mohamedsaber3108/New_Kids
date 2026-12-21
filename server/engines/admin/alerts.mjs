@@ -14,6 +14,8 @@ export const ALERT_KINDS = Object.freeze({
   voice_rerender: 'info',
   engine_paused_auto: 'warning',
   automation_failed: 'warning',
+  // GAP-T014: the distress screen made an urgent report for the moderator desk (the alert holds no text and no child)
+  urgent_report: 'critical',
 });
 
 /** Editable thresholds: key -> {default, min, max, unit}. */

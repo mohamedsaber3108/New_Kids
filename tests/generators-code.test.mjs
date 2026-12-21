@@ -404,3 +404,14 @@ test('golden: the first items of a fixed seed do not change between releases (a 
 });
 
 const GOLDEN = 'fde5151302bdb1772c4aac2808ace4f978b771edef7d8fe0edf5b821ac762bd4';
+
+// Found by fast-check on the full run: a swap of two lines gave the right output in one runner, so an option was also correct. Both runners must reject every wrong option.
+test('gen.code.debug_fix: seeds that once offered a second correct option (swap of two assignments) now validate', () => {
+  const g = GENERATOR_BY_ID.get('gen.code.debug_fix');
+  for (const [seed, target] of [['1c93af96afd054c85813132f149ef07e2cdc7a87893842b79aa5e173ff131d64', 700], ['0d166e53bcbcc1129512bc648e78215424a43d45dda4ec5451604798ee51be21', 653], ['53a0de8ec9a6c28e018ce098899c607a554a6dee8f872c1d726a41b79ac61f0a', 814]]) {
+    const item = g.generate({seed, targetDifficulty: target, band: bandOfSkill('code.L16.s2'), skillId: 'code.L16.s2'});
+    if (item === null) continue;
+    const v = g.validate(item);
+    assert.ok(v.solvable && v.unique_or_all_accepted && v.within_band_limits, seed + ' ' + JSON.stringify(v));
+  }
+});

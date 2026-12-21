@@ -155,6 +155,7 @@ function describeText(ast, e) {
 }
 const editLines = e => [e.n, e.where?.after, e.where?.inside, e.op === 'swap' ? e.n + 1 : undefined].filter(x => Number.isInteger(x));
 const safeRun = ast => { try { return runPseudo(ast).join('\n'); } catch { return null; } };
+const safeJs = ast => { try { return runAsJavaScript(ast).join('\n'); } catch { return null; } };
 
 function textFamily({rng, level, band, skillId}) {
   const bands = TEXT_BANDS[skillId];
@@ -172,7 +173,8 @@ function textFamily({rng, level, band, skillId}) {
   if (render(applyText(buggyAst, fix)) !== render(filled.ast)) return null;
   const sig = e => JSON.stringify(e);
   const tries = mutations(buggyAst).filter(m => sig(m.edit) !== sig(fix));
-  const wrong = rng.shuffle(tries).filter(m => { const out = safeRun(applyText(buggyAst, m.edit)); return out !== expected; }).slice(0, 12);
+  // a wrong option must fail in BOTH runners: the two read a variable before it is set differently (an error in one, nothing in the other)
+  const wrong = rng.shuffle(tries).filter(m => { const next = applyText(buggyAst, m.edit); return safeRun(next) !== expected && safeJs(next) !== expected; }).slice(0, 12);
   const sameKind = bug.kind;
   const cand = wrong.map(m => ({
     canon: sig(m.edit), text: describeText(buggyAst, m.edit), edit: m.edit,

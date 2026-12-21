@@ -65,3 +65,15 @@ export function GuardianActivity({overview,tr,lang}){
  const days=new Set(records.map(r=>r.at.slice(0,10))).size;
  return <div className="guardian-insights"><WeeklyInsight weekly={overview.insights?.weekly} tr={tr} lang={lang}/><HintInsight hints={overview.insights?.hints} tr={tr} lang={lang}/><div className="guardian-summary"><span>{records.length} {tr('نشاط محفوظ','saved activities')}</span><span>{days} {tr('أيام تعلم','learning days')}</span><span>{overview.sessions?.length||0} {tr('جلسات قابلة للاستئناف','open sessions')}</span></div><h3>{tr('سجل النشاط','Activity timeline')}</h3>{records.slice(0,60).map(r=><div className="guardian-task-row" key={r.kind+r.id}><span><b>{typeof r.label==='string'?r.label:tr(r.label?.ar||'',r.label?.en||'')}</b><small>{date(r.at,lang)}</small></span><strong>{r.score}/{r.total}</strong></div>)}{overview.sessions?.map(s=><div className="guardian-task-row" key={s.id}><span><b>{tr('جلسة لم تكتمل','Unfinished session')} · {s.missionId}</b><small>{date(s.updatedAt,lang)}</small></span><small>{s.answers.length} {tr('إجابات محفوظة','saved answers')}</small></div>)}{!records.length&&!overview.sessions?.length&&<p>{tr('لا يوجد نشاط بعد.','No activity yet.')}</p>}</div>
 }
+
+// GAP-T014 (O10): shown only when the server holds an unread notice. It carries the TYPE of the alert and never what the child wrote.
+export function GuardianSupportNotice({notices,onSeen,tr}){
+  const open=(notices||[]).filter(n=>!n.seen);
+  if(!open.length)return null;
+  return <section className="support-notice" role="status" aria-live="polite" data-testid="support-notice">
+    <h3>{tr('قد يحتاج طفلك إلى حديث هادئ معك اليوم','Your child may need a calm talk with you today')}</h3>
+    <p>{tr('كتب طفلك شيئًا يوحي بأنه حزين أو قلق. لا نعرض لك كلماته. ابدأ بحديث هادئ ومطمئن، ولا تعاقبه على ذلك.','Something your child wrote suggests they feel sad or worried. We do not show you their words. Start with a calm, kind talk, and please do not punish them for it.')}</p>
+    <p>{tr('إن احتجت إلى مساعدة اتصل بخط نجدة الطفل في مصر على الرقم 16000.','If you need help, call the Child Helpline in Egypt on 16000.')}</p>
+    <button type="button" className="btn outline" onClick={()=>onSeen(open.map(n=>n.id))}>{tr('قرأت هذا','I have read this')}</button>
+  </section>;
+}
