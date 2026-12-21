@@ -15,7 +15,7 @@ const MAX_SCAN = 5000;
 /** Arabic: no marks, one shape for alef and ya and ta marbuta, stretched letters cut to one. Latin: lower case. Everything else becomes a space. */
 export function normalise(text) {
   let t = String(text ?? '').slice(0, MAX_SCAN).normalize('NFKC');
-  t = t.replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g, '');
+  t = t.replace(/\p{M}|\u0640/gu, '');   // every mark (the Arabic vowel signs too) and the stretching line
   t = t.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ئ/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه').replace(/[گ]/g, 'ك').replace(/[پ]/g, 'ب');
   t = t.replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660));
   t = t.toLowerCase();
