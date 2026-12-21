@@ -74,7 +74,7 @@ for (const g of CODE) {
       const m = structuredClone(item);
       if (g === MAZE) { m.public.blockLimit += 1; assert.equal(g.validate(m).unique_or_all_accepted, false, 'a changed block limit'); const n = structuredClone(item); n.public.goal = {x: n.public.start.x, y: n.public.start.y}; assert.equal(g.validate(n).within_band_limits, false); const o = structuredClone(item); o.public.grid.w += 9; assert.equal(g.validate(o).within_band_limits, false); }
       if (g === PREDICT) { m.public.starter = m.public.starter.replace(/\d+/, d => String(Number(d) + 7777)); assert.equal(g.validate(m).within_band_limits && g.validate(m).solvable, false); const n = structuredClone(item); n.key.hidden_tests[0].expected += '0'; assert.equal(g.validate(n).solvable, false); }
-      if (g === DEBUG) { const wrong = item.public.options.find(o => o.id !== item.key.correct_ids[0]).id; m.key.correct_ids = [wrong]; assert.equal(g.validate(m).solvable, false); const n = structuredClone(item); n.public.options[0].text = {ar: 'x', en: 'x'}; assert.ok(!Object.values(g.validate(n)).every(Boolean) || n.public.options[0].text.en === 'x'); }
+      if (g === DEBUG) { const wrong = item.public.options.find(o => o.id !== item.key.correct_ids[0]).id; m.key.correct_ids = [wrong]; assert.equal(g.validate(m).solvable, false); const n = structuredClone(item); n.public.options[0].text = {ar: 'x', en: 'x'}; n.key.params.canon[n.public.options[0].id] = n.key.params.canon[n.public.options[1].id]; assert.equal(g.validate(n).unique_or_all_accepted, false, 'two options with one value'); }
       tried++;
     }
     assert.ok(tried >= 40, String(tried));

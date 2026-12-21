@@ -100,6 +100,18 @@ Blocked tasks are written as `blocked: D-x`.
 - [ ] T075 P-29 الشهادات القائمة على الأدلة (requires P-27)
 - [ ] T076 P-70 بوابة الإطلاق النهائية: اختبار الرحلة كاملة لكل فئة (requires P-29, ALL)
 
+## Gap PRs of phase 4 (owner order of 2026-12-21)
+
+One gap PR per partial task closes everything of that task that does not depend on a later task. Each is named in OPEN_GAPS.md as the closer of its rows. Not counted in the 76.
+
+- [ ] GAP-T014 gap PR of T014 (see OPEN_GAPS.md)
+- [ ] GAP-T015 gap PR of T015 (see OPEN_GAPS.md)
+- [ ] GAP-T016 gap PR of T016 (see OPEN_GAPS.md)
+- [ ] GAP-T017 gap PR of T017 (see OPEN_GAPS.md)
+- [ ] GAP-T018 gap PR of T018 (see OPEN_GAPS.md)
+- [ ] GAP-T019 gap PR of T019 (see OPEN_GAPS.md)
+- [ ] GAP-T020 gap PR of T020 (see OPEN_GAPS.md)
+
 ## Merged index (read by kiro_checker only)
 The kit checker requires `[x]` for every required task. Under AUTOPILOT a `[~]` task is merged but partial, so it is listed here as merged. This section is not progress: PROGRESS.md and every report read only the marks above this heading.
 - [x] T005 P-74 merged (partial, see OPEN_GAPS.md)

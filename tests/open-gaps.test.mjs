@@ -6,7 +6,11 @@ import {readFileSync} from 'node:fs';
 
 const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
 const gaps = read('docs/execution/OPEN_GAPS.md');
-const tracker = read('docs/execution/KIT_TRACKER.md').split('## Merged index')[0];
+const trackerFull = read('docs/execution/KIT_TRACKER.md').split('## Merged index')[0];
+const tracker = trackerFull.split('## Gap PRs')[0];
+const gapPrs = Object.fromEntries((trackerFull.split('## Gap PRs')[1] || '').split('\n').filter(l => /^- \[(x| )\] GAP-T\d{3}/.test(l)).map(l => [l.match(/GAP-T\d{3}/)[0], l.match(/\[(.)\]/)[1]]));
+const taskIds = text => text.match(/(?<!GAP-)\bT\d{3}\b/g) || [];
+const gapIds = text => text.match(/GAP-T\d{3}/g) || [];
 const tasks = new Set(JSON.parse(read('kit/12_EXECUTION/task_index.json')).tasks.map(t => t.id));
 const cells = line => line.split('|').slice(1, -1).map(c => c.trim());
 
@@ -25,13 +29,14 @@ test('every gap that is not closed names a closing task that exists (T001 to T07
   for (const [id, , task, closer, status] of gapRows) {
     if (/^closed/i.test(status)) continue;
     open++;
-    const named = closer.match(/\bT\d{3}\b/g) || [];
-    assert.ok(named.length >= 1, id + ' has no closing task: ' + closer);
+    const named = taskIds(closer), prs = gapIds(closer);
+    assert.ok(named.length + prs.length >= 1, id + ' has no closing task: ' + closer);
     for (const t of named) assert.ok(tasks.has(t), id + ' names ' + t + ' which is not a task');
+    for (const g of prs) assert.ok(g in gapPrs, id + ' names ' + g + ' which is not listed in the tracker section "Gap PRs of phase 4"');
     assert.match(task, /^T\d{3}$|^CI$/, id);
     assert.match(status, /^(open|in progress|blocked)/i, id + ' status: ' + status);
   }
-  assert.ok(open >= 0, String(open));
+  assert.equal(open, gapRows.filter(r => !/^closed/i.test(r[4])).length);
 });
 
 test('every partial task of the tracker is listed with what is missing and what closes it, and every gap it names exists', () => {
@@ -42,8 +47,9 @@ test('every partial task of the tracker is listed with what is missing and what 
     const row = listed.get(t);
     assert.ok(row, t + ' is partial but is not in the partial list');
     assert.ok(row[1].length > 20, t + ' says nothing about what is missing');
-    assert.match(row[2], /\bT\d{3}\b|gap PR of phase 4/, t + ' has no closing task');
-    for (const t2 of row[2].match(/\bT\d{3}\b/g) || []) assert.ok(tasks.has(t2), t + ' names ' + t2);
+    assert.ok(taskIds(row[2]).length + gapIds(row[2]).length >= 1, t + ' has no closing task');
+    for (const t2 of taskIds(row[2])) assert.ok(tasks.has(t2), t + ' names ' + t2);
+    for (const g of gapIds(row[2])) assert.ok(g in gapPrs, t + ' names ' + g);
     for (const g of row[1].match(/\bG\d+\b/g) || []) assert.ok(gapRows.some(r => r[0] === g), t + ' names ' + g);
   }
   for (const t of listed.keys()) assert.ok(partial.includes(t), t + ' is listed as partial but the tracker does not say so');
@@ -62,7 +68,8 @@ test('a closing task is still to be done or still partial in the tracker (a task
   const listed = new Map(partialRows.map(r => [r[0], r]));
   for (const [id, , task, closer, status] of gapRows) {
     if (/^closed/i.test(status)) continue;
-    for (const t of closer.match(/\bT\d{3}\b/g)) assert.ok(mark[t] === ' ' || mark[t] === '~', id + ' is closed by ' + t + ' which the tracker marks [' + mark[t] + ']');
+    for (const t of taskIds(closer)) assert.ok(mark[t] === ' ' || mark[t] === '~', id + ' is closed by ' + t + ' which the tracker marks [' + mark[t] + ']');
+    for (const g of gapIds(closer)) assert.equal(gapPrs[g], ' ', id + ' is closed by ' + g + ' which is already done');
     if (task !== 'CI') {
       const row = listed.get(task);
       assert.ok(row, id + ' belongs to ' + task + ' which has no row in the partial list');

@@ -242,8 +242,9 @@ test('now.sh: with the CLI the snapshot is really checked: pending, unknown, of 
   refused({STUB_AWS_NOTFOUND: '1'}, /does not exist in this region/);
   refused({SNAPSHOT_VOLUME_ID: 'vol-0abc', STUB_SNAP_VOLUME: 'vol-0other'}, /is of volume vol-0other, not of vol-0abc/);
   refused({STUB_SNAP_AGE_MIN: '181'}, /more than 2 hours ago/);
+  refused({STUB_SNAP_AGE_MIN: '121'}, /more than 2 hours ago/);
   const ctx = setup();
-  const ok = now(ctx, {runs: runsJson([[ctx.newest]]), env: {SNAPSHOT_VOLUME_ID: 'vol-0abc', STUB_SNAP_AGE_MIN: '90'}});
+  const ok = now(ctx, {runs: runsJson([[ctx.newest]]), env: {SNAPSHOT_VOLUME_ID: 'vol-0abc', STUB_SNAP_AGE_MIN: '110'}});
   assert.equal(ok.status, 0, ok.out); assert.match(ok.logText, /is completed, of volume vol-0abc/);
   assert.doesNotMatch(ok.stdout, /WARNING/);
 });
@@ -282,7 +283,7 @@ test('now.sh: it does not delete itself when USAM_NOW_REPO is already set in the
   const script = join(ctx.work, 'deploy/now.sh');
   const r = spawnSync('bash', [script], {cwd: ctx.work, encoding: 'utf8', input: SNAP + '\n', env: {...process.env, USAM_NOW_REPO: ctx.work, PATH: ctx.bin + ':' + process.env.PATH, STUB_LOG: ctx.log, STUB_RUNS: ctx.runsFile, STUB_HEALTH_COMMIT: ctx.newest}});
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.ok(existsSync(script) || sh(ctx.work, 'cat-file', '-e', 'HEAD:deploy/now.sh') === '', 'the checkout script was not deleted');
+  assert.ok(existsSync(script), 'the checkout script was not deleted');
   assert.match(readFileSync(join(root, 'deploy/now.sh'), 'utf8'), /trap '' HUP/);
 });
 
