@@ -714,6 +714,33 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS practice_items');
     },
   },
+  {
+    version: 26,
+    name: 'distress_screen',
+    // GAP-T014 (O10): the distress screen for a child's free text. A report can be marked urgent (it keeps the child's text, staff only, like every report), and a guardian
+    // gets a NOTICE that holds only its type, never the text. Both are written only when the flag DISTRESS_SCREEN is ON (OFF by default). A notice goes with its child.
+    up(db) {
+      const cols = db.prepare('PRAGMA table_info(reports)').all().map(c => c.name);
+      if (!cols.includes('urgent')) db.exec('ALTER TABLE reports ADD COLUMN urgent INTEGER NOT NULL DEFAULT 0 CHECK(urgent IN (0,1))');
+      if (!cols.includes('source')) db.exec('ALTER TABLE reports ADD COLUMN source TEXT');
+      db.exec('CREATE INDEX IF NOT EXISTS reports_queue ON reports(status, urgent DESC, created_at)');
+      db.exec(`CREATE TABLE IF NOT EXISTS guardian_notices(
+        id TEXT PRIMARY KEY,
+        guardian_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        kind TEXT NOT NULL CHECK(kind IN ('CHILD_NEEDS_SUPPORT')),
+        created_at TEXT NOT NULL, seen_at TEXT
+      )`);
+      db.exec('CREATE INDEX IF NOT EXISTS guardian_notices_by_child ON guardian_notices(learner_id, created_at)');
+    },
+    // Down: the notices are lost; the two report columns are removed (urgent reports stay as ordinary reports).
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS guardian_notices');
+      db.exec('DROP INDEX IF EXISTS reports_queue');
+      db.exec('ALTER TABLE reports DROP COLUMN source');
+      db.exec('ALTER TABLE reports DROP COLUMN urgent');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
