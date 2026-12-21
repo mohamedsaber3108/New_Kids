@@ -5,7 +5,8 @@ const ID_RE = /^[a-z0-9][a-z0-9._-]{0,80}$/;
 const BODY_LIMIT = 262144;
 const RESERVED_IDS = new Set(['tree', 'import']);
 const CONFLICT = new Set(['not_draft', 'immutable', 'invalid_transition', 'open_draft', 'not_published', 'already_live', 'version_conflict', 'exists']);
-const UNPROCESSABLE = new Set(['metadata_required', 'invalid_payload', 'invalid_questions', 'payload_id_mismatch', 'payload_too_large']);
+const FORBIDDEN = new Set(['four_eyes_required']);
+const UNPROCESSABLE = new Set(['secret_detected', 'metadata_required', 'invalid_payload', 'invalid_questions', 'payload_id_mismatch', 'payload_too_large']);
 const BAD_REQUEST = new Set(['invalid_fields', 'invalid_parent', 'invalid_kind']);
 
 /** Map a store error to a status and a fixed code. Unknown errors become a plain 500 with no internal text. */
@@ -15,15 +16,16 @@ function problem(e) {
   if (CONFLICT.has(code)) return [409, code];
   if (UNPROCESSABLE.has(code)) return [422, code];
   if (BAD_REQUEST.has(code)) return [400, code];
+  if (FORBIDDEN.has(code)) return [403, code];
   if (/UNIQUE|PRIMARY KEY/i.test(String(code))) return [409, 'version_conflict'];
   if (/content_frozen/.test(String(code))) return [409, 'immutable'];
   console.error('content route error:', e?.name || 'unknown');
   return [500, 'server_error'];
 }
 
-/** h: db, s, method, p, url, req, res, json, fail, body, requireRole, audit, now, id, missions, limited */
+/** h: db, s, method, p, url, req, res, json, fail, body, requireRole, audit, now, id, missions, limited, flagOn */
 export async function handleContentRoutes(h) {
-  const {db, s, method, p, url, req, res, json, fail, body, requireRole, audit, now, id, missions, limited} = h;
+  const {db, s, method, p, url, req, res, json, fail, body, requireRole, audit, now, id, missions, limited, flagOn} = h;
   if (p !== '/api/admin/content' && !p.startsWith('/api/admin/content/')) return false;
   if (!requireRole(res, s, ['ADMIN'])) return true;
   const write = method !== 'GET';
@@ -75,7 +77,7 @@ export async function handleContentRoutes(h) {
     const b = await body(req, BODY_LIMIT);
     if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(res, 400, 'invalid_fields'), true;
     try {
-      const updated = updateDraft(db, item[1], b, now());
+      const updated = updateDraft(db, item[1], b, now(), s.user_id);
       audit(s.user_id, 'CONTENT_UPDATED', 'content', item[1] + '@v' + updated.version);
       return json(res, 200, {item: updated}), true;
     } catch (e) { return fromError(e); }
@@ -96,7 +98,7 @@ export async function handleContentRoutes(h) {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(res, 400, 'invalid_fields'), true;
     try {
       const before = getContent(db, move[1]);
-      const next = transition(db, move[1], b.to, now());
+      const next = transition(db, move[1], b.to, now(), {actor: s.user_id, fourEyes: typeof flagOn === 'function' && flagOn('CMS_FOUR_EYES')});
       const retired = next.retiredVersion !== undefined;
       audit(s.user_id, retired ? 'CONTENT_RETIRED' : 'CONTENT_' + next.status, 'content', move[1] + '@v' + (retired ? next.retiredVersion : next.version) + ':from_' + (retired ? 'PUBLISHED' : before?.status || '?'));
       return json(res, 200, {item: next}), true;

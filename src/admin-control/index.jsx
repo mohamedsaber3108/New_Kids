@@ -147,6 +147,7 @@ const FLAGS = {
   ADMIN_ALERT_EMAILS: ['إرسال التنبيهات بالبريد للطاقم', 'Send alerts by email to staff'],
   GENERATED_PRACTICE: ['تمارين مولّدة للأطفال', 'Generated practice for children'],
   DISTRESS_SCREEN: ['قراءة كلمات الضيق في كتابة الطفل', 'Read a child\u2019s writing for words of distress'],
+  CMS_FOUR_EYES: ['مراجع ثانٍ إلزامي قبل نشر المحتوى', 'A second person must review content before it is published'],
 };
 
 /** The eight control center flags. Only a top role sees this; a change needs a fresh step-up. */

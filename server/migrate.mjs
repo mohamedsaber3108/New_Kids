@@ -34,6 +34,54 @@ function bandAt8({ ageYear, ageBand, override }) {
  *
  * Each `up` receives the open DatabaseSync handle and runs inside a transaction.
  */
+// GAP-T015 (migration 27): the content table with the `pillar` kind and the three "who" columns, and its guards. Kept as constants so the migration reads clearly.
+const CONTENT_TABLE_27 = `CREATE TABLE content_items(
+  id TEXT NOT NULL,
+  version INTEGER NOT NULL CHECK(version >= 1),
+  parent_id TEXT,
+  kind TEXT NOT NULL CHECK(kind IN ('pillar','world','skill','mission','activity')),
+  title_ar TEXT NOT NULL,
+  title_en TEXT NOT NULL,
+  payload_json TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('DRAFT','PEDAGOGY_REVIEW','SAFETY_REVIEW','PUBLISHED','RETIRED')),
+  source TEXT NOT NULL DEFAULT '',
+  license TEXT NOT NULL DEFAULT '',
+  attribution TEXT NOT NULL DEFAULT '',
+  ai_generated INTEGER NOT NULL DEFAULT 0 CHECK(ai_generated IN (0,1)),
+  reviewed_by TEXT NOT NULL DEFAULT '',
+  created_by TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  edited_by TEXT,
+  pedagogy_by TEXT,
+  safety_by TEXT,
+  PRIMARY KEY(id, version)
+)`;
+const CONTENT_GUARDS_27 = `
+  CREATE INDEX IF NOT EXISTS content_items_parent ON content_items(parent_id, kind, status);
+  CREATE INDEX IF NOT EXISTS content_items_kind ON content_items(kind, id, version DESC);
+  CREATE TRIGGER IF NOT EXISTS content_items_frozen_update BEFORE UPDATE ON content_items
+    WHEN OLD.status IN ('PUBLISHED','RETIRED')
+     AND NOT (OLD.status = 'PUBLISHED' AND NEW.status = 'RETIRED' AND NEW.id IS OLD.id AND NEW.version IS OLD.version
+       AND NEW.parent_id IS OLD.parent_id AND NEW.kind IS OLD.kind AND NEW.title_ar IS OLD.title_ar AND NEW.title_en IS OLD.title_en
+       AND NEW.payload_json IS OLD.payload_json AND NEW.source IS OLD.source AND NEW.license IS OLD.license
+       AND NEW.attribution IS OLD.attribution AND NEW.ai_generated IS OLD.ai_generated AND NEW.reviewed_by IS OLD.reviewed_by
+       AND NEW.created_by IS OLD.created_by AND NEW.created_at IS OLD.created_at
+       AND NEW.edited_by IS OLD.edited_by AND NEW.pedagogy_by IS OLD.pedagogy_by AND NEW.safety_by IS OLD.safety_by)
+    BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+  CREATE TRIGGER IF NOT EXISTS content_items_publish_path BEFORE UPDATE ON content_items
+    WHEN NEW.status = 'PUBLISHED' AND OLD.status <> 'SAFETY_REVIEW' AND OLD.status <> 'PUBLISHED'
+    BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+  CREATE TRIGGER IF NOT EXISTS content_items_frozen_delete BEFORE DELETE ON content_items
+    WHEN OLD.status IN ('PUBLISHED','RETIRED')
+    BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+  CREATE TRIGGER IF NOT EXISTS content_items_insert_draft_only BEFORE INSERT ON content_items
+    WHEN NEW.status <> 'DRAFT'
+    BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+  CREATE TRIGGER IF NOT EXISTS content_items_no_replace BEFORE INSERT ON content_items
+    WHEN EXISTS (SELECT 1 FROM content_items WHERE id = NEW.id AND version = NEW.version)
+    BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`;
+
 export const migrations = [
   {
     version: 1,
@@ -745,6 +793,71 @@ export const migrations = [
       db.exec('ALTER TABLE reports DROP COLUMN category');
       db.exec('ALTER TABLE reports DROP COLUMN source');
       db.exec('ALTER TABLE reports DROP COLUMN urgent');
+    },
+  },
+  {
+    version: 27,
+    name: 'content_pillar_four_eyes',
+    // GAP-T015 (G8, G9, G15): the CMS tree gets a `pillar` level above the worlds; every stage of the review records WHO did it (edited_by, pedagogy_by, safety_by),
+    // so the four-eyes rule can be checked; and the table refuses a row that is inserted already past the draft stage and an insert that replaces an existing
+    // (id, version) row. Content then reaches PUBLISHED only by the workflow (DRAFT, review, review, PUBLISHED), also for the import and a rollback.
+    // SQLite cannot change a CHECK, so the table is rebuilt and every row is copied. Nothing references content_items by a foreign key.
+    dependsOn: [19],
+    up(db) {
+      db.exec('ALTER TABLE content_items RENAME TO content_items_before_27');
+      db.exec('DROP INDEX IF EXISTS content_items_parent');
+      db.exec('DROP INDEX IF EXISTS content_items_kind');
+      db.exec(CONTENT_TABLE_27);
+      db.exec(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,edited_by,pedagogy_by,safety_by)
+        SELECT id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at,created_by,NULL,NULL FROM content_items_before_27`);
+      db.exec('DROP TABLE content_items_before_27');
+      db.exec(CONTENT_GUARDS_27);
+    },
+    // Down: back to the shape of migration 19. Pillar rows are lost (their children keep working with no parent); the three who-columns are lost.
+    // Back up first. The guards are removed with the table; the older triggers are made again.
+    down(db) {
+      db.exec('ALTER TABLE content_items RENAME TO content_items_after_27');
+      db.exec('DROP INDEX IF EXISTS content_items_parent');
+      db.exec('DROP INDEX IF EXISTS content_items_kind');
+      db.exec(`CREATE TABLE content_items(
+        id TEXT NOT NULL,
+        version INTEGER NOT NULL CHECK(version >= 1),
+        parent_id TEXT,
+        kind TEXT NOT NULL CHECK(kind IN ('world','skill','mission','activity')),
+        title_ar TEXT NOT NULL,
+        title_en TEXT NOT NULL,
+        payload_json TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('DRAFT','PEDAGOGY_REVIEW','SAFETY_REVIEW','PUBLISHED','RETIRED')),
+        source TEXT NOT NULL DEFAULT '',
+        license TEXT NOT NULL DEFAULT '',
+        attribution TEXT NOT NULL DEFAULT '',
+        ai_generated INTEGER NOT NULL DEFAULT 0 CHECK(ai_generated IN (0,1)),
+        reviewed_by TEXT NOT NULL DEFAULT '',
+        created_by TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY(id, version)
+      )`);
+      db.exec(`INSERT INTO content_items(id,version,parent_id,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at)
+        SELECT id,version,CASE WHEN parent_id IN (SELECT id FROM content_items_after_27 WHERE kind='pillar') THEN NULL ELSE parent_id END,kind,title_ar,title_en,payload_json,status,source,license,attribution,ai_generated,reviewed_by,created_by,created_at,updated_at
+        FROM content_items_after_27 WHERE kind<>'pillar'`);
+      db.exec('DROP TABLE content_items_after_27');
+      db.exec(`CREATE INDEX IF NOT EXISTS content_items_parent ON content_items(parent_id, kind, status);
+      CREATE INDEX IF NOT EXISTS content_items_kind ON content_items(kind, id, version DESC);
+      CREATE TRIGGER IF NOT EXISTS content_items_frozen_update BEFORE UPDATE ON content_items
+        WHEN OLD.status IN ('PUBLISHED','RETIRED')
+         AND NOT (OLD.status = 'PUBLISHED' AND NEW.status = 'RETIRED' AND NEW.id IS OLD.id AND NEW.version IS OLD.version
+           AND NEW.parent_id IS OLD.parent_id AND NEW.kind IS OLD.kind AND NEW.title_ar IS OLD.title_ar AND NEW.title_en IS OLD.title_en
+           AND NEW.payload_json IS OLD.payload_json AND NEW.source IS OLD.source AND NEW.license IS OLD.license
+           AND NEW.attribution IS OLD.attribution AND NEW.ai_generated IS OLD.ai_generated AND NEW.reviewed_by IS OLD.reviewed_by
+           AND NEW.created_by IS OLD.created_by AND NEW.created_at IS OLD.created_at)
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+      CREATE TRIGGER IF NOT EXISTS content_items_publish_path BEFORE UPDATE ON content_items
+        WHEN NEW.status = 'PUBLISHED' AND OLD.status <> 'SAFETY_REVIEW' AND OLD.status <> 'PUBLISHED'
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;
+      CREATE TRIGGER IF NOT EXISTS content_items_frozen_delete BEFORE DELETE ON content_items
+        WHEN OLD.status IN ('PUBLISHED','RETIRED')
+        BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`);
     },
   },
 ];
