@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "note": "Approved contexts for generated word problems (P-37). Names, objects and verbs only; no free generation. Each object has the four Arabic count forms (one, two, 3 to 10, 11 and more) and the English singular and plural.",
+  "names": [
+    {"id": "salma", "ar": "سلمى", "en": "Salma", "g": "f"},
+    {"id": "yousef", "ar": "يوسف", "en": "Yousef", "g": "m"},
+    {"id": "layla", "ar": "ليلى", "en": "Layla", "g": "f"},
+    {"id": "omar", "ar": "عمر", "en": "Omar", "g": "m"},
+    {"id": "huda", "ar": "هدى", "en": "Huda", "g": "f"},
+    {"id": "karim", "ar": "كريم", "en": "Karim", "g": "m"},
+    {"id": "mariam", "ar": "مريم", "en": "Mariam", "g": "f"},
+    {"id": "adam", "ar": "آدم", "en": "Adam", "g": "m"}
+  ],
+  "objects": [
+    {"id": "book", "ar": {"one": "كتاب", "two": "كتابان", "two_obl": "كتابين", "few": "كتب", "many": "كتابًا"}, "en": {"one": "book", "many": "books"}},
+    {"id": "pencil", "ar": {"one": "قلم", "two": "قلمان", "two_obl": "قلمين", "few": "أقلام", "many": "قلمًا"}, "en": {"one": "pencil", "many": "pencils"}},
+    {"id": "apple", "ar": {"one": "تفاحة", "two": "تفاحتان", "two_obl": "تفاحتين", "few": "تفاحات", "many": "تفاحة"}, "en": {"one": "apple", "many": "apples"}},
+    {"id": "ball", "ar": {"one": "كرة", "two": "كرتان", "two_obl": "كرتين", "few": "كرات", "many": "كرة"}, "en": {"one": "ball", "many": "balls"}},
+    {"id": "sticker", "ar": {"one": "ملصق", "two": "ملصقان", "two_obl": "ملصقين", "few": "ملصقات", "many": "ملصقًا"}, "en": {"one": "sticker", "many": "stickers"}},
+    {"id": "balloon", "ar": {"one": "بالون", "two": "بالونان", "two_obl": "بالونين", "few": "بالونات", "many": "بالونًا"}, "en": {"one": "balloon", "many": "balloons"}},
+    {"id": "shell", "ar": {"one": "صدفة", "two": "صدفتان", "two_obl": "صدفتين", "few": "صدفات", "many": "صدفة"}, "en": {"one": "shell", "many": "shells"}},
+    {"id": "stamp", "ar": {"one": "طابع", "two": "طابعان", "two_obl": "طابعين", "few": "طوابع", "many": "طابعًا"}, "en": {"one": "stamp", "many": "stamps"}}
+  ],
+  "verbs": {
+    "buy": {"m": "اشترى", "f": "اشترت"},
+    "give": {"m": "أعطى", "f": "أعطت"}
+  },
+  "friend": {"m": "صديقه", "f": "صديقتها"},
+  "pronoun_en": {"m": {"subject": "He", "possessive": "his"}, "f": {"subject": "She", "possessive": "her"}}
+}

@@ -5,7 +5,7 @@
 // - the item rating moves only on the learner's first answer to that step, the same population as the p-value in
 //   item-analysis.mjs (a gamed answer is not a try); a later answer (a retry) moves the learner's ratings with half weight and leaves the item;
 // - one shared surprise for all the item's skills (updateShared in elo.mjs).
-import {START, chooseNext, updateShared} from './elo.mjs';
+import {START, chooseNext, updateShared, update} from './elo.mjs';
 
 const tablesSeen = new WeakMap();
 const hasTables = db => {
@@ -42,6 +42,18 @@ export function applyEloForEvent(db, row, eventId = null) {
 export function learnerRating(db, learnerId, skillId) {
   if (!hasTables(db)) return START;
   return db.prepare('SELECT rating FROM elo_learner_skills WHERE learner_id=? AND skill_id=?').get(learnerId, skillId)?.rating ?? START;
+}
+
+/**
+ * T019 (P-37): one answer to a GENERATED item. Its difficulty is a number fixed by the generator, so only the learner's rating for that skill moves
+ * (no row is written for the item). A hinted answer moves it half as much; a gamed answer (flags) does not move it. Returns the new rating or null.
+ */
+export function applyGeneratedItemElo(db, {learnerId, skillId, itemRating, correct, hinted = false}) {
+  if (!hasTables(db) || !Number.isFinite(itemRating)) return null;
+  const have = db.prepare('SELECT rating, n FROM elo_learner_skills WHERE learner_id=? AND skill_id=?').get(learnerId, skillId) || {rating: START, n: 0};
+  const next = update(have, {rating: itemRating, n: 50}, !!correct, {hinted}).learner;
+  db.prepare('INSERT INTO elo_learner_skills(learner_id,skill_id,rating,n) VALUES(?,?,?,?) ON CONFLICT(learner_id,skill_id) DO UPDATE SET rating=excluded.rating,n=excluded.n').run(learnerId, skillId, next.rating, next.n);
+  return next.rating;
 }
 
 /** The next item for a learner and skill among candidate item ids, by the ZPD target. Reads only; starts nothing. */

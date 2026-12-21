@@ -12,8 +12,8 @@ If the browser is missing: `rm ~/.cache/ms-playwright` (a dangling link to /tmp)
 A full `npm test` that prints nothing means it hung: run `node --test --test-reporter=spec tests/*.test.mjs` to see where.
 
 ## State at the time of writing
-- On `main`: T001-T004, T006-T012 `[x]`; T005, T013, T014, T015 `[~]` (T014 batches 2 and 3 merged in #79). CI repair, auto deploy code, T012 gap, T015 gap are merged.
-- Open PRs: #80 (T016, admin control center 1) and the T017 PR (engine room, automation, alerts, live overview; stacked on #80, contains it). Merge #80 first when green, then the T017 PR after merging main into it. Tick T016 and T017 as `[~]` (partial, gaps G21 to G30).
-- T014 batch 4 depends on later prompts (AI labs, simulations, situations, submit types): it stays open in OPEN_GAPS G4. `block_puzzle` needs Blockly (P-08), `debug_fix` needs a code sandbox.
-- Next in order after T017: T018 onward in `kit/12_EXECUTION/task_index.json` order. Control center flags (all OFF) are switched in the panel by a top role with a step-up (`/admin/control`).
-- Owner items: `OWNER_NEEDED.md` (O1 copy `ci.next.yml.txt`, O2 auto deploy setup, O10 distress words).
+- On `main`: T001-T004, T006-T018 done or partial (`[x]`/`[~]`); live is `b8acd1a` (owner deploy 2026-12-20). PRs #81 to #83 merged (T016, T017, phase 3 gaps, T018).
+- In progress: T019 (P-37) on branch `kit/t019-p-37`: framework, 8 math generators, migration 25, practice route behind `GENERATED_PRACTICE` (OFF). Marked `[~]` (gap G32).
+- Next in order: T020 (P-38 code generators) and onward in `kit/12_EXECUTION/task_index.json` order. Phase 4 is the generators and the factory.
+- T014 batch 4 depends on later prompts: it stays open in OPEN_GAPS G4.
+- Owner items: `OWNER_NEEDED.md` (O2 auto deploy setup, O11 `VAULT_MASTER_KEY`, O14 three flags, O15 section J conflict, O16 record generator runs then switch on).

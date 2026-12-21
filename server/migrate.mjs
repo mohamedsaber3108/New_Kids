@@ -691,6 +691,29 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS generator_state');
     },
   },
+  {
+    version: 25,
+    name: 'practice_items',
+    // T019 (P-37): one row per generated practice item given to a child. The seed is stored so the item can be made again; the key itself is never stored.
+    // The seed plus the generator code can make the key again, so the seed is never exported or shown to anyone (the guardian export leaves it out). Deleting a learner deletes the rows.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS practice_items(
+        token TEXT PRIMARY KEY CHECK(length(token) = 32),
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        skill_id TEXT NOT NULL, generator_id TEXT NOT NULL, generator_version INTEGER NOT NULL CHECK(generator_version >= 1),
+        seed TEXT NOT NULL, target REAL, difficulty INTEGER NOT NULL,
+        day_index INTEGER NOT NULL CHECK(day_index >= 0), counter INTEGER NOT NULL CHECK(counter >= 0),
+        public_hash TEXT NOT NULL, layout_hash TEXT NOT NULL, created_at TEXT NOT NULL,
+        answered_at TEXT, correct INTEGER CHECK(correct IS NULL OR correct IN (0,1)), misconception_id TEXT
+      )`);
+      db.exec('CREATE INDEX IF NOT EXISTS practice_items_day ON practice_items(learner_id, skill_id, day_index)');
+      db.exec('CREATE INDEX IF NOT EXISTS practice_items_recent ON practice_items(learner_id, generator_id, created_at)');
+    },
+    // Down: removes the table. The learning events that practice answers wrote stay (they are the evidence); the items themselves are lost.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS practice_items');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

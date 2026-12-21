@@ -102,7 +102,7 @@ try {
     ({ctx, page} = await open(second));
     await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
     await page.waitForSelector('.ctl-flags', {timeout: 15000});
-  ok('control flags: six switches, all off, and they are locked until the identity is confirmed', await page.locator('.ctl-flags li').count() === 6 && await page.locator('.ctl-flags [role=switch][aria-checked=true]').count() === 0 && await page.locator('.ctl-flags [role=switch]').first().isDisabled());
+  ok('control flags: seven switches, all off, and they are locked until the identity is confirmed', await page.locator('.ctl-flags li').count() === 7 && await page.locator('.ctl-flags [role=switch][aria-checked=true]').count() === 0 && await page.locator('.ctl-flags [role=switch]').first().isDisabled());
   await page.locator('.ctl-main input[type=password]').first().fill(PW);
   await page.getByRole('button', {name: 'Confirm'}).click();
   await page.waitForSelector('text=Identity confirmed', {timeout: 10000});
@@ -176,8 +176,8 @@ try {
   ({ctx, page} = await open(owner));
   await page.goto(base + '/admin/control/generators', {waitUntil: 'networkidle'});
   await page.waitForSelector('.ctl-matrix', {timeout: 15000});
-  ok('generators: a matrix of 7 domains and 4 bands, every cell red while no generator exists', await page.locator('.ctl-matrix tbody tr').count() === 7 && await page.locator('.ctl-matrix td.is-red').count() === 28 && await page.locator('.ctl-matrix td.is-green').count() === 0);
-  ok('generators: the empty registry says so, and the totals say 0 of 168', (await page.locator('.ctl-main').innerText()).includes('No generator is registered yet') && (await page.locator('[role=status]', {hasText: 'Green levels'}).innerText()).includes('0 / 168'));
+  ok('generators: a matrix of 7 domains and 4 bands, every cell red while no generator is switched on', await page.locator('.ctl-matrix tbody tr').count() === 7 && await page.locator('.ctl-matrix td.is-red').count() === 28 && await page.locator('.ctl-matrix td.is-green').count() === 0);
+  ok('generators: the 8 shipped generators are listed, all off and not run, and the totals say 0 of 168', await page.locator('table.ctl-table:has(caption:text("Generators")) tbody tr').count() === 8 && (await page.locator('.ctl-main').innerText()).includes('gen.math.place_value') && !(await page.locator('.ctl-main').innerText()).includes('No generator is registered yet') && await page.locator('table.ctl-table:has(caption:text("Generators")) tbody button', {hasText: 'Switch on'}).first().isDisabled() && (await page.locator('[role=status]', {hasText: 'Green levels'}).innerText()).includes('0 / 168'));
   ok('generators: the gate of a level lists its missing skills and types', (await page.locator('.ctl-gate').innerText()).includes('a batch is refused') && (await page.locator('.ctl-gate').innerText()).includes('math.L01.s1'));
   await page.getByLabel(/Level/).fill('7');
   await page.getByLabel('Domain').selectOption('life');
