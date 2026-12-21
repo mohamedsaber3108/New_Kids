@@ -163,7 +163,7 @@ test('the CI job: exits 0 and writes the matrix; --require-green fails for a lev
   const {readFileSync} = await import('node:fs');
   const script = new URL('../scripts/verify-coverage.mjs', import.meta.url).pathname;
   const out = execFileSync(process.execPath, [script], {encoding: 'utf8'});
-  assert.match(out, /COVERAGE GATE: 0 generators, 0 of 168 levels green by design, 2 requirements/);
+  assert.match(out, /COVERAGE GATE: 8 generators, 0 of 168 levels green by design, 2 requirements/);
   const report = JSON.parse(readFileSync(new URL('../docs/execution/evidence/coverage-gate-latest.json', import.meta.url), 'utf8'));
   assert.equal(report.levels, 168); assert.equal(report.cells.length, 28); assert.equal(report.redLevels.length, 168); assert.equal(report.unsatisfiableRequirements.length, 2);
   const red = spawnSync(process.execPath, [script, '--require-green', 'math:1,code:7'], {encoding: 'utf8'});

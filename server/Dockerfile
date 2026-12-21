@@ -14,6 +14,7 @@ COPY shared/data/skills.json shared/data/design_tokens.json ./shared/data/
 COPY shared/data/engine_registry.json ./shared/data/
 COPY shared/data/activity_catalog.md shared/data/constitution.json ./shared/data/
 COPY server ./server
+COPY scripts/record-generator-runs.mjs ./scripts/
 RUN mkdir /data && chown node:node /data
 USER node
 ENV PORT=3001 DB_FILE=/data/kids.db NODE_ENV=production

@@ -5,6 +5,7 @@ One row per production deploy. A fresh AWS snapshot id is required before each d
 | date (UTC) | task | merged sha | snapshot id | result | rollback |
 |---|---|---|---|---|---|
 | 2026-12-15 02:05 | T001-T004 + release tools | 726c5d29ed5bc850fa10cd6a6f4750d8aeb2592b | manual console snapshot by the owner (id not recorded; script ran with SKIP_SNAPSHOT) | RELEASE OK, verify 14 passed 0 failed, flag EXPERIENCE_BANDS OFF | `sudo deploy/deploy.sh rollback` to b7e5c5a99d69f53bfc7f2f04aba759369242e3c1 |
+| 2026-12-20 22:18 | T005 to T018 (partial where OPEN_GAPS.md says so), CI repair, auto deploy scripts | b8acd1afdae7fa98c94686721037f36a256a92ab | manual AWS snapshot by the owner, taken first (id not recorded here) | RELEASE OK, verify 14 passed 0 failed, migrations 12 to 24 applied, all flags OFF. Reported by the owner; the agent cannot reach the server | `sudo deploy/deploy.sh rollback` to 726c5d29ed5bc850fa10cd6a6f4750d8aeb2592b; data: restore the snapshot |
 
 ## Comparison: deploy/deploy.sh vs kit/10_GUARDRAILS/deploy_runbook.md vs DEPLOYMENT_RUNBOOK.md (2026-12-09, main 75aee12)
 
@@ -33,4 +34,4 @@ When the nightly auto release is on (`docs/execution/AUTO_DEPLOY_SETUP.md`), eac
 
 ## Merged, not deployed
 
-T005 to T015 are merged to `main` (head at 2026-12-17: `d7844e732ca75a5829a2d0a61c3765b401c846c9`, migrations 12 to 19) and are not deployed. Live is `726c5d2` (T001 to T004, the release tools). T005, T012, T013, T014 and T015 are partial (see OPEN_GAPS.md).
+Nothing is waiting. Live is `b8acd1a` (T001 to T018, deployed by the owner on 2026-12-20, see the table above). Merged after it: T019 onward, when they merge. Partial tasks: see OPEN_GAPS.md.

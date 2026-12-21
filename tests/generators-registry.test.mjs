@@ -62,11 +62,12 @@ test('a good definition is accepted and returned frozen; each bad field is refus
   assert.ok(validateDefinition(good({kind: 'TEMPLATE_FAMILY', capacity: 3, activity_type: 'choose_one', bands: ['A', 'B'], skills: ['math.L01.s1', 'math.L07.s1']})).capacity === 3);
 });
 
-test('a list is checked row by row, a repeated id is refused, and the shipped list is empty and valid', () => {
+test('a list is checked row by row, a repeated id is refused, and the shipped list is the 8 valid P-37 rows', () => {
   assert.equal(loadDefinitions([good(), good({id: 'math.base_ten.b', bands: ['A', 'B'], skills: ['math.L07.s1']})]).length, 2);
   assert.throws(() => loadDefinitions([good(), good()]), /twice/);
   assert.throws(() => loadDefinitions([good(), good({id: 'ok.one', capacity: 0})]), /capacity/);
-  assert.deepEqual([...GENERATOR_DEFINITIONS], [], 'no generator exists before P-37; every gate is red until then');
+  assert.equal(GENERATOR_DEFINITIONS.length, 8, 'P-37 ships 8 math generators; every level gate stays red until the 3 packs are complete');
+  assert.equal(loadDefinitions([...GENERATOR_DEFINITIONS]).length, 8);
   assert.equal(ALL_SKILLS.length, 504);
 });
 

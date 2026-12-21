@@ -49,6 +49,7 @@ const covered={
   evidence_observations:d=>d.childData?.evidenceObservations.length>0&&d.childData.evidenceObservations.every(o=>!JSON.stringify(o).includes(MARK)), // T007: names and directions only
   elo_learner_skills:d=>d.childData?.eloRatings.length>0, // T011: rating per skill, rounded
   learner_level_position:d=>d.childData?.levelPositions?.some(p=>p.domain==='math'&&p.currentLevel===9), // T013: domain and level
+  practice_items:d=>d.childData?.practiceItems?.some(i=>i.skillId==='math.L05.s2'&&i.correct===1&&!('seed' in i)&&!('publicHash' in i)), // T019: skill, generator, result; never the seed
   mission_step_progress:d=>d.childData?.missionSteps?.some(s=>s.missionId==='m-test'&&s.step===1&&s.correct===1), // T014: step and result, not the response text
   review_log:d=>d.childData?.reviewItems.some(r=>r.reviews>0), // T008: counted per item in the export
   review_items:d=>d.childData?.reviewItems.length>0&&d.childData.reviewItems.every(r=>!('stability' in r)&&!('difficulty' in r)), // T008: item, due date and counts
@@ -74,6 +75,7 @@ before(async()=>{
   app.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(h(gt),gid,null,Date.now()+3600_000,at);
   app.db.prepare('INSERT INTO learner_level_position VALUES(?,?,?,?)').run(lid,'math',9,at); // T013
   app.db.prepare('INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,?,?,?,?)').run(lid,'m-test',1,'{}',1,0,0,at); // T014
+  app.db.prepare('INSERT INTO practice_items(token,learner_id,skill_id,generator_id,generator_version,seed,target,difficulty,day_index,counter,public_hash,layout_hash,created_at,answered_at,correct) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run('c'.repeat(32),lid,'math.L05.s2','gen.math.mult_arrays',1,'d'.repeat(64),700,700,1,0,'e'.repeat(32),'f'.repeat(32),at,at,1); // T019
   f={guardianId:gid,learnerId:lid,learner:'kids_session='+lt,guardian:'kids_session='+gt};
   const L=(path,method,body)=>call(path,{method,cookie:f.learner,body}),G=(path,method,body)=>call(path,{method,cookie:f.guardian,body});
   const ok=async(p,codes=[200,201,202])=>{const r=await p;assert.ok(codes.includes(r.status),JSON.stringify(r));return r};

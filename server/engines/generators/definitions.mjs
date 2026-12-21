@@ -1,6 +1,26 @@
-// T018 (P-69): the generator definitions. EMPTY on purpose: the constructive generators are written by P-37, P-38 and P-39 (T019 to T021),
-// the template families by the content factory (P-71). Each one is added here as a plain object and checked by validateDefinition at boot.
-// Until then every coverage gate is red, and no content batch may start.
-import {loadDefinitions} from './generator-registry.mjs';
+// T018 (P-69) registry, T019 (P-37) first rows: the eight constructive math generators. Each row is derived from the generator's own `meta`
+// (id, version, skills), so the registry and the code cannot disagree. A generator is OFF and untested until the 10,000 seed run is recorded
+// (scripts/record-generator-runs.mjs) and a person switches it on in the control center. Template families (P-71) are added here the same way.
+import {loadDefinitions, SKILL_BY_ID} from './generator-registry.mjs';
+import {GENERATORS} from './index.mjs';
 
-export const GENERATOR_DEFINITIONS = loadDefinitions([]);
+/** Estimated number of different items each generator can make (an estimate for planning; the property run proves at least 200 at each setting). */
+const CAPACITY = {
+  'gen.math.place_value': 20000, 'gen.math.add_sub_models': 4000, 'gen.math.mult_arrays': 3000, 'gen.math.fraction_compare': 3000,
+  'gen.math.fraction_add_like': 5000, 'gen.math.decimal_place': 4000, 'gen.math.bar_model_word': 100000, 'gen.math.linear_equation': 20000,
+};
+/** Constitution checks bound to a constructive math generator: schema, skills, catalog type, no key, band limits, banned words, the three generator checks, misconceptions, the solver. */
+const CHECKS = ['U01', 'U02', 'U03', 'U04', 'U05', 'U10', 'G01', 'G02', 'G03', 'G05', 'D01'];
+
+export const GENERATOR_DEFINITIONS = loadDefinitions(GENERATORS.map(g => ({
+  id: g.meta.id,
+  activity_type: g.meta.activity,
+  domains: ['math'],
+  bands: [...new Set(g.meta.skills.map(s => SKILL_BY_ID.get(s).band))].sort(),
+  skills: [...g.meta.skills],
+  kind: 'CONSTRUCTIVE',
+  version: g.meta.version,
+  capacity: CAPACITY[g.meta.id],
+  constitution_checks: CHECKS,
+  owner: 'P-37',
+})));

@@ -145,9 +145,10 @@ const FLAGS = {
   AUTOMATION_ENABLED: ['تشغيل قواعد الأتمتة تلقائيًا', 'Run automation rules by themselves'],
   ADMIN_ALERTS_ENABLED: ['فحص عتبات التنبيه تلقائيًا', 'Check alert thresholds automatically'],
   ADMIN_ALERT_EMAILS: ['إرسال التنبيهات بالبريد للطاقم', 'Send alerts by email to staff'],
+  GENERATED_PRACTICE: ['تمارين مولّدة للأطفال', 'Generated practice for children'],
 };
 
-/** The six control center flags. Only a top role sees this; a change needs a fresh step-up. */
+/** The seven control center flags. Only a top role sees this; a change needs a fresh step-up. */
 function Flags({tr, say, status, refresh}) {
   const [flags, setFlags] = useState(null);
   const [error, setError] = useState('');
