@@ -1,6 +1,6 @@
 {
  "note": "DESIGN coverage: what the registered definitions would cover if every one were enabled and tested. The live gate also needs the database state (an admin switch and a passing 10,000 seed run); see the control center.",
- "generators": 8,
+ "generators": 11,
  "levels": 168,
  "greenByDesign": 0,
  "unsatisfiableRequirements": [
@@ -63,7 +63,7 @@
    "levels": 6,
    "greenLevels": 0,
    "skills": 18,
-   "skillsMissing": 18,
+   "skillsMissing": 13,
    "typesMissing": 12
   },
   {
@@ -72,8 +72,8 @@
    "levels": 6,
    "greenLevels": 0,
    "skills": 18,
-   "skillsMissing": 18,
-   "typesMissing": 18
+   "skillsMissing": 12,
+   "typesMissing": 15
   },
   {
    "domain": "code",
@@ -81,8 +81,8 @@
    "levels": 6,
    "greenLevels": 0,
    "skills": 18,
-   "skillsMissing": 18,
-   "typesMissing": 18
+   "skillsMissing": 16,
+   "typesMissing": 17
   },
   {
    "domain": "code",
@@ -90,8 +90,8 @@
    "levels": 6,
    "greenLevels": 0,
    "skills": 18,
-   "skillsMissing": 18,
-   "typesMissing": 18
+   "skillsMissing": 17,
+   "typesMissing": 17
   },
   {
    "domain": "eng",
@@ -543,7 +543,7 @@
    "domain": "code",
    "level": 1,
    "band": "A",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
     "debug_fix"
@@ -553,7 +553,7 @@
    "domain": "code",
    "level": 2,
    "band": "A",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
     "debug_fix"
@@ -563,7 +563,7 @@
    "domain": "code",
    "level": 3,
    "band": "A",
-   "missingSkills": 3,
+   "missingSkills": 1,
    "missingTypes": [
     "block_puzzle|run_code",
     "debug_fix"
@@ -573,7 +573,7 @@
    "domain": "code",
    "level": 4,
    "band": "A",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
     "debug_fix"
@@ -603,40 +603,37 @@
    "domain": "code",
    "level": 7,
    "band": "B",
-   "missingSkills": 3,
+   "missingSkills": 1,
    "missingTypes": [
     "block_puzzle|run_code",
-    "debug_fix",
-    "predict_output"
+    "debug_fix"
    ]
   },
   {
    "domain": "code",
    "level": 8,
    "band": "B",
-   "missingSkills": 3,
+   "missingSkills": 1,
    "missingTypes": [
     "block_puzzle|run_code",
-    "debug_fix",
-    "predict_output"
+    "debug_fix"
    ]
   },
   {
    "domain": "code",
    "level": 9,
    "band": "B",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
-    "debug_fix",
-    "predict_output"
+    "debug_fix"
    ]
   },
   {
    "domain": "code",
    "level": 10,
    "band": "B",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
     "debug_fix",
@@ -680,11 +677,10 @@
    "domain": "code",
    "level": 14,
    "band": "C",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
-    "debug_fix",
-    "predict_output"
+    "debug_fix"
    ]
   },
   {
@@ -702,7 +698,7 @@
    "domain": "code",
    "level": 16,
    "band": "C",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
     "debug_fix",
@@ -735,11 +731,10 @@
    "domain": "code",
    "level": 19,
    "band": "D",
-   "missingSkills": 3,
+   "missingSkills": 2,
    "missingTypes": [
     "block_puzzle|run_code",
-    "debug_fix",
-    "predict_output"
+    "debug_fix"
    ]
   },
   {

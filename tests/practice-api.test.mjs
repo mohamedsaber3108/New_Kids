@@ -346,3 +346,66 @@ test('migration 25 rolls back: the table goes and the older tables stay; applied
     assert.ok(db.prepare("SELECT 1 FROM sqlite_master WHERE name='practice_items'").get(), 'applied again');
   } finally { db.close(); }
 });
+
+const itemOf = (t, token) => {
+  const row = t.app.db.prepare('SELECT * FROM practice_items WHERE token=?').get(token), g = GENERATOR_BY_ID.get(row.generator_id);
+  return g.generate({seed: row.seed, targetDifficulty: row.target, band: bandOfSkill(row.skill_id), skillId: row.skill_id});
+};
+
+test('typed output practice (code.L07.s3): the public item is a program, the answer is {text}, it is scored on the server, and other answer shapes are 400', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('GENERATED_PRACTICE', true); switchOn(t, 'gen.code.predict_output');
+    const kid = t.mintLearner();
+    const q = (await next(t, kid, 'code.L07.s3')).data;
+    assert.equal(q.item.type, 'predict_output');
+    assert.deepEqual(Object.keys(q.item).sort(), ['starter', 'stem', 'surface', 'type']);
+    assert.doesNotMatch(JSON.stringify(q), /hidden|expected|wrong|misconception|seed/i);
+    const expected = itemOf(t, q.itemToken).key.hidden_tests[0].expected;
+    for (const bad of [{}, {optionId: 'a'}, {text: 5}, {text: ''}, {text: 'x'.repeat(201)}, {text: '1', extra: true}, {program: {}}]) assert.equal((await answer(t, kid, q.itemToken, bad)).status, 400, JSON.stringify(bad));
+    assert.equal(t.app.db.prepare('SELECT answered_at FROM practice_items WHERE token=?').get(q.itemToken).answered_at, null);
+    const wrong = await answer(t, kid, q.itemToken, {text: expected + '999'});
+    assert.deepEqual([wrong.status, wrong.data], [200, {correct: false}]);
+    const ev = t.app.db.prepare('SELECT success FROM learning_events WHERE learner_id=?').get(kid.learnerId);
+    assert.equal(ev.success, 0);
+    const q2 = (await next(t, kid, 'code.L07.s3')).data;
+    const right = await answer(t, kid, q2.itemToken, {text: '  ' + itemOf(t, q2.itemToken).key.hidden_tests[0].expected + '\n'});
+    assert.deepEqual([right.status, right.data], [200, {correct: true}]);
+    assert.equal((await answer(t, kid, q2.itemToken, {text: 'again'})).status, 409);
+  } finally { await t.stop(); }
+});
+
+test('fix-the-bug practice (code.L03.s1, code.L16.s2): a choose_one with a program picture; the right letter scores right; the typed bug is never in the response', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('GENERATED_PRACTICE', true); switchOn(t, 'gen.code.debug_fix');
+    const kid = t.mintLearner();
+    for (const skill of ['code.L03.s1', 'code.L16.s2']) {
+      const q = (await next(t, kid, skill)).data;
+      assert.equal(q.item.type, 'choose_one');
+      assert.ok(q.item.visual.program || q.item.visual.lines);
+      assert.doesNotMatch(JSON.stringify(q), /wrong_turn|missing_step|extra_step|swapped|misconception|"bug"/);
+      const item = itemOf(t, q.itemToken);
+      assert.deepEqual((await answer(t, kid, q.itemToken, {optionId: item.key.correct_ids[0]})).data, {correct: true});
+      const q2 = (await next(t, kid, skill)).data;
+      const item2 = itemOf(t, q2.itemToken);
+      assert.deepEqual((await answer(t, kid, q2.itemToken, {optionId: item2.public.options.find(o => o.id !== item2.key.correct_ids[0]).id})).data, {correct: false});
+    }
+  } finally { await t.stop(); }
+});
+
+test('a maze cannot be played yet: even switched on it is never served, and an old row for it is not scored', async () => {
+  const t = await startAdminApp();
+  try {
+    t.flag('GENERATED_PRACTICE', true); switchOn(t, 'gen.code.maze');
+    assert.equal(t.app.generators.eligible().some(d => d.id === 'gen.code.maze'), true, 'the registry counts it');
+    const kid = t.mintLearner();
+    const r = await next(t, kid, 'code.L02.s2');
+    assert.equal(r.status, 404); assert.equal(r.data.error, 'no_generator');
+    const token = 'b'.repeat(32), at = new Date().toISOString();
+    t.app.db.prepare('INSERT INTO practice_items(token,learner_id,skill_id,generator_id,generator_version,seed,target,difficulty,day_index,counter,public_hash,layout_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)').run(token, kid.learnerId, 'code.L02.s2', 'gen.code.maze', 1, 'a'.repeat(64), 800, 800, 1, 0, 'h', 'l', at);
+    const a = await answer(t, kid, token, {program: {main: []}});
+    assert.equal(a.status, 409); assert.equal(a.data.error, 'item_expired');
+    assert.equal(t.app.db.prepare('SELECT count(*) AS n FROM learning_events').get().n, 0);
+  } finally { await t.stop(); }
+});

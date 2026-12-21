@@ -7,14 +7,14 @@ import {GENERATOR_DEFINITIONS} from '../server/engines/generators/definitions.mj
 
 const def = (extra = {}) => validateDefinition({id: 'math.base_ten.a', activity_type: 'base_ten_blocks', domains: ['math'], bands: ['A'], skills: ['math.L01.s1', 'math.L01.s2', 'math.L01.s3'], kind: 'CONSTRUCTIVE', version: 1, capacity: 5000, constitution_checks: ['U01'], owner: 'P-37', ...extra});
 
-test('the shipped registry lists the 8 math generators, all off and not run: every level stays red and nothing is hidden', async () => {
+test('the shipped registry lists the 11 generators (8 math, 3 code), all off and not run: every level stays red and nothing is hidden', async () => {
   const t = await startAdminApp();
   try {
-    assert.equal(GENERATOR_DEFINITIONS.length, 8);
+    assert.equal(GENERATOR_DEFINITIONS.length, 11);
     const admin = await t.staff('ADMIN');
     const r = await t.call('/api/admin/generators', {cookie: admin});
     assert.equal(r.status, 200);
-    assert.equal(r.data.generators.length, 8); assert.ok(r.data.generators.every(g => g.enabled === false && g.eligible === false && g.tests.status === 'not_run' && g.owner === 'P-37'));
+    assert.equal(r.data.generators.length, 11); assert.ok(r.data.generators.every(g => g.enabled === false && g.eligible === false && g.tests.status === 'not_run' && g.owner === (g.id.startsWith('gen.code.') ? 'P-38' : 'P-37')));
     assert.equal(r.data.requiredSeeds, REQUIRED_SEEDS); assert.deepEqual(r.data.kinds, ['CONSTRUCTIVE', 'TEMPLATE_FAMILY']);
     assert.equal(r.data.cells.length, 28); assert.equal(r.data.totals.levels, 168); assert.equal(r.data.totals.green, 0);
     const full = await t.call('/api/admin/generators/gate', {cookie: admin});

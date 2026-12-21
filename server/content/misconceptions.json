@@ -40,6 +40,21 @@
     {"id": "le_wrong_inverse", "generator": "gen.math.linear_equation", "ar": "يستعمل العملية نفسها بدل العملية العكسية.", "en": "Uses the same operation instead of the inverse operation."},
     {"id": "le_sign_slip", "generator": "gen.math.linear_equation", "ar": "يخطئ في إشارة الحد الثابت عند نقله.", "en": "Gets the sign of the constant wrong when moving it."},
     {"id": "le_partial_divide", "generator": "gen.math.linear_equation", "ar": "يقسم على المعامل بعد نقل الحد الثابت فقط من طرف واحد.", "en": "Divides by the coefficient on only one part of the equation."},
-    {"id": "le_ignore_coefficient", "generator": "gen.math.linear_equation", "ar": "يتجاهل معامل المتغير.", "en": "Ignores the coefficient of the variable."}
+    {"id": "le_ignore_coefficient", "generator": "gen.math.linear_equation", "ar": "يتجاهل معامل المتغير.", "en": "Ignores the coefficient of the variable."},
+    {"id": "cm_hit_wall", "generator": "gen.code.maze", "ar": "يكتب خطوات تدخل الروبوت في حائط أو تخرجه من الشبكة، أي لا يتتبع المسار خطوة بخطوة.", "en": "Writes steps that run the robot into a wall or off the grid: does not trace the path step by step."},
+    {"id": "cm_stopped_short", "generator": "gen.code.maze", "ar": "ينتهي برنامجه قبل النجمة أو لا يصل إليها، فيعدّ الخطوات أو الانعطافات ناقصة.", "en": "The program ends before the star: counts the steps or the turns short."},
+    {"id": "cm_too_many_blocks", "generator": "gen.code.maze", "ar": "يصل إلى النجمة لكن بقطع أكثر من الحد، أي لا يستخدم المفهوم المطلوب (التكرار أو الشرط أو الدالة).", "en": "Reaches the star but with more blocks than the limit: does not use the concept that is needed (loop, if or function)."},
+    {"id": "po_loop_count", "generator": "gen.code.predict_output", "ar": "يخطئ في عدد مرات تكرار الحلقة بمقدار واحد.", "en": "Is off by one in how many times the loop runs."},
+    {"id": "po_loop_once", "generator": "gen.code.predict_output", "ar": "يظن أن الحلقة تنفذ مرة واحدة فقط.", "en": "Thinks the loop runs only once."},
+    {"id": "po_skip_update", "generator": "gen.code.predict_output", "ar": "ينسى السطر الأخير داخل الحلقة الذي يغيّر المتغير.", "en": "Forgets the last line inside the loop that changes the variable."},
+    {"id": "po_range_end", "generator": "gen.code.predict_output", "ar": "يظن أن الحلقة من البداية إلى النهاية لا تشمل رقم النهاية.", "en": "Thinks a loop from a start to an end does not include the end number."},
+    {"id": "po_condition_flipped", "generator": "gen.code.predict_output", "ar": "يعكس نتيجة الشرط فيختار الفرع الآخر.", "en": "Reverses the result of the condition and takes the other branch."},
+    {"id": "po_stale_variable", "generator": "gen.code.predict_output", "ar": "يطبع القيمة الأولى للمتغير وينسى أنها تغيّرت في الأسطر التالية.", "en": "Prints the first value of the variable and forgets it changed in the lines after."},
+    {"id": "df_wrong_place", "generator": "gen.code.debug_fix", "ar": "يصلح النوع الصحيح من الخطأ لكن في مكان آخر من البرنامج.", "en": "Fixes the right kind of mistake but in another place in the program."},
+    {"id": "df_wrong_amount", "generator": "gen.code.debug_fix", "ar": "يغيّر السطر الصحيح لكن بمقدار أو قيمة غير صحيحة.", "en": "Changes the right line but by the wrong amount or value."},
+    {"id": "df_flipped_instead", "generator": "gen.code.debug_fix", "ar": "يعكس شرطًا سليمًا بدل أن يبحث عن السطر الذي فيه الخطأ.", "en": "Flips a condition that was fine instead of looking for the line with the mistake."},
+    {"id": "df_swapped_instead", "generator": "gen.code.debug_fix", "ar": "يبدّل ترتيب سطرين سليمين بدل إصلاح الخطأ.", "en": "Swaps two lines that were fine instead of fixing the mistake."},
+    {"id": "df_removed_instead", "generator": "gen.code.debug_fix", "ar": "يحذف سطرًا سليمًا بدل إصلاح الخطأ.", "en": "Removes a line that was fine instead of fixing the mistake."},
+    {"id": "df_other_change", "generator": "gen.code.debug_fix", "ar": "يجرّب تغييرًا لا علاقة له بالخطأ، أي لا يقارن الناتج المتوقع بالناتج الفعلي.", "en": "Tries a change that has nothing to do with the mistake: does not compare the expected output with the real one."}
   ]
 }

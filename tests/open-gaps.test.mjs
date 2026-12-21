@@ -1,0 +1,58 @@
+// The owner's rule of 2026-12-21: no gap without a closing task. Every row of OPEN_GAPS.md that is not closed names a task (T001 to T076) in the column "Closed by",
+// and every partial task of the tracker is listed with what is missing and what closes it.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
+const gaps = read('docs/execution/OPEN_GAPS.md');
+const tracker = read('docs/execution/KIT_TRACKER.md').split('## Merged index')[0];
+const tasks = new Set(JSON.parse(read('kit/12_EXECUTION/task_index.json')).tasks.map(t => t.id));
+const cells = line => line.split('|').slice(1, -1).map(c => c.trim());
+
+const gapRows = gaps.split('\n').filter(l => /^\| G\d+ \|/.test(l)).map(cells);
+const partialSection = gaps.split('## Partial tasks')[1].split('## All gaps')[0];
+const partialRows = partialSection.split('\n').filter(l => /^\| T\d{3} \|/.test(l)).map(cells);
+
+test('every gap row has five columns, a unique id, and the table lists no gap twice', () => {
+  assert.ok(gapRows.length >= 30);
+  for (const r of gapRows) assert.equal(r.length, 5, r[0]);
+  assert.equal(new Set(gapRows.map(r => r[0])).size, gapRows.length);
+});
+
+test('every gap that is not closed names a closing task that exists (T001 to T076)', () => {
+  let open = 0;
+  for (const [id, , task, closer, status] of gapRows) {
+    if (/^closed/i.test(status)) continue;
+    open++;
+    const named = closer.match(/\bT\d{3}\b/g) || [];
+    assert.ok(named.length >= 1, id + ' has no closing task: ' + closer);
+    for (const t of named) assert.ok(tasks.has(t), id + ' names ' + t + ' which is not a task');
+    assert.match(task, /^T\d{3}$|^CI$/, id);
+    assert.match(status, /^(open|in progress|blocked)/i, id + ' status: ' + status);
+  }
+  assert.ok(open >= 20, String(open));
+});
+
+test('every partial task of the tracker is listed with what is missing and what closes it, and every gap it names exists', () => {
+  const partial = tracker.split('\n').filter(l => /^- \[~\] T\d{3}/.test(l)).map(l => l.match(/T\d{3}/)[0]);
+  assert.ok(partial.length >= 9, partial.join());
+  const listed = new Map(partialRows.map(r => [r[0], r]));
+  for (const t of partial) {
+    const row = listed.get(t);
+    assert.ok(row, t + ' is partial but is not in the partial list');
+    assert.ok(row[1].length > 20, t + ' says nothing about what is missing');
+    assert.match(row[2], /\bT\d{3}\b|gap PR of phase 4/, t + ' has no closing task');
+    for (const t2 of row[2].match(/\bT\d{3}\b/g) || []) assert.ok(tasks.has(t2), t + ' names ' + t2);
+    for (const g of row[1].match(/\bG\d+\b/g) || []) assert.ok(gapRows.some(r => r[0] === g), t + ' names ' + g);
+  }
+  for (const t of listed.keys()) assert.ok(partial.includes(t), t + ' is listed as partial but the tracker does not say so');
+});
+
+test('the child practice screen of the generated practice has a named task', () => {
+  const row = gapRows.find(r => r[0] === 'G32');
+  assert.match(row[3], /T048/);
+  assert.match(row[1], /practice screen/i);
+  const t020 = gapRows.find(r => r[0] === 'G34');
+  assert.match(t020[3], /T045/);
+});

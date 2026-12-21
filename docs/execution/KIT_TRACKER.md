@@ -30,7 +30,7 @@ Blocked tasks are written as `blocked: D-x`.
 ## 4-generators-factory (Generators and server content factory)
 - [~] T018 P-69 المولّدات أولًا: سجل المولّدات وبوابة التغطية قبل أي محتوى (E14 توسعة) (requires P-67) PARTIAL: registry, coverage gate (all 168 levels red, no generator exists yet), CI job and admin screen are done; nothing calls the batch check until P-71, the P-66 rule is not enforced, two section J conflicts are skipped
 - [~] T019 P-37 إطار المولّدات + مولّدات الرياضيات (requires P-69) PARTIAL: framework, 8 math generators (10,000 seed property run each), practice route behind a flag OFF; items are choose_one only so no level is green yet, other math families and the child screen are open (G32)
-- [ ] T020 P-38 مولّدات البرمجة: متاهات بمفهوم مطلوب + توقع الناتج + الإصلاح (requires P-37)
+- [~] T020 P-38 مولّدات البرمجة: متاهات بمفهوم مطلوب + توقع الناتج + الإصلاح (requires P-37) PARTIAL: maze (5 concepts, concept proven necessary by search), predict_output and debug_fix generators with 10,000 seed runs; the maze player and keyboard test (T045), the debug_fix edit type (T047) and the parsons generator are open (G34)
 - [ ] T021 P-39 مولّدات التفكير والإنجليزية والذكاء الاصطناعي (requires P-38)
 - [ ] T022 P-40 مصنع المحتوى: المدقق + مسودات الذكاء + مراحل المراجعة (requires P-39, P-22)
 - [ ] T023 P-50 محرك الدستور وقوائم الفحص (Checklist Engine) (requires P-40)
@@ -111,3 +111,4 @@ The kit checker requires `[x]` for every required task. Under AUTOPILOT a `[~]` 
 - [x] T017 P-67 merged (partial, see OPEN_GAPS.md)
 - [x] T018 P-69 merged (partial, see OPEN_GAPS.md)
 - [x] T019 P-37 merged (partial, see OPEN_GAPS.md)
+- [x] T020 P-38 merged (partial, see OPEN_GAPS.md)

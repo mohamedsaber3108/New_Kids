@@ -34,4 +34,4 @@ When the nightly auto release is on (`docs/execution/AUTO_DEPLOY_SETUP.md`), eac
 
 ## Merged, not deployed
 
-Nothing is waiting. Live is `b8acd1a` (T001 to T018, deployed by the owner on 2026-12-20, see the table above). Merged after it: T019 onward, when they merge. Partial tasks: see OPEN_GAPS.md.
+Live is `b8acd1a` (T001 to T018, deployed by the owner on 2026-12-20, see the table above). Merged and waiting for the next deploy: T019 (PR 85, `9f3890e`: generator framework, 8 math generators, practice route behind a flag OFF, migration 25). T020 when it merges (3 coding generators, `deploy/now.sh`). The owner is asked to deploy only at a phase end, after 5 merged tasks, or for a security or live-bug fix. Partial tasks: see OPEN_GAPS.md.
