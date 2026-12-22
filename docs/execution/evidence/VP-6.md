@@ -6,9 +6,9 @@
 - Meet the six guides on the public page `/characters`, each drawn with its own accessory.
 
 ## Tests
-- `npm test` in a clean worktree: 995 tests, 995 pass, 0 fail (before: 988; new: `tests/companions.test.mjs`, 7 tests). One older test (`tests/celebrate.test.mjs`) was updated to the new markup.
+- `npm test` in a clean worktree: 1009 tests, 1007 pass, 0 fail, 2 todo (new: `tests/companions.test.mjs`, 7 tests). One older test (`tests/celebrate.test.mjs`) was updated to the new markup.
 - `node tests/companions-browser.e2e.mjs`: COMPANIONS 21 passed, 0 failed (public page in Arabic 390 px and English 1280 px, blink, reduced motion, player moods, look by band).
-- `npm run verify:browser`: every line green (BROWSER 50, LEVEL PATH 17, MISSION PLAYER 11 / 15 / 14, CMS 10, ADMIN CONTROL 54, DISTRESS 30, CATALOG 38, FAMILY DEVICE 23, VP-10 PLAY 86, TRIAL 32, BILLING 25, BRAND 32, LANDING 27, COMPANIONS 21).
+- `npm run verify:browser`: every line green (BROWSER 50, LEVEL PATH 17, MISSION PLAYER 11 / 15 / 14, CMS 10, ADMIN CONTROL 54, DISTRESS 30, CATALOG 38, FAMILY DEVICE 23, VP-10 PLAY 114, TRIAL 32, BILLING 25, BRAND 32, LANDING 27, COMPANIONS 21).
 - `npm run lint`: 0 errors. `npm run ui:gate:ci`: 0 blocking failures.
 
 ## Acceptance
@@ -23,7 +23,7 @@
 Screenshots in `docs/execution/evidence/VP-6/`: `character-sheet.png`, `moods-and-looks.png`, `characters-en-1280.png`, `characters-ar-390.png`, `player-thinking-390.png`, `player-encouraging-390.png`, `player-happy-390.png`.
 
 ## Reviewers
-See the PR for the review round.
+One read-only reviewer (`docs/execution/evidence/VP-6.review1.txt`): 0 serious, 5 minor. Fixed: the blink resets when the figure stops being live; band B now gives the mid look in both the band and the age form; the three companions without an accessory (Rex, Zara, Atlas) got one, and Faris and Tala no longer share one. Not changed: a correct answer moves straight to the next step, so the happy mood shows at the end of the mission only. Not added: an unmount timer test and a measured contrast check (read-only review could not run them); the strokes are dark ink on light companion colours.
 
 ## Rollback
 Revert the PR. No data, no migration, no flag.
