@@ -3,6 +3,27 @@
 Owner request, 2026-12-22. Written from a walk through the live site (kids.usamif.com, commit 27c159c) and the code on main (2b4d36b).
 This plan **comes before T021**. It changes the order of AUTOPILOT, not its rules: same branches, PRs, flags, tests, reviewers, checker and green CI.
 
+## Owner decisions, 2026-12-22 (these win over anything below)
+
+1. **Rebuild is allowed.** Where a public page, the sign-in flow or the child app shell is weak, tear it down and rebuild it.
+   Keep the backend engines, data, migrations, flags, tests and safety rules. Old screens that are replaced are deleted in the
+   same PR, not left behind.
+2. **Payments: Mastercard Payment Gateway Services (MPGS) through Bank of Alexandria, not Paymob.** The owner is a bank partner
+   and will receive the merchant credentials (gateway host, merchant id, API password, API version). They go only into the
+   vault or the server `.env`, never into chat, the repo, logs or tests. See VP-3.
+3. **One logo, the best one.** No three options. Make one final logo (VP-4) and show it with screenshots; the owner can still ask
+   for changes.
+4. **Prices, decided** (Egyptian pounds, VAT included, digits as the kit rule says):
+   | Plan | Price | What |
+   |---|---|---|
+   | Free | 0 | 3 missions per world without an account; with a free account, level 1 of every world and 10 practice items a day |
+   | Child | 199 EGP a month, 1,990 a year | everything, 1 child |
+   | Family | 299 EGP a month, 2,990 a year | everything, up to 4 children |
+   Yearly = 10 months. One-time prepaid periods first (no auto-renew), reminder email 7 days and 1 day before the end. Recurring
+   billing comes later only if the bank enables it. Prices live in the admin plans table (P-65), not in code.
+5. **All missions must be visible and playable.** The kit has 2,688 mission briefs (168 levels × 16). All of them must appear on
+   the platform and be playable. This is VP-10 and it starts in parallel with VP-1, not at the end.
+
 ## 0. Why
 
 The backend has grown (mastery, FSRS, Elo, next best action, CMS, 168 levels, generators, control center), but a visitor still sees the
@@ -28,7 +49,7 @@ Arabic and English.
 
 ## 2. The order from now on
 
-Finish T020 if it is still open. Then do VP-1 to VP-9 **before T021**. Each VP is one branch `kit/vp-0X-<name>`, one PR, behind
+Finish the PR that is open. Then do VP-1 to VP-9 **before T021**, with VP-10 running in parallel from the start. Each VP is one branch `kit/vp-0X-<name>`, one PR, behind
 a flag where it changes behaviour for existing users, with screenshots in `docs/execution/evidence/VP-0X/`.
 After VP-9, continue with T021 and after, but move these forward: T048 practice screen (generators), T065 and T066 (companions
 and avatar), T070 (all pages), T071 (child self-start), T073 (parent dashboard v2). Put each one right after the phase that unblocks it.
@@ -51,17 +72,23 @@ and avatar), T070 (all pages), T071 (child self-start), T073 (parent dashboard v
 - The landing mini-mission becomes the first of these real missions.
 
 ### VP-3 Plans and payment (rest of F9), payment flag OFF
-- Entitlements in the server: `FREE` (first level of every world, daily practice limit), `FAMILY_MONTHLY`, `FAMILY_YEARLY`.
-  One check function used by every route that serves missions. Locked missions show a lock and the plan that opens them.
+- Entitlements in the server: `FREE`, `CHILD`, `FAMILY` (prices and limits from the owner decisions above, stored in the plans
+  table). One check function used by every route that serves missions. Locked missions show a lock and the plan that opens them.
 - `/pricing` with the three plans, what each opens, and a parent-only checkout.
-- Payment provider: **Paymob** (Egypt, cards and wallets, subscriptions API). Write the adapter behind `PAYMENTS_PROVIDER` with a
-  mock for tests. Signed webhooks, idempotent, no card data on our server. Prices and the Paymob account are owner items (O-VP3).
-- Until the owner enables payments, every family keeps full access (`FREE_ACCESS` stays the default).
+- Payment provider: **MPGS Hosted Checkout (Bank of Alexandria)**. The server creates a checkout session with the gateway, the
+  parent pays on the bank's hosted page (3-D Secure), and the server confirms the order result from the gateway (server to
+  server) before it grants the plan. Never trust the browser redirect alone. Idempotent by order id; no card data on our server.
+  Adapter behind `PAYMENTS_PROVIDER=mpgs` with a mock gateway for tests and the bank's test environment for a dry run.
+- Credentials: `MPGS_GATEWAY_HOST`, `MPGS_MERCHANT_ID`, `MPGS_API_PASSWORD`, `MPGS_API_VERSION` from the vault or `.env`.
+  Write `docs/execution/PAYMENTS_SETUP.md`: where the owner types them on the server, and a 5-minute test with a bank test card.
+- Receipts by email, a payments page for the parent, refunds by admin only (P-65 rules).
+- Until the owner switches on `PAYMENTS_ENABLED`, every family keeps full access (`FREE_ACCESS` stays the default).
 
 ### VP-4 Brand: logo, fonts, icons (fixes F4, F5, F6, part of F7)
-- Logo: make 3 directions as SVG (Arabic and Latin wordmark, one symbol that works at 32 px and as an app icon, works on light
-  and dark). Put them on one page `docs/execution/brand/logo-options.html` with screenshots. The owner picks one (O-VP4).
-  Until then keep the current logo.
+- Logo: make **one** final logo as SVG: an Arabic and Latin wordmark plus one symbol that works at 32 px, as the app icon and
+  favicon, on light and dark. Friendly and rounded for children 7 to 15, readable, not babyish, not a copy of any known brand.
+  Run it through the UI gate and impeccable checks, put it on `docs/execution/brand/logo.html` with screenshots in the header,
+  the favicon and a phone home screen, and ship it.
 - D-UI-1 is closed by this VP: propose the palette from the kit tokens with bright, warm colours for children and calmer
   colours for the parent area; headings in a rounded Arabic face (Baloo Bhaijaan 2, OFL) and body in Tajawal or Readex Pro (OFL),
   Latin in a matching rounded face. Self-hosted, subset, `font-display: swap`.
@@ -93,6 +120,27 @@ player v2 → reward and reflection → next best action → parent sees the sum
 - Admin "preview as child" for any band, any mission, any generated item, without a child account.
 - Admin content dashboard: counts by world, level, band, activity type, status (draft, reviewed, published), and the gaps.
 
+### VP-10 All 2,688 missions on the platform (starts now, in parallel with VP-1)
+Source: `03_CURRICULUM/briefs/<world>/Lxx.md` and `briefs.jsonl` (168 levels × 16 briefs), each with its knowledge card
+(key idea, worked example, concrete model, misconceptions, accuracy notes).
+1. **Visible at once:** import every brief into the CMS as a mission record with status `planned`: title, world, level, band,
+   skill, objective, activity type. The level path, `/curriculum` and admin show all 2,688 with their status. A child sees a
+   playable mission or a friendly "coming soon" card, never an empty level.
+2. **Playable, batch by batch:** build each mission from its brief and card into the mission schema, using the activity types
+   already built and the generators (math, code) where they fit. Kiro drafts them as factory drafts (`source: kiro-draft`), so no
+   model API key is needed to start. Every mission must pass the kit checker, the knowledge-card check (nothing that contradicts
+   the card), the activity-fit check, Arabic and English text checks, and the answer-key-not-in-client rule.
+3. **Order:** level 1 of every world first (that is the free plan), then levels 2 to 24 world by world.
+   One PR per level or per two levels (16 to 32 missions), with a coverage number in the PR title, for example `VP-10 math L01 16/16`.
+4. **Review:** automatic checks on 100%; a human-style review on a random 10% of each batch by the reviewer agents; the owner can
+   review any mission in "preview as child" (VP-8). Missions go `draft → reviewed → published`.
+5. **Activity types not built yet** (block puzzle, debug fix, AI labs, simulations, situations): publish the mission with the
+   nearest built type that keeps the same objective, record it in OPEN_GAPS, and upgrade it when that type lands. No mission
+   stays unplayable because its preferred type is missing.
+6. **Progress line** in every report: `missions playable N / 2688 (P%), published M`.
+7. The factory (T022 onward) later takes over drafting with a model the owner binds in Admin; it re-checks the Kiro drafts, it
+   does not throw them away.
+
 ### VP-9 Turn it on safely
 - A demo family account (`demo` flag, staff only) with one child per band, so the owner can try everything on the live site.
 - Write `docs/execution/FLAGS_TO_TURN_ON.md`: each flag, what changes, how to test it in 5 minutes, and how to turn it off.
@@ -108,7 +156,7 @@ player v2 → reward and reflection → next best action → parent sees the sum
 | 4 | "Who is learning?" family switcher | VP-1 |
 | 5 | Try 3 missions per world without an account | VP-2 |
 | 6 | Free level per world, then plans | VP-3 |
-| 7 | Family monthly and yearly plans with Paymob | VP-3 |
+| 7 | Child and Family plans, monthly and yearly, paid by card through MPGS (Bank of Alexandria) | VP-3 |
 | 8 | Gift a plan or a code (coupon) | VP-3, P-65 |
 | 9 | Public curriculum explorer with sample missions | VP-8 |
 | 10 | Admin "preview as child" | VP-8 |
@@ -175,7 +223,7 @@ unclear licence. "Learn from" means read the design, do not copy code.
 | Icons | phosphor-icons, tabler/tabler-icons | MIT | VP-4 |
 | Fonts | Baloo Bhaijaan 2, Readex Pro, Tajawal | OFL | VP-4 |
 | Accessibility | dequelabs/axe-core | MPL-2.0 | already in tests |
-| Payments | Paymob subscriptions API | provider terms | VP-3 |
+| Payments | Mastercard Gateway (MPGS) Hosted Checkout, Bank of Alexandria | bank merchant agreement | VP-3 |
 | Content | Illustrative Mathematics K-12 first edition (2019-2021) | CC BY 4.0 (v.360 is CC BY-NC: do not use) | math task ideas with attribution |
 | Content | OpenStax | CC BY 4.0 | older band science and maths reading |
 | Content | StoryWeaver (Pratham Books), African Storybook | mostly CC BY 4.0, check each story | open stories (T054) |
@@ -188,8 +236,8 @@ Do not use: tldraw (licence needs a key for production), GeoGebra apps (non-comm
 
 | # | What | Default until answered |
 |---|---|---|
-| O-VP3 | Plan prices, free tier size, and a Paymob merchant account | Everyone keeps full access, payment flag OFF |
-| O-VP4 | Pick one of the 3 logo directions | Current logo stays |
+| O-VP3 | Put the Bank of Alexandria MPGS credentials on the server (`PAYMENTS_SETUP.md`), then switch on `PAYMENTS_ENABLED` after one test payment. Prices are decided above | Everyone keeps full access, payment flag OFF |
+| O-VP4 | Look at the one final logo after it ships; ask for changes if needed | New logo ships |
 | O-VP9 | Turn on the flags in `FLAGS_TO_TURN_ON.md` after trying them on the demo family | All OFF |
 
 ## 6. Report
