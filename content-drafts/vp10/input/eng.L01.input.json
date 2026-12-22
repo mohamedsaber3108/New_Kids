@@ -1,0 +1,813 @@
+{
+ "domain": "eng",
+ "level": 1,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "eng.L01.s1",
+   "name": {
+    "ar": "يحيّي ويعرّف بنفسه",
+    "en": "Greet and introduce self"
+   },
+   "card": {
+    "skill_id": "eng.L01.s1",
+    "key_idea_en": "We greet with Hello or Hi, then say who we are: \"I'm Mariam. I'm 8.\" We answer \"Nice to meet you.\" The verb am/is is always there.",
+    "key_idea_ar": "بنسلّم بـ Hello أو Hi، وبعدين بنقول إحنا مين: I'm Mariam. وكلمة am أو is لازم تكون موجودة.",
+    "why_it_matters_en": "Greeting is the first thing a child does in English with a new friend, a teacher or a visitor.",
+    "why_it_matters_ar": "السلام والتعريف بالنفس أول حاجة بتعملها لما تقابل صاحب جديد أو مدرّس بالإنجليزي.",
+    "vocabulary": [
+     {
+      "en": "Hello",
+      "ar": "أهلًا"
+     },
+     {
+      "en": "Hi",
+      "ar": "هاي"
+     },
+     {
+      "en": "My name is",
+      "ar": "اسمي"
+     },
+     {
+      "en": "I'm",
+      "ar": "أنا"
+     },
+     {
+      "en": "Nice to meet you",
+      "ar": "فرصة سعيدة"
+     },
+     {
+      "en": "Goodbye",
+      "ar": "مع السلامة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can you say your name and your age in Arabic?",
+     "question_ar": "تقدر تقول اسمك وسنك بالعربي؟",
+     "expected": "Yes: the child says name and age aloud (readiness check, no prerequisite skill)."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L01.s1.1",
+      "belief_en": "\"My name Mariam\" is fine because Arabic says \"اسمي مريم\" with no extra word.",
+      "belief_ar": "ينفع أقول My name Mariam من غير is زي العربي.",
+      "fix_en": "English needs the verb: My name IS Mariam. Show a gap card that only the \"is\" tile can fill."
+     },
+     {
+      "id": "mc.eng.L01.s1.2",
+      "belief_en": "To say my age I say \"I eight\".",
+      "belief_ar": "عشان أقول سني أقول I eight.",
+      "fix_en": "Say \"I'm 8\" or \"I'm 8 years old\". Never \"I have 8 years\"."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Youssef meets Mariam at the school gate on the first day.",
+     "steps_en": [
+      "Youssef: \"Hello! My name is Youssef.\"",
+      "Mariam: \"Hi, Youssef. I'm Mariam.\"",
+      "Youssef: \"I'm 8. How old are you?\"",
+      "Mariam: \"I'm 7. Nice to meet you!\""
+     ],
+     "answer_en": "Hello! My name is Youssef. I'm 8. Nice to meet you!",
+     "summary_ar": "بنسلّم بـ Hello، ونقول اسمنا بـ My name is، وسننا بـ I'm 8."
+    },
+    "concrete_representation": "Talking-character cards: tap a cartoon friend, hear \"Hello!\", then drag speech-bubble tiles (Hello / My name is / I'm) to build an introduction and record it.",
+    "transfer_contexts": [
+     "Meeting a new classmate on the first day of school",
+     "Saying hello to a tourist family at the Pyramids of Giza",
+     "Joining an online English class and introducing yourself"
+    ],
+    "mastery_evidence": [
+     "Says a 3-part introduction (greeting, name, age) without leaving out am/is",
+     "Replies correctly to \"What's your name?\" and \"How old are you?\"",
+     "Uses Goodbye/Bye to close the talk"
+    ],
+    "accuracy_notes": [
+     "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+     "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+     "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\""
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Overall oral interaction (Pre-A1)",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Sociolinguistic appropriateness",
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L01.s2",
+   "name": {
+    "ar": "الأرقام 1-20",
+    "en": "Numbers 1-20"
+   },
+   "card": {
+    "skill_id": "eng.L01.s2",
+    "key_idea_en": "Numbers 1-20 have fixed English words. 11 and 12 are special (eleven, twelve). 13-19 end in -teen, and the stress is on -TEEN.",
+    "key_idea_ar": "الأرقام من 1 لـ 20 ليها أسامي ثابتة. 11 و12 مختلفين (eleven, twelve)، ومن 13 لـ 19 بيخلصوا بـ teen.",
+    "why_it_matters_en": "Children use numbers to give their age, count things, and read prices and pages.",
+    "why_it_matters_ar": "بتحتاج الأرقام عشان تقول سنك وتعدّ الحاجات وتقرا رقم الصفحة.",
+    "vocabulary": [
+     {
+      "en": "one",
+      "ar": "واحد"
+     },
+     {
+      "en": "five",
+      "ar": "خمسة"
+     },
+     {
+      "en": "ten",
+      "ar": "عشرة"
+     },
+     {
+      "en": "eleven",
+      "ar": "حداشر"
+     },
+     {
+      "en": "twelve",
+      "ar": "اتناشر"
+     },
+     {
+      "en": "twenty",
+      "ar": "عشرين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can you count from 1 to 20 in Arabic?",
+     "question_ar": "تقدر تعدّ من 1 لـ 20 بالعربي؟",
+     "expected": "Yes: counts 1-20 in Arabic in order."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L01.s2.1",
+      "belief_en": "15 is \"fiveteen\" because 5 is five.",
+      "belief_ar": "15 تبقى fiveteen عشان 5 هي five.",
+      "fix_en": "Some teens change spelling: thirteen, fifteen, eighteen (one t). Practise these three with picture cards."
+     },
+     {
+      "id": "mc.eng.L01.s2.2",
+      "belief_en": "Thirteen and thirty sound the same.",
+      "belief_ar": "thirteen وthirty نفس الصوت.",
+      "fix_en": "thirTEEN has stress at the end and a long /iː/; THIRty has stress at the start. Thirty is 30, not part of 1-20."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Malak counts the oranges in a bag from the market.",
+     "steps_en": [
+      "Point to each orange one by one.",
+      "Say: one, two, three ... ten.",
+      "Keep going: eleven, twelve, thirteen, fourteen, fifteen.",
+      "The last number said is how many."
+     ],
+     "answer_en": "There are fifteen oranges.",
+     "summary_ar": "بنعدّ كل حاجة مرة واحدة، وآخر رقم بنقوله هو العدد."
+    },
+    "concrete_representation": "Number line with sound buttons 1-20; ten-frame cards with apples to tap and count; a \"teen\" card that adds the word \"teen\" to three, four, six, seven, nine.",
+    "transfer_contexts": [
+     "Saying your age and your class number",
+     "Counting ta'meya pieces on a plate",
+     "Reading page numbers in a storybook"
+    ],
+    "mastery_evidence": [
+     "Counts aloud 1-20 in order without help",
+     "Matches written numerals 1-20 to spoken words",
+     "Spells eleven, twelve, fifteen correctly"
+    ],
+    "accuracy_notes": [
+     "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+     "Use Western digits 0-9 only in both languages.",
+     "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN)."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Vocabulary range (Pre-A1)",
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L01.s3",
+   "name": {
+    "ar": "الألوان",
+    "en": "Colors"
+   },
+   "card": {
+    "skill_id": "eng.L01.s3",
+    "key_idea_en": "Colour words describe things. In English the colour comes before the thing: \"a red car\". Colour words never take -s: \"two red cars\".",
+    "key_idea_ar": "اسم اللون بييجي قبل الحاجة في الإنجليزي: a red car، وعمره ما بياخد s.",
+    "why_it_matters_en": "Colours help children describe, choose and find things in daily life.",
+    "why_it_matters_ar": "الألوان بتساعدك توصف الحاجات وتختار وتلاقي اللي عايزه.",
+    "vocabulary": [
+     {
+      "en": "red",
+      "ar": "أحمر"
+     },
+     {
+      "en": "blue",
+      "ar": "أزرق"
+     },
+     {
+      "en": "green",
+      "ar": "أخضر"
+     },
+     {
+      "en": "yellow",
+      "ar": "أصفر"
+     },
+     {
+      "en": "black",
+      "ar": "أسود"
+     },
+     {
+      "en": "white",
+      "ar": "أبيض"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can you name three colours in Arabic and point to them?",
+     "question_ar": "تقدر تقول 3 ألوان بالعربي وتشاور عليهم؟",
+     "expected": "Yes: names and points to three colours."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L01.s3.1",
+      "belief_en": "I say \"a car red\" like Arabic \"عربية حمرا\".",
+      "belief_ar": "بقول a car red زي العربي.",
+      "fix_en": "In English the colour goes first: a red car. Use two word tiles that only snap in the order colour + thing."
+     },
+     {
+      "id": "mc.eng.L01.s3.2",
+      "belief_en": "Many cars means \"reds cars\".",
+      "belief_ar": "كذا عربية يبقى reds cars.",
+      "fix_en": "Only the thing gets -s: red cars. Colours do not change."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar describes his school bag.",
+     "steps_en": [
+      "Look at the bag: it is blue.",
+      "Put the colour first: blue.",
+      "Then the thing: bag.",
+      "Say it: a blue bag."
+     ],
+     "answer_en": "I have a blue bag.",
+     "summary_ar": "بنقول اللون الأول وبعدين الحاجة: a blue bag."
+    },
+    "concrete_representation": "Paint-pot sound buttons (tap red, hear \"red\"), plus a colour-then-object word builder where the colour tile must sit on the left.",
+    "transfer_contexts": [
+     "Describing your school uniform",
+     "Choosing a balloon colour at a birthday party",
+     "Talking about the colours of the Egyptian flag: red, white and black"
+    ],
+    "mastery_evidence": [
+     "Names 6 basic colours on request",
+     "Builds \"a + colour + noun\" in the correct order",
+     "Does not add -s to colour words"
+    ],
+    "accuracy_notes": [
+     "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+     "Grey (UK) / gray (US).",
+     "The Egyptian flag has red, white and black stripes with a golden eagle."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Vocabulary range (Pre-A1)",
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.eng.L01.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L01.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\""
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L01.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\""
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L01.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\""
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L01.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\""
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L01.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+    "Use Western digits 0-9 only in both languages.",
+    "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L01.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+    "Use Western digits 0-9 only in both languages.",
+    "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L01.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+    "Use Western digits 0-9 only in both languages.",
+    "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L01.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+    "Use Western digits 0-9 only in both languages.",
+    "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L01.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+    "Grey (UK) / gray (US).",
+    "The Egyptian flag has red, white and black stripes with a golden eagle."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L01.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+    "Grey (UK) / gray (US).",
+    "The Egyptian flag has red, white and black stripes with a golden eagle."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L01.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+    "Grey (UK) / gray (US).",
+    "The Egyptian flag has red, white and black stripes with a golden eagle."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L01.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+    "Grey (UK) / gray (US).",
+    "The Egyptian flag has red, white and black stripes with a golden eagle."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "eng.L01.s1",
+    "eng.L01.s2",
+    "eng.L01.s3"
+   ],
+   "goal": "illustrated story / dialogue performance",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\"",
+    "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+    "Use Western digits 0-9 only in both languages.",
+    "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN).",
+    "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+    "Grey (UK) / gray (US).",
+    "The Egyptian flag has red, white and black stripes with a golden eagle."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L01.s1",
+    "eng.L01.s2"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\"",
+    "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+    "Use Western digits 0-9 only in both languages.",
+    "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L01.s3",
+    "eng.L01.s1"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+    "Grey (UK) / gray (US).",
+    "The Egyptian flag has red, white and black stripes with a golden eagle.",
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\""
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L01.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "eng.L01.s1",
+    "eng.L01.s2",
+    "eng.L01.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "\"I'm\" is the contraction of \"I am\"; the apostrophe replaces the letter a.",
+    "Age uses be: \"I'm 8 (years old)\", never \"I have 8 years\".",
+    "\"How are you?\" is a different question from \"Who are you?\"; the usual reply is \"I'm fine, thank you.\"",
+    "Spellings: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.",
+    "Use Western digits 0-9 only in both languages.",
+    "Stress: -teen numbers stress the last syllable when said alone (thir-TEEN).",
+    "British spelling \"colour\"; American \"color\". Pick one per product and keep it consistent.",
+    "Grey (UK) / gray (US).",
+    "The Egyptian flag has red, white and black stripes with a golden eagle."
+   ]
+  }
+ ]
+}

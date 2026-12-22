@@ -1,0 +1,754 @@
+{
+ "domain": "ent",
+ "level": 1,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L01.s1",
+   "name": {
+    "ar": "يلاحظ المشكلات الصغيرة",
+    "en": "Notice small problems"
+   },
+   "card": {
+    "skill_id": "ent.L01.s1",
+    "key_idea_en": "Entrepreneurs start by noticing small everyday problems: something that is annoying, slow, wasted or unfair for someone.",
+    "key_idea_ar": "رواد الأعمال بيبدأوا بإنهم يلاحظوا المشاكل الصغيرة اللي حوالينا: حاجة بتضايق أو بتاخد وقت أو بتضيع أو مش عادلة.",
+    "why_it_matters_en": "Every useful idea begins with a real problem someone has.",
+    "why_it_matters_ar": "كل فكرة مفيدة بتبدأ من مشكلة حقيقية عند حد.",
+    "vocabulary": [
+     {
+      "en": "problem",
+      "ar": "مشكلة"
+     },
+     {
+      "en": "notice",
+      "ar": "يلاحظ"
+     },
+     {
+      "en": "annoying",
+      "ar": "بيضايق"
+     },
+     {
+      "en": "idea",
+      "ar": "فكرة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one thing at home that is hard or annoying.",
+     "question_ar": "قول حاجة في البيت صعبة أو بتضايق.",
+     "expected": "any concrete example, e.g. shoes piled at the door"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L01.s1.1",
+      "belief_en": "Only big problems matter; small ones are not worth noticing.",
+      "belief_ar": "المشاكل الكبيرة بس هي المهمة.",
+      "fix_en": "Show how a small fix (a shoe rack) helps every day; small problems are great starting points."
+     },
+     {
+      "id": "mc.ent.L01.s1.2",
+      "belief_en": "A problem is the same as a complaint about a person.",
+      "belief_ar": "المشكلة يعني أشتكي من حد.",
+      "fix_en": "Describe the situation, not the person: 'shoes block the door', not 'my brother is messy'."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mariam notices that every morning her family cannot find the house keys.",
+     "steps_en": [
+      "Look: what goes wrong? Keys get lost.",
+      "When? Every morning before school and work.",
+      "Who? Everyone in the family is late."
+     ],
+     "answer_en": "Problem noticed: 'Our keys get lost every morning.'",
+     "summary_ar": "مريم لاحظت إن المفاتيح بتضيع كل يوم الصبح، ودي مشكلة صغيرة تستاهل حل."
+    },
+    "concrete_representation": "A 'problem hunt' walk around home or class with a picture checklist, then drawing the problem, then saying it aloud.",
+    "transfer_contexts": [
+     "Noticing that the class water bottles get mixed up.",
+     "Noticing litter near the school gate."
+    ],
+    "mastery_evidence": [
+     "Names 3 real small problems from home or school.",
+     "Describes a problem without blaming a person.",
+     "Says who is affected."
+    ],
+    "accuracy_notes": [
+     "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+     "EntreComp: Spotting opportunities."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Ethical and sustainable thinking"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L01.s2",
+   "name": {
+    "ar": "يسأل مين متضايق",
+    "en": "Ask who has the problem"
+   },
+   "card": {
+    "skill_id": "ent.L01.s2",
+    "key_idea_en": "A good problem has a real person who feels it. Ask 'Who has this problem, and how does it bother them?' before thinking of a solution.",
+    "key_idea_ar": "المشكلة الحلوة فيها شخص حقيقي حاسس بيها. اسأل: 'مين عنده المشكلة دي، وبتضايقه إزاي؟' قبل ما تفكر في حل.",
+    "why_it_matters_en": "Solutions only help when they fit the people who have the problem.",
+    "why_it_matters_ar": "الحل بيفيد بس لما يناسب الناس اللي عندهم المشكلة.",
+    "vocabulary": [
+     {
+      "en": "who",
+      "ar": "مين"
+     },
+     {
+      "en": "user",
+      "ar": "المستخدم"
+     },
+     {
+      "en": "feel",
+      "ar": "يحس"
+     },
+     {
+      "en": "ask",
+      "ar": "يسأل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who in your family is late most often in the morning?",
+     "question_ar": "مين في عيلتك بيتأخر أكتر الصبح؟",
+     "expected": "a named family member"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L01.s2.1",
+      "belief_en": "Everyone has the same problem in the same way.",
+      "belief_ar": "كل الناس عندهم المشكلة بنفس الشكل.",
+      "fix_en": "Ask two people: Grandma may need big labels; little brother may need a low hook."
+     },
+     {
+      "id": "mc.ent.L01.s2.2",
+      "belief_en": "I already know what others need.",
+      "belief_ar": "أنا عارف الناس محتاجة إيه.",
+      "fix_en": "Ask first and listen; answers often surprise us."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar sees the class pencil box is always messy. Who has the problem?",
+     "steps_en": [
+      "Ask the teacher: 'Does the mess bother you?' She says it wastes lesson time.",
+      "Ask classmates: they cannot find a sharpener.",
+      "So the problem belongs to the teacher and pupils."
+     ],
+     "answer_en": "The teacher and pupils both lose time.",
+     "summary_ar": "عمر سأل المدرسة والزمايل ولقى إن الكل بيضيع وقت عشان علبة الأقلام مكركبة."
+    },
+    "concrete_representation": "Role-play interviews with puppets, then picture cards of people (who?), then a 'who + how' sentence frame.",
+    "transfer_contexts": [
+     "Asking a grandparent what is hard about using the TV remote.",
+     "Asking the school bus driver what slows the morning."
+    ],
+    "mastery_evidence": [
+     "Names at least one person who has the problem.",
+     "Asks a 'how does it bother you' question politely.",
+     "Reports what the person said."
+    ],
+    "accuracy_notes": [
+     "Children ask only family, teachers and classmates they know; never strangers.",
+     "EntreComp: Spotting opportunities, Working with others."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Working with others"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L01.s3",
+   "name": {
+    "ar": "يصفها في جملة",
+    "en": "Describe it in a sentence"
+   },
+   "card": {
+    "skill_id": "ent.L01.s3",
+    "key_idea_en": "Say the problem in one clear sentence: WHO has trouble doing WHAT, and WHY it matters. A clear sentence guides the whole project.",
+    "key_idea_ar": "قول المشكلة في جملة واحدة واضحة: مين عنده صعوبة في إيه، وليه ده مهم. الجملة الواضحة بتمشي المشروع كله.",
+    "why_it_matters_en": "A clear problem sentence keeps the team focused on the right goal.",
+    "why_it_matters_ar": "جملة المشكلة الواضحة بتخلي الفريق مركز على الهدف الصح.",
+    "vocabulary": [
+     {
+      "en": "sentence",
+      "ar": "جملة"
+     },
+     {
+      "en": "who",
+      "ar": "مين"
+     },
+     {
+      "en": "what",
+      "ar": "إيه"
+     },
+     {
+      "en": "why",
+      "ar": "ليه"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who has the key problem in Mariam's house?",
+     "question_ar": "مين عنده مشكلة المفاتيح في بيت مريم؟",
+     "expected": "the whole family"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L01.s3.1",
+      "belief_en": "The problem sentence should already include the solution.",
+      "belief_ar": "جملة المشكلة فيها الحل.",
+      "fix_en": "Write 'Our family loses keys every morning', not 'We need a key robot'."
+     },
+     {
+      "id": "mc.ent.L01.s3.2",
+      "belief_en": "Longer is better.",
+      "belief_ar": "كل ما تطول أحسن.",
+      "fix_en": "Keep one short sentence with who, what and why."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Turn Mariam's notes into one sentence.",
+     "steps_en": [
+      "Who: our family.",
+      "What: cannot find the keys.",
+      "Why: we are late every morning."
+     ],
+     "answer_en": "'Our family cannot find the keys every morning, so we are late.'",
+     "summary_ar": "عيلتنا مش لاقية المفاتيح كل يوم الصبح فبنتأخر."
+    },
+    "concrete_representation": "Three picture cards (who / what / why) arranged in order, then a sentence frame, then the spoken sentence.",
+    "transfer_contexts": [
+     "Describing why the class plants dry out.",
+     "Describing why little sister cannot reach the light switch."
+    ],
+    "mastery_evidence": [
+     "Says a problem sentence with who, what and why.",
+     "Keeps the solution out of the problem sentence.",
+     "Picks the clearer of two problem sentences."
+    ],
+    "accuracy_notes": [
+     "Band A: spoken or picture-built sentences only; no free writing.",
+     "EntreComp: Vision."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Vision",
+     "EntreComp 2016: Spotting opportunities"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L01.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L01.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L01.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L01.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L01.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L01.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Children ask only family, teachers and classmates they know; never strangers.",
+    "EntreComp: Spotting opportunities, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L01.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Children ask only family, teachers and classmates they know; never strangers.",
+    "EntreComp: Spotting opportunities, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L01.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Children ask only family, teachers and classmates they know; never strangers.",
+    "EntreComp: Spotting opportunities, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L01.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Children ask only family, teachers and classmates they know; never strangers.",
+    "EntreComp: Spotting opportunities, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L01.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: spoken or picture-built sentences only; no free writing.",
+    "EntreComp: Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L01.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: spoken or picture-built sentences only; no free writing.",
+    "EntreComp: Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L01.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: spoken or picture-built sentences only; no free writing.",
+    "EntreComp: Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L01.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Band A: spoken or picture-built sentences only; no free writing.",
+    "EntreComp: Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L01.s1",
+    "ent.L01.s2",
+    "ent.L01.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities.",
+    "Children ask only family, teachers and classmates they know; never strangers.",
+    "EntreComp: Spotting opportunities, Working with others.",
+    "Band A: spoken or picture-built sentences only; no free writing.",
+    "EntreComp: Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L01.s1",
+    "ent.L01.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities.",
+    "Children ask only family, teachers and classmates they know; never strangers.",
+    "EntreComp: Spotting opportunities, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L01.s3",
+    "ent.L01.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Band A: spoken or picture-built sentences only; no free writing.",
+    "EntreComp: Vision.",
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L01.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L01.s1",
+    "ent.L01.s2",
+    "ent.L01.s3"
+   ],
+   "goal": "S4_market",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "No safety-risky 'problem hunts' (roads, electricity); keep to home and class.",
+    "EntreComp: Spotting opportunities.",
+    "Children ask only family, teachers and classmates they know; never strangers.",
+    "EntreComp: Spotting opportunities, Working with others.",
+    "Band A: spoken or picture-built sentences only; no free writing.",
+    "EntreComp: Vision."
+   ]
+  }
+ ]
+}

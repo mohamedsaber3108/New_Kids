@@ -10,7 +10,8 @@ loadMissionCatalog();
 const dir = new URL('../server/content/missions-v2/', import.meta.url);
 const files = readdirSync(dir).filter(n => /^[a-z]+\.L\d\d\.json$/.test(n)).sort();
 const limit = Number(process.argv[2]) || Infinity;
-const missions = files.flatMap(n => JSON.parse(readFileSync(new URL(n, dir), 'utf8'))).slice(0, limit);
+const stride = Number(process.argv[3]) || 1;   // node tests/vp10-play-browser.e2e.mjs 1000 4: every 4th mission (a quick check that still covers every world)
+const missions = files.flatMap(n => JSON.parse(readFileSync(new URL(n, dir), 'utf8'))).filter((_, i) => i % stride === 0).slice(0, limit);
 
 const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123'});
 await new Promise(r => app.server.listen(0, '127.0.0.1', r));
@@ -65,7 +66,7 @@ async function answerStep(page, mission, step) {
   } else if (type === 'reflect') {
     await page.getByRole('button', {name: 'Skip for now'}).click();
   } else throw new Error('no player for ' + type);
-  await page.getByRole('button', {name: 'Check'}).click();
+  await page.getByRole('button', {name: 'Check', exact: true}).click();
 }
 
 try {
@@ -74,14 +75,18 @@ try {
   const page = await context.newPage();
   await page.goto(base + '/', {waitUntil: 'networkidle'});
   await page.evaluate(() => localStorage.setItem('usamkids-lang', 'en'));
+  let played = 0;
   for (const mission of missions) {
+    // the server allows 60 answers a minute for one child; a new child every 8 missions keeps the test under it
+    if (played > 0 && played % 8 === 0) { const next = await makeKid('Play Kid ' + played); await context.clearCookies(); await context.addCookies([{name: 'kids_session', value: next.split('=')[1], url: base, httpOnly: true, sameSite: 'Lax'}]); }
+    played += 1;
     await page.goto(base + '/app/missions/v2/' + mission.id, {waitUntil: 'networkidle'});
     await page.waitForSelector('.mv2', {timeout: 15000});
     for (const [i, step] of mission.steps.entries()) {
       const stemBefore = await page.locator('.mv2-stem').innerText();
       try { await answerStep(page, mission, step); } catch (e) { ok(mission.id + ' step ' + step.n + ' answerable in the browser', false, String(e.message).split('\n')[0]); break; }
       if (i < mission.steps.length - 1) {
-        try { await page.waitForFunction(before => document.querySelector('.mv2-stem')?.innerText !== before || document.querySelector('.mv2-done'), stemBefore, {timeout: 10000}); } catch { ok(mission.id + ' step ' + step.n + ' advances after the right answer', false, stemBefore); break; }
+        try { await page.waitForFunction(before => document.querySelector('.mv2-stem')?.innerText !== before || document.querySelector('.mv2-done'), stemBefore, {timeout: 10000}); } catch { ok(mission.id + ' step ' + step.n + ' advances after the right answer', false, {stem: stemBefore, shown: (await page.locator('.mv2-feedback, .mv2-error').allInnerTexts()).join(' | ').slice(0, 200)}); break; }
       }
     }
     const done = await page.waitForSelector('.mv2-done', {timeout: 10000}).then(() => true).catch(() => false);

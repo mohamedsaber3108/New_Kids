@@ -1,0 +1,769 @@
+{
+ "domain": "math",
+ "level": 1,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L01.s1",
+   "name": {
+    "ar": "يعد ويقفز",
+    "en": "Count and skip-count"
+   },
+   "card": {
+    "skill_id": "math.L01.s1",
+    "key_idea_en": "Counting tells how many; skip-counting by 2s, 5s or 10s adds the same jump each time and is a fast way to count equal groups.",
+    "key_idea_ar": "العد بيقولنا العدد كام. والعد القفزي بـ 2 أو 5 أو 10 بيزود نفس القفزة كل مرة، وده أسرع لعد المجموعات المتساوية.",
+    "why_it_matters_en": "Fast, accurate counting is the base for adding, multiplying and handling money.",
+    "why_it_matters_ar": "العد الصح السريع هو أساس الجمع والضرب وحساب الفلوس.",
+    "vocabulary": [
+     {
+      "en": "count",
+      "ar": "يعد"
+     },
+     {
+      "en": "skip-count",
+      "ar": "عد قفزي"
+     },
+     {
+      "en": "jump",
+      "ar": "قفزة"
+     },
+     {
+      "en": "how many",
+      "ar": "كام"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Count these 7 dots one by one. How many?",
+     "question_ar": "عد النقط دي واحدة واحدة. كام نقطة؟",
+     "expected": "7"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L01.s1.1",
+      "belief_en": "When skip-counting by 5s, you still say every number: 5, 6, 7...",
+      "belief_ar": "لما بعد بالخمسات لازم أقول كل الأرقام: 5، 6، 7...",
+      "fix_en": "Show 5-bead groups on a bead string; you only say the number at the end of each group: 5, 10, 15."
+     },
+     {
+      "id": "mc.math.L01.s1.2",
+      "belief_en": "Counting the same object twice does not matter.",
+      "belief_ar": "مش مهم لو عديت نفس الحاجة مرتين.",
+      "fix_en": "Move or tick each object as you count it so each one is counted exactly once."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mariam puts tomatoes in bags of 5. There are 6 bags. How many tomatoes?",
+     "steps_en": [
+      "Skip-count by 5 once for each bag.",
+      "5, 10, 15, 20, 25, 30.",
+      "6 bags gave 6 jumps, so the last number is the total."
+     ],
+     "answer_en": "30 tomatoes.",
+     "summary_ar": "مريم حطت 5 طماطم في كل كيس، و6 أكياس: 5، 10، 15، 20، 25، 30 = 30 طماطماية."
+    },
+    "concrete_representation": "Bead string with groups of 5 in two colours, then a hundred chart where the child colours each jump, then the written sequence 5, 10, 15.",
+    "transfer_contexts": [
+     "Counting 10-pound notes in a family money envelope (10, 20, 30...).",
+     "Counting pairs of shoes at the mosque or church door by 2s."
+    ],
+    "mastery_evidence": [
+     "Skip-counts by 2, 5 and 10 from 0 up to 100 without error.",
+     "Uses skip-counting to find the total of equal groups shown in a picture.",
+     "Explains that the number of jumps equals the number of groups."
+    ],
+    "accuracy_notes": [
+     "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+     "The last number said is the total (cardinality)."
+    ],
+    "source_refs": [
+     "CCSS 2.NBT.A.2",
+     "CCSS K.CC.B.4",
+     "England NC Year 2 Number and place value",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L01.s2",
+   "name": {
+    "ar": "القيمة المكانية",
+    "en": "Place value tens/ones"
+   },
+   "card": {
+    "skill_id": "math.L01.s2",
+    "key_idea_en": "In a 2-digit number the left digit counts tens and the right digit counts ones: 47 means 4 tens and 7 ones, which is 40 + 7.",
+    "key_idea_ar": "في العدد اللي من رقمين، الرقم الشمال عشرات واليمين آحاد: 47 يعني 4 عشرات و7 آحاد، يعني 40 + 7.",
+    "why_it_matters_en": "Place value explains why 47 and 74 are different and makes adding and subtracting work.",
+    "why_it_matters_ar": "القيمة المكانية بتوضح ليه 47 غير 74، وبتخلي الجمع والطرح سهل.",
+    "vocabulary": [
+     {
+      "en": "tens",
+      "ar": "عشرات"
+     },
+     {
+      "en": "ones",
+      "ar": "آحاد"
+     },
+     {
+      "en": "digit",
+      "ar": "رقم"
+     },
+     {
+      "en": "value",
+      "ar": "قيمة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Make a group of 10 sticks. How many sticks are in one bundle?",
+     "question_ar": "اعمل حزمة من 10 أعواد. كام عود في الحزمة؟",
+     "expected": "10"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L01.s2.1",
+      "belief_en": "The 4 in 47 is worth 4.",
+      "belief_ar": "الـ 4 في 47 قيمتها 4 بس.",
+      "fix_en": "Build 47 with 4 bundles of ten and 7 single sticks; the 4 is 4 bundles, so it is worth 40."
+     },
+     {
+      "id": "mc.math.L01.s2.2",
+      "belief_en": "Forty-seven is written 407 because you hear 'forty' then 'seven'.",
+      "belief_ar": "سبعة وأربعين بتتكتب 407.",
+      "fix_en": "Use place-value cards: the 7 card slides over the zero of the 40 card, giving 47."
+     },
+     {
+      "id": "mc.math.L01.s2.3",
+      "belief_en": "Because Arabic says the ones first (sab'a w arba'in), 47 is written 74.",
+      "belief_ar": "عشان بنقول سبعة الأول، نكتب 74.",
+      "fix_en": "Point out that Arabic speech says ones first but we still write tens on the left; check with bundles."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar has 3 bundles of 10 pencils and 6 loose pencils. Write the number.",
+     "steps_en": [
+      "3 bundles of ten = 30.",
+      "6 loose = 6 ones.",
+      "30 + 6 = 36; tens digit 3, ones digit 6."
+     ],
+     "answer_en": "36 pencils.",
+     "summary_ar": "عمر معاه 3 حزم في كل واحدة 10 و6 لوحدهم: 30 + 6 = 36 قلم."
+    },
+    "concrete_representation": "Bundles of 10 straws and loose straws, then a tens/ones chart, then the written numeral and expanded form 30 + 6.",
+    "transfer_contexts": [
+     "Reading the price 35 on a shop label as 3 tens and 5 ones.",
+     "Building a class number in bundles of 10 juice straws."
+    ],
+    "mastery_evidence": [
+     "Writes a 2-digit number from bundles and from expanded form, both directions.",
+     "States the value of each digit (e.g. 4 in 47 is 40).",
+     "Does not reverse digits when hearing Arabic number words."
+    ],
+    "accuracy_notes": [
+     "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+     "Use Western digits 0-9 only."
+    ],
+    "source_refs": [
+     "CCSS 1.NBT.B.2",
+     "CCSS 2.NBT.A.1",
+     "England NC Year 2 Number and place value",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L01.s3",
+   "name": {
+    "ar": "يقارن الأعداد",
+    "en": "Compare numbers"
+   },
+   "card": {
+    "skill_id": "math.L01.s3",
+    "key_idea_en": "To compare two numbers, compare the tens first; only if the tens are equal compare the ones. Use > (greater), < (less) and = (equal).",
+    "key_idea_ar": "عشان تقارن عددين، قارن العشرات الأول. لو العشرات زي بعض، قارن الآحاد. استخدم > و < و =.",
+    "why_it_matters_en": "Comparing helps decide which price is cheaper and who has more.",
+    "why_it_matters_ar": "المقارنة بتساعدنا نعرف أنهي سعر أرخص ومين معاه أكتر.",
+    "vocabulary": [
+     {
+      "en": "greater than",
+      "ar": "أكبر من"
+     },
+     {
+      "en": "less than",
+      "ar": "أصغر من"
+     },
+     {
+      "en": "equal",
+      "ar": "يساوي"
+     },
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is more: 3 tens or 8 tens?",
+     "question_ar": "أنهي أكتر: 3 عشرات ولا 8 عشرات؟",
+     "expected": "8 tens"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L01.s3.1",
+      "belief_en": "39 is bigger than 41 because 9 is bigger than 1.",
+      "belief_ar": "39 أكبر من 41 عشان 9 أكبر من 1.",
+      "fix_en": "Build both with bundles: 41 has 4 bundles of ten, 39 has only 3, so compare tens first."
+     },
+     {
+      "id": "mc.math.L01.s3.2",
+      "belief_en": "The sign > points to the bigger number.",
+      "belief_ar": "علامة > بتشاور على الأكبر.",
+      "fix_en": "The open (wide) side faces the bigger number: 41 > 39 reads '41 is greater than 39'."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hassan has 38 pounds; Laila has 83 pounds. Who has more?",
+     "steps_en": [
+      "Tens: 38 has 3 tens, 83 has 8 tens.",
+      "8 tens > 3 tens.",
+      "So 83 > 38."
+     ],
+     "answer_en": "Laila has more: 83 > 38.",
+     "summary_ar": "حسن معاه 38 جنيه وليلى 83. نقارن العشرات: 8 أكبر من 3، يبقى ليلى معاها أكتر."
+    },
+    "concrete_representation": "Two towers of ten-rods side by side, then a number line 0-100 (further right = greater), then the symbols > < =.",
+    "transfer_contexts": [
+     "Choosing the cheaper of two biscuit packs priced 15 and 12 pounds.",
+     "Comparing goals scored by two school teams."
+    ],
+    "mastery_evidence": [
+     "Correctly places > < = between pairs of 2-digit numbers, including same-tens pairs.",
+     "Explains the comparison using tens and ones.",
+     "Orders 3 or more numbers from smallest to largest."
+    ],
+    "accuracy_notes": [
+     "The wide side of > or < faces the greater number.",
+     "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'."
+    ],
+    "source_refs": [
+     "CCSS 1.NBT.B.3",
+     "CCSS 2.NBT.A.4",
+     "England NC Year 1 Number and place value",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L01.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L01.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L01.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L01.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L01.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L01.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+    "Use Western digits 0-9 only."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L01.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+    "Use Western digits 0-9 only."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L01.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+    "Use Western digits 0-9 only."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L01.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+    "Use Western digits 0-9 only."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L01.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The wide side of > or < faces the greater number.",
+    "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L01.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The wide side of > or < faces the greater number.",
+    "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L01.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The wide side of > or < faces the greater number.",
+    "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L01.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The wide side of > or < faces the greater number.",
+    "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L01.s1",
+    "math.L01.s2",
+    "math.L01.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality).",
+    "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+    "Use Western digits 0-9 only.",
+    "The wide side of > or < faces the greater number.",
+    "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L01.s1",
+    "math.L01.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality).",
+    "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+    "Use Western digits 0-9 only."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L01.s3",
+    "math.L01.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "The wide side of > or < faces the greater number.",
+    "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'.",
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L01.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L01.s1",
+    "math.L01.s2",
+    "math.L01.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Counting by 10s from a non-multiple (e.g. 3, 13, 23) is valid; ones digit stays the same.",
+    "The last number said is the total (cardinality).",
+    "Arabic number words for 21-99 say ones before tens (e.g. 'wahid w 'ishrin' = 21); the written numeral still puts tens on the left.",
+    "Use Western digits 0-9 only.",
+    "The wide side of > or < faces the greater number.",
+    "Read left to right: 41 > 39 is 'forty-one is greater than thirty-nine'."
+   ]
+  }
+ ]
+}

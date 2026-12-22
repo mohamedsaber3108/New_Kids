@@ -1,0 +1,1705 @@
+{
+ "domain": "code",
+ "level": 1,
+ "skills": {
+  "code.L01.s1": {
+   "intro": {
+    "ar": "يلا نتعلم! الكمبيوتر بيعمل الخطوات واحدة ورا التانية.",
+    "en": "Let's learn! The computer does steps one after another."
+   },
+   "worked": {
+    "ar": "مريم بتبعت الروبوت للعربية. قدام، قدام، وبعدين يشيل الشنطة.",
+    "en": "Mariam sends the robot to the cart. Forward, forward, pick up."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "البرنامج قائمة من الخطوات.",
+      "en": "A program is a list of steps."
+     },
+     "why": {
+      "ar": "الكمبيوتر ينفذ الخطوات الموجودة في القائمة.",
+      "en": "The computer does the steps in the list."
+     },
+     "wrong_why": {
+      "ar": "لأنه صورة تظهر على الشاشة.",
+      "en": "Because it is just a picture on the screen."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الكمبيوتر ينفذ الخطوات واحدة بعد الأخرى.",
+      "en": "The computer does steps one after another."
+     },
+     "why": {
+      "ar": "هو يتبع الترتيب من أول خطوة إلى آخر خطوة.",
+      "en": "It follows the order from the first step to the last."
+     },
+     "wrong_why": {
+      "ar": "لأنه يختار الخطوة التي يحبها أولا.",
+      "en": "Because it picks the step it likes first."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "كل قطعة تبدأ بعد انتهاء القطعة التي قبلها.",
+      "en": "Each block starts after the block before it ends."
+     },
+     "why": {
+      "ar": "القطعة تنتهي أولا ثم تبدأ التي بعدها.",
+      "en": "A block finishes first, then the next one starts."
+     },
+     "wrong_why": {
+      "ar": "لأن القطع تنتظر ضغطة من صديق.",
+      "en": "Because blocks wait for a friend to click."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "كل أمر هو خطوة واحدة للكمبيوتر.",
+      "en": "Each instruction is one step for the computer."
+     },
+     "why": {
+      "ar": "الأمر يقول للكمبيوتر شيئا واحدا يعمله.",
+      "en": "An instruction tells the computer one thing to do."
+     },
+     "wrong_why": {
+      "ar": "لأن الأمر الواحد هو البرنامج كله.",
+      "en": "Because one instruction is the whole program."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الترتيب يعني أي خطوة تأتي أولا وأيها بعدها.",
+      "en": "Sequence means which step comes first and which after."
+     },
+     "why": {
+      "ar": "ترتيب الخطوات يقول للكمبيوتر ماذا يفعل أولا.",
+      "en": "Putting steps in order tells the computer what to do first."
+     },
+     "wrong_why": {
+      "ar": "لأن الكمبيوتر يرتب الخطوات وحده.",
+      "en": "Because the computer sorts the steps by itself."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الروبوت يشيل الشنطة بعد أن يتحرك 2 مربع.",
+      "en": "The robot picks up the bag after moving 2 squares."
+     },
+     "why": {
+      "ar": "قطعة الشيل تأتي بعد قطعتي قدام.",
+      "en": "The pick up block comes after both forward blocks."
+     },
+     "wrong_why": {
+      "ar": "لأن الروبوت يشيل أي شنطة يراها أولا.",
+      "en": "Because the robot grabs any bag it sees first."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الكمبيوتر يفهم ما أقصده حتى لو نسيت خطوة.",
+      "en": "The computer knows what I mean if I skip a step."
+     },
+     "why": {
+      "ar": "هو ينفذ المكتوب فقط، وخطوة ناقصة تعطل المهمة.",
+      "en": "It does only the written steps; a missing step breaks the task."
+     },
+     "wrong_why": {
+      "ar": "لأنه يخمن الخطوة الناقصة من الصورة.",
+      "en": "Because it guesses the missing step from the picture."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "كل الخطوات تحدث في نفس الوقت.",
+      "en": "All the steps happen at the same time."
+     },
+     "why": {
+      "ar": "الخطوات تعمل واحدة بعد الأخرى بالترتيب.",
+      "en": "Steps run one after another, in order."
+     },
+     "wrong_why": {
+      "ar": "لأن الكمبيوتر سريع جدا فيجمعها معا.",
+      "en": "Because the computer is so fast it joins them."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الروبوت يشيل الشنطة قبل أن يتحرك.",
+      "en": "The robot picks up the bag before it moves."
+     },
+     "why": {
+      "ar": "قطعة الشيل هي رقم 3 وتأتي بعد التحرك.",
+      "en": "Pick up is the 3rd block and comes after moving."
+     },
+     "wrong_why": {
+      "ar": "لأن أهم قطعة تعمل أولا.",
+      "en": "Because the most important block runs first."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "عربية الفول تحتاج 2 قطع فقط.",
+      "en": "The ful cart job needs only 2 blocks."
+     },
+     "why": {
+      "ar": "تحتاج 3 قطع: قدام، قدام، شيل.",
+      "en": "It needs 3 blocks: forward, forward, pick up."
+     },
+     "wrong_why": {
+      "ar": "لأن الشيل ليس خطوة.",
+      "en": "Because picking up is not a step."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "القطعة التالية تبدأ قبل انتهاء التي قبلها.",
+      "en": "The next block starts before the one before it ends."
+     },
+     "why": {
+      "ar": "كل قطعة تنتهي قبل أن تبدأ التي بعدها.",
+      "en": "Each block finishes before the next one starts."
+     },
+     "wrong_why": {
+      "ar": "لأن الكمبيوتر يريد توفير الوقت.",
+      "en": "Because the computer wants to save time."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الكمبيوتر يصلح الخطوات غير الواضحة وحده.",
+      "en": "The computer fixes unclear steps by itself."
+     },
+     "why": {
+      "ar": "هو يعمل الخطوات التي نعطيها له بالظبط.",
+      "en": "It does exactly the steps we give it."
+     },
+     "wrong_why": {
+      "ar": "لأنه يعرف ما نريد دائما.",
+      "en": "Because it always knows what we want."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "يوسف كتب خطوات للروبوت. كيف ينفذها؟",
+      "en": "Youssef wrote steps for a robot. How does it run them?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كل الخطوات في اللحظة نفسها",
+        "en": "All steps at the same moment"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "خطوة بعد خطوة بالترتيب",
+        "en": "One step after another, in order"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "بأي ترتيب يحبه الروبوت",
+        "en": "In any order the robot likes"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الكمبيوتر ينفذ الخطوات واحدة بعد الأخرى بالترتيب.",
+      "en": "The computer runs steps one after another, in order."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "نور نسيت خطوة في برنامج الروبوت. ماذا يحدث؟",
+      "en": "Nour forgot a step in the robot program. What happens?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الروبوت يخمن الخطوة الناقصة",
+        "en": "The robot guesses the missing step"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الكمبيوتر يضيف الخطوة وحده",
+        "en": "The computer adds the step alone"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "قد تتعطل المهمة عند تلك الخطوة",
+        "en": "The task may break at that step"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الكمبيوتر يعمل المكتوب فقط، وخطوة ناقصة تعطل المهمة.",
+      "en": "It does only what is written, so a missing step breaks it."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "العربية على بعد 2 مربع. أي برنامج يشيل الشنطة؟",
+      "en": "The cart is 2 squares ahead. Which program picks up the bag?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "قدام، قدام، شيل",
+        "en": "Forward, forward, pick up"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "شيل، قدام، قدام",
+        "en": "Pick up, forward, forward"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "قدام، شيل، قدام",
+        "en": "Forward, pick up, forward"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "القطعتان قدام توصلان للعربية ثم يأتي الشيل.",
+      "en": "Two forward blocks reach the cart, then pick up runs."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "نعد الشاي مع ماما. ما الخطوة الأولى؟",
+      "en": "Making tea with Mama. Which step comes first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "صب الماء في الكوب",
+        "en": "Pour the water into the cup"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "غلي الماء في الإبريق",
+        "en": "Boil the water in the kettle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "شرب الشاي الساخن من الكوب",
+        "en": "Drink the hot tea from the cup"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نغلي الماء أولا، ثم نضع الكيس، ثم نصب.",
+      "en": "Boil the water first, then the tea bag, then pour."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "مريم تقول إن القطع تعمل معا. كيف نتأكد؟",
+      "en": "Mariam says all blocks run together. How can we check?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نشغل بوضع الخطوات ونراقب كل قطعة",
+        "en": "Run in step mode and watch each block"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نعد القطع ونخمن الجواب فقط",
+        "en": "Count the blocks and guess the answer"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نشغله مرة واحدة وننظر بعيدا",
+        "en": "Run it once and look far away"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "وضع الخطوات يضيء كل قطعة أثناء تشغيلها.",
+      "en": "Step mode lights up each block as it runs."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "للروبوت 3 قطع. ماذا يعمل بعد القطعة 2؟",
+      "en": "The robot has 3 blocks. What runs after block 2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "القطعتان 1 و3 معا في وقت واحد",
+        "en": "Blocks 1 and 3 together at once"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "قطعة يختارها الروبوت كما يحب",
+        "en": "A block the robot picks as it likes"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "القطعة 3 بعد انتهاء القطعة 2",
+        "en": "Block 3, after block 2 is done"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "القطعة 3 تعمل فقط بعد انتهاء القطعة 2.",
+      "en": "Block 3 runs only after block 2 is done."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات ساندوتش الجبنة.",
+      "en": "Order the steps for a cheese sandwich."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "خذ 2 شريحة من الخبز",
+        "en": "Take 2 bread slices"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "ضع الجبنة على شريحة",
+        "en": "Put cheese on one slice"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "أغلق الساندوتش",
+        "en": "Close the sandwich"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "كل الساندوتش",
+        "en": "Eat the sandwich"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات الشاي مع ماما.",
+      "en": "Order the steps for making tea."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "اغل الماء",
+        "en": "Boil the water"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "ضع كيس الشاي في الكوب",
+        "en": "Put the tea bag in the cup"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "اسكب الماء",
+        "en": "Pour the water"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى القطعة الأولى. ماذا تفعل؟",
+     "en": "Look at the first block. What does it do?"
+    },
+    {
+     "ar": "اقرأ القطع من فوق إلى تحت.",
+     "en": "Read the blocks from top to bottom."
+    },
+    {
+     "ar": "قل ماذا يفعل الكمبيوتر بعد كل قطعة.",
+     "en": "Say what the computer does after each block."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا يفعل الكمبيوتر بعد كل خطوة؟",
+     "en": "What does the computer do after each step?"
+    },
+    {
+     "ar": "أي عمل ستقسمه إلى خطوات اليوم؟",
+     "en": "Which task will you split into steps today?"
+    }
+   ]
+  },
+  "code.L01.s2": {
+   "intro": {
+    "ar": "ترتيب تاني، نتيجة تانية. يلا نشوف!",
+    "en": "Different order, different result. Let's see!"
+   },
+   "worked": {
+    "ar": "عمر بيبص لفوق. يلف يمين وبعدين يمشي قدام فيوصل المحل.",
+    "en": "Omar faces up. Turn right, then forward: he reaches the shop."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نفس الخطوات بترتيب آخر قد تعطي نتيجة أخرى.",
+      "en": "The same steps in another order can give another result."
+     },
+     "why": {
+      "ar": "الترتيب يغير ما يحدث في كل خطوة.",
+      "en": "Order changes what happens at each step."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطوات نفسها تتغير عندما نحركها.",
+      "en": "Because the steps themselves change when moved."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الترتيب يقول أي خطوة أولى وأيها تالية وأيها أخيرة.",
+      "en": "Order tells which step is first, next and last."
+     },
+     "why": {
+      "ar": "لكل خطوة مكان من الأول إلى الأخير.",
+      "en": "Each step has a place from first to last."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطوة الأخيرة تعمل أولا.",
+      "en": "Because the last step runs first."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "أخطاء كثيرة في الكود سببها خطوات صحيحة بترتيب خاطئ.",
+      "en": "Many bugs come from right steps in the wrong order."
+     },
+     "why": {
+      "ar": "القطع صحيحة لكن أماكنها غير مناسبة.",
+      "en": "The blocks are right, but their places are not."
+     },
+     "wrong_why": {
+      "ar": "لأن الكمبيوتر يخطئ في قراءة القطع.",
+      "en": "Because the computer misreads the blocks."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "عمر يلف يمين ثم يمشي قدام فيصل إلى المحل.",
+      "en": "Omar turns right, then moves forward and reaches the shop."
+     },
+     "why": {
+      "ar": "يواجه اليمين أولا ثم يمشي 1 مربع يمين.",
+      "en": "He faces right first, then moves 1 square right."
+     },
+     "wrong_why": {
+      "ar": "لأن المحل يقترب وحده.",
+      "en": "Because the shop moves closer by itself."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "اللف يغير اتجاه الروبوت فقط.",
+      "en": "Turning only changes the way the robot faces."
+     },
+     "why": {
+      "ar": "الروبوت يبقى في المربع نفسه عند اللف.",
+      "en": "The robot stays on the same square when it turns."
+     },
+     "wrong_why": {
+      "ar": "لأن اللف يحرك الروبوت 1 مربع.",
+      "en": "Because turning moves the robot 1 square."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "قدام ثم لف يمين ينتهي بعد 1 مربع فوق، وليس عند المحل.",
+      "en": "Forward then turn right ends 1 square up, not at the shop."
+     },
+     "why": {
+      "ar": "الروبوت تحرك لفوق أولا ثم لف فقط.",
+      "en": "The robot moved up first and then only turned."
+     },
+     "wrong_why": {
+      "ar": "لأن اللف يأخذه إلى المحل.",
+      "en": "Because turning takes it to the shop."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "لو كل القطع الصحيحة موجودة فالترتيب غير مهم.",
+      "en": "If all the right blocks are there, order does not matter."
+     },
+     "why": {
+      "ar": "نفس القطع بترتيب آخر قد تنتهي في مكان آخر.",
+      "en": "The same blocks in another order can end somewhere else."
+     },
+     "wrong_why": {
+      "ar": "لأن القطع نفسها تعطي النتيجة نفسها دائما.",
+      "en": "Because the same blocks always give the same result."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "اللف ينقل الروبوت إلى مربع جديد.",
+      "en": "Turning moves the robot to a new square."
+     },
+     "why": {
+      "ar": "اللف يغير الاتجاه فقط، والمربع يبقى كما هو.",
+      "en": "Turning changes only the way it faces, not the square."
+     },
+     "wrong_why": {
+      "ar": "لأن كل قطعة تحرك الروبوت.",
+      "en": "Because every block moves the robot."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "البرنامج B يصل إلى المحل مثل البرنامج A.",
+      "en": "Program B reaches the shop like Program A."
+     },
+     "why": {
+      "ar": "B يمشي لفوق أولا ثم يلف، فلا يصل.",
+      "en": "B moves up first, then turns, so it misses the shop."
+     },
+     "wrong_why": {
+      "ar": "لأن B فيه نفس 2 قطع.",
+      "en": "Because B has the same 2 blocks."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "لإصلاح الترتيب الخاطئ يجب إضافة قطع جديدة.",
+      "en": "To fix a bad order, you must add new blocks."
+     },
+     "why": {
+      "ar": "أحيانا يكفي تغيير ترتيب القطع نفسها.",
+      "en": "Sometimes moving the same blocks is enough."
+     },
+     "wrong_why": {
+      "ar": "لأن القطع القديمة لا تعمل مرة أخرى.",
+      "en": "Because old blocks cannot be used again."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "اتجاه الروبوت لا يهم عندما يمشي.",
+      "en": "The robot's facing direction does not matter when it moves."
+     },
+     "why": {
+      "ar": "الروبوت يمشي في الاتجاه الذي ينظر إليه.",
+      "en": "It moves in the direction it is facing."
+     },
+     "wrong_why": {
+      "ar": "لأنه يمشي دائما لفوق.",
+      "en": "Because it always moves up."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "كلمة الأخير تعني الخطوة التي تبدأ أولا.",
+      "en": "The word last means the step that goes first."
+     },
+     "why": {
+      "ar": "الأخير هو الخطوة الأخيرة، والأولى قبلها.",
+      "en": "Last is the final step, and first comes before it."
+     },
+     "wrong_why": {
+      "ar": "لأن الأخير هو الأهم.",
+      "en": "Because last means the most important."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "غسل اليدين: أي ترتيب أفضل؟",
+      "en": "Washing hands: which order is better?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الشطف أولا ثم الصابون",
+        "en": "Rinse first, then soap"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الصابون أولا ثم الشطف",
+        "en": "Soap first, then rinse"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أي ترتيب يعطي يدين نظيفتين",
+        "en": "Any order gives clean hands"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الصابون ثم الشطف. الترتيب يغير النتيجة.",
+      "en": "Soap then rinse works. Order changes the result."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "ملابس العيد: ماذا نلبس أولا؟",
+      "en": "Dressing for Eid: which goes on first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الجاكيت ثم القميص",
+        "en": "The jacket, then the shirt"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الاثنين في اللحظة نفسها",
+        "en": "Both at the very same time"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "القميص ثم الجاكيت",
+        "en": "The shirt, then the jacket"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "القميص قبل الجاكيت.",
+      "en": "The shirt goes on before the jacket."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "الروبوت ينظر لفوق. المحل 1 مربع يمين. أي برنامج؟",
+      "en": "The robot faces up. The shop is 1 square right. Which program?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لف يمين، ثم قدام",
+        "en": "Turn right, then forward"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "قدام، ثم لف يمين",
+        "en": "Forward, then turn right"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لف يمين، ثم لف يمين",
+        "en": "Turn right, then turn right"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "يلف يمين أولا ثم يمشي 1 مربع، فيصل إلى المحل.",
+      "en": "He turns right first, then moves 1 square to the shop."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "الروبوت لف يمين. هل انتقل إلى مربع جديد؟",
+      "en": "The robot turned right. Did it move to a new square?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، تحرك 1 مربع",
+        "en": "Yes, it moved 1 square"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا، اتجاهه فقط تغير",
+        "en": "No, only its facing changed"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، تحرك 2 مربع",
+        "en": "Yes, it moved 2 squares"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "اللف يغير الاتجاه فقط، والمربع كما هو.",
+      "en": "Turning changes direction only. The square stays the same."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "برنامجان بنفس القطع وبترتيبين مختلفين. ماذا نفعل؟",
+      "en": "Two programs use the same blocks, ordered differently. What now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نشغلهما ونقارن مكان وقوف الروبوت",
+        "en": "Run both and compare where the robot ends"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نقول إنهما ينتهيان في مكان واحد",
+        "en": "Say both end in the same place"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نختار البرنامج الأول فقط بلا تجربة",
+        "en": "Pick only the first one, no test"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "تشغيل البرنامجين معا يوضح أن الترتيب غير المكان.",
+      "en": "Running both shows that order changes the place."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "القطع صحيحة، والترتيب ليس كذلك. كيف نصلحه؟",
+      "en": "The blocks are right, the order is not. How to fix it?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نضيف قطعا جديدة كثيرة",
+        "en": "Add many brand new blocks"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نمسح كل القطع ونتوقف",
+        "en": "Delete all the blocks and stop"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نغير ترتيب القطع نفسها",
+        "en": "Change the order of the blocks"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "تغيير ترتيب القطع نفسها قد يصلح البرنامج.",
+      "en": "Reordering the same blocks can fix the program."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات غسل اليدين.",
+      "en": "Order the steps for washing hands."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ضع الصابون على يديك",
+        "en": "Put soap on your hands"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "اشطف الصابون",
+        "en": "Rinse the soap off"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "جفف يديك",
+        "en": "Dry your hands"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب برنامج عمر إلى المحل.",
+      "en": "Order Omar's program to the shop."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "لف يمين",
+        "en": "Turn right"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "تحرك قدام",
+        "en": "Move forward"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "وصل الروبوت إلى المحل",
+        "en": "The robot reaches the shop"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى الجهة التي ينظر إليها الروبوت في البداية.",
+     "en": "Look at which way the robot faces at the start."
+    },
+    {
+     "ar": "جرب كل ترتيب وراقب أين يقف الروبوت.",
+     "en": "Try each order and watch where the robot stops."
+    },
+    {
+     "ar": "بعد كل قطعة اسأل: هل تغير المربع أم الاتجاه؟",
+     "en": "After each block: did the square or direction change?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تغير عندما بدلت قطعتين؟",
+     "en": "What changed when you swapped two blocks?"
+    },
+    {
+     "ar": "أين يهم الترتيب في يومك؟",
+     "en": "Where does order matter in your day?"
+    }
+   ]
+  },
+  "code.L01.s3": {
+   "intro": {
+    "ar": "يلا نوجه الروبوت بالأسهم. سهم لكل مربع.",
+    "en": "Let's guide the robot with arrows. One arrow per square."
+   },
+   "worked": {
+    "ar": "الطبق 3 مربعات يمين و2 فوق. يبقى 5 أسهم.",
+    "en": "The plate is 3 squares right, 2 up. That is 5 arrows."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "سهم واحد يحرك الروبوت مربعا واحدا.",
+      "en": "One arrow moves the robot one square."
+     },
+     "why": {
+      "ar": "نعد سهما لكل مربع يتحرك فيه.",
+      "en": "We count one arrow for each square it moves."
+     },
+     "wrong_why": {
+      "ar": "لأن السهم يقطع الصف كله.",
+      "en": "Because the arrow crosses the whole row."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الشبكة تساعدنا في وصف الطريق بالظبط.",
+      "en": "A grid helps us give exact directions."
+     },
+     "why": {
+      "ar": "هي تعمل مثل الخريطة.",
+      "en": "It works like a map."
+     },
+     "wrong_why": {
+      "ar": "لأنها تحل المسألة عنا.",
+      "en": "Because it solves the problem for us."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "للذهاب 3 مربعات يمين نستخدم 3 أسهم يمين.",
+      "en": "To go 3 squares right, we use 3 right arrows."
+     },
+     "why": {
+      "ar": "كل سهم يعني قفزة واحدة.",
+      "en": "Each arrow is one jump."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسهم تساوي كل مربعات الشبكة.",
+      "en": "Because arrows equal all the squares in the grid."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "طبق كشري سلمى يحتاج 5 أسهم.",
+      "en": "Salma's koshary plate needs 5 arrows."
+     },
+     "why": {
+      "ar": "3 أسهم يمين و2 فوق يساوي 5 أسهم.",
+      "en": "3 right arrows and 2 up arrows make 5."
+     },
+     "wrong_why": {
+      "ar": "لأن كل سهم يعد مرتين.",
+      "en": "Because each arrow counts twice."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الأسهم تقول: فوق وتحت وشمال ويمين.",
+      "en": "Arrows say up, down, left or right."
+     },
+     "why": {
+      "ar": "السهم يشير إلى اتجاه على الشاشة.",
+      "en": "An arrow points in a direction on the screen."
+     },
+     "wrong_why": {
+      "ar": "لأن السهم يخبر الروبوت أن يلف أولا.",
+      "en": "Because an arrow tells the robot to turn first."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "طريقان مختلفان بالأسهم قد يصلان إلى الهدف نفسه.",
+      "en": "Two different arrow paths can reach the same target."
+     },
+     "why": {
+      "ar": "بدون حواجز، 3 يمين و2 فوق تنجح بأي ترتيب.",
+      "en": "With no walls, 3 right and 2 up work in either order."
+     },
+     "wrong_why": {
+      "ar": "لأن الهدف يتحرك نحو الروبوت.",
+      "en": "Because the target moves toward the robot."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "نعد المربع الذي يقف فيه الروبوت كحركة.",
+      "en": "We count the square where the robot starts as a move."
+     },
+     "why": {
+      "ar": "نعد القفزات، والبداية هي صفر.",
+      "en": "We count jumps, and the start is zero."
+     },
+     "wrong_why": {
+      "ar": "لأن الروبوت واقف عليه بالفعل.",
+      "en": "Because the robot is already standing on it."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "يوجد طريق واحد فقط صحيح.",
+      "en": "There is only one correct path."
+     },
+     "why": {
+      "ar": "طريقان مختلفان قد يصلان إلى الهدف نفسه.",
+      "en": "Two different paths can reach the same target."
+     },
+     "wrong_why": {
+      "ar": "لأن الشبكة تسمح بطريق واحد.",
+      "en": "Because a grid allows only one path."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "طبق سلمى يحتاج 6 أسهم.",
+      "en": "Salma's plate needs 6 arrows."
+     },
+     "why": {
+      "ar": "3 يمين و2 فوق يساوي 5 أسهم.",
+      "en": "3 right and 2 up make 5 arrows."
+     },
+     "wrong_why": {
+      "ar": "لأننا نضيف سهما لمربع البداية.",
+      "en": "Because we add one arrow for the start square."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "سهم فوق يحرك الروبوت إلى اليمين.",
+      "en": "An up arrow moves the robot to the right."
+     },
+     "why": {
+      "ar": "سهم فوق يحركه 1 مربع لفوق.",
+      "en": "An up arrow moves it 1 square up."
+     },
+     "wrong_why": {
+      "ar": "لأن كل الأسهم تحرك لليمين.",
+      "en": "Because every arrow moves right."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "السهم يلف الروبوت أولا ثم يحركه.",
+      "en": "An arrow turns the robot first, then moves it."
+     },
+     "why": {
+      "ar": "هنا السهم اتجاه على الشاشة: فوق أو تحت أو شمال أو يمين.",
+      "en": "Here an arrow is a screen direction: up, down, left or right."
+     },
+     "wrong_why": {
+      "ar": "لأن الروبوت ينظر دائما لفوق.",
+      "en": "Because the robot always looks up."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "↑ ↑ → → → لا يصل إلى طبق سلمى.",
+      "en": "↑ ↑ → → → does not reach Salma's plate."
+     },
+     "why": {
+      "ar": "يصل أيضا، وهو 5 أسهم أيضا.",
+      "en": "It reaches it too, also with 5 arrows."
+     },
+     "wrong_why": {
+      "ar": "لأن أسهم فوق يجب أن تأتي أخيرا.",
+      "en": "Because up arrows must always come last."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "الروبوت يريد الذهاب 2 مربع شمال. أي أسهم؟",
+      "en": "The robot must go 2 squares left. Which arrows?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "→ →",
+        "en": "→ →"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "← ←",
+        "en": "← ←"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "↑ ↑",
+        "en": "↑ ↑"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "كل سهم ← يحركه 1 مربع شمال، ونحتاج 2.",
+      "en": "Each ← moves it 1 square left, so we need 2."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "الهدف على بعد 4 مربعات يمين. كم سهما نحتاج؟",
+      "en": "The target is 4 squares right. How many arrows?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5 أسهم",
+        "en": "5 arrows"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3 أسهم",
+        "en": "3 arrows"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4 أسهم",
+        "en": "4 arrows"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "سهم لكل مربع، فنحتاج 4 أسهم يمين.",
+      "en": "One arrow per square, so 4 right arrows."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "كيف نعد حركات الروبوت؟",
+      "en": "How do we count the robot's moves?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعد القفزات والبداية صفر",
+        "en": "Count the jumps; the start is zero"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نعد مربع البداية كواحد",
+        "en": "Count the start square as one"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعد المربع الأخير فقط",
+        "en": "Count only the last square"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نضع الإصبع على البداية ونقول صفر، ثم واحد للقفزة الأولى.",
+      "en": "Finger on the start says zero, then one for the first jump."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "طبق سلمى 3 يمين و2 فوق. أي طريق يصل؟",
+      "en": "Salma's plate is 3 right, 2 up. Which path reaches it?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "→ → ↑",
+        "en": "→ → ↑"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "→ → → ↑ ↑",
+        "en": "→ → → ↑ ↑"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "↑ ↑ ↑ → →",
+        "en": "↑ ↑ ↑ → →"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "3 يمين و2 فوق يعني 5 أسهم.",
+      "en": "3 right and 2 up make 5 arrows."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "صديق يقول إن طريقا واحدا فقط يصح. ماذا نريه؟",
+      "en": "A friend says only one path works. What do we show?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "طريقين مختلفين إلى الهدف نفسه",
+        "en": "Two different paths to the same target"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "أن الصديق على حق تماما",
+        "en": "That the friend is totally right"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "طريقا واحدا بلا أي سهم",
+        "en": "One path with no arrows at all"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "طريقان مختلفان يصلان إلى الهدف نفسه.",
+      "en": "Two different paths can reach the same target."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "نصف لصديق الطريق إلى الفصل. ما الأفضل؟",
+      "en": "Telling a friend the way to class. What helps most?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أن نقول: هناك في مكان ما",
+        "en": "Saying: somewhere over there"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "أن نشير بيدنا دون كلام",
+        "en": "Pointing without any words"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أن نعطي أسهما دقيقة، سهم لكل مربع",
+        "en": "Giving exact arrows, one per square"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الأسهم الدقيقة تصف الطريق مثل الخريطة.",
+      "en": "Exact arrows describe the way like a map."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب العد على الشبكة.",
+      "en": "Order the counting on the grid."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ضع إصبعك على البداية وقل صفر",
+        "en": "Put a finger on the start and say zero"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "اقفز مرة واحدة وقل واحد",
+        "en": "Jump once and say one"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "استمر في عد القفزات حتى الهدف",
+        "en": "Keep counting jumps until the target"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب كتابة طريق طبق سلمى.",
+      "en": "Order the steps for Salma's path."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "انظر إلى البداية وطبق الكشري",
+        "en": "Look at the start and the koshary plate"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "اكتب 3 أسهم يمين",
+        "en": "Write 3 right arrows"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "اكتب 2 أسهم فوق",
+        "en": "Write 2 up arrows"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ابحث عن مكان البداية ومكان الهدف.",
+     "en": "Find the start and the target."
+    },
+    {
+     "ar": "عد القفزات ولا تعد مربع البداية.",
+     "en": "Count the jumps, not the start square."
+    },
+    {
+     "ar": "سهم واحد لكل مربع يتحرك فيه الروبوت.",
+     "en": "One arrow for each square the robot moves."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "كيف عددت الأسهم؟",
+     "en": "How did you count the arrows?"
+    },
+    {
+     "ar": "أي طريق ستجرب في المرة القادمة؟",
+     "en": "Which path will you try next time?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "لعبة الروبوت",
+   "en": "My robot game"
+  },
+  "stem": {
+   "ar": "نبني لعبة صغيرة: الروبوت يصل إلى الهدف.",
+   "en": "Let's build a small game: the robot reaches the target."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "ضع الروبوت والهدف على الشبكة",
+     "en": "Place the robot and the target on the grid"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "عد المربعات من البداية إلى الهدف",
+     "en": "Count the squares from start to target"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "رتب قطع الأسهم بالترتيب الصحيح",
+     "en": "Put the arrow blocks in the right order"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "شغل البرنامج وراقب كل قطعة",
+     "en": "Run the program and watch each block"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ابدأ بالأماكن قبل الأسهم.",
+    "en": "Start with the places before the arrows."
+   },
+   {
+    "ar": "بعد كل قطعة، انظر أين يقف الروبوت.",
+    "en": "After each block, see where the robot stands."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مشكلة في رحلة المدرسة",
+    "en": "A school trip bug"
+   },
+   "stem": {
+    "ar": "قطع الروبوت صحيحة لكنه يقف بعيدا. ماذا نفعل؟",
+    "en": "The robot's blocks are right, but it stops far away. What now?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نغير ترتيب القطع ونشغل مرة أخرى",
+      "en": "Reorder the blocks and run again"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نضيف قطعا كثيرة في أي مكان",
+      "en": "Add many blocks in any place"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نقول إن الكمبيوتر سيخمن الصحيح",
+      "en": "Say the computer will guess it"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "الترتيب يغير مكان الوصول، فنعيد ترتيب القطع.",
+    "en": "Order changes where the robot ends, so we reorder the blocks."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "لعبة في عيادة الحي",
+    "en": "A game at the clinic"
+   },
+   "stem": {
+    "ar": "صديقك يعد البداية كحركة. ماذا تقول؟",
+    "en": "A friend counts the start as a move. What do you say?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "الطريقتان تعطيان العدد نفسه",
+      "en": "Both ways give the same number"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نعد البداية كواحد دائما",
+      "en": "We always count the start as one"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نعد القفزات والبداية صفر",
+      "en": "We count jumps, and the start is zero"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "نعد القفزات، والبداية صفر.",
+    "en": "We count jumps, and the start is zero."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "ما الذي يغير النتيجة؟",
+   "en": "What changes the result?"
+  },
+  "stem": {
+   "ar": "رتب 6 أشياء: هل تغير مكان وقوف الروبوت؟",
+   "en": "Sort 6 things: does it change where the robot ends?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "يغير المكان",
+     "en": "Changes the place"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "لا يغير المكان",
+     "en": "Does not change it"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "ترتيب القطع داخل البرنامج",
+     "en": "The order of the blocks"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "لون الروبوت",
+     "en": "The color of the robot"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نسيان خطوة",
+     "en": "Forgetting a step"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "اسم البرنامج",
+     "en": "The name of the program"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "الجهة التي ينظر إليها الروبوت",
+     "en": "The way the robot faces"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "الصديق الذي يشغل البرنامج",
+     "en": "The friend who runs the program"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اسأل: هل سينتهي الروبوت في مكان آخر؟",
+    "en": "Ask: will the robot end somewhere else?"
+   },
+   {
+    "ar": "فكر في الترتيب والخطوات واتجاه النظر.",
+    "en": "Think about order, steps and facing."
+   }
+  ]
+ }
+}

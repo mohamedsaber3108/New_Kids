@@ -1,0 +1,757 @@
+{
+ "domain": "code",
+ "level": 1,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L01.s1",
+   "name": {
+    "ar": "يرتب التعليمات",
+    "en": "Sequence instructions"
+   },
+   "card": {
+    "skill_id": "code.L01.s1",
+    "key_idea_en": "A program is a list of steps that the computer does one by one, in order.",
+    "key_idea_ar": "البرنامج خطوات الكمبيوتر بيعملها واحدة ورا التانية.",
+    "why_it_matters_en": "The computer only does the exact steps you give it, so clear steps make things work.",
+    "why_it_matters_ar": "الكمبيوتر بيعمل الخطوات اللي بتديهاله بالظبط، عشان كده لازم تكون واضحة.",
+    "vocabulary": [
+     {
+      "en": "step",
+      "ar": "خطوة"
+     },
+     {
+      "en": "instruction",
+      "ar": "أمر"
+     },
+     {
+      "en": "sequence",
+      "ar": "ترتيب"
+     },
+     {
+      "en": "algorithm",
+      "ar": "خطوات"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What do you put on first, socks or shoes?",
+     "question_ar": "بتلبس إيه الأول: الشراب ولا الجزمة؟",
+     "expected": "Socks first, then shoes."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L01.s1.1",
+      "belief_en": "The computer knows what I mean, even if I skip a step.",
+      "belief_ar": "الكمبيوتر فاهم أنا عايز إيه حتى لو نسيت خطوة.",
+      "fix_en": "Play 'robot': a partner follows only the spoken steps. When a step is skipped the task visibly fails. Then run the program and watch it fail the same way."
+     },
+     {
+      "id": "mc.code.L01.s1.2",
+      "belief_en": "All the steps happen at the same time.",
+      "belief_ar": "كل الخطوات بتحصل في نفس الوقت.",
+      "fix_en": "Run the program in step mode so each block lights up as it runs; count the steps aloud together."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mariam wants the robot to reach the ful cart 2 squares ahead and pick up a bag.",
+     "steps_en": [
+      "Blocks, top to bottom: [move forward] [move forward] [pick up].",
+      "Start: robot on square 0.",
+      "After block 1: square 1. After block 2: square 2, where the cart is.",
+      "Block 3 runs only after block 2 is done, so the robot picks up the bag at the cart."
+     ],
+     "answer_en": "move forward, move forward, pick up: 3 blocks in this order.",
+     "summary_ar": "الروبوت بيعمل قطعة ورا قطعة: قدام، قدام، وبعدين يشيل الشنطة."
+    },
+    "concrete_representation": "Picture cards of the steps for making a cheese sandwich stacked top to bottom; the child taps each card as the 'computer' does it.",
+    "transfer_contexts": [
+     "Steps for making tea with a parent: boil water, put the tea bag in the cup, pour the water.",
+     "Getting ready for school: wear the uniform, pack the bag, put on shoes."
+    ],
+    "mastery_evidence": [
+     "Puts 4 shuffled step cards in an order that makes the task work.",
+     "Builds a 3 to 5 block sequence that reaches a target.",
+     "Says in own words what the computer does after each block."
+    ],
+    "accuracy_notes": [
+     "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+     "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-08",
+     "CSTA 1A-AP-10",
+     "Brennan & Resnick 2012: concept 'sequence'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L01.s2",
+   "name": {
+    "ar": "يعرف أن الترتيب مهم",
+    "en": "Know order matters"
+   },
+   "card": {
+    "skill_id": "code.L01.s2",
+    "key_idea_en": "The same steps in a different order can give a different result, so order matters.",
+    "key_idea_ar": "نفس الخطوات بترتيب تاني ممكن تدي نتيجة تانية.",
+    "why_it_matters_en": "Many bugs come from right steps in the wrong order.",
+    "why_it_matters_ar": "غلطات كتير في الكود بتيجي من خطوات صح بس مترتبة غلط.",
+    "vocabulary": [
+     {
+      "en": "order",
+      "ar": "ترتيب"
+     },
+     {
+      "en": "first",
+      "ar": "الأول"
+     },
+     {
+      "en": "next",
+      "ar": "بعدين"
+     },
+     {
+      "en": "last",
+      "ar": "الآخر"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can you eat the sandwich before you make it?",
+     "question_ar": "ينفع تاكل الساندوتش قبل ما تعمله؟",
+     "expected": "No, you make it first."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L01.s2.1",
+      "belief_en": "If all the right blocks are there, the order does not matter.",
+      "belief_ar": "لو كل القطع الصح موجودة، الترتيب مش مهم.",
+      "fix_en": "Run two programs with the same blocks in different orders side by side and compare where the robot ends."
+     },
+     {
+      "id": "mc.code.L01.s2.2",
+      "belief_en": "Turning moves the robot to a new square.",
+      "belief_ar": "اللف بيحرك الروبوت لمربع جديد.",
+      "fix_en": "Act it out: turn on the spot without stepping, then step. Show that 'turn' only changes the way the robot faces."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar's robot faces up. The juice shop is 1 square to the right.",
+     "steps_en": [
+      "Program A: [turn right] [move forward]. The robot turns to face right, then moves 1 square right. It reaches the shop.",
+      "Program B: [move forward] [turn right]. The robot moves 1 square up first, then turns. It is 1 square above the starting row, not at the shop.",
+      "Same 2 blocks, different order, different place."
+     ],
+     "answer_en": "Program A reaches the shop; Program B does not.",
+     "summary_ar": "نفس القطعتين، بس الترتيب غيّر المكان اللي الروبوت وصله."
+    },
+    "concrete_representation": "Two strips of the same 2 arrow cards laid in opposite order, each with a toy on a floor grid to test it.",
+    "transfer_contexts": [
+     "Washing hands: soap then rinse, not rinse then soap.",
+     "Getting dressed for Eid: shirt before jacket."
+    ],
+    "mastery_evidence": [
+     "Predicts that swapping two blocks changes where the robot ends.",
+     "Fixes a program by reordering blocks only.",
+     "Explains why one order works and the other does not."
+    ],
+    "accuracy_notes": [
+     "'turn' changes direction only; it does not change the square.",
+     "Keep the robot's facing direction visible (an arrow on the robot) in every task."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-10",
+     "Brennan & Resnick 2012: concept 'sequence'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L01.s3",
+   "name": {
+    "ar": "يوجّه على شبكة",
+    "en": "Give directions on a grid"
+   },
+   "card": {
+    "skill_id": "code.L01.s3",
+    "key_idea_en": "I can guide a robot on a grid with arrows, counting one arrow for each square it moves.",
+    "key_idea_ar": "أقدر أوجّه الروبوت على الشبكة بالأسهم: سهم لكل مربع.",
+    "why_it_matters_en": "Grids help us give exact directions, like a map.",
+    "why_it_matters_ar": "الشبكة بتساعدنا نوصف الطريق بالظبط زي الخريطة.",
+    "vocabulary": [
+     {
+      "en": "grid",
+      "ar": "شبكة"
+     },
+     {
+      "en": "square",
+      "ar": "مربع"
+     },
+     {
+      "en": "arrow",
+      "ar": "سهم"
+     },
+     {
+      "en": "up, down, left, right",
+      "ar": "فوق، تحت، شمال، يمين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Point to the square right next to the star.",
+     "question_ar": "شاور على المربع اللي جنب النجمة على طول.",
+     "expected": "The child points to an adjacent square."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L01.s3.1",
+      "belief_en": "I count the square where the robot starts as one move.",
+      "belief_ar": "بعد المربع اللي الروبوت واقف فيه كخطوة.",
+      "fix_en": "Put a finger on the start and say 'zero', then 'one' for the first jump. Count jumps, not squares."
+     },
+     {
+      "id": "mc.code.L01.s3.2",
+      "belief_en": "There is only one correct path.",
+      "belief_ar": "فيه طريق واحد بس صح.",
+      "fix_en": "Show two different arrow paths that both reach the same target, and let the child find a third."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "On a 4 by 4 grid, the robot is in the bottom-left square. Salma's koshary plate is 3 squares right and 2 squares up.",
+     "steps_en": [
+      "Count right: 1, 2, 3 jumps, so 3 right arrows.",
+      "Count up: 1, 2 jumps, so 2 up arrows.",
+      "Program: → → → ↑ ↑ (5 arrows).",
+      "Another correct path: ↑ ↑ → → → (also 5 arrows)."
+     ],
+     "answer_en": "5 arrows: 3 right and 2 up, in any order if there are no walls.",
+     "summary_ar": "3 أسهم يمين و2 فوق، يعني 5 أسهم ونوصل للطبق."
+    },
+    "concrete_representation": "A tape grid on the floor; the child hops square by square while saying each arrow.",
+    "transfer_contexts": [
+     "Telling a friend how to reach the classroom from the school gate.",
+     "Moving a piece on a board game at home."
+    ],
+    "mastery_evidence": [
+     "Writes an arrow path that reaches a target on the first or second try.",
+     "Counts moves correctly without counting the start square.",
+     "Finds two different paths to the same target."
+    ],
+    "accuracy_notes": [
+     "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+     "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-08",
+     "CSTA 1A-AP-10"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L01.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L01.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L01.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L01.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L01.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L01.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'turn' changes direction only; it does not change the square.",
+    "Keep the robot's facing direction visible (an arrow on the robot) in every task."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L01.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'turn' changes direction only; it does not change the square.",
+    "Keep the robot's facing direction visible (an arrow on the robot) in every task."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L01.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'turn' changes direction only; it does not change the square.",
+    "Keep the robot's facing direction visible (an arrow on the robot) in every task."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L01.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "'turn' changes direction only; it does not change the square.",
+    "Keep the robot's facing direction visible (an arrow on the robot) in every task."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L01.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+    "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L01.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+    "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L01.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+    "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L01.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+    "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L01.s1",
+    "code.L01.s2",
+    "code.L01.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'.",
+    "'turn' changes direction only; it does not change the square.",
+    "Keep the robot's facing direction visible (an arrow on the robot) in every task.",
+    "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+    "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L01.s1",
+    "code.L01.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'.",
+    "'turn' changes direction only; it does not change the square.",
+    "Keep the robot's facing direction visible (an arrow on the robot) in every task."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L01.s3",
+    "code.L01.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+    "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word.",
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L01.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L01.s1",
+    "code.L01.s2",
+    "code.L01.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Block scripts run top to bottom; each block finishes before the next starts (no parallel scripts in this skill).",
+    "In ar-EG text 'algorithm' is 'خطوات' (glossary); never 'ألجوريزم'.",
+    "'turn' changes direction only; it does not change the square.",
+    "Keep the robot's facing direction visible (an arrow on the robot) in every task.",
+    "At this skill arrows are absolute screen directions (up/down/left/right), not robot-relative turns.",
+    "'Left/right' in Arabic: شمال/يمين in ar-EG; keep the arrow icon next to the word."
+   ]
+  }
+ ]
+}

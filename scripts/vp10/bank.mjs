@@ -95,6 +95,8 @@ export function bankProblems(bank, {domain, level, cards = null} = {}) {
   for (const {path, value, field, missing} of textsOf(bank)) {
     if (missing) { bad(`${path}: needs {ar, en} with text in both`); continue; }
     const {ar, en} = value;
+    // language-neutral text (a number, a sum, a symbol, a line of code: the same characters in both languages) has no language to check
+    if (ar === en && words(ar).length <= 8) { if (ARABIC_INDIC.test(ar)) bad(`${path}: Western digits only`); continue; }
     if (ARABIC_INDIC.test(ar) || ARABIC_INDIC.test(en)) bad(`${path}: Western digits only`);
     if (!HAS_ARABIC.test(ar)) bad(`${path}: the Arabic text has no Arabic letters`);
     if (HAS_LATIN_WORD.test(ar)) bad(`${path}: a Latin word inside the Arabic text`);

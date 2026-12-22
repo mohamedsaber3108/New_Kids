@@ -1,0 +1,162 @@
+{
+  "domain": "ct",
+  "level": 1,
+  "skills": {
+    "ct.L01.s1": {
+      "intro": {"ar": "يلا نبص براحة ونلاقي التفاصيل الصغيرة.", "en": "Let's look slowly and find small details."},
+      "worked": {"ar": "بصينا على صور الكشري حتة حتة. لقينا 3 فروق.", "en": "We scanned the koshary pictures part by part. We found 3 differences."},
+      "statements": [
+        {"id": "t1", "text": {"ar": "اللي بيفكر كويس بيبص براحة وبتركيز.", "en": "Good thinkers look slowly and carefully."}, "why": {"ar": "البص براحة بيخليك تشوف أكتر.", "en": "Slow looking helps you see more."}, "wrong_why": {"ar": "لأن النظر السريع هو الأفضل دائما.", "en": "Because quick looking is always best."}},
+        {"id": "t2", "text": {"ar": "التفصيلة الصغيرة ممكن تبقى دليل.", "en": "A small detail can be a clue."}, "why": {"ar": "الأدلة بتساعدنا نفهم ونحل المشاكل.", "en": "Clues help us understand and solve problems."}, "wrong_why": {"ar": "لأن الأدلة تكون في الأشياء الكبيرة فقط.", "en": "Because clues are only in big things."}},
+        {"id": "t3", "text": {"ar": "النظر مرة تانية لوقت أطول بيظهر تفاصيل أكتر.", "en": "Looking again for longer shows more details."}, "why": {"ar": "البصة التانية الطويلة بتوريك حاجات فاتتك.", "en": "A longer second look shows what you missed."}, "wrong_why": {"ar": "لأن الصورة تتغير وحدها.", "en": "Because the picture changes by itself."}},
+        {"id": "t4", "text": {"ar": "لافتة الكشري كان عليها نجمة في صورة واحدة بس.", "en": "The koshary sign had a star in only one picture."}, "why": {"ar": "النجمة فرق بين الصورتين.", "en": "The star is a difference between the pictures."}, "wrong_why": {"ar": "لأن النجمة كانت على الطبق.", "en": "Because the star was on the plate."}},
+        {"id": "t5", "text": {"ar": "البص على فوق ووسط وتحت بيساعدك تلاقي الفروق.", "en": "Checking top, middle and bottom helps find differences."}, "why": {"ar": "بتفحص كل حتة، فبيفوتك أقل.", "en": "You check each part, so you miss less."}, "wrong_why": {"ar": "لأن الجزء السفلي ليس فيه تفاصيل أبدا.", "en": "Because the bottom never has details."}},
+        {"id": "t6", "text": {"ar": "التفصيلة هي حتة صغيرة من الحاجة.", "en": "A detail is a small part of something."}, "why": {"ar": "النجمة على اللافتة تفصيلة.", "en": "A star on a sign is a detail."}, "wrong_why": {"ar": "لأن التفصيلة تعني الصورة كلها.", "en": "Because detail means the whole picture."}},
+        {"id": "f1", "text": {"ar": "بصة سريعة كفاية أشوف كل حاجة.", "en": "One quick look is enough to see everything."}, "why": {"ar": "البصة التانية الأطول بتلاقي تفاصيل أكتر.", "en": "A longer second look finds more details."}, "wrong_why": {"ar": "لأن العين ترى كل شيء مرة واحدة.", "en": "Because eyes see everything at once."}},
+        {"id": "f2", "text": {"ar": "الحاجات الكبيرة بس هي المهمة في الصورة.", "en": "Only big things in a picture matter."}, "why": {"ar": "زرار ناقص ممكن يغير الإجابة.", "en": "A missing button can change the answer."}, "wrong_why": {"ar": "لأن الأشياء الصغيرة لا يمكن رؤيتها.", "en": "Because small things cannot be seen."}},
+        {"id": "f3", "text": {"ar": "الملاحظة معناها إننا نبعد عن الصورة.", "en": "Noticing means looking away from the picture."}, "why": {"ar": "يلاحظ يعني يشوف ويدي باله.", "en": "To notice is to see and pay attention."}, "wrong_why": {"ar": "لأن الملاحظة تحدث بالتخمين.", "en": "Because noticing happens by guessing."}},
+        {"id": "f4", "text": {"ar": "طبقي الكشري الاتنين عليهم بصل محمر.", "en": "Both koshary plates had fried onions."}, "why": {"ar": "طبق واحد بس عليه بصل محمر.", "en": "Only one plate had fried onions."}, "wrong_why": {"ar": "لأن الطبقين متشابهان تماما.", "en": "Because the plates look exactly alike."}},
+        {"id": "f5", "text": {"ar": "القطة اللي عند الباب كانت في الصورتين.", "en": "The cat near the door was in both pictures."}, "why": {"ar": "القطة ناقصة في الصورة التانية.", "en": "The cat is missing in the second picture."}, "wrong_why": {"ar": "لأن القطط صغيرة ولا تهم.", "en": "Because cats are too small to matter."}},
+        {"id": "f6", "text": {"ar": "كفاية أبص على الحتة اللي فوق بس.", "en": "Looking at only the top part is enough."}, "why": {"ar": "لازم نبص فوق ووسط وتحت عشان نلاقي كل الفروق.", "en": "We check top, middle and bottom to find all differences."}, "wrong_why": {"ar": "لأن الجزء العلوي فيه كل الأدلة.", "en": "Because the top has all the clues."}}
+      ],
+      "scenarios": [
+        {"id": "c1", "stem": {"ar": "بتدور على كاب أحمر في اليوم الرياضي. إيه اللي بيساعد؟", "en": "Find a red cap at sports day. What helps?"}, "options": [{"id": "a", "text": {"ar": "أنظر مرة واحدة ثم أتوقف", "en": "Glance once, then stop looking"}}, {"id": "b", "text": {"ar": "أنظر ببطء حتة بعد حتة", "en": "Look slowly, part by part"}}, {"id": "c", "text": {"ar": "أنظر إلى أكبر اللاعبين فقط", "en": "Look only at the biggest players"}}], "answer": "b", "explain": {"ar": "البص براحة حتة حتة بيلاقي الحاجات الصغيرة.", "en": "Looking slowly part by part finds small things."}},
+        {"id": "c2", "stem": {"ar": "في حاجة ناقصة من رف المطبخ. هتعمل إيه؟", "en": "Something is missing from the kitchen shelf. What do you do?"}, "options": [{"id": "a", "text": {"ar": "أنظر مرة وأقول كل شيء جيد", "en": "Look once and say all is fine"}}, {"id": "b", "text": {"ar": "أنظر إلى أكبر برطمان فقط", "en": "Look only at the biggest jar"}}, {"id": "c", "text": {"ar": "أنظر ببطء إلى كل جزء من الرف", "en": "Look slowly at each part of the shelf"}}], "answer": "c", "explain": {"ar": "البص حتة حتة بيوريك إيه الناقص.", "en": "Looking part by part shows what is missing."}},
+        {"id": "c3", "stem": {"ar": "مين لاحظ تفصيلة صغيرة في سوق الحي؟", "en": "Who noticed a small detail at the market?"}, "options": [{"id": "a", "text": {"ar": "سارة نظرت جيدا ولاحظت شرخا صغيرا في بيضة", "en": "Sara looked closely and saw a tiny egg crack"}}, {"id": "b", "text": {"ar": "عمر نظر مرة واحدة وقال كل شيء جيد", "en": "Omar glanced once and said all is fine"}}, {"id": "c", "text": {"ar": "هناء نظرت إلى اللافتة الكبيرة فقط", "en": "Hana looked only at the big sign"}}], "answer": "a", "explain": {"ar": "سارة بصت كويس ولاحظت الشرخ الصغير.", "en": "Sara looked closely and noticed the small crack."}},
+        {"id": "c4", "stem": {"ar": "على مركب في النيل، مين بيلاقي التفاصيل كويس؟", "en": "On a Nile boat, who is a good detail finder?"}, "options": [{"id": "a", "text": {"ar": "منى تقول إن الشراع الكبير هو المهم فقط", "en": "Mona says only the big sail matters"}}, {"id": "b", "text": {"ar": "كريم ينظر ببطء ويرى علما صغيرا", "en": "Karim looks slowly and spots a tiny flag"}}, {"id": "c", "text": {"ar": "ياسمين تنظر مرة وتقول إنها رأت كل شيء", "en": "Yara looks once and says she saw it all"}}], "answer": "b", "explain": {"ar": "كريم بص براحة فشاف العلم الصغير.", "en": "Karim looked slowly and saw the tiny flag."}},
+        {"id": "c5", "stem": {"ar": "إزاي تلاحظ قصة شعر جديدة عند زميلك؟", "en": "How do you notice a classmate's new haircut?"}, "options": [{"id": "a", "text": {"ar": "أنظر نظرة واحدة وأقول لم يتغير شيء", "en": "Glance once and say nothing changed"}}, {"id": "b", "text": {"ar": "أنظر إلى حقيبته الكبيرة فقط", "en": "Look only at his big school bag"}}, {"id": "c", "text": {"ar": "أنظر جيدا إلى رأسه وشعره", "en": "Look closely at his head and hair"}}], "answer": "c", "explain": {"ar": "البص كويس على الشعر بيخليك تلاحظ التغيير.", "en": "Looking closely at his hair helps you notice."}},
+        {"id": "c6", "stem": {"ar": "إزاي تلاقي لون خط المترو على الخريطة؟", "en": "How do you find a metro line colour on a map?"}, "options": [{"id": "a", "text": {"ar": "أنظر جيدا وأبحث عن اللون", "en": "Look closely and search for the colour"}}, {"id": "b", "text": {"ar": "أخمن من أكبر اسم محطة", "en": "Guess from the biggest station name"}}, {"id": "c", "text": {"ar": "أنظر مرة واحدة ثم أخمن", "en": "Look once, then guess"}}], "answer": "a", "explain": {"ar": "البص كويس بيوريك اللون الصح.", "en": "Looking closely shows the right colour."}}
+      ],
+      "sequences": [
+        {"id": "q1", "stem": {"ar": "رتب البص حتة حتة على الصورة.", "en": "Put the part-by-part look in order."}, "items": [{"id": "i1", "text": {"ar": "أنظر إلى الجزء العلوي أولا", "en": "Look at the top first"}}, {"id": "i2", "text": {"ar": "أنظر إلى الجزء الأوسط بعده", "en": "Look at the middle next"}}, {"id": "i3", "text": {"ar": "أنظر إلى الجزء السفلي أخيرا", "en": "Look at the bottom last"}}]},
+        {"id": "q2", "stem": {"ar": "رتب خطوات إيجاد الفروق بين الصورتين بالترتيب الصحيح.", "en": "Put the steps for finding differences in order."}, "items": [{"id": "i1", "text": {"ar": "أنظر إلى الصورة كلها", "en": "Look at the whole picture"}}, {"id": "i2", "text": {"ar": "أفحصها جزءا بعد جزء", "en": "Scan it part by part"}}, {"id": "i3", "text": {"ar": "أجد فرقا صغيرا", "en": "Find a small difference"}}, {"id": "i4", "text": {"ar": "أقول ما لاحظته", "en": "Say what I noticed"}}]}
+      ],
+      "hints": [
+        {"ar": "انظر إلى الأجزاء الصغيرة أيضا.", "en": "Look at the small parts too."},
+        {"ar": "افحص الأعلى والأوسط والأسفل ببطء.", "en": "Check the top, middle and bottom slowly."},
+        {"ar": "اسأل: ما المختلف في كل جزء؟", "en": "Ask: what is different in each part?"}
+      ],
+      "reflect": [
+        {"ar": "ما التفصيلة الصغيرة التي لاحظتها اليوم؟", "en": "What small detail did you notice today?"},
+        {"ar": "أين ستنظر جيدا غدا؟", "en": "Where will you look closely tomorrow?"}
+      ]
+    },
+    "ct.L01.s2": {
+      "intro": {"ar": "يلا نقول اللي شايفينه فعلا بس.", "en": "Let's say only what we really see."},
+      "worked": {"ar": "ليلى شايفة 6 أطباق. هما تحت فوانيس صفرا.", "en": "Laila sees 6 plates. They are under yellow lanterns."},
+      "statements": [
+        {"id": "t1", "text": {"ar": "عشان توصف، قول اللي موجود فعلا بس.", "en": "To describe, say only what is really there."}, "why": {"ar": "الوصف بيستخدم اللي شايفه، مش التخمين.", "en": "Describing uses what you see, not guesses."}, "wrong_why": {"ar": "لأن التخمين يكون صحيحا دائما.", "en": "Because guesses are always right."}},
+        {"id": "t2", "text": {"ar": "\"3 فوانيس صفرا على باب\" وصف كويس.", "en": "\"3 yellow lanterns on a door\" is a good description."}, "why": {"ar": "بيقول كام ولونها إيه وفين.", "en": "It tells how many, what colour and where."}, "wrong_why": {"ar": "لأن الجملة تبدو جميلة فقط.", "en": "Because the sentence just sounds nice."}},
+        {"id": "t3", "text": {"ar": "كلمة كام جزء من الوصف.", "en": "How many is part of describing."}, "why": {"ar": "العدد بيخلي غيرك يشوف نفس الحاجة.", "en": "Numbers help others see the same thing."}, "wrong_why": {"ar": "لأن الأرقام تجعل الجملة أطول.", "en": "Because numbers make the sentence longer."}},
+        {"id": "t4", "text": {"ar": "ليلى قالت إن الفوانيس صفرا.", "en": "Laila said the lanterns were yellow."}, "why": {"ar": "اللون حاجة نقدر نشوفها.", "en": "Colour is something we can see."}, "wrong_why": {"ar": "لأن الأصفر لونها المفضل.", "en": "Because yellow is her favourite colour."}},
+        {"id": "t5", "text": {"ar": "\"الولد ماسك كورة\" جملة شايف.", "en": "\"The boy holds a ball\" is a see sentence."}, "why": {"ar": "نقدر نشوف الولد والكورة.", "en": "You can see the boy and the ball."}, "wrong_why": {"ar": "لأن الجملة تقول شعور الولد.", "en": "Because it tells how the boy feels."}},
+        {"id": "t6", "text": {"ar": "قول المكان بيساعد غيرك يتخيل الصورة.", "en": "Saying where helps others picture it."}, "why": {"ar": "\"جنب باب جامع\" بتقول فين.", "en": "\"Next to a mosque door\" tells where."}, "wrong_why": {"ar": "لأن المكان يخص الخرائط فقط.", "en": "Because where is only for maps."}},
+        {"id": "f1", "text": {"ar": "الوصف يعني أقول أنا فاكر إيه اللي بيحصل.", "en": "Describing means saying what I think is happening."}, "why": {"ar": "الوصف بيستخدم اللي شايفه فعلا بس.", "en": "Describing uses only what you really see."}, "wrong_why": {"ar": "لأن التفكير هو نفسه الرؤية.", "en": "Because thinking is the same as seeing."}},
+        {"id": "f2", "text": {"ar": "كلمة \"حلو\" وحدها بتعتبر وصف كويس للصورة.", "en": "\"It is nice\" is a good description."}, "why": {"ar": "مبتقولش إيه ولا كام ولا لونه إيه.", "en": "It does not tell what, how many or colour."}, "wrong_why": {"ar": "لأن كلمة جميل تقول الإحساس.", "en": "Because nice tells how it feels."}},
+        {"id": "f3", "text": {"ar": "\"الولد مبسوط\" جملة شايف.", "en": "\"The boy is happy\" is a see sentence."}, "why": {"ar": "دي جملة بفكر مش جملة شايف.", "en": "That is a think sentence, not a see sentence."}, "wrong_why": {"ar": "لأن الولد يبتسم في كل صورة.", "en": "Because the boy smiles in every picture."}},
+        {"id": "f4", "text": {"ar": "ترابيزة ليلى عليها 2 طبق و6 أباريق.", "en": "Laila's table had 2 plates and 6 jugs."}, "why": {"ar": "عليها 6 أطباق و2 إبريق عصير.", "en": "It had 6 plates and 2 juice jugs."}, "wrong_why": {"ar": "لأن الأباريق أكبر من الأطباق.", "en": "Because jugs are bigger than plates."}},
+        {"id": "f5", "text": {"ar": "صديقك يقدر يرسم من كلمة \"حلو\".", "en": "A friend can draw from the word \"nice\"."}, "why": {"ar": "كلمة حلو مبتقولش حاجة يترسم.", "en": "\"Nice\" gives nothing to draw."}, "wrong_why": {"ar": "لأن كلمة جميل تبين الألوان.", "en": "Because nice shows the colours."}},
+        {"id": "f6", "text": {"ar": "نحط التخمين جوه الوصف.", "en": "We should mix guesses into a description."}, "why": {"ar": "التخمين بيمنع غيرك يشوف اللي شايفه.", "en": "Guesses stop others seeing what you see."}, "wrong_why": {"ar": "لأن التخمين يجعل الوصف أمتع.", "en": "Because guesses make it more fun."}}
+      ],
+      "scenarios": [
+        {"id": "c1", "stem": {"ar": "أي جملة بتوصف صورة المزرعة؟", "en": "Which sentence describes the farm picture?"}, "options": [{"id": "a", "text": {"ar": "هذه مزرعة جميلة جدا", "en": "It is a very nice farm"}}, {"id": "b", "text": {"ar": "أظن أن البقرة جائعة", "en": "I think the cow is hungry"}}, {"id": "c", "text": {"ar": "3 خراف بيضاء قرب البوابة", "en": "3 white sheep are near the gate"}}], "answer": "c", "explain": {"ar": "الجملة دي فيها كام ولون وفين.", "en": "This one tells how many, colour and where."}},
+        {"id": "c2", "stem": {"ar": "أي جملة بتقول اللي شايفه عن الكورة؟", "en": "Which sentence says what you see about the ball?"}, "options": [{"id": "a", "text": {"ar": "الكرة الحمراء على العشب", "en": "The red ball is on the grass"}}, {"id": "b", "text": {"ar": "أظن أن اللاعبين متعبون", "en": "I think the players are tired"}}, {"id": "c", "text": {"ar": "إنها مباراة جميلة جدا", "en": "It is a very lovely match"}}], "answer": "a", "explain": {"ar": "إحنا شايفين الكورة الحمرا على العشب.", "en": "We can see the red ball on the grass."}},
+        {"id": "c3", "stem": {"ar": "أي جملة بتقول كام؟", "en": "Which sentence says how many?"}, "options": [{"id": "a", "text": {"ar": "المخبز يبدو جميلا جدا", "en": "The bakery looks very nice"}}, {"id": "b", "text": {"ar": "5 أرغفة على الرف العلوي", "en": "5 loaves are on the top shelf"}}, {"id": "c", "text": {"ar": "الخباز يبدو مشغولا جدا", "en": "The baker seems very busy"}}], "answer": "b", "explain": {"ar": "العدد 5 بيقول كام، والباقي إحساس أو تخمين.", "en": "5 tells how many; the others are feelings or guesses."}},
+        {"id": "c4", "stem": {"ar": "بتوصف تمثال في المتحف. أي جملة أحسن؟", "en": "Describe a museum statue. Which is best?"}, "options": [{"id": "a", "text": {"ar": "يبدو قديما ورائعا", "en": "It looks old and great"}}, {"id": "b", "text": {"ar": "أظن أنه تمثال لملك", "en": "I think it is a king"}}, {"id": "c", "text": {"ar": "تمثال رمادي طويل عند الباب", "en": "A tall gray statue is by the door"}}], "answer": "c", "explain": {"ar": "الجملة دي فيها شكل ولون وفين.", "en": "This one tells what, colour and where."}},
+        {"id": "c5", "stem": {"ar": "ضاعت شنطتك. أي جملة تساعد مكتب المدرسة؟", "en": "Your bag is lost. Which helps the school office?"}, "options": [{"id": "a", "text": {"ar": "شنطة زرقاء عليها شريطان أبيضان 2", "en": "A blue bag with 2 white stripes"}}, {"id": "b", "text": {"ar": "إنها شنطة جميلة جدا", "en": "It is a really nice bag"}}, {"id": "c", "text": {"ar": "شنطة أظنها غالية الثمن", "en": "A bag I think is expensive"}}], "answer": "a", "explain": {"ar": "اللون والعدد بيخلوا المكتب يلاقيها.", "en": "Colour and number help the office find it."}},
+        {"id": "c6", "stem": {"ar": "أي جملة تقول للسائق فين باب بيتك؟", "en": "Which sentence tells a driver where your door is?"}, "options": [{"id": "a", "text": {"ar": "إنه الباب الذي أحبه", "en": "It is the door I like"}}, {"id": "b", "text": {"ar": "باب أخضر بجانب المخبز", "en": "A green door next to the bakery"}}, {"id": "c", "text": {"ar": "يبدو الباب سعيدا جدا", "en": "The door looks very happy"}}], "answer": "b", "explain": {"ar": "اللون والمكان بيوصلوا السائق للباب.", "en": "Colour and place bring the driver to the door."}}
+      ],
+      "sequences": [
+        {"id": "q1", "stem": {"ar": "رتب أجزاء وصف ليلى.", "en": "Put Laila's describing parts in order."}, "items": [{"id": "i1", "text": {"ar": "ماذا: ترابيزة طويلة عليها أكل", "en": "What: a long table with food"}}, {"id": "i2", "text": {"ar": "كم: 6 أطباق و2 إبريق", "en": "How many: 6 plates and 2 jugs"}}, {"id": "i3", "text": {"ar": "اللون: مفرش أحمر وفوانيس صفراء", "en": "Colours: a red cloth, yellow lanterns"}}, {"id": "i4", "text": {"ar": "أين: تحت الفوانيس", "en": "Where: under the lanterns"}}]},
+        {"id": "q2", "stem": {"ar": "رتب لعبة الوصف والرسم.", "en": "Put the describe-and-draw game in order."}, "items": [{"id": "i1", "text": {"ar": "طفل ينظر إلى صورة مخفية", "en": "A child looks at a hidden picture"}}, {"id": "i2", "text": {"ar": "يقول ماذا وكم واللون وأين", "en": "He says what, how many, colour, where"}}, {"id": "i3", "text": {"ar": "زميله يرسم من الكلمات", "en": "A partner draws from the words"}}, {"id": "i4", "text": {"ar": "يقارنان الرسم بالصورة", "en": "They compare the drawing and the picture"}}]}
+      ],
+      "hints": [
+        {"ar": "قل فقط ما تراه عيناك.", "en": "Say only what your eyes can see."},
+        {"ar": "فكر: ماذا، كم، اللون، أين؟", "en": "Think: what, how many, colour, where?"},
+        {"ar": "ابحث عن الكلمات التي هي تخمين.", "en": "Look for words that are guesses."}
+      ],
+      "reflect": [
+        {"ar": "ماذا وصفت اليوم؟", "en": "What did you describe today?"},
+        {"ar": "لمن ستصف شيئا تراه غدا بكلمات واضحة؟", "en": "Who will you describe something to tomorrow?"}
+      ]
+    },
+    "ct.L01.s3": {
+      "intro": {"ar": "الأول أشوف، وبعدين أفكر، وبعدين أتساءل.", "en": "First I see, then I think, then I wonder."},
+      "worked": {"ar": "شايف جواكت. بفكر إنه شتا عشان الدنيا ساقعة.", "en": "I see coats. I think winter, because it is cold."},
+      "statements": [
+        {"id": "t1", "text": {"ar": "أرى-أفكر-أتساءل فيها 3 خطوات.", "en": "See-Think-Wonder has 3 steps."}, "why": {"ar": "أرى، وبعدين أفكر، وبعدين أتساءل.", "en": "See, then think, then wonder."}, "wrong_why": {"ar": "لأن الخطوات الـ3 كلها بمعنى واحد.", "en": "Because all 3 steps mean the same."}},
+        {"id": "t2", "text": {"ar": "الأول أقول شايف إيه.", "en": "First I say what I see."}, "why": {"ar": "الرؤية بتيجي الأول في الروتين.", "en": "Seeing comes first in the routine."}, "wrong_why": {"ar": "لأن التساؤل يأتي أولا.", "en": "Because wondering comes first."}},
+        {"id": "t3", "text": {"ar": "\"أرى ماء في الشارع\" جملة أرى.", "en": "\"I see water on the street\" is a see sentence."}, "why": {"ar": "نقدر نشوف الماء في الشارع.", "en": "You can see water on the street."}, "wrong_why": {"ar": "لأن الجملة تقول سبب حدوثه.", "en": "Because it says why it happened."}},
+        {"id": "t4", "text": {"ar": "\"أفكر إنها مطرت\" محتاجة عشان.", "en": "\"I think it rained\" needs a because."}, "why": {"ar": "جملة أفكر لازم ترتبط بحاجة شفتها.", "en": "A think sentence links to what I saw."}, "wrong_why": {"ar": "لأنها جملة أرى.", "en": "Because it is a see sentence."}},
+        {"id": "t5", "text": {"ar": "التساؤل خطوة بيستخدمها اللي بيفكر كويس.", "en": "Wondering is a step good thinkers use."}, "why": {"ar": "اللي بيفكر كويس عنده أسئلة دايما.", "en": "Good thinkers always have questions."}, "wrong_why": {"ar": "لأن التساؤل يعني أنك تائه.", "en": "Because wondering means being lost."}},
+        {"id": "t6", "text": {"ar": "\"أتساءل الدنيا ساقعة قد إيه\" جملة أتساءل.", "en": "\"I wonder how cold it is\" is a wonder sentence."}, "why": {"ar": "دي سؤال حقيقي.", "en": "It is a real question."}, "wrong_why": {"ar": "لأنها تقول ما أراه.", "en": "Because it says what I see."}},
+        {"id": "f1", "text": {"ar": "\"بفكر\" و\"شايف\" زي بعض.", "en": "\"I think\" and \"I see\" mean the same."}, "why": {"ar": "شايف يعني اللي موجود، وبفكر محتاجة عشان.", "en": "See is what is there; think needs a because."}, "wrong_why": {"ar": "لأن الاثنين يستخدمان عيني.", "en": "Because both use my eyes."}},
+        {"id": "f2", "text": {"ar": "إني أتساءل يعني مش فاهم.", "en": "Wondering means I did not understand."}, "why": {"ar": "التساؤل خطوة من خطوات التفكير.", "en": "Wondering is a step of thinking."}, "wrong_why": {"ar": "لأن الأسئلة تعني أن شيئا ناقص.", "en": "Because questions mean something is missing."}},
+        {"id": "f3", "text": {"ar": "في الروتين أتساءل الأول.", "en": "In the routine, I wonder first."}, "why": {"ar": "الترتيب هو أرى ثم أفكر ثم أتساءل.", "en": "The order is see, think, wonder."}, "wrong_why": {"ar": "لأن الأسئلة تأتي قبل النظر.", "en": "Because questions come before looking."}},
+        {"id": "f4", "text": {"ar": "\"أفكر إنه شتا\" مش محتاجة عشان.", "en": "\"I think it is winter\" needs no because."}, "why": {"ar": "الشتا مرتبط بالجواكت والشجر من غير ورق.", "en": "Winter links to coats and bare trees."}, "wrong_why": {"ar": "لأن ما أفكر فيه يكون صحيحا.", "en": "Because what I think is always true."}},
+        {"id": "f5", "text": {"ar": "\"الشارع مبلول\" جملة أتساءل.", "en": "\"The street is wet\" is a wonder sentence."}, "why": {"ar": "دي جملة أرى لأنها حاجة بنشوفها.", "en": "It is a see sentence because we can see it."}, "wrong_why": {"ar": "لأن كلمة مبلول تعني أنني لست متأكدا.", "en": "Because wet means I am not sure."}},
+        {"id": "f6", "text": {"ar": "اللي بيفكر كويس بيقف بعد ما يشوف.", "en": "Good thinkers stop after they see."}, "why": {"ar": "هما كمان بيفكروا وبيتساءلوا.", "en": "They also think and wonder."}, "wrong_why": {"ar": "لأن الرؤية هي الروتين كله.", "en": "Because seeing is the whole routine."}}
+      ],
+      "scenarios": [
+        {"id": "c1", "stem": {"ar": "في مخيم الصحراء، أي جملة هي أرى؟", "en": "At the desert camp, which is a see sentence?"}, "options": [{"id": "a", "text": {"ar": "أرى 3 خيام ونارا", "en": "I see 3 tents and a fire"}}, {"id": "b", "text": {"ar": "أفكر أن المخيمين يشعرون بالبرد", "en": "I think the campers feel cold"}}, {"id": "c", "text": {"ar": "أتساءل من أشعل النار", "en": "I wonder who made the fire"}}], "answer": "a", "explain": {"ar": "إحنا بنشوف الخيام والنار.", "en": "We can see the tents and the fire."}},
+        {"id": "c2", "stem": {"ar": "في المترو، أي جملة هي أتساءل؟", "en": "In the metro, which is a wonder sentence?"}, "options": [{"id": "a", "text": {"ar": "أرى قطارا أحمر", "en": "I see a red train"}}, {"id": "b", "text": {"ar": "أفكر أنه مزدحم لأن الناس واقفون", "en": "I think it is busy, because people stand"}}, {"id": "c", "text": {"ar": "أتساءل إلى أين يذهب القطار", "en": "I wonder where the train goes"}}], "answer": "c", "explain": {"ar": "جملة أتساءل بتبقى سؤال.", "en": "A wonder sentence is a question."}},
+        {"id": "c3", "stem": {"ar": "أي جملة أفكر فيها عشان؟", "en": "Which think sentence has a because?"}, "options": [{"id": "a", "text": {"ar": "أفكر أن المكتبة قديمة", "en": "I think the library is old"}}, {"id": "b", "text": {"ar": "أفكر أنها هادئة لأن الجميع يقرأ", "en": "I think it is quiet, because all read"}}, {"id": "c", "text": {"ar": "أتساءل لماذا الرفوف عالية", "en": "I wonder why the shelves are tall"}}], "answer": "b", "explain": {"ar": "أفكر محتاجة عشان مرتبطة باللي شفته.", "en": "A think sentence has a because from what I saw."}},
+        {"id": "c4", "stem": {"ar": "نبتة بتميل ناحية الشباك. أي جملة هي أرى؟", "en": "A plant leans to the window. Which is a see sentence?"}, "options": [{"id": "a", "text": {"ar": "أرى النبتة تميل نحو الشباك", "en": "I see the plant lean to the window"}}, {"id": "b", "text": {"ar": "أفكر أنها تريد الضوء لأنها تميل", "en": "I think it wants light, as it leans"}}, {"id": "c", "text": {"ar": "أتساءل هل تحتاج ماء أكثر", "en": "I wonder if it needs more water"}}], "answer": "a", "explain": {"ar": "إحنا شايفين النبتة بتميل.", "en": "We can see the plant leaning."}},
+        {"id": "c5", "stem": {"ar": "أي جملة هي أفكر عن الأهرامات؟", "en": "Which is a think sentence about the pyramids?"}, "options": [{"id": "a", "text": {"ar": "أرى سماء برتقالية", "en": "I see an orange sky"}}, {"id": "b", "text": {"ar": "أتساءل كم عمرها", "en": "I wonder how old they are"}}, {"id": "c", "text": {"ar": "أفكر أنه الصباح لأن السماء برتقالية", "en": "I think it is early, as the sky is orange"}}], "answer": "c", "explain": {"ar": "فيها أفكر وعشان مرتبطة باللي شفته.", "en": "It has think and a because from what I saw."}},
+        {"id": "c6", "stem": {"ar": "في صورة المباراة، أي جملة هي أتساءل؟", "en": "In the match picture, which is a wonder sentence?"}, "options": [{"id": "a", "text": {"ar": "أرى لاعبين يرفعون أيديهم", "en": "I see players with raised arms"}}, {"id": "b", "text": {"ar": "أتساءل ما نتيجة المباراة", "en": "I wonder what the score is"}}, {"id": "c", "text": {"ar": "أفكر أنهم فازوا لأنهم يهتفون", "en": "I think they won, because they cheer"}}], "answer": "b", "explain": {"ar": "أتساءل بتبقى سؤال عن حاجة نفسك تعرفها.", "en": "A wonder is a question about something you want to know."}}
+      ],
+      "sequences": [
+        {"id": "q1", "stem": {"ar": "رتب خطوات الروتين.", "en": "Put the routine steps in order."}, "items": [{"id": "i1", "text": {"ar": "أرى: أقول ما ألاحظه", "en": "See: say what you notice"}}, {"id": "i2", "text": {"ar": "أفكر: أقول المعنى والسبب", "en": "Think: say the meaning and why"}}, {"id": "i3", "text": {"ar": "أتساءل: أسأل سؤالا", "en": "Wonder: ask a question"}}]},
+        {"id": "q2", "stem": {"ar": "رتب مثال الشتاء.", "en": "Put the winter example in order."}, "items": [{"id": "i1", "text": {"ar": "أرى: أطفال بجواكت وأشجار بلا ورق", "en": "See: children in coats, bare trees"}}, {"id": "i2", "text": {"ar": "أفكر: الشتاء لأن الجواكت والأشجار", "en": "Think: winter, because of coats and trees"}}, {"id": "i3", "text": {"ar": "أتساءل: ما مدى البرد؟", "en": "Wonder: how cold is it?"}}, {"id": "i4", "text": {"ar": "أتأكد أن أفكر فيها لأن", "en": "Check that think has a because"}}]}
+      ],
+      "hints": [
+        {"ar": "انظر أولا وقل ما هو موجود.", "en": "First look and say what is there."},
+        {"ar": "جملة أفكر تحتاج لأن عن شيء رأيته.", "en": "A think sentence needs a because about something seen."},
+        {"ar": "جملة أتساءل تكون سؤالا.", "en": "A wonder sentence is a question."}
+      ],
+      "reflect": [
+        {"ar": "ماذا رأيت وفكرت وتساءلت؟", "en": "What did you see, think and wonder?"},
+        {"ar": "عن ماذا ستتساءل غدا؟", "en": "What will you wonder about tomorrow?"}
+      ]
+    }
+  },
+  "project": {
+    "title": {"ar": "تحقيق في استوديو الألعاب", "en": "Game studio investigation"},
+    "stem": {"ar": "حقق في صورة لعبة واكتب تقريرك.", "en": "Investigate a game picture and write your report."},
+    "steps": [
+      {"id": "p1", "text": {"ar": "أنظر حتة حتة وأجد التفاصيل الصغيرة", "en": "Look part by part and find small details"}},
+      {"id": "p2", "text": {"ar": "أصف: ماذا وكم واللون وأين", "en": "Describe: what, how many, colour, where"}},
+      {"id": "p3", "text": {"ar": "أرى وأفكر مع لأن وأتساءل", "en": "See, think with because, and wonder"}},
+      {"id": "p4", "text": {"ar": "أشارك أدلتي في تقرير قصير", "en": "Share my clues in a short report"}}
+    ],
+    "hints": [
+      {"ar": "ابدأ بالنظر قبل أن تكتب.", "en": "Start by looking before you write."},
+      {"ar": "اكتب ما رأيت قبل ما فكرت.", "en": "Write what you saw before what you thought."}
+    ]
+  },
+  "situations": [
+    {"id": "x1", "title": {"ar": "رحلة المدرسة", "en": "School trip"}, "stem": {"ar": "صديقك قال إن أتوبيس الرحلة فاضي. هتعمل إيه؟", "en": "A friend says the trip bus is empty. What do you do?"}, "options": [{"id": "a", "text": {"ar": "أنظر جيدا وأقول ما أراه", "en": "Look closely and say what I see"}}, {"id": "b", "text": {"ar": "أصدق بعد نظرة سريعة واحدة", "en": "Believe it after one quick glance"}}, {"id": "c", "text": {"ar": "أخمن أنه فارغ وأذهب", "en": "Guess it is empty and go"}}], "answer": "a", "explain": {"ar": "بنبص كويس ونقول اللي شايفينه بس.", "en": "We look closely and say only what we see."}},
+    {"id": "x2", "title": {"ar": "عيادة الحي", "en": "Clinic waiting room"}, "stem": {"ar": "صديقك قال إن ساعة العيادة غلط. تعمل إيه الأول؟", "en": "A friend says the clinic clock is wrong. What first?"}, "options": [{"id": "a", "text": {"ar": "أوافق دون أن أنظر إلى الساعة", "en": "Agree without looking at the clock"}}, {"id": "b", "text": {"ar": "أقول إنها جيدة دون أن أنظر", "en": "Say it is fine without looking"}}, {"id": "c", "text": {"ar": "أقول ما أرى ثم أفكر ثم أتساءل", "en": "Say what I see, think, then wonder"}}], "answer": "c", "explain": {"ar": "بنشوف الأول، وبعدين نفكر ونتساءل.", "en": "We see first, then think and wonder."}}
+  ],
+  "simulation": {
+    "title": {"ar": "رتب الجمل", "en": "Sort the sentences"},
+    "stem": {"ar": "هل أقدر أشوف ده؟ رتب الجمل.", "en": "Can you see it? Sort the sentences."},
+    "targets": [
+      {"id": "yes", "text": {"ar": "نعم، أراه", "en": "Yes, I see it"}},
+      {"id": "no", "text": {"ar": "لا، هذا تخمين", "en": "No, it is a guess"}}
+    ],
+    "items": [
+      {"id": "m1", "text": {"ar": "كرة حمراء على العشب", "en": "A red ball is on the grass"}},
+      {"id": "m2", "text": {"ar": "الولد سعيد على الأغلب", "en": "The boy is probably happy"}},
+      {"id": "m3", "text": {"ar": "هناك 3 فوانيس صفراء", "en": "There are 3 yellow lanterns"}},
+      {"id": "m4", "text": {"ar": "إنه جميل", "en": "It is nice"}},
+      {"id": "m5", "text": {"ar": "أظن أن المطر سينزل", "en": "I think it will rain"}},
+      {"id": "m6", "text": {"ar": "قطة تجلس عند الباب", "en": "A cat sits near the door"}}
+    ],
+    "bins": {"yes": ["m1", "m3", "m6"], "no": ["m2", "m4", "m5"]},
+    "hints": [
+      {"ar": "اسأل: هل أراه بعيني؟", "en": "Ask: can I see it with my eyes?"},
+      {"ar": "الظن والإحساس ليسا شيئا نراه.", "en": "Thinking and feeling are not things we see."}
+    ]
+  }
+}

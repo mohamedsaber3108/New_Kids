@@ -1,0 +1,1726 @@
+{
+ "domain": "math",
+ "level": 1,
+ "skills": {
+  "math.L01.s1": {
+   "intro": {
+    "ar": "يلا نعد ونقفز مع بعض في اليوم الرياضي!",
+    "en": "Let's count and jump together on sports day!"
+   },
+   "worked": {
+    "ar": "6 أكياس بـ 5 طماطم. 5، 10، 15، 20، 25، 30.",
+    "en": "6 bags of 5 tomatoes. 5, 10, 15, 20, 25, 30."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "العد يقول لنا كم عدد الأشياء.",
+      "en": "Counting tells us how many things there are."
+     },
+     "why": {
+      "ar": "آخر رقم نقوله هو المجموع.",
+      "en": "The last number we say is the total."
+     },
+     "wrong_why": {
+      "ar": "لأن العد يبدأ دائما من 10.",
+      "en": "Because counting always starts at 10."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "العد القفزي بـ 5 هو 5، 10، 15.",
+      "en": "Skip-counting by 5 goes 5, 10, 15."
+     },
+     "why": {
+      "ar": "كل قفزة تزيد 5.",
+      "en": "Each jump adds 5."
+     },
+     "wrong_why": {
+      "ar": "كل قفزة تزيد 1.",
+      "en": "Each jump adds 1."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "6 أكياس في كل كيس 5 طماطم تساوي 30 طماطم.",
+      "en": "6 bags of 5 tomatoes make 30 tomatoes."
+     },
+     "why": {
+      "ar": "6 قفزات بـ 5 تنتهي عند 30.",
+      "en": "6 jumps of 5 end at 30."
+     },
+     "wrong_why": {
+      "ar": "لأن 6 + 5 = 30.",
+      "en": "Because 6 + 5 = 30."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "العد 10، 20، 30 هو عد قفزي بـ 10.",
+      "en": "Counting 10, 20, 30 is skip-counting by 10."
+     },
+     "why": {
+      "ar": "كل قفزة تزيد 10.",
+      "en": "Each jump adds 10."
+     },
+     "wrong_why": {
+      "ar": "كل قفزة تزيد 1.",
+      "en": "Each jump adds 1."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "العد بـ 10 من 3: 3، 13، 23.",
+      "en": "Counting by 10s from 3 goes 3, 13, 23."
+     },
+     "why": {
+      "ar": "رقم الآحاد يبقى 3 وكل قفزة تزيد 10.",
+      "en": "The ones digit stays 3, and each jump adds 10."
+     },
+     "wrong_why": {
+      "ar": "لأن رقم الآحاد يتغير في كل قفزة.",
+      "en": "Because the ones digit changes in each jump."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "العد القفزي طريقة سريعة لعد مجموعات متساوية.",
+      "en": "Skip-counting is a fast way to count equal groups."
+     },
+     "why": {
+      "ar": "نقفز قفزة لكل مجموعة.",
+      "en": "We make a jump for each group."
+     },
+     "wrong_why": {
+      "ar": "لأننا نعد كل شيء على حدة.",
+      "en": "Because we count every single thing."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "في العد بـ 5 نقول كل الأرقام.",
+      "en": "When counting by 5s, we say every number."
+     },
+     "why": {
+      "ar": "نقول فقط رقم نهاية كل مجموعة.",
+      "en": "We say only the end number of each group."
+     },
+     "wrong_why": {
+      "ar": "لأن الأرقام المتروكة يجب أن تقال.",
+      "en": "Because the skipped numbers must be said."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "عد الشيء نفسه مرتين ليس مهما.",
+      "en": "Counting the same thing twice does not matter."
+     },
+     "why": {
+      "ar": "نعد كل شيء مرة واحدة فقط.",
+      "en": "We count each thing exactly once."
+     },
+     "wrong_why": {
+      "ar": "لأن المجموع يبقى كما هو.",
+      "en": "Because the total stays the same."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "5 قفزات بـ 2 تساوي 12.",
+      "en": "5 jumps of 2 make 12."
+     },
+     "why": {
+      "ar": "2، 4، 6، 8، 10 تنتهي عند 10.",
+      "en": "2, 4, 6, 8, 10 ends at 10."
+     },
+     "wrong_why": {
+      "ar": "لأننا نزيد 2 في النهاية.",
+      "en": "Because we add 2 more at the end."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "أول رقم نقوله هو المجموع.",
+      "en": "The first number we say is the total."
+     },
+     "why": {
+      "ar": "آخر رقم نقوله هو المجموع.",
+      "en": "The last number we say is the total."
+     },
+     "wrong_why": {
+      "ar": "لأن العد يبدأ من الأول.",
+      "en": "Because counting starts at the first."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "العد بـ 10 من 3 هو 3، 10، 20.",
+      "en": "Counting by 10s from 3 goes 3, 10, 20."
+     },
+     "why": {
+      "ar": "من 3 نزيد 10 كل مرة: 3، 13، 23.",
+      "en": "From 3 we add 10 each time: 3, 13, 23."
+     },
+     "wrong_why": {
+      "ar": "لأن العد بـ 10 يبدأ من 10 فقط.",
+      "en": "Because counting by 10s must start at 10."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "6 أكياس تحتاج 5 قفزات.",
+      "en": "6 bags need 5 jumps."
+     },
+     "why": {
+      "ar": "قفزة لكل كيس، يعني 6 قفزات.",
+      "en": "A jump for each bag, so 6 jumps."
+     },
+     "wrong_why": {
+      "ar": "لأن كل كيس فيه 5 طماطم.",
+      "en": "Because each bag holds 5 tomatoes."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "مريم عندها 4 أكياس، في كل كيس 5 برتقالات. كام برتقالة؟",
+      "en": "Mariam has 4 bags with 5 oranges each. How many oranges?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "9 برتقالات لأن 4 + 5 = 9",
+        "en": "9 oranges, because 4 + 5 = 9"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "20 برتقالة: 5، 10، 15، 20",
+        "en": "20 oranges: 5, 10, 15, 20"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "25 برتقالة: 5، 10، 15، 20، 25",
+        "en": "25 oranges: 5, 10, 15, 20, 25"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "4 قفزات بـ 5: 5، 10، 15، 20. المجموع 20.",
+      "en": "4 jumps of 5: 5, 10, 15, 20. The total is 20."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "كريم يعد 5 أزواج من الأحذية بـ 2. كام حذاء؟",
+      "en": "Kareem counts 5 pairs of shoes by 2s. How many shoes?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "7 أحذية لأن 5 + 2 = 7",
+        "en": "7 shoes, because 5 + 2 = 7"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "12 حذاء: 2، 4، 6، 8، 10، 12",
+        "en": "12 shoes: 2, 4, 6, 8, 10, 12"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10 أحذية: 2، 4، 6، 8، 10",
+        "en": "10 shoes: 2, 4, 6, 8, 10"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "5 أزواج تعني 5 قفزات بـ 2: 2، 4، 6، 8، 10.",
+      "en": "5 pairs mean 5 jumps of 2: 2, 4, 6, 8, 10."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "نور تعد بـ 5. تقول إيه بعد 5؟",
+      "en": "Nour counts by 5s. What does she say after 5?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 لأن كل قفزة تزيد 5",
+        "en": "10, because each jump adds 5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 لأن 6 يأتي بعد 5",
+        "en": "6, because 6 comes after 5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "15 لأن القفزة هي 10",
+        "en": "15, because the jump is 10"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نعد بـ 5: 5 ثم 10. كل قفزة تزيد 5.",
+      "en": "Counting by 5s: 5, then 10. Each jump adds 5."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "علي عد كرة واحدة مرتين. هل مجموعه صحيح؟",
+      "en": "Ali counted one ball twice. Is his total right?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، عد الكرة مرتين ليس مهما",
+        "en": "Yes, counting a ball twice does not matter"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا، كل كرة تعد مرة واحدة فقط",
+        "en": "No, each ball is counted exactly once"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، لأنه قال آخر رقم",
+        "en": "Yes, because he said the last number"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نعد كل كرة مرة واحدة. نضع علامة على كل كرة نعدها.",
+      "en": "We count each ball once. Mark each ball as you count it."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "نعد بـ 10 من 3: 3، 13. إيه التالي؟",
+      "en": "We count by 10s from 3: 3, 13. What is next?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "14 لأن القفزة هي 1",
+        "en": "14, because the jump is 1"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "20 لأننا يجب أن نصل إلى 20",
+        "en": "20, because we must reach 20"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "23 لأن كل قفزة تزيد 10",
+        "en": "23, because each jump adds 10"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "من 13 نزيد 10 فنصل إلى 23.",
+      "en": "From 13 we add 10 and reach 23."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "في المركب 6 مقاعد. على كل مقعد 2 أطفال. كام طفل؟",
+      "en": "A boat has 6 benches. Each has 2 kids. How many kids?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "12 طفلا: 2، 4، 6، 8، 10، 12",
+        "en": "12 kids: 2, 4, 6, 8, 10, 12"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8 أطفال لأن 6 + 2 = 8",
+        "en": "8 kids, because 6 + 2 = 8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10 أطفال: 2، 4، 6، 8، 10",
+        "en": "10 kids: 2, 4, 6, 8, 10"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "6 قفزات بـ 2: 2، 4، 6، 8، 10، 12.",
+      "en": "6 jumps of 2: 2, 4, 6, 8, 10, 12."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات عد 3 أكياس، في كل كيس 5.",
+      "en": "Put the steps for 3 bags of 5 in order."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "قفزة لكل كيس",
+        "en": "A jump for each bag"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقول 5، 10، 15",
+        "en": "Say 5, 10, 15"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "آخر رقم 15 هو المجموع",
+        "en": "The last number, 15, is the total"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب القفزات عند العد بـ 10.",
+      "en": "Order the jumps when counting by 10s."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "10",
+        "en": "10"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "30",
+        "en": "30"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "40",
+        "en": "40"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى عدد الأشياء في كل مجموعة.",
+     "en": "Look at how many are in each group."
+    },
+    {
+     "ar": "نقفز قفزة لكل مجموعة.",
+     "en": "Make a jump for each group."
+    },
+    {
+     "ar": "نقول فقط الرقم في نهاية كل مجموعة.",
+     "en": "Say only the number at the end of each group."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن العد القفزي؟",
+     "en": "What did you learn about skip-counting?"
+    },
+    {
+     "ar": "أين ستعد بالقفزات اليوم؟",
+     "en": "Where will you skip-count today?"
+    }
+   ]
+  },
+  "math.L01.s2": {
+   "intro": {
+    "ar": "النهارده نتعرف على العشرات والآحاد في المزرعة.",
+    "en": "Today we meet tens and ones on the farm."
+   },
+   "worked": {
+    "ar": "3 حزم من 10 و6 لوحدهم. 30 + 6 = 36.",
+    "en": "3 bundles of 10, and 6 loose. 30 + 6 = 36."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "47 يعني 4 عشرات و7 آحاد.",
+      "en": "47 means 4 tens and 7 ones."
+     },
+     "why": {
+      "ar": "الرقم الأيسر يعد العشرات والأيمن الآحاد.",
+      "en": "The left digit counts tens, the right counts ones."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم الأكبر هو رقم العشرات.",
+      "en": "Because the bigger digit is the tens digit."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الرقم 4 في 47 قيمته 40.",
+      "en": "The 4 in 47 is worth 40."
+     },
+     "why": {
+      "ar": "4 حزم من 10 تساوي 40.",
+      "en": "4 bundles of 10 make 40."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 هو الرقم الأصغر.",
+      "en": "Because 4 is the smaller digit."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "47 هو نفسه 40 + 7.",
+      "en": "47 is the same as 40 + 7."
+     },
+     "why": {
+      "ar": "40 هي 4 عشرات و7 هي 7 آحاد.",
+      "en": "40 is 4 tens, and 7 is 7 ones."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 4 و7 أولا.",
+      "en": "Because we add 4 and 7 first."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "3 حزم من 10 و6 لوحدهم تساوي 36.",
+      "en": "3 bundles of 10 and 6 loose make 36."
+     },
+     "why": {
+      "ar": "30 + 6 = 36.",
+      "en": "30 + 6 = 36."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 عشرات و6 آحاد تساوي 9.",
+      "en": "Because 3 tens and 6 ones make 9."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "في العدد 74 الرقم 7 هو رقم العشرات.",
+      "en": "In 74, the 7 is the tens digit."
+     },
+     "why": {
+      "ar": "74 هي 7 عشرات و4 آحاد.",
+      "en": "74 is 7 tens and 4 ones."
+     },
+     "wrong_why": {
+      "ar": "لأن 7 هو أكبر رقم.",
+      "en": "Because 7 is the biggest digit."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "47 و74 عددان مختلفان.",
+      "en": "47 and 74 are different numbers."
+     },
+     "why": {
+      "ar": "العشرات والآحاد تغير مكانها فتتغير القيمة.",
+      "en": "Tens and ones swap places, so the value changes."
+     },
+     "wrong_why": {
+      "ar": "لأنهما يستخدمان أرقاما مختلفة.",
+      "en": "Because they use different digits."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الرقم 4 في 47 قيمته 4 فقط.",
+      "en": "The 4 in 47 is worth only 4."
+     },
+     "why": {
+      "ar": "هو 4 عشرات، فقيمته 40.",
+      "en": "It is 4 tens, so it is worth 40."
+     },
+     "wrong_why": {
+      "ar": "لأن كل رقم قيمته مثل شكله.",
+      "en": "Because every digit is worth itself."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نكتب 40 ثم 7 هكذا: 407.",
+      "en": "We write 40 and then 7 as 407."
+     },
+     "why": {
+      "ar": "الرقم 7 يأخذ مكان الصفر في 40 فيصير 47.",
+      "en": "The 7 slides over the zero of 40 to make 47."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب ما نسمعه بالترتيب.",
+      "en": "Because we write what we hear in order."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "في الكلام نقول الآحاد أولا، لذلك 47 تكتب 74.",
+      "en": "Arabic says ones first, so 47 is written 74."
+     },
+     "why": {
+      "ar": "نقول الآحاد أولا لكن نكتب العشرات على اليسار.",
+      "en": "We say ones first, but write tens on the left."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب الأرقام بترتيب نطقها.",
+      "en": "Because we write digits in the order we say them."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "في 36 الرقم 3 يعد الآحاد.",
+      "en": "In 36, the 3 counts the ones."
+     },
+     "why": {
+      "ar": "الرقم 3 على اليسار، فهو يعد العشرات.",
+      "en": "The 3 is on the left, so it counts tens."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 أصغر من 6.",
+      "en": "Because 3 is smaller than 6."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "3 حزم من 10 و6 لوحدهم تساوي 9.",
+      "en": "3 bundles of 10 and 6 loose make 9."
+     },
+     "why": {
+      "ar": "30 + 6 = 36 وليس 9.",
+      "en": "30 + 6 = 36, not 9."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 3 و6.",
+      "en": "Because we add 3 and 6."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الرقم 5 في 35 قيمته 50.",
+      "en": "The 5 in 35 is worth 50."
+     },
+     "why": {
+      "ar": "الرقم 5 في خانة الآحاد، فقيمته 5.",
+      "en": "The 5 is in the ones place, so it is worth 5."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 هو الرقم الأكبر.",
+      "en": "Because 5 is the bigger digit."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "4 حزم من 10 و7 جزرات لوحدهم. أنهي عدد؟",
+      "en": "4 bundles of 10 and 7 loose carrots. Which number?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "407 لأننا نقول 40 ثم 7",
+        "en": "407, because we say 40 then 7"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "74 لأننا نقول 7 أولا",
+        "en": "74, because we say 7 first"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "47 لأن 40 + 7 = 47",
+        "en": "47, because 40 + 7 = 47"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "4 عشرات و7 آحاد: 40 + 7 = 47.",
+      "en": "4 tens and 7 ones: 40 + 7 = 47."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "ما قيمة الرقم 6 في 68؟",
+      "en": "What is the value of the 6 in 68?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "60 لأن 6 هي 6 عشرات",
+        "en": "60, because 6 is 6 tens"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 لأنه الرقم 6 فقط",
+        "en": "6, because it is just a 6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "14 لأن 6 + 8 = 14",
+        "en": "14, because 6 + 8 = 14"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الرقم 6 على اليسار. هو 6 عشرات، أي 60.",
+      "en": "The 6 is on the left. It is 6 tens, or 60."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي عدد هو 5 عشرات و2 آحاد؟",
+      "en": "Which number is 5 tens and 2 ones?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "502 لأننا نقول 50 ثم 2",
+        "en": "502, because we say 50 then 2"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "52 لأن 50 + 2 = 52",
+        "en": "52, because 50 + 2 = 52"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "25 لأننا نقول 2 أولا",
+        "en": "25, because we say 2 first"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "5 عشرات هي 50، ومعها 2 آحاد: 52.",
+      "en": "5 tens is 50, plus 2 ones: 52."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "ما رقم العشرات في 83؟",
+      "en": "Which digit is the tens digit in 83?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 لأنه الرقم الأصغر",
+        "en": "3, because it is the smaller digit"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3 لأننا نقوله أولا بالعربية",
+        "en": "3, because Arabic says it first"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8 لأنه على اليسار",
+        "en": "8, because it is on the left"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نكتب العشرات على اليسار، فرقم العشرات هو 8.",
+      "en": "We write tens on the left, so the tens digit is 8."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "ملصق السعر 35 جنيها. كم عشرة في 35؟",
+      "en": "A label says 35 pounds. How many tens in 35?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 عشرات لأن 3 على اليسار",
+        "en": "3 tens, because 3 is on the left"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "5 عشرات لأن 5 هو الأكبر",
+        "en": "5 tens, because 5 is the biggest"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "35 عشرة لأنه العدد كله",
+        "en": "35 tens, because it is the whole number"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "35 هي 3 عشرات و5 آحاد.",
+      "en": "35 is 3 tens and 5 ones."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي عدد هو 2 عشرات و9 آحاد؟",
+      "en": "Which number is 2 tens and 9 ones?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "92 لأن 9 هو الأكبر",
+        "en": "92, because 9 is the biggest"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "209 لأننا نقول 20 ثم 9",
+        "en": "209, because we say 20 then 9"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "29 لأن 20 + 9 = 29",
+        "en": "29, because 20 + 9 = 29"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "2 عشرات هي 20، ومعها 9 آحاد: 29.",
+      "en": "2 tens is 20, plus 9 ones: 29."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات كتابة 3 حزم و6 لوحدهم.",
+      "en": "Put the steps for 3 bundles and 6 loose in order."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعد الحزم: 3",
+        "en": "Count the bundles: 3"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "3 عشرات تساوي 30",
+        "en": "3 tens make 30"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضيف 6 لوحدهم: 30 + 6",
+        "en": "Add the 6 loose: 30 + 6"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب 36",
+        "en": "Write 36"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات بناء العدد 47.",
+      "en": "Put the steps to build 47 in order."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نصنع 4 حزم من 10",
+        "en": "Make 4 bundles of 10"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعدها: 40",
+        "en": "Count them: 40"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضيف 7 أعواد لوحدها",
+        "en": "Add 7 loose sticks"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب 47",
+        "en": "Write 47"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى الرقم على اليسار.",
+     "en": "Look at the digit on the left."
+    },
+    {
+     "ar": "الرقم الأيسر يعد حزم العشرة.",
+     "en": "The left digit counts bundles of ten."
+    },
+    {
+     "ar": "الرقم الأيمن يعد الأعواد المنفردة.",
+     "en": "The right digit counts single sticks."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن العشرات والآحاد؟",
+     "en": "What did you learn about tens and ones?"
+    },
+    {
+     "ar": "أين سترى العشرات والآحاد اليوم؟",
+     "en": "Where will you see tens and ones today?"
+    }
+   ]
+  },
+  "math.L01.s3": {
+   "intro": {
+    "ar": "يلا نقارن الأعداد في مخيم الصحراء.",
+    "en": "Let's compare numbers at the desert camp."
+   },
+   "worked": {
+    "ar": "حسن 38 وليلى 83. 8 عشرات > 3 عشرات. ليلى معاها أكتر.",
+    "en": "Hassan 38, Laila 83. 8 tens > 3 tens. Laila has more."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "للمقارنة ننظر إلى العشرات أولا.",
+      "en": "To compare, look at the tens first."
+     },
+     "why": {
+      "ar": "العشرات قيمتها أكبر من الآحاد.",
+      "en": "Tens are worth more than ones."
+     },
+     "wrong_why": {
+      "ar": "لأننا نقول الآحاد أولا.",
+      "en": "Because we say the ones first."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "41 أكبر من 39.",
+      "en": "41 is greater than 39."
+     },
+     "why": {
+      "ar": "41 فيه 4 عشرات و39 فيه 3 عشرات.",
+      "en": "41 has 4 tens, and 39 has 3 tens."
+     },
+     "wrong_why": {
+      "ar": "لأن 9 أكبر من 1.",
+      "en": "Because 9 is bigger than 1."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "83 > 38.",
+      "en": "83 > 38."
+     },
+     "why": {
+      "ar": "8 عشرات أكبر من 3 عشرات.",
+      "en": "8 tens is more than 3 tens."
+     },
+     "wrong_why": {
+      "ar": "لأن 38 فيه آحاد أكثر.",
+      "en": "Because 38 has more ones."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الجانب العريض من العلامة > يواجه العدد الأكبر.",
+      "en": "The wide side of > faces the greater number."
+     },
+     "why": {
+      "ar": "في 41 > 39 الجانب العريض يواجه 41.",
+      "en": "In 41 > 39, the wide side faces 41."
+     },
+     "wrong_why": {
+      "ar": "لأن الطرف المدبب يواجه العدد الأكبر.",
+      "en": "Because the pointed end faces the greater number."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "لو العشرات متساوية، نقارن الآحاد.",
+      "en": "If the tens are equal, we compare the ones."
+     },
+     "why": {
+      "ar": "العشرات متساوية، فالآحاد هي التي تحدد.",
+      "en": "The tens are equal, so the ones decide."
+     },
+     "wrong_why": {
+      "ar": "لأن العشرات المتساوية تعني عددين متساويين.",
+      "en": "Because equal tens mean equal numbers."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "العلامة = تعني أن العددين متساويان.",
+      "en": "The sign = means the two numbers are equal."
+     },
+     "why": {
+      "ar": "30 = 30 لأن كلاهما 3 عشرات.",
+      "en": "30 = 30 because both are 3 tens."
+     },
+     "wrong_why": {
+      "ar": "لأن العلامة = تعني أن نجمع.",
+      "en": "Because the sign = means add."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "39 أكبر من 41 لأن 9 أكبر من 1.",
+      "en": "39 is greater than 41 because 9 is bigger than 1."
+     },
+     "why": {
+      "ar": "41 فيه 4 عشرات و39 فيه 3 فقط.",
+      "en": "41 has 4 tens, and 39 has only 3."
+     },
+     "wrong_why": {
+      "ar": "لأن رقم الآحاد يقرر أولا.",
+      "en": "Because the ones digit decides first."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "العلامة > تشير إلى العدد الأكبر.",
+      "en": "The sign > points to the bigger number."
+     },
+     "why": {
+      "ar": "الجانب العريض يواجه العدد الأكبر.",
+      "en": "The wide side faces the bigger number."
+     },
+     "wrong_why": {
+      "ar": "لأن الطرف المدبب ينظر إلى العدد الكبير.",
+      "en": "Because the pointed end looks at the big number."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "52 أصغر من 49.",
+      "en": "52 is less than 49."
+     },
+     "why": {
+      "ar": "5 عشرات أكبر من 4 عشرات، فـ 52 > 49.",
+      "en": "5 tens is more than 4 tens, so 52 > 49."
+     },
+     "wrong_why": {
+      "ar": "لأن 2 أصغر من 9.",
+      "en": "Because 2 is smaller than 9."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "56 يساوي 52 لأن لهما 5 عشرات.",
+      "en": "56 equals 52 because both have 5 tens."
+     },
+     "why": {
+      "ar": "العشرات متساوية فنقارن الآحاد: 6 > 2.",
+      "en": "The tens are equal, so ones decide: 6 > 2."
+     },
+     "wrong_why": {
+      "ar": "لأن العشرات متساوية فقط.",
+      "en": "Because the tens are the same."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "نقرأ 41 > 39 هكذا: 41 أصغر من 39.",
+      "en": "We read 41 > 39 as 41 is less than 39."
+     },
+     "why": {
+      "ar": "نقرأها: 41 أكبر من 39.",
+      "en": "It reads: 41 is greater than 39."
+     },
+     "wrong_why": {
+      "ar": "لأن العلامة تشير إلى 39.",
+      "en": "Because the sign points to 39."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "العدد الذي فيه آحاد أكثر هو دائما الأكبر.",
+      "en": "The number with more ones is always greater."
+     },
+     "why": {
+      "ar": "العشرات: 1 في 19 و2 في 21. لذلك 21 أكبر.",
+      "en": "Tens: 1 in 19, 2 in 21. So 21 is more."
+     },
+     "wrong_why": {
+      "ar": "لأن الآحاد في آخر العدد.",
+      "en": "Because the ones are at the end of the number."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "علبتا بسكوت سعرهما 15 و12 جنيها. أيهما أرخص؟",
+      "en": "Two biscuit packs cost 15 and 12 pounds. Which is cheaper?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "15 لأن 5 آحاد أكثر من 2",
+        "en": "15, because 5 ones is more than 2"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "12 لأن العشرات متساوية و2 < 5",
+        "en": "12, because the tens are equal and 2 < 5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "السعران متساويان لأن العشرات متساوية",
+        "en": "Same price, because the tens are equal"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "العشرات متساوية، فنقارن الآحاد: 2 < 5.",
+      "en": "The tens are equal, so we compare ones: 2 < 5."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي جملة صحيحة؟",
+      "en": "Which sentence is true?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "41 < 39 لأن 9 أكبر من 1",
+        "en": "41 < 39, because 9 is bigger than 1"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "41 < 39 لأن 41 يأتي أولا",
+        "en": "41 < 39, because 41 comes first"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "41 > 39 لأن 4 عشرات أكثر من 3",
+        "en": "41 > 39, because 4 tens is more than 3"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "41 فيه 4 عشرات و39 فيه 3. لذلك 41 > 39.",
+      "en": "41 has 4 tens, 39 has 3. So 41 > 39."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "اختر العلامة: 56 _ 52.",
+      "en": "Choose the sign: 56 _ 52."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "56 > 52 لأن 6 آحاد أكثر من 2",
+        "en": "56 > 52, because 6 ones is more than 2"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "56 = 52 لأن العشرات متساوية",
+        "en": "56 = 52, because the tens are equal"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "56 < 52 لأن 5 قبل 2",
+        "en": "56 < 52, because 5 comes before 2"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "العشرات متساوية. الآحاد: 6 > 2، فـ 56 > 52.",
+      "en": "The tens are equal. Ones: 6 > 2, so 56 > 52."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "ليلى معاها 28 ملصقا. عمر معاه 31. مين معاه أكتر؟",
+      "en": "Laila has 28 stickers. Omar has 31. Who has more?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ليلى لأن 8 أكبر من 1",
+        "en": "Laila, because 8 is bigger than 1"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "عمر لأن 3 عشرات أكثر من 2",
+        "en": "Omar, because 3 tens is more than 2"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "متساويان لأن 2 و3 قريبان",
+        "en": "Same, because 2 and 3 are close"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نقارن العشرات أولا: 3 عشرات أكثر من 2.",
+      "en": "Compare the tens first: 3 tens is more than 2."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "كيف نقرأ 41 > 39؟",
+      "en": "How do we read 41 > 39?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "41 أصغر من 39",
+        "en": "41 is less than 39"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "39 أكبر من 41",
+        "en": "39 is greater than 41"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "41 أكبر من 39",
+        "en": "41 is greater than 39"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نقرأ من اليسار: 41 أكبر من 39.",
+      "en": "We read left to right: 41 is greater than 39."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الجانب العريض من العلامة يواجه أي عدد؟",
+      "en": "The wide side of the sign faces which number?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "يواجه العدد الأكبر",
+        "en": "It faces the greater number"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "يواجه العدد الأصغر",
+        "en": "It faces the smaller number"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "يواجه الجهة اليمنى دائما",
+        "en": "It always faces the right side"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الجانب العريض يواجه العدد الأكبر.",
+      "en": "The wide side faces the greater number."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات مقارنة 38 و83.",
+      "en": "Put the steps to compare 38 and 83 in order."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ننظر إلى العشرات: 3 و8",
+        "en": "Look at the tens: 3 and 8"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "8 عشرات أكثر من 3 عشرات",
+        "en": "8 tens is more than 3 tens"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول 83 أكبر من 38",
+        "en": "Say 83 is greater than 38"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب الأعداد من الأصغر إلى الأكبر.",
+      "en": "Order the numbers from smallest to largest."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "19",
+        "en": "19"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "25",
+        "en": "25"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "41",
+        "en": "41"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "60",
+        "en": "60"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى العشرات أولا.",
+     "en": "Look at the tens first."
+    },
+    {
+     "ar": "أي عدد فيه حزم عشرة أكثر؟",
+     "en": "Which number has more bundles of ten?"
+    },
+    {
+     "ar": "إذا تساوت العشرات فانظر إلى الآحاد.",
+     "en": "If the tens are equal, look at the ones."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن مقارنة الأعداد؟",
+     "en": "What did you learn about comparing numbers?"
+    },
+    {
+     "ar": "أين ستقارن أعدادا اليوم؟",
+     "en": "Where will you compare numbers today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "لوحة نتائج اللعبة",
+   "en": "Game score board"
+  },
+  "stem": {
+   "ar": "نصمم لوحة نتائج للعبة في الاستوديو.",
+   "en": "We design a score board in the game studio."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نعد النجوم بالقفزات: 5، 10، 15",
+     "en": "Count the stars by jumps: 5, 10, 15"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نكتب 3 عشرات و4 آحاد هكذا: 34",
+     "en": "Write 3 tens and 4 ones as 34"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نقارن نتيجتين: 34 و43",
+     "en": "Compare two scores: 34 and 43"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نقول إن 43 أكبر من 34",
+     "en": "Say that 43 is greater than 34"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "نبدأ بالعد ثم الكتابة ثم المقارنة.",
+    "en": "Start with counting, then writing, then comparing."
+   },
+   {
+    "ar": "في المقارنة ننظر إلى العشرات أولا.",
+    "en": "When comparing, look at the tens first."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "رحلة المدرسة",
+    "en": "School trip"
+   },
+   "stem": {
+    "ar": "4 حافلات في كل حافلة 10 أطفال. 3 أطفال زيادة. كم طفلا؟",
+    "en": "4 buses with 10 kids each. 3 more kids. How many kids?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "7 أطفال لأن 4 + 3 = 7",
+      "en": "7 kids, because 4 + 3 = 7"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "43 طفلا: 4 عشرات و3 آحاد",
+      "en": "43 kids: 4 tens and 3 ones"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "34 طفلا: 3 عشرات و4 آحاد",
+      "en": "34 kids: 3 tens and 4 ones"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "10، 20، 30، 40 ثم 3 زيادة: 43.",
+    "en": "10, 20, 30, 40 and 3 more make 43."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "عيادة الحي",
+    "en": "Clinic waiting room"
+   },
+   "stem": {
+    "ar": "أ: 2 صفوف بـ 5 كراسي. ب: 12 كرسيا. أيهما أكثر؟",
+    "en": "A: 2 rows of 5 chairs. B: 12 chairs. Which has more?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "أ أكثر لأن 5 أكبر من 2",
+      "en": "A has more, because 5 is bigger than 2"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "متساويان لأن لكل منهما 1 عشرة",
+      "en": "Equal, because both have 1 ten"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "ب أكثر لأن 12 أكبر من 10",
+      "en": "B has more, because 12 is greater than 10"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "2 قفزات بـ 5 تصل إلى 10. 12 > 10، فـ ب أكثر.",
+    "en": "2 jumps of 5 reach 10. 12 > 10, so B has more."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "رتب الجمل",
+   "en": "Sort the sentences"
+  },
+  "stem": {
+   "ar": "ضع كل جملة في مكانها: صحيحة أو غير صحيحة.",
+   "en": "Put each sentence where it fits: true or not true."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "4 حزم من 10 و7 لوحدهم تساوي 47",
+     "en": "4 bundles of 10 and 7 loose make 47"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "الرقم 3 في 36 قيمته 3",
+     "en": "The 3 in 36 is worth 3"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "4 قفزات بـ 5 تنتهي عند 20",
+     "en": "4 jumps of 5 end at 20"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "39 أكبر من 41",
+     "en": "39 is greater than 41"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "6 أكياس في كل كيس 5 تساوي 30",
+     "en": "6 bags of 5 make 30"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "2 عشرات و9 آحاد تكتب 209",
+     "en": "2 tens and 9 ones is written 209"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "انظر إلى العشرات أولا.",
+    "en": "Look at the tens first."
+   },
+   {
+    "ar": "عد القفزات واحدة بعد الأخرى.",
+    "en": "Count the jumps one after another."
+   }
+  ]
+ }
+}
