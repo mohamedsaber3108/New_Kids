@@ -1,0 +1,240 @@
+{
+ "domain": "ai",
+ "level": 3,
+ "skills": {
+  "ai.L03.s1": {
+   "intro": {"ar": "أهلا! يلا نفرز الحاجات بخاصية واحدة.", "en": "Hi! Let's sort things by one feature."},
+   "worked": {"ar": "ليلى فرزت 6 قمصان باللون: 3 حمرا و3 بيضا.", "en": "Laila sorted 6 shirts by colour: 3 red, 3 white."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "للفرز، اختر خاصية واحدة تنظر إليها.", "en": "To sort, pick one feature to look at."}, "why": {"ar": "ثم تدخل كل قطعة مجموعتها بهذه الخاصية فقط.", "en": "Then each item goes by that feature only."}, "wrong_why": {"ar": "لأن لكل قطعة خاصية واحدة فقط.", "en": "Because each item has only one feature."}},
+    {"id": "t2", "text": {"ar": "اللون خاصية يمكنك أن تراها.", "en": "Colour is a feature you can see."}, "why": {"ar": "يمكنك ملاحظته على الشيء.", "en": "You can observe it on an object."}, "wrong_why": {"ar": "لأن اللون لا يتغير أبدا.", "en": "Because colour never changes."}},
+    {"id": "t3", "text": {"ar": "الحجم خاصية من خصائص الشيء.", "en": "Size is a feature of an object."}, "why": {"ar": "البطيخة أكبر من حبة العنب.", "en": "A watermelon is bigger than a grape."}, "wrong_why": {"ar": "لأن الحجم يظهر في الفاكهة فقط.", "en": "Because size shows only in fruit."}},
+    {"id": "t4", "text": {"ar": "القمصان الحمراء والبيضاء مجموعات حسب اللون.", "en": "Red shirts and white shirts are groups by colour."}, "why": {"ar": "كل قميص يدخل مجموعته بلونه فقط.", "en": "Each shirt goes by its colour only."}, "wrong_why": {"ar": "لأن القمصان الحمراء أجمل.", "en": "Because red shirts look nicer."}},
+    {"id": "t5", "text": {"ar": "يمكن فرز الأشياء نفسها حسب الحجم أيضا.", "en": "The same items can be sorted by size too."}, "why": {"ar": "الفرز بالحجم يعطي مجموعات أخرى، وكلاهما صحيح.", "en": "Sorting by size gives other groups, both fine."}, "wrong_why": {"ar": "لأن الحجم أفضل خاصية.", "en": "Because size is the best feature."}},
+    {"id": "t6", "text": {"ar": "ذكر الخاصية قبل الفرز يساعدك على استخدام قاعدة واحدة.", "en": "Saying your feature before sorting helps you use one rule."}, "why": {"ar": "هكذا تستخدم قاعدة واضحة مع كل القطع.", "en": "Then you use one clear rule for all items."}, "wrong_why": {"ar": "لأن الخاصية يجب أن تكون لونا.", "en": "Because the feature must be a colour."}},
+    {"id": "f1", "text": {"ar": "يمكنك تغيير الخاصية في منتصف الفرز.", "en": "You can change the feature halfway through sorting."}, "why": {"ar": "يجب استخدام القاعدة نفسها مع كل القطع.", "en": "One rule must be used for all items."}, "wrong_why": {"ar": "لأن الأشياء الكبيرة أهم.", "en": "Because big things matter more."}},
+    {"id": "f2", "text": {"ar": "هناك طريقة واحدة صحيحة فقط لفرز المجموعة.", "en": "There is only one right way to sort a set."}, "why": {"ar": "اللون والحجم قد يكونان صحيحين معا.", "en": "Colour and size can both be right."}, "wrong_why": {"ar": "لأن اللون هو الاختيار الأفضل دائما.", "en": "Because colour is always the best choice."}},
+    {"id": "f3", "text": {"ar": "في الفرز باللون، الأشياء الكبيرة تجتمع معا.", "en": "In a colour sort, big things go together."}, "why": {"ar": "اللون وحده يحدد المجموعة وليس الحجم.", "en": "Only colour decides the group, not size."}, "wrong_why": {"ar": "لأن الأشياء الكبيرة تأتي أولا.", "en": "Because big things come first."}},
+    {"id": "f4", "text": {"ar": "الخاصية شيء لا يمكنك رؤيته.", "en": "A feature is something you cannot see."}, "why": {"ar": "اللون والحجم والشكل كلها يمكن ملاحظتها.", "en": "Colour, size and shape can all be observed."}, "wrong_why": {"ar": "لأن الخصائص مخفية في الداخل.", "en": "Because features are hidden inside."}},
+    {"id": "f5", "text": {"ar": "الفرز باللون يحتاج قاعدة للحجم أيضا.", "en": "A colour sort needs a size rule too."}, "why": {"ar": "خاصية واحدة تكفي لعملية فرز واحدة.", "en": "One feature is enough for one sort."}, "wrong_why": {"ar": "لأن كل فرز يحتاج قاعدتين.", "en": "Because every sort needs two rules."}},
+    {"id": "f6", "text": {"ar": "في فرز واحد، القطعة قد تكون في مجموعات كثيرة.", "en": "In one sort, an item can be in many groups."}, "why": {"ar": "كل قطعة تدخل مجموعة واحدة حسب الخاصية.", "en": "Each item goes in one group by the feature."}, "wrong_why": {"ar": "لأن القطعة تشبه كل المجموعات.", "en": "Because an item looks like every group."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "افرز أصداف الشاطئ بالحجم. أنهي واحدة مع الصدفة الكبيرة؟", "en": "Sort beach shells by size. Which goes with a big shell?"}, "options": [
+      {"id": "a", "text": {"ar": "صدفة حمراء صغيرة", "en": "A small red shell"}},
+      {"id": "b", "text": {"ar": "صدفة بيضاء كبيرة", "en": "A big white shell"}},
+      {"id": "c", "text": {"ar": "صدفة بيضاء صغيرة", "en": "A small white shell"}}], "answer": "b", "explain": {"ar": "الحجم هو اللي بيحدد، فالكبيرة مع الكبيرة.", "en": "Size decides, so big goes with big."}},
+    {"id": "c2", "stem": {"ar": "افرز الأصص باللون. أنهي واحد ينضم للأحمر؟", "en": "Sort pots by colour. Which joins the red pots?"}, "options": [
+      {"id": "a", "text": {"ar": "أصيص أزرق صغير", "en": "A small blue pot"}},
+      {"id": "b", "text": {"ar": "أصيص أزرق كبير", "en": "A big blue pot"}},
+      {"id": "c", "text": {"ar": "أصيص أحمر صغير", "en": "A small red pot"}}], "answer": "c", "explain": {"ar": "اللون هو القاعدة، فالأحمر مع الأحمر.", "en": "Colour is the rule, so red goes with red."}},
+    {"id": "c3", "stem": {"ar": "في استوديو الألعاب، بنفرز العملات بالشكل. بنراجع إيه؟", "en": "At the studio, we sort coins by shape. What do we check?"}, "options": [
+      {"id": "a", "text": {"ar": "شكل كل عملة", "en": "Each coin's shape"}},
+      {"id": "b", "text": {"ar": "لون كل عملة", "en": "Each coin's colour"}},
+      {"id": "c", "text": {"ar": "حجم كل عملة", "en": "Each coin's size"}}], "answer": "a", "explain": {"ar": "الفرز بالشكل يعني نبص على الشكل بس.", "en": "Sorting by shape means looking at shape only."}},
+    {"id": "c4", "stem": {"ar": "عمر بيفرز باللون. وفي النص حط قميصا لأنه كبير. إيه اللي حصل؟", "en": "Omar sorts by colour. One shirt goes in because it is big."}, "options": [
+      {"id": "a", "text": {"ar": "فرز ببطء شديد", "en": "He sorted too slowly"}},
+      {"id": "b", "text": {"ar": "اختار لونا سيئا", "en": "He picked a bad colour"}},
+      {"id": "c", "text": {"ar": "غير الخاصية في المنتصف", "en": "He changed the feature halfway"}}], "answer": "c", "explain": {"ar": "لازم نستخدم نفس الخاصية مع كل القطع.", "en": "We must use one feature for all items."}},
+    {"id": "c5", "stem": {"ar": "مينا فرز كل الكور باللون. وبعدين كلها بالحجم. ينفع؟", "en": "Mina sorts all balls by colour. Then all by size. Fine?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، طريقة واحدة فقط صحيحة", "en": "No, only one way is right"}},
+      {"id": "b", "text": {"ar": "نعم، كل فرز يستخدم خاصية واضحة", "en": "Yes, each sort uses one clear feature"}},
+      {"id": "c", "text": {"ar": "لا، لا يمكن فرز الكور مرتين", "en": "No, balls cannot be sorted again"}}], "answer": "b", "explain": {"ar": "الاتنين صح، لأن كل فرز بخاصية واضحة.", "en": "Both are right, as each uses a clear feature."}},
+    {"id": "c6", "stem": {"ar": "قبل الفرز، ليلى تقول إيه الأول؟", "en": "Before sorting, what should Laila say first?"}, "options": [
+      {"id": "a", "text": {"ar": "الخاصية التي ستستخدمها", "en": "The feature she will use"}},
+      {"id": "b", "text": {"ar": "المجموعة التي تحبها أكثر", "en": "The group she likes most"}},
+      {"id": "c", "text": {"ar": "القطعة التي تريدها أكثر", "en": "The item she wants most"}}], "answer": "a", "explain": {"ar": "نقول الخاصية الأول عشان القاعدة تبقى واضحة.", "en": "Naming the feature first keeps the rule clear."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات الفرز بخاصية.", "en": "Put the steps of a sort in order."}, "items": [
+      {"id": "i1", "text": {"ar": "اختر خاصية واحدة، مثل اللون", "en": "Choose one feature, like colour"}},
+      {"id": "i2", "text": {"ar": "انظر إلى لون كل قطعة", "en": "Look at the colour of each item"}},
+      {"id": "i3", "text": {"ar": "ضع كل قطعة في مجموعتها", "en": "Put each item in its group"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات إعادة الفرز.", "en": "Put the steps of a re-sort in order."}, "items": [
+      {"id": "i1", "text": {"ar": "افرز القطع باللون", "en": "Sort the items by colour"}},
+      {"id": "i2", "text": {"ar": "اختر خاصية مختلفة، مثل الحجم", "en": "Pick a different feature, like size"}},
+      {"id": "i3", "text": {"ar": "افرز القطع نفسها بالحجم", "en": "Sort the same items by size"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى شيء واحد في كل قطعة.", "en": "Look at one thing about each item."},
+    {"ar": "هل تحكم الخاصية نفسها كل القطع؟", "en": "Does the same feature rule every item?"},
+    {"ar": "ما الذي ستنظر إليه في كل القطع؟", "en": "What will you look at in every item?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الفرز؟", "en": "What did you learn about sorting?"},
+    {"ar": "هتفرز إيه في البيت؟", "en": "What will you sort at home?"}
+   ]
+  },
+  "ai.L03.s2": {
+   "intro": {"ar": "أهلا! النهارده بنفرز باللون والحجم مع بعض.", "en": "Hi! Today we sort by colour and size together."},
+   "worked": {"ar": "مينا عمل جدول ولقى 4 مجموعات من الفوانيس.", "en": "Mina made a grid and found 4 groups of lanterns."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الفرز باللون والحجم يصنع مجموعات تطابق الاثنين.", "en": "Sorting by colour and size makes groups matching both."}, "why": {"ar": "كل مجموعة تحتاج الخاصيتين في وقت واحد.", "en": "Each group needs both features at once."}, "wrong_why": {"ar": "لأن كل مجموعة لها اللون نفسه.", "en": "Because every group has the same colour."}},
+    {"id": "t2", "text": {"ar": "الفانوس الأحمر الكبير في مجموعة الأحمر الكبير.", "en": "A big red lantern belongs in the big red group."}, "why": {"ar": "هو كبير وهو أحمر.", "en": "It is big and it is red."}, "wrong_why": {"ar": "لأن الأحمر أكبر الألوان.", "en": "Because red is the biggest colour."}},
+    {"id": "t3", "text": {"ar": "الجدول فيه صفوف وأعمدة.", "en": "A grid has rows and columns."}, "why": {"ar": "يمكن أن تعرض الأعمدة اللون والصفوف الحجم.", "en": "Columns can show colour, rows can show size."}, "wrong_why": {"ar": "لأن الجدول له خط واحد فقط.", "en": "Because a grid has only one line."}},
+    {"id": "t4", "text": {"ar": "لونان وحجمان يعطيان 4 صناديق، أكثر من 2.", "en": "Two colours and two sizes give 4 boxes, more than 2."}, "why": {"ar": "كل لون يقترن بكل حجم.", "en": "Each colour pairs with each size."}, "wrong_why": {"ar": "لأن الحجم يلغي اللون.", "en": "Because size cancels colour."}},
+    {"id": "t5", "text": {"ar": "قد تكون مجموعة فارغة.", "en": "A group can be empty."}, "why": {"ar": "ربما لا توجد قطعة زرقاء صغيرة.", "en": "Maybe there is no small blue item."}, "wrong_why": {"ar": "لأن المجموعات الفارغة أخطاء.", "en": "Because empty groups are mistakes."}},
+    {"id": "t6", "text": {"ar": "الفانوس الأحمر الصغير لا يناسب صندوق الأحمر الكبير.", "en": "A small red lantern does not fit the big red box."}, "why": {"ar": "هو أحمر لكنه ليس كبيرا.", "en": "It is red, but it is not big."}, "wrong_why": {"ar": "لأن الأشياء الصغيرة ليست حمراء.", "en": "Because small things are not red."}},
+    {"id": "f1", "text": {"ar": "القطعة تناسب المجموعة إذا طابقت خاصية واحدة.", "en": "An item fits a group if it matches one feature."}, "why": {"ar": "يجب أن تطابق الخاصيتين معا.", "en": "It must match both features."}, "wrong_why": {"ar": "لأن إحدى الخاصيتين هي الأهم.", "en": "Because one feature is the main one."}},
+    {"id": "f2", "text": {"ar": "اللون والحجم يعطيان مجموعات أقل من اللون وحده.", "en": "Colour and size make fewer groups than colour alone."}, "why": {"ar": "كل لون ينقسم بالحجم، فتزيد المجموعات.", "en": "Each colour splits by size, so groups grow."}, "wrong_why": {"ar": "لأن القواعد الإضافية تدمج المجموعات.", "en": "Because extra rules make groups merge."}},
+    {"id": "f3", "text": {"ar": "الفانوس الأصفر الكبير يناسب صندوق الأصفر الصغير.", "en": "A big yellow lantern fits the small yellow box."}, "why": {"ar": "هو أصفر لكنه ليس صغيرا.", "en": "It is yellow, but it is not small."}, "wrong_why": {"ar": "لأن الأصفر هو الخاصية الوحيدة.", "en": "Because yellow is the only feature."}},
+    {"id": "f4", "text": {"ar": "القطعة قد تجلس في صناديق كثيرة من الجدول.", "en": "An item can sit in many boxes of the grid."}, "why": {"ar": "هي تناسب الصندوق الذي تطابق فيه الاثنين فقط.", "en": "It fits only the box where both match."}, "wrong_why": {"ar": "لأن الصناديق يمكن أن تتداخل.", "en": "Because boxes can overlap."}},
+    {"id": "f5", "text": {"ar": "في الجدول، الصفوف والأعمدة تعرض اللون نفسه.", "en": "In a grid, rows and columns both show colour."}, "why": {"ar": "عمود للون وصف للحجم، أي خاصيتان مختلفتان.", "en": "One shows colour and the other shows size, so different features."}, "wrong_why": {"ar": "لأن الجدول يعرض خاصية واحدة.", "en": "Because a grid shows one feature."}},
+    {"id": "f6", "text": {"ar": "الآلة لا تستخدم أكثر من خاصية واحدة أبدا.", "en": "A machine never uses more than one feature."}, "why": {"ar": "الآلات تجمع الخصائص لتفرق بين الأشياء.", "en": "Machines combine features to tell things apart."}, "wrong_why": {"ar": "لأن الآلات تنظر إلى اللون فقط.", "en": "Because machines look only at colour."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "صندوق الخير: قميص أزرق صغير. أنهي مجموعة؟", "en": "Charity box: a small blue shirt. Which group?"}, "options": [
+      {"id": "a", "text": {"ar": "قمصان زرقاء صغيرة", "en": "Small blue shirts"}},
+      {"id": "b", "text": {"ar": "قمصان زرقاء كبيرة", "en": "Big blue shirts"}},
+      {"id": "c", "text": {"ar": "قمصان حمراء صغيرة", "en": "Small red shirts"}}], "answer": "a", "explain": {"ar": "هو أزرق وصغير، فالمجموعة دي بس.", "en": "It is blue and small, so only this group."}},
+    {"id": "c2", "stem": {"ar": "أحمر أو أصفر، كبير أو صغير. كام مربع في الجدول؟", "en": "Red or yellow, big or small. How many boxes?"}, "options": [
+      {"id": "a", "text": {"ar": "3 مربعات", "en": "3 boxes"}},
+      {"id": "b", "text": {"ar": "4 مربعات", "en": "4 boxes"}},
+      {"id": "c", "text": {"ar": "6 مربعات", "en": "6 boxes"}}], "answer": "b", "explain": {"ar": "كل لون مع كل حجم يطلع 4 مربعات.", "en": "Each colour with each size makes 4 boxes."}},
+    {"id": "c3", "stem": {"ar": "أداة فضاء كبيرة ومستديرة وصلت. أنهي صندوق؟", "en": "A big round space tool arrives. Which box?"}, "options": [
+      {"id": "a", "text": {"ar": "أدوات مستديرة صغيرة", "en": "Small round tools"}},
+      {"id": "b", "text": {"ar": "أدوات مربعة كبيرة", "en": "Big square tools"}},
+      {"id": "c", "text": {"ar": "أدوات مستديرة كبيرة", "en": "Big round tools"}}], "answer": "c", "explain": {"ar": "لازم تبقى كبيرة ومستديرة مع بعض.", "en": "It must be big and round together."}},
+    {"id": "c4", "stem": {"ar": "الأداة صغيرة ومستديرة. ليه مش في صندوق المستدير الكبير؟", "en": "This tool is small and round. Why not the big round box?"}, "options": [
+      {"id": "a", "text": {"ar": "هي مستديرة لكنها ليست كبيرة", "en": "It is round but not big"}},
+      {"id": "b", "text": {"ar": "الأدوات المستديرة لا تحتاج صندوقا", "en": "Round tools need no box"}},
+      {"id": "c", "text": {"ar": "الأدوات الصغيرة تناسب أي صندوق", "en": "Small tools fit any box"}}], "answer": "a", "explain": {"ar": "هي مستديرة بس مش كبيرة. لازم الاتنين.", "en": "It is round but not big. It needs both."}},
+    {"id": "c5", "stem": {"ar": "كل القطع اتفرزت. الصندوق الأزرق الصغير فاضي. ده معناه إيه؟", "en": "Everything is sorted. The small blue box is empty. Why?"}, "options": [
+      {"id": "a", "text": {"ar": "الجدول معطل", "en": "The grid is broken"}},
+      {"id": "b", "text": {"ar": "لا توجد قطعة تطابق الخاصيتين", "en": "No item matches both features"}},
+      {"id": "c", "text": {"ar": "نسي أحد أن يفرز", "en": "Someone forgot to sort"}}], "answer": "b", "explain": {"ar": "مفيش حاجة تطابق الاتنين، وده عادي.", "en": "No item matches both, and that is fine."}},
+    {"id": "c6", "stem": {"ar": "أنهي حاجة تناسب صندوق الأصفر الكبير؟", "en": "Which item fits the big yellow box?"}, "options": [
+      {"id": "a", "text": {"ar": "قطعة حمراء كبيرة", "en": "A big red item"}},
+      {"id": "b", "text": {"ar": "قطعة صفراء صغيرة", "en": "A small yellow item"}},
+      {"id": "c", "text": {"ar": "قطعة صفراء كبيرة", "en": "A big yellow item"}}], "answer": "c", "explain": {"ar": "هي صفرا وكبيرة، الاتنين مع بعض.", "en": "It is yellow and big, both together."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات جدول الفوانيس.", "en": "Order the steps of the lantern grid."}, "items": [
+      {"id": "i1", "text": {"ar": "اختر اللون والحجم كخاصيتين", "en": "Pick colour and size as features"}},
+      {"id": "i2", "text": {"ar": "ارسم أعمدة للون وصفوفا للحجم", "en": "Draw columns for colour, rows for size"}},
+      {"id": "i3", "text": {"ar": "ضع كل فانوس في صندوقه", "en": "Put each lantern in its matching box"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات وضع فانوس في صندوق.", "en": "Order the steps to place one lantern."}, "items": [
+      {"id": "i1", "text": {"ar": "اقرأ عناوين الصناديق", "en": "Read the box labels"}},
+      {"id": "i2", "text": {"ar": "تأكد أن الفانوس يطابق العنوانين", "en": "Check the lantern matches the labels"}},
+      {"id": "i3", "text": {"ar": "ضعه في الصندوق", "en": "Drop it in the box"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى أكثر من شيء في كل قطعة.", "en": "Look at more than one thing per item."},
+    {"ar": "هل تنطبق الخاصيتان معا على القطعة؟", "en": "Do both features fit the item together?"},
+    {"ar": "ابحث عن الصندوق الذي تطابق عناوينه كلها.", "en": "Find the box whose labels all match."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الجدول؟", "en": "What did you learn about the grid?"},
+    {"ar": "هتفرز إيه باللون والحجم؟", "en": "What will you sort by colour and size?"}
+   ]
+  },
+  "ai.L03.s3": {
+   "intro": {"ar": "أهلا! القاعدة بتقول ليه كل حاجة في مكانها.", "en": "Hi! A rule says why each item goes where."},
+   "worked": {"ar": "قاعدة رقية: الفاكهة الصفرا في صندوق أ، والحمرا في ب.", "en": "Rokaya's rule: yellow fruit to box A, red fruit to box B."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "قاعدة الفرز تقول أي خاصية تحدد المجموعة.", "en": "A sorting rule says which feature decides the group."}, "why": {"ar": "كل من يستخدمها يحصل على المجموعات نفسها.", "en": "Anyone using it gets the same groups."}, "wrong_why": {"ar": "لأن القواعد تكتبها الآلات فقط.", "en": "Because rules are made by machines only."}},
+    {"id": "t2", "text": {"ar": "القاعدة الجيدة تعطي الجميع المجموعات نفسها.", "en": "A good rule gives everyone the same groups."}, "why": {"ar": "هي تقول بالضبط ماذا ننظر إليه.", "en": "It says exactly what to look at."}, "wrong_why": {"ar": "لأن الجميع يحبون الأشياء نفسها.", "en": "Because everyone likes the same things."}},
+    {"id": "t3", "text": {"ar": "يمكن كتابة القاعدة بصيغة: إذا كان ... فإن ...", "en": "A rule can be written as: if ... then ..."}, "why": {"ar": "إذا كانت صفراء، فهي في الصندوق أ.", "en": "If it is yellow, then box A."}, "wrong_why": {"ar": "لأن القواعد يجب أن تكون طويلة.", "en": "Because rules must be long."}},
+    {"id": "t4", "text": {"ar": "القاعدة الجيدة تنفع مع القطع الجديدة أيضا.", "en": "A good rule also works on new items."}, "why": {"ar": "الفلفل الأحمر يذهب إلى الصندوق ب بالقاعدة نفسها.", "en": "A red pepper goes to box B by the same rule."}, "wrong_why": {"ar": "لأن القطع الجديدة تقلد القديمة.", "en": "Because new items copy old ones."}},
+    {"id": "t5", "text": {"ar": "الأشياء في الصندوق الواحد تتشابه في خاصية.", "en": "Items in one box share a feature."}, "why": {"ar": "الموز والليمون والمانجو صفراء أو برتقالية مائلة للأصفر.", "en": "Banana, lemon and mango are yellow or yellow-orange."}, "wrong_why": {"ar": "لأن لها الاسم نفسه.", "en": "Because they have the same name."}},
+    {"id": "t6", "text": {"ar": "يمكنك اختبار القاعدة بقطعة جديدة.", "en": "You can test a rule with a new item."}, "why": {"ar": "إذا قالت القاعدة أين تذهب فهي تعمل.", "en": "If the rule says where it goes, it works."}, "wrong_why": {"ar": "لأن الاختبار يجعل القواعد أقصر.", "en": "Because tests make rules shorter."}},
+    {"id": "f1", "text": {"ar": "«وضعتها حيث تبدو جميلة» قاعدة واضحة.", "en": "'I put them where they looked nice' is a clear rule."}, "why": {"ar": "صديق آخر قد يحصل على مجموعات مختلفة.", "en": "A friend could get different groups from it."}, "wrong_why": {"ar": "لأن الأشياء الجميلة تفرز جيدا دائما.", "en": "Because nice things are always sorted well."}},
+    {"id": "f2", "text": {"ar": "قاعدة جيدة لا تحتاج أن تنفع مع قطعة جديدة.", "en": "A good rule does not need to work on new items."}, "why": {"ar": "إذا لم تنفع مع الجديد فهي ناقصة.", "en": "If it fails on new items, it is not finished."}, "wrong_why": {"ar": "لأن القطع الجديدة غير مهمة.", "en": "Because new items are not important."}},
+    {"id": "f3", "text": {"ar": "الناس يستخدمون القاعدة الواضحة نفسها ويحصلون على مجموعات مختلفة.", "en": "People use the same clear rule and get different groups."}, "why": {"ar": "القاعدة الواضحة تعطي المجموعات نفسها.", "en": "A clear rule gives the same groups."}, "wrong_why": {"ar": "لأن لكل شخص ذوقا مختلفا.", "en": "Because people have different tastes."}},
+    {"id": "f4", "text": {"ar": "القاعدة لا تحتاج إلى ذكر أي خاصية.", "en": "A rule does not need to name any feature."}, "why": {"ar": "القاعدة تقول أي خاصية تحدد المجموعة.", "en": "A rule says which feature decides."}, "wrong_why": {"ar": "لأن القطع تعرف مجموعتها وحدها.", "en": "Because items already know their group."}},
+    {"id": "f5", "text": {"ar": "الموز والليمون والمانجو في الصندوق أ لأنها كبيرة.", "en": "Banana, lemon and mango are in box A because they are big."}, "why": {"ar": "هي في الصندوق أ لأنها صفراء.", "en": "They are in box A because they are yellow."}, "wrong_why": {"ar": "لأن الصندوق أ أكبر صندوق.", "en": "Because box A is the biggest box."}},
+    {"id": "f6", "text": {"ar": "القاعدة غير الواضحة تعطي الجميع المجموعات نفسها.", "en": "An unclear rule gives everyone the same groups."}, "why": {"ar": "القاعدة غير الواضحة قد تعطي مجموعات مختلفة.", "en": "An unclear rule can give different groups."}, "wrong_why": {"ar": "لأن الجميع يفهمون الأمر نفسه.", "en": "Because everyone understands it the same way."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الصندوق الأزرق للبلاستيك والأخضر للورق. القاعدة إيه؟", "en": "Blue bin: plastic. Green bin: paper. What is the rule?"}, "options": [
+      {"id": "a", "text": {"ar": "المادة تقرر: البلاستيك في الأزرق والورق في الأخضر", "en": "Material decides: plastic in blue, paper in green"}},
+      {"id": "b", "text": {"ar": "الحجم يقرر: الكبير أزرق والصغير أخضر", "en": "Size decides: big blue, small green"}},
+      {"id": "c", "text": {"ar": "اللون يقرر: الداكن أزرق والفاتح أخضر", "en": "Colour decides: dark blue, light green"}}], "answer": "a", "explain": {"ar": "القاعدة بتبص على نوع المادة.", "en": "The rule looks at the material."}},
+    {"id": "c2", "stem": {"ar": "القاعدة: لو مستدير، الصندوق أ. الكورة تروح فين؟", "en": "Rule: if it is round, bin A. Where does a football go?"}, "options": [
+      {"id": "a", "text": {"ar": "الصندوق ب، لأنها كبيرة", "en": "Bin B, because it is big"}},
+      {"id": "b", "text": {"ar": "الصندوق أ، لأنها مستديرة", "en": "Bin A, because it is round"}},
+      {"id": "c", "text": {"ar": "الصندوق ب، لأنها حمراء", "en": "Bin B, because it is red"}}], "answer": "b", "explain": {"ar": "القاعدة بتقول مستدير، فالكورة في أ.", "en": "The rule says round, so the football goes in A."}},
+    {"id": "c3", "stem": {"ar": "رف أ: جزر، برتقال. رف ب: خيار، ليمون أخضر. القاعدة؟", "en": "Shelf A: carrots, oranges. Shelf B: cucumbers, limes. Rule?"}, "options": [
+      {"id": "a", "text": {"ar": "الفاكهة على أ والخضار على ب", "en": "Fruit on A, vegetables on B"}},
+      {"id": "b", "text": {"ar": "الكبير على أ والصغير على ب", "en": "Big on A, small on B"}},
+      {"id": "c", "text": {"ar": "البرتقالي على أ والأخضر على ب", "en": "Orange things on A, green on B"}}], "answer": "c", "explain": {"ar": "اللون هو اللي بيجمع كل رف.", "en": "Colour is what joins each shelf."}},
+    {"id": "c4", "stem": {"ar": "علي حط الحاجات في أي مكان عجبه. ده قاعدة؟", "en": "Ali put things wherever he liked. Is that a rule?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، لأن علي اختارها", "en": "Yes, because Ali chose it"}},
+      {"id": "b", "text": {"ar": "نعم، الجمال قاعدة واضحة", "en": "Yes, nice is a clear rule"}},
+      {"id": "c", "text": {"ar": "لا، صديق قد يفرز بشكل مختلف", "en": "No, a friend might sort differently"}}], "answer": "c", "explain": {"ar": "القاعدة الواضحة بتدي نفس المجموعات لأي حد.", "en": "A clear rule gives anyone the same groups."}},
+    {"id": "c5", "stem": {"ar": "الكابات حمرا أو زرقا. أنهي قاعدة واضحة؟", "en": "Caps are red or blue. Which is a clear rule?"}, "options": [
+      {"id": "a", "text": {"ar": "إذا كان أحمر فالحقيبة أ، وإذا كان أزرق فالحقيبة ب", "en": "If red, bag A. If blue, bag B."}},
+      {"id": "b", "text": {"ar": "ضع كل كاب في الحقيبة الأقرب", "en": "Put each cap in the nearest bag"}},
+      {"id": "c", "text": {"ar": "افرز بالحجم تارة وباللون تارة", "en": "Sort by size sometimes, colour sometimes"}}], "answer": "a", "explain": {"ar": "قاعدة واضحة بتقول الخاصية وبتديك المكان.", "en": "A clear rule names the feature and the place."}},
+    {"id": "c6", "stem": {"ar": "قاعدة سامي مش بتقول مكان القطعة الجديدة. يعمل إيه؟", "en": "Sami's rule cannot place a new item. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "يغير القطعة نفسها", "en": "Change the item itself"}},
+      {"id": "b", "text": {"ar": "يصلح القاعدة لتشمل الجديدة", "en": "Fix the rule to cover new items"}},
+      {"id": "c", "text": {"ar": "يتجاهل القطعة الجديدة", "en": "Ignore the new item"}}], "answer": "b", "explain": {"ar": "القاعدة الكويسة لازم تنفع مع الجديد.", "en": "A good rule must work on new items."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات اكتشاف قاعدة مخفية.", "en": "Order the steps to find a hidden rule."}, "items": [
+      {"id": "i1", "text": {"ar": "انظر إلى القطع في صندوق واحد", "en": "Look at the items in one box"}},
+      {"id": "i2", "text": {"ar": "اعثر على ما يتشابه بينها", "en": "Find what is the same in them"}},
+      {"id": "i3", "text": {"ar": "اكتب القاعدة بصيغة: إذا كان ... فإن ...", "en": "Write the rule with if and then"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات اختبار قاعدة.", "en": "Order the steps to test a rule."}, "items": [
+      {"id": "i1", "text": {"ar": "اكتب قاعدتك", "en": "Write your rule"}},
+      {"id": "i2", "text": {"ar": "استخدم القاعدة على قطعة جديدة", "en": "Use the rule on a new item"}},
+      {"id": "i3", "text": {"ar": "اطلب من صديق أن يجربها على القطعة نفسها", "en": "Ask a friend to try it on the same item"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى ما يتشابه داخل صندوق واحد.", "en": "Look at what matches inside one box."},
+    {"ar": "هل تعمل القاعدة مع قطعة جديدة؟", "en": "Does the rule work on a new item?"},
+    {"ar": "حاول كتابة القاعدة بصيغة: إذا كان ... فإن ...", "en": "Try writing the rule as if, then."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن القواعد؟", "en": "What did you learn about rules?"},
+    {"ar": "هتكتب قاعدة لإيه في البيت؟", "en": "What rule will you write at home?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "بطاقة فرز لمطبخ البيت", "en": "A sorting card for the kitchen"},
+  "stem": {"ar": "افرز أشياء المطبخ واشرح قاعدتك.", "en": "Sort kitchen items and explain your rule."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اختر الخصائص التي ستنظر إليها", "en": "Pick the features to look at"}},
+   {"id": "p2", "text": {"ar": "ارسم جدولا بهذه الخصائص", "en": "Draw a grid with those features"}},
+   {"id": "p3", "text": {"ar": "ضع كل شيء في صندوقه", "en": "Place every item in its box"}},
+   {"id": "p4", "text": {"ar": "اكتب القاعدة واختبرها بقطعة جديدة", "en": "Write the rule and test it on a new item"}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بأشياء آمنة، مثل الأكواب والملاعق.", "en": "Start with safe things, like cups and spoons."},
+   {"ar": "اكتب قاعدة يستطيع صديق اتباعها.", "en": "Write a rule a friend could follow."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "قبعات المترو", "en": "Metro hats"}, "stem": {"ar": "قبعات المفقودات في المترو بتتفرز باللون. القبعة الحمرا الكبيرة تروح فين؟", "en": "Metro hats sort by colour. Where does a big red hat go?"}, "options": [
+    {"id": "a", "text": {"ar": "مع القبعات الكبيرة", "en": "With the big hats"}},
+    {"id": "b", "text": {"ar": "مع القبعات الحمراء", "en": "With the red hats"}},
+    {"id": "c", "text": {"ar": "في مجموعة جديدة وحدها", "en": "In its own new group"}}], "answer": "b", "explain": {"ar": "الفرز باللون بس، فالحمرا مع الحمرا.", "en": "The sort is by colour only, so red goes with red."}},
+  {"id": "x2", "title": {"ar": "قاعدة الروبوت", "en": "The robot's rule"}, "stem": {"ar": "قطعة جديدة حيرت قاعدة الروبوت. نعمل إيه؟", "en": "A new part puzzles the robot's rule. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نكتب قاعدة أوضح ثم نختبرها", "en": "Write a clearer rule, then test it"}},
+    {"id": "b", "text": {"ar": "نطلب منه أن يخمن", "en": "Tell the robot to guess"}},
+    {"id": "c", "text": {"ar": "نخفي القطعة الجديدة", "en": "Hide the new part"}}], "answer": "a", "explain": {"ar": "الروبوت بينفذ القاعدة بس، فلازم نوضحها ونجربها.", "en": "A robot follows the rule only, so clear it up and test."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل الفرز صحيح؟", "en": "Is the sorting good?"},
+  "stem": {"ar": "صنف كل فكرة: فرز صحيح أم غير صحيح؟", "en": "Sort each idea: good sorting or not?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "فرز صحيح", "en": "Good sorting"}},
+   {"id": "no", "text": {"ar": "فرز غير صحيح", "en": "Not good sorting"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "انظر إلى خاصية واحدة، مثل اللون", "en": "Look at one feature, like colour"}},
+   {"id": "m2", "text": {"ar": "غير الخاصية في منتصف الفرز", "en": "Change the feature halfway through"}},
+   {"id": "m3", "text": {"ar": "الأشياء الكبيرة الحمراء فقط تدخل هذا الصندوق", "en": "Only big red things go in this box"}},
+   {"id": "m4", "text": {"ar": "قطعة حمراء صغيرة تذهب لصندوق الأحمر الكبير", "en": "A small red item goes in the big red box"}},
+   {"id": "m5", "text": {"ar": "إذا كانت صفراء، فهي في الصندوق أ", "en": "If it is yellow, it goes in box A"}},
+   {"id": "m6", "text": {"ar": "ضعها حيث تبدو جميلة", "en": "Put them where they look nice"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل تستخدم الفكرة قاعدة واحدة واضحة وتطابق الخاصية؟", "en": "Does the idea use one clear rule that fits?"},
+   {"ar": "هل يحصل صديق على المجموعات نفسها؟", "en": "Would a friend get the same groups?"}
+  ]
+ }
+}

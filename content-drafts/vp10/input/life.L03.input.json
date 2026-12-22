@@ -1,0 +1,761 @@
+{
+ "domain": "life",
+ "level": 3,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L03.s1",
+   "name": {
+    "ar": "يشارك ويتبادل الأدوار",
+    "en": "Share and take turns"
+   },
+   "card": {
+    "skill_id": "life.L03.s1",
+    "key_idea_en": "Sharing and taking turns means everyone gets a fair chance to play.",
+    "key_idea_ar": "المشاركة والدور يعني كل واحد ياخد فرصته يلعب بالعدل.",
+    "why_it_matters_en": "Taking turns makes play fair and keeps friendships happy.",
+    "why_it_matters_ar": "الدور بيخلي اللعب عادل والصحاب مبسوطين.",
+    "vocabulary": [
+     {
+      "en": "share",
+      "ar": "يشارك"
+     },
+     {
+      "en": "take turns",
+      "ar": "ياخد دوره"
+     },
+     {
+      "en": "fair",
+      "ar": "عادل"
+     },
+     {
+      "en": "wait",
+      "ar": "يستنى"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does 'wait' mean?",
+     "question_ar": "يعني إيه 'يستنى'؟",
+     "expected": "To stay patient until it is time."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L03.s1.1",
+      "belief_en": "Sharing means giving my toy away forever.",
+      "belief_ar": "المشاركة يعني أدي لعبتي لحد على طول.",
+      "fix_en": "Show that sharing a turn means it comes back after the agreed time."
+     },
+     {
+      "id": "mc.life.L03.s1.2",
+      "belief_en": "Whoever gets there first can keep it all the time.",
+      "belief_ar": "اللي ييجي الأول ياخدها على طول.",
+      "fix_en": "Use a timer or count so turns change fairly."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "At an Eid visit, Hamza and his cousin Malak both want the one game controller.",
+     "steps_en": [
+      "Hamza says: 'Let's take turns.'",
+      "They agree: one game each.",
+      "Malak plays first while Hamza cheers.",
+      "Then Hamza plays his game."
+     ],
+     "answer_en": "They each get a turn, and both have fun.",
+     "summary_ar": "حمزة وملك أخدوا أدوار: كل واحد جيم، والاتنين انبسطوا."
+    },
+    "concrete_representation": "A sand timer or a song: when it ends, the turn passes to the next child.",
+    "transfer_contexts": [
+     "One swing in the park with three children.",
+     "Choosing the TV channel with siblings."
+    ],
+    "mastery_evidence": [
+     "Suggests a fair turn-taking rule.",
+     "Waits for a turn without grabbing.",
+     "Gives the turn back when time is up."
+    ],
+    "accuracy_notes": [
+     "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+     "Use names only from names.json."
+    ],
+    "source_refs": [
+     "CASEL: Relationship skills",
+     "CASEL: Social awareness"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L03.s2",
+   "name": {
+    "ar": "يستخدم كلمات لطيفة",
+    "en": "Use kind words"
+   },
+   "card": {
+    "skill_id": "life.L03.s2",
+    "key_idea_en": "Kind words like please, thank you and sorry help people feel respected, online and face to face.",
+    "key_idea_ar": "الكلام اللطيف زي 'لو سمحت' و'شكرًا' و'آسف' بيخلي الناس تحس بالاحترام، على النت وفي الحقيقة.",
+    "why_it_matters_en": "Words can make someone's day better or hurt them.",
+    "why_it_matters_ar": "الكلمة ممكن تفرّح حد أو تجرحه.",
+    "vocabulary": [
+     {
+      "en": "kind",
+      "ar": "لطيف"
+     },
+     {
+      "en": "please",
+      "ar": "لو سمحت"
+     },
+     {
+      "en": "thank you",
+      "ar": "شكرًا"
+     },
+     {
+      "en": "sorry",
+      "ar": "آسف"
+     },
+     {
+      "en": "respect",
+      "ar": "احترام"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What do you say when someone gives you a gift?",
+     "question_ar": "بتقول إيه لما حد يديك هدية؟",
+     "expected": "Thank you."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L03.s2.1",
+      "belief_en": "It is only a joke if I am laughing.",
+      "belief_ar": "طالما أنا بضحك يبقى هزار.",
+      "fix_en": "A joke is only a joke if everyone is laughing; check the other person's face."
+     },
+     {
+      "id": "mc.life.L03.s2.2",
+      "belief_en": "Words online are not as important as words face to face.",
+      "belief_ar": "الكلام على النت مش مهم زي الكلام وش لوش.",
+      "fix_en": "A real person reads the message; they can feel hurt just the same."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Retaj's classmate drops his pencils on the floor and some kids laugh.",
+     "steps_en": [
+      "Retaj notices his face: he looks embarrassed.",
+      "She says: 'Do you want help?'",
+      "She helps him pick them up.",
+      "He says: 'Thank you.' She says: 'No problem.'"
+     ],
+     "answer_en": "Retaj uses kind words and actions instead of laughing.",
+     "summary_ar": "ريتاج سألته محتاج مساعدة وساعدته بدل ما تضحك."
+    },
+    "concrete_representation": "A 'word garden': kind words are flowers, hurtful words are thorns; the child plants flowers.",
+    "transfer_contexts": [
+     "Saying thank you to the bawab who helps carry bags.",
+     "Writing a kind message in a family group chat."
+    ],
+    "mastery_evidence": [
+     "Uses please, thank you and sorry in role-play.",
+     "Turns a hurtful sentence into a kind one.",
+     "Explains how a joke can hurt."
+    ],
+    "accuracy_notes": [
+     "Avoid shaming children who used unkind words; focus on repair.",
+     "Kind online messages include the family chat; children at this age should not be on public social media."
+    ],
+    "source_refs": [
+     "CASEL: Relationship skills",
+     "Common Sense Education Digital Citizenship: Relationships & Communication"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L03.s3",
+   "name": {
+    "ar": "يشرك الآخرين",
+    "en": "Include others"
+   },
+   "card": {
+    "skill_id": "life.L03.s3",
+    "key_idea_en": "Including others means noticing who is left out and inviting them to join.",
+    "key_idea_ar": "إني أشرك غيري يعني ألاحظ مين قاعد لوحده وأعزمه يلعب معانا.",
+    "why_it_matters_en": "Everyone wants to belong; one invite can change someone's day.",
+    "why_it_matters_ar": "كل الناس عايزة تحس إنها مننا؛ عزومة واحدة ممكن تغير يوم حد.",
+    "vocabulary": [
+     {
+      "en": "include",
+      "ar": "يشرك"
+     },
+     {
+      "en": "left out",
+      "ar": "لوحده / مستبعد"
+     },
+     {
+      "en": "invite",
+      "ar": "يعزم"
+     },
+     {
+      "en": "join",
+      "ar": "ينضم"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How do you feel when friends play without you?",
+     "question_ar": "بتحس بإيه لما صحابك يلعبوا من غيرك؟",
+     "expected": "Sad or left out."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L03.s3.1",
+      "belief_en": "Including someone means we must become best friends.",
+      "belief_ar": "إني أشرك حد يعني لازم نبقى أنتيم.",
+      "fix_en": "Including can be small: a smile, a seat, an invitation to one game."
+     },
+     {
+      "id": "mc.life.L03.s3.2",
+      "belief_en": "It is not my job; an adult will notice.",
+      "belief_ar": "دي مش مهمتي، الكبار هيشوفوا.",
+      "fix_en": "Kids often see first; one child inviting can change things."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A new girl, Judy, stands alone at break time.",
+     "steps_en": [
+      "Mina notices she is alone.",
+      "He thinks: 'How would I feel on my first day?'",
+      "He says: 'We are playing catch. Do you want to join?'",
+      "Judy joins and the game has one more player."
+     ],
+     "answer_en": "Mina notices, imagines how she feels, and invites her.",
+     "summary_ar": "مينا لاحظ إن جودي لوحدها وعزمها تلعب معاهم."
+    },
+    "concrete_representation": "A 'buddy bench' drawing: when someone sits there, others come and invite them.",
+    "transfer_contexts": [
+     "Inviting a cousin who is shy to a game at a family gathering.",
+     "Making space at the lunch table for a new classmate."
+    ],
+    "mastery_evidence": [
+     "Spots someone left out in a picture or story.",
+     "Uses an invite sentence.",
+     "Suggests a game where everyone can play."
+    ],
+    "accuracy_notes": [
+     "Include children with disabilities naturally in examples, with respect.",
+     "Do not force children to play with anyone who makes them unsafe."
+    ],
+    "source_refs": [
+     "CASEL: Social awareness",
+     "CASEL: Relationship skills"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L03.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L03.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L03.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L03.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L03.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L03.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid shaming children who used unkind words; focus on repair.",
+    "Kind online messages include the family chat; children at this age should not be on public social media."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L03.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid shaming children who used unkind words; focus on repair.",
+    "Kind online messages include the family chat; children at this age should not be on public social media."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L03.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid shaming children who used unkind words; focus on repair.",
+    "Kind online messages include the family chat; children at this age should not be on public social media."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L03.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Avoid shaming children who used unkind words; focus on repair.",
+    "Kind online messages include the family chat; children at this age should not be on public social media."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L03.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Include children with disabilities naturally in examples, with respect.",
+    "Do not force children to play with anyone who makes them unsafe."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L03.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Include children with disabilities naturally in examples, with respect.",
+    "Do not force children to play with anyone who makes them unsafe."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L03.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Include children with disabilities naturally in examples, with respect.",
+    "Do not force children to play with anyone who makes them unsafe."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L03.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Include children with disabilities naturally in examples, with respect.",
+    "Do not force children to play with anyone who makes them unsafe."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L03.s1",
+    "life.L03.s2",
+    "life.L03.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json.",
+    "Avoid shaming children who used unkind words; focus on repair.",
+    "Kind online messages include the family chat; children at this age should not be on public social media.",
+    "Include children with disabilities naturally in examples, with respect.",
+    "Do not force children to play with anyone who makes them unsafe."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L03.s1",
+    "life.L03.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json.",
+    "Avoid shaming children who used unkind words; focus on repair.",
+    "Kind online messages include the family chat; children at this age should not be on public social media."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L03.s3",
+    "life.L03.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Include children with disabilities naturally in examples, with respect.",
+    "Do not force children to play with anyone who makes them unsafe.",
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L03.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L03.s1",
+    "life.L03.s2",
+    "life.L03.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Sharing personal belongings is the child's and family's choice; teach turn-taking for shared items.",
+    "Use names only from names.json.",
+    "Avoid shaming children who used unkind words; focus on repair.",
+    "Kind online messages include the family chat; children at this age should not be on public social media.",
+    "Include children with disabilities naturally in examples, with respect.",
+    "Do not force children to play with anyone who makes them unsafe."
+   ]
+  }
+ ]
+}

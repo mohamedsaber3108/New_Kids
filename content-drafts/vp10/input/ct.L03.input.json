@@ -1,0 +1,734 @@
+{
+ "domain": "ct",
+ "level": 3,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L03.s1",
+   "name": {
+    "ar": "يعطي سببًا",
+    "en": "Give a reason"
+   },
+   "card": {
+    "skill_id": "ct.L03.s1",
+    "key_idea_en": "A reason answers 'why?' and tells what makes your idea true or a good choice.",
+    "key_idea_ar": "السبب بيجاوب على \"ليه؟\" وبيقول إيه اللي يخلي فكرتك صح أو اختيار كويس.",
+    "why_it_matters_en": "Reasons help others understand you and help you check your own ideas.",
+    "why_it_matters_ar": "الأسباب بتخلي الناس تفهمك، وبتخليك تراجع أفكارك.",
+    "vocabulary": [
+     {
+      "en": "reason",
+      "ar": "سبب"
+     },
+     {
+      "en": "why",
+      "ar": "ليه"
+     },
+     {
+      "en": "choice",
+      "ar": "اختيار"
+     },
+     {
+      "en": "idea",
+      "ar": "فكرة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is the odd one out: cat, dog, car? Why?",
+     "question_ar": "مين المختلف: قطة، كلب، عربية؟ وليه؟",
+     "expected": "Car, because it is not an animal."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L03.s1.1",
+      "belief_en": "Saying it louder or again is a reason.",
+      "belief_ar": "لو قلتها تاني بصوت عالي تبقى سبب.",
+      "fix_en": "Compare 'I want it! I want it!' with 'I want the umbrella because it is raining'; only the second answers why."
+     },
+     {
+      "id": "mc.ct.L03.s1.2",
+      "belief_en": "'Because I said so' is a reason.",
+      "belief_ar": "\"عشان أنا قلت كده\" سبب.",
+      "fix_en": "Ask: does it tell us anything about the umbrella or the rain? A reason talks about the thing itself."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ali wants to take a water bottle on the school trip. Why?",
+     "steps_en": [
+      "Ask 'why?'",
+      "Find something true about the trip: it is a hot day and we will walk a lot.",
+      "Link it: walking on a hot day makes us thirsty.",
+      "Say it: I will take water because it is hot and we will walk a lot."
+     ],
+     "answer_en": "'I will take water because it is hot and we will walk a lot.'",
+     "summary_ar": "علي هياخد مية عشان الجو حر وهيمشوا كتير."
+    },
+    "concrete_representation": "A 'why?' bubble on a choice card; the child picks a reason card that tells something about the situation, with a speech button to say it.",
+    "transfer_contexts": [
+     "Choosing to wear a coat on a cold morning.",
+     "Choosing to go to bed early before an exam."
+    ],
+    "mastery_evidence": [
+     "Gives a reason that talks about the situation.",
+     "Rejects 'because I said so' as a reason.",
+     "Says one reason for a choice in a full sentence."
+    ],
+    "accuracy_notes": [
+     "Glossary term for reason is سبب; avoid its glossary-forbidden synonym."
+    ],
+    "source_refs": [
+     "P4C community of inquiry (Lipman)",
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L03.s2",
+   "name": {
+    "ar": "يبني جمل \"لأن\"",
+    "en": "Build \"because\" sentences"
+   },
+   "card": {
+    "skill_id": "ct.L03.s2",
+    "key_idea_en": "A 'because' sentence joins an idea and its reason: idea + because + reason.",
+    "key_idea_ar": "جملة \"عشان\" بتوصل الفكرة بسببها: الفكرة + عشان + السبب.",
+    "why_it_matters_en": "Using 'because' shows your thinking and lets others check it.",
+    "why_it_matters_ar": "لما تستخدم \"عشان\" بتوري تفكيرك وبتخلي الناس تراجعه.",
+    "vocabulary": [
+     {
+      "en": "because",
+      "ar": "عشان / لأن"
+     },
+     {
+      "en": "sentence",
+      "ar": "جملة"
+     },
+     {
+      "en": "join",
+      "ar": "يوصل"
+     },
+     {
+      "en": "reason",
+      "ar": "سبب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Give a reason to take water on a hot trip.",
+     "question_ar": "قول سبب تاخد مية في رحلة حر.",
+     "expected": "Because it is hot and I will get thirsty."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L03.s2.1",
+      "belief_en": "Any two sentences joined with 'because' make sense.",
+      "belief_ar": "أي جملتين بينهم \"عشان\" يبقى كلام صح.",
+      "fix_en": "Read 'I like football because the sky is blue' and ask: does the second part explain the first? Fix it."
+     },
+     {
+      "id": "mc.ct.L03.s2.2",
+      "belief_en": "The reason must come first.",
+      "belief_ar": "السبب لازم ييجي الأول.",
+      "fix_en": "Show both orders: 'Because it is raining, I take an umbrella' and 'I take an umbrella because it is raining'; both are fine if they link."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Build a 'because' sentence for: Malak wants the lantern near the window.",
+     "steps_en": [
+      "Idea: Malak puts the lantern near the window.",
+      "Ask why: so people outside can see its light.",
+      "Join: idea + because + reason.",
+      "Check: does the reason explain the idea? Yes."
+     ],
+     "answer_en": "'Malak puts the lantern near the window because people outside can see its light.'",
+     "summary_ar": "ملك حطت الفانوس جنب الشباك عشان الناس اللي بره يشوفوا نوره."
+    },
+    "concrete_representation": "Sentence-building bricks: an idea brick, a 'because' brick and several reason bricks; only a matching reason locks in place.",
+    "transfer_contexts": [
+     "Explaining your choice of team captain.",
+     "Explaining why you chose a book from the library."
+    ],
+    "mastery_evidence": [
+     "Builds a correct idea + because + reason sentence.",
+     "Fixes a sentence where the reason does not explain the idea.",
+     "Says two 'because' sentences of their own."
+    ],
+    "accuracy_notes": [
+     "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic."
+    ],
+    "source_refs": [
+     "P4C community of inquiry (Lipman)",
+     "Paul & Elder 2006"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L03.s3",
+   "name": {
+    "ar": "يفرّق بين السبب القوي والضعيف",
+    "en": "Tell good from weak reasons"
+   },
+   "card": {
+    "skill_id": "ct.L03.s3",
+    "key_idea_en": "A strong reason is true and really connected to the idea; a weak reason is untrue, unconnected, or just a feeling.",
+    "key_idea_ar": "السبب القوي صح ومرتبط بالفكرة فعلا، والسبب الضعيف مش صح أو مش مرتبط أو مجرد إحساس.",
+    "why_it_matters_en": "Telling strong from weak reasons helps you make better choices and not be fooled.",
+    "why_it_matters_ar": "لما تفرق بين السبب القوي والضعيف هتختار أحسن ومحدش هيضحك عليك.",
+    "vocabulary": [
+     {
+      "en": "strong",
+      "ar": "قوي"
+     },
+     {
+      "en": "weak",
+      "ar": "ضعيف"
+     },
+     {
+      "en": "true",
+      "ar": "صح"
+     },
+     {
+      "en": "connected",
+      "ar": "مرتبط"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Make a 'because' sentence about wearing a coat.",
+     "question_ar": "اعمل جملة فيها عشان عن لبس الجاكيت.",
+     "expected": "E.g. I wear a coat because it is cold."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L03.s3.1",
+      "belief_en": "A reason is strong if many people say it.",
+      "belief_ar": "السبب يبقى قوي لو ناس كتير بتقوله.",
+      "fix_en": "Show many people saying 'eat sweets every day because they are healthy'; ask: is it true? Number of people does not make it strong."
+     },
+     {
+      "id": "mc.ct.L03.s3.2",
+      "belief_en": "A long reason is a strong reason.",
+      "belief_ar": "السبب الطويل يبقى قوي.",
+      "fix_en": "Compare a long unconnected reason with a short true one ('because it is raining')."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Why should we bring an umbrella today? Reasons: A) 'Because the weather app says rain and the sky is grey.' B) 'Because my umbrella is blue.' C) 'Because I feel like it.'",
+     "steps_en": [
+      "Is A true and connected? Yes: rain is why we need an umbrella.",
+      "Is B connected? No: the colour does not matter for rain.",
+      "Is C connected? It is a feeling, not about the rain.",
+      "Strongest: A."
+     ],
+     "answer_en": "A is the strong reason; B and C are weak.",
+     "summary_ar": "السبب القوي هو أ: التطبيق قال هتمطر والسما رمادي. ب و ج ضعاف."
+    },
+    "concrete_representation": "A 'reason scale' balance: reason cards are placed on the scale and tip it based on two checks, true? and connected?",
+    "transfer_contexts": [
+     "Choosing who should be goalkeeper in a class match.",
+     "Deciding which park the family visits on Friday."
+    ],
+    "mastery_evidence": [
+     "Picks the strong reason from 3 options.",
+     "Says why a weak reason is weak (not true / not connected).",
+     "Improves a weak reason into a strong one."
+    ],
+    "accuracy_notes": [
+     "Keep scenarios age-appropriate; avoid health claims that are not established."
+    ],
+    "source_refs": [
+     "P4C community of inquiry (Lipman)",
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L03.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L03.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L03.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L03.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L03.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L03.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L03.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L03.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L03.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L03.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep scenarios age-appropriate; avoid health claims that are not established."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L03.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep scenarios age-appropriate; avoid health claims that are not established."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L03.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep scenarios age-appropriate; avoid health claims that are not established."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L03.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Keep scenarios age-appropriate; avoid health claims that are not established."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L03.s1",
+    "ct.L03.s2",
+    "ct.L03.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym.",
+    "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic.",
+    "Keep scenarios age-appropriate; avoid health claims that are not established."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L03.s1",
+    "ct.L03.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym.",
+    "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L03.s3",
+    "ct.L03.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Keep scenarios age-appropriate; avoid health claims that are not established.",
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L03.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L03.s1",
+    "ct.L03.s2",
+    "ct.L03.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Glossary term for reason is سبب; avoid its glossary-forbidden synonym.",
+    "At band A accept both 'عشان' and 'لأن' in Egyptian Arabic.",
+    "Keep scenarios age-appropriate; avoid health claims that are not established."
+   ]
+  }
+ ]
+}

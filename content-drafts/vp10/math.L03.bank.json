@@ -1,0 +1,1726 @@
+{
+ "domain": "math",
+ "level": 3,
+ "skills": {
+  "math.L03.s1": {
+   "intro": {
+    "ar": "يلا نكتشف الأشكال في المصيف على البحر!",
+    "en": "Let's find shapes on the summer beach!"
+   },
+   "worked": {
+    "ar": "البلاطة المايلة مربع: 4 أضلاع و4 زوايا قايمة.",
+    "en": "A tilted tile is a square: 4 sides, 4 right angles."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "المثلث له 3 أضلاع مستقيمة.",
+      "en": "A triangle has 3 straight sides."
+     },
+     "why": {
+      "ar": "هو شكل مغلق وله 3 رؤوس.",
+      "en": "It is closed and has 3 corners."
+     },
+     "wrong_why": {
+      "ar": "لأنه يحتاج إلى قاعدة مسطحة.",
+      "en": "Because it needs a flat bottom."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "المستطيل له 4 أضلاع و4 زوايا قائمة.",
+      "en": "A rectangle has 4 sides and 4 right angles."
+     },
+     "why": {
+      "ar": "كل رأس فيه زاوية قائمة.",
+      "en": "Every corner is a square corner."
+     },
+     "wrong_why": {
+      "ar": "لأن أضلاعه 4 متساوية دائما.",
+      "en": "Because all 4 sides are always equal."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "المربع مستطيل من نوع خاص.",
+      "en": "A square is a special rectangle."
+     },
+     "why": {
+      "ar": "له 4 أضلاع و4 زوايا قائمة أيضا.",
+      "en": "It has 4 sides and 4 right angles too."
+     },
+     "wrong_why": {
+      "ar": "لأن المربع أكبر من المستطيل.",
+      "en": "Because a square is bigger than a rectangle."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "المربع المائل ما زال مربعا.",
+      "en": "A tilted square is still a square."
+     },
+     "why": {
+      "ar": "التدوير لا يغير الأضلاع والزوايا.",
+      "en": "Turning does not change sides or corners."
+     },
+     "wrong_why": {
+      "ar": "لأن المربع يبقى دائما مسطحا على الأرض.",
+      "en": "Because a square always sits flat on the floor."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "المثلث المقلوب ما زال مثلثا.",
+      "en": "An upside-down triangle is still a triangle."
+     },
+     "why": {
+      "ar": "له 3 أضلاع مستقيمة و3 رؤوس.",
+      "en": "It has 3 straight sides and 3 corners."
+     },
+     "wrong_why": {
+      "ar": "لأنه ما زال يقف على قاعدة مسطحة.",
+      "en": "Because it still stands on a flat bottom."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الدائرة ليس لها أضلاع مستقيمة ولا رؤوس.",
+      "en": "A circle has no straight sides and no corners."
+     },
+     "why": {
+      "ar": "حدها خط منحن واحد.",
+      "en": "Its edge is one curved line."
+     },
+     "wrong_why": {
+      "ar": "لأن لها 1 ضلع و1 رأس.",
+      "en": "Because it has 1 side and 1 corner."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "المربع ليس مستطيلا.",
+      "en": "A square is not a rectangle."
+     },
+     "why": {
+      "ar": "للمربع 4 أضلاع و4 زوايا قائمة أيضا.",
+      "en": "A square has 4 sides and 4 right angles too."
+     },
+     "wrong_why": {
+      "ar": "لأن أضلاعه كلها متساوية.",
+      "en": "Because its sides are all equal."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "المربع المدور لم يعد مربعا.",
+      "en": "A turned square is no longer a square."
+     },
+     "why": {
+      "ar": "أضلاعه وزواياه تبقى كما هي.",
+      "en": "Its sides and corners stay the same."
+     },
+     "wrong_why": {
+      "ar": "لأن رأسه صار إلى الأعلى.",
+      "en": "Because one corner now points up."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "المثلث يجب أن يكون رأسه إلى الأعلى وقاعدته مسطحة.",
+      "en": "A triangle must point up with a flat bottom."
+     },
+     "why": {
+      "ar": "كل شكل مغلق ب 3 أضلاع مستقيمة مثلث.",
+      "en": "Any closed shape with 3 straight sides is a triangle."
+     },
+     "wrong_why": {
+      "ar": "لأن المثلثات هكذا تظهر في الكتب.",
+      "en": "Because that is how books draw triangles."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "للدائرة 1 رأس.",
+      "en": "A circle has 1 corner."
+     },
+     "why": {
+      "ar": "الدائرة ليس لها رؤوس ولا أضلاع مستقيمة.",
+      "en": "A circle has no corners and no straight sides."
+     },
+     "wrong_why": {
+      "ar": "لأن الخط يبدأ وينتهي عند نقطة.",
+      "en": "Because the line starts and ends at a point."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الشكل ذو 3 أضلاع منحنية مثلث.",
+      "en": "A shape with 3 curved sides is a triangle."
+     },
+     "why": {
+      "ar": "أضلاع المثلث يجب أن تكون مستقيمة.",
+      "en": "A triangle needs straight sides."
+     },
+     "wrong_why": {
+      "ar": "لأن له 3 أضلاع فقط.",
+      "en": "Because it has 3 sides."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "للمستطيل 4 أضلاع متساوية دائما.",
+      "en": "A rectangle always has 4 equal sides."
+     },
+     "why": {
+      "ar": "المستطيل يحتاج 4 زوايا قائمة لا أضلاعا متساوية.",
+      "en": "It needs 4 right angles, not equal sides."
+     },
+     "wrong_why": {
+      "ar": "لأن للمستطيل 4 أضلاع.",
+      "en": "Because a rectangle has 4 sides."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "أي شكل له 3 أضلاع؟",
+      "en": "Which shape has 3 sides?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المستطيل",
+        "en": "A rectangle"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "المثلث",
+        "en": "A triangle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الدائرة",
+        "en": "A circle"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "المثلث له 3 أضلاع مستقيمة.",
+      "en": "A triangle has 3 straight sides."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "بلاطة مايلة 4 أضلاع متساوية و4 زوايا قايمة. ما هي؟",
+      "en": "A tilted tile: 4 equal sides, 4 right angles. What is it?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "معين وليس مربعا",
+        "en": "A diamond, not a square"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "شكل المثلث",
+        "en": "A triangle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "شكل المربع",
+        "en": "A square"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "التدوير لا يغير المربع، فهو مربع.",
+      "en": "Turning does not change it. It is a square."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي وصف من هذه الأوصاف يناسب المثلث؟",
+      "en": "Which describes a triangle?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 أضلاع مستقيمة ورأس إلى الأسفل",
+        "en": "3 straight sides, point down"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 أضلاع مستقيمة ورأس إلى الأعلى",
+        "en": "4 straight sides, point up"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 أضلاع منحنية ورأس إلى الأعلى",
+        "en": "3 curved sides, point up"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المثلث يمكن أن يقلب وما زال له 3 أضلاع مستقيمة.",
+      "en": "A triangle can be turned. It keeps 3 straight sides."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "هل المربع مستطيل أيضا؟",
+      "en": "Is a square also a rectangle?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لا، أضلاعه متساوية",
+        "en": "No, its sides are equal"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نعم، له 4 زوايا قائمة",
+        "en": "Yes, it has 4 right angles"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا، المستطيل أطول من المربع",
+        "en": "No, a rectangle is longer"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "المربع له 4 أضلاع و4 زوايا قائمة، فهو مستطيل.",
+      "en": "A square has 4 sides and 4 right angles."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "شكل بلا أضلاع مستقيمة وبلا رؤوس. أي شكل؟",
+      "en": "A shape has no straight sides and no corners. Which?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الدائرة",
+        "en": "A circle"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "المربع",
+        "en": "A square"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "المثلث",
+        "en": "A triangle"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "حد الدائرة خط منحن واحد.",
+      "en": "A circle has one curved edge."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "شكل له 4 زوايا قائمة وأضلاعه ليست كلها متساوية. أي شكل؟",
+      "en": "A shape has 4 right angles, sides not all equal. Which?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المربع",
+        "en": "A square"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "المثلث",
+        "en": "A triangle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "المستطيل",
+        "en": "A rectangle"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "المستطيل له 4 زوايا قائمة وأضلاع غير متساوية.",
+      "en": "A rectangle can have 4 right angles, unequal sides."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات تسمية شكل له 4 أضلاع.",
+      "en": "Order the steps to name a 4-sided shape."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعد الأضلاع: 4.",
+        "en": "Count the sides: 4."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نفحص كل رأس بزاوية ورقة.",
+        "en": "Check each corner with a paper corner."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الزوايا 4 قائمة: إنه مستطيل.",
+        "en": "All 4 corners are right: a rectangle."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقيس الأضلاع: متساوية أيضا، فهو مربع.",
+        "en": "Measure the sides: equal too, so a square."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات بناء مثلث بالشرائط.",
+      "en": "Order the steps to build a triangle with straws."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نأخذ 3 شرائط.",
+        "en": "Take 3 straws."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نصل 2 من الشرائط عند طرف واحد.",
+        "en": "Join 2 straws at one end."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نصل الشريط الأخير بالطرفين الباقيين.",
+        "en": "Join the last straw to the free ends."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نعد: 3 أضلاع و3 رؤوس.",
+        "en": "Count: 3 sides and 3 corners."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ابدأ بعد الأضلاع.",
+     "en": "Start by counting the sides."
+    },
+    {
+     "ar": "ثم انظر إلى الزوايا وأطوال الأضلاع.",
+     "en": "Then look at the corners and side lengths."
+    },
+    {
+     "ar": "قارن بزاوية ورقة وبمسطرة.",
+     "en": "Compare with a paper corner and a ruler."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن الأشكال؟",
+     "en": "What did you learn about shapes?"
+    },
+    {
+     "ar": "أي شكل ستجده في بيتك اليوم؟",
+     "en": "Which shape will you find at home today?"
+    }
+   ]
+  },
+  "math.L03.s2": {
+   "intro": {
+    "ar": "يلا نتعرف على المجسمات ونعد أجزاءها!",
+    "en": "Let's meet solid shapes and count their parts!"
+   },
+   "worked": {
+    "ar": "علبة المناديل: 6 أوجه و12 حرف و8 رؤوس.",
+    "en": "A tissue box has 6 faces, 12 edges, 8 vertices."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "للمكعب 6 أوجه.",
+      "en": "A cube has 6 faces."
+     },
+     "why": {
+      "ar": "كل وجه مربع.",
+      "en": "Each face is a square."
+     },
+     "wrong_why": {
+      "ar": "لأن للمكعب 4 أوجه مثل 4 أضلاع المربع.",
+      "en": "Because a cube has 4 faces, like 4 square sides."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "للمكعب 12 حرفا.",
+      "en": "A cube has 12 edges."
+     },
+     "why": {
+      "ar": "4 فوق و4 تحت و4 قائمة.",
+      "en": "4 on top, 4 on bottom, 4 upright."
+     },
+     "wrong_why": {
+      "ar": "لأن له 6 أوجه فله 6 أحرف.",
+      "en": "Because it has 6 faces, so 6 edges."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "للمكعب 8 رؤوس.",
+      "en": "A cube has 8 vertices."
+     },
+     "why": {
+      "ar": "4 في الأعلى و4 في الأسفل.",
+      "en": "4 on top and 4 on bottom."
+     },
+     "wrong_why": {
+      "ar": "لأن لكل وجه 1 رأس.",
+      "en": "Because each face has 1 vertex."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "للأسطوانة 2 دائرة مسطحة وسطح منحن.",
+      "en": "A cylinder has 2 flat circles and a curved surface."
+     },
+     "why": {
+      "ar": "علبة الفول لها غطاء وقاع مسطحان وجانب منحن.",
+      "en": "A can has a flat top, flat bottom, curved side."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسطوانة كل أوجهها مسطحة.",
+      "en": "Because a cylinder has only flat faces."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الكرة ليس لها أحرف ولا رؤوس.",
+      "en": "A sphere has no edges and no vertices."
+     },
+     "why": {
+      "ar": "لها 1 سطح منحن فقط.",
+      "en": "It has 1 curved surface only."
+     },
+     "wrong_why": {
+      "ar": "لأن للكرة 1 حرف حول الوسط.",
+      "en": "Because a sphere has 1 edge around the middle."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الهرم ذو القاعدة المربعة له 5 أوجه.",
+      "en": "A square-based pyramid has 5 faces."
+     },
+     "why": {
+      "ar": "1 قاعدة مربعة و4 مثلثات.",
+      "en": "1 square base and 4 triangles."
+     },
+     "wrong_why": {
+      "ar": "لأن كل أوجه الهرم مثلثات.",
+      "en": "Because all pyramid faces are triangles."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "المكعب والمربع شيء واحد.",
+      "en": "A cube and a square are the same thing."
+     },
+     "why": {
+      "ar": "المكعب مجسم والمربع شكل مسطح.",
+      "en": "A cube is solid; a square is flat."
+     },
+     "wrong_why": {
+      "ar": "لأن المكعب أكبر دائما.",
+      "en": "Because a cube is always bigger."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "للمكعب 6 أحرف.",
+      "en": "A cube has 6 edges."
+     },
+     "why": {
+      "ar": "للمكعب 12 حرفا و6 أوجه.",
+      "en": "A cube has 12 edges and 6 faces."
+     },
+     "wrong_why": {
+      "ar": "لأن الأحرف تعد مثل الأوجه.",
+      "en": "Because edges are counted like faces."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "للكرة 1 رأس.",
+      "en": "A sphere has 1 vertex."
+     },
+     "why": {
+      "ar": "الكرة ليس لها رؤوس.",
+      "en": "A sphere has no vertices."
+     },
+     "wrong_why": {
+      "ar": "لأن لها نقطة في الأعلى.",
+      "en": "Because it has a point at the top."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "لمتوازي المستطيلات 8 أوجه.",
+      "en": "A cuboid has 8 faces."
+     },
+     "why": {
+      "ar": "له 6 أوجه و12 حرفا و8 رؤوس.",
+      "en": "It has 6 faces, 12 edges, 8 vertices."
+     },
+     "wrong_why": {
+      "ar": "لأن له 8 رؤوس.",
+      "en": "Because it has 8 vertices."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الهرم ذو القاعدة المربعة له 4 أوجه.",
+      "en": "A square-based pyramid has 4 faces."
+     },
+     "why": {
+      "ar": "له 5 أوجه: القاعدة و4 مثلثات.",
+      "en": "It has 5 faces: the base and 4 triangles."
+     },
+     "wrong_why": {
+      "ar": "لأن القاعدة لا تعد وجها.",
+      "en": "Because the base does not count."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "للكرة أوجه مسطحة.",
+      "en": "A sphere has flat faces."
+     },
+     "why": {
+      "ar": "للكرة 1 سطح منحن.",
+      "en": "A sphere has 1 curved surface."
+     },
+     "wrong_why": {
+      "ar": "لأنها تستقر على الطاولة.",
+      "en": "Because it can rest on a table."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "علبة المناديل متوازي مستطيلات. كام حرف لها؟",
+      "en": "A tissue box is a cuboid. How many edges?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8 أحرف",
+        "en": "8 edges"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "12 حرفا",
+        "en": "12 edges"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "6 أحرف",
+        "en": "6 edges"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "4 فوق و4 تحت و4 قائمة، المجموع 12.",
+      "en": "4 top, 4 bottom, 4 upright make 12."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي مجسم يتدحرج وليس له أحرف؟",
+      "en": "Which solid rolls and has no edges?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المكعب",
+        "en": "A cube"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الهرم",
+        "en": "A pyramid"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الكرة",
+        "en": "A sphere"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الكرة سطحها كله منحن.",
+      "en": "A sphere is curved all over."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "كام رأس للمكعب؟",
+      "en": "How many vertices has a cube?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8",
+        "en": "8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6",
+        "en": "6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "12",
+        "en": "12"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "4 في الأعلى و4 في الأسفل، المجموع 8.",
+      "en": "4 on top and 4 below make 8."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "أي مجسم له طرفان مسطحان وجانب منحن؟",
+      "en": "Which solid has flat ends and a curved side?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "مكعب",
+        "en": "A cube"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كرة مستديرة",
+        "en": "A sphere"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أسطوانة",
+        "en": "A cylinder"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "علبة الفول أسطوانة: طرفاها مسطحان وجانبها منحن.",
+      "en": "A can is a cylinder: flat ends, curved side."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "علبة فول موضوعة على جنبها. ماذا يحدث؟",
+      "en": "A bean can lies on its side. What happens?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "تتدحرج لأن جانبها منحن",
+        "en": "It rolls: its side is curved"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تثبت لأن كل أوجهها مسطحة",
+        "en": "It stays: all its faces are flat"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تثبت لأن لها رؤوسا مدببة",
+        "en": "It stays: it has sharp corners"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الجانب المنحني يجعل العلبة تتدحرج.",
+      "en": "A curved side lets a can roll."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي مجسم له 5 أوجه؟",
+      "en": "Which solid has 5 faces?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "علبة مكعبة",
+        "en": "A cube box"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هرم قاعدته مربعة",
+        "en": "Square-based pyramid"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كرة مستديرة",
+        "en": "A round ball"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "القاعدة و4 مثلثات تصنع 5 أوجه.",
+      "en": "A base plus 4 triangles make 5 faces."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات عد أحرف المكعب.",
+      "en": "Order the steps to count a cube's edges."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعد الأحرف العلوية: 4.",
+        "en": "Count the top edges: 4."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضيف الأحرف السفلية: 4 + 4 = 8.",
+        "en": "Add the bottom edges: 4 + 4 = 8."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضيف الأحرف القائمة: 8 + 4 = 12.",
+        "en": "Add the upright edges: 8 + 4 = 12."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات عد أوجه الهرم.",
+      "en": "Order the steps to count a pyramid's faces."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد القاعدة: وجه مربع 1.",
+        "en": "Find the base: 1 square face."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد المثلثات الملاصقة للقاعدة: 4.",
+        "en": "Count the triangles touching the base: 4."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجمع القاعدة والمثلثات: 1 + 4 = 5.",
+        "en": "Add the base and triangles: 1 + 4 = 5."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى كل جزء من المجسم.",
+     "en": "Look at each part of the solid."
+    },
+    {
+     "ar": "ضع ملصقا على كل جزء وأنت تعد.",
+     "en": "Put a sticker on each part as you count."
+    },
+    {
+     "ar": "عد الأوجه ثم الأحرف ثم الرؤوس، كل مجموعة وحدها.",
+     "en": "Count faces, then edges, then vertices, one at a time."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن المجسمات؟",
+     "en": "What did you learn about solids?"
+    },
+    {
+     "ar": "أي شيء في البيت ستسميه اليوم؟",
+     "en": "Which object at home will you name today?"
+    }
+   ]
+  },
+  "math.L03.s3": {
+   "intro": {
+    "ar": "يلا نطوي الأشكال في يوم التدوير!",
+    "en": "Let's fold shapes on recycling day!"
+   },
+   "worked": {
+    "ar": "المربع له 4 خطوط تماثل لما نطويه.",
+    "en": "A square has 4 lines of symmetry when we fold it."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "خط التماثل يقسم الشكل نصفين متطابقين.",
+      "en": "A line of symmetry makes matching halves."
+     },
+     "why": {
+      "ar": "الطي يضع نصفا فوق النصف الآخر.",
+      "en": "Folding puts one half on the other."
+     },
+     "wrong_why": {
+      "ar": "لأن النصفين يكونان بحجمين مختلفين.",
+      "en": "Because the halves have different sizes."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "للمربع 4 خطوط تماثل.",
+      "en": "A square has 4 lines of symmetry."
+     },
+     "why": {
+      "ar": "الطي عرضا وطولا وعلى القطرين يطابق.",
+      "en": "Folds across, up-down, and diagonal match."
+     },
+     "wrong_why": {
+      "ar": "لأن الطيات المستقيمة فقط تعد.",
+      "en": "Because only the straight folds count."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "للمستطيل غير المربع 2 خط تماثل.",
+      "en": "A long rectangle has 2 lines of symmetry."
+     },
+     "why": {
+      "ar": "تتطابق طيتان فقط: الطول والعرض.",
+      "en": "Only the length and width folds match."
+     },
+     "wrong_why": {
+      "ar": "لأن قطريه يتطابقان أيضا.",
+      "en": "Because its diagonals match too."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "للمثلث متساوي الأضلاع 3 خطوط تماثل.",
+      "en": "An equilateral triangle has 3 lines of symmetry."
+     },
+     "why": {
+      "ar": "كل طية تصل رأسا بالضلع المقابل.",
+      "en": "Each fold joins a corner to the opposite side."
+     },
+     "wrong_why": {
+      "ar": "لأن للمثلث 1 خط فقط.",
+      "en": "Because a triangle has only 1 line."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "للدائرة خطوط تماثل كثيرة.",
+      "en": "A circle has many lines of symmetry."
+     },
+     "why": {
+      "ar": "أي طية تمر بمركزها تتطابق.",
+      "en": "Any fold through the center matches."
+     },
+     "wrong_why": {
+      "ar": "لأن الدائرة ليس لها أضلاع.",
+      "en": "Because a circle has no sides."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "لقلب الورق 1 خط تماثل.",
+      "en": "A paper heart has 1 line of symmetry."
+     },
+     "why": {
+      "ar": "عند طيه من المنتصف يتطابق النصفان.",
+      "en": "Folded down the middle, both halves match."
+     },
+     "wrong_why": {
+      "ar": "لأن للقلب 2 جانب منحن.",
+      "en": "Because a heart has 2 curved sides."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "قطر المستطيل الطويل خط تماثل.",
+      "en": "A long rectangle's diagonal is a line of symmetry."
+     },
+     "why": {
+      "ar": "الطي على القطر يترك الرؤوس غير متطابقة.",
+      "en": "Folding on a diagonal leaves corners unmatched."
+     },
+     "wrong_why": {
+      "ar": "لأن القطر يصل من رأس إلى رأس.",
+      "en": "Because it goes from corner to corner."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "أي خط في الوسط هو خط تماثل.",
+      "en": "Any line through the middle is a line of symmetry."
+     },
+     "why": {
+      "ar": "الخط الذي يتطابق عنده النصفان فقط يعد.",
+      "en": "Only lines where both halves match count."
+     },
+     "wrong_why": {
+      "ar": "لأن الوسط يقسم الشكل نصفين.",
+      "en": "Because the middle splits it in half."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "متوازي أضلاع بلا زوايا قائمة وأضلاعه غير متساوية: 2 خط تماثل.",
+      "en": "A parallelogram, no right angles, unequal sides: 2 lines."
+     },
+     "why": {
+      "ar": "لا طية تتطابق، فلا خط له.",
+      "en": "No fold matches, so it has no line."
+     },
+     "wrong_why": {
+      "ar": "لأنه يشبه المستطيل.",
+      "en": "Because it looks like a rectangle."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "لكل مثلث 3 خطوط تماثل.",
+      "en": "Every triangle has 3 lines of symmetry."
+     },
+     "why": {
+      "ar": "المثلث متساوي الأضلاع وحده له 3 خطوط.",
+      "en": "Only an equilateral triangle has 3."
+     },
+     "wrong_why": {
+      "ar": "لأن لكل مثلث 3 أضلاع.",
+      "en": "Because every triangle has 3 sides."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "للمربع 1 خط تماثل فقط.",
+      "en": "A square has only 1 line of symmetry."
+     },
+     "why": {
+      "ar": "له 4 خطوط: عرضا وطولا و2 على القطرين.",
+      "en": "It has 4: across, up-down and 2 diagonals."
+     },
+     "wrong_why": {
+      "ar": "لأن للمربع 1 منتصف فقط.",
+      "en": "Because a square has only 1 middle."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "لكل شكل خط من خطوط التماثل.",
+      "en": "Every shape has a line of symmetry."
+     },
+     "why": {
+      "ar": "بعض الأشكال ليس لها خط تماثل.",
+      "en": "Some shapes have none."
+     },
+     "wrong_why": {
+      "ar": "لأن أي شكل يمكن طيه.",
+      "en": "Because any shape can be folded."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "كام خط تماثل للمربع؟",
+      "en": "How many lines of symmetry has a square?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2 خطان",
+        "en": "2 lines"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 خطوط",
+        "en": "4 lines"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8 خطوط",
+        "en": "8 lines"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "2 طيات مستقيمة و2 على القطرين.",
+      "en": "2 straight folds and 2 diagonal folds."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "مستطيل طويل ليس مربعا. كام خط تماثل له؟",
+      "en": "A long rectangle, not a square. How many lines?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4 خطوط",
+        "en": "4 lines"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1 خط",
+        "en": "1 line"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2 خطان",
+        "en": "2 lines"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "القطران لا يتطابقان، فله 2 فقط.",
+      "en": "The diagonals do not match, so only 2."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي شكل له 3 خطوط تماثل؟",
+      "en": "Which shape has 3 lines of symmetry?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "مثلث متساوي الأضلاع",
+        "en": "Equilateral triangle"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مستطيل طويل",
+        "en": "A long rectangle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "دائرة",
+        "en": "A circle"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المثلث متساوي الأضلاع له 3 طيات متطابقة.",
+      "en": "It has 3 matching folds."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "طويت ورقة مستطيلة غير مربعة على قطرها. ماذا يحدث؟",
+      "en": "A non-square paper rectangle is folded on its diagonal. Result?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "يتطابق النصفان تماما",
+        "en": "The halves match exactly"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا تتطابق الرؤوس",
+        "en": "The corners do not match"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تتطابق الأضلاع الطويلة مع القصيرة",
+        "en": "Long sides fit on short sides"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الرؤوس لا تتطابق، فالقطر ليس خط تماثل.",
+      "en": "Corners differ, so it is not a line."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي شكل بلا أي خط تماثل؟",
+      "en": "Which shape has no line of symmetry?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "مربع",
+        "en": "A square"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "دائرة",
+        "en": "A circle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "متوازي أضلاع بلا زوايا قائمة وأضلاعه غير متساوية",
+        "en": "Parallelogram, no right angles, unequal sides"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "لا طية تطابق نصفيه.",
+      "en": "No fold makes the halves match."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي اختبار يبين خط التماثل؟",
+      "en": "Which test shows a line of symmetry?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نطوي فيتطابق النصفان تماما",
+        "en": "Fold: both halves match exactly"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "أي خط يمر بالوسط",
+        "en": "Any line through the middle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "خط من رأس إلى رأس",
+        "en": "A line from corner to corner"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الطي يبين هل يتطابق النصفان.",
+      "en": "Folding shows whether the halves match."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات اختبار خط التماثل.",
+      "en": "Order the steps to test a line of symmetry."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرسم الخط على الشكل.",
+        "en": "Draw the line on the shape."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطوي الورقة على الخط.",
+        "en": "Fold the paper along the line."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نرى هل يتطابق النصفان تماما.",
+        "en": "See if the halves match exactly."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول نعم إن تطابقا، ولا إن لم يتطابقا.",
+        "en": "Say yes if they match, no if not."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات إكمال نصف فانوس.",
+      "en": "Order the steps to finish half a lantern."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرسم خط المنتصف.",
+        "en": "Draw the middle line."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نرسم نصف الفانوس على جانب واحد من الخط.",
+        "en": "Draw half the lantern on one side of the line."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "ننقل كل نقطة إلى الجانب الآخر بالبعد نفسه.",
+        "en": "Copy each point across at the same distance."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد بالطي: النصفان يتطابقان.",
+        "en": "Check by folding: the halves match."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "اطو الشكل أو تخيل مرآة على الخط.",
+     "en": "Fold the shape or imagine a mirror on the line."
+    },
+    {
+     "ar": "انظر هل يلتقي الرأسان معا.",
+     "en": "See whether the corners meet."
+    },
+    {
+     "ar": "عد فقط الطيات التي يتطابق عندها النصفان.",
+     "en": "Count only folds where both halves match."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن التماثل؟",
+     "en": "What did you learn about symmetry?"
+    },
+    {
+     "ar": "أي شيء ستطويه لتختبره اليوم؟",
+     "en": "What will you fold to test today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "رف المطبخ",
+   "en": "The kitchen shelf"
+  },
+  "stem": {
+   "ar": "نختار شكل علبة للرف ونختبر تماثله.",
+   "en": "We pick a box shape for the shelf and test its symmetry."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نسمي المجسمات: علبة مناديل وعلبة فول وبرتقالة.",
+     "en": "Name the solids: a tissue box, a can, an orange."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نعد أوجه العلبة: 6 في المجموع.",
+     "en": "Count the box faces: 6 in all."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نرسم 1 من الأوجه التي عددها 6: مستطيلا طويلا.",
+     "en": "Draw 1 of the 6 faces: a long rectangle."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نطويه: للمستطيل الطويل 2 خط تماثل.",
+     "en": "Fold it: a long rectangle has 2 lines."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ابدأ بتسمية ما تراه.",
+    "en": "Start by naming what you see."
+   },
+   {
+    "ar": "اطو الرسم لتختبر خطوطك.",
+    "en": "Fold the drawing to test your lines."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مترو المدينة",
+    "en": "City metro"
+   },
+   "stem": {
+    "ar": "عمال المترو يرصون الصناديق. أي شكل يرص جيدا؟",
+    "en": "Metro staff stack boxes. Which shape stacks well?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "كرة مستديرة",
+      "en": "A sphere"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "مكعب",
+      "en": "A cube"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "مربع",
+      "en": "A square"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "للمكعب 6 أوجه مسطحة، فيرص جيدا.",
+    "en": "A cube has 6 flat faces, so it stacks."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "ورشة الروبوت",
+    "en": "Robot workshop"
+   },
+   "stem": {
+    "ar": "شعار الروبوت يحتاج 3 خطوط تماثل. أي شكل؟",
+    "en": "A robot logo needs 3 lines of symmetry. Which shape?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "مستطيل طويل",
+      "en": "A long rectangle"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "متوازي أضلاع",
+      "en": "A parallelogram"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "مثلث متساوي الأضلاع",
+      "en": "Equilateral triangle"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "المثلث متساوي الأضلاع له 3 خطوط تماثل.",
+    "en": "An equilateral triangle has 3 lines of symmetry."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "صنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "للمثلث متساوي الأضلاع 3 خطوط تماثل.",
+     "en": "An equilateral triangle has 3 lines of symmetry."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "للمكعب 8 أحرف.",
+     "en": "A cube has 8 edges."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "للمستطيل 4 زوايا قائمة.",
+     "en": "A rectangle has 4 right angles."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "للكرة 6 أوجه.",
+     "en": "A sphere has 6 faces."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "للأسطوانة سطح منحن.",
+     "en": "A cylinder has a curved surface."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "المثلث رأسه دائما إلى الأعلى.",
+     "en": "A triangle always points up."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اختبر كل جملة بالعد أو بالطي.",
+    "en": "Test each sentence by counting or folding."
+   },
+   {
+    "ar": "صنف أولا الجمل التي أنت متأكد منها.",
+    "en": "Sort the sentences you are sure about first."
+   }
+  ]
+ }
+}

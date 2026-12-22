@@ -1,0 +1,23 @@
+VERDICT: NEEDS WORK (2 SERIOUS, 8 MINOR). Round 1: all 7 SERIOUS items are fixed (shutter/window; f2 wrapper in s2; s3 f2 why; "إحساسي بس"; project p3/p4 swapped; "ناسا" gone; shadda gone; s3 t3/t5 now name the idea). Paths are 0-based; statements[0-5]=t1-t6, [6-11]=f1-f6. I did not run code.
+
+ct.L03.project.steps -- SERIOUS -- The swap of round 1 is still not the only sensible order. s2.sequences[0] puts "join with because" BEFORE "check the reason", so a child can defend "say, then test" (p4 then p3). The card's own steps for this idea are ask, find a true thing, link, say, with no separate "test" step. -- Use the card order. p2 ar "اجمع معلومة صحيحة: الحلة تسخن." en "Find a true fact: a pot gets hot." p3 ar "اربط: الغطاء يحفظ الحرارة داخلها." en "Link it: the lid keeps the heat in." p4 stays "قل: الغطاء عليها لأنه يحفظ الحرارة." / "Say: lid on, because it keeps heat in." p1 unchanged. Keep hints.
+
+ct.L03.s2.scenarios[0].options[1] -- SERIOUS -- "We like reading" / "نحب القراءة" is a defensible reason for giving books away (people who like reading share books), so there are two defensible options next to "Children can read them". -- ar "الكتب مغلفة بورق ملون." en "The books have coloured covers."
+
+ct.L03.situations[1].options[2] -- MINOR -- The right option is 8 words, the others 3-4. Length points to the answer, and the stem never mentions the red light. -- stem ar "الروبوت وقف وضوء بطاريته أحمر. ليه نغير البطارية؟" en "The robot stopped and its battery light is red. Why change the battery?" option c ar "لأن البطارية فارغة." en "Because the battery is empty."
+
+ct.L03.s2.scenarios[4].stem -- MINOR -- Arabic "عشان أحب العيش" is not grammatical in ar-EG (needs بحب); English fine. -- ar "أصلح: ألبس جاكيت عشان بحب العيش."
+
+ct.L03.s2.scenarios[2].stem -- MINOR -- A crew opening a window on a space station suggests danger for a 7-year-old, and "the crew is tired" (fresh air) is a little defensible. -- ar "في القصة الخيالية، الطاقم ينظر من الشباك عشان..." en "In the story, the crew looks out of the window because..." explain ar "رؤية الكوكب بتشرح النظر من الشباك." en "Seeing the planet explains looking out of the window." Option b unchanged.
+
+ct.L03.s2.scenarios[1].options[1] -- MINOR -- "We like food" is weakly arguable as a reason for more plates. -- ar "الأطباق مرسومة بالورد." en "The plates have flowers on them."
+
+ct.L03.s2.scenarios[3].options[2] -- MINOR -- "because the show is long" can be defended as a reason to fill time with music. -- ar "نذيع الموسيقى لأن الاسم جميل." en "We play music because the name is nice."
+
+ct.L03.s3.statements[5] (t6) -- MINOR -- "can beat a long one" is arguable when the long reason is also true and linked; "يكسب" is odd for a 7-year-old. -- ar "السبب القصير الصح أقوى من طويل غير مرتبط." en "A short true reason is stronger than a long unlinked one." Keep the why.
+
+ct.L03.s3.scenarios[2].explain -- MINOR -- English "Fresh looks are true about the oranges" is awkward. -- en "Looking fresh is a true fact about the oranges." ar unchanged.
+
+ct.L03.s3.scenarios[1] -- MINOR -- Arabic "هذا اللاعب ... لأنه ... قميصه" uses masculine for the player while English uses "they"; this assumes a boy. -- ar options "هذا الطفل، لأنه يمسك..." is still masculine; use neutral wording: a "نختار من يمسك الكرة جيدا." b "نختار من يقول الجميع ذلك." c "نختار من قميصه أحمر." (stem "من يبقى حارس المرمى؟")
+
+ct.L03.s3.statements[4] wrong_why -- MINOR -- "Because blue looks like rain" is a silly distractor and not a plausible child mistake. -- ar "لأن الشمسية الزرقاء أجمل." en "Because a blue umbrella looks nicer."

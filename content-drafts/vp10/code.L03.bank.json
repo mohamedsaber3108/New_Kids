@@ -1,0 +1,180 @@
+{
+ "domain": "code",
+ "level": 3,
+ "skills": {
+  "code.L03.s1": {
+   "intro": {
+    "ar": "الغلطة في الكود هي خطأ في البرنامج. يلا نلاقيها.",
+    "en": "A bug is a mistake in a program. Let's find it."
+   },
+   "worked": {
+    "ar": "برنامج كريم: يمين، فوق، فوق. الخطوة 2 هي الغلطة.",
+    "en": "Karim's program: right, up, up. Step 2 is the bug."
+   },
+   "statements": [
+    {"id": "t1", "text": {"ar": "الخطأ البرمجي هو خطأ داخل البرنامج.", "en": "A bug is a mistake in a program."}, "why": {"ar": "البرنامج لا يفعل ما أردته.", "en": "The program does not do what I wanted."}, "wrong_why": {"ar": "لأن الخطأ البرمجي هو شاشة مكسورة.", "en": "Because a bug is a broken screen."}},
+    {"id": "t2", "text": {"ar": "لأجد الخطأ، أقارن ما توقعته بما حدث.", "en": "To find a bug, I compare expected and actual."}, "why": {"ar": "أرى ما أردته وما حدث فعلا.", "en": "I see what I wanted and what happened."}, "wrong_why": {"ar": "لأن الكمبيوتر يخبرني دائما بمكان الخطأ.", "en": "Because the computer always tells me the bug."}},
+    {"id": "t3", "text": {"ar": "أبدأ بإصلاح أول خطوة خاطئة.", "en": "The first wrong step is the one to fix first."}, "why": {"ar": "الخطوات قبلها تطابق الخطة.", "en": "The steps before it already match the plan."}, "wrong_why": {"ar": "لأن آخر خطوة هي الأهم دائما.", "en": "Because the last step is always the most important."}},
+    {"id": "t4", "text": {"ar": "معظم البرنامج الذي فيه خطأ قد يكون صحيحا.", "en": "Most of a program with a bug is often right."}, "why": {"ar": "أبقي الخطوات التي تطابق الخطة.", "en": "I can keep the steps that match the plan."}, "wrong_why": {"ar": "لأن الكمبيوتر يصلح بقية الخطوات وحده.", "en": "Because the computer fixes the rest by itself."}},
+    {"id": "t5", "text": {"ar": "أتتبع من الأعلى وأتوقف عند أول اختلاف.", "en": "I trace from the top and stop at the first difference."}, "why": {"ar": "الخطوات قبله تطابق ما توقعته.", "en": "Steps before it match what I expected."}, "wrong_why": {"ar": "لأن الأخطاء تحدث في الوسط فقط.", "en": "Because bugs only happen in the middle."}},
+    {"id": "t6", "text": {"ar": "أراد كريم يمين، يمين، فوق، لكنه كتب يمين، فوق، فوق.", "en": "Karim planned right, right, up but wrote right, up, up."}, "why": {"ar": "الخطوة 2 فوق، لكنه توقع يمين.", "en": "Step 2 is up, but he expected right."}, "wrong_why": {"ar": "لأن الخطوة الأخيرة مختلفة عن الخطة.", "en": "Because the last step is different."}},
+    {"id": "f1", "text": {"ar": "عندما يكون في البرنامج خطأ، أبدأ من لا شيء.", "en": "When a program has a bug, I start again from nothing."}, "why": {"ar": "أصلح فقط الخطوة التي أخطأت.", "en": "I fix only the step that went wrong."}, "wrong_why": {"ar": "لأن بقية الخطوات لا يمكن الوثوق بها.", "en": "Because the other steps cannot be trusted."}},
+    {"id": "f2", "text": {"ar": "الخطأ دائما في آخر قطعة.", "en": "The bug is always the last block."}, "why": {"ar": "قد يكون في أي خطوة، لذلك أتتبع من الأعلى.", "en": "It can be any step, so I trace from the top."}, "wrong_why": {"ar": "لأن النهاية هي مكان توقف الروبوت.", "en": "Because the end is where the robot stops."}},
+    {"id": "f3", "text": {"ar": "لا يكون في البرنامج أكثر من 1 خطأ أبدا.", "en": "A program never has more than 1 bug."}, "why": {"ar": "بعد إصلاح خطأ 1 أجرب مرة أخرى لأرى غيره.", "en": "After fixing 1 bug, I test again for more."}, "wrong_why": {"ar": "لأن أول إصلاح يجعل كل الخطوات صحيحة دائما.", "en": "Because the first fix always makes all steps right."}},
+    {"id": "f4", "text": {"ar": "أجد الخطأ بتخمين قطعة جديدة.", "en": "I can find a bug by guessing a new block."}, "why": {"ar": "أقارن ما أردته بما حدث.", "en": "I compare what I wanted with what happened."}, "wrong_why": {"ar": "لأن التخمين أسرع من المقارنة.", "en": "Because guessing is faster than comparing."}},
+    {"id": "f5", "text": {"ar": "في برنامج كريم، الخطوة 1 هي الخطأ.", "en": "In Karim's program, step 1 is the bug."}, "why": {"ar": "الخطوة 1 صحيحة كما في الخطة.", "en": "Step 1 is right, as planned."}, "wrong_why": {"ar": "لأن القطعة الأولى هي الخطأ دائما.", "en": "Because the first block is always the bug."}},
+    {"id": "f6", "text": {"ar": "أصلح الخطأ بتغيير كل القطع.", "en": "I fix a bug by changing every block."}, "why": {"ar": "أغير فقط أول خطوة خاطئة.", "en": "I change only the first wrong step."}, "wrong_why": {"ar": "لأن بقية القطع غالبا خاطئة أيضا.", "en": "Because the other blocks are probably wrong too."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الخطة: يمين، فوق، يمين. البرنامج: يمين، يمين، يمين. أول خطوة خاطئة؟", "en": "Plan: right, up, right. Program: right, right, right. First wrong step?"}, "options": [{"id": "a", "text": {"ar": "الخطوة 3", "en": "Step 3"}}, {"id": "b", "text": {"ar": "الخطوة 1", "en": "Step 1"}}, {"id": "c", "text": {"ar": "الخطوة 2", "en": "Step 2"}}], "answer": "c", "explain": {"ar": "الخطوة 1 زي الخطة. الخطوة 2 يمين، والخطة فوق.", "en": "Step 1 matches. Step 2 has the right arrow. The plan says up."}},
+    {"id": "c2", "stem": {"ar": "الخطة: اسق، ازرع، اسق. البرنامج: اسق، ازرع، ازرع. أي خطوة نصلح؟", "en": "Plan: water, plant, water. Program: water, plant, plant. Which step to fix?"}, "options": [{"id": "a", "text": {"ar": "الخطوة 3", "en": "Step 3"}}, {"id": "b", "text": {"ar": "الخطوة 2", "en": "Step 2"}}, {"id": "c", "text": {"ar": "الخطوة 1", "en": "Step 1"}}], "answer": "a", "explain": {"ar": "الخطوتان 1 و 2 زي الخطة. الخطوة 3 لازم تكون اسق.", "en": "Steps 1 and 2 match. Step 3 should be water."}},
+    {"id": "c3", "stem": {"ar": "الخطة: اقفز، اجر، اجر. اللعبة: اجر، اجر، اقفز. أول خطوة خاطئة؟", "en": "Plan: jump, run, run. Game: run, run, jump. First wrong step?"}, "options": [{"id": "a", "text": {"ar": "الخطوة 2", "en": "Step 2"}}, {"id": "b", "text": {"ar": "الخطوة 1", "en": "Step 1"}}, {"id": "c", "text": {"ar": "الخطوة 3", "en": "Step 3"}}], "answer": "b", "explain": {"ar": "الخطوة 1 هي أول اختلاف. نصلحها الأول.", "en": "Step 1 is the first difference. We fix it first."}},
+    {"id": "c4", "stem": {"ar": "البرنامج فيه 5 خطوات. واحدة فقط فيها مشكلة. نعمل إيه؟", "en": "The program has 5 steps. Only one is off. What now?"}, "options": [{"id": "a", "text": {"ar": "نحذف كل خطوة ونبدأ من جديد", "en": "Delete every step and start over"}}, {"id": "b", "text": {"ar": "نبدل كل خطوة بخطوة جديدة", "en": "Change every step to a new one"}}, {"id": "c", "text": {"ar": "نصلح الخطوة الواحدة التي فيها مشكلة", "en": "Fix just the one step that is off"}}], "answer": "c", "explain": {"ar": "باقي الخطوات صح، فنصلح خطوة واحدة بس.", "en": "The other steps are fine, so we fix only one."}},
+    {"id": "c5", "stem": {"ar": "الروبوت وقف قبل المكان بمربع 1. إزاي نلاقي الغلطة؟", "en": "The robot stops 1 square early. How do we find the bug?"}, "options": [{"id": "a", "text": {"ar": "نقارن الخطة بكل خطوة من الأعلى", "en": "Compare the plan with each step, from the top"}}, {"id": "b", "text": {"ar": "ننظر إلى آخر قطعة في البرنامج فقط", "en": "Look only at the last block of the program"}}, {"id": "c", "text": {"ar": "نخمن قطعة جديدة ونغيرها", "en": "Guess a new block and swap it in"}}], "answer": "a", "explain": {"ar": "المقارنة خطوة بخطوة توصلنا لأول خطوة مختلفة.", "en": "Comparing step by step leads to the first different step."}},
+    {"id": "c6", "stem": {"ar": "لما نصلح الأخطاء، يعني إيه كلمة المتوقع؟", "en": "When we debug, what does expected mean?"}, "options": [{"id": "a", "text": {"ar": "ما فعله الروبوت حقا", "en": "What the robot really did"}}, {"id": "b", "text": {"ar": "ما خططت لأن يحدث", "en": "What I planned to happen"}}, {"id": "c", "text": {"ar": "القطعة الموجودة في النهاية", "en": "The block at the end"}}], "answer": "b", "explain": {"ar": "المتوقع هو الخطة، والفعلي هو ما حدث.", "en": "Expected is the plan; actual is what happened."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتصلح برنامجا له خطة.", "en": "Order the steps to fix a program with a plan."}, "items": [{"id": "i1", "text": {"ar": "شغل البرنامج وشاهد ما يحدث.", "en": "Run it and watch what happens."}}, {"id": "i2", "text": {"ar": "قارن كل خطوة بالخطة من الأعلى.", "en": "Compare each step with the plan, from the top."}}, {"id": "i3", "text": {"ar": "غير فقط أول خطوة تختلف.", "en": "Change only the first step that differs."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الخطوات لإصلاح برنامج كريم.", "en": "Order the steps to fix Karim's program."}, "items": [{"id": "i1", "text": {"ar": "الخطوة 1: يمين ويمين متطابقان.", "en": "Step 1: right and right match."}}, {"id": "i2", "text": {"ar": "الخطوة 2: فوق ويمين مختلفان.", "en": "Step 2: up and right differ."}}, {"id": "i3", "text": {"ar": "غير الخطوة 2 إلى يمين.", "en": "Change step 2 to right."}}, {"id": "i4", "text": {"ar": "شغله مرة أخرى فيصل إلى المحطة.", "en": "Run again: it reaches the bus stop."}}]}
+   ],
+   "hints": [
+    {"ar": "ضع الخطة والنتيجة جنبا إلى جنب.", "en": "Put the plan and the result side by side."},
+    {"ar": "انظر إلى الخطوة الأولى جدا. هل هي نفسها أم مختلفة؟", "en": "Look at the very first step. Same or different?"},
+    {"ar": "اسأل: أي خطوة هي أول خطوة مختلفة؟", "en": "Ask: which step is the first to be different?"}
+   ],
+   "reflect": [
+    {"ar": "كيف وجدت أول خطوة خاطئة؟", "en": "How did you find the first wrong step?"},
+    {"ar": "ماذا ستفحص أولا في المرة القادمة؟", "en": "What will you check first next time?"}
+   ]
+  },
+  "code.L03.s2": {
+   "intro": {
+    "ar": "يلا نشغل البرنامج خطوة خطوة.",
+    "en": "Let's run one step at a time."
+   },
+   "worked": {
+    "ar": "جنى بتتأكد بعد كل خطوة. الخطوات 1 و 2 و 3 مطابقة.",
+    "en": "Jana checks after every step. Steps 1, 2 and 3 match."
+   },
+   "statements": [
+    {"id": "t1", "text": {"ar": "وضع الخطوات يشغل البرنامج خطوة بعد خطوة.", "en": "Step mode runs one step at a time."}, "why": {"ar": "أنظر إلى الروبوت بعد كل خطوة.", "en": "I can look at the robot after each step."}, "wrong_why": {"ar": "لأنه يغير ما يفعله البرنامج.", "en": "Because it changes what the program does."}},
+    {"id": "t2", "text": {"ar": "قبل كل خطوة أقول أين يجب أن يكون الروبوت.", "en": "Before each step, I say where the robot should be."}, "why": {"ar": "بعدها أقارن خطتي بالنتيجة.", "en": "Then I can compare my plan with the result."}, "wrong_why": {"ar": "لأنها مجرد قاعدة في اللعبة.", "en": "Because it is only a rule for the game."}},
+    {"id": "t3", "text": {"ar": "أتوقف عند أول خطوة لا تطابق الخطة.", "en": "I stop at the first step that does not match."}, "why": {"ar": "هذه الخطوة هي مكان بداية المشكلة.", "en": "That step is where the problem starts."}, "wrong_why": {"ar": "لأن الخطوات التي بعدها لا تهم أبدا.", "en": "Because later steps never matter."}},
+    {"id": "t4", "text": {"ar": "اختبار الخطوات يبين أين تبدأ المشكلة بالضبط.", "en": "Step testing shows exactly where a problem starts."}, "why": {"ar": "أفحص الروبوت بعد كل خطوة.", "en": "I check the robot after every step."}, "wrong_why": {"ar": "لأنه يبين النتيجة النهائية فقط.", "en": "Because it shows the end result only."}},
+    {"id": "t5", "text": {"ar": "قد يصل الروبوت إلى الهدف ويصطدم بجدار في الطريق.", "en": "A robot can reach the goal and still hit a wall."}, "why": {"ar": "وضع الخطوات يبين ما يحدث في الطريق.", "en": "Step mode shows what happens on the way."}, "wrong_why": {"ar": "لأن الجدار جزء من الهدف.", "en": "Because the wall is part of the goal."}},
+    {"id": "t6", "text": {"ar": "وضع الخطوات يغير السرعة فقط وليس البرنامج.", "en": "Step mode changes only the speed, not the program."}, "why": {"ar": "نفس الخطوات تعمل بنفس الترتيب.", "en": "The same steps run in the same order."}, "wrong_why": {"ar": "لأنه يتخطى الخطوات الصعبة.", "en": "Because step mode skips the hard steps."}},
+    {"id": "f1", "text": {"ar": "الاختبار يعني أن أضغط تشغيل مرة وأنظر إلى النهاية.", "en": "Testing means pressing run once and looking at the end."}, "why": {"ar": "أفحص أيضا كل خطوة في الطريق.", "en": "I also check each step on the way."}, "wrong_why": {"ar": "لأن النهاية تكشف كل الخطوات.", "en": "Because the end shows every step."}},
+    {"id": "f2", "text": {"ar": "إذا كانت النهاية صحيحة فكل الخطوات صحيحة.", "en": "If the end is right, every step is right."}, "why": {"ar": "قد تخطئ خطوة في الطريق.", "en": "A step on the way can still go wrong."}, "wrong_why": {"ar": "لأن النهاية الجيدة تصلح الخطوات السابقة.", "en": "Because a good ending fixes earlier steps."}},
+    {"id": "f3", "text": {"ar": "وضع الخطوات يغير ما يفعله البرنامج.", "en": "Step mode changes what the program does."}, "why": {"ar": "هو يغير فقط سرعة ما أراه.", "en": "It changes only how fast I see it."}, "wrong_why": {"ar": "لأنه يضيف قطعا زائدة.", "en": "Because it adds extra blocks."}},
+    {"id": "f4", "text": {"ar": "الروبوت الذي يصل إلى الهدف خطا خطوات جيدة فقط.", "en": "A robot that reaches the goal took only good steps."}, "why": {"ar": "قد يصطدم بجدار في الطريق.", "en": "It may hit a wall on the way."}, "wrong_why": {"ar": "لأن الهدف يبين كل خطوة.", "en": "Because the goal shows every step."}},
+    {"id": "f5", "text": {"ar": "في برنامج جنى، الخطوة 2 تجمع تمرة.", "en": "In Jana's program, step 2 collects a date."}, "why": {"ar": "الخطوة 2 تنتهي على مربع فارغ.", "en": "Step 2 ends on an empty square."}, "wrong_why": {"ar": "لأن كل خطوة تجمع شيئا.", "en": "Because every step collects something."}},
+    {"id": "f6", "text": {"ar": "أستطيع ألا أفحص البرنامج إذا كان قصيرا.", "en": "I can skip checking when a program is short."}, "why": {"ar": "حتى البرنامج القصير قد يخفي مشكلة.", "en": "Even short programs can hide a problem."}, "wrong_why": {"ar": "لأن البرامج القصيرة لا فيها أخطاء أبدا.", "en": "Because short programs never have bugs."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "نبدأ من 0. الخطة: تحرك، تحرك، تحرك. أين الروبوت بعد الخطوة 2؟", "en": "Start 0. Plan: move, move, move. Where after step 2?"}, "options": [{"id": "a", "text": {"ar": "المربع 3", "en": "Square 3"}}, {"id": "b", "text": {"ar": "المربع 2", "en": "Square 2"}}, {"id": "c", "text": {"ar": "المربع 1", "en": "Square 1"}}], "answer": "b", "explain": {"ar": "كل خطوة تحرك الروبوت مربع 1. بعد الخطوة 2 نكون عند المربع 2.", "en": "Each step moves 1 square. After step 2, we are at 2."}},
+    {"id": "c2", "stem": {"ar": "الروبوت وصل العلم. لكنه اخترق جدارا في الطريق. نعمل إيه؟", "en": "The robot reaches the flag. It crashed through a wall. What now?"}, "options": [{"id": "a", "text": {"ar": "نتجاهل الجدار ونشغله مرة أخرى", "en": "Ignore the wall and run it again"}}, {"id": "b", "text": {"ar": "البرنامج سليم لأن العلم وصل", "en": "The program is fine because the flag is reached"}}, {"id": "c", "text": {"ar": "نشغله خطوة خطوة لنجد خطوة الجدار", "en": "Run step by step to find the wall step"}}], "answer": "c", "explain": {"ar": "وضع الخطوات يكشف الخطوة اللي اخترقت الجدار.", "en": "Step mode shows the step that crossed the wall."}},
+    {"id": "c3", "stem": {"ar": "برنامج جنى فيه 3 خطوات. في وضع الخطوات، كام خطوة نفحص؟", "en": "Jana's program has 3 steps. In step mode, how many are checked?"}, "options": [{"id": "a", "text": {"ar": "الخطوات 3 كلها", "en": "All 3 steps"}}, {"id": "b", "text": {"ar": "الخطوة 3 فقط", "en": "Only step 3"}}, {"id": "c", "text": {"ar": "الخطوة 1 فقط", "en": "Only step 1"}}], "answer": "a", "explain": {"ar": "نفحص كل خطوة بعد أن تعمل.", "en": "We check every step after it runs."}},
+    {"id": "c4", "stem": {"ar": "الخطوة 1 لازم تجمع علبة. الروبوت ما جمعهاش. نعمل إيه؟", "en": "Step 1 should collect a can. The robot did not. What now?"}, "options": [{"id": "a", "text": {"ar": "نشغل حتى النهاية أولا", "en": "Run to the end first"}}, {"id": "b", "text": {"ar": "نفحص الخطوة 3 أولا", "en": "Check step 3 first"}}, {"id": "c", "text": {"ar": "نتوقف وننظر إلى الخطوة 1", "en": "Stop and look at step 1"}}], "answer": "c", "explain": {"ar": "المشكلة بدأت في الخطوة 1، فنبدأ منها.", "en": "The problem started at step 1, so we start there."}},
+    {"id": "c5", "stem": {"ar": "فحصنا النهاية فقط. وفاتنا ارتطام بجدار. ليه؟", "en": "Only the end was checked. A wall bump was missed. Why?"}, "options": [{"id": "a", "text": {"ar": "مربع النهاية كان خاطئا", "en": "The end square was wrong"}}, {"id": "b", "text": {"ar": "لم نختبر الخطوات التي في الطريق", "en": "The steps on the way were not tested"}}, {"id": "c", "text": {"ar": "وضع الخطوات كان بطيئا جدا", "en": "Step mode was too slow"}}], "answer": "b", "explain": {"ar": "الارتطام حدث في خطوة في الطريق، مش في النهاية.", "en": "The bump happened on the way, not at the end."}},
+    {"id": "c6", "stem": {"ar": "الخطوة 1 طابقت. الخطوة 2 ما طابقتش. فين المشكلة؟", "en": "Step 1 matched. Step 2 did not. Where is the problem?"}, "options": [{"id": "a", "text": {"ar": "عند الخطوة 2", "en": "At step 2"}}, {"id": "b", "text": {"ar": "عند الخطوة 1", "en": "At step 1"}}, {"id": "c", "text": {"ar": "عند الخطوة 3", "en": "At step 3"}}], "answer": "a", "explain": {"ar": "الخطوة 2 هي أول خطوة لا تطابق الخطة.", "en": "Step 2 is the first step that does not match the plan."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتختبر خطوة بعد خطوة.", "en": "Order the steps to test one step at a time."}, "items": [{"id": "i1", "text": {"ar": "قل أين يجب أن يكون الروبوت.", "en": "Say where the robot should be."}}, {"id": "i2", "text": {"ar": "اضغط لتشغل خطوة واحدة.", "en": "Click to run one step."}}, {"id": "i3", "text": {"ar": "قارن الروبوت بخطتك.", "en": "Compare the robot with your plan."}}, {"id": "i4", "text": {"ar": "انتقل إلى الخطوة التالية إذا تطابقت.", "en": "Go to the next step if it matches."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما تراه جنى في وضع الخطوات.", "en": "Order what Jana sees in step mode."}, "items": [{"id": "i1", "text": {"ar": "الخطوة 1: الروبوت على التمرة الأولى.", "en": "Step 1: robot on the first date."}}, {"id": "i2", "text": {"ar": "الخطوة 2: الروبوت على مربع فارغ.", "en": "Step 2: robot on an empty square."}}, {"id": "i3", "text": {"ar": "الخطوة 3: الروبوت على التمرة الثانية.", "en": "Step 3: robot on the second date."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر فيما تستطيع قوله قبل كل ضغطة.", "en": "Think about what you can say before each click."},
+    {"ar": "فكر فيما تفعله بعد كل ضغطة.", "en": "Think about what you do after each click."},
+    {"ar": "توقف عندما لا يطابق مكان الروبوت الخطة.", "en": "Stop when one place does not match."}
+   ],
+   "reflect": [
+    {"ar": "ماذا أراك وضع الخطوات اليوم؟", "en": "What did step mode show you today?"},
+    {"ar": "أي برنامج ستختبره خطوة بخطوة؟", "en": "Which program will you test step by step?"}
+   ]
+  },
+  "code.L03.s3": {
+   "intro": {
+    "ar": "الغلطات في الكود عادية. ناخد نفس، نغير حاجة واحدة، ونجرب تاني.",
+    "en": "Bugs are normal. We breathe, change one thing, try again."
+   },
+   "worked": {
+    "ar": "مالك أخد 3 أنفاس. غير تكرار 3 لتكرار 4 ونجح.",
+    "en": "Malek takes 3 breaths. Repeat 3 becomes repeat 4. It works."
+   },
+   "statements": [
+    {"id": "t1", "text": {"ar": "الأخطاء البرمجية عادية لكل مبرمج.", "en": "Bugs are normal for every programmer."}, "why": {"ar": "حتى الخبراء يقابلون أخطاء ويصلحونها.", "en": "Even experts meet bugs and fix them."}, "wrong_why": {"ar": "لأن الخطأ يعني أن الكمبيوتر مكسور.", "en": "Because a bug means the computer is broken."}},
+    {"id": "t2", "text": {"ar": "عندما أنزعج، أستطيع أن آخذ نفسا عميقا.", "en": "When upset, I can take a deep breath."}, "why": {"ar": "العقل الهادئ يساعدني على التفكير في الخطأ.", "en": "A calm mind helps me think about the bug."}, "wrong_why": {"ar": "لأن النفس العميق يصلح البرنامج وحده.", "en": "Because breathing fixes the program by itself."}},
+    {"id": "t3", "text": {"ar": "أغير قطعة واحدة ثم أشغل مرة أخرى.", "en": "I change one block, then run again."}, "why": {"ar": "هكذا أعرف أي تغيير ساعد.", "en": "Then I know which change helped."}, "wrong_why": {"ar": "لأن الكمبيوتر يسمح بتغيير واحد فقط.", "en": "Because the computer allows one change only."}},
+    {"id": "t4", "text": {"ar": "تسجيل المحاولات يبين تقدمي.", "en": "Keeping a tally of tries shows my progress."}, "why": {"ar": "كل محاولة تعلمني شيئا جديدا.", "en": "Each try teaches me something new."}, "wrong_why": {"ar": "لأن القائمة الطويلة تعني أن البرنامج صحيح.", "en": "Because a long tally means the program is right."}},
+    {"id": "t5", "text": {"ar": "المحاولة بعد الخطأ تدل على جهد جيد.", "en": "Trying again after a bug shows good effort."}, "why": {"ar": "أستمر وأتعلم من كل محاولة.", "en": "I keep going and learn from each try."}, "wrong_why": {"ar": "لأن المحاولة الأولى وحدها هي التي تحسب.", "en": "Because only the first try counts."}},
+    {"id": "t6", "text": {"ar": "في برنامج مالك، تغيير تكرار 3 إلى تكرار 4 أصلحه.", "en": "In Malek's program, changing repeat 3 to repeat 4 fixed it."}, "why": {"ar": "الروبوت كان يقف قبل المكان بمربع واحد.", "en": "The robot stopped one square early."}, "wrong_why": {"ar": "لأن تكرار 4 أفضل دائما.", "en": "Because repeat 4 is always better."}},
+    {"id": "f1", "text": {"ar": "الخطأ البرمجي يعني أنني ضعيف في البرمجة.", "en": "A bug means I am bad at coding."}, "why": {"ar": "كل مبرمج يقابل أخطاء، حتى الخبراء.", "en": "Every programmer meets bugs, even experts."}, "wrong_why": {"ar": "لأن المبرمج الجيد لا يقابل أخطاء أبدا.", "en": "Because a good coder never meets bugs."}},
+    {"id": "f2", "text": {"ar": "تغيير قطع كثيرة معا يصلح الخطأ أسرع.", "en": "Changing many blocks at once fixes a bug faster."}, "why": {"ar": "تغيير واحد في كل مرة يبين ما نجح.", "en": "One change at a time shows what worked."}, "wrong_why": {"ar": "لأن التغييرات الأكثر تعطي فرصا أكثر.", "en": "Because more changes give more chances."}},
+    {"id": "f3", "text": {"ar": "بعد الخطأ، أتوقف وأترك المحاولة.", "en": "After a bug, I should stop and give up."}, "why": {"ar": "آخذ نفسا، وأغير شيئا واحدا، وأحاول مرة أخرى.", "en": "I can breathe, change one thing, and try again."}, "wrong_why": {"ar": "لأن المحاولة الأولى هي أفضل محاولة.", "en": "Because the first try shows my best."}},
+    {"id": "f4", "text": {"ar": "إذا انزعجت، أغير أشياء كثيرة بسرعة.", "en": "If I feel upset, I should change many things quickly."}, "why": {"ar": "نفس هادئ أولا يساعدني على الإصلاح.", "en": "A calm breath first helps me fix it."}, "wrong_why": {"ar": "لأن التغيير الكثير يجد الخطأ أبكر.", "en": "Because lots of changes find the bug sooner."}},
+    {"id": "f5", "text": {"ar": "روبوت مالك تجاوز البطيخة بمربع 1.", "en": "Malek's robot passed the watermelon by 1 square."}, "why": {"ar": "هو وقف قبلها بمربع 1.", "en": "It stopped 1 square early."}, "wrong_why": {"ar": "لأن الروبوت يقف قبل الهدف دائما.", "en": "Because the robot always stops early."}},
+    {"id": "f6", "text": {"ar": "يجب أن يصلح الخطأ من المحاولة الأولى.", "en": "A bug must be fixed on the first try."}, "why": {"ar": "محاولات كثيرة أمر عادي وتساعدني على التعلم.", "en": "Several tries are normal and help me learn."}, "wrong_why": {"ar": "لأن المحاولة مرة أخرى تضيع الوقت.", "en": "Because trying again wastes time."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الروبوت فوت السلة. إيه أول خطوة هادئة؟", "en": "The robot misses the bin. What is a calm first step?"}, "options": [{"id": "a", "text": {"ar": "أغير كل قطعة بأسرع ما أستطيع", "en": "Change every block as fast as I can"}}, {"id": "b", "text": {"ar": "آخذ نفسا ثم أنظر إلى البرنامج", "en": "Take a breath, then look at the program"}}, {"id": "c", "text": {"ar": "أغلق البرنامج وأتوقف", "en": "Close the program and stop"}}], "answer": "b", "explain": {"ar": "النفس الهادئ يساعدنا نشوف الغلطة بوضوح.", "en": "A calm breath helps us see the bug clearly."}},
+    {"id": "c2", "stem": {"ar": "الروبوت: تكرار 2 تحرك. يقف قبل الهدف بـ 2 مربع. أي إصلاح؟", "en": "Runner robot: repeat 2 move. It stops 2 squares early. Which fix?"}, "options": [{"id": "a", "text": {"ar": "غير تكرار 2 إلى تكرار 3", "en": "Change repeat 2 to repeat 3"}}, {"id": "b", "text": {"ar": "غير تكرار 2 إلى تكرار 5", "en": "Change repeat 2 to repeat 5"}}, {"id": "c", "text": {"ar": "غير تكرار 2 إلى تكرار 4", "en": "Change repeat 2 to repeat 4"}}], "answer": "c", "explain": {"ar": "ناقصه 2 مربع، فيبقى تكرار 4.", "en": "The runner needs 2 more, so repeat 4."}},
+    {"id": "c3", "stem": {"ar": "منى غيرت 3 قطع. اشتغل البرنامج. أنهي قطعة أصلحته؟", "en": "Mona changed 3 blocks. It works. Which one fixed it?"}, "options": [{"id": "a", "text": {"ar": "لا نعرف أي تغيير ساعد", "en": "We cannot tell which change helped"}}, {"id": "b", "text": {"ar": "التغيير الأول بالتأكيد", "en": "The first one for sure"}}, {"id": "c", "text": {"ar": "الثلاثة ساعدت بالتساوي", "en": "All three helped the same"}}], "answer": "a", "explain": {"ar": "لما نغير حاجات كتير، منعرفش مين اللي نفع.", "en": "When we change many things, we do not know which helped."}},
+    {"id": "c4", "stem": {"ar": "ليلى طلعت عندها غلطة وزعلانة. إيه اللي يساعد الأول؟", "en": "Layla got a bug and feels upset. What helps first?"}, "options": [{"id": "a", "text": {"ar": "تحذف البرنامج كله", "en": "Delete the whole program"}}, {"id": "b", "text": {"ar": "تتوقف ولا تحاول أبدا", "en": "Stop and never try again"}}, {"id": "c", "text": {"ar": "تأخذ نفسا ثم تغير شيئا واحدا", "en": "Breathe, then change one thing"}}], "answer": "c", "explain": {"ar": "نفس هادئ وتغيير واحد، وبعدين تجرب تاني.", "en": "A calm breath and one change, then try again."}},
+    {"id": "c5", "stem": {"ar": "أي جملة تصف الإصلاح بشكل جيد؟", "en": "Which sentence describes a fix well?"}, "options": [{"id": "a", "text": {"ar": "غيرت تكرار 3 إلى 4 ثم جربت", "en": "I changed repeat 3 to 4, then tried again"}}, {"id": "b", "text": {"ar": "ضغطت كثيرا فاشتغل", "en": "I clicked many times and it worked"}}, {"id": "c", "text": {"ar": "غيرت قطعا كثيرة فاشتغل", "en": "I changed lots of blocks, it worked"}}], "answer": "a", "explain": {"ar": "الوصف الجيد يقول إيه اللي اتغير وبعده إيه حصل.", "en": "A good description says what changed and what happened next."}},
+    {"id": "c6", "stem": {"ar": "الروبوت لسه بيفوت الهدف بعد 3 محاولات. نعمل إيه؟", "en": "The robot still misses after 3 tries. What now?"}, "options": [{"id": "a", "text": {"ar": "نغير كل شيء مرة واحدة", "en": "Change everything at once"}}, {"id": "b", "text": {"ar": "نرتاح ثم نتتبع الخطوات مرة أخرى", "en": "Rest, then trace the steps again"}}, {"id": "c", "text": {"ar": "نترك اللعبة كلها", "en": "Give up on the whole game"}}], "answer": "b", "explain": {"ar": "راحة صغيرة وتتبع هادئ يفتحوا طريق جديد.", "en": "A short rest and a calm trace can open a new way."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات الإصلاح الهادئ عند الانزعاج.", "en": "Order the calm fix steps when upset."}, "items": [{"id": "i1", "text": {"ar": "خذ نفسا بطيئا.", "en": "Take a slow breath."}}, {"id": "i2", "text": {"ar": "انظر إلى ما لم يعمل جيدا.", "en": "Look at what went wrong."}}, {"id": "i3", "text": {"ar": "غير شيئا واحدا.", "en": "Change one thing."}}, {"id": "i4", "text": {"ar": "شغل البرنامج مرة أخرى.", "en": "Run it again."}}]},
+    {"id": "q2", "stem": {"ar": "رتب إصلاح مالك.", "en": "Order Malek's fix."}, "items": [{"id": "i1", "text": {"ar": "مالك يأخذ 3 أنفاس بطيئة.", "en": "Malek takes 3 slow breaths."}}, {"id": "i2", "text": {"ar": "يرى أن الروبوت يقف قبل البطيخة بمربع 1.", "en": "Malek sees the robot stop 1 square early."}}, {"id": "i3", "text": {"ar": "مالك يغير تكرار 3 إلى تكرار 4.", "en": "Malek changes repeat 3 to repeat 4."}}, {"id": "i4", "text": {"ar": "الروبوت يصل إلى البطيخة.", "en": "The robot reaches the watermelon."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر فيما يساعد جسمك على الهدوء.", "en": "Think what helps your body feel calm."},
+    {"ar": "فكر في عدد الأشياء التي تغيرها كل مرة.", "en": "Think how many things to change each time."},
+    {"ar": "فكر كيف ستعرف أي تغيير ساعد.", "en": "Think how you will know which change helped."}
+   ],
+   "reflect": [
+    {"ar": "ما الذي ساعدك على الهدوء اليوم؟", "en": "What helped you stay calm today?"},
+    {"ar": "ماذا ستغير أولا في المرة القادمة؟", "en": "What will you change first next time?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "روبوت مطبخ البيت", "en": "Kitchen robot"},
+  "stem": {"ar": "روبوت المطبخ يفوت الطاولة. أصلح برنامجه.", "en": "The kitchen robot misses the table. Fix its program."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "خذ نفسا واقرأ الخطة.", "en": "Take a breath and read the plan."}},
+   {"id": "p2", "text": {"ar": "شغل خطوة خطوة وقارن كل مكان.", "en": "Run step by step and compare each place."}},
+   {"id": "p3", "text": {"ar": "اعثر على أول خطوة تختلف عن الخطة.", "en": "Find the first step that differs from the plan."}},
+   {"id": "p4", "text": {"ar": "غير هذه الخطوة فقط ثم شغل مرة أخرى.", "en": "Change only that step, then run again."}}
+  ],
+  "hints": [
+   {"ar": "انظر إلى ما تفعله الخطة وما يفعله الروبوت.", "en": "Look at what the plan and the robot each do."},
+   {"ar": "اختبر قبل أن تغير أي شيء.", "en": "Test before you change anything."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مترو المدينة", "en": "City metro"}, "stem": {"ar": "خطة المترو: فوق، يمين، يمين. مشي: فوق، فوق، يمين. نعمل إيه؟", "en": "Metro plan: up, right, right. It went: up, up, right. What now?"}, "options": [{"id": "a", "text": {"ar": "نعيد كتابة البرنامج كله", "en": "Rewrite the whole program"}}, {"id": "b", "text": {"ar": "نستخدم وضع الخطوات ونصلح الخطوة 2", "en": "Use step mode and fix step 2"}}, {"id": "c", "text": {"ar": "نغير الخطوة 3 إلى فوق", "en": "Change step 3 to up"}}], "answer": "b", "explain": {"ar": "الخطوة 2 هي أول خطوة تختلف عن الخطة.", "en": "Step 2 is the first step that differs from the plan."}},
+  {"id": "x2", "title": {"ar": "ورشة الروبوت", "en": "Robot workshop"}, "stem": {"ar": "الروبوت فوت الهدف. حد من الفريق زعلان. نعمل إيه بعد كده؟", "en": "The robot misses its target. A teammate feels upset. What next?"}, "options": [{"id": "a", "text": {"ar": "نغير قطعا كثيرة لنوفر وقتا طويلا", "en": "Change many blocks to save a lot of time"}}, {"id": "b", "text": {"ar": "نقول إن هذا البرنامج صعب جدا علينا", "en": "Say this program is far too hard for us"}}, {"id": "c", "text": {"ar": "نأخذ نفسا ونتتبع الخطة ونصلح خطوة", "en": "Breathe, trace the plan, fix one step"}}], "answer": "c", "explain": {"ar": "الهدوء ثم تتبع من الأعلى بيوصلنا لأول خطوة تحتاج إصلاح.", "en": "Calm tracing from the top finds the first step to fix."}}
+ ],
+ "simulation": {
+  "title": {"ar": "تصنيف خطوات الإصلاح", "en": "Sort the fixing moves"},
+  "stem": {"ar": "صنف كل تصرف: خطوة جيدة أم لا؟", "en": "Sort each action: good move or not?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "خطوة جيدة", "en": "Good move"}},
+   {"id": "no", "text": {"ar": "ليست خطوة جيدة", "en": "Not a good move"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أقارن الخطة بكل خطوة", "en": "Compare the plan with each step"}},
+   {"id": "m2", "text": {"ar": "أبدأ من لا شيء", "en": "Start again from nothing"}},
+   {"id": "m3", "text": {"ar": "أفحص الروبوت بعد كل خطوة", "en": "Check the robot after each step"}},
+   {"id": "m4", "text": {"ar": "أنظر إلى مربع النهاية فقط", "en": "Look only at the end square"}},
+   {"id": "m5", "text": {"ar": "أتنفس وأغير قطعة واحدة وأشغل", "en": "Breathe, change one block, run"}},
+   {"id": "m6", "text": {"ar": "أغير قطعا كثيرة معا", "en": "Change many blocks at once"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل يقارن بالخطة؟", "en": "Ask: does it compare with the plan?"},
+   {"ar": "اسأل: هل يغير شيئا واحدا فقط؟", "en": "Ask: does it change just one thing?"}
+  ]
+ }
+}
