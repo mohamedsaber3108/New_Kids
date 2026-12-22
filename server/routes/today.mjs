@@ -59,7 +59,7 @@ export function planFor(db, learnerId, snap, ordered, done, canPlay, now) {
   return {mission: first, reason: {ar: 'خطوتك التالية جاهزة إن أحببت.', en: 'Your next step is ready, if you like.'}, code: inHome ? 'PLACEMENT_WORLD' : 'FIRST_LEFT'};
 }
 
-export function today(db, learnerId, snap, now, planGate) {
+export function today(db, learnerId, snap, now, planGate, practiceOn) {
   const ordered = orderedMissions();
   const done = doneIds(db, learnerId, ordered);
   const canPlay = m => !planGate || planGate(m.level).ok;
@@ -74,6 +74,8 @@ export function today(db, learnerId, snap, now, planGate) {
   });
   return {
     plan: plan ? {...brief(plan.mission), reason: plan.reason, code: plan.code} : null,
+    // the skill of today's step, when generated practice is open for it (flag GENERATED_PRACTICE and a generator that is switched on)
+    practice: plan && practiceOn && (plan.mission.skill_ids || []).find(id => practiceOn(id)) || null,
     reviews: {due: reviews.total, today: reviews.items.length, cap: reviews.cap, doneToday: reviews.doneToday},
     streak: streakOf(db, learnerId, now),
     goal: {count, target: Number.isFinite(Number(target)) && Number(target) > 0 ? Number(target) : 2, met: count >= (Number(target) || 2)},
@@ -82,10 +84,10 @@ export function today(db, learnerId, snap, now, planGate) {
   };
 }
 
-export async function handleTodayRoutes({db, s, method, p, res, json, requireRole, snapshot, now, planGate}) {
+export async function handleTodayRoutes({db, s, method, p, res, json, requireRole, snapshot, now, planGate, practiceOn}) {
   if (method === 'GET' && p === '/api/learner/today') {
     if (!requireRole(res, s, ['LEARNER'])) return true;
-    return json(res, 200, today(db, s.learner_id, snapshot(s.learner_id), new Date(now()), planGate)), true;
+    return json(res, 200, today(db, s.learner_id, snapshot(s.learner_id), new Date(now()), planGate, practiceOn)), true;
   }
   return false;
 }

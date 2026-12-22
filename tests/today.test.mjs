@@ -3,6 +3,7 @@ import {test, before, after} from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp} from '../server/app.mjs';
 import {loadedMissions, isV2} from '../server/engines/activities/runtime.mjs';
+import {today} from '../server/routes/today.mjs';
 
 let app, base, kid, kidId, guardian;
 const call = async (path, {method = 'GET', body, cookie} = {}) => {
@@ -87,4 +88,16 @@ test('another family sees only its own child (no id is accepted)', async () => {
   const again = (await call('/api/auth/login', {method: 'POST', body: {email: 'other@example.test', password: 'Guardian-Password-123'}})).cookie;
   const t = await call('/api/learner/today?learner=' + kidId, {cookie: again});
   assert.equal(t.status, 403, 'a guardian is not a learner, whatever the query says');
+});
+
+test('generated practice is offered only for a skill that has a generator switched on', async () => {
+  const snap = {placement: null};
+  const off = today(app.db, kidId, snap, new Date(), null, () => false);
+  assert.equal(off.practice, null);
+  const none = today(app.db, kidId, snap, new Date(), null, undefined);
+  assert.equal(none.practice, null);
+  const on = today(app.db, kidId, snap, new Date(), null, () => true);
+  assert.ok(on.plan && /^[a-z]+\.L\d\d\.s\d$/.test(on.practice), on.practice);
+  const mission = loadedMissions().find(m => m.id === on.plan.id);
+  assert.ok(mission.skill_ids.includes(on.practice));
 });

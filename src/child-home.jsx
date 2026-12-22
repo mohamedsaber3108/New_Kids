@@ -36,6 +36,7 @@ export function ChildHome({tr, lang, nav, nickname, companionId}) {
           <p className="plan-title">{lang === 'ar' ? plan.title.ar : plan.title.en}</p>
           <p className="plan-reason">{lang === 'ar' ? plan.reason.ar : plan.reason.en}</p>
           <SpaLink className="btn primary plan-start" href={'/app/missions/v2/' + encodeURIComponent(plan.id)} nav={nav}>{tr('ابدأ الآن', 'Start now')} <Arrow size={17} aria-hidden="true"/></SpaLink>
+          {data.practice && <SpaLink className="plan-practice" href={'/app/practice/generated/' + encodeURIComponent(data.practice)} nav={nav} data-testid="plan-practice">{tr('تدرّب على هذه المهارة', 'Practice this skill')}</SpaLink>}
         </div> : <div className="plan-card" data-testid="plan-empty"><p className="plan-title">{tr('أنهيت كل ما هو مفتوح لك الآن. اختر عالمًا لتكتشف المزيد.', 'You finished everything that is open to you. Pick a world to see more.')}</p></div>}
       </div>
     </section>
