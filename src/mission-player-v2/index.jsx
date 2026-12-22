@@ -1,6 +1,8 @@
 // T014 (P-34): schema_version >= 2 mission player. Keys never reach this file.
 // Renders the 9-step grammar from MissionPublic. Every activity has a keyboard path.
 import React, {useEffect, useRef, useState} from 'react';
+import {Character, lookForAge} from '../ui/Companion';
+import {companions} from '../data';
 import {api} from '../api.js';
 import './mission-player-v2.css';
 
@@ -165,6 +167,8 @@ export function Activity({activity, lang, tr, onResponse, band}) {
   return <p>{tr('هذا النشاط غير مدعوم بعد.', 'This activity is not supported yet.')}</p>;
 }
 
+const guideOf = mission => companions.find(c => c.id === mission.companion) || companions[0];
+
 // `trial` (VP-2): {renderDone(missionId)} plays a trial mission without an account: other routes, nothing stored, progress kept by the page that owns the trial.
 export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   const [mission, setMission] = useState(null);
@@ -214,7 +218,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   if (!mission) return <p role="status">{tr('نحمّل المهمة…', 'Loading the mission…')}</p>;
   const step = mission.steps.find(s => s.n === stepN);
   if ((done || !step) && trial) return <div className="mv2-done">{trial.renderDone(missionId)}</div>;
-  if (done || !step) return <div className="mv2-done"><h2 ref={headingRef} tabIndex={-1}>{tr('أكملت المهمة!', 'Mission complete!')}</h2><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div>;
+  if (done || !step) return <div className="mv2-done"><Character person={guideOf(mission)} size="lg" look={lookForAge(mission.band)} mood="happy"/><h2 ref={headingRef} tabIndex={-1}>{tr('أكملت المهمة!', 'Mission complete!')}</h2><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div>;
 
   async function submit() {
     setError('');
@@ -240,7 +244,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   }
 
   return <div className="mv2" dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
-    <p className="mv2-progress">{tr('الخطوة', 'Step')} {stepN} / {mission.steps.length}</p>
+    <div className="mv2-top"><Character person={guideOf(mission)} size="sm" live look={lookForAge(mission.band)} mood={feedback?.feedback_state === 'incorrect' ? 'encouraging' : hint?.text ? 'thinking' : 'idle'}/><p className="mv2-progress">{tr('الخطوة', 'Step')} {stepN} / {mission.steps.length}</p></div>
     <h2 ref={headingRef} tabIndex={-1}>{lang === 'ar' ? step.say?.ar : step.say?.en}</h2>
     <p className="mv2-stem">{lang === 'ar' ? step.activity.payload.stem?.ar : step.activity.payload.stem?.en}</p>
     {step.activity.prompt && <p>{lang === 'ar' ? step.activity.prompt.ar : step.activity.prompt.en}</p>}

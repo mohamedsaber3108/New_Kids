@@ -11,7 +11,7 @@ test('celebration markup: full/partial flag, sparkles hidden from screen readers
  assert.ok(main.includes("data-celebrate={score===m.questions.length?'full':'partial'}"));
  assert.ok(main.includes('<div className="celebrate" aria-hidden="true">'));
  assert.equal(main.split('className="cel-spark c').length-1,4,'four sparkles');
- assert.ok(main.includes('<div className="complete-companion" role="status"><Character person={companions.find(c=>c.id===w.companion)} size="sm"/>'));
+ assert.ok(main.includes('<div className="complete-companion" role="status"><Character person={companions.find(c=>c.id===w.companion)} size="sm" mood={score===m.questions.length?\'happy\':\'encouraging\'}/>'));
  assert.ok(main.includes("tr('رائع! كل الإجابات صحيحة.','Brilliant! Every answer was right.')"));
  assert.ok(main.includes("tr('محاولة جميلة! الأخطاء تساعدنا نتعلّم.','Nice try! Mistakes help us learn.')"));
 });

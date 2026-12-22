@@ -105,7 +105,7 @@ export function missionPublic(mission) {
       },
     };
   });
-  return {id: mission.id, band: mission.band, steps, voice_line_ids: Array.isArray(mission.voice_line_ids) ? mission.voice_line_ids : []};
+  return {id: mission.id, band: mission.band, ...(typeof mission.companion === 'string' && /^[a-z]{2,12}$/.test(mission.companion) ? {companion: mission.companion} : {}), steps, voice_line_ids: Array.isArray(mission.voice_line_ids) ? mission.voice_line_ids : []};
 }
 
 export function stepOf(mission, n) {
