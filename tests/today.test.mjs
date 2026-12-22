@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createApp} from '../server/app.mjs';
 import {loadedMissions, isV2} from '../server/engines/activities/runtime.mjs';
 
-let app, base, kid, kidId, guardian, other;
+let app, base, kid, kidId, guardian;
 const call = async (path, {method = 'GET', body, cookie} = {}) => {
   const res = await fetch(base + path, {method, headers: {...(body ? {'Content-Type': 'application/json'} : {}), ...(method !== 'GET' ? {Origin: base} : {}), ...(cookie ? {Cookie: cookie} : {})}, body: body ? JSON.stringify(body) : undefined});
   let data = null; try { data = await res.json(); } catch { data = null; }
@@ -23,7 +23,7 @@ before(async () => {
   base = 'http://127.0.0.1:' + app.server.address().port;
   const admin = (await call('/api/auth/login', {method: 'POST', body: {email: 'admin@example.test', password: 'Admin-Password-Long-123'}})).cookie;
   guardian = await signUpGuardian(admin, 'today@example.test');
-  other = await signUpGuardian(admin, 'other@example.test');
+  await signUpGuardian(admin, 'other@example.test');
   kidId = (await call('/api/guardians/learners', {method: 'POST', cookie: guardian, body: {nickname: 'Today Kid', ageYear: 8}})).data.id;
   kid = (await call('/api/guardians/learners/' + kidId + '/enter', {method: 'POST', cookie: guardian, body: {}})).cookie;
   await call('/api/learner/preferences', {method: 'POST', cookie: kid, body: {language: 'en', interest: 'coding', goal: 'make', build: 'game', companion: 'azouz'}});
