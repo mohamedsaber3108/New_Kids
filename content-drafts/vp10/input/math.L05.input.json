@@ -1,0 +1,763 @@
+{
+ "domain": "math",
+ "level": 5,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L05.s1",
+   "name": {
+    "ar": "المجموعات المتساوية",
+    "en": "Equal groups"
+   },
+   "card": {
+    "skill_id": "math.L05.s1",
+    "key_idea_en": "Multiplication counts equal groups: 4 groups of 3 is written 4 × 3 and equals 12. The groups must all be the same size.",
+    "key_idea_ar": "الضرب بيعد مجموعات متساوية: 4 مجموعات في كل واحدة 3 نكتبها 4 × 3 = 12. لازم كل المجموعات تبقى نفس الحجم.",
+    "why_it_matters_en": "Equal groups are everywhere: packs, plates, rows; multiplying counts them fast.",
+    "why_it_matters_ar": "المجموعات المتساوية في كل حتة: علب وأطباق وصفوف، والضرب بيعدها بسرعة.",
+    "vocabulary": [
+     {
+      "en": "equal groups",
+      "ar": "مجموعات متساوية"
+     },
+     {
+      "en": "times",
+      "ar": "في (ضرب)"
+     },
+     {
+      "en": "multiply",
+      "ar": "يضرب"
+     },
+     {
+      "en": "group",
+      "ar": "مجموعة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Count by 3s: 3, 6, ...?",
+     "question_ar": "عد بالتلاتات: 3، 6، ...؟",
+     "expected": "9, 12"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L05.s1.1",
+      "belief_en": "Any groups can be multiplied, even if they are different sizes.",
+      "belief_ar": "أي مجموعات ينفع نضربها حتى لو مختلفة.",
+      "fix_en": "Show plates with 3, 2 and 4 falafel; you must add, not multiply. Multiply only when every group is the same size."
+     },
+     {
+      "id": "mc.math.L05.s1.2",
+      "belief_en": "4 × 3 means 4 + 3.",
+      "belief_ar": "4 × 3 يعني 4 + 3.",
+      "fix_en": "Build 4 plates of 3 counters: total is 12, not 7; × means 'groups of'."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mama puts 3 falafel on each of 4 plates. How many falafel?",
+     "steps_en": [
+      "There are 4 equal groups.",
+      "Each group has 3.",
+      "4 × 3 = 3 + 3 + 3 + 3 = 12."
+     ],
+     "answer_en": "12 falafel.",
+     "summary_ar": "ماما حطت 3 طعمية في 4 أطباق: 4 × 3 = 12 طعمية."
+    },
+    "concrete_representation": "Real plates and counters, then circles with dots drawn, then 4 × 3 = 12.",
+    "transfer_contexts": [
+     "Counting chairs: 5 tables with 4 chairs each.",
+     "Counting fingers on gloves: 3 pairs of gloves."
+    ],
+    "mastery_evidence": [
+     "Writes a multiplication sentence for a picture of equal groups.",
+     "Rejects multiplication when groups are unequal.",
+     "Draws equal groups for a given product like 5 × 2."
+    ],
+    "accuracy_notes": [
+     "4 × 3 = 12.",
+     "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way."
+    ],
+    "source_refs": [
+     "CCSS 3.OA.A.1",
+     "CCSS 2.OA.C.4",
+     "England NC Year 2 Multiplication and division",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L05.s2",
+   "name": {
+    "ar": "المصفوفات",
+    "en": "Arrays"
+   },
+   "card": {
+    "skill_id": "math.L05.s2",
+    "key_idea_en": "An array arranges objects in equal rows and columns. Rows × columns gives the total, and turning the array shows that 5 × 6 = 6 × 5.",
+    "key_idea_ar": "المصفوفة بترص الحاجات في صفوف وأعمدة متساوية. الصفوف × الأعمدة = العدد كله، ولو لفيناها نشوف إن 5 × 6 = 6 × 5.",
+    "why_it_matters_en": "Arrays make multiplication visible and lead to area later.",
+    "why_it_matters_ar": "المصفوفة بتخلي الضرب باين قدامنا وبتوصلنا للمساحة بعدين.",
+    "vocabulary": [
+     {
+      "en": "array",
+      "ar": "مصفوفة"
+     },
+     {
+      "en": "row",
+      "ar": "صف"
+     },
+     {
+      "en": "column",
+      "ar": "عمود"
+     },
+     {
+      "en": "turn around",
+      "ar": "نلفها"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 6 + 6 + 6?",
+     "question_ar": "6 + 6 + 6 = كام؟",
+     "expected": "18"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L05.s2.1",
+      "belief_en": "5 × 6 and 6 × 5 give different answers.",
+      "belief_ar": "5 × 6 غير 6 × 5.",
+      "fix_en": "Rotate an egg tray a quarter turn: same eggs, so same total 30."
+     },
+     {
+      "id": "mc.math.L05.s2.2",
+      "belief_en": "Count every object one by one; rows do not help.",
+      "belief_ar": "لازم أعد كل حاجة لوحدها.",
+      "fix_en": "Count one row (6) and skip-count by rows: 6, 12, 18, 24, 30."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "An egg tray has 5 rows with 6 eggs in each row. How many eggs?",
+     "steps_en": [
+      "Rows = 5, eggs in each row = 6.",
+      "5 × 6: count by 6s five times: 6, 12, 18, 24, 30.",
+      "Turn it: 6 rows of 5 is also 30."
+     ],
+     "answer_en": "30 eggs.",
+     "summary_ar": "كرتونة البيض فيها 5 صفوف في كل صف 6: 5 × 6 = 30 بيضة."
+    },
+    "concrete_representation": "An egg tray or muffin tin, then dot arrays on grid paper, then the number sentence 5 × 6 = 30.",
+    "transfer_contexts": [
+     "Counting window panes in a building.",
+     "Setting chairs in rows for a school play."
+    ],
+    "mastery_evidence": [
+     "Writes two multiplication sentences for one array.",
+     "Builds an array for a given product.",
+     "Explains why a × b = b × a using a turned array."
+    ],
+    "accuracy_notes": [
+     "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+     "5 × 6 = 6 × 5 = 30."
+    ],
+    "source_refs": [
+     "CCSS 2.OA.C.4",
+     "CCSS 3.OA.B.5",
+     "England NC Year 2 Multiplication and division",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L05.s3",
+   "name": {
+    "ar": "العد القفزي للضرب",
+    "en": "Skip counting to multiply"
+   },
+   "card": {
+    "skill_id": "math.L05.s3",
+    "key_idea_en": "You can find a product by skip-counting: for 6 × 5, count by 5s six times: 5, 10, 15, 20, 25, 30. Keep track of how many jumps you made.",
+    "key_idea_ar": "تقدر تلاقي ناتج الضرب بالعد القفزي: 6 × 5 يعني تعد بالخمسات 6 مرات: 5، 10، 15، 20، 25، 30. خلي بالك من عدد القفزات.",
+    "why_it_matters_en": "Skip-counting bridges counting and multiplication facts.",
+    "why_it_matters_ar": "العد القفزي بيوصل العد بجدول الضرب.",
+    "vocabulary": [
+     {
+      "en": "jump",
+      "ar": "قفزة"
+     },
+     {
+      "en": "times",
+      "ar": "مرات"
+     },
+     {
+      "en": "product",
+      "ar": "ناتج الضرب"
+     },
+     {
+      "en": "number line",
+      "ar": "خط الأعداد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Skip-count by 10 from 0 to 50.",
+     "question_ar": "عد بالعشرات من 0 لـ 50.",
+     "expected": "0, 10, 20, 30, 40, 50"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L05.s3.1",
+      "belief_en": "Lose count of jumps and stop at the wrong number.",
+      "belief_ar": "أنسى عدد القفزات وأقف في مكان غلط.",
+      "fix_en": "Raise one finger for each jump, or mark jumps on a number line and count the arcs."
+     },
+     {
+      "id": "mc.math.L05.s3.2",
+      "belief_en": "Counting by 5s six times gives 6 + 5 = 11.",
+      "belief_ar": "أعد بالخمسات 6 مرات يطلع 11.",
+      "fix_en": "Draw 6 arcs of 5 on a number line; the landing point is 30."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Seif buys 6 pens at 5 pounds each. How much does he pay?",
+     "steps_en": [
+      "Each pen = one jump of 5.",
+      "Count six jumps: 5, 10, 15, 20, 25, 30.",
+      "6 × 5 = 30."
+     ],
+     "answer_en": "30 pounds.",
+     "summary_ar": "سيف اشترى 6 أقلام كل قلم بـ 5 جنيه: 5، 10، 15، 20، 25، 30 يعني 30 جنيه."
+    },
+    "concrete_representation": "Hopping along a floor number line, then arcs on a drawn number line, then the fact 6 × 5 = 30.",
+    "transfer_contexts": [
+     "Counting money in 5-pound notes.",
+     "Counting legs: 4 chairs × 4 legs by counting 4s."
+    ],
+    "mastery_evidence": [
+     "Uses skip-counting by 2, 3, 4, 5 and 10 to find products up to 10 jumps.",
+     "Tracks jumps with fingers or arcs.",
+     "Links the last number to a multiplication fact."
+    ],
+    "accuracy_notes": [
+     "6 × 5 = 30.",
+     "Prices should be realistic: a basic pen costs about 5 pounds in 2026."
+    ],
+    "source_refs": [
+     "CCSS 2.NBT.A.2",
+     "CCSS 3.OA.C.7",
+     "England NC Year 2 Multiplication and division",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L05.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L05.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L05.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L05.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L05.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L05.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+    "5 × 6 = 6 × 5 = 30."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L05.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+    "5 × 6 = 6 × 5 = 30."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L05.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+    "5 × 6 = 6 × 5 = 30."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L05.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+    "5 × 6 = 6 × 5 = 30."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L05.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "6 × 5 = 30.",
+    "Prices should be realistic: a basic pen costs about 5 pounds in 2026."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L05.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "6 × 5 = 30.",
+    "Prices should be realistic: a basic pen costs about 5 pounds in 2026."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L05.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "6 × 5 = 30.",
+    "Prices should be realistic: a basic pen costs about 5 pounds in 2026."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L05.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "6 × 5 = 30.",
+    "Prices should be realistic: a basic pen costs about 5 pounds in 2026."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L05.s1",
+    "math.L05.s2",
+    "math.L05.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way.",
+    "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+    "5 × 6 = 6 × 5 = 30.",
+    "6 × 5 = 30.",
+    "Prices should be realistic: a basic pen costs about 5 pounds in 2026."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L05.s1",
+    "math.L05.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way.",
+    "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+    "5 × 6 = 6 × 5 = 30."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L05.s3",
+    "math.L05.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "6 × 5 = 30.",
+    "Prices should be realistic: a basic pen costs about 5 pounds in 2026.",
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L05.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L05.s1",
+    "math.L05.s2",
+    "math.L05.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "4 × 3 = 12.",
+    "Read 4 × 3 as '4 groups of 3' in this curriculum; the product is the same either way.",
+    "A common Egyptian egg tray holds 30 eggs (5 × 6).",
+    "5 × 6 = 6 × 5 = 30.",
+    "6 × 5 = 30.",
+    "Prices should be realistic: a basic pen costs about 5 pounds in 2026."
+   ]
+  }
+ ]
+}

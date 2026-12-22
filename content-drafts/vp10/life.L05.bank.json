@@ -1,0 +1,246 @@
+{
+ "domain": "life",
+ "level": 5,
+ "skills": {
+  "life.L05.s1": {
+   "intro": {"ar": "يلا نتعلم نقف ونفكر وبعدين نختار.", "en": "Let's learn to stop, think and pick."},
+   "worked": {"ar": "زياد معاه 20 جنيه. هيحوش عشان القصة.", "en": "Ziad has 20 pounds. He will save for the book."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "عشان أختار، بقف وأفكر وبعدين أختار.", "en": "To choose, I stop, think, then pick."}, "why": {"ar": "التفكير الأول بيساعدني أختار اللي نفسي فيه بجد.", "en": "Thinking first helps me choose what I truly want."}, "wrong_why": {"ar": "لأن الاختيار السريع دائما أفضل.", "en": "Because choosing fast is always best."}},
+    {"id": "t2", "text": {"ar": "الاتنين ممكن يكونوا كويسين.", "en": "Both options can be okay."}, "why": {"ar": "بختار اللي يناسبني أكتر دلوقتي.", "en": "I pick the one that fits me best now."}, "wrong_why": {"ar": "لأن أي اختيار مناسب دون تفكير.", "en": "Because any choice works without thinking."}},
+    {"id": "t3", "text": {"ar": "كام نفس بيساعدوني أختار.", "en": "A few breaths can help me choose."}, "why": {"ar": "النفس الهادي بيدي وقت أفكر.", "en": "Slow breaths give me time to think."}, "wrong_why": {"ar": "لأن الأنفاس تجعلني أختار أسرع.", "en": "Because breaths make me pick faster."}},
+    {"id": "t4", "text": {"ar": "كارت إشارة المرور بيفكرني بالخطوات.", "en": "A traffic light card can remind me."}, "why": {"ar": "الأحمر قف، والأصفر فكر، والأخضر اختار.", "en": "Red is stop, yellow is think, green is pick."}, "wrong_why": {"ar": "لأن الأخضر معناه اختر دون تفكير.", "en": "Because green means pick without thinking."}},
+    {"id": "t5", "text": {"ar": "زياد فكر في الشيبسي وفي القصة.", "en": "Ziad thought about the chips and the book."}, "why": {"ar": "الشيبسي حلو دلوقتي، والقصة تدوم أكتر.", "en": "Chips are tasty now; the book lasts longer."}, "wrong_why": {"ar": "لأن صديقا اختار بدلا منه.", "en": "Because a friend chose for him."}},
+    {"id": "t6", "text": {"ar": "أقدر أقول سببا لكل اختيار.", "en": "I can give a reason for each option."}, "why": {"ar": "الأسباب بتوريني أنا نفسي في إيه أكتر.", "en": "Reasons show me what I want more."}, "wrong_why": {"ar": "لأن سببا واحدا يكفي دائما.", "en": "Because one reason is always enough."}},
+    {"id": "f1", "text": {"ar": "دايما فيه اختيار واحد صح بس.", "en": "There is always one perfect choice."}, "why": {"ar": "الاتنين ممكن يبقوا كويسين، وأختار اللي يناسبني.", "en": "Both can be okay; I pick what fits me now."}, "wrong_why": {"ar": "لأن الكبار يعرفون الاختيار الأمثل دائما.", "en": "Because adults always know the perfect one."}},
+    {"id": "f2", "text": {"ar": "الاختيار بسرعة دايما أحسن.", "en": "Choosing fast is always best."}, "why": {"ar": "لما أقف وأفكر بختار أحسن.", "en": "When I stop and think, I choose better."}, "wrong_why": {"ar": "لأن الاختيار البطيء يجعل الناس تنتظر.", "en": "Because slow choices make people wait."}},
+    {"id": "f3", "text": {"ar": "لو اخترت الشيبسي يبقى اختياري وحش.", "en": "If I pick the chips, my choice is bad."}, "why": {"ar": "اختيار الذوق مفيهوش إجابة واحدة صح.", "en": "Taste choices have no single right answer."}, "wrong_why": {"ar": "لأن الادخار أفضل من الشراء دائما.", "en": "Because saving is always better than buying."}},
+    {"id": "f4", "text": {"ar": "كفاية أفكر في اختيار واحد بس.", "en": "Thinking about one option is enough."}, "why": {"ar": "أفكر في الاتنين قبل ما أختار.", "en": "I think about both before I pick."}, "wrong_why": {"ar": "لأن الاختيار الثاني أسوأ دائما.", "en": "Because the second option is always worse."}},
+    {"id": "f5", "text": {"ar": "حد من أصحابي يختار بدالي.", "en": "A friend should choose for me."}, "why": {"ar": "أقف وأفكر عشان اختياري يبقى بتاعي.", "en": "I stop and think so my choice is mine."}, "wrong_why": {"ar": "لأن الأصدقاء يعرفون رغباتي دائما.", "en": "Because friends always know my wishes."}},
+    {"id": "f6", "text": {"ar": "أختار الأول وبعدين أفكر.", "en": "I pick first and think afterwards."}, "why": {"ar": "الترتيب: أقف، أفكر، بعدين أختار.", "en": "The order is stop, think, then pick."}, "wrong_why": {"ar": "لأن التفكير بعد الاختيار يعدل النتيجة.", "en": "Because thinking afterwards changes the result."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أشتري شيبسي ولا أحوش لقصة؟", "en": "Buy chips, or save for a book?"}, "options": [
+      {"id": "a", "text": {"ar": "أشتري الشيبسي فورا", "en": "Buy the chips right away"}},
+      {"id": "b", "text": {"ar": "أقف وأفكر في الاثنين", "en": "Stop and think about both"}},
+      {"id": "c", "text": {"ar": "أترك غيري يقرر عني", "en": "Let someone else decide"}}], "answer": "b", "explain": {"ar": "زياد وقف وفكر وبعدين اختار.", "en": "Ziad stopped, thought, then picked."}},
+    {"id": "c2", "stem": {"ar": "إيه الخطوة بعد ما أقف؟", "en": "What step comes after I stop?"}, "options": [
+      {"id": "a", "text": {"ar": "أفكر في كل اختيار", "en": "Think about each option"}},
+      {"id": "b", "text": {"ar": "أختار الاختيار الأول", "en": "Pick the first option"}},
+      {"id": "c", "text": {"ar": "أنسى الموضوع كله", "en": "Forget the whole thing"}}], "answer": "a", "explain": {"ar": "أقف، أفكر، وبعدين أختار.", "en": "Stop, think, then pick."}},
+    {"id": "c3", "stem": {"ar": "الاختيار صعب عليا بين لعبتين.", "en": "Choosing between two games is hard."}, "options": [
+      {"id": "a", "text": {"ar": "أختار أول لعبة أراها", "en": "Pick the first game I see"}},
+      {"id": "b", "text": {"ar": "أترك صديقا يختار بدلا مني", "en": "Let a friend choose for me"}},
+      {"id": "c", "text": {"ar": "أقول سببا لكل لعبة", "en": "Give a reason for each game"}}], "answer": "c", "explain": {"ar": "سبب لكل لعبة بيوريني أنا نفسي في إيه.", "en": "A reason for each shows what I want."}},
+    {"id": "c4", "stem": {"ar": "أعمل الواجب قبل السناك ولا بعده؟", "en": "Homework before or after a snack?"}, "options": [
+      {"id": "a", "text": {"ar": "أي اختيار أسرع الآن", "en": "Whatever is quickest right now"}},
+      {"id": "b", "text": {"ar": "أفكر في كل اختيار ثم أقرر", "en": "Think about each, then decide"}},
+      {"id": "c", "text": {"ar": "أفعل ما يقوله الجميع", "en": "Do what everyone says"}}], "answer": "b", "explain": {"ar": "الاتنين ممكن يبقوا كويسين. بختار اللي يناسبني.", "en": "Both can be okay. I pick what fits me."}},
+    {"id": "c5", "stem": {"ar": "فيه طريقتين للعب، والاتنين حلوين.", "en": "There are two fun ways to play."}, "options": [
+      {"id": "a", "text": {"ar": "يجب أن أجد الطريقة الصحيحة الوحيدة", "en": "I must find the one right way"}},
+      {"id": "b", "text": {"ar": "يجب أن أختار بسرعة كبيرة", "en": "I must choose very fast"}},
+      {"id": "c", "text": {"ar": "أستطيع اختيار ما يناسبني الآن", "en": "I can pick what fits me now"}}], "answer": "c", "explain": {"ar": "الاتنين حلوين، فبختار اللي يناسبني.", "en": "Both are fun, so I pick what fits me."}},
+    {"id": "c6", "stem": {"ar": "بحس إني لازم أختار بسرعة.", "en": "I feel I must choose very fast."}, "options": [
+      {"id": "a", "text": {"ar": "آخذ بضعة أنفاس ثم أفكر", "en": "Take a few breaths, then think"}},
+      {"id": "b", "text": {"ar": "أختار بسرعة لأنتهي", "en": "Pick quickly to be finished"}},
+      {"id": "c", "text": {"ar": "أختار دون أن أنظر", "en": "Pick without even looking"}}], "answer": "a", "explain": {"ar": "كام نفس بيدوني وقت أفكر.", "en": "A few breaths give me time to think."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعله زياد.", "en": "Put what Ziad did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "لا يشتري الشيبسي فورا.", "en": "He does not buy the chips right away."}},
+      {"id": "i2", "text": {"ar": "يفكر: الشيبسي لذيذ، والقصة تدوم.", "en": "He thinks: chips are tasty, the book lasts."}},
+      {"id": "i3", "text": {"ar": "يسأل نفسه: ماذا أريد أكثر؟", "en": "He asks: what do I want more?"}},
+      {"id": "i4", "text": {"ar": "يقرر أن يدخر المال لشراء القصة.", "en": "He decides to save for the book."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات اختياري.", "en": "Order the steps of my choice."}, "items": [
+      {"id": "i1", "text": {"ar": "أرى أن أمامي اختيارين.", "en": "I see I have two options."}},
+      {"id": "i2", "text": {"ar": "أقف وآخذ بضعة أنفاس.", "en": "I stop and take a few breaths."}},
+      {"id": "i3", "text": {"ar": "أفكر في كل اختيار.", "en": "I think about each option."}},
+      {"id": "i4", "text": {"ar": "أختار واحدا وأقول السبب.", "en": "I pick one and say why."}}]}
+   ],
+   "hints": [
+    {"ar": "ماذا أفعل قبل أن أختار؟", "en": "What do I do before choosing?"},
+    {"ar": "ما الجانب الجيد في كل اختيار؟", "en": "What is good about each option?"},
+    {"ar": "ماذا أريد أكثر؟ أسأل نفسي", "en": "I ask myself: what do I want more?"}
+   ],
+   "reflect": [
+    {"ar": "إيه الاختيار اللي بعد التفكير النهارده؟", "en": "What choice comes after thinking today?"},
+    {"ar": "إيه خطوة بتساعدك تقف؟", "en": "Which step helps you stop?"}
+   ]
+  },
+  "life.L05.s2": {
+   "intro": {"ar": "يلا نفكر في اللي بيحصل بعد اختيارنا.", "en": "Let's think about what happens next."},
+   "worked": {"ar": "مالك اختار الصفيحة. الملعب فضل نضيف.", "en": "Malek chose the bin. The playground stays clean."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "كل اختيار ليه نتيجة.", "en": "Every choice has a consequence."}, "why": {"ar": "حاجة بتحصل بعد اختياري.", "en": "Something happens after my choice."}, "wrong_why": {"ar": "لأن النتائج للاختيارات الكبيرة فقط.", "en": "Because only big choices have results."}},
+    {"id": "t2", "text": {"ar": "النتيجة ممكن تكون حلوة.", "en": "A consequence can be good."}, "why": {"ar": "لو ذاكرت، بحس بالاستعداد للاختبار.", "en": "If I study, I feel ready for the quiz."}, "wrong_why": {"ar": "لأن الأشياء الحلوة تأتي بالحظ فقط.", "en": "Because good things only come by luck."}},
+    {"id": "t3", "text": {"ar": "اختياري ممكن يوصل لناس تانية.", "en": "My choice can reach other people."}, "why": {"ar": "ممكن يوصل للعيلة والأصحاب والشارع.", "en": "It can reach family, friends and the street."}, "wrong_why": {"ar": "لأن الناس الآخرين لا يلاحظون شيئا.", "en": "Because other people never notice anything."}},
+    {"id": "t4", "text": {"ar": "أقدر أقول: لو عملت كده، يبقى كده.", "en": "I can say: if I do this, then that."}, "why": {"ar": "بتوريني اللي ممكن يحصل بعدين.", "en": "It shows me what could happen next."}, "wrong_why": {"ar": "لأنها تمنع حدوث أي نتيجة.", "en": "Because it stops any result from happening."}},
+    {"id": "t5", "text": {"ar": "الصفيحة بتخلي الملعب نضيف للكل.", "en": "A bin keeps the playground clean for all."}, "why": {"ar": "عامل النظافة والأصحاب بيحسوا بالنتيجة.", "en": "Cleaners and friends feel the result."}, "wrong_why": {"ar": "لأن الملعب النظيف لي وحدي.", "en": "Because the clean playground is only mine."}},
+    {"id": "t6", "text": {"ar": "اختياري زي أول قطعة دومينو.", "en": "A choice is like the first domino."}, "why": {"ar": "بتخلي اللي بعدها يحصل.", "en": "It makes the next things happen."}, "wrong_why": {"ar": "لأن الدومينو يقع دون دفع.", "en": "Because dominoes fall without a push."}},
+    {"id": "f1", "text": {"ar": "النتيجة يعني عقاب بس.", "en": "Consequences are only punishments."}, "why": {"ar": "فيه نتايج حلوة، زي الاستعداد للاختبار.", "en": "Some are good, like feeling ready for a quiz."}, "wrong_why": {"ar": "لأن النتائج الحلوة اسمها مكافأة فقط.", "en": "Because good results are only called rewards."}},
+    {"id": "f2", "text": {"ar": "اختياري بيأثر عليا أنا بس.", "en": "My choice only affects me."}, "why": {"ar": "هو بيوصل للعيلة والأصحاب والشارع.", "en": "It reaches family, friends and the street."}, "wrong_why": {"ar": "لأن الآخرين بعيدون جدا.", "en": "Because other people are too far away."}},
+    {"id": "f3", "text": {"ar": "لو مفيش كبير شافني، مفيش نتيجة.", "en": "If no adult sees me, there is no result."}, "why": {"ar": "النتيجة بتحصل سواء حد شاف أو لأ.", "en": "A result happens whether someone sees or not."}, "wrong_why": {"ar": "لأن النتائج تأتي من الكبار فقط.", "en": "Because results only come from adults."}},
+    {"id": "f4", "text": {"ar": "ترك علبة العصير في الملعب مش مشكلة.", "en": "Leaving a juice box in the playground is fine."}, "why": {"ar": "هو بيخلي المكان وسخ على الكل.", "en": "It makes the place dirty for everyone."}, "wrong_why": {"ar": "لأن علبة واحدة أصغر من أن تؤثر.", "en": "Because one box is too small to matter."}},
+    {"id": "f5", "text": {"ar": "التفكير في النتيجة للكبار بس.", "en": "Thinking of results is only for grown-ups."}, "why": {"ar": "أي طفل يقدر يقول: لو عملت كده يبقى كده.", "en": "Any child can say: if I do this, then that."}, "wrong_why": {"ar": "لأن الأطفال لا تظهر لهم النتائج.", "en": "Because children never see the results."}},
+    {"id": "f6", "text": {"ar": "قول الحقيقة عن كوباية اتكسرت ملوش نتيجة.", "en": "Telling the truth about a broken cup has no result."}, "why": {"ar": "ممكن يبني الثقة ونصلح الكوباية.", "en": "It can build trust and help fix it."}, "wrong_why": {"ar": "لأن الكوباية اتكسرت خلاص.", "en": "Because the cup is already broken."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "لو سبت اللعب على السلم، إيه اللي يحصل؟", "en": "Toys left on the stairs: what happens?"}, "options": [
+      {"id": "a", "text": {"ar": "لا شيء، فاللعب صغيرة", "en": "Nothing, toys are small"}},
+      {"id": "b", "text": {"ar": "السلم يبقى فاضيا", "en": "The stairs stay clear"}},
+      {"id": "c", "text": {"ar": "قد يتعثر أحد بها", "en": "Someone could trip on them"}}], "answer": "c", "explain": {"ar": "اللعب على السلم ممكن تخلي حد يتعثر.", "en": "Toys on stairs can make someone trip."}},
+    {"id": "c2", "stem": {"ar": "لو رميت العلبة في الصفيحة، إيه اللي يحصل؟", "en": "If I bin my juice box, what happens?"}, "options": [
+      {"id": "a", "text": {"ar": "الملعب يظل نظيفا", "en": "The playground stays clean"}},
+      {"id": "b", "text": {"ar": "أحد غيري سينظفها لاحقا", "en": "Someone else will clean it later"}},
+      {"id": "c", "text": {"ar": "العلبة الصغيرة لا تهم", "en": "One small box does not matter"}}], "answer": "a", "explain": {"ar": "الصفيحة بتخلي الملعب نضيف للكل.", "en": "The bin keeps the playground clean for all."}},
+    {"id": "c3", "stem": {"ar": "اختياري بيوصل لمين؟", "en": "Who does my choice reach?"}, "options": [
+      {"id": "a", "text": {"ar": "لي وحدي", "en": "Only me"}},
+      {"id": "b", "text": {"ar": "لي وللعائلة والأصدقاء", "en": "Me, family and friends"}},
+      {"id": "c", "text": {"ar": "لمن أراهم فقط", "en": "Only people I see"}}], "answer": "b", "explain": {"ar": "اختياري بيوصل للعيلة والأصحاب كمان.", "en": "My choice reaches family and friends too."}},
+    {"id": "c4", "stem": {"ar": "كسرت كوباية. لو قلت الحقيقة، يبقى إيه؟", "en": "I broke a cup. If I tell the truth, then?"}, "options": [
+      {"id": "a", "text": {"ar": "المشكلة تصغر بالانتظار", "en": "The problem shrinks by waiting"}},
+      {"id": "b", "text": {"ar": "الكوب يصلح نفسه لاحقا", "en": "The cup fixes itself later"}},
+      {"id": "c", "text": {"ar": "نصلحه معا وتزيد الثقة", "en": "We fix it and trust grows"}}], "answer": "c", "explain": {"ar": "الحقيقة بتسهل الإصلاح وبتبني الثقة.", "en": "The truth helps fixing and builds trust."}},
+    {"id": "c5", "stem": {"ar": "أي واحدة نتيجة حلوة من دول؟", "en": "Which is a good consequence?"}, "options": [
+      {"id": "a", "text": {"ar": "أذاكر فأشعر بالاستعداد للاختبار", "en": "I study, so I feel ready for the quiz"}},
+      {"id": "b", "text": {"ar": "أنسى حقيبتي فأرتاح", "en": "I forget my bag, so I relax"}},
+      {"id": "c", "text": {"ar": "أنسى واجبي فأرتاح", "en": "I forget my homework, so I relax"}}], "answer": "a", "explain": {"ar": "المذاكرة نتيجتها حلوة: بحس بالاستعداد للاختبار.", "en": "Studying has a good result: I feel ready for the quiz."}},
+    {"id": "c6", "stem": {"ar": "رميت ورقة على الأرض. إيه اللي بعد كده؟", "en": "I drop litter on the floor. What follows?"}, "options": [
+      {"id": "a", "text": {"ar": "الأرض تنظف نفسها", "en": "The floor cleans itself"}},
+      {"id": "b", "text": {"ar": "من ينظف المكان يتعب أكثر", "en": "Whoever cleans has more work"}},
+      {"id": "c", "text": {"ar": "القمامة لا تهم أبدا", "en": "Litter never matters"}}], "answer": "b", "explain": {"ar": "اختياري بيوصل لمن ينضف المكان.", "en": "My choice reaches whoever cleans the place."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب تفكير مالك.", "en": "Put Malek's thinking in order."}, "items": [
+      {"id": "i1", "text": {"ar": "يريد ترك علبة العصير.", "en": "He wants to leave his juice box."}},
+      {"id": "i2", "text": {"ar": "يسأل: لو تركتها، فماذا يحدث؟", "en": "He asks: if I leave it, then what?"}},
+      {"id": "i3", "text": {"ar": "يفكر في عامل النظافة وأصدقائه.", "en": "He thinks of the cleaner and his friends."}},
+      {"id": "i4", "text": {"ar": "يختار الصفيحة.", "en": "He chooses the bin."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات خط الدومينو.", "en": "Order the steps of the domino line."}, "items": [
+      {"id": "i1", "text": {"ar": "أتخذ اختيارا.", "en": "I make a choice."}},
+      {"id": "i2", "text": {"ar": "يحدث الشيء التالي.", "en": "The next thing happens."}},
+      {"id": "i3", "text": {"ar": "يصل الأثر إلى أسرتي.", "en": "It reaches my family."}},
+      {"id": "i4", "text": {"ar": "ثم يصل الأثر إلى الأصحاب والشارع.", "en": "Then it reaches friends and the street."}}]}
+   ],
+   "hints": [
+    {"ar": "ماذا يحدث بعد الاختيار مباشرة؟", "en": "What happens right after the choice?"},
+    {"ar": "من غيري قد يحس بالنتيجة؟", "en": "Who else might feel the result?"},
+    {"ar": "هل أستطيع أن أقول: لو فعلت هذا، فسيحدث ذلك؟", "en": "Can I say: if I do this, then that?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي ممكن يحصل بعد اختيارك؟", "en": "What could happen after your choice?"},
+    {"ar": "اختياري ممكن يوصل لمين؟", "en": "Who might my choice reach?"}
+   ]
+  },
+  "life.L05.s3": {
+   "intro": {"ar": "يلا نتعلم نتحمل اختياراتنا.", "en": "Let's learn to own our choices."},
+   "worked": {"ar": "آية قالت، واعتذرت، وساعدت تصلح.", "en": "Aya said it, said sorry and fixed it."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "أتحمل اختياري يعني أقول عملت إيه.", "en": "Owning my choice means saying what I did."}, "why": {"ar": "الوضوح بيخلي الناس تثق فيا.", "en": "Being clear helps people trust me."}, "wrong_why": {"ar": "لأن الكلام يجعل الأمر سرا.", "en": "Because saying it makes it a secret."}},
+    {"id": "t2", "text": {"ar": "أقدر أعتذر وأساعد في الإصلاح.", "en": "I can say sorry and help fix it."}, "why": {"ar": "الاعتذار والإصلاح بيشتغلوا مع بعض.", "en": "Sorry and a fix work well together."}, "wrong_why": {"ar": "لأن الاعتذار وحده يصلح الأصيص.", "en": "Because sorry alone mends a plant pot."}},
+    {"id": "t3", "text": {"ar": "خطة المرة الجاية بتساعدني أتعلم.", "en": "A next time plan helps me learn."}, "why": {"ar": "أعرف هعمل إيه بشكل مختلف.", "en": "I know what I will do differently."}, "wrong_why": {"ar": "لأن الخطة تلغي المشكلة.", "en": "Because a plan cancels the problem."}},
+    {"id": "t4", "text": {"ar": "آية ساعدت ترجع التربة للأصيص.", "en": "Aya helped put the soil back."}, "why": {"ar": "الإصلاح لازم يناسب المشكلة.", "en": "A fix should fit the problem."}, "wrong_why": {"ar": "لأن التربة هي الحل لكل شيء.", "en": "Because soil is the fix for everything."}},
+    {"id": "t5", "text": {"ar": "الاعتراف بيسهل الإصلاح غالبا.", "en": "Owning up often makes fixing easier."}, "why": {"ar": "الناس بتساعد بدري لما تعرف.", "en": "People can help sooner when they know."}, "wrong_why": {"ar": "لأن الكبار ينسون عندما نخبرهم.", "en": "Because adults forget when we tell them."}},
+    {"id": "t6", "text": {"ar": "أربع خطوات: قول، اعتذار، إصلاح، خطة.", "en": "Four steps: say it, sorry, fix, plan."}, "why": {"ar": "الخطوات بترتيب واضح.", "en": "The steps follow a clear order."}, "wrong_why": {"ar": "لأن ترتيب الخطوات يتغير كل مرة.", "en": "Because the order changes every time."}},
+    {"id": "f1", "text": {"ar": "لو اعترفت يبقى هتعاقب.", "en": "If I own up, I will be punished."}, "why": {"ar": "الاعتراف بيسهل الإصلاح وبيبني الثقة.", "en": "Owning up makes fixing easier and builds trust."}, "wrong_why": {"ar": "لأن كل خطأ يأخذ عقابا في النهاية.", "en": "Because every mistake gets a punishment."}},
+    {"id": "f2", "text": {"ar": "لو لمت حد تاني المشكلة تخلص.", "en": "If I blame someone else, the problem goes away."}, "why": {"ar": "اللوم مش بيصلح، لكن الخطة بتصلح.", "en": "Blame does not fix it; a plan does."}, "wrong_why": {"ar": "لأن الشخص الآخر هو من يصلح.", "en": "Because the other person has to fix it."}},
+    {"id": "f3", "text": {"ar": "كفاية أعتذر ومحتاجش أصلح.", "en": "Saying sorry is enough, I need not fix."}, "why": {"ar": "أصلح كمان اللي أقدر عليه.", "en": "I also fix what I can."}, "wrong_why": {"ar": "لأن الاعتذار يجعل الشيء المكسور سليما.", "en": "Because sorry makes a broken thing whole."}},
+    {"id": "f4", "text": {"ar": "أخبي اللي عملته لو محدش شافني.", "en": "I hide what I did if nobody saw."}, "why": {"ar": "لما أقول اللي عملته الناس تثق فيا.", "en": "When I say what I did, people trust me."}, "wrong_why": {"ar": "لأن الأسرار أأمن من الكلام.", "en": "Because secrets are safer than words."}},
+    {"id": "f5", "text": {"ar": "لو حد أذاني، لازم أتحمل ده.", "en": "If someone hurt me, I must own that."}, "why": {"ar": "ده مش ذنبي. أقول لحد كبير بثق فيه.", "en": "That is not my fault. I tell a trusted adult."}, "wrong_why": {"ar": "لأن كل ما يحدث لي هو اختياري.", "en": "Because all that happens to me is my choice."}},
+    {"id": "f6", "text": {"ar": "مفيش داعي لخطة للمرة الجاية.", "en": "A next time plan is not needed."}, "why": {"ar": "الخطة بتساعدني أختار أحسن بعدين.", "en": "A plan helps me choose better later."}, "wrong_why": {"ar": "لأني لا أكرر اختياراتي أبدا.", "en": "Because I never repeat a choice."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "كسرت قلم صاحبي بالغلط.", "en": "I broke a friend's pencil by accident."}, "options": [
+      {"id": "a", "text": {"ar": "أقول ما حدث وأعتذر", "en": "Say what happened and say sorry"}},
+      {"id": "b", "text": {"ar": "أخبئ القلم في مكان بعيد", "en": "Hide the pencil away"}},
+      {"id": "c", "text": {"ar": "أقول إن القلم مكسور من قبل", "en": "Say it was already broken"}}], "answer": "a", "explain": {"ar": "بقول اللي حصل وبعتذر وبعرض أصلح.", "en": "I say it, say sorry and offer to fix."}},
+    {"id": "c2", "stem": {"ar": "نسيت أدي ماما ورقة المدرسة.", "en": "I forgot to give mum a school note."}, "options": [
+      {"id": "a", "text": {"ar": "لا أقول شيئا وأتمنى الأفضل", "en": "Say nothing and hope for the best"}},
+      {"id": "b", "text": {"ar": "أقول إن زميلا أخذها", "en": "Say a classmate took it"}},
+      {"id": "c", "text": {"ar": "أخبر أمي وأعتذر", "en": "Tell mum and say sorry"}}], "answer": "c", "explain": {"ar": "بقول لماما وبعتذر وبديها الورقة.", "en": "I tell mum, say sorry and hand it over."}},
+    {"id": "c3", "stem": {"ar": "إيدي وقعت كوباية عصير.", "en": "My hand knocked over a cup of juice."}, "options": [
+      {"id": "a", "text": {"ar": "أطلب من أحد إخوتي أن ينظفه", "en": "Ask a sibling to clean it"}},
+      {"id": "b", "text": {"ar": "أقول ما حدث وأساعد في المسح", "en": "Say it and help wipe up"}},
+      {"id": "c", "text": {"ar": "أغادر الغرفة بهدوء", "en": "Leave the room quietly"}}], "answer": "b", "explain": {"ar": "بقول اللي حصل وبساعد أنضف.", "en": "I say what happened and help clean."}},
+    {"id": "c4", "stem": {"ar": "آية لعبت بالكرة في البيت وكسرت أصيصا. إيه خطتها للمرة الجاية؟", "en": "Aya knocked a pot playing ball indoors. Plan for next time?"}, "options": [
+      {"id": "a", "text": {"ar": "سألعب بالكرة في الخارج", "en": "I will play ball outside"}},
+      {"id": "b", "text": {"ar": "سألعب بالكرة في البيت بحرص", "en": "I will play ball indoors, but carefully"}},
+      {"id": "c", "text": {"ar": "سأقول إن الأصيص كان واقعا", "en": "I will say the pot was already down"}}], "answer": "a", "explain": {"ar": "آية قالت هتلعب بالكرة برا.", "en": "Aya said she will play ball outside."}},
+    {"id": "c5", "stem": {"ar": "طفل كان مش لطيف معايا. ده ذنبي؟", "en": "A child was unkind to me. Is it my fault?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، يجب أن أتحمل ذلك", "en": "Yes, I must own it"}},
+      {"id": "b", "text": {"ar": "نعم، كان يجب أن أبتعد عنه", "en": "Yes, I should have stayed away"}},
+      {"id": "c", "text": {"ar": "لا، وأخبر كبيرا أثق به", "en": "No, and I tell a trusted adult"}}], "answer": "c", "explain": {"ar": "ده مش ذنبي، وأقول لحد كبير.", "en": "It is not my fault, and I tell an adult."}},
+    {"id": "c6", "stem": {"ar": "قلت اللي عملته واعتذرت. وبعدين؟", "en": "I said it and said sorry. What next?"}, "options": [
+      {"id": "a", "text": {"ar": "ألوم شخصا آخر", "en": "Blame someone else"}},
+      {"id": "b", "text": {"ar": "أساعد في الإصلاح وأخطط", "en": "Help fix it and make a plan"}},
+      {"id": "c", "text": {"ar": "أنسى أن شيئا حدث", "en": "Forget that it happened"}}], "answer": "b", "explain": {"ar": "بعد الاعتذار بصلح وبخطط للمرة الجاية.", "en": "After sorry, I fix and plan for next time."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات آية الأربع.", "en": "Put Aya's four steps in order."}, "items": [
+      {"id": "i1", "text": {"ar": "تقول: أنا أوقعت نبتتك.", "en": "She says: I knocked over your plant."}},
+      {"id": "i2", "text": {"ar": "تعتذر عما فعلته.", "en": "She says sorry for it."}},
+      {"id": "i3", "text": {"ar": "تساعد في إعادة التربة.", "en": "She helps put the soil back."}},
+      {"id": "i4", "text": {"ar": "تخطط للعب بالكرة في الخارج.", "en": "She plans to play ball outside."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما أفعله بعد سكب العصير.", "en": "Order what I do after spilling juice."}, "items": [
+      {"id": "i1", "text": {"ar": "أخبر أمي بما فعلت.", "en": "I tell mum what I did."}},
+      {"id": "i2", "text": {"ar": "أعتذر عما فعلت.", "en": "I say sorry for it."}},
+      {"id": "i3", "text": {"ar": "أساعد في مسح الأرض.", "en": "I help wipe the floor."}},
+      {"id": "i4", "text": {"ar": "أخطط: المرة القادمة أستخدم غطاء.", "en": "I plan: next time I use a lid."}}]}
+   ],
+   "hints": [
+    {"ar": "ماذا فعلت؟ هل أستطيع قوله بوضوح؟", "en": "What did I do? Can I say it?"},
+    {"ar": "كيف أستطيع المساعدة في الإصلاح؟", "en": "How can I help to fix it?"},
+    {"ar": "ماذا سأفعل بشكل مختلف لاحقا؟", "en": "What will I do differently later?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي ممكن أقوله لو حصلت مشكلة؟", "en": "What can I say if something goes wrong?"},
+    {"ar": "إيه خطتك للمرة الجاية؟", "en": "What is your plan for next time?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "خطة اختيارنا في حملة الخير", "en": "Our charity drive choice plan"},
+  "stem": {"ar": "نخطط اختيارا لحملة الخير بالترتيب.", "en": "Plan a charity drive choice, step by step."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "أقف وأذكر طريقتين للمساعدة.", "en": "Stop and name two ways to help."}},
+   {"id": "p2", "text": {"ar": "أفكر في نتيجة كل طريقة.", "en": "Think about the result of each way."}},
+   {"id": "p3", "text": {"ar": "أختار طريقة وأقول السبب.", "en": "Pick one way and say why."}},
+   {"id": "p4", "text": {"ar": "بعدها أقول ما حدث وأخطط للمرة القادمة.", "en": "Then say what happened and plan for next time."}}
+  ],
+  "hints": [
+   {"ar": "ماذا أفعل أولا عندما أختار؟", "en": "What comes first when I choose?"},
+   {"ar": "ماذا أفعل بعد أن أقرر؟", "en": "What do I do after I decide?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "عزومة العيلة", "en": "Family celebration"}, "stem": {"ar": "في العزومة، عصير اتكب على الأرض.", "en": "At the party, juice spills on the floor."}, "options": [
+    {"id": "a", "text": {"ar": "أفكر من قد ينزلق وأخبر كبيرا", "en": "Think who could slip, tell a grown-up"}},
+    {"id": "b", "text": {"ar": "أمشي لأن غيري سيرى", "en": "Walk past; someone else will see"}},
+    {"id": "c", "text": {"ar": "أتركه حتى يجف", "en": "Leave it until it dries"}}], "answer": "a", "explain": {"ar": "فكرت في اللي ممكن يحصل وقلت لكبير.", "en": "I thought ahead and told a grown-up."}},
+  {"id": "x2", "title": {"ar": "سوق الحي بجوارنا", "en": "Neighbourhood market"}, "stem": {"ar": "في السوق وقعت صندوق فاكهة بإيدي.", "en": "I tipped a fruit box at the market."}, "options": [
+    {"id": "a", "text": {"ar": "أمشي بهدوء بعيدا", "en": "Quietly walk away"}},
+    {"id": "b", "text": {"ar": "أقول ما فعلت وأساعد", "en": "Say what I did and help"}},
+    {"id": "c", "text": {"ar": "أقول إنه كان واقعا", "en": "Say it was already down"}}], "answer": "b", "explain": {"ar": "بقول اللي عملته وبساعد أصلح.", "en": "I say what I did and help fix it."}}
+ ],
+ "simulation": {
+  "title": {"ar": "عادة جيدة أم تحتاج تغيير؟", "en": "Good habit or needs a change?"},
+  "stem": {"ar": "صنف الاختيارات الستة في الصندوق المناسب.", "en": "Sort the six choices into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "عادة جيدة", "en": "Good habit"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى تغيير", "en": "Needs a change"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أقف وأفكر قبل الاختيار", "en": "Stop and think before choosing"}},
+   {"id": "m2", "text": {"ar": "أختار أول شيء أراه بسرعة", "en": "Pick the first thing I see"}},
+   {"id": "m3", "text": {"ar": "أفكر فيمن سيتأثر باختياري", "en": "Think who my choice reaches"}},
+   {"id": "m4", "text": {"ar": "أظن أن اختياري يؤثر علي وحدي", "en": "Think my choice affects only me"}},
+   {"id": "m5", "text": {"ar": "أعتذر وأساعد في الإصلاح", "en": "Say sorry and help fix it"}},
+   {"id": "m6", "text": {"ar": "ألوم شخصا آخر", "en": "Blame someone else"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل هذا يساعدني على اختيار جيد؟", "en": "Does this help me choose well?"},
+   {"ar": "أفكر في الاختيار والنتيجة وتحمل المسؤولية معا.", "en": "Think about choice, result and owning it."}
+  ]
+ }
+}

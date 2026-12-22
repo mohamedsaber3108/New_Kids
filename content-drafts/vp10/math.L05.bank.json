@@ -1,0 +1,1740 @@
+{
+ "domain": "math",
+ "level": 5,
+ "skills": {
+  "math.L05.s1": {
+   "intro": {
+    "ar": "يلا نعد المجموعات المتساوية على مركب النيل!",
+    "en": "Let's count equal groups on the Nile boat!"
+   },
+   "worked": {
+    "ar": "4 أطباق في كل طبق 3 طعمية. المجموع 12.",
+    "en": "4 plates of 3 falafel. Total: 12."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الضرب يعد مجموعات متساوية.",
+      "en": "Multiplying counts equal groups."
+     },
+     "why": {
+      "ar": "كل مجموعة لها الحجم نفسه.",
+      "en": "Every group has the same size."
+     },
+     "wrong_why": {
+      "ar": "لأن المجموعات يمكن أن تكون بأي حجم.",
+      "en": "Because groups can be any size."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "4 × 3 تعني 4 مجموعات من 3.",
+      "en": "4 × 3 means 4 groups of 3."
+     },
+     "why": {
+      "ar": "نقرأ علامة × على أنها مجموعات من.",
+      "en": "We read × as groups of."
+     },
+     "wrong_why": {
+      "ar": "لأن علامة × تعني أن نجمع.",
+      "en": "Because × means add."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "4 × 3 = 12.",
+      "en": "4 × 3 = 12."
+     },
+     "why": {
+      "ar": "المجموع: 3 + 3 + 3 + 3 = 12.",
+      "en": "Sum: 3 + 3 + 3 + 3 = 12."
+     },
+     "wrong_why": {
+      "ar": "لأن علامة × تعني جمع العددين.",
+      "en": "Because × means add the two numbers."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "3 أطباق في كل طبق 2 طعمية تصنع 6.",
+      "en": "3 plates of 2 falafel make 6 falafel."
+     },
+     "why": {
+      "ar": "2 + 2 + 2 = 6.",
+      "en": "2 + 2 + 2 = 6."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 3 أطباق مع 2 طعمية.",
+      "en": "Because we add the 3 plates and 2 falafel."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نضرب فقط عندما تتساوى المجموعات.",
+      "en": "We multiply only when groups are equal."
+     },
+     "why": {
+      "ar": "أطباق فيها 3 و2 و4 نجمعها.",
+      "en": "Plates with 3, 2 and 4 need adding."
+     },
+     "wrong_why": {
+      "ar": "لأن الضرب ينفع لأي مجموعات.",
+      "en": "Because multiplying works for any groups."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "5 أكياس في كل كيس 2 تفاحة تصنع 10 تفاحات.",
+      "en": "5 bags of 2 apples make 10 apples."
+     },
+     "why": {
+      "ar": "المجموع: 2 + 2 + 2 + 2 + 2 = 10.",
+      "en": "Sum: 2 + 2 + 2 + 2 + 2 = 10."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 5 أكياس مع 2 تفاحة.",
+      "en": "Because we add 5 bags and 2 apples."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "يمكن ضرب أي مجموعات.",
+      "en": "Any groups can be multiplied."
+     },
+     "why": {
+      "ar": "يجب أن تكون المجموعات كلها بالحجم نفسه.",
+      "en": "Groups must all be the same size."
+     },
+     "wrong_why": {
+      "ar": "لأن في كل مجموعة أشياء.",
+      "en": "Because every group has some objects."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "4 × 3 تعني 4 + 3.",
+      "en": "4 × 3 means 4 + 3."
+     },
+     "why": {
+      "ar": "هي 4 مجموعات من 3، والناتج 12.",
+      "en": "It is 4 groups of 3: 12."
+     },
+     "wrong_why": {
+      "ar": "لأن علامة × تشبه علامة +.",
+      "en": "Because the sign × looks like +."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "4 × 3 = 7.",
+      "en": "4 × 3 = 7."
+     },
+     "why": {
+      "ar": "4 مجموعات من 3 تصنع 12 لا 7.",
+      "en": "4 groups of 3 make 12, not 7."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 + 3 = 7.",
+      "en": "Because 4 + 3 = 7."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "أطباق فيها 3 و2 و4 طعمية مجموعات متساوية.",
+      "en": "Plates with 3, 2 and 4 falafel are equal groups."
+     },
+     "why": {
+      "ar": "الأحجام مختلفة، فنجمع: 9.",
+      "en": "The sizes differ, so we add: 9."
+     },
+     "wrong_why": {
+      "ar": "لأن عدد الأطباق 3.",
+      "en": "Because there are 3 plates."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "2 مجموعات من 5 تصنع 25.",
+      "en": "2 groups of 5 make 25."
+     },
+     "why": {
+      "ar": "5 + 5 = 10.",
+      "en": "5 + 5 = 10."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب 2 و5 معا.",
+      "en": "Because we write 2 and 5 together."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "مجموعتان من 3 و2 متساويتان.",
+      "en": "Groups of 3 and 2 are equal groups."
+     },
+     "why": {
+      "ar": "الحجمان مختلفان: 3 و2.",
+      "en": "The sizes differ: 3 and 2."
+     },
+     "wrong_why": {
+      "ar": "لأن عدد المجموعات 2.",
+      "en": "Because there are 2 groups."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "3 طعمية في كل طبق من 4 أطباق. كام طعمية؟",
+      "en": "3 falafel on each of 4 plates. How many?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "12 طعمية",
+        "en": "12 falafel"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7 طعمية",
+        "en": "7 falafel"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "9 طعمية",
+        "en": "9 falafel"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المجموع: 3 + 3 + 3 + 3 = 12.",
+      "en": "Sum: 3 + 3 + 3 + 3 = 12."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي مجموعات متساوية؟",
+      "en": "Which are equal groups?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أطباق فيها 3 و2 و4",
+        "en": "Plates with 3, 2 and 4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3 أطباق في كل منها 4",
+        "en": "3 plates with 4 each"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أكياس فيها 5 و5 و6",
+        "en": "Bags with 5, 5 and 6"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "في كل طبق العدد نفسه: 4.",
+      "en": "Each plate has the same number: 4."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "كيف نقرأ 5 × 2؟",
+      "en": "How do we read 5 × 2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5 زائد 2",
+        "en": "5 plus 2"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2 مجموعات من 5",
+        "en": "2 groups of 5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 مجموعات من 2",
+        "en": "5 groups of 2"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "علامة × تعني مجموعات من.",
+      "en": "The sign × means groups of."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "5 أكياس في كل كيس 2 تفاحة. كام تفاحة؟",
+      "en": "5 bags hold 2 apples each. How many apples?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 تفاحات",
+        "en": "10 apples"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7 تفاحات",
+        "en": "7 apples"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "25 تفاحة",
+        "en": "25 apples"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المجموع: 2 + 2 + 2 + 2 + 2 = 10.",
+      "en": "Sum: 2 + 2 + 2 + 2 + 2 = 10."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "في الأطباق 3 و2 و4 طعمية. كام طعمية كلها؟",
+      "en": "Plates have 3, 2 and 4 falafel. Total falafel?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "24 طعمية",
+        "en": "24 falafel"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "9 طعمية",
+        "en": "9 falafel"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10 طعمية",
+        "en": "10 falafel"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الأحجام مختلفة، فنجمع: 3 + 2 + 4 = 9.",
+      "en": "Sizes differ, so add: 3 + 2 + 4 = 9."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "3 مراكب تحمل 5 أطفال لكل مركب. كام طفلا؟",
+      "en": "3 boats carry 5 kids each. How many kids?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8 أطفال",
+        "en": "8 kids"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "35 طفلا",
+        "en": "35 kids"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "15 طفلا",
+        "en": "15 kids"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "المجموع: 5 + 5 + 5 = 15.",
+      "en": "Sum: 5 + 5 + 5 = 15."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات إيجاد 4 × 3.",
+      "en": "Order the steps to find 4 × 3."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرى 4 مجموعات متساوية من 3.",
+        "en": "See 4 equal groups of 3."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع 4 مرات: 3 + 3 + 3 + 3.",
+        "en": "Add 4 times: 3 + 3 + 3 + 3."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "المجموع هو 12.",
+        "en": "The sum is 12."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب: 4 × 3 = 12.",
+        "en": "Write: 4 × 3 = 12."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات حل مسألة 3 أكياس من 5.",
+      "en": "Order the steps for 3 bags of 5."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرسم 3 أكياس.",
+        "en": "Draw 3 bags."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضع 5 تفاحات في كل كيس.",
+        "en": "Put 5 apples in each bag."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نتأكد أن في كل كيس العدد نفسه.",
+        "en": "Check each bag has the same number."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نجمع: 5 + 5 + 5 = 15.",
+        "en": "Add: 5 + 5 + 5 = 15."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى حجم كل مجموعة.",
+     "en": "Look at the size of each group."
+    },
+    {
+     "ar": "اسأل: هل المجموعات كلها متساوية؟",
+     "en": "Ask: are all the groups equal?"
+    },
+    {
+     "ar": "ثم اختر الجمع أو الضرب.",
+     "en": "Then choose adding or multiplying."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن المجموعات المتساوية؟",
+     "en": "What did you learn about equal groups?"
+    },
+    {
+     "ar": "أي مجموعات ستعدها اليوم؟",
+     "en": "Which groups will you count today?"
+    }
+   ]
+  },
+  "math.L05.s2": {
+   "intro": {
+    "ar": "يلا نعد الصفوف والأعمدة في المخيم!",
+    "en": "Let's count rows and columns at camp!"
+   },
+   "worked": {
+    "ar": "كرتونة بيض: 5 صفوف في كل صف 6. المجموع 30.",
+    "en": "An egg tray: 5 rows of 6. Total: 30."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "المصفوفة تضع الأشياء في صفوف متساوية.",
+      "en": "An array puts objects in equal rows."
+     },
+     "why": {
+      "ar": "في كل صف العدد نفسه.",
+      "en": "Each row has the same number."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفوف يمكن أن تحمل أي عدد.",
+      "en": "Because rows can hold any number."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "5 صفوف في كل صف 6 بيضات تصنع 30 بيضة.",
+      "en": "5 rows of 6 eggs make 30 eggs."
+     },
+     "why": {
+      "ar": "6 و12 و18 و24 و30.",
+      "en": "6, 12, 18, 24, 30."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 5 مع 6.",
+      "en": "Because we add 5 and 6."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "5 × 6 = 6 × 5.",
+      "en": "5 × 6 = 6 × 5."
+     },
+     "why": {
+      "ar": "لف المصفوفة لا يغير عدد الأشياء.",
+      "en": "Turning the array keeps the same objects."
+     },
+     "wrong_why": {
+      "ar": "لأن العددين 5 و6 متقاربان.",
+      "en": "Because 5 and 6 are close numbers."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "العد بالصفوف أسرع من عد كل بيضة.",
+      "en": "Counting by rows is faster than one by one."
+     },
+     "why": {
+      "ar": "نعد 6 و12 و18 و24 و30.",
+      "en": "We count 6, 12, 18, 24, 30."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفوف تخفي بعض البيض.",
+      "en": "Because rows hide some eggs."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "3 صفوف في كل صف 4 كعكات تصنع 12 كعكة.",
+      "en": "3 rows of 4 cakes make 12 cakes."
+     },
+     "why": {
+      "ar": "4 + 4 + 4 = 12.",
+      "en": "4 + 4 + 4 = 12."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع الصفوف مع الكعكات.",
+      "en": "Because we add rows and cakes."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "2 من الصفوف، كل صف 5، تساوي 5 صفوف، كل صف 2.",
+      "en": "2 rows of 5 equal 5 rows of 2."
+     },
+     "why": {
+      "ar": "كلاهما يصنع 10.",
+      "en": "Both make 10."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفوف أطول.",
+      "en": "Because the rows are longer."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "5 × 6 و6 × 5 يعطيان إجابتين مختلفتين.",
+      "en": "5 × 6 and 6 × 5 give different answers."
+     },
+     "why": {
+      "ar": "كلاهما يعطي 30 بيضة.",
+      "en": "Both give 30 eggs."
+     },
+     "wrong_why": {
+      "ar": "لأن العددين بترتيب آخر.",
+      "en": "Because the numbers are in another order."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "يجب أن نعد كل بيضة وحدها.",
+      "en": "We must count every egg one by one."
+     },
+     "why": {
+      "ar": "الصفوف تتيح العد بالقفز: 6 و12 و18.",
+      "en": "Rows let us skip-count: 6, 12, 18."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفوف لا تبين كل البيض.",
+      "en": "Because rows do not show every egg."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "في 5 صفوف من 6 بيضات يوجد 11 بيضة.",
+      "en": "5 rows of 6 eggs hold 11 eggs."
+     },
+     "why": {
+      "ar": "5 × 6 = 30 لا 11.",
+      "en": "5 × 6 = 30, not 11."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 + 6 = 11.",
+      "en": "Because 5 + 6 = 11."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "في المصفوفة يمكن أن تختلف أعداد الصفوف.",
+      "en": "Rows in an array can have different numbers."
+     },
+     "why": {
+      "ar": "المصفوفة صفوفها متساوية.",
+      "en": "An array has equal rows."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفوف مجرد خطوط.",
+      "en": "Because rows are just lines."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "لف كرتونة البيض يغير عدد البيض.",
+      "en": "Turning an egg tray changes the number of eggs."
+     },
+     "why": {
+      "ar": "لا يتغير العدد: ما زال 30.",
+      "en": "The number stays: still 30."
+     },
+     "wrong_why": {
+      "ar": "لأن الكرتونة تبدو مختلفة.",
+      "en": "Because the tray looks different."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "في 5 صفوف من 6 بيضات يوجد 56 بيضة.",
+      "en": "5 rows of 6 eggs hold 56 eggs."
+     },
+     "why": {
+      "ar": "5 × 6 = 30.",
+      "en": "5 × 6 = 30."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب 5 و6 معا.",
+      "en": "Because we write 5 and 6 together."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "رف فيه 4 صفوف، كل صف 5 كتب. كام كتابا؟",
+      "en": "A shelf has 4 rows of 5 books. How many books?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "9 كتب",
+        "en": "9 books"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "20 كتابا",
+        "en": "20 books"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "45 كتابا",
+        "en": "45 books"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "المجموع: 5 + 5 + 5 + 5 = 20.",
+      "en": "Sum: 5 + 5 + 5 + 5 = 20."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أتوبيس فيه 6 صفوف، كل صف 4 مقاعد. كام مقعدا؟",
+      "en": "A bus has 6 rows of 4 seats. How many seats?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 مقاعد",
+        "en": "10 seats"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "64 مقعدا",
+        "en": "64 seats"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "24 مقعدا",
+        "en": "24 seats"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نعد بالعدد 4، 6 مرات: 24.",
+      "en": "Count by 4, 6 times: 24."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي عملية تساوي 5 × 6؟",
+      "en": "Which equals 5 × 6?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 × 5",
+        "en": "6 × 5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "5 + 6",
+        "en": "5 + 6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "56",
+        "en": "56"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "لف المصفوفة يعطي 6 × 5 والناتج نفسه.",
+      "en": "Turning gives 6 × 5, the same total."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "كيف نعد 3 صفوف، كل صف 7؟",
+      "en": "How do we count 3 rows of 7?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعد كل شيء وحده",
+        "en": "Count each one by one"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نعد بالعدد 7، 3 مرات",
+        "en": "Count by 7, 3 times"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نجمع 3 مع 7",
+        "en": "Add 3 and 7"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "كل صف 7، فنعد 7 و14 و21.",
+      "en": "Each row is 7: 7, 14, 21."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "نلف 5 صفوف من 6 بيضات. الآن 6 صفوف من كام؟",
+      "en": "Turn 5 rows of 6 eggs. Now 6 rows of how many?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5 بيضات",
+        "en": "5 eggs"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 بيضات",
+        "en": "6 eggs"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "30 بيضة",
+        "en": "30 eggs"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "6 صفوف من 5 تصنع 30 أيضا.",
+      "en": "6 rows of 5 also make 30."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "في العلبة 2 من الصفوف، كل صف 8 أكواب. كام كوبا؟",
+      "en": "A box has 2 rows of 8 cups. How many cups?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 أكواب",
+        "en": "10 cups"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "28 كوبا",
+        "en": "28 cups"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "16 كوبا",
+        "en": "16 cups"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "8 + 8 = 16.",
+      "en": "8 + 8 = 16."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات عد 3 صفوف من 4.",
+      "en": "Order steps to count 3 rows of 4."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعد ما في صف واحد: 4.",
+        "en": "Count the objects in one row: 4."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد عدد الصفوف: 3.",
+        "en": "Count the rows: 3."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نعد بالعدد 4، 3 مرات: 4 و8 و12.",
+        "en": "Count by 4, 3 times: 4, 8, 12."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول المجموع: 12.",
+        "en": "Say the total: 12."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات اختبار لف الكرتونة.",
+      "en": "Order steps to test turning the tray."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعد بالعدد 6، 5 مرات: 30.",
+        "en": "Count by 6, 5 times: 30."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نلف الكرتونة ربع لفة.",
+        "en": "Turn the tray a quarter turn."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الآن نعد بالعدد 5، 6 مرات: 30.",
+        "en": "Now count by 5, 6 times: 30."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "البيض نفسه: 5 × 6 = 6 × 5.",
+        "en": "Same eggs: 5 × 6 = 6 × 5."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر كم صفا يوجد.",
+     "en": "Look at how many rows there are."
+    },
+    {
+     "ar": "انظر كم شيئا في صف واحد.",
+     "en": "Look at how many are in one row."
+    },
+    {
+     "ar": "فكر في العد بالقفز بدل العد وحدة وحدة.",
+     "en": "Think of skip-counting, not counting one by one."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن المصفوفات؟",
+     "en": "What did you learn about arrays?"
+    },
+    {
+     "ar": "أين سترى صفوفا وأعمدة اليوم؟",
+     "en": "Where will you see rows and columns today?"
+    }
+   ]
+  },
+  "math.L05.s3": {
+   "intro": {
+    "ar": "يلا نعد بالقفز في عيادة الحي!",
+    "en": "Let's skip-count in the clinic waiting room!"
+   },
+   "worked": {
+    "ar": "6 أقلام، كل قلم 5 جنيهات. المجموع 30 جنيها.",
+    "en": "6 pens at 5 pounds each. Total: 30 pounds."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "لإيجاد 6 × 5 نعد بالعدد 5، 6 مرات.",
+      "en": "To find 6 × 5, count by 5, 6 times."
+     },
+     "why": {
+      "ar": "5 و10 و15 و20 و25 و30.",
+      "en": "5, 10, 15, 20, 25, 30."
+     },
+     "wrong_why": {
+      "ar": "لأننا نعد بالعدد 1.",
+      "en": "Because we count by 1s."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "6 قفزات من 5 تصل إلى 30.",
+      "en": "6 jumps of 5 land on 30."
+     },
+     "why": {
+      "ar": "5 و10 و15 و20 و25 و30.",
+      "en": "5, 10, 15, 20, 25, 30."
+     },
+     "wrong_why": {
+      "ar": "لأن كل قفزة تساوي 6.",
+      "en": "Because each jump is 6."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "قلم ب 5 جنيهات يساوي قفزة من 5.",
+      "en": "A 5-pound pen is one jump of 5."
+     },
+     "why": {
+      "ar": "6 أقلام تعني 6 قفزات.",
+      "en": "6 pens mean 6 jumps."
+     },
+     "wrong_why": {
+      "ar": "لأن القفزة تساوي 1 جنيه.",
+      "en": "Because a jump is 1 pound."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نرفع إصبعا لكل قفزة.",
+      "en": "We raise a finger for each jump."
+     },
+     "why": {
+      "ar": "هكذا نتابع عدد القفزات.",
+      "en": "This keeps track of the jumps."
+     },
+     "wrong_why": {
+      "ar": "لأن الأصابع تعطي الإجابة.",
+      "en": "Because fingers give the answer."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "على خط الأعداد 6 أقواس من 5 تنتهي عند 30.",
+      "en": "On a number line, 6 arcs of 5 end at 30."
+     },
+     "why": {
+      "ar": "كل قوس هو 1 قفزة من 5.",
+      "en": "Each arc is 1 jump of 5."
+     },
+     "wrong_why": {
+      "ar": "لأن 6 أقواس تنتهي عند 11.",
+      "en": "Because 6 arcs end at 11."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "3 أقلام ب 5 جنيهات لكل قلم تكلف 15 جنيها.",
+      "en": "3 pens at 5 pounds each cost 15 pounds."
+     },
+     "why": {
+      "ar": "5 و10 و15.",
+      "en": "5, 10, 15."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 أقلام تكلف 3 جنيهات.",
+      "en": "Because 3 pens cost 3 pounds."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "العد بالعدد 5، 6 مرات يعطي 11.",
+      "en": "Counting by 5, 6 times gives 11."
+     },
+     "why": {
+      "ar": "6 قفزات من 5 تصل إلى 30.",
+      "en": "6 jumps of 5 land on 30."
+     },
+     "wrong_why": {
+      "ar": "لأن 6 + 5 = 11.",
+      "en": "Because 6 + 5 = 11."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نسيان عدد القفزات لا يهم.",
+      "en": "Losing count of jumps does not matter."
+     },
+     "why": {
+      "ar": "نعد القفزات لنقف عند العدد الصحيح.",
+      "en": "We count jumps to stop at the right number."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعداد مرتبة.",
+      "en": "Because the numbers are in order."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "6 قفزات من 5 تصل إلى 25.",
+      "en": "6 jumps of 5 land on 25."
+     },
+     "why": {
+      "ar": "القفزة 6 عند 30، و25 هي القفزة 5.",
+      "en": "Jump 6 is 30; 25 is jump 5."
+     },
+     "wrong_why": {
+      "ar": "لأن 25 قريب من 30.",
+      "en": "Because 25 is near 30."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "كل قفزة على خط الأعداد تضيف 1.",
+      "en": "Each jump on the number line adds 1."
+     },
+     "why": {
+      "ar": "كل قفزة هنا تضيف 5.",
+      "en": "Each jump here adds 5."
+     },
+     "wrong_why": {
+      "ar": "لأن القفزات دائما خطوات صغيرة.",
+      "en": "Because jumps are always small steps."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "العد بالعدد 5، 6 مرات ينتهي عند 35.",
+      "en": "Counting by 5, 6 times ends at 35."
+     },
+     "why": {
+      "ar": "ينتهي عند 30.",
+      "en": "It ends at 30."
+     },
+     "wrong_why": {
+      "ar": "لأننا نعد 6 قفزات.",
+      "en": "Because we count 6 jumps."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "5 أقلام ب 5 جنيهات لكل قلم تكلف 20 جنيها.",
+      "en": "5 pens at 5 pounds each cost 20 pounds."
+     },
+     "why": {
+      "ar": "5 قفزات من 5 تصل إلى 25 جنيها.",
+      "en": "5 jumps of 5 land on 25 pounds."
+     },
+     "wrong_why": {
+      "ar": "لأننا توقفنا قبل قفزة.",
+      "en": "Because we stopped one jump early."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "ندى اشترت 4 كراريس، الكراس ب 10 جنيهات. كام دفعت؟",
+      "en": "Nada buys 4 notebooks at 10 pounds each. How much in all?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "14 جنيها",
+        "en": "14 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "40 جنيها",
+        "en": "40 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "30 جنيها",
+        "en": "30 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نعد بالعدد 10، 4 مرات: 10 و20 و30 و40.",
+      "en": "Count by 10, 4 times: 10, 20, 30, 40."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "نعد بالعدد 5، 4 مرات. أين نقف؟",
+      "en": "Count by 5, 4 times. Where do we stop?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "عند 9",
+        "en": "At 9"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "عند 25",
+        "en": "At 25"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "عند 20",
+        "en": "At 20"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "5 و10 و15 و20: 4 قفزات.",
+      "en": "5, 10, 15, 20: 4 jumps."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "نقفز ب 3، 5 مرات من 0. أين نصل؟",
+      "en": "Jump by 3, 5 times from 0. Where do we land?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "عند 15",
+        "en": "At 15"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "عند 8",
+        "en": "At 8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "عند 35",
+        "en": "At 35"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "3 و6 و9 و12 و15.",
+      "en": "3, 6, 9, 12, 15."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "سيف عد 5 و10 و15 و20. كام قفزة قفز؟",
+      "en": "Seif counts 5, 10, 15, 20. How many jumps?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "20 قفزة",
+        "en": "20 jumps"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 قفزات",
+        "en": "4 jumps"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 قفزات",
+        "en": "5 jumps"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "قال 4 أعداد، فقفز 4 مرات.",
+      "en": "He said 4 numbers, so 4 jumps."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "سلمى اشترت 5 أقلام، القلم ب 5 جنيهات. كام دفعت؟",
+      "en": "Salma buys 5 pens at 5 pounds each. How much in all?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30 جنيها",
+        "en": "30 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "10 جنيهات",
+        "en": "10 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "25 جنيها",
+        "en": "25 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "5 قفزات من 5 تصل إلى 25.",
+      "en": "5 jumps of 5 land on 25."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي خيار يوضح 6 × 5؟",
+      "en": "Which shows 6 × 5?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5 و10 و15 و20 و25 و30",
+        "en": "5, 10, 15, 20, 25, 30"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 + 5",
+        "en": "6 + 5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 + 6 + 5",
+        "en": "5 + 6 + 5"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "6 قفزات من 5 تنتهي عند 30.",
+      "en": "6 jumps of 5 end at 30."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات إيجاد 6 × 5.",
+      "en": "Order the steps to find 6 × 5."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نبدأ من 0 على خط الأعداد.",
+        "en": "Start at 0 on the number line."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقفز 5 إلى الأمام، 6 مرات.",
+        "en": "Jump 5 forward, 6 times."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نعد القفزات: 6.",
+        "en": "Count the jumps: 6."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقرأ مكان الهبوط: 30.",
+        "en": "Read where you land: 30."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات شراء 3 أقلام ب 5 جنيهات.",
+      "en": "Order steps: 3 pens at 5 pounds each."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "القلم الواحد ب 5 جنيهات.",
+        "en": "One pen costs 5 pounds."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقفز 3 قفزات من 5.",
+        "en": "Make 3 jumps of 5."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول: 5 و10 و15.",
+        "en": "Say the landings: 5, 10, 15."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "ندفع 15 جنيها.",
+        "en": "Pay 15 pounds."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى حجم القفزة الواحدة.",
+     "en": "Look at the size of one jump."
+    },
+    {
+     "ar": "فكر كيف تتابع عدد قفزاتك.",
+     "en": "Think how to keep track of your jumps."
+    },
+    {
+     "ar": "جرب رسم أقواس على خط الأعداد.",
+     "en": "Try drawing arcs on a number line."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن العد بالقفز؟",
+     "en": "What did you learn about skip-counting?"
+    },
+    {
+     "ar": "ماذا ستعد بالقفز اليوم؟",
+     "en": "What will you skip-count today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "حملة خير لتعبئة العلب",
+   "en": "A charity drive to pack cans"
+  },
+  "stem": {
+   "ar": "نعبئ علب طعام لحملة خير.",
+   "en": "We pack food cans for a charity drive."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نجهز 6 أكياس متساوية فيها 5 علب.",
+     "en": "Prepare 6 equal bags of 5 cans."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نرتب العلب: 6 صفوف في كل صف 5.",
+     "en": "Make an array: 6 rows of 5 cans."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نعد بالعدد 5، 6 مرات: 30.",
+     "en": "Count by 5, 6 times: 30."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نتأكد: 6 × 5 = 30 علبة.",
+     "en": "Check: 6 × 5 = 30 cans."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ابدأ بالتأكد أن الأكياس متساوية.",
+    "en": "Start by checking the bags are equal."
+   },
+   {
+    "ar": "استخدم العد بالقفز لتعد العلب.",
+    "en": "Use skip-counting to count the cans."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "عزومة العيلة",
+    "en": "Family celebration"
+   },
+   "stem": {
+    "ar": "صينية فيها 3 صفوف، كل صف 6 أكواب. كام كوبا؟",
+    "en": "A tray has 3 rows of 6 cups. How many cups?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "9 أكواب",
+      "en": "9 cups"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "18 كوبا",
+      "en": "18 cups"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "36 كوبا",
+      "en": "36 cups"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "نعد بالعدد 6، 3 مرات: 6 و12 و18.",
+    "en": "Count by 6, 3 times: 6, 12, 18."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "سوق الحي القريب منا",
+    "en": "Our neighbourhood market"
+   },
+   "stem": {
+    "ar": "5 أكياس في كل كيس 10 برتقالات. كام برتقالة؟",
+    "en": "5 bags with 10 oranges each. How many oranges?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "15 برتقالة",
+      "en": "15 oranges"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "510 برتقالات",
+      "en": "510 oranges"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "50 برتقالة",
+      "en": "50 oranges"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "نعد بالعدد 10، 5 مرات: 50.",
+    "en": "Count by 10, 5 times: 50."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "صنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "4 صواني في كل صينية 2 كعكة تصنع 8 كعكات.",
+     "en": "4 trays of 2 cakes make 8 cakes."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "6 × 2 لا يساوي 2 × 6 أبدا.",
+     "en": "6 × 2 and 2 × 6 are different."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "4 قفزات من 10 تصل إلى 40.",
+     "en": "4 jumps of 10 land on 40."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "مجموعتان من 5 و3 متساويتان.",
+     "en": "Groups of 5 and 3 are equal."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "3 صفوف من 5 تصنع 15.",
+     "en": "3 rows of 5 make 15."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "5 قفزات من 2 تصل إلى 7.",
+     "en": "5 jumps of 2 land on 7."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اختبر كل جملة بالجمع أو بالعد بالقفز أو بمقارنة الأحجام.",
+    "en": "Test each sentence by adding, skip-counting or comparing sizes."
+   },
+   {
+    "ar": "صنف أولا الجمل التي أنت متأكد منها.",
+    "en": "Sort the sentences you are sure about first."
+   }
+  ]
+ }
+}

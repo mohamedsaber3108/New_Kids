@@ -1,0 +1,754 @@
+{
+ "domain": "ent",
+ "level": 5,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L05.s1",
+   "name": {
+    "ar": "يصنع نموذجًا ورقيًا",
+    "en": "Make a paper prototype"
+   },
+   "card": {
+    "skill_id": "ent.L05.s1",
+    "key_idea_en": "A paper prototype is a quick, cheap model of an idea made from paper or cardboard. It lets people see and try the idea before spending real effort.",
+    "key_idea_ar": "النموذج الورقي نسخة سريعة ورخيصة من الفكرة معمولة من ورق أو كرتون. بيخلي الناس تشوف الفكرة وتجربها قبل ما نتعب فيها.",
+    "why_it_matters_en": "Testing a cheap model saves time and materials.",
+    "why_it_matters_ar": "تجربة نموذج رخيص بتوفر وقت وخامات.",
+    "vocabulary": [
+     {
+      "en": "prototype",
+      "ar": "نموذج"
+     },
+     {
+      "en": "paper",
+      "ar": "ورق"
+     },
+     {
+      "en": "cardboard",
+      "ar": "كرتون"
+     },
+     {
+      "en": "try",
+      "ar": "يجرب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What idea did you pick for the keys problem?",
+     "question_ar": "اخترت أنهي فكرة لمشكلة المفاتيح؟",
+     "expected": "e.g. photo hook board"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L05.s1.1",
+      "belief_en": "A prototype must look perfect.",
+      "belief_ar": "النموذج لازم يبقى شكله كامل.",
+      "fix_en": "Show a rough cardboard model that still answers 'will this work?'"
+     },
+     {
+      "id": "mc.ent.L05.s1.2",
+      "belief_en": "Make the real thing first.",
+      "belief_ar": "أعمل الحاجة الحقيقية على طول.",
+      "fix_en": "Paper first: cheaper to change."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Make a model of the photo hook board.",
+     "steps_en": [
+      "Cut a cardboard rectangle.",
+      "Draw a face for each family member.",
+      "Tape paper hooks under each face."
+     ],
+     "answer_en": "A cardboard photo hook board ready to try.",
+     "summary_ar": "يوسف عمل لوحة كرتون عليها وش كل واحد وتحتها شماعة ورق."
+    },
+    "concrete_representation": "Cardboard, paper, safe scissors and tape, then a photo of the model.",
+    "transfer_contexts": [
+     "A paper model of a class library shelf.",
+     "A cardboard model of a pencil holder."
+    ],
+    "mastery_evidence": [
+     "Makes a model that shows the main idea.",
+     "Explains what the model shows.",
+     "Uses safe materials."
+    ],
+    "accuracy_notes": [
+     "Safe scissors and adult help for cutting cardboard.",
+     "EntreComp: Taking the initiative."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Taking the initiative",
+     "EntreComp 2016: Mobilising resources"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L05.s2",
+   "name": {
+    "ar": "يعرضه على العائلة",
+    "en": "Show it to family"
+   },
+   "card": {
+    "skill_id": "ent.L05.s2",
+    "key_idea_en": "Show your prototype to family and watch how they use it. Ask what they like and what is confusing; their reactions are useful information, not judgment of you.",
+    "key_idea_ar": "اعرض نموذجك على العيلة وشوفهم بيستخدموه إزاي. اسأل عجبهم إيه وإيه اللي مش واضح، ورأيهم معلومة مفيدة مش حكم عليك.",
+    "why_it_matters_en": "Feedback shows what works before you build the real thing.",
+    "why_it_matters_ar": "الرأي بيوري إيه اللي شغال قبل ما نعمل الحاجة الحقيقية.",
+    "vocabulary": [
+     {
+      "en": "show",
+      "ar": "يعرض"
+     },
+     {
+      "en": "feedback",
+      "ar": "رأي"
+     },
+     {
+      "en": "like",
+      "ar": "عجبه"
+     },
+     {
+      "en": "confusing",
+      "ar": "مش واضح"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one open question.",
+     "question_ar": "قول سؤال مفتوح.",
+     "expected": "e.g. What would you change?"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L05.s2.1",
+      "belief_en": "If someone does not like it, I did badly.",
+      "belief_ar": "لو حد معجبوش يبقى أنا وحش.",
+      "fix_en": "Feedback is about the model, not you; it tells you what to fix."
+     },
+     {
+      "id": "mc.ent.L05.s2.2",
+      "belief_en": "Explain everything before they try it.",
+      "belief_ar": "أشرح كل حاجة قبل ما يجربوا.",
+      "fix_en": "Let them try first and watch where they get stuck."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Habiba shows the hook board to her family.",
+     "steps_en": [
+      "She hands it over and watches.",
+      "Dad hangs his keys quickly; little brother cannot reach his hook.",
+      "She asks: 'What would you change?'"
+     ],
+     "answer_en": "Feedback: lower hooks for small children.",
+     "summary_ar": "حبيبة لاحظت إن أخوها الصغير مش طايل شماعته."
+    },
+    "concrete_representation": "A role-play 'show day', then a smiley/confused picture feedback card.",
+    "transfer_contexts": [
+     "Showing a drawing of a classroom rule poster to the teacher.",
+     "Showing a paper game to cousins."
+    ],
+    "mastery_evidence": [
+     "Presents the prototype and lets someone try it.",
+     "Records at least two pieces of feedback with pictures.",
+     "Responds calmly to criticism."
+    ],
+    "accuracy_notes": [
+     "Model calm, respectful responses; never shame the child.",
+     "EntreComp: Mobilising others, Learning through experience."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Mobilising others",
+     "EntreComp 2016: Learning through experience"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L05.s3",
+   "name": {
+    "ar": "يحسّن بعد الرأي",
+    "en": "Improve after feedback"
+   },
+   "card": {
+    "skill_id": "ent.L05.s3",
+    "key_idea_en": "Improve your prototype by changing one thing at a time based on feedback, then test again. Each round makes the idea better.",
+    "key_idea_ar": "حسّن نموذجك بتغيير حاجة واحدة في المرة على حسب الرأي، وبعدين جرّب تاني. كل مرة الفكرة بتبقى أحسن.",
+    "why_it_matters_en": "Improving after feedback is how all good products are made.",
+    "why_it_matters_ar": "التحسين بعد الرأي هو الطريقة اللي بتتعمل بيها كل المنتجات الحلوة.",
+    "vocabulary": [
+     {
+      "en": "improve",
+      "ar": "يحسّن"
+     },
+     {
+      "en": "change",
+      "ar": "يغيّر"
+     },
+     {
+      "en": "try again",
+      "ar": "يجرب تاني"
+     },
+     {
+      "en": "better",
+      "ar": "أحسن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What feedback did Habiba get?",
+     "question_ar": "حبيبة سمعت رأي إيه؟",
+     "expected": "the little brother cannot reach his hook"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L05.s3.1",
+      "belief_en": "Change everything at once.",
+      "belief_ar": "أغيّر كل حاجة مرة واحدة.",
+      "fix_en": "Change one thing (hook height) so you know what helped."
+     },
+     {
+      "id": "mc.ent.L05.s3.2",
+      "belief_en": "If the first try fails, the idea is bad.",
+      "belief_ar": "لو أول تجربة منفعتش تبقى الفكرة وحشة.",
+      "fix_en": "First tries usually need fixing; improving is normal."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Habiba improves the hook board.",
+     "steps_en": [
+      "Feedback: little brother cannot reach.",
+      "Change: move his hook lower.",
+      "Test again: he hangs his keys alone."
+     ],
+     "answer_en": "Improved version works for everyone.",
+     "summary_ar": "حبيبة نزّلت شماعة أخوها، وجرّب تاني وعلّق مفاتيحه لوحده."
+    },
+    "concrete_representation": "Before/after pictures of the model side by side.",
+    "transfer_contexts": [
+     "Fixing a paper boat that sinks.",
+     "Making a class sign easier to read."
+    ],
+    "mastery_evidence": [
+     "Names the change made and the feedback it came from.",
+     "Tests again after changing.",
+     "Shows before/after."
+    ],
+    "accuracy_notes": [
+     "Praise effort and strategy, never intelligence (copy lexicon).",
+     "EntreComp: Learning through experience."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Learning through experience",
+     "EntreComp 2016: Motivation and perseverance"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L05.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L05.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L05.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L05.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L05.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L05.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Model calm, respectful responses; never shame the child.",
+    "EntreComp: Mobilising others, Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L05.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Model calm, respectful responses; never shame the child.",
+    "EntreComp: Mobilising others, Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L05.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Model calm, respectful responses; never shame the child.",
+    "EntreComp: Mobilising others, Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L05.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Model calm, respectful responses; never shame the child.",
+    "EntreComp: Mobilising others, Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L05.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence (copy lexicon).",
+    "EntreComp: Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L05.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence (copy lexicon).",
+    "EntreComp: Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L05.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence (copy lexicon).",
+    "EntreComp: Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L05.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence (copy lexicon).",
+    "EntreComp: Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L05.s1",
+    "ent.L05.s2",
+    "ent.L05.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative.",
+    "Model calm, respectful responses; never shame the child.",
+    "EntreComp: Mobilising others, Learning through experience.",
+    "Praise effort and strategy, never intelligence (copy lexicon).",
+    "EntreComp: Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L05.s1",
+    "ent.L05.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative.",
+    "Model calm, respectful responses; never shame the child.",
+    "EntreComp: Mobilising others, Learning through experience."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L05.s3",
+    "ent.L05.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence (copy lexicon).",
+    "EntreComp: Learning through experience.",
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L05.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L05.s1",
+    "ent.L05.s2",
+    "ent.L05.s3"
+   ],
+   "goal": "S4_market",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Safe scissors and adult help for cutting cardboard.",
+    "EntreComp: Taking the initiative.",
+    "Model calm, respectful responses; never shame the child.",
+    "EntreComp: Mobilising others, Learning through experience.",
+    "Praise effort and strategy, never intelligence (copy lexicon).",
+    "EntreComp: Learning through experience."
+   ]
+  }
+ ]
+}

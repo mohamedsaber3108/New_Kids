@@ -1,0 +1,830 @@
+{
+ "domain": "eng",
+ "level": 5,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "eng.L05.s1",
+   "name": {
+    "ar": "أصوات الحروف",
+    "en": "Letter sounds"
+   },
+   "card": {
+    "skill_id": "eng.L05.s1",
+    "key_idea_en": "Each letter has a name and a sound. We read with sounds: s says /s/, a says /æ/, t says /t/. Say short pure sounds with no extra \"uh\".",
+    "key_idea_ar": "كل حرف ليه اسم وليه صوت. إحنا بنقرا بالصوت: s بيقول /s/. قول الصوت قصير من غير \"ـه\" في الآخر.",
+    "why_it_matters_en": "Knowing letter sounds is the key that lets children read new words on their own.",
+    "why_it_matters_ar": "لما تعرف أصوات الحروف هتقدر تقرا أي كلمة جديدة لوحدك.",
+    "vocabulary": [
+     {
+      "en": "letter",
+      "ar": "حرف"
+     },
+     {
+      "en": "sound",
+      "ar": "صوت"
+     },
+     {
+      "en": "s /s/",
+      "ar": "صوت س"
+     },
+     {
+      "en": "p /p/",
+      "ar": "صوت p"
+     },
+     {
+      "en": "v /v/",
+      "ar": "صوت v"
+     },
+     {
+      "en": "short a /æ/",
+      "ar": "صوت a القصير"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can you act out \"jump\" and \"run\"?",
+     "question_ar": "تقدر تمثّل jump وrun؟",
+     "expected": "Yes: mimes both actions correctly."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L05.s1.1",
+      "belief_en": "p and b are the same sound.",
+      "belief_ar": "p وb نفس الصوت.",
+      "fix_en": "p is a puff of air (feel it on your hand); b uses your voice. pig vs big."
+     },
+     {
+      "id": "mc.eng.L05.s1.2",
+      "belief_en": "v sounds like f.",
+      "belief_ar": "v زي f.",
+      "fix_en": "Both use top teeth on bottom lip, but v buzzes (voice on): van vs fan."
+     },
+     {
+      "id": "mc.eng.L05.s1.3",
+      "belief_en": "The letter name \"ee\" for e is the sound we read with.",
+      "belief_ar": "اسم الحرف هو اللي بنقرا بيه.",
+      "fix_en": "For reading use the sound: e in \"pen\" says /e/, not its name."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Laila meets the letter s on a sound button.",
+     "steps_en": [
+      "See the letter: s.",
+      "Tap and hear the sound: /sss/ (no \"suh\").",
+      "Find a picture that starts with /s/: sun.",
+      "Say: /s/ - sun."
+     ],
+     "answer_en": "s says /s/ as in sun.",
+     "summary_ar": "كل حرف ليه صوت، وبنقول الصوت صافي من غير زيادة."
+    },
+    "concrete_representation": "Sound buttons with mouth videos for each grapheme; a \"puff test\" feather animation for /p/ vs /b/; a hand-on-throat buzz meter for /v/ vs /f/.",
+    "transfer_contexts": [
+     "Finding the first sound of your name",
+     "Spotting letters on shop signs in English",
+     "Playing \"I spy something starting with /m/\""
+    ],
+    "mastery_evidence": [
+     "Gives the sound (not the name) for the first taught set s, a, t, p, i, n",
+     "Tells /p/ from /b/ and /f/ from /v/ in listening pairs",
+     "Names a word starting with a given sound"
+    ],
+    "accuracy_notes": [
+     "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+     "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+     "c and k both make /k/ in cat and kit.",
+     "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2)."
+    ],
+    "source_refs": [
+     "Rose, J. (2006) Independent Review of the Teaching of Early Reading: Final Report (DfES)",
+     "DfES (2007) Letters and Sounds: Principles and Practice of High Quality Phonics",
+     "DfE (2021, updated 2023) The reading framework: teaching the foundations of literacy",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Phonological control: sound articulation",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L05.s2",
+   "name": {
+    "ar": "يدمج كلمات CVC",
+    "en": "Blend CVC words"
+   },
+   "card": {
+    "skill_id": "eng.L05.s2",
+    "key_idea_en": "To read a CVC word (consonant-vowel-consonant), say each sound from left to right, then push the sounds together: s-u-n -> sun.",
+    "key_idea_ar": "عشان تقرا كلمة CVC، قول كل صوت من الشمال لليمين، وبعدين دمّجهم مع بعض: s-u-n -> sun.",
+    "why_it_matters_en": "Blending is how readers turn letters into real words; it is the core of early reading.",
+    "why_it_matters_ar": "الدمج هو اللي بيحوّل الحروف لكلمة، وده أساس القراية.",
+    "vocabulary": [
+     {
+      "en": "blend",
+      "ar": "دمج"
+     },
+     {
+      "en": "sound",
+      "ar": "صوت"
+     },
+     {
+      "en": "word",
+      "ar": "كلمة"
+     },
+     {
+      "en": "left to right",
+      "ar": "من الشمال لليمين"
+     },
+     {
+      "en": "cat",
+      "ar": "قطة"
+     },
+     {
+      "en": "sun",
+      "ar": "شمس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What sound does the letter s make?",
+     "question_ar": "حرف s بيقول صوت إيه؟",
+     "expected": "/s/"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L05.s2.1",
+      "belief_en": "English words are read from right to left like Arabic.",
+      "belief_ar": "بنقرا الكلمة من اليمين للشمال.",
+      "fix_en": "English goes left to right. An arrow under each word shows where to start."
+     },
+     {
+      "id": "mc.eng.L05.s2.2",
+      "belief_en": "I can guess the word from the first letter.",
+      "belief_ar": "أخمن الكلمة من أول حرف.",
+      "fix_en": "Say every sound to the end: c-a-t is cat, c-a-p is cap."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mina reads a word under a picture card.",
+     "steps_en": [
+      "Put a finger under the first letter on the left: s -> /s/.",
+      "Next letter: u -> /ʌ/.",
+      "Last letter: n -> /n/.",
+      "Say them faster and push together: /s ʌ n/."
+     ],
+     "answer_en": "sun",
+     "summary_ar": "بنقول كل صوت من الشمال لليمين وبعدين بندمجهم: sun."
+    },
+    "concrete_representation": "Word builder with sound buttons under each letter and a \"slide\" arrow left-to-right; dots under single sounds; tiles slide together as the child blends.",
+    "transfer_contexts": [
+     "Reading short labels like \"hot\" and \"cup\"",
+     "Reading names of animals: cat, dog, hen",
+     "Reading simple words in a decodable book"
+    ],
+    "mastery_evidence": [
+     "Blends 9 of 10 taught CVC words aloud",
+     "Reads nonsense CVC words (e.g. \"zit\", \"mog\") to show true blending",
+     "Points left to right while reading"
+    ],
+    "accuracy_notes": [
+     "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+     "Only use words whose graphemes have already been taught.",
+     "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration."
+    ],
+    "source_refs": [
+     "Rose, J. (2006) Independent Review of the Teaching of Early Reading: Final Report (DfES)",
+     "DfES (2007) Letters and Sounds: Principles and Practice of High Quality Phonics",
+     "DfE (2021, updated 2023) The reading framework: teaching the foundations of literacy",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L05.s3",
+   "name": {
+    "ar": "يقرأ كلمات البصر",
+    "en": "Read sight words"
+   },
+   "card": {
+    "skill_id": "eng.L05.s3",
+    "key_idea_en": "Some common words have a tricky part that does not follow the sounds taught yet: the, said, was, you, I, to. We read the regular part and learn the tricky part by heart.",
+    "key_idea_ar": "فيه كلمات مشهورة فيها جزء صعب مش ماشي على الأصوات: the, said, was. بنقرا الجزء العادي ونحفظ الجزء الصعب.",
+    "why_it_matters_en": "These words appear in almost every English sentence, so quick reading of them helps fluency.",
+    "why_it_matters_ar": "الكلمات دي موجودة في كل جملة تقريبًا، فلما تقراها بسرعة القراية بتبقى أسهل.",
+    "vocabulary": [
+     {
+      "en": "the",
+      "ar": "الـ"
+     },
+     {
+      "en": "said",
+      "ar": "قال"
+     },
+     {
+      "en": "was",
+      "ar": "كان"
+     },
+     {
+      "en": "you",
+      "ar": "إنت"
+     },
+     {
+      "en": "to",
+      "ar": "إلى"
+     },
+     {
+      "en": "I",
+      "ar": "أنا"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Blend this word: d-o-g",
+     "question_ar": "دمّج الأصوات: d-o-g",
+     "expected": "dog"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L05.s3.1",
+      "belief_en": "Tricky words cannot be sounded out at all, so I just guess.",
+      "belief_ar": "الكلمات دي مستحيل تتقري، فبخمّن.",
+      "fix_en": "Most of the word is regular: in said, s and d are normal; only \"ai\" is tricky here. Mark the tricky part."
+     },
+     {
+      "id": "mc.eng.L05.s3.2",
+      "belief_en": "The word \"I\" is small, so I write it small: \"i\".",
+      "belief_ar": "I صغيرة فأكتبها i.",
+      "fix_en": "I is always a capital letter."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Habiba reads \"I said hello.\"",
+     "steps_en": [
+      "I: always a capital, says /aɪ/.",
+      "said: s and d are regular; \"ai\" here says /e/ (tricky part).",
+      "hello: blend h-e-l-o (ll is one sound /l/)."
+     ],
+     "answer_en": "I said hello.",
+     "summary_ar": "بنقرا الجزء العادي بالأصوات، ونحفظ الجزء الصعب."
+    },
+    "concrete_representation": "Tricky-word cards with the tricky part shown in a heart shape (\"heart words\"); a flash game that shows each word for a short moment.",
+    "transfer_contexts": [
+     "Reading short sentences in a picture book",
+     "Reading the word \"the\" on signs",
+     "Writing \"I\" in a message to a friend"
+    ],
+    "mastery_evidence": [
+     "Reads the first 10 taught tricky words on sight",
+     "Points to the tricky part of a word",
+     "Writes I as a capital in sentences"
+    ],
+    "accuracy_notes": [
+     "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+     "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+     "\"said\" is /sed/, \"was\" is /wɒz/ (UK)."
+    ],
+    "source_refs": [
+     "DfES (2007) Letters and Sounds: Principles and Practice of High Quality Phonics",
+     "DfE (2021, updated 2023) The reading framework: teaching the foundations of literacy",
+     "Rose, J. (2006) Independent Review of the Teaching of Early Reading: Final Report (DfES)",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.eng.L05.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L05.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L05.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L05.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L05.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L05.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+    "Only use words whose graphemes have already been taught.",
+    "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L05.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+    "Only use words whose graphemes have already been taught.",
+    "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L05.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+    "Only use words whose graphemes have already been taught.",
+    "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L05.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+    "Only use words whose graphemes have already been taught.",
+    "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L05.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+    "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+    "\"said\" is /sed/, \"was\" is /wɒz/ (UK)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L05.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+    "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+    "\"said\" is /sed/, \"was\" is /wɒz/ (UK)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L05.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+    "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+    "\"said\" is /sed/, \"was\" is /wɒz/ (UK)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L05.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+    "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+    "\"said\" is /sed/, \"was\" is /wɒz/ (UK)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "eng.L05.s1",
+    "eng.L05.s2",
+    "eng.L05.s3"
+   ],
+   "goal": "illustrated story / dialogue performance",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2).",
+    "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+    "Only use words whose graphemes have already been taught.",
+    "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration.",
+    "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+    "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+    "\"said\" is /sed/, \"was\" is /wɒz/ (UK)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L05.s1",
+    "eng.L05.s2"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2).",
+    "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+    "Only use words whose graphemes have already been taught.",
+    "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L05.s3",
+    "eng.L05.s1"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+    "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+    "\"said\" is /sed/, \"was\" is /wɒz/ (UK).",
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L05.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "eng.L05.s1",
+    "eng.L05.s2",
+    "eng.L05.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Use IPA in slashes for sounds: /æ/ (cat), /e/ (pen), /ɪ/ (pin), /ɒ/ (hot, UK), /ʌ/ (sun).",
+    "Pronounce continuous sounds stretched (/sss/, /mmm/) and stop sounds clipped (/t/, /p/), never with a schwa (\"tuh\").",
+    "c and k both make /k/ in cat and kit.",
+    "Teach in a systematic order, e.g. s a t p i n first (Letters and Sounds Phase 2).",
+    "CVC = consonant-vowel-consonant, three phonemes and (at this level) three letters.",
+    "Only use words whose graphemes have already been taught.",
+    "Pseudo-words check decoding but must not be rude or real words in Arabic transliteration.",
+    "DfE and Letters and Sounds call these \"tricky words\" / \"common exception words\".",
+    "\"the\" is /ðə/ before consonants and often /ðiː/ before vowels.",
+    "\"said\" is /sed/, \"was\" is /wɒz/ (UK)."
+   ]
+  }
+ ]
+}
