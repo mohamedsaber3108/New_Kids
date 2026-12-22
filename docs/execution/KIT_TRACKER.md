@@ -108,7 +108,7 @@ These come BEFORE T021. VP-10 runs in parallel from the start. One branch and on
 - [x] VP-1 sign-up and sign-in that work: a verified email approves the parent (flag GUARDIAN_MANUAL_APPROVAL), consent step (flag CHILD_CONSENT_STEP, OFF), family device with child codes, real 404, `/forgot` and `/recover`. Needs an email service on the server (EMAIL_SETUP.md)
 - [x] VP-2 free trial without an account: 3 real missions per world at `/try`, progress in the browser only, save-progress screen after the third, nothing stored on the server (no flag, no migration)
 - [x] VP-3 plans and payment: plans table with the owner prices, one access check, `/pricing`, parent payments page, MPGS Hosted Checkout with server-to-server confirmation, refunds by the owner, reminder emails, level 1 only for free families; all behind `PAYMENTS_ENABLED` (OFF). Owner item O19 (type the bank details on the server, `PAYMENTS_SETUP.md`)
-- [ ] VP-4 brand: one final logo, fonts, icons, no English eyebrows or internal notes on public pages
+- [x] VP-4 brand: one final logo (symbol and live-text wordmark, favicon, app icons, manifest), rounded heading face (Baloo Bhaijaan 2), drawn world icons, bilingual eyebrows, no internal notes on public pages, copy-lint rules. Owner item O20 (look at the logo, ask for changes)
 - [ ] VP-5 landing and motion
 - [ ] VP-6 companions you want to look at
 - [ ] VP-7 the learner journey from first visit to learning

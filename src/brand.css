@@ -17,17 +17,19 @@
 /* Below 850px the scroll hint is hidden (styles.css) and the hero is one column: the skip button sits under the scene, in the flow, so it never covers the scene, the facts or the hint. Doubled class: motion.css loads after this file. */
 @media (max-width:850px){.hero .hero-skip.hero-skip{position:static;display:block;margin:12px auto 0}}
 
+:root{--usam-brand-green:#105e43;--usam-brand-white:#ffffff;--usam-brand-spark:#f6c453;--usam-brand-orange:#b0662b} /* ui-gate-ignore: the only place the logo colours are written; everything else uses these tokens */
+.world-icon{--wi-fg:#ffffff;--wi-accent:#f6c453;--wi-pink:#e0527a} /* ui-gate-ignore: world icon drawing colours, defined once */
 /* VP-4: the one logo (symbol + live-text wordmark) and the heading face. Headings use Baloo Bhaijaan 2 (rounded, Arabic and Latin); body stays Tajawal. */
-.mark-word{display:inline-flex;align-items:baseline;gap:6px;font-family:'Baloo Bhaijaan 2','Tajawal','DM Sans',sans-serif;font-weight:700;font-size:22px;line-height:1;color:var(--usam-ink,#183327)}
+.mark-word{display:inline-flex;align-items:baseline;gap:var(--usam-space-4);font-family:'Baloo Bhaijaan 2','Tajawal','DM Sans',sans-serif;font-weight:700;font-size:1.375rem;line-height:1;color:var(--usam-ink)}
 .mark-word b{font-weight:700;letter-spacing:.2px}
-.mark .mark-kids{font:inherit;color:#b0662b;letter-spacing:0}
+.mark .mark-kids{font:inherit;color:var(--usam-brand-orange);letter-spacing:0}
 .mark .kids-symbol{display:block;flex:none;transition:transform var(--usam-motion-duration-hover) var(--usam-motion-easing-standard)}
 .logo-link:hover .mark .kids-symbol,.logo-link:focus-visible .mark .kids-symbol{transform:translateY(-2px) rotate(-4deg)}
 h1,h2,h3,.kicker{font-family:'Baloo Bhaijaan 2','Tajawal','DM Sans',sans-serif}
 :lang(ar) .kicker,:lang(ar) .eyebrow{letter-spacing:0;text-transform:none}
-.by-usam{display:inline-flex;align-items:center;gap:8px;color:var(--usam-ink-muted,#5b6b61);font-size:12px}
+.by-usam{display:inline-flex;align-items:center;gap:var(--usam-space-8);color:var(--usam-ink-muted);font-size:.75rem}
 .by-usam .usam-logo{opacity:.9}
-@media (max-width:640px){.mark-word{font-size:18px}.mark .kids-symbol{width:32px;height:32px}}
+@media (max-width:640px){.mark-word{font-size:1.125rem}.mark .kids-symbol{width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.logo-link:hover .mark .kids-symbol,.logo-link:focus-visible .mark .kids-symbol{transform:none}}
 
 /* VP-4: illustrated world icons (SVG), one colour per world */
@@ -42,10 +44,10 @@ h1,h2,h3,.kicker{font-family:'Baloo Bhaijaan 2','Tajawal','DM Sans',sans-serif}
 .world-icon[data-world=life]{--wi-bg:var(--usam-world-life)}
 /* VP-4: the header has room for the wordmark: it follows the page direction (symbol on the reading side), never wraps, and shrinks on a phone */
 .site-header .mark,.footer .mark{direction:inherit;flex:none}
-.site-header .mark-word{font-size:20px;white-space:nowrap}
+.site-header .mark-word{font-size:1.25rem;white-space:nowrap}
 .site-header .desktop-nav a,.site-header .desktop-nav button{white-space:nowrap}
-@media (max-width:1180px){.site-header .mark-word{font-size:18px}}
-@media (max-width:480px){.site-header{gap:8px}.site-header .mark{gap:6px}.site-header .mark-word{font-size:15px;gap:4px}.site-header .mark .kids-symbol{width:28px;height:28px}}
+@media (max-width:1180px){.site-header .mark-word{font-size:1.125rem}}
+@media (max-width:480px){.site-header{gap:var(--usam-space-8)}.site-header .mark{gap:var(--usam-space-4)}.site-header .mark-word{font-size:.9375rem;gap:var(--usam-space-4)}.site-header .mark .kids-symbol{width:28px;height:28px}}
 .site-header .logo-link,.footer .logo-link{flex:none}
 @media (min-width:1181px){.site-header{gap:16px}.site-header .desktop-nav{gap:16px}.site-header .header-actions{gap:8px}.site-header .header-actions>.btn{padding-inline:16px}}
 .site-header .header-actions .btn,.site-header .header-actions button{white-space:nowrap}
