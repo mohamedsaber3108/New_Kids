@@ -1,0 +1,775 @@
+{
+ "domain": "ai",
+ "level": 1,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L01.s1",
+   "name": {
+    "ar": "يفرّق بين أداة عادية ومساعد ذكي",
+    "en": "Tell simple tools from smart helpers"
+   },
+   "card": {
+    "skill_id": "ai.L01.s1",
+    "key_idea_en": "A simple tool does the same thing every time; a smart helper uses data to choose what to do.",
+    "key_idea_ar": "الأداة العادية بتعمل نفس الحاجة كل مرة، والمساعد الذكي بيستخدم بيانات عشان يختار يعمل إيه.",
+    "why_it_matters_en": "Knowing the difference helps you know when a machine might surprise you or make a mistake.",
+    "why_it_matters_ar": "لما تعرف الفرق، هتعرف إمتى الآلة ممكن تفاجئك أو تغلط.",
+    "vocabulary": [
+     {
+      "en": "tool",
+      "ar": "أداة"
+     },
+     {
+      "en": "smart helper",
+      "ar": "مساعد ذكي"
+     },
+     {
+      "en": "data",
+      "ar": "بيانات"
+     },
+     {
+      "en": "machine",
+      "ar": "آلة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one thing at home that works with electricity.",
+     "question_ar": "قول حاجة في البيت بتشتغل بالكهربا.",
+     "expected": "Any electric device, e.g. a fan, a lamp, a TV."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L01.s1.1",
+      "belief_en": "Anything with a screen or a battery is smart.",
+      "belief_ar": "أي حاجة فيها شاشة أو بطارية تبقى ذكية.",
+      "fix_en": "Sort a calculator, a torch and a map app: ask 'Does it do the same thing every time, or does it choose using data?' Only the map app chooses a route from traffic data."
+     },
+     {
+      "id": "mc.ai.L01.s1.2",
+      "belief_en": "Smart helpers are alive or have feelings.",
+      "belief_ar": "المساعد الذكي عايش وبيحس.",
+      "fix_en": "Show the helper is a program on a device made by people; it has no feelings, it follows rules and patterns from data."
+     },
+     {
+      "id": "mc.ai.L01.s1.3",
+      "belief_en": "A smart helper always knows the right answer.",
+      "belief_ar": "المساعد الذكي دايما عارف الإجابة الصح.",
+      "fix_en": "Show one example where a map app picks a slow road; smart helpers can be wrong."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mariam sees four things: a light switch, a kettle, a phone map that suggests the fastest way to the metro, and a music app that suggests songs she may like.",
+     "steps_en": [
+      "Ask for each one: does it do the same thing every time?",
+      "The switch and the kettle always do the same job when you press them: simple tools.",
+      "The map uses traffic data to choose a route: smart helper.",
+      "The music app uses the songs she played before to suggest new ones: smart helper."
+     ],
+     "answer_en": "Simple tools: light switch, kettle. Smart helpers: map app, music app.",
+     "summary_ar": "مريم فرزت: مفتاح النور والكاتل أدوات عادية، وتطبيق الخريطة وتطبيق الأغاني مساعدين أذكياء لأنهم بيستخدموا بيانات."
+    },
+    "concrete_representation": "Two baskets on screen, 'same every time' and 'chooses with data'; the child drags picture cards of home objects into them, then taps a card to see a short animation of what it does.",
+    "transfer_contexts": [
+     "The family car: a horn is a simple tool, a phone map suggesting a road is a smart helper.",
+     "School: a ruler is a tool, a reading app that picks the next story level is a smart helper."
+    ],
+    "mastery_evidence": [
+     "Sorts at least 5 of 6 objects correctly into simple tool or smart helper.",
+     "Says why for one choice using the words 'same every time' or 'uses data'.",
+     "Rejects 'it has a screen' as a reason by itself."
+    ],
+    "accuracy_notes": [
+     "Smart helpers are programs; they do not think or feel like a person.",
+     "Do not say every app is AI; a calculator app is a simple tool.",
+     "Use 'smart helper' as the child-level term; do not claim the helper understands."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L01.s2",
+   "name": {
+    "ar": "يشرح أن الروبوت ينفّذ تعليمات",
+    "en": "Explain that robots follow instructions"
+   },
+   "card": {
+    "skill_id": "ai.L01.s2",
+    "key_idea_en": "A robot does only what its instructions tell it, in order; it cannot guess what you meant.",
+    "key_idea_ar": "الروبوت بينفذ التعليمات بالترتيب بالظبط، ومش بيخمن إنت كنت قاصد إيه.",
+    "why_it_matters_en": "If you know robots follow steps exactly, you can give clear steps and fix them when something goes wrong.",
+    "why_it_matters_ar": "لو عرفت إن الروبوت بيمشي على الخطوات بالظبط، هتعرف تكتب خطوات واضحة وتصلحها.",
+    "vocabulary": [
+     {
+      "en": "robot",
+      "ar": "روبوت"
+     },
+     {
+      "en": "instruction",
+      "ar": "تعليمة"
+     },
+     {
+      "en": "step",
+      "ar": "خطوة"
+     },
+     {
+      "en": "order",
+      "ar": "ترتيب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What do you do first when you wash your hands: soap or water?",
+     "question_ar": "لما بتغسل إيدك، بتبدأ بإيه: الصابون ولا المية؟",
+     "expected": "Water first (wet hands), then soap; any sensible order with a reason."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L01.s2.1",
+      "belief_en": "The robot knows what I want even if I skip a step.",
+      "belief_ar": "الروبوت فاهم أنا عايز إيه حتى لو نسيت خطوة.",
+      "fix_en": "Play 'robot friend': the child gives steps to a partner acting as a robot who does only what is said; a missing step makes the task fail, then the child adds it."
+     },
+     {
+      "id": "mc.ai.L01.s2.2",
+      "belief_en": "Robots decide on their own what to do.",
+      "belief_ar": "الروبوت بيقرر لوحده يعمل إيه.",
+      "fix_en": "Show that the same robot does a different job only when its instructions change; people write the instructions."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A toy robot on a 3x3 grid must reach a ful sandwich in the top-right square. It starts in the bottom-left square facing up. Ziad gives the steps: forward, forward, turn right, forward, forward.",
+     "steps_en": [
+      "Forward, forward: the robot moves up two squares to the top-left square.",
+      "Turn right: it now faces the right side.",
+      "Forward, forward: it moves two squares to the top-right square.",
+      "The robot reaches the sandwich because every step was given in the right order."
+     ],
+     "answer_en": "The robot reaches the sandwich; if 'turn right' is removed it would go off the grid, because it does not guess.",
+     "summary_ar": "زياد كتب الخطوات بالترتيب، فالروبوت وصل للساندوتش. لو شلنا خطوة، الروبوت مش هيخمنها."
+    },
+    "concrete_representation": "A 3x3 grid with a robot sprite and arrow cards (forward, turn left, turn right) that the child places in a row, then presses 'go' to watch the robot follow them one by one.",
+    "transfer_contexts": [
+     "Telling a younger cousin the steps to make a cup of tea.",
+     "Writing the steps to get from home to the metro station for a new neighbour."
+    ],
+    "mastery_evidence": [
+     "Puts 3 to 5 instruction cards in an order that reaches the goal.",
+     "Finds and fixes a missing or wrong step after watching the robot fail.",
+     "Says 'the robot does only what we tell it'."
+    ],
+    "accuracy_notes": [
+     "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+     "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L01.s3",
+   "name": {
+    "ar": "يسأل \"عرف إزاي؟\"",
+    "en": "Ask \"how does it know?\""
+   },
+   "card": {
+    "skill_id": "ai.L01.s3",
+    "key_idea_en": "When a machine seems to know something, ask \"how does it know?\": it got it from sensors, data or rules made by people.",
+    "key_idea_ar": "لما الآلة تبان إنها عارفة حاجة، اسأل \"عرفت إزاي؟\": من حساس، أو بيانات، أو قواعد عملها ناس.",
+    "why_it_matters_en": "Asking how it knows helps you decide whether to trust what a machine says.",
+    "why_it_matters_ar": "السؤال ده بيساعدك تقرر تصدق الآلة ولا تتأكد الأول.",
+    "vocabulary": [
+     {
+      "en": "sensor",
+      "ar": "حساس"
+     },
+     {
+      "en": "data",
+      "ar": "بيانات"
+     },
+     {
+      "en": "rule",
+      "ar": "قاعدة"
+     },
+     {
+      "en": "question",
+      "ar": "سؤال"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How do you know it is raining outside?",
+     "question_ar": "إزاي بتعرف إن الدنيا بتمطر بره؟",
+     "expected": "I see it, hear it, or feel the water; a sense or someone told me."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L01.s3.1",
+      "belief_en": "Machines just know things by magic.",
+      "belief_ar": "الآلة بتعرف الحاجات كده بالسحر.",
+      "fix_en": "For each 'clever' machine, trace an arrow back to where the knowing came from: a sensor, a list of data, or a rule a person wrote."
+     },
+     {
+      "id": "mc.ai.L01.s3.2",
+      "belief_en": "If a machine says it, it must be true.",
+      "belief_ar": "لو الآلة قالت حاجة، تبقى صح أكيد.",
+      "fix_en": "Show a weather app that said 'sunny' on a rainy day; its data or rule was wrong, so we check."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar's family's phone map says: 'Heavy traffic on the bridge, take the other road.' Omar asks: how does it know?",
+     "steps_en": [
+      "Is there a sensor? Phones of many drivers send their location and speed.",
+      "Is there data? The app collects that speed data from many phones on the bridge.",
+      "Is there a rule? People wrote a rule like 'if cars move slowly, warn about traffic'.",
+      "So the app 'knows' from data and rules, not by magic, and it can be wrong if the data is old."
+     ],
+     "answer_en": "The map knows from location data from many phones plus a rule written by people.",
+     "summary_ar": "عمر سأل: الخريطة عرفت إزاي؟ عرفت من بيانات تليفونات ناس كتير وقاعدة عملها مبرمجين."
+    },
+    "concrete_representation": "A 'how does it know?' detective card: a machine picture in the middle with three doors labelled sensor, data and rule; the child opens the door that explains the machine's answer.",
+    "transfer_contexts": [
+     "A football app showing the live score of a match.",
+     "A shop's automatic door that opens when you walk up to it."
+    ],
+    "mastery_evidence": [
+     "Asks 'how does it know?' unprompted for a new machine.",
+     "Names the source as sensor, data or rule for 2 of 3 examples.",
+     "Gives one reason a machine's answer could be wrong."
+    ],
+    "accuracy_notes": [
+     "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+     "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L01.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L01.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L01.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L01.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L01.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L01.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+    "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L01.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+    "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L01.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+    "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L01.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+    "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L01.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+    "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L01.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+    "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L01.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+    "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L01.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+    "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L01.s1",
+    "ai.L01.s2",
+    "ai.L01.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands.",
+    "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+    "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps.",
+    "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+    "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L01.s1",
+    "ai.L01.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands.",
+    "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+    "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L01.s3",
+    "ai.L01.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+    "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method.",
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L01.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L01.s1",
+    "ai.L01.s2",
+    "ai.L01.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Smart helpers are programs; they do not think or feel like a person.",
+    "Do not say every app is AI; a calculator app is a simple tool.",
+    "Use 'smart helper' as the child-level term; do not claim the helper understands.",
+    "Simple robots follow programmed instructions; even robots that use AI run on programs and data made by people.",
+    "Avoid saying the robot 'wants' or 'tries'; say it 'follows' or 'runs' steps.",
+    "'Know' is used as everyday shorthand; machines do not know in the way people do.",
+    "Traffic apps commonly use anonymised location data from phones; do not claim details about any specific company's method."
+   ]
+  }
+ ]
+}

@@ -2,7 +2,9 @@
 // keyboard path, no horizontal overflow, no English words on the Arabic page. Run with: node tests/catalog-browser.e2e.mjs
 import {chromium} from 'playwright';
 import {createApp} from '../server/app.mjs';
+import {setMissionCatalog} from '../server/engines/activities/runtime.mjs';
 
+setMissionCatalog([]);   // the page is checked with no built mission, then three rows are set by hand to see both states
 const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123'});
 await new Promise(r => app.server.listen(0, '127.0.0.1', r));
 const base = 'http://127.0.0.1:' + app.server.address().port;

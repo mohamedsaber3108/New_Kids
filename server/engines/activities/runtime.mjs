@@ -45,6 +45,11 @@ export function setMissionCatalog(missions) {
   }
 }
 
+/** Every mission the runtime can play (after the checks of setMissionCatalog). */
+export function loadedMissions() {
+  return [...catalog.values()];
+}
+
 export function getMission(id) {
   return catalog.get(id) || null;
 }

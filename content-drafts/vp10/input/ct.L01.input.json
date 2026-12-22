@@ -1,0 +1,736 @@
+{
+ "domain": "ct",
+ "level": 1,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L01.s1",
+   "name": {
+    "ar": "يلاحظ التفاصيل",
+    "en": "Notice details"
+   },
+   "card": {
+    "skill_id": "ct.L01.s1",
+    "key_idea_en": "Good thinkers look slowly and carefully to notice small details that others miss.",
+    "key_idea_ar": "اللي بيفكر كويس بيبص براحة وبتركيز، فيلاحظ تفاصيل صغيرة غيره مش بياخد باله منها.",
+    "why_it_matters_en": "Details are clues; noticing them helps you understand and solve problems.",
+    "why_it_matters_ar": "التفاصيل دي أدلة، ولما تلاحظها بتفهم وتحل المشاكل أحسن.",
+    "vocabulary": [
+     {
+      "en": "detail",
+      "ar": "تفصيلة"
+     },
+     {
+      "en": "notice",
+      "ar": "يلاحظ"
+     },
+     {
+      "en": "look closely",
+      "ar": "يبص كويس"
+     },
+     {
+      "en": "clue",
+      "ar": "دليل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What colour are your shoes today?",
+     "question_ar": "جزمتك النهارده لونها إيه؟",
+     "expected": "Any correct colour."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L01.s1.1",
+      "belief_en": "One quick look is enough to see everything.",
+      "belief_ar": "بصة سريعة كفاية أشوف كل حاجة.",
+      "fix_en": "Show a picture for 3 seconds, then again for 30 seconds; count how many more details the child finds the second time."
+     },
+     {
+      "id": "mc.ct.L01.s1.2",
+      "belief_en": "Only big things in a picture matter.",
+      "belief_ar": "الحاجات الكبيرة بس هي المهمة في الصورة.",
+      "fix_en": "Play spot-the-difference where the difference is small (a missing button); small details can change the answer."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Two pictures of a koshary shop look the same. Find the 3 differences.",
+     "steps_en": [
+      "Look at the picture part by part: top, middle, bottom.",
+      "Top: the shop sign has a star in one picture only.",
+      "Middle: one plate has fried onions and the other does not.",
+      "Bottom: the cat near the door is missing in the second picture."
+     ],
+     "answer_en": "3 differences: the star on the sign, the fried onions, the cat.",
+     "summary_ar": "بصينا على الصورة حتة حتة ولقينا 3 فروق: النجمة، والبصل المحمر، والقطة."
+    },
+    "concrete_representation": "A spot-the-difference scene with a magnifying-glass cursor and a grid overlay that helps the child scan section by section.",
+    "transfer_contexts": [
+     "Noticing which classmate got a new haircut.",
+     "Noticing the metro line colour on a station map."
+    ],
+    "mastery_evidence": [
+     "Finds at least 3 small differences between two pictures.",
+     "Uses a part-by-part scan.",
+     "Names a detail others missed."
+    ],
+    "accuracy_notes": [
+     "Keep differences fair and visible at the band's screen size."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Ritchhart, Church & Morrison 2011 (Making Thinking Visible)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L01.s2",
+   "name": {
+    "ar": "يصف ما يراه",
+    "en": "Describe what you see"
+   },
+   "card": {
+    "skill_id": "ct.L01.s2",
+    "key_idea_en": "To describe what you see, say only what is really there: what, how many, what colour, where.",
+    "key_idea_ar": "عشان توصف اللي شايفه، قول اللي موجود فعلا بس: إيه، كام، لونه إيه، فين.",
+    "why_it_matters_en": "Clear describing helps others see what you see and stops guesses from mixing in.",
+    "why_it_matters_ar": "الوصف الواضح بيخلي غيرك يشوف اللي إنت شايفه، ومن غير تخمين.",
+    "vocabulary": [
+     {
+      "en": "describe",
+      "ar": "يوصف"
+     },
+     {
+      "en": "see",
+      "ar": "يشوف"
+     },
+     {
+      "en": "how many",
+      "ar": "كام"
+     },
+     {
+      "en": "where",
+      "ar": "فين"
+     },
+     {
+      "en": "colour",
+      "ar": "لون"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Point to something red near you.",
+     "question_ar": "شاور على حاجة حمرا جنبك.",
+     "expected": "Points to a red object."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L01.s2.1",
+      "belief_en": "Describing means saying what I think is happening.",
+      "belief_ar": "الوصف يعني أقول أنا فاكر إيه اللي بيحصل.",
+      "fix_en": "Sort sentences: 'The boy holds a ball' (see) vs 'The boy is happy' (think); describing uses only 'see' sentences."
+     },
+     {
+      "id": "mc.ct.L01.s2.2",
+      "belief_en": "'It is nice' is a good description.",
+      "belief_ar": "\"حلو\" وصف كويس.",
+      "fix_en": "Ask a friend to draw from 'it is nice'; then from 'three yellow lanterns on a door'. The second one works."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A picture shows a street at iftar time. Laila describes it.",
+     "steps_en": [
+      "What: a long table with food.",
+      "How many: 6 plates and 2 jugs of juice.",
+      "Colours: a red tablecloth and yellow lanterns.",
+      "Where: the table is under the lanterns, next to a mosque door."
+     ],
+     "answer_en": "'A long table with a red cloth, 6 plates and 2 juice jugs, under yellow lanterns, next to a mosque door.'",
+     "summary_ar": "ليلى وصفت: ترابيزة طويلة عليها مفرش أحمر، 6 أطباق و2 إبريق عصير، تحت فوانيس صفرا جنب باب جامع."
+    },
+    "concrete_representation": "A describe-and-draw game: one child describes a hidden picture with 'what / how many / colour / where' cards, and a partner (or the app) draws from the description.",
+    "transfer_contexts": [
+     "Describing a lost bag to the school office.",
+     "Describing your house door to a delivery driver."
+    ],
+    "mastery_evidence": [
+     "Uses at least 3 of the 4 describing parts.",
+     "Keeps guesses out of the description.",
+     "A partner can pick the right picture from the description."
+    ],
+    "accuracy_notes": [
+     "At band A accept simple sentences; focus on observable facts."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Ritchhart, Church & Morrison 2011 (Making Thinking Visible)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L01.s3",
+   "name": {
+    "ar": "أرى-أفكر-أتساءل",
+    "en": "See-Think-Wonder"
+   },
+   "card": {
+    "skill_id": "ct.L01.s3",
+    "key_idea_en": "See-Think-Wonder: first say what I see, then what I think it means and why, then what I wonder about.",
+    "key_idea_ar": "أرى-أفكر-أتساءل: الأول أقول شايف إيه، بعدين بفكر إن ده معناه إيه وليه، وبعدين بتساءل عن إيه.",
+    "why_it_matters_en": "Keeping seeing, thinking and wondering apart helps you think clearly and ask good questions.",
+    "why_it_matters_ar": "لما تفصل بين اللي شايفه واللي بتفكر فيه واللي بتتساءل عنه، تفكيرك بيبقى أوضح.",
+    "vocabulary": [
+     {
+      "en": "see",
+      "ar": "أرى"
+     },
+     {
+      "en": "think",
+      "ar": "أفكر"
+     },
+     {
+      "en": "wonder",
+      "ar": "أتساءل"
+     },
+     {
+      "en": "because",
+      "ar": "عشان"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Describe one thing in this picture using colour and number.",
+     "question_ar": "اوصف حاجة في الصورة دي باللون والعدد.",
+     "expected": "E.g. 'two blue birds'."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L01.s3.1",
+      "belief_en": "'I think' and 'I see' are the same.",
+      "belief_ar": "\"بفكر\" و\"شايف\" زي بعض.",
+      "fix_en": "Show a picture of a wet street: 'I see water on the street' vs 'I think it rained'. The second needs a 'because'."
+     },
+     {
+      "id": "mc.ct.L01.s3.2",
+      "belief_en": "Wondering means I did not understand.",
+      "belief_ar": "إني أتساءل يعني مش فاهم.",
+      "fix_en": "Praise wonder questions as a thinking step; good thinkers always have questions."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A picture: children in a park, all wearing coats, and the trees have no leaves.",
+     "steps_en": [
+      "See: children in coats, trees without leaves.",
+      "Think: I think it is winter, because coats and no leaves happen in cold months.",
+      "Wonder: I wonder if it is cold enough to see their breath.",
+      "Check: the 'think' sentence has a 'because' linked to what I saw."
+     ],
+     "answer_en": "See: coats, bare trees. Think: winter, because of coats and bare trees. Wonder: how cold is it?",
+     "summary_ar": "شفت جواكت وشجر من غير ورق، فبفكر إنه شتا عشان كده، وبتساءل: هي الدنيا ساقعة قد إيه؟"
+    },
+    "concrete_representation": "A 3-column board with eye, head and question-mark icons; the child drags sentence cards into the right column and records one of their own in each.",
+    "transfer_contexts": [
+     "Looking at a photo of the pyramids at sunrise.",
+     "Looking at a football match picture where one team is celebrating."
+    ],
+    "mastery_evidence": [
+     "Puts sentences in the correct column.",
+     "Gives a 'think' with a 'because' linked to something seen.",
+     "Asks one genuine wonder question."
+    ],
+    "accuracy_notes": [
+     "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Ritchhart, Church & Morrison 2011 (Making Thinking Visible)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L01.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L01.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep differences fair and visible at the band's screen size."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L01.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep differences fair and visible at the band's screen size."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L01.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep differences fair and visible at the band's screen size."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L01.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Keep differences fair and visible at the band's screen size."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L01.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At band A accept simple sentences; focus on observable facts."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L01.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At band A accept simple sentences; focus on observable facts."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L01.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "At band A accept simple sentences; focus on observable facts."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L01.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "At band A accept simple sentences; focus on observable facts."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L01.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L01.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L01.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L01.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L01.s1",
+    "ct.L01.s2",
+    "ct.L01.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Keep differences fair and visible at the band's screen size.",
+    "At band A accept simple sentences; focus on observable facts.",
+    "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L01.s1",
+    "ct.L01.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Keep differences fair and visible at the band's screen size.",
+    "At band A accept simple sentences; focus on observable facts."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L01.s3",
+    "ct.L01.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order.",
+    "Keep differences fair and visible at the band's screen size."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L01.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L01.s1",
+    "ct.L01.s2",
+    "ct.L01.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Keep differences fair and visible at the band's screen size.",
+    "At band A accept simple sentences; focus on observable facts.",
+    "See-Think-Wonder is a Harvard Project Zero thinking routine; use its three steps in this order."
+   ]
+  }
+ ]
+}

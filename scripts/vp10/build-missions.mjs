@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+// VP-10: assemble the 16 missions of one level from its bank (scripts/vp10/bank.mjs) and write them as one file the server loads:
+//   node scripts/vp10/build-missions.mjs <domain> <level>            -> server/content/missions-v2/<domain>.L<NN>.json   (review.status auto_validated)
+//   node scripts/vp10/build-missions.mjs <domain> <level> --publish  -> the same, review.status published (after the reviewers passed the batch)
+// The bank is read from content-drafts/vp10/<domain>.L<NN>.bank.json. A mission uses only the activity types the runtime plays for the band,
+// and no answer is ever in a payload: keys are stored apart (mission.keys) and the server never sends them.
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {bankProblems, loadCards, BAND_OF_LEVEL} from './bank.mjs';
+
+const root = new URL('../../', import.meta.url);
+const TRUE = {ar: 'صح', en: 'True'}, FALSE = {ar: 'خطأ', en: 'False'};
+const bi = (ar, en) => ({ar, en});
+const pad = n => String(n).padStart(2, '0');
+
+// ---- small helpers
+function rngOf(text) { let s = 0; for (const ch of text) s = (s * 31 + ch.charCodeAt(0)) >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 2 ** 32; }; }
+function shuffled(items, seed, avoid = null) {
+  const rng = rngOf(seed);
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const out = [...items];
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    if (!avoid || out.some((x, i) => (x.id ?? x) !== avoid[i])) return out;
+  }
+  return [...items].reverse();
+}
+const pick = (list, i) => list[i % list.length];
+
+export const missionId = specId => {
+  const [, domain, level, ...rest] = specId.split('.');
+  return `${domain}.${level}.${rest.join('-')}`;
+};
+
+// ---- the steps (each returns {step, say?, activity, key})
+function Q(band) {
+  const ar = band === 'A' || band === 'B';   // prompt register: ar-EG for A and B, MSA for C and D
+  return {
+    sort: bi(ar ? 'رتّب الجمل: صح ولا خطأ؟' : 'صنّف الجمل: صحيحة أم خاطئة؟', 'Sort the sentences: true or false?'),
+    odd: bi(ar ? 'أي جملة مش صح؟' : 'أي جملة غير صحيحة؟', 'Which sentence is not true?'),
+    one: bi(ar ? 'أي جملة صح؟' : 'أي جملة صحيحة؟', 'Which sentence is true?'),
+  };
+}
+const hintsOf = (list, take = 3) => list.slice(0, take);
+
+function chooseOne(stem, options, answerId, seed, hints) {
+  return {type: 'choose_one', payload: {type: 'choose_one', stem, options: shuffled(options.map(o => ({id: o.id, text: o.text})), seed), multi: false}, hints, key: {correct_ids: [answerId]}};
+}
+function trueFalseWhy(statement, truth, seed, hints, otherWrong) {
+  const correct = {id: 'w1', text: statement.why}, wrong = {id: 'w2', text: statement.wrong_why}, extra = {id: 'w3', text: otherWrong};
+  return {type: 'true_false_why', payload: {type: 'true_false_why', stem: statement.text, options: [{id: 'true', text: TRUE}, {id: 'false', text: FALSE}], multi: false, why_options: shuffled([correct, wrong, extra], seed)}, hints, key: {answer: truth, correct_why_id: 'w1'}};
+}
+function sortStatements(stem, items, seed, hints) {
+  const bins = {true: [], false: []};
+  for (const x of items) bins[x.id.startsWith('t') ? 'true' : 'false'].push(x.id);
+  return {type: 'sort', payload: {type: 'sort', stem, items: shuffled(items.map(x => ({id: x.id, text: x.text})), seed), mode: 'bins', targets: [{id: 'true', text: TRUE}, {id: 'false', text: FALSE}]}, hints, key: {solution: {bins}}};
+}
+function oddOneOut(stem, options, answerId, seed, hints) {
+  return {type: 'odd_one_out', payload: {type: 'odd_one_out', stem, options: shuffled(options.map(o => ({id: o.id, text: o.text})), seed), multi: false}, hints, key: {correct_ids: [answerId]}};
+}
+function order(stem, items, seed, hints) {
+  const ids = items.map(x => x.id);
+  return {type: 'order', payload: {type: 'order', stem, items: shuffled(items.map(x => ({id: x.id, text: x.text})), seed, ids), mode: 'order'}, hints, key: {solution: {order: ids}}};
+}
+function reflect(stem, band) {
+  return {type: 'reflect', payload: {type: 'reflect', stem, mode: band === 'A' || band === 'B' ? 'reflect_faces' : 'reflect_text'}, hints: [], key: {rubric: ['any answer']}, weight: 'none'};
+}
+
+// ---- the missions of one level
+export function buildLevel({domain, level, bank, briefs}) {
+  const band = BAND_OF_LEVEL(level);
+  const q = Q(band);
+  const L = `L${pad(level)}`;
+  const out = [];
+  const mission = (brief, kind, skillIds, title, objective, mode, built) => {
+    const steps = [], keys = {};
+    built.forEach((b, i) => {
+      const n = i + 1, ref = 'k' + n;
+      keys[ref] = b.key;
+      steps.push({n, step: b.step, ...(b.say ? {say: b.say} : {}), activity: {type: b.type, payload: b.payload, answer_key_ref: ref, ...(b.hints && b.hints.length ? {hints: b.hints} : {}), evidence_weight: b.weight || 'medium'}});
+    });
+    const id = missionId(brief.spec_id);
+    out.push({
+      id, schema_version: 2, version: 1, spec_id: brief.spec_id, domain, level, band, kind, skill_ids: skillIds, title, objective,
+      ...(brief.companion?.host ? {companion: brief.companion.host} : {}), teaching_mode: mode, estimated_minutes: Math.max(2, Math.min(40, steps.length * 1.5)),
+      steps, keys, provenance: {source: 'ai_drafted', license: 'owner', drafted_by_model: 'kiro-draft'}, review: {status: 'auto_validated', gates_passed: ['bank_checks', 'registry_payload', 'no_key_in_payload']},
+    });
+  };
+  const skillOf = brief => brief.skills[0];
+
+  for (const brief of briefs) {
+    if (brief.kind !== 'core_mission') continue;
+    const sid = skillOf(brief), s = bank.skills[sid], slot = brief.slot;
+    const T = i => s.statements.filter(x => x.id.startsWith('t'))[i % 6], F = i => s.statements.filter(x => x.id.startsWith('f'))[i % 6];
+    const seed = missionId(brief.spec_id);
+    const sc = i => s.scenarios[i % 6];
+    const scenario = (i, step) => ({step, ...chooseOne(sc(i).stem, sc(i).options, sc(i).answer, seed + 'sc' + i, hintsOf(s.hints)), key: {correct_ids: [sc(i).answer]}});
+    const tfw = (st, truth, step, i) => ({step, ...trueFalseWhy(st, truth, seed + 'tf' + i, hintsOf(s.hints, 2), pick(s.statements, i * 5 + 3).wrong_why)});
+    const title = skillTitle(brief), objective = bi(brief.objective.ar, brief.objective.en);
+    let built = [];
+    if (slot === 'learn') {
+      built = [
+        {step: 'hook', say: s.intro, ...scenario(0, 'hook')},
+        {step: 'explore', say: s.worked, ...tfw(F(0), false, 'explore', 0)},
+        {step: 'try', ...sortStatements(q.sort, [T(0), T(1), T(2), F(1), F(2), F(3)], seed + 'so', hintsOf(s.hints, 2))},
+        {step: 'try', ...scenario(1, 'try')},
+        {step: 'reflect', ...reflect(s.reflect[0], band)},
+      ];
+    } else if (slot === 'practice') {
+      built = [
+        {step: 'try', ...tfw(T(3), true, 'try', 1)}, {step: 'try', ...tfw(F(4), false, 'try', 2)},
+        {step: 'try', ...scenario(2, 'try')},
+        {step: 'try', ...order(s.sequences[0].stem, s.sequences[0].items, seed + 'or0', hintsOf(s.hints, 2))},
+        {step: 'try', ...tfw(T(4), true, 'try', 3)},
+        {step: 'reflect', ...reflect(s.reflect[1], band)},
+      ];
+    } else if (slot === 'apply') {
+      built = [
+        {step: 'apply', ...scenario(3, 'apply')},
+        {step: 'apply', ...oddOneOut(q.odd, [T(2), T(4), T(5), F(5)], F(5).id, seed + 'od', hintsOf(s.hints, 2)), key: {correct_ids: [F(5).id]}},
+        {step: 'apply', ...sortStatements(q.sort, [T(5), T(3), T(0), F(0), F(4), F(5)], seed + 'so2', hintsOf(s.hints, 2))},
+        {step: 'apply', ...order(s.sequences[1].stem, s.sequences[1].items, seed + 'or1', hintsOf(s.hints, 2))},
+        {step: 'reflect', ...reflect(s.reflect[0], band)},
+      ];
+    } else {
+      built = [
+        {step: 'try', ...scenario(4, 'try')},
+        {step: 'try', ...oddOneOut(q.one, [T(1), F(1), F(3), F(5)], T(1).id, seed + 'od2', hintsOf(s.hints, 2)), key: {correct_ids: [T(1).id]}},
+        {step: 'apply', ...scenario(5, 'apply')},
+        {step: 'explain_why', ...tfw(F(2), false, 'explain_why', 4)},
+        {step: 'apply', ...order(s.sequences[0].stem, s.sequences[0].items, seed + 'or2', hintsOf(s.hints, 2))},
+        {step: 'reflect', ...reflect(s.reflect[1], band)},
+      ];
+    }
+    mission(brief, slot, [sid], title, objective, slot === 'learn' ? 'worked_example' : slot === 'practice' ? 'practice' : 'interleaved', built);
+  }
+
+  const recap = (i, seed) => { const sid = Object.keys(bank.skills)[i % 3], s = bank.skills[sid]; const st = s.statements.filter(x => x.id.startsWith(i % 2 ? 't' : 'f'))[i % 6]; return trueFalseWhy(st, !!(i % 2), seed + 'rc' + i, s.hints.slice(0, 2), s.statements[(i * 5 + 3) % 12].wrong_why); };
+  for (const brief of briefs) {
+    if (brief.kind === 'core_mission') continue;
+    const seed = missionId(brief.spec_id);
+    const allSkills = Object.keys(bank.skills);
+    const title = skillTitle(brief), objective = bi(brief.objective.ar, brief.objective.en);
+    if (brief.kind === 'level_project') {
+      const p = bank.project;
+      mission(brief, 'project', allSkills, bi(p.title.ar, p.title.en), objective, 'project', [
+        {step: 'hook', say: p.stem, ...recap(0, seed)},
+        {step: 'make_submit', ...order(p.stem, p.steps, seed + 'pj', p.hints.slice(0, 2))},
+        {step: 'apply', ...recap(1, seed)},
+        {step: 'apply', ...recap(2, seed)},
+        {step: 'reflect', ...reflect(bank.skills[allSkills[0]].reflect[0], band)},
+      ]);
+    } else if (brief.kind === 'situation') {
+      const idx = /situation(\d)/.exec(brief.spec_id)?.[1] === '2' ? 1 : 0;
+      const x = bank.situations[idx];
+      mission(brief, 'situation', brief.skills, bi(x.title.ar, x.title.en), objective, 'guided_explore', [
+        {step: 'hook', say: x.stem, ...chooseOne(x.stem, x.options, x.answer, seed + 'st', bank.skills[allSkills[0]].hints.slice(0, 2)), key: {correct_ids: [x.answer]}},
+        {step: 'explain_why', ...recap(idx + 3, seed)},
+        {step: 'apply', ...recap(idx + 4, seed)},
+        {step: 'reflect', ...reflect(bank.skills[allSkills[idx]].reflect[1], band)},
+      ]);
+    } else {
+      const m = bank.simulation;
+      const items = m.items.map(i => ({id: i.id, text: i.text}));
+      const bins = {}; for (const t of m.targets) bins[t.id] = m.bins[t.id];
+      mission(brief, 'situation', brief.skills, bi(m.title.ar, m.title.en), objective, 'guided_explore', [
+        {step: 'explore', say: m.stem, type: 'sort', payload: {type: 'sort', stem: m.stem, items: shuffled(items, seed + 'sim'), mode: 'bins', targets: m.targets.map(t => ({id: t.id, text: t.text}))}, hints: m.hints.slice(0, 2), key: {solution: {bins}}},
+        {step: 'apply', ...recap(5, seed)},
+        {step: 'apply', ...recap(6, seed)},
+        {step: 'reflect', ...reflect(bank.skills[allSkills[2]].reflect[0], band)},
+      ]);
+    }
+  }
+  return out;
+
+  function skillTitle(brief) {
+    const first = bank.skills[brief.skills[0]];
+    const t = brief.titles || null;
+    return t || bi(brief.__titleAr, brief.__titleEn) || first.intro;
+  }
+}
+
+// ---- the command
+function readJsonl(rel) { return readFileSync(new URL(rel, root), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); }
+export function briefsOf(domain, level) {
+  const catalog = JSON.parse(readFileSync(new URL('server/content/curriculum/catalog.json', root), 'utf8')).items.filter(e => e.domain === domain && e.level === level);
+  const byId = new Map(catalog.map(e => [e.id, e]));
+  return readJsonl('kit/03_CURRICULUM/briefs/briefs.jsonl').filter(b => b.domain === domain && b.level === level).map(b => ({...b, __titleAr: byId.get(b.spec_id).titleAr, __titleEn: byId.get(b.spec_id).titleEn}));
+}
+export function bankPath(domain, level) { return new URL(`content-drafts/vp10/${domain}.L${pad(level)}.bank.json`, root); }
+export function outPath(domain, level) { return new URL(`server/content/missions-v2/${domain}.L${pad(level)}.json`, root); }
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const [domain, levelText] = process.argv.slice(2), level = Number(levelText), publish = process.argv.includes('--publish');
+  if (!domain || !Number.isInteger(level)) { console.error('usage: node scripts/vp10/build-missions.mjs <domain> <level> [--publish]'); process.exit(2); }
+  const bank = JSON.parse(readFileSync(bankPath(domain, level), 'utf8'));
+  const problems = bankProblems(bank, {domain, level, cards: loadCards(domain)});
+  if (problems.length) { console.error(problems.length + ' problems in the bank:\n' + problems.join('\n')); process.exit(1); }
+  const missions = buildLevel({domain, level, bank, briefs: briefsOf(domain, level)});
+  if (publish) for (const m of missions) m.review = {...m.review, status: 'published'};
+  mkdirSync(new URL('server/content/missions-v2/', root), {recursive: true});
+  writeFileSync(outPath(domain, level), JSON.stringify(missions) + '\n');
+  console.log(`wrote ${missions.length} missions for ${domain} level ${level} (${publish ? 'published' : 'auto_validated'})`);
+}

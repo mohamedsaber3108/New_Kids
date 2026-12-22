@@ -7,9 +7,11 @@ import {migrations, rollbackMigration, runMigrations} from '../server/migrate.mj
 import {importCatalog, catalogFile, catalogSummary, catalogLevel} from '../server/content/curriculum/catalog.mjs';
 import {buildCatalog} from '../scripts/build-catalog-briefs.mjs';
 import {PILLAR_DOMAINS} from '../server/content/pillars.mjs';
+import {setMissionCatalog} from '../server/engines/activities/runtime.mjs';
 
 const PW = 'Admin-Password-Long-123';
 async function start() {
+  setMissionCatalog([]);   // these tests are about the catalog itself: no built mission is loaded, so every row starts as planned (tests/vp10-missions.test.mjs covers the real ones)
   const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: PW, moderatorEmail: 'mod@example.test', moderatorPassword: 'Moderator-Password-123'});
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + app.server.address().port;
