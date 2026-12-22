@@ -1,0 +1,733 @@
+{
+ "domain": "ct",
+ "level": 4,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L04.s1",
+   "name": {
+    "ar": "يكمل الأنماط",
+    "en": "Continue patterns"
+   },
+   "card": {
+    "skill_id": "ct.L04.s1",
+    "key_idea_en": "A pattern is something that repeats by a rule; find the rule, then use it to say what comes next.",
+    "key_idea_ar": "النمط حاجة بتتكرر بقاعدة؛ دور على القاعدة، وبعدين استخدمها تقول إيه اللي جاي.",
+    "why_it_matters_en": "Patterns help you predict, which is useful in maths, music, sport and daily life.",
+    "why_it_matters_ar": "الأنماط بتساعدك تتوقع، في الحساب والمزيكا والرياضة والحياة.",
+    "vocabulary": [
+     {
+      "en": "pattern",
+      "ar": "نمط"
+     },
+     {
+      "en": "repeat",
+      "ar": "يتكرر"
+     },
+     {
+      "en": "rule",
+      "ar": "قاعدة"
+     },
+     {
+      "en": "next",
+      "ar": "اللي بعده"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What comes next: 1, 2, 3, ...?",
+     "question_ar": "إيه اللي بعده: 1، 2، 3، ...؟",
+     "expected": "4."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L04.s1.1",
+      "belief_en": "A pattern only repeats colours.",
+      "belief_ar": "النمط بيكرر ألوان بس.",
+      "fix_en": "Show patterns of numbers, sounds and shapes."
+     },
+     {
+      "id": "mc.ct.L04.s1.2",
+      "belief_en": "Looking at the last item is enough to find the rule.",
+      "belief_ar": "كفاية أبص على آخر حاجة عشان ألاقي القاعدة.",
+      "fix_en": "Show 'red, red, blue, red, red, ...': the last item is red, but the rule needs the whole repeating unit (red, red, blue)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Lanterns on a string: red, yellow, yellow, red, yellow, yellow, red, ... What comes next?",
+     "steps_en": [
+      "Find the repeating part: red, yellow, yellow.",
+      "Check it repeats: red, yellow, yellow | red, yellow, yellow | red ...",
+      "After red comes yellow.",
+      "Next: yellow, then yellow, then red."
+     ],
+     "answer_en": "Next is yellow (the unit red-yellow-yellow repeats).",
+     "summary_ar": "الجزء اللي بيتكرر: أحمر، أصفر، أصفر. فاللي بعد الأحمر أصفر."
+    },
+    "concrete_representation": "A lantern string with an empty slot at the end; the child circles the repeating unit with a lasso tool and drags the next lantern in.",
+    "transfer_contexts": [
+     "Clapping rhythms in music class.",
+     "Even-numbered houses on one side of the street: 2, 4, 6, 8."
+    ],
+    "mastery_evidence": [
+     "Circles the repeating unit.",
+     "Continues 3 different patterns (colour, number, shape).",
+     "Says the rule in words."
+    ],
+    "accuracy_notes": [
+     "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units)."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Polya 1945 (How to Solve It)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L04.s2",
+   "name": {
+    "ar": "يتوقع النتائج",
+    "en": "Predict outcomes"
+   },
+   "card": {
+    "skill_id": "ct.L04.s2",
+    "key_idea_en": "A prediction is a smart guess about what will happen, based on a pattern or on what you know.",
+    "key_idea_ar": "التوقع تخمين ذكي عن اللي هيحصل، مبني على نمط أو حاجة إنت عارفها.",
+    "why_it_matters_en": "Predicting helps you prepare and make plans.",
+    "why_it_matters_ar": "التوقع بيساعدك تستعد وتخطط.",
+    "vocabulary": [
+     {
+      "en": "predict",
+      "ar": "يتوقع"
+     },
+     {
+      "en": "guess",
+      "ar": "تخمين"
+     },
+     {
+      "en": "will happen",
+      "ar": "هيحصل"
+     },
+     {
+      "en": "clue",
+      "ar": "دليل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What comes next: 2, 4, 6, ...?",
+     "question_ar": "إيه اللي بعده: 2، 4، 6، ...؟",
+     "expected": "8."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L04.s2.1",
+      "belief_en": "A prediction is just a random guess.",
+      "belief_ar": "التوقع تخمين عشوائي.",
+      "fix_en": "Ask for the clue behind each prediction: 'I think it will rain because the clouds are dark.'"
+     },
+     {
+      "id": "mc.ct.L04.s2.2",
+      "belief_en": "A good prediction is always right.",
+      "belief_ar": "التوقع الكويس دايما بيطلع صح.",
+      "fix_en": "Show a well-reasoned prediction that does not happen; it was still a good prediction because it used clues."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Every day this week, the school canteen ran out of cheese sandwiches before the second break. Predict what will happen tomorrow.",
+     "steps_en": [
+      "Find the pattern: every day, cheese ran out before the second break.",
+      "Use it: tomorrow is probably the same.",
+      "Predict: cheese sandwiches will probably run out before the second break.",
+      "Plan: buy one at the first break."
+     ],
+     "answer_en": "'Cheese sandwiches will probably run out before the second break, so I will buy one early.'",
+     "summary_ar": "الجبنة خلصت كل يوم بدري، فهتوقع إنها هتخلص بكرة كمان، وهشتري بدري."
+    },
+    "concrete_representation": "A 'what happens next?' storyboard: 3 frames shown, the child picks the 4th frame and a clue card that supports the choice.",
+    "transfer_contexts": [
+     "Predicting when the metro will be crowded.",
+     "Predicting where a ball will land after a hard kick."
+    ],
+    "mastery_evidence": [
+     "Makes a prediction linked to a clue.",
+     "Uses words like 'probably'.",
+     "Makes a plan based on the prediction."
+    ],
+    "accuracy_notes": [
+     "Teach 'probably'; predictions are not certainties."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Polya 1945 (How to Solve It)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L04.s3",
+   "name": {
+    "ar": "يتحقق من التوقع",
+    "en": "Check predictions"
+   },
+   "card": {
+    "skill_id": "ct.L04.s3",
+    "key_idea_en": "After predicting, check what really happened; if it was different, change your idea.",
+    "key_idea_ar": "بعد ما تتوقع، شوف اللي حصل فعلا؛ ولو كان مختلف، غير فكرتك.",
+    "why_it_matters_en": "Checking makes your next predictions better.",
+    "why_it_matters_ar": "التأكد بيخلي توقعاتك الجاية أحسن.",
+    "vocabulary": [
+     {
+      "en": "check",
+      "ar": "يتأكد"
+     },
+     {
+      "en": "result",
+      "ar": "نتيجة"
+     },
+     {
+      "en": "change",
+      "ar": "يغير"
+     },
+     {
+      "en": "right",
+      "ar": "صح"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Make a prediction about tomorrow's weather and give a clue.",
+     "question_ar": "اتوقع الجو بكرة وقول الدليل.",
+     "expected": "A prediction with a clue, e.g. sunny because today and yesterday were sunny."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L04.s3.1",
+      "belief_en": "If my prediction was not right, I failed.",
+      "belief_ar": "لو توقعي مطلعش صح يبقى أنا فشلت.",
+      "fix_en": "Celebrate updating: 'Now we know more.' Show how a scientist changes an idea after a test."
+     },
+     {
+      "id": "mc.ct.L04.s3.2",
+      "belief_en": "I only need to check when I think I was not right.",
+      "belief_ar": "أتأكد بس لما أحس إني مش صح.",
+      "fix_en": "Make checking a habit for every prediction, including the ones you feel sure about."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Karim predicted: 'If I drop the ball and the paper at the same time, the ball lands first.' He tests it.",
+     "steps_en": [
+      "Prediction written down: the ball lands first.",
+      "Test: drop a ball and a flat sheet of paper together.",
+      "Result: the ball lands first. Prediction matches.",
+      "Extra test: crumple the paper into a ball and drop again; both land at almost the same time. New idea: shape matters, because air slows the flat paper."
+     ],
+     "answer_en": "First test matched; the second test changed the idea: air slows flat paper more than a crumpled one.",
+     "summary_ar": "كريم جرب ولقى الكورة نزلت الأول، ولما كرمش الورقة نزلوا تقريبا مع بعض، فغير فكرته: الهوا بيبطأ الورقة المفرودة."
+    },
+    "concrete_representation": "A predict-test-check card with three boxes (I think, what happened, my new idea) and a simple drop experiment animation.",
+    "transfer_contexts": [
+     "Predicting how many friends will come to a birthday, then counting.",
+     "Predicting a match result, then checking the score."
+    ],
+    "mastery_evidence": [
+     "Writes a prediction before testing.",
+     "Compares the result with the prediction.",
+     "Updates the idea when results differ."
+    ],
+    "accuracy_notes": [
+     "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Polya 1945 (How to Solve It)",
+     "Ennis 1987"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L04.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L04.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L04.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L04.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L04.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L04.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Teach 'probably'; predictions are not certainties."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L04.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Teach 'probably'; predictions are not certainties."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L04.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Teach 'probably'; predictions are not certainties."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L04.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Teach 'probably'; predictions are not certainties."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L04.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L04.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L04.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L04.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L04.s1",
+    "ct.L04.s2",
+    "ct.L04.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units).",
+    "Teach 'probably'; predictions are not certainties.",
+    "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L04.s1",
+    "ct.L04.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units).",
+    "Teach 'probably'; predictions are not certainties."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L04.s3",
+    "ct.L04.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster.",
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L04.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L04.s1",
+    "ct.L04.s2",
+    "ct.L04.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Number patterns at band A should use small numbers and simple rules (+1, +2, repeat units).",
+    "Teach 'probably'; predictions are not certainties.",
+    "Physics: in air, a flat sheet falls slower due to air resistance; a crumpled sheet falls close to a ball's speed. Do not claim heavier objects always fall faster."
+   ]
+  }
+ ]
+}

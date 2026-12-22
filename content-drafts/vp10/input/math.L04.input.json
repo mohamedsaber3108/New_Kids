@@ -1,0 +1,770 @@
+{
+ "domain": "math",
+ "level": 4,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L04.s1",
+   "name": {
+    "ar": "الطول بالسنتيمتر",
+    "en": "Length in cm"
+   },
+   "card": {
+    "skill_id": "math.L04.s1",
+    "key_idea_en": "To measure length with a ruler, line up one end with 0 and read the number at the other end. 100 centimetres make 1 metre.",
+    "key_idea_ar": "عشان نقيس الطول بالمسطرة، نحط أول الحاجة على الصفر ونقرا الرقم عند آخرها. 100 سنتيمتر = 1 متر.",
+    "why_it_matters_en": "Measuring lets us compare, build and buy the right size.",
+    "why_it_matters_ar": "القياس بيخلينا نقارن ونبني ونشتري المقاس الصح.",
+    "vocabulary": [
+     {
+      "en": "length",
+      "ar": "طول"
+     },
+     {
+      "en": "centimetre",
+      "ar": "سنتيمتر"
+     },
+     {
+      "en": "ruler",
+      "ar": "مسطرة"
+     },
+     {
+      "en": "metre",
+      "ar": "متر"
+     },
+     {
+      "en": "start at 0",
+      "ar": "نبدأ من الصفر"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is longer: a pencil or a classroom door?",
+     "question_ar": "أنهي أطول: القلم ولا باب الفصل؟",
+     "expected": "the door"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L04.s1.1",
+      "belief_en": "Start measuring at the number 1 or at the end of the ruler.",
+      "belief_ar": "أبدأ القياس من رقم 1 أو من طرف المسطرة.",
+      "fix_en": "Show that the 0 mark may not be the ruler's edge; lining up with 1 adds an extra centimetre."
+     },
+     {
+      "id": "mc.math.L04.s1.2",
+      "belief_en": "If the object starts at 2 and ends at 9, it is 9 cm long.",
+      "belief_ar": "لو بدأ عند 2 وخلص عند 9 يبقى طوله 9.",
+      "fix_en": "Count the centimetre spaces between 2 and 9: 9 - 2 = 7 cm."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A crayon lies on a broken ruler from the 2 mark to the 9 mark. How long is it?",
+     "steps_en": [
+      "The crayon does not start at 0.",
+      "Count spaces: 2 to 9 is 7 centimetre spaces.",
+      "Or subtract: 9 - 2 = 7."
+     ],
+     "answer_en": "7 cm.",
+     "summary_ar": "القلم من عند 2 لحد 9، يبقى طوله 9 - 2 = 7 سنتيمتر."
+    },
+    "concrete_representation": "Measuring with identical cubes (1 cm each), then a paper strip ruler, then a real ruler and the unit cm.",
+    "transfer_contexts": [
+     "Measuring a school notebook to see if it fits a bag pocket.",
+     "Measuring a plant's growth on the balcony each week."
+    ],
+    "mastery_evidence": [
+     "Measures objects to the nearest cm starting at 0.",
+     "Finds length when the object does not start at 0.",
+     "Chooses cm or m sensibly for an object."
+    ],
+    "accuracy_notes": [
+     "1 m = 100 cm.",
+     "Length is the number of unit spaces, not the number of marks."
+    ],
+    "source_refs": [
+     "CCSS 2.MD.A.1",
+     "CCSS 2.MD.A.3",
+     "England NC Year 2 Measurement",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L04.s2",
+   "name": {
+    "ar": "الوقت لنصف الساعة",
+    "en": "Time to the half hour"
+   },
+   "card": {
+    "skill_id": "math.L04.s2",
+    "key_idea_en": "On an analog clock the short hand shows the hour and the long hand the minutes. At half past, the long hand points to 6 and the short hand is halfway between two numbers.",
+    "key_idea_ar": "في الساعة أم عقارب، العقرب القصير للساعات والطويل للدقايق. في 'ونص' العقرب الطويل عند 6 والقصير في النص بين رقمين.",
+    "why_it_matters_en": "Telling time helps us be on time for school, prayer, trains and plans.",
+    "why_it_matters_ar": "معرفة الوقت بتخلينا نلحق المدرسة والمواعيد والقطر.",
+    "vocabulary": [
+     {
+      "en": "hour hand",
+      "ar": "عقرب الساعات"
+     },
+     {
+      "en": "minute hand",
+      "ar": "عقرب الدقايق"
+     },
+     {
+      "en": "o'clock",
+      "ar": "بالظبط"
+     },
+     {
+      "en": "half past",
+      "ar": "ونص"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Where is the long hand at 3 o'clock?",
+     "question_ar": "العقرب الطويل فين الساعة 3 بالظبط؟",
+     "expected": "on 12"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L04.s2.1",
+      "belief_en": "At half past 3 the short hand points exactly at 3.",
+      "belief_ar": "الساعة 3 ونص العقرب القصير على 3 بالظبط.",
+      "fix_en": "Turn a geared clock slowly from 3:00 to 4:00; the hour hand moves gradually and is halfway between 3 and 4 at 3:30."
+     },
+     {
+      "id": "mc.math.L04.s2.2",
+      "belief_en": "When the long hand points to 6 it is 6 o'clock.",
+      "belief_ar": "لما الطويل على 6 تبقى الساعة 6.",
+      "fix_en": "The long hand shows minutes; on 6 it means 30 minutes (half past)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The long hand is on 6 and the short hand is between 7 and 8. What time is it?",
+     "steps_en": [
+      "Long hand on 6 = 30 minutes.",
+      "Short hand has passed 7 but not reached 8, so the hour is 7.",
+      "Write 7:30."
+     ],
+     "answer_en": "7:30, half past seven.",
+     "summary_ar": "الطويل على 6 يعني 30 دقيقة، والقصير بين 7 و8، يبقى الساعة 7 ونص."
+    },
+    "concrete_representation": "A paper-plate clock with moving hands, then clock pictures, then digital times like 7:30.",
+    "transfer_contexts": [
+     "Reading when the school bus comes at 7:30.",
+     "Knowing that a cartoon starts at half past 5."
+    ],
+    "mastery_evidence": [
+     "Reads and sets o'clock and half-past times on an analog clock.",
+     "Matches analog and digital (e.g. 7:30) forms.",
+     "Places the hour hand halfway at half past."
+    ],
+    "accuracy_notes": [
+     "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+     "1 hour = 60 minutes."
+    ],
+    "source_refs": [
+     "CCSS 1.MD.B.3",
+     "England NC Year 1 Measurement (time)",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L04.s3",
+   "name": {
+    "ar": "النقود",
+    "en": "Money"
+   },
+   "card": {
+    "skill_id": "math.L04.s3",
+    "key_idea_en": "Egyptian money is counted in pounds (جنيه) and piasters (قرش): 1 pound = 100 piasters. We add coins and notes to pay, and subtract to find change.",
+    "key_idea_ar": "الفلوس المصري بنعدها بالجنيه والقرش: الجنيه = 100 قرش. نجمع العملات والورق عشان ندفع، ونطرح عشان نعرف الباقي.",
+    "why_it_matters_en": "Children buy things and get change; counting money correctly keeps them safe and fair.",
+    "why_it_matters_ar": "الأطفال بيشتروا وبياخدوا باقي، والعد الصح بيحميهم.",
+    "vocabulary": [
+     {
+      "en": "pound",
+      "ar": "جنيه"
+     },
+     {
+      "en": "piaster",
+      "ar": "قرش"
+     },
+     {
+      "en": "coin",
+      "ar": "عملة معدن"
+     },
+     {
+      "en": "note",
+      "ar": "ورقة نقدية"
+     },
+     {
+      "en": "change",
+      "ar": "الباقي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 20 - 17?",
+     "question_ar": "20 - 17 = كام؟",
+     "expected": "3"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L04.s3.1",
+      "belief_en": "More coins always means more money.",
+      "belief_ar": "عملات أكتر يعني فلوس أكتر.",
+      "fix_en": "Compare four 25-piaster coins (1 pound) with one 5-pound note; count value, not pieces."
+     },
+     {
+      "id": "mc.math.L04.s3.2",
+      "belief_en": "A 50-piaster coin is worth 50 pounds.",
+      "belief_ar": "الـ 50 قرش قيمتها 50 جنيه.",
+      "fix_en": "Show 2 coins of 50 piasters make 1 pound."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Habiba buys a notebook for 17 pounds and pays with a 20-pound note. What is her change?",
+     "steps_en": [
+      "Count up from 17: 18, 19, 20.",
+      "That is 3 steps of 1 pound.",
+      "Check: 17 + 3 = 20."
+     ],
+     "answer_en": "3 pounds change.",
+     "summary_ar": "حبيبة اشترت كشكول بـ 17 جنيه ودفعت 20، الباقي 3 جنيه."
+    },
+    "concrete_representation": "Play coins and notes in a pretend kiosk, then pictures of money, then number sentences like 20 - 17 = 3.",
+    "transfer_contexts": [
+     "Paying at the school kiosk (koshk) for a 10-pound juice.",
+     "Making 35 pounds from a 20, a 10 and a 5 note."
+    ],
+    "mastery_evidence": [
+     "Recognises Egyptian coins and notes and their values.",
+     "Makes an amount in two different ways.",
+     "Finds change from 10, 20 or 50 pounds by counting up."
+    ],
+    "accuracy_notes": [
+     "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+     "Use realistic 2026 prices; in missions the money is simulated (sim coins)."
+    ],
+    "source_refs": [
+     "CCSS 2.MD.C.8",
+     "England NC Year 2 Measurement (money)",
+     "OECD PISA 2022 Financial Literacy: Money and transactions",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L04.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L04.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L04.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L04.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L04.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L04.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+    "1 hour = 60 minutes."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L04.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+    "1 hour = 60 minutes."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L04.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+    "1 hour = 60 minutes."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L04.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+    "1 hour = 60 minutes."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L04.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+    "Use realistic 2026 prices; in missions the money is simulated (sim coins)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L04.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+    "Use realistic 2026 prices; in missions the money is simulated (sim coins)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L04.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+    "Use realistic 2026 prices; in missions the money is simulated (sim coins)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L04.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+    "Use realistic 2026 prices; in missions the money is simulated (sim coins)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L04.s1",
+    "math.L04.s2",
+    "math.L04.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks.",
+    "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+    "1 hour = 60 minutes.",
+    "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+    "Use realistic 2026 prices; in missions the money is simulated (sim coins)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L04.s1",
+    "math.L04.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks.",
+    "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+    "1 hour = 60 minutes."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L04.s3",
+    "math.L04.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+    "Use realistic 2026 prices; in missions the money is simulated (sim coins).",
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L04.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L04.s1",
+    "math.L04.s2",
+    "math.L04.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "1 m = 100 cm.",
+    "Length is the number of unit spaces, not the number of marks.",
+    "Half past = 30 minutes past the hour; the hour hand is halfway to the next number.",
+    "1 hour = 60 minutes.",
+    "1 pound = 100 piasters. Coins in common use: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds.",
+    "Use realistic 2026 prices; in missions the money is simulated (sim coins)."
+   ]
+  }
+ ]
+}
