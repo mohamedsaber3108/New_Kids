@@ -43,6 +43,7 @@ export function CatalogLevelList({domain, level, tr, lang}) {
         {m.playable && m.contentId
           ? <a className="catalog-play" href={'/app/missions/v2/' + encodeURIComponent(m.contentId)}><Play size={16} aria-hidden="true"/>{tr('العب الآن', 'Play now')}</a>
           : <span className="catalog-status is-soon"><Hourglass size={16} aria-hidden="true"/>{tr('قادمة قريبًا', 'Coming soon')}</span>}
+        {m.playable && m.contentId && /^[a-z]+\.L01\.s[123]-learn-1$/.test(m.contentId) && <a className="catalog-try" href={'/try/' + m.contentId.split('.')[0] + '/' + encodeURIComponent(m.contentId)}>{tr('جرّبها بدون حساب', 'Try it without an account')}</a>}
         {m.playable && <span className="catalog-status is-ready"><CheckCircle2 size={16} aria-hidden="true"/>{tr('جاهزة للعب', 'Ready to play')}</span>}
       </li>)}
     </ul>}

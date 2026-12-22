@@ -165,19 +165,26 @@ export function Activity({activity, lang, tr, onResponse, band}) {
   return <p>{tr('هذا النشاط غير مدعوم بعد.', 'This activity is not supported yet.')}</p>;
 }
 
-export function MissionPlayerV2({tr, lang, missionId, nav}) {
+// `trial` (VP-2): {renderDone(missionId)} plays a trial mission without an account: other routes, nothing stored, progress kept by the page that owns the trial.
+export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   const [mission, setMission] = useState(null);
   const [stepN, setStepN] = useState(1);
   const [response, setResponse] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [hint, setHint] = useState(null);
   const [hintDone, setHintDone] = useState(false);
+  const [hintsTaken, setHintsTaken] = useState(0);
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
   const [loadError, setLoadError] = useState('');
 
   useEffect(() => {
     let live = true;
+    if (trial) {
+      api('/trial/missions/' + missionId).then(m => { if (live) { setMission(m.mission); setStepN(m.mission.steps[0].n); } })
+        .catch(() => { if (live) setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
+      return () => { live = false; };
+    }
     Promise.all([api('/learner/missions/' + missionId), api('/learner/missions/' + missionId + '/progress')]).then(([m, p]) => {
       if (!live) return;
       setMission(m.mission);
@@ -193,16 +200,17 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
   if (loadError) return <p role="alert">{loadError}</p>;
   if (!mission) return <p role="status">{tr('نحمّل المهمة…', 'Loading the mission…')}</p>;
   const step = mission.steps.find(s => s.n === stepN);
+  if ((done || !step) && trial) return <div className="mv2-done">{trial.renderDone(missionId)}</div>;
   if (done || !step) return <div className="mv2-done"><h2>{tr('أكملت المهمة!', 'Mission complete!')}</h2><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div>;
 
   async function submit() {
     setError('');
     try {
-      const result = await api('/learner/missions/' + missionId + '/steps/' + stepN + '/answer', {method: 'POST', body: {response}});
+      const result = await api(trial ? '/trial/missions/' + missionId + '/steps/' + stepN + '/answer' : '/learner/missions/' + missionId + '/steps/' + stepN + '/answer', {method: 'POST', body: trial ? {response, hintsUsed: hintsTaken} : {response}});
       setFeedback(result);
       if (!result.next_hint_available) setHintDone(true);
       if (result.correct) {
-        if (result.resume === null) setDone(true); else { setStepN(result.resume); setResponse(null); setFeedback(null); setHint(null); setHintDone(false); }
+        if (result.resume === null) setDone(true); else { setStepN(result.resume); setResponse(null); setFeedback(null); setHint(null); setHintDone(false); setHintsTaken(0); }
       }
     } catch (e) { setError(e.message); }
   }
@@ -210,9 +218,9 @@ export function MissionPlayerV2({tr, lang, missionId, nav}) {
   async function nextHint() {
     setError('');
     try {
-      const next = await api('/hints', {method: 'POST', body: {mission_id: missionId, step: stepN}});
+      const next = await api(trial ? '/trial/hint' : '/hints', {method: 'POST', body: trial ? {mission_id: missionId, step: stepN, used: hintsTaken} : {mission_id: missionId, step: stepN}});
       if (next && next.rung != null) {
-        setHint(next);
+        setHint(next); setHintsTaken(next.rung);
         if (next.rung >= step.activity.hints_count) setHintDone(true);
       } else setHintDone(true);
     } catch (e) { setError(e.message); }

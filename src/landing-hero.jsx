@@ -9,7 +9,7 @@ export {SpaLink};
 
 const CHOICES = [3, 4, 5];
 
-export function MiniMission({tr, mascot}) {
+export function MiniMission({tr, mascot, nav}) {
   const [picked, setPicked] = useState(null);
   const first = useRef(null);
   const state = picked === null ? null : picked === 4 ? 'correct' : 'try_again';
@@ -32,6 +32,7 @@ export function MiniMission({tr, mascot}) {
         ))}
       </div>
       <p className="mini-mission__feedback" role="status" aria-live="polite" data-feedback={state || undefined}>{feedback}</p>
+      {nav && <SpaLink href="/try" nav={nav} className="mini-mission__more" data-uq="try-real-missions">{tr('جرّب 3 مهمات حقيقية في كل عالم، بدون حساب', 'Try 3 real missions in every world, no account')}</SpaLink>}
     </div>
   );
 }
@@ -59,7 +60,7 @@ export function LandingHero({tr, nav, mascot}) {
           <li>{tr('بلا إعلانات ولا دردشة عامة', 'No ads, no public chat')}</li>
         </ul>
       </div>
-      <MiniMission tr={tr} mascot={mascot} />
+      <MiniMission tr={tr} mascot={mascot} nav={nav} />
     </section>
   );
 }
