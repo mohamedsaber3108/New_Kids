@@ -1,0 +1,245 @@
+{
+ "domain": "life",
+ "level": 3,
+ "skills": {
+  "life.L03.s1": {
+   "intro": {"ar": "يلا نتعلم نشارك وناخد أدوارنا في اللعب.", "en": "Let's learn to share and take turns."},
+   "worked": {"ar": "حمزة وملك أخدوا أدوار. كل واحد لعب جيم.", "en": "Hamza and Malak took turns. Each had one game."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الدور بيدي كل واحد فرصة عادلة.", "en": "Taking turns gives everyone a fair chance."}, "why": {"ar": "كل طفل بيلعب واحد ورا التاني.", "en": "Each child gets to play, one after another."}, "wrong_why": {"ar": "لأن الطفل الأكبر يلعب أولا دائما.", "en": "Because the oldest child always plays first."}},
+    {"id": "t2", "text": {"ar": "لما أشارك دوري، اللعبة بترجع ليا.", "en": "Sharing a turn means the toy comes back."}, "why": {"ar": "اللعبة بترجع لما دوري يخلص.", "en": "It comes back when my turn ends."}, "wrong_why": {"ar": "لأن الطفل الآخر يجب أن يعيدها فورا.", "en": "Because the other child must give it back at once."}},
+    {"id": "t3", "text": {"ar": "الساعة الرملية تساعدنا نغير الأدوار.", "en": "A sand timer can help us change turns."}, "why": {"ar": "لما بتخلص، الدور بيروح للي بعدي.", "en": "When it ends, the turn passes on."}, "wrong_why": {"ar": "لأن الساعة تختار من يلعب أطول.", "en": "Because the timer picks who plays longest."}},
+    {"id": "t4", "text": {"ar": "أقدر أستنى دوري من غير ما أخطف.", "en": "I can wait for my turn without grabbing."}, "why": {"ar": "الانتظار بيخلي اللعب عادل للكل.", "en": "Waiting keeps the game fair for all."}, "wrong_why": {"ar": "لأن المنتظر لا يلعب أبدا.", "en": "Because the one who waits never plays."}},
+    {"id": "t5", "text": {"ar": "حمزة وملك اتفقوا على جيم لكل واحد.", "en": "Hamza and Malak agreed on one game each."}, "why": {"ar": "الاتنين أخدوا دور وانبسطوا.", "en": "Both children got a turn, so both had fun."}, "wrong_why": {"ar": "لأن ذراع اللعب أكبر من أن يحمله واحد.", "en": "Because the controller is too big for one child."}},
+    {"id": "t6", "text": {"ar": "أرجع الدور لما الوقت يخلص.", "en": "I give the turn back when time is up."}, "why": {"ar": "الطفل التاني مستني دوره العادل.", "en": "The next child is waiting for a fair turn."}, "wrong_why": {"ar": "لأن اللعبة تنتهي بعد دوري.", "en": "Because the game is over after my turn."}},
+    {"id": "f1", "text": {"ar": "المشاركة يعني أدي لعبتي لحد على طول.", "en": "Sharing means giving my toy away forever."}, "why": {"ar": "الدور المشترك بيرجع بعد الوقت المتفق عليه.", "en": "A shared turn comes back after the agreed time."}, "wrong_why": {"ar": "لأن الألعاب المشتركة تصبح ملكا للآخرين.", "en": "Because shared toys belong to other children."}},
+    {"id": "f2", "text": {"ar": "اللي ييجي الأول ياخدها اليوم كله.", "en": "The child who arrives first keeps it all day."}, "why": {"ar": "الأدوار بتتغير عشان الكل يلعب بالعدل.", "en": "Turns change so everyone can play fairly."}, "wrong_why": {"ar": "لأن صاحب الوصول الأول له حق أكبر.", "en": "Because the first child has more rights."}},
+    {"id": "f3", "text": {"ar": "لو عايز اللعبة، أقدر أخطفها.", "en": "If I want the toy, I can grab it."}, "why": {"ar": "الخطف مش عادل. أطلب وأستنى دوري.", "en": "Grabbing is not fair. I ask and wait my turn."}, "wrong_why": {"ar": "لأن الأقوى يجب أن ينال اللعبة.", "en": "Because the strongest child should get the toy."}},
+    {"id": "f4", "text": {"ar": "لازم أشارك كل لعبة شخصية عندي.", "en": "I must share every personal toy I own."}, "why": {"ar": "حاجاتي الخاصة قراري وقرار عيلتي. الأدوار للحاجات المشتركة.", "en": "Personal things are my choice. Turns are for shared items."}, "wrong_why": {"ar": "لأن المشاركة تعني أن كل الألعاب للجميع.", "en": "Because sharing means all toys belong to everyone."}},
+    {"id": "f5", "text": {"ar": "الدور معناه إني ألعب آخر واحد دايما.", "en": "Taking turns means I always play last."}, "why": {"ar": "مين يبدأ بيتغير كل مرة.", "en": "Who goes first changes each time."}, "wrong_why": {"ar": "لأن لا بد أن يكون أحدهم الأخير دائما.", "en": "Because someone must always be the last one."}},
+    {"id": "f6", "text": {"ar": "لما أستنى دوري، أنا بخسر.", "en": "When I wait for my turn, I lose."}, "why": {"ar": "دوري بييجي، واللعب يفضل عادل.", "en": "My turn comes, and the game stays fair."}, "wrong_why": {"ar": "لأن آخر طفل لا ينال شيئا.", "en": "Because the last child gets nothing."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "ثلاثة أطفال عايزين مرجيحة واحدة. إيه العادل؟", "en": "Three children want one swing. What is fair?"}, "options": [
+      {"id": "a", "text": {"ar": "أكبر طفل يتأرجح طوال اليوم", "en": "The biggest child swings all day"}},
+      {"id": "b", "text": {"ar": "كل طفل يتأرجح بدوره", "en": "Each child swings in turn"}},
+      {"id": "c", "text": {"ar": "أول طفل يبقى عليها دائما", "en": "The first child stays on it"}}], "answer": "b", "explain": {"ar": "الأدوار بتخلي التلاتة يتأرجحوا. ده عادل.", "en": "Turns let all three swing. That is fair."}},
+    {"id": "c2", "stem": {"ar": "أنا وبنت عمي عايزين نفس الدراع.", "en": "My cousin and I want the same controller."}, "options": [
+      {"id": "a", "text": {"ar": "أقترح جيم لكل واحد ثم نتبادل", "en": "Suggest one game each, then swap"}},
+      {"id": "b", "text": {"ar": "أنا ألعب أولا وبنت عمي تنتظر", "en": "I play first and my cousin waits"}},
+      {"id": "c", "text": {"ar": "أترك جهاز التحكم لبنت عمي للأبد", "en": "Leave it to my cousin for good"}}], "answer": "a", "explain": {"ar": "جيم لكل واحد، والاتنين بينبسطوا.", "en": "One game each, and both have fun."}},
+    {"id": "c3", "stem": {"ar": "الساعة الرملية خلصت، ودوري حلو.", "en": "The timer ended. But my turn is fun."}, "options": [
+      {"id": "a", "text": {"ar": "أكمل لأن لا أحد ينتبه", "en": "Keep going because nobody notices"}},
+      {"id": "b", "text": {"ar": "أقول إن دوري لم ينته", "en": "Say that my turn is not over"}},
+      {"id": "c", "text": {"ar": "أعطي الدور للطفل التالي", "en": "Pass the turn to the next child"}}], "answer": "c", "explain": {"ar": "الوقت خلص، فأدي الدور للي بعدي.", "en": "Time is up, so I pass the turn on."}},
+    {"id": "c4", "stem": {"ar": "بنت عمي بتلعب الأول. وأنا بستنى.", "en": "My cousin plays first. I am waiting."}, "options": [
+      {"id": "a", "text": {"ar": "أخطف جهاز التحكم من بنت عمي", "en": "Grab the controller from my cousin"}},
+      {"id": "b", "text": {"ar": "أشجعها وأنتظر دوري", "en": "Cheer and wait my turn"}},
+      {"id": "c", "text": {"ar": "أمشي بعيدا عن اللعبة", "en": "Walk away from the game"}}], "answer": "b", "explain": {"ar": "شجعت وانتظرت دوري. ده عادل.", "en": "I cheered and waited my turn. That is fair."}},
+    {"id": "c5", "stem": {"ar": "أنا وإخواتي بنختار برنامج تلفزيون. إيه العادل؟", "en": "My siblings and I choose a TV show. What is fair?"}, "options": [
+      {"id": "a", "text": {"ar": "أختار البرنامج في كل مرة", "en": "I pick the show every time"}},
+      {"id": "b", "text": {"ar": "الأكبر يختار البرنامج دائما", "en": "The oldest always picks the show"}},
+      {"id": "c", "text": {"ar": "نختار البرنامج بالتناوب", "en": "We pick the show in turns"}}], "answer": "c", "explain": {"ar": "بالدور كل واحد بيختار مرة.", "en": "With turns, each child picks once."}},
+    {"id": "c6", "stem": {"ar": "صاحبي سابني ألعب بكورته دور واحد. وبعدين؟", "en": "I borrow a ball for one turn. What next?"}, "options": [
+      {"id": "a", "text": {"ar": "أعيدها عندما ينتهي دوري", "en": "Give it back when my turn ends"}},
+      {"id": "b", "text": {"ar": "أحتفظ بها لأنها كانت مشتركة", "en": "Keep it because it was shared"}},
+      {"id": "c", "text": {"ar": "أعطيها لطفل آخر", "en": "Give it to another child"}}], "answer": "a", "explain": {"ar": "الدور بيخلص، والكورة بترجع لصاحبها.", "en": "The turn ends, and the ball goes home."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما حدث بين حمزة وملك.", "en": "Put what Hamza and Malak did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "حمزة يقول: لنتبادل الأدوار.", "en": "Hamza says, 'Let's take turns.'"}},
+      {"id": "i2", "text": {"ar": "يتفقان على جيم لكل واحد.", "en": "They agree on one game each."}},
+      {"id": "i3", "text": {"ar": "ملك تلعب أولا وحمزة يشجعها.", "en": "Malak plays first while Hamza cheers."}},
+      {"id": "i4", "text": {"ar": "ثم يلعب حمزة جيمه.", "en": "Then Hamza plays his game."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطواتي لآخذ دورا في المرجيحة.", "en": "Order my steps to get a swing turn."}, "items": [
+      {"id": "i1", "text": {"ar": "أرى طفلا يتأرجح الآن.", "en": "I see a child swinging now."}},
+      {"id": "i2", "text": {"ar": "أقول له: أريد دورا بعد دورك.", "en": "I say: I want a turn after yours."}},
+      {"id": "i3", "text": {"ar": "ينهي الطفل دوره وينزل.", "en": "They finish their turn and get off."}},
+      {"id": "i4", "text": {"ar": "ثم يحين دوري لأتأرجح.", "en": "Then it is my turn to swing."}}]}
+   ],
+   "hints": [
+    {"ar": "من انتظر حتى الآن، ومن لعب؟", "en": "Who has waited so far, and who played?"},
+    {"ar": "فكر كيف يحصل الجميع على فرصة.", "en": "Think how everyone could get a chance."},
+    {"ar": "تخيل أن كل طفل يشعر بأن اللعب عادل.", "en": "Imagine each child feeling the play is fair."}
+   ],
+   "reflect": [
+    {"ar": "إمتى هتاخد دورك الأسبوع ده؟", "en": "When will you take turns this week?"},
+    {"ar": "إيه اللي بيساعدك تستنى دورك؟", "en": "What helps you wait for your turn?"}
+   ]
+  },
+  "life.L03.s2": {
+   "intro": {"ar": "الكلام اللطيف بيخلي الناس تحس بالاحترام.", "en": "Kind words make people feel respected."},
+   "worked": {"ar": "ريتاج سألته: محتاج مساعدة؟ وساعدته بدل ما تضحك.", "en": "Retaj asked, 'Do you want help?' She helped instead of laughing."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "لو سمحت وشكرا بتدل على الاحترام.", "en": "Please and thank you show respect."}, "why": {"ar": "الكلمة اللطيفة بتخلي الناس تحس إنهم مهمين.", "en": "Kind words make people feel they matter."}, "wrong_why": {"ar": "لأنها تجعل الحديث أطول فقط.", "en": "Because they only make a talk longer."}},
+    {"id": "t2", "text": {"ar": "كلمة آسف بتساعد في إصلاح زعل حد.", "en": "Saying sorry helps repair a hurt."}, "why": {"ar": "بتبين إني مهتم بإحساس اللي قدامي.", "en": "It shows I care about their feelings."}, "wrong_why": {"ar": "لأن كلمة آسف تجعل الجميع ينسون.", "en": "Because sorry makes everyone forget."}},
+    {"id": "t3", "text": {"ar": "الكلام على النت ممكن يجرح زي وش لوش.", "en": "Online words can hurt like face-to-face words."}, "why": {"ar": "إنسان حقيقي هو اللي بيقرأ الرسالة.", "en": "A real person reads the message."}, "wrong_why": {"ar": "لأن الرسالة ليس فيها مشاعر.", "en": "Because a message has no feelings."}},
+    {"id": "t4", "text": {"ar": "الهزار حلو لو الكل بيضحك.", "en": "A joke is fine if everyone is laughing."}, "why": {"ar": "بشوف وش اللي قدامي وأتأكد.", "en": "I check the other person's face."}, "wrong_why": {"ar": "لأن ضحكة صاحب النكتة هي المهمة فقط.", "en": "Because only the joker's laugh matters."}},
+    {"id": "t5", "text": {"ar": "ريتاج ساعدت زميلها بدل ما تضحك.", "en": "Retaj helped a classmate instead of laughing."}, "why": {"ar": "ريتاج لاحظت إن زميلها باين عليه الإحراج.", "en": "Retaj noticed the classmate looked embarrassed."}, "wrong_why": {"ar": "لأن المعلمة طلبت منها المساعدة.", "en": "Because the teacher told Retaj to help."}},
+    {"id": "t6", "text": {"ar": "رسالة لطيفة ممكن تتبعت في جروب العيلة.", "en": "A kind message can go in the family chat."}, "why": {"ar": "الكلام اللطيف مهم في جروب العيلة كمان.", "en": "Kind words matter in the family chat too."}, "wrong_why": {"ar": "لأن مجموعة العائلة للكبار فقط.", "en": "Because the family chat is only for adults."}},
+    {"id": "f1", "text": {"ar": "طالما أنا بضحك يبقى هزار.", "en": "It is only a joke if I am laughing."}, "why": {"ar": "الهزار هزار لما الكل يضحك.", "en": "A joke is a joke when everyone laughs."}, "wrong_why": {"ar": "لأن الشخص المضحك هو من يقرر.", "en": "Because the funny person decides."}},
+    {"id": "f2", "text": {"ar": "الكلام على النت مش مهم زي الكلام وش لوش.", "en": "Online words do not matter like face-to-face words."}, "why": {"ar": "إنسان حقيقي بيقرأها وممكن يتجرح.", "en": "A real person reads them and can feel hurt."}, "wrong_why": {"ar": "لأن الرسالة تختفي بعد القراءة.", "en": "Because a message vanishes after reading."}},
+    {"id": "f3", "text": {"ar": "كلمة آسف للغلطات الكبيرة بس.", "en": "Sorry is only for big mistakes."}, "why": {"ar": "أقدر أقول آسف للزعل الصغير كمان.", "en": "I can say sorry for small hurts too."}, "wrong_why": {"ar": "لأن الغلطات الصغيرة لا تجرح أحدا.", "en": "Because small mistakes never hurt anyone."}},
+    {"id": "f4", "text": {"ar": "لو صاحبي ساكت يبقى مش زعلان.", "en": "If my friend is quiet, they are not upset."}, "why": {"ar": "الساكت ممكن يكون زعلان. أبص عليه وأسأله.", "en": "A quiet friend can be upset. I check and ask."}, "wrong_why": {"ar": "لأن الزعلان يتكلم دائما بصوت عال.", "en": "Because upset people always speak loudly."}},
+    {"id": "f5", "text": {"ar": "لو قلت كلمة وحشة مش هقدر أصلحها.", "en": "If I said an unkind word, I cannot fix it."}, "why": {"ar": "أقدر أقول آسف وأصلح الموقف.", "en": "I can say sorry and repair it."}, "wrong_why": {"ar": "لأن الكلمات لا يمكن استعادتها أبدا.", "en": "Because words can never be taken back."}},
+    {"id": "f6", "text": {"ar": "أقول شكرا للهدايا الكبيرة بس.", "en": "I only say thank you for big gifts."}, "why": {"ar": "أقدر أقول شكرا للمساعدة الصغيرة كمان.", "en": "I can say thank you for small help too."}, "wrong_why": {"ar": "لأن المساعدة الصغيرة لا تحسب.", "en": "Because small help does not count."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "زميلي وقعت منه كتبه وناس ضحكت.", "en": "A classmate drops books and some kids laugh."}, "options": [
+      {"id": "a", "text": {"ar": "أضحك معهم على ما حدث", "en": "Laugh together with them"}},
+      {"id": "b", "text": {"ar": "أنظر إلى الجهة الأخرى", "en": "Look away from the classmate"}},
+      {"id": "c", "text": {"ar": "أسأله: هل تريد مساعدة؟", "en": "Ask: do you want some help?"}}], "answer": "c", "explain": {"ar": "سألته وساعدته. ده كلام وفعل لطيف.", "en": "I asked and helped. That is kind words and actions."}},
+    {"id": "c2", "stem": {"ar": "البواب شال شنطنا. أقول إيه؟", "en": "The bawab carries our bags. What do I say?"}, "options": [
+      {"id": "a", "text": {"ar": "شكرا على مساعدتك", "en": "Thank you for your help"}},
+      {"id": "b", "text": {"ar": "لا شيء، فهذه مهنته", "en": "Nothing, because it is a job"}},
+      {"id": "c", "text": {"ar": "كن أسرع في المرة القادمة", "en": "Be quicker the next time"}}], "answer": "a", "explain": {"ar": "شكرا بتخليه يحس بالاحترام.", "en": "Thank you makes people feel respected."}},
+    {"id": "c3", "stem": {"ar": "قلت نكتة وبنت خالي باين عليها الزعل.", "en": "I told a joke. My cousin looks sad."}, "options": [
+      {"id": "a", "text": {"ar": "أقول إنها مجرد نكتة", "en": "Say it was only a joke"}},
+      {"id": "b", "text": {"ar": "أعتذر وأسألها عن شعورها", "en": "Say sorry and ask how they feel"}},
+      {"id": "c", "text": {"ar": "أقول نكتة أخرى مضحكة", "en": "Tell another funny joke"}}], "answer": "b", "explain": {"ar": "آسف بتساعد. وأسألها حاسة بإيه.", "en": "Sorry helps. I ask how they feel."}},
+    {"id": "c4", "stem": {"ar": "إيه الرسالة اللطيفة في جروب العيلة؟", "en": "Which message is kind for the family chat?"}, "options": [
+      {"id": "a", "text": {"ar": "لعبك ضعيف اليوم", "en": "You played badly today"}},
+      {"id": "b", "text": {"ar": "لا تكتب لي مرة ثانية", "en": "Do not write to me again"}},
+      {"id": "c", "text": {"ar": "شكرا على الغداء الجميل", "en": "Thank you for the lovely lunch"}}], "answer": "c", "explain": {"ar": "شكرا رسالة لطيفة، وبتفرح العيلة.", "en": "Thank you is kind and makes family happy."}},
+    {"id": "c5", "stem": {"ar": "صاحبي قال آسف لأنه كسر كوبايتي.", "en": "A friend says sorry for breaking my cup."}, "options": [
+      {"id": "a", "text": {"ar": "أقول: شكرا، لا بأس", "en": "Say: thank you, it is okay"}},
+      {"id": "b", "text": {"ar": "أصمت ولا أرد عليه", "en": "Say nothing and stay angry"}},
+      {"id": "c", "text": {"ar": "أقول له: أنت مهمل دائما", "en": "Say: you are always careless"}}], "answer": "a", "explain": {"ar": "آسف وشكرا بيصلحوا الموقف.", "en": "Sorry and thank you repair the moment."}},
+    {"id": "c6", "stem": {"ar": "نفسي حد من إخواتي يناولني المياه.", "en": "I want my sibling to pass the water."}, "options": [
+      {"id": "a", "text": {"ar": "أعطني الماء الآن", "en": "Give me the water right now"}},
+      {"id": "b", "text": {"ar": "لو سمحت، مرر لي الماء", "en": "Please pass me the water"}},
+      {"id": "c", "text": {"ar": "أنتظر دون أن أقول شيئا", "en": "Wait and say nothing to them"}}], "answer": "b", "explain": {"ar": "لو سمحت بتخلي الطلب لطيف.", "en": "Please makes the request kind."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعلته ريتاج.", "en": "Put what Retaj did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "ترى أن زميلها يبدو محرجا.", "en": "She sees the classmate looks embarrassed."}},
+      {"id": "i2", "text": {"ar": "تسأله: هل تريد مساعدة؟", "en": "She asks, 'Do you want help?'"}},
+      {"id": "i3", "text": {"ar": "تساعده على جمع الأقلام.", "en": "She helps pick up the pencils."}},
+      {"id": "i4", "text": {"ar": "يقول شكرا وترد: لا مشكلة.", "en": "He says thanks and she says no problem."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات إصلاح نكتة جرحت.", "en": "Order the steps to repair a hurtful joke."}, "items": [
+      {"id": "i1", "text": {"ar": "ألاحظ أن ابن خالي حزين.", "en": "I notice my cousin looks sad."}},
+      {"id": "i2", "text": {"ar": "أتوقف عن النكتة.", "en": "I stop the joke."}},
+      {"id": "i3", "text": {"ar": "أقول آسف وأسأله كيف أساعده.", "en": "I say sorry and ask how I can help."}}]}
+   ],
+   "hints": [
+    {"ar": "ماذا يقول لك وجه صاحبك؟", "en": "What does your friend's face tell you?"},
+    {"ar": "فكر في كلمات تجعل الآخر يشعر بالاحترام.", "en": "Think of words that bring respect."},
+    {"ar": "من سيقرأ الرسالة؟", "en": "Who will read the message?"}
+   ],
+   "reflect": [
+    {"ar": "إيه الكلمة اللطيفة اللي هتقولها النهارده؟", "en": "Which kind word will you say today?"},
+    {"ar": "إزاي تصلح كلمة جرحت حد؟", "en": "How can you repair a hurtful word?"}
+   ]
+  },
+  "life.L03.s3": {
+   "intro": {"ar": "يلا نتعلم نشرك غيرنا في اللعب.", "en": "Let's learn to include others in play."},
+   "worked": {"ar": "مينا شاف جودي لوحدها وعزمها تلعب.", "en": "Mina saw Judy alone and invited her."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "إني أشرك حد يعني ألاحظ مين لوحده وأعزمه.", "en": "Including means noticing who is alone and inviting them."}, "why": {"ar": "كل الناس عايزة تحس إنها مننا.", "en": "Everyone wants to feel they belong."}, "wrong_why": {"ar": "لأن المعلمين يلاحظون دائما أولا.", "en": "Because teachers always notice first."}},
+    {"id": "t2", "text": {"ar": "عزومة واحدة ممكن تغير يوم حد.", "en": "One invitation can change someone's day."}, "why": {"ar": "عزومة صغيرة بتفهم حد إنه مهم.", "en": "A small invite shows someone they matter."}, "wrong_why": {"ar": "لأن المدعو يصبح أفضل صديق دائما.", "en": "Because the invited child becomes a best friend."}},
+    {"id": "t3", "text": {"ar": "الابتسامة أو مكان جنبي طريقة للإشراك.", "en": "A smile or a seat beside me is a way to include."}, "why": {"ar": "الإشراك ممكن يكون حاجة صغيرة.", "en": "Including can be something small."}, "wrong_why": {"ar": "لأن الإشراك يحتاج حفلة كبيرة.", "en": "Because including needs a big party."}},
+    {"id": "t4", "text": {"ar": "مينا عزم جودي تنضم للعبة.", "en": "Mina asked Judy to join the game."}, "why": {"ar": "مينا تخيل إحساسها في أول يوم.", "en": "Mina imagined how her first day feels."}, "wrong_why": {"ar": "لأن جودي أحسن واحدة في الإمساك بالكرة.", "en": "Because Judy is the best at catching the ball."}},
+    {"id": "t5", "text": {"ar": "أقدر أقول: تحب تلعب معانا؟", "en": "I can say: do you want to join?"}, "why": {"ar": "جملة عزومة بسيطة كفاية.", "en": "A simple invite sentence is enough."}, "wrong_why": {"ar": "لأن الجملة يجب أن تكون طويلة.", "en": "Because the sentence must be long."}},
+    {"id": "t6", "text": {"ar": "أقدر ألعب لعبة بالكرة مع صاحبي اللي على كرسي متحرك.", "en": "I can play a ball game with my friend in a wheelchair."}, "why": {"ar": "نقدر نختار أو نغير لعبة عشان الكل يلعب.", "en": "We can pick or change a game so all can play."}, "wrong_why": {"ar": "لأن قواعد اللعبة لا تتغير أبدا.", "en": "Because the game rules never change."}},
+    {"id": "f1", "text": {"ar": "لو عزمت حد، لازم يقول نعم.", "en": "If I invite someone, they must say yes."}, "why": {"ar": "ممكن يقولوا لا، وأفضل لطيف.", "en": "They can say no, and I stay kind."}, "wrong_why": {"ar": "لأن العزومة أمر وليست سؤالا.", "en": "Because an invite is an order, not a question."}},
+    {"id": "f2", "text": {"ar": "دي مش مهمتي، الكبار هيشوفوا.", "en": "It is not my job; adults will notice."}, "why": {"ar": "الأطفال بيشوفوا الأول وممكن يعزموا.", "en": "Children often see first and can invite."}, "wrong_why": {"ar": "لأن الكبار يرون كل شيء.", "en": "Because adults see everything."}},
+    {"id": "f3", "text": {"ar": "كل طفل قاعد لوحده عايز يفضل لوحده.", "en": "Every child sitting alone wants to stay alone."}, "why": {"ar": "ممكن يحس إنه مستبعد، فأعزمه بلطف.", "en": "Some may feel left out, so I invite kindly."}, "wrong_why": {"ar": "لأن الجميع يحبون الجلوس وحدهم.", "en": "Because everyone likes to sit alone."}},
+    {"id": "f4", "text": {"ar": "لازم ألعب مع أي حد حتى لو مش آمن.", "en": "I must play with anyone, even if unsafe."}, "why": {"ar": "لو حد مش آمن، أقول لحد كبير.", "en": "If someone is unsafe, I tell a trusted adult."}, "wrong_why": {"ar": "لأن الإشراك لا يقبل استثناءات.", "en": "Because including allows no exceptions."}},
+    {"id": "f5", "text": {"ar": "الزميل الجديد لازم يدور على أصحاب لوحده.", "en": "A new classmate must find friends alone."}, "why": {"ar": "أقدر أعمل له مكان على الطاولة.", "en": "I can make space for them at the table."}, "wrong_why": {"ar": "لأن الصداقات لا تبدأ إلا بعد المدرسة.", "en": "Because friendships only start after school."}},
+    {"id": "f6", "text": {"ar": "الإشراك يعني أخلي حد يلعب مكاني.", "en": "Including means giving up my own place."}, "why": {"ar": "الإشراك يعني لاعب زيادة معانا.", "en": "Including means one more player with us."}, "wrong_why": {"ar": "لأن اللعبة لا تتسع إلا لواحد.", "en": "Because the game only has room for one."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "زميل جديد قاعد لوحده في الغدا.", "en": "A new classmate sits alone at lunch."}, "options": [
+      {"id": "a", "text": {"ar": "أفتح له مكانا وأدعوه", "en": "Make a space and invite them"}},
+      {"id": "b", "text": {"ar": "أنتظر أن تفعل المعلمة ذلك", "en": "Wait for the teacher to do it"}},
+      {"id": "c", "text": {"ar": "آكل وأغادر المكان", "en": "Eat and then leave"}}], "answer": "a", "explain": {"ar": "مكان على الطاولة ممكن يغير يوم حد.", "en": "A seat at the table can change a day."}},
+    {"id": "c2", "stem": {"ar": "ابن عمي الخجول واقف جنب لعبتنا.", "en": "My shy cousin stands near our game."}, "options": [
+      {"id": "a", "text": {"ar": "أكمل اللعب وأتجاهله", "en": "Keep playing and ignore them"}},
+      {"id": "b", "text": {"ar": "أقول له إن اللعبة ممتلئة", "en": "Tell them the game is full"}},
+      {"id": "c", "text": {"ar": "أسأله: هل تريد أن تنضم؟", "en": "Ask: do you want to join?"}}], "answer": "c", "explain": {"ar": "عزومة صغيرة بتخلي الخجول ينضم.", "en": "A small invite helps a shy child join."}},
+    {"id": "c3", "stem": {"ar": "صاحبي بالعكازين بيحب الكرة. هنختار لعبة.", "en": "My friend with crutches likes ball games. We pick a game."}, "options": [
+      {"id": "a", "text": {"ar": "نختار لعبة جري ومطاردة فقط", "en": "Pick a running chase game only"}},
+      {"id": "b", "text": {"ar": "نختار لعبة كرة نلعبها جميعا", "en": "Pick a ball game we all can play"}},
+      {"id": "c", "text": {"ar": "نترك صاحبي خارج اللعب", "en": "Leave my friend out of play"}}], "answer": "b", "explain": {"ar": "لعبة الكل بيقدر يلعبها بتشرك الكل.", "en": "A game for everyone includes everyone."}},
+    {"id": "c4", "stem": {"ar": "عزمت زميل جديد يلعب معانا. لازم نبقى أنتيم؟", "en": "I invited a new classmate. Must we be best friends?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، لعبة واحدة تكفي", "en": "No, one game is enough"}},
+      {"id": "b", "text": {"ar": "نعم، من الآن وطول العمر", "en": "Yes, from now on forever"}},
+      {"id": "c", "text": {"ar": "نعم، ونلعب معا كل يوم", "en": "Yes, and we play every day"}}], "answer": "a", "explain": {"ar": "الإشراك ممكن يكون لعبة واحدة بس.", "en": "Including can be just one game."}},
+    {"id": "c5", "stem": {"ar": "بحس إني مش في أمان مع طفل عايز يلعب معانا.", "en": "I feel unsafe. A child wants to join."}, "options": [
+      {"id": "a", "text": {"ar": "أقول نعم حتى لا أضايقه", "en": "Say yes to be polite anyway"}},
+      {"id": "b", "text": {"ar": "ألعب معه بعيدا عن الكبار", "en": "Play with them away from the grown-ups"}},
+      {"id": "c", "text": {"ar": "أرفض بلطف وأخبر كبيرا", "en": "Say no kindly, tell an adult"}}], "answer": "c", "explain": {"ar": "مش لازم ألعب مع حد مش آمن.", "en": "I need not play with someone who feels unsafe."}},
+    {"id": "c6", "stem": {"ar": "بشوف طفل لوحده والكبار مشغولين.", "en": "I see a child alone. Adults are busy."}, "options": [
+      {"id": "a", "text": {"ar": "أنتظر أن يلاحظ كبير", "en": "Wait for an adult to notice"}},
+      {"id": "b", "text": {"ar": "أبتسم وأدعوه للعب", "en": "Smile and invite them to play"}},
+      {"id": "c", "text": {"ar": "أتظاهر بأني لم أره", "en": "Pretend that I did not see"}}], "answer": "b", "explain": {"ar": "الأطفال بيشوفوا الأول، وعزومتي بتفرق.", "en": "Children see first, and my invite matters."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعله مينا.", "en": "Put what Mina did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "يلاحظ أن جودي وحدها.", "en": "He notices Judy is alone."}},
+      {"id": "i2", "text": {"ar": "يتخيل شعور أول يوم لها.", "en": "He imagines how her first day feels."}},
+      {"id": "i3", "text": {"ar": "يسألها: هل تريدين الانضمام؟", "en": "He asks, 'Do you want to join?'"}},
+      {"id": "i4", "text": {"ar": "تنضم جودي ويصير في اللعبة لاعب إضافي.", "en": "Judy joins, and the game has another player."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات إشراك ابن عمي الخجول.", "en": "Order the steps to include my shy cousin."}, "items": [
+      {"id": "i1", "text": {"ar": "ألاحظ أنه واقف بعيدا.", "en": "I notice my cousin standing apart."}},
+      {"id": "i2", "text": {"ar": "أمشي نحو ابن عمي.", "en": "I walk over to my cousin."}},
+      {"id": "i3", "text": {"ar": "أدعوه للانضمام إلى لعبة واحدة.", "en": "I invite my cousin to join one game."}},
+      {"id": "i4", "text": {"ar": "نلعب معا.", "en": "We play together."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر حولك: من يقف وحده؟", "en": "Look around: who is standing alone?"},
+    {"ar": "تخيل كيف يشعر هذا الطفل الآن.", "en": "Imagine how this child feels right now."},
+    {"ar": "ماذا تقول لطفل يقف وحده؟", "en": "What could you say to a child alone?"}
+   ],
+   "reflect": [
+    {"ar": "مين ممكن تعزمه يلعب معاك؟", "en": "Who could you invite to play with you?"},
+    {"ar": "إيه الجملة اللي هتقولها في العزومة؟", "en": "What sentence will you use to invite?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "مائدة عائلتنا اللطيفة", "en": "Our kind family table"},
+  "stem": {"ar": "نخطط وجبة العيلة بترتيب ما يحدث فيها.", "en": "Plan a family meal in the order it happens."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "ألاحظ مين ممكن يحس إنه لوحده وقت الأكل.", "en": "Notice who might feel left out at the meal."}},
+   {"id": "p2", "text": {"ar": "أعزمه يجلس معانا على الطاولة.", "en": "Invite them to sit with us at the table."}},
+   {"id": "p3", "text": {"ar": "أقول لو سمحت وشكرا وإحنا بنأكل.", "en": "Say please and thank you while we eat."}},
+   {"id": "p4", "text": {"ar": "بعد الأكل ناخد أدوار في اختيار لعبة العيلة.", "en": "After eating, take turns choosing a family game."}}
+  ],
+  "hints": [
+   {"ar": "فكر ماذا يحدث أولا عند بداية الوجبة.", "en": "Think what happens first at a meal start."},
+   {"ar": "ما الذي نفعله قبل الأكل؟ وبعده؟", "en": "What do we do before eating? And after?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مترو المدينة", "en": "City metro"}, "stem": {"ar": "أنا وبنت عمي عايزين نفس الكرسي جنب الشباك.", "en": "We both want the same window seat."}, "options": [
+    {"id": "a", "text": {"ar": "أقول: لو سمحت، هل نتبادل الجلوس؟", "en": "Say: please, can we take turns sitting?"}},
+    {"id": "b", "text": {"ar": "أجلس أولا دون أن أتكلم", "en": "Sit down first without saying a word"}},
+    {"id": "c", "text": {"ar": "أقول: أنا وصلت أولا فهو لي", "en": "Say: I came first, so it is mine"}}], "answer": "a", "explain": {"ar": "لو سمحت والدور بيخلوا الاتنين مبسوطين.", "en": "Please and turns keep both of us happy."}},
+  {"id": "x2", "title": {"ar": "ورشة الروبوت", "en": "Robot workshop"}, "stem": {"ar": "في الورشة ريموت روبوت واحد وطفل جديد واقف لوحده.", "en": "One robot remote. A new child stands alone."}, "options": [
+    {"id": "a", "text": {"ar": "أستعمله وحدي حتى أنتهي", "en": "Use it by myself until I finish"}},
+    {"id": "b", "text": {"ar": "أدعوه وبعدها نتبادل الأدوار", "en": "Invite them, then take turns"}},
+    {"id": "c", "text": {"ar": "أطلب منه أن ينتظر في الخارج", "en": "Ask them to wait out in the hall"}}], "answer": "b", "explain": {"ar": "العزومة والدور بيخلوا الكل يشارك.", "en": "An invite and turns let everyone join in."}}
+ ],
+ "simulation": {
+  "title": {"ar": "لطيف وعادل ويشرك الجميع", "en": "Kind, fair and including"},
+  "stem": {"ar": "صنف الاختيارات الستة في الصندوق المناسب.", "en": "Sort the six choices into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "اختيار جيد", "en": "Good choice"}},
+   {"id": "no", "text": {"ar": "يحتاج إلى تغيير", "en": "Needs a change"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أنتظر دوري وأشجع صاحبي", "en": "Wait my turn and cheer my friend"}},
+   {"id": "m2", "text": {"ar": "أخطف جهاز التحكم من صاحبي", "en": "Grab the controller from my friend"}},
+   {"id": "m3", "text": {"ar": "أقول لو سمحت وشكرا", "en": "Say please and thank you"}},
+   {"id": "m4", "text": {"ar": "أضحك على خطأ زميلي", "en": "Laugh at a classmate's mistake"}},
+   {"id": "m5", "text": {"ar": "أدعو طفلا يجلس وحده", "en": "Invite a child who sits alone"}},
+   {"id": "m6", "text": {"ar": "أترك طفلا جديدا وحده", "en": "Leave a new child on their own"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل هذا عادل ولطيف للجميع؟", "en": "Ask: is this fair and kind to all?"},
+   {"ar": "فكر كيف يشعر الطفل الآخر.", "en": "Think how the other child feels."}
+  ]
+ }
+}

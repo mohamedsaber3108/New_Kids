@@ -1,0 +1,18 @@
+VERDICT: NEEDS WORK (1 SERIOUS, 6 MINOR). Read: whole bank, cards, brief, review1. All 12 SERIOUS items of review1 were checked and are fixed (stems now <= 8 words per sentence; s1.scenarios[3] explain and stem fixed; f5 and t5 wrong_why fixed; "كون" replaced by "كلمة ربط"; stems/explains now ar-EG; project p2 fixed; he/she glossed in most places). Disclosure: one read-only python print of the bank JSON was used to read it (no file written, no checker run).
+
+SERIOUS
+
+eng.L03.s2.scenarios[5].options[2] -- SERIOUS -- English "I'am 8" is wrong, but the Arabic "آي أم 8" reads as "I am 8", which is correct English. A child reading Arabic has two defensible options (a and c). The apostrophe cannot show in Arabic. -- option c en: "I's 8"  ar: "آيز 8". Keep a ("I'm 8" / "آيم 8") and b.
+
+MINOR
+
+eng.L03.s1.hints[1] -- MINOR -- Arabic "رجل (هيي) أم امرأة (شي)" is not glossed, although review1 asked for "هيي (هو)" and "شي (هي)". The "هيي" may be read as "هي". English says "woman or man", Arabic has the opposite order. -- ar: "فكر: هل هذا الشخص امرأة (شي / هي) أم رجل (هيي / هو)؟"
+eng.L03.s1.sequences[0].items[1] and project.steps[1], steps[2] -- MINOR -- Arabic "له", "هذا الفرد", "يشعر" are masculine while English says "them". -- items[1].ar "اختر كلمة العائلة المناسبة."; project.steps[1].ar "قدم هذا الشخص بعبارة: ذيس إز ماي."; steps[2].ar "قل كيف يكون شعوره بكلمة إحساس." can stay as is if the masculine generic is accepted.
+eng.L03.s3.scenarios[4].stem -- MINOR -- Arabic "اللي عايز يعيط" is masculine; English "wanting to cry" is neutral. -- ar: "أنهي كلمة بتناسب الإحساس برغبة في البكاء؟"
+eng.L03.s1.sequences[1].stem, s2.sequences[1].stem, s3.sequences[1].stem -- MINOR -- English "Put the words in order." but Arabic "رتب الكلمات لتكون جملة صحيحة" (to make a correct sentence). -- en: "Put the words in order to make a sentence."  (9 words; or keep en and use ar "رتب الكلمات."). 
+eng.L03.s2.statements[9] (f4) wrong_why -- MINOR -- "Because you means one person." is a true fact that supports a false conclusion, so it may read as a valid reason. -- en: "Because is is easier than are."  Replace with: en "Because you is for one person only."  ar "لأن يو للشخص الواحد فقط، فنستخدم إز."  (if kept as is, no harm).
+eng.L03.s3.statements[3] why -- MINOR -- English "Tired is the body feeling of needing rest." is awkward. -- en: "Tired is a feeling that your body needs rest."  ar unchanged.
+
+CHECKED, NO PROBLEM
+
+(1) Every marked answer is the one correct option; all English options are grammatical except the intended wrong ones; answer places vary (s1 b,c,a,c,a,b; s2 b,a,c,b,c,a; s3 c,a,b,c,a,c; x1=c, x2=b). Only s2.scenarios[5] has the Arabic problem above. (2) All 36 statements are true/false as marked under the cards (uncle/aunt both sides, cousin, he/she/it/we/I forms, I'm, tired/sad/hungry, no feeling is bad). (3) Sequences (s1 q1, s2 q1, s3 q1, project) have one sensible order; word sequences have one order. (4) No hint gives an answer. (5) No "Hana", no Latin letters in Arabic, no Arabic letters in English; the digit 8 is the same in both languages. (6) No safety, tone or banned-phrase problem; no contradiction with the cards or with the accuracy notes (no two-parent assumption). (7) English sentence limits (<= 8 words) hold in all stems; simulation bins are correct (m1, m3, m5 correct; m2, m4, m6 need a fix).

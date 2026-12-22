@@ -1,0 +1,26 @@
+VERDICT: NEEDS WORK (ai.L03.bank.json round 2). Path prefix: skills.ai.L03.sN. = sN. Statement index 0-5 = t1-t6, 6-11 = f1-f6.
+Round-1 SERIOUS items: all 13 checked. Fixed: m3, m4 and targets, s2.scenarios[4], s1.scenarios[3]/[4], s3.sequences[1] (the "same item" wording now ties the friend step after the new-item step), t3 "إذا كان ... فإن ...", f1 quotes, f3, s3.scenarios[3], s1 t6, s3 t5, s2 f5 and t3 why, s1.hints[2]. Only f6 is still defective (see below). Hana: absent (OK). No Egyptian words in options/hints/wrong_why seen. Answer spread OK.
+
+s3.statements[3].why (t4) -- SERIOUS -- The statement is about a NEW item, but a tomato is already in box B in the card (box B = apple, strawberry, tomato). The card's new item is the red pepper. -- why ar: "الفلفل الأحمر يذهب إلى الصندوق ب بالقاعدة نفسها." / en: "A red pepper goes to box B by the same rule."
+
+s3.statements[11] (f6) -- SERIOUS -- The English drops "every time" and does not match the Arabic. "A robot sorts the same way with an unclear rule" is arguable (a machine can repeat a vague rule), and the why ("different groups each time") then contradicts it. Round 1 asked for a fix and only the Arabic changed. -- text ar: "القاعدة غير الواضحة تعطي الجميع المجموعات نفسها." / en: "An unclear rule gives everyone the same groups." why ar: "القاعدة غير الواضحة قد تعطي مجموعات مختلفة." / en: "An unclear rule can give different groups." wrong_why ar: "لأن الجميع يفهمون الأمر نفسه." / en: "Because everyone understands it the same way."
+
+s2.statements[4].why (t5) -- SERIOUS -- "Maybe no small yellow lantern exists" contradicts the card's worked example, where Mina has 1 small yellow lantern. -- why ar: "ربما لا توجد قطعة زرقاء صغيرة." / en: "Maybe there is no small blue item." (Also consistent with scenarios[4].)
+
+s2.statements[3] (t4) -- MINOR -- "More groups than colour alone" is arguable when a group may be empty (card accuracy note). -- text ar: "لونان وحجمان يعطيان 4 صناديق، أكثر من صندوقين." / en: "Two colours and two sizes give 4 boxes, more than 2."
+
+s1.statements[5] (t6) -- MINOR -- Arabic "قول الخاصية" is an unnatural noun. -- ar: "ذكر الخاصية قبل الفرز يساعدك على استخدام قاعدة واحدة."
+
+s3.scenarios[0].options[0] -- MINOR -- "البلاستيك أزرق" reads as "plastic is blue". -- ar: "المادة تقرر: البلاستيك في الأزرق والورق في الأخضر" / en: "Material decides: plastic in blue, paper in green".
+
+s3.scenarios[5].stem -- MINOR -- Arabic "مش بتحط قطعة جديدة" is unnatural. -- ar: "قاعدة سامي مش بتقول مكان القطعة الجديدة. يعمل إيه؟"
+
+situations[0].stem (en) -- MINOR -- "Lost hats sort by colour. Where goes a big red hat?" is ungrammatical and omits "at the metro". -- en: "Lost hats at the metro are sorted by colour. Where does a big red hat go?"
+
+project.steps[3] (en) -- MINOR -- Ungrammatical. -- en: "Write the rule and test it on a new item".
+
+s3.statements[8] (f3) -- MINOR -- Arabic has "many" (كثيرون), the English does not. -- ar: "الناس يستخدمون القاعدة الواضحة نفسها ويحصلون على مجموعات مختلفة."
+
+s2.statements[10].wrong_why and s1.statements[11].wrong_why -- MINOR -- "rows come first" and "items can be copied" are not tempting reasons. -- s2: ar "لأن الجدول يعرض خاصية واحدة" / en "Because a grid shows one feature"; s1: ar "لأن القطعة تشبه كل المجموعات" / en "Because an item looks like every group".
+
+Note: to read the JSON I ran a read-only python print (no writes to the bank); the checker was not run.

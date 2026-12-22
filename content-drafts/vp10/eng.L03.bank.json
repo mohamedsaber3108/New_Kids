@@ -1,0 +1,159 @@
+{
+ "domain": "eng",
+ "level": 3,
+ "skills": {
+  "eng.L03.s1": {
+   "intro": {"ar": "يلا نتعرف على الناس اللي في العيلة!", "en": "Let's meet the people in a family!"},
+   "worked": {"ar": "فريدة بتقول: ذيس إز ماي جراندمذر. شي (هي) إز كايند.", "en": "Farida says: This is my grandmother. She is kind."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "مذر وفاذر كلمتان من كلمات العائلة.", "en": "“Mother” and “father” are family words."}, "why": {"ar": "الكلمتان تسميان أشخاصا في العائلة.", "en": "They name people in a family."}, "wrong_why": {"ar": "لأن كلمات العائلة تسمي الأطفال فقط.", "en": "Because family words only name children."}},
+    {"id": "t2", "text": {"ar": "نستخدم أنكل للعم وللخال معا.", "en": "“Uncle” is used for both sides of a family."}, "why": {"ar": "في الإنجليزية كلمة واحدة هي أنكل للاثنين.", "en": "English has one word, uncle, for both."}, "wrong_why": {"ar": "لأن أنكل تعني أخا الأب فقط.", "en": "Because uncle only means a father's brother."}},
+    {"id": "t3", "text": {"ar": "كلمة آنت تصلح للعمة وللخالة.", "en": "“Aunt” also works for both sides."}, "why": {"ar": "كلمة آنت واحدة تغطي الجهتين.", "en": "One word, aunt, covers both sides."}, "wrong_why": {"ar": "لأن للخالة كلمة إنجليزية أخرى.", "en": "Because English has another word for that aunt."}},
+    {"id": "t4", "text": {"ar": "“ذيس إز ماي برذر” تعرفنا بشخص واحد.", "en": "“This is my brother” introduces one person."}, "why": {"ar": "نقول ذيس إز ماي ثم كلمة العائلة.", "en": "We say This is my, then the family word."}, "wrong_why": {"ar": "لأن التعريف يحتاج الاسم فقط.", "en": "Because an introduction needs only a name."}},
+    {"id": "t5", "text": {"ar": "“مام” كلمة ودودة بمعنى أم.", "en": "“Mum” is a friendly word for mother."}, "why": {"ar": "مام هي الكلمة غير الرسمية لكلمة مذر.", "en": "Mum is the informal word for mother."}, "wrong_why": {"ar": "لأن مام تقال للجدات فقط.", "en": "Because mum is only for grandmothers."}},
+    {"id": "t6", "text": {"ar": "جراندمذر هي أم الأب أو أم الأم.", "en": "A grandmother is a parent's mother."}, "why": {"ar": "هذه الكلمة تسمي أم أحد الوالدين.", "en": "It names the mother of a mother or father."}, "wrong_why": {"ar": "لأنها الأخت الأكبر في العائلة.", "en": "Because she is the oldest sister."}},
+    {"id": "f1", "text": {"ar": "كلمة أنكل تعني أخا الأب فقط.", "en": "“Uncle” means only a father's brother."}, "why": {"ar": "أنكل تسمي أخا الأب وأخا الأم.", "en": "Uncle names both sides of the family."}, "wrong_why": {"ar": "لأن لأخ الأم كلمة أخرى.", "en": "Because a mother's brother has another word."}},
+    {"id": "f2", "text": {"ar": "جملة “هيي (هو) إز ماي سيستر” صحيحة.", "en": "“He is my sister” is correct."}, "why": {"ar": "نختار شي (هي) مع الأخت: شي إز ماي سيستر.", "en": "Match she with a sister: She is my sister."}, "wrong_why": {"ar": "لأن كلمة إز تناسب هيي (هو) فقط.", "en": "Because is goes only with he."}},
+    {"id": "f3", "text": {"ar": "كلمة كازن تستخدم للأولاد فقط.", "en": "“Cousin” is only for boys."}, "why": {"ar": "كازن تسمي كل أولاد وبنات الأعمام والعمات والأخوال والخالات.", "en": "Cousin names every cousin, girl or boy."}, "wrong_why": {"ar": "لأن بنت العم أو الخال تسمى سيستر.", "en": "Because a girl cousin is called sister."}},
+    {"id": "f4", "text": {"ar": "جملة “ذيس ماي برذر” صحيحة.", "en": "“This my brother” is correct."}, "why": {"ar": "نحتاج كلمة إز: ذيس إز ماي برذر.", "en": "We need is: This is my brother."}, "wrong_why": {"ar": "لأن ماي فيها معنى الفعل.", "en": "Because my already holds the verb."}},
+    {"id": "f5", "text": {"ar": "كل العائلات فيها الأشخاص أنفسهم.", "en": "Every family has exactly the same people."}, "why": {"ar": "للعائلات أشكال مختلفة.", "en": "Families can have different shapes."}, "wrong_why": {"ar": "لأن كل العائلات فيها العدد نفسه من الأشخاص.", "en": "Because all families have the same number of people."}},
+    {"id": "f6", "text": {"ar": "كلمة مذر خطأ، ومام وحدها صحيحة.", "en": "“Mother” is wrong, only “mum” is right."}, "why": {"ar": "الكلمتان صحيحتان، ومام أقل رسمية.", "en": "Both are right, and mum is more informal."}, "wrong_why": {"ar": "لأن الكلمات غير الرسمية هي الحقيقية.", "en": "Because informal words are the real ones."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "فريدة بتشاور على أخو ماما. هو مين؟", "en": "Farida points to her mother's brother. Who is he?"}, "options": [{"id": "a", "text": {"ar": "هيي إز هر آنت.", "en": "He is her aunt."}}, {"id": "b", "text": {"ar": "هيي إز هر أنكل.", "en": "He is her uncle."}}, {"id": "c", "text": {"ar": "هيي إز هر كازن.", "en": "He is her cousin."}}], "answer": "b", "explain": {"ar": "أنكل بتتقال للعم وللخال.", "en": "Uncle names both sides of the family."}},
+    {"id": "c2", "stem": {"ar": "بتوري صورة أختك. هتقول إيه؟", "en": "You show a photo of your sister. What do you say?"}, "options": [{"id": "a", "text": {"ar": "هيي إز ماي سيستر.", "en": "He is my sister."}}, {"id": "b", "text": {"ar": "ذيس ماي سيستر.", "en": "This my sister."}}, {"id": "c", "text": {"ar": "ذيس إز ماي سيستر.", "en": "This is my sister."}}], "answer": "c", "explain": {"ar": "بنقول ذيس إز ماي وبعدين الكلمة.", "en": "We say This is my, then the word."}},
+    {"id": "c3", "stem": {"ar": "في حديقة الحيوان شفت أخت بابا. هي مين؟", "en": "At the zoo, you see your father's sister. Who is she?"}, "options": [{"id": "a", "text": {"ar": "شي إز ماي آنت.", "en": "She is my aunt."}}, {"id": "b", "text": {"ar": "شي إز ماي أنكل.", "en": "She is my uncle."}}, {"id": "c", "text": {"ar": "شي إز ماي برذر.", "en": "She is my brother."}}], "answer": "a", "explain": {"ar": "آنت هي أخت ماما أو أخت بابا.", "en": "Aunt is the word for a parent's sister."}},
+    {"id": "c4", "stem": {"ar": "على الشاطئ بتشاور على أم ماما. هتقول إيه؟", "en": "At the beach, you point to Mum's mother. What do you say?"}, "options": [{"id": "a", "text": {"ar": "ذيس إز ماي جراندفاذر.", "en": "This is my grandfather."}}, {"id": "b", "text": {"ar": "ذيس إز ماي سيستر.", "en": "This is my sister."}}, {"id": "c", "text": {"ar": "ذيس إز ماي جراندمذر.", "en": "This is my grandmother."}}], "answer": "c", "explain": {"ar": "جراندمذر يعني أم ماما أو أم بابا.", "en": "Grandmother is the mother of your mother or father."}},
+    {"id": "c5", "stem": {"ar": "أخت ماما عندها ولد. هو إيه بالنسبة لك؟", "en": "Your mother's sister has a son. What is he to you?"}, "options": [{"id": "a", "text": {"ar": "هيي إز ماي كازن.", "en": "He is my cousin."}}, {"id": "b", "text": {"ar": "هيي إز ماي أنكل.", "en": "He is my uncle."}}, {"id": "c", "text": {"ar": "هيي إز ماي برذر.", "en": "He is my brother."}}], "answer": "a", "explain": {"ar": "ابن الخالة أو العمة اسمه كازن.", "en": "A son of an aunt is a cousin."}},
+    {"id": "c6", "stem": {"ar": "في استوديو الألعاب بتقدم أخوك لصحابك. هتقول إيه؟", "en": "In the game studio, you introduce your brother. What do you say?"}, "options": [{"id": "a", "text": {"ar": "شي إز ماي برذر.", "en": "She is my brother."}}, {"id": "b", "text": {"ar": "هيي إز ماي برذر.", "en": "He is my brother."}}, {"id": "c", "text": {"ar": "إت إز ماي برذر.", "en": "It is my brother."}}], "answer": "b", "explain": {"ar": "بنختار هيي (هو) مع الأخ.", "en": "We choose he for a brother."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتعرف بفرد من العيلة.", "en": "Order the steps to introduce a family member."}, "items": [{"id": "i1", "text": {"ar": "أشر إلى شخص واحد في الصورة.", "en": "Point to one person in the photo."}}, {"id": "i2", "text": {"ar": "اختر كلمة العائلة المناسبة.", "en": "Choose the family word for them."}}, {"id": "i3", "text": {"ar": "قل: ذيس إز ماي، ثم الكلمة.", "en": "Say: This is my, then the word."}}, {"id": "i4", "text": {"ar": "أضف جملة بـ هيي (هو) أو شي (هي).", "en": "Add a sentence with he or she."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الكلمات لتكون جملة صحيحة.", "en": "Order the words to make a sentence."}, "items": [{"id": "i1", "text": {"ar": "ذيس", "en": "This"}}, {"id": "i2", "text": {"ar": "إز", "en": "is"}}, {"id": "i3", "text": {"ar": "ماي", "en": "my"}}, {"id": "i4", "text": {"ar": "أنكل", "en": "uncle"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الشخص في الصورة.", "en": "Look at the person in the photo."},
+    {"ar": "فكر: امرأة (شي هي) أم رجل (هيي هو)؟", "en": "Think: is it a woman or a man?"},
+    {"ar": "استخدم كلمة عائلة واحدة بعد ماي.", "en": "Use one family word after my."}
+   ],
+   "reflect": [
+    {"ar": "ما كلمة العائلة الجديدة التي تعلمتها؟", "en": "Which new family word did you learn?"},
+    {"ar": "من ستقدم لصديقك اليوم؟", "en": "Who will you introduce to a friend today?"}
+   ]
+  },
+  "eng.L03.s2": {
+   "intro": {"ar": "يلا نوصف الناس بكلمات آم وإز وآر!", "en": "Let's describe people with am, is and are!"},
+   "worked": {"ar": "جنى بتوصف حمزة: هيي (هو) إز تول.", "en": "Jana describes Hamza: He is tall."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نقول “آي آم تول”.", "en": "We say “I am tall.”"}, "why": {"ar": "كلمة آي تأتي دائما مع آم.", "en": "I always goes with am."}, "wrong_why": {"ar": "لأن آم تأتي مع هيي (هو).", "en": "Because am goes with he."}},
+    {"id": "t2", "text": {"ar": "نقول “شي إز كايند”.", "en": "We say “She is kind.”"}, "why": {"ar": "كلمة شي (هي) تأتي مع إز.", "en": "She goes with is."}, "wrong_why": {"ar": "لأن شي تأتي مع آم.", "en": "Because she goes with am."}},
+    {"id": "t3", "text": {"ar": "في جملة “هيي إز تول” كلمة ربط.", "en": "“He is tall” has a be verb."}, "why": {"ar": "الإنجليزية تحتاج كلمة إز قبل الوصف.", "en": "English needs is before the describing word."}, "wrong_why": {"ar": "لأن كلمة تول هي الفعل.", "en": "Because tall is the verb."}},
+    {"id": "t4", "text": {"ar": "نقول “إت إز بيج” عن شيء.", "en": "We say “It is big” for a thing."}, "why": {"ar": "كلمة إت تأتي مع إز مثل هيي وشي.", "en": "It goes with is, like he and she."}, "wrong_why": {"ar": "لأن إت تأتي مع آم.", "en": "Because it goes with am."}},
+    {"id": "t5", "text": {"ar": "جملة “وي آر فرندز” صحيحة.", "en": "“We are friends” is correct."}, "why": {"ar": "كلمة وي تأتي مع آر.", "en": "We goes with are."}, "wrong_why": {"ar": "لأن وي تأتي مع إز.", "en": "Because we goes with is."}},
+    {"id": "t6", "text": {"ar": "آيم اختصار لعبارة آي آم.", "en": "“I'm” is short for “I am”."}, "why": {"ar": "الفاصلة العليا تحل محل حرف.", "en": "The apostrophe takes the place of a letter."}, "wrong_why": {"ar": "لأن آيم اختصار لعبارة آي إز.", "en": "Because I'm is short for I is."}},
+    {"id": "f1", "text": {"ar": "جملة “هيي تول” جملة كاملة.", "en": "“He tall” is a full sentence."}, "why": {"ar": "الإنجليزية تحتاج إز: هيي إز تول.", "en": "English needs is: He is tall."}, "wrong_why": {"ar": "لأن الجملة تبدو سليمة بالعربية.", "en": "Because the sentence sounds fine in Arabic."}},
+    {"id": "f2", "text": {"ar": "جملة “آي إز هابي” صحيحة.", "en": "“I is happy” is correct."}, "why": {"ar": "كلمة آي تأتي مع آم: آي آم هابي.", "en": "I goes with am: I am happy."}, "wrong_why": {"ar": "لأن إز هي كلمة الربط الوحيدة.", "en": "Because is is the only be verb."}},
+    {"id": "f3", "text": {"ar": "جملة “شي آم كايند” صحيحة.", "en": "“She am kind” is correct."}, "why": {"ar": "كلمة شي (هي) تأتي مع إز: شي إز كايند.", "en": "She goes with is: She is kind."}, "wrong_why": {"ar": "لأن آم هي الكلمة الأقصر.", "en": "Because am is the shorter word."}},
+    {"id": "f4", "text": {"ar": "نقول “يو إز تول”.", "en": "We say “You is tall.”"}, "why": {"ar": "كلمة يو تأتي مع آر.", "en": "You goes with are."}, "wrong_why": {"ar": "لأن يو للشخص الواحد فقط، فنستخدم إز.", "en": "Because you is for one person only."}},
+    {"id": "f5", "text": {"ar": "جملة “ذي إز هابي” صحيحة.", "en": "“They is happy” is correct."}, "why": {"ar": "كلمة ذي تأتي مع آر: ذي آر هابي.", "en": "They goes with are: They are happy."}, "wrong_why": {"ar": "لأن إز أسهل من آر.", "en": "Because is is easier than are."}},
+    {"id": "f6", "text": {"ar": "كلمة هيز تعني هيي آم.", "en": "“He's” means “he am”."}, "why": {"ar": "هيز تعني هيي (هو) إز.", "en": "He's means he is."}, "wrong_why": {"ar": "لأن الفاصلة وحرف إس يعنيان آم دائما.", "en": "Because 's always means am."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "جنى بتشاور على حمزة. هتقول إيه؟", "en": "Jana points at Hamza. What does she say?"}, "options": [{"id": "a", "text": {"ar": "هيي تول.", "en": "He tall."}}, {"id": "b", "text": {"ar": "هيي إز تول.", "en": "He is tall."}}, {"id": "c", "text": {"ar": "هيي آم تول.", "en": "He am tall."}}], "answer": "b", "explain": {"ar": "هيي (هو) بتيجي مع إز.", "en": "He goes with is."}},
+    {"id": "c2", "stem": {"ar": "بتحكي لصاحبك عن نفسك. أنهي جملة صح؟", "en": "You tell a friend about yourself. Which is right?"}, "options": [{"id": "a", "text": {"ar": "آي آم تول.", "en": "I am tall."}}, {"id": "b", "text": {"ar": "آي إز تول.", "en": "I is tall."}}, {"id": "c", "text": {"ar": "آي آر تول.", "en": "I are tall."}}], "answer": "a", "explain": {"ar": "آي بتيجي مع آم.", "en": "I goes with am."}},
+    {"id": "c3", "stem": {"ar": "في حملة الخير بتوصف أختك. أنهي جملة صح؟", "en": "At the charity drive, you describe your sister. Which is right?"}, "options": [{"id": "a", "text": {"ar": "شي آم كايند.", "en": "She am kind."}}, {"id": "b", "text": {"ar": "شي كايند.", "en": "She kind."}}, {"id": "c", "text": {"ar": "شي إز كايند.", "en": "She is kind."}}], "answer": "c", "explain": {"ar": "شي (هي) بتيجي مع إز.", "en": "She goes with is."}},
+    {"id": "c4", "stem": {"ar": "إنت وصاحبك بتتكلموا. أنهي جملة صح؟", "en": "You and your friend talk. Which is right?"}, "options": [{"id": "a", "text": {"ar": "وي إز فرندز.", "en": "We is friends."}}, {"id": "b", "text": {"ar": "وي آر فرندز.", "en": "We are friends."}}, {"id": "c", "text": {"ar": "وي آم فرندز.", "en": "We am friends."}}], "answer": "b", "explain": {"ar": "وي بتيجي مع آر.", "en": "We goes with are."}},
+    {"id": "c5", "stem": {"ar": "في الفضا بتشوف كورة كبيرة. أنهي جملة صح؟", "en": "In space, you see a big ball. Which is right?"}, "options": [{"id": "a", "text": {"ar": "إت آم بيج.", "en": "It am big."}}, {"id": "b", "text": {"ar": "إت آر بيج.", "en": "It are big."}}, {"id": "c", "text": {"ar": "إت إز بيج.", "en": "It is big."}}], "answer": "c", "explain": {"ar": "إت بتيجي مع إز.", "en": "It goes with is."}},
+    {"id": "c6", "stem": {"ar": "قول عمرك 8 باختصار. أنهي جملة صح؟", "en": "Say your age, 8, in a short way. Which is right?"}, "options": [{"id": "a", "text": {"ar": "آيم 8.", "en": "I'm 8."}}, {"id": "b", "text": {"ar": "إم 8.", "en": "Im 8."}}, {"id": "c", "text": {"ar": "آيز 8.", "en": "I's 8."}}], "answer": "a", "explain": {"ar": "الاختصار الصح هو آيم.", "en": "The right short form is I'm."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتبني جملة وصف.", "en": "Order the steps to build a sentence."}, "items": [{"id": "i1", "text": {"ar": "اختر الشخص: هيي أو شي أو آي.", "en": "Pick the person: he, she or I."}}, {"id": "i2", "text": {"ar": "اختر كلمة الربط التي تناسبه.", "en": "Choose the be verb that matches."}}, {"id": "i3", "text": {"ar": "أضف كلمة الوصف.", "en": "Add the describing word."}}, {"id": "i4", "text": {"ar": "قل الجملة كاملة.", "en": "Say the full sentence."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الكلمات لتكون جملة صحيحة.", "en": "Order the words to make a sentence."}, "items": [{"id": "i1", "text": {"ar": "شي", "en": "She"}}, {"id": "i2", "text": {"ar": "إز", "en": "is"}}, {"id": "i3", "text": {"ar": "كايند", "en": "kind"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى من تتحدث عنه الجملة.", "en": "Look at who the sentence is about."},
+    {"ar": "لكل كلمة شخص كلمة ربط تناسبها.", "en": "Each person word has its own be word."},
+    {"ar": "اجعل كلمة الربط مناسبة لكلمة الشخص.", "en": "Match the be word to the person word."}
+   ],
+   "reflect": [
+    {"ar": "ماذا تعلمت عن آم وإز وآر؟", "en": "What did you learn about am, is and are?"},
+    {"ar": "من ستصفه بجملة كاملة اليوم؟", "en": "Who will you describe in a full sentence today?"}
+   ]
+  },
+  "eng.L03.s3": {
+   "intro": {"ar": "يلا نسمي إحساسنا من الداخل!", "en": "Let's name how we feel inside!"},
+   "worked": {"ar": "بطن ياسين بتقرقر: آيم هانجري، ماما!", "en": "Yassin's tummy rumbles: I'm hungry, Mum!"},
+   "statements": [
+    {"id": "t1", "text": {"ar": "كلمات المشاعر تقول كيف نشعر من الداخل.", "en": "Feeling words tell how we are inside."}, "why": {"ar": "هابي وساد كلمتان من كلمات المشاعر.", "en": "Happy and sad are feeling words."}, "wrong_why": {"ar": "لأنها تقول ماذا نفعل فقط.", "en": "Because they only tell what we do."}},
+    {"id": "t2", "text": {"ar": "نقول “آي آم هابي”.", "en": "We say “I am happy.”"}, "why": {"ar": "المشاعر تستخدم كلمة ربط.", "en": "Feelings use a be verb."}, "wrong_why": {"ar": "لأن هابي هي الفعل.", "en": "Because happy is the verb."}},
+    {"id": "t3", "text": {"ar": "كلمة هانجري تناسب بطنا يقرقر.", "en": "“Hungry” fits a rumbling tummy."}, "why": {"ar": "هانجري تعني أننا نحتاج طعاما.", "en": "Hungry means we need food."}, "wrong_why": {"ar": "لأن القرقرة تعني التعب.", "en": "Because rumbling means tired."}},
+    {"id": "t4", "text": {"ar": "كلمة تايرد تعني أننا نحتاج راحة.", "en": "“Tired” means we need rest."}, "why": {"ar": "تايرد إحساس الجسم بالحاجة إلى الراحة.", "en": "Tired is a feeling that your body needs rest."}, "wrong_why": {"ar": "لأن تايرد تعني أننا نريد البكاء.", "en": "Because tired means we want to cry."}},
+    {"id": "t5", "text": {"ar": "ساد إحساس، ولا يوجد إحساس سيئ.", "en": "“Sad” is a feeling, and no feeling is bad."}, "why": {"ar": "نسمي المشاعر ولا نحكم عليها.", "en": "We name feelings, we do not judge them."}, "wrong_why": {"ar": "لأن إحساس الحزن يجب أن نخفيه.", "en": "Because sad feelings should be hidden."}},
+    {"id": "t6", "text": {"ar": "آيم هابي تعني آي آم هابي.", "en": "“I'm happy” means “I am happy”."}, "why": {"ar": "آيم اختصار لعبارة آي آم.", "en": "I'm is short for I am."}, "wrong_why": {"ar": "لأن آيم تعني آي هاف.", "en": "Because I'm means I have."}},
+    {"id": "f1", "text": {"ar": "جملة “آي هابي” جملة كاملة.", "en": "“I happy” is a full sentence."}, "why": {"ar": "نضيف آم: آي آم هابي.", "en": "We add am: I am happy."}, "wrong_why": {"ar": "لأن كلمة هابي تكفي.", "en": "Because the word happy is enough."}},
+    {"id": "f2", "text": {"ar": "تايرد وساد لهما المعنى نفسه.", "en": "“Tired” and “sad” mean the same."}, "why": {"ar": "تايرد يحتاج راحة، وساد يريد البكاء.", "en": "Tired needs rest, sad wants to cry."}, "wrong_why": {"ar": "لأن الاثنين ليسا هابي.", "en": "Because both are not happy."}},
+    {"id": "f3", "text": {"ar": "نقول “هيي آر سكيرد”.", "en": "We say “He are scared.”"}, "why": {"ar": "كلمة هيي (هو) تأتي مع إز: هيي إز سكيرد.", "en": "He goes with is: He is scared."}, "wrong_why": {"ar": "لأن المشاعر تحتاج آر.", "en": "Because feelings need are."}},
+    {"id": "f4", "text": {"ar": "هانجري تعني أننا نحتاج إلى النوم.", "en": "“Hungry” means we need to sleep."}, "why": {"ar": "هانجري تعني أننا نحتاج إلى طعام.", "en": "Hungry means we need food."}, "wrong_why": {"ar": "لأن هانجري وتايرد كلمتان للجسم.", "en": "Because hungry and tired are both body words."}},
+    {"id": "f5", "text": {"ar": "تسمية المشاعر لا تفيد.", "en": "Naming feelings is not useful."}, "why": {"ar": "التسمية تساعدنا على طلب المساعدة.", "en": "Naming helps us ask for help."}, "wrong_why": {"ar": "لأن المشاعر تذهب وحدها.", "en": "Because feelings go away alone."}},
+    {"id": "f6", "text": {"ar": "نسمي المشاعر السعيدة فقط.", "en": "We name only happy feelings."}, "why": {"ar": "نستطيع تسمية كل المشاعر.", "en": "We can name every feeling."}, "wrong_why": {"ar": "لأن المشاعر الأخرى غير مسموحة.", "en": "Because other feelings are not allowed."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "بطن ياسين بتقرقر قبل الغدا. هيقول إيه؟", "en": "Yassin's tummy rumbles before lunch. What does he say?"}, "options": [{"id": "a", "text": {"ar": "آيم تايرد.", "en": "I'm tired."}}, {"id": "b", "text": {"ar": "آيم سكيرد.", "en": "I'm scared."}}, {"id": "c", "text": {"ar": "آيم هانجري.", "en": "I'm hungry."}}], "answer": "c", "explain": {"ar": "البطن اللي بتقرقر معناها هانجري.", "en": "A rumbling tummy means hungry."}},
+    {"id": "c2", "stem": {"ar": "بتبتسم في اليوم الرياضي. هتقول إيه؟", "en": "You smile at sports day. What do you say?"}, "options": [{"id": "a", "text": {"ar": "آي آم هابي.", "en": "I am happy."}}, {"id": "b", "text": {"ar": "آي هابي.", "en": "I happy."}}, {"id": "c", "text": {"ar": "آي آر هابي.", "en": "I are happy."}}], "answer": "a", "explain": {"ar": "بنقول آي آم قبل الإحساس.", "en": "We use I am before a feeling."}},
+    {"id": "c3", "stem": {"ar": "عمر وقعت لعبته وعيط. هنقول عليه إيه؟", "en": "Omar drops his toy and cries. What do we say?"}, "options": [{"id": "a", "text": {"ar": "هيي ساد.", "en": "He sad."}}, {"id": "b", "text": {"ar": "هيي إز ساد.", "en": "He is sad."}}, {"id": "c", "text": {"ar": "هيي آم ساد.", "en": "He am sad."}}], "answer": "b", "explain": {"ar": "هيي (هو) بتحتاج إز قبل ساد.", "en": "He needs is before sad."}},
+    {"id": "c4", "stem": {"ar": "بعد الرحلة بتتثاوب وتقعد. هتقول إيه؟", "en": "After a trip, you yawn and sit. What do you say?"}, "options": [{"id": "a", "text": {"ar": "آيم هانجري.", "en": "I'm hungry."}}, {"id": "b", "text": {"ar": "آيم هابي.", "en": "I'm happy."}}, {"id": "c", "text": {"ar": "آيم تايرد.", "en": "I'm tired."}}], "answer": "c", "explain": {"ar": "التثاؤب علامة إنك تايرد.", "en": "Yawning is a clue for tired."}},
+    {"id": "c5", "stem": {"ar": "أنهي كلمة بتناسب الإحساس برغبة في البكاء؟", "en": "Which word fits wanting to cry?"}, "options": [{"id": "a", "text": {"ar": "ساد", "en": "sad"}}, {"id": "b", "text": {"ar": "تايرد", "en": "tired"}}, {"id": "c", "text": {"ar": "هانجري", "en": "hungry"}}], "answer": "a", "explain": {"ar": "ساد بتناسب اللي عايز يعيط.", "en": "Sad fits wanting to cry."}},
+    {"id": "c6", "stem": {"ar": "شي ___ ساد. أنهي كلمة ناقصة؟", "en": "She ___ sad. Which word is missing?"}, "options": [{"id": "a", "text": {"ar": "آم", "en": "am"}}, {"id": "b", "text": {"ar": "آر", "en": "are"}}, {"id": "c", "text": {"ar": "إز", "en": "is"}}], "answer": "c", "explain": {"ar": "شي (هي) بتيجي مع إز.", "en": "She goes with is."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتقول إحساسك.", "en": "Order the steps to say a feeling."}, "items": [{"id": "i1", "text": {"ar": "لاحظ علامة مثل بطن يقرقر.", "en": "Notice a clue, like a rumbling tummy."}}, {"id": "i2", "text": {"ar": "اختر كلمة الإحساس.", "en": "Choose the feeling word."}}, {"id": "i3", "text": {"ar": "ضع آي آم قبلها.", "en": "Put I am before it."}}, {"id": "i4", "text": {"ar": "قل الجملة كاملة.", "en": "Say the full sentence."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الكلمات لتكون جملة صحيحة.", "en": "Order the words to make a sentence."}, "items": [{"id": "i1", "text": {"ar": "شي", "en": "She"}}, {"id": "i2", "text": {"ar": "إز", "en": "is"}}, {"id": "i3", "text": {"ar": "ساد", "en": "sad"}}]}
+   ],
+   "hints": [
+    {"ar": "ابحث عن علامة على الوجه أو الجسم.", "en": "Look for a clue on the face or body."},
+    {"ar": "فكر: ماذا تقول لك العلامة؟", "en": "Think: what does the clue tell you?"},
+    {"ar": "ضع آم أو إز أو آر قبل كلمة الإحساس.", "en": "Put am, is or are before the feeling word."}
+   ],
+   "reflect": [
+    {"ar": "ما كلمة الإحساس التي تعلمتها اليوم؟", "en": "Which feeling word did you learn today?"},
+    {"ar": "لمن ستقول كيف تشعر اليوم؟", "en": "Who will you tell how you feel today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "حكاية مطبخ البيت", "en": "A family kitchen story"},
+  "stem": {"ar": "احكي حكاية قصيرة عن مطبخ بيتكم.", "en": "Tell a short story about your family kitchen."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اختر فردا من العائلة في المطبخ.", "en": "Pick a family member in the kitchen."}},
+   {"id": "p2", "text": {"ar": "قدم هذا الشخص بعبارة: ذيس إز ماي.", "en": "Introduce them with This is my."}},
+   {"id": "p3", "text": {"ar": "قل كيف يكون شعوره بكلمة إحساس.", "en": "Say how they feel with a feeling word."}},
+   {"id": "p4", "text": {"ar": "احك حكايتك بصوت عال.", "en": "Say your story out loud."}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بشخص واحد فقط.", "en": "Start with one person only."},
+   {"ar": "تذكر كلمة الربط قبل كلمة الإحساس.", "en": "Remember a be word before the feeling word."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مترو المدينة", "en": "City metro"}, "stem": {"ar": "في المترو بتشاور على عمك. هتقول إيه؟", "en": "In the metro, you point at your uncle. What do you say?"}, "options": [{"id": "a", "text": {"ar": "هيي ماي أنكل.", "en": "He my uncle."}}, {"id": "b", "text": {"ar": "شي إز ماي أنكل.", "en": "She is my uncle."}}, {"id": "c", "text": {"ar": "هيي إز ماي أنكل.", "en": "He is my uncle."}}], "answer": "c", "explain": {"ar": "العم راجل، فبنقول هيي (هو) إز.", "en": "An uncle is a man, so he is."}},
+  {"id": "x2", "title": {"ar": "ورشة الروبوت", "en": "Robot workshop"}, "stem": {"ar": "في الورشة أختك بتتثاوب. أنهي جملة صح؟", "en": "At the workshop, your sister yawns. Which is right?"}, "options": [{"id": "a", "text": {"ar": "شي تايرد.", "en": "She tired."}}, {"id": "b", "text": {"ar": "شي إز تايرد.", "en": "She is tired."}}, {"id": "c", "text": {"ar": "هيي إز تايرد.", "en": "He is tired."}}], "answer": "b", "explain": {"ar": "الأخت شي (هي)، ومعاها إز وتايرد.", "en": "A sister is she, with is and tired."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: صح ولا محتاجة تصليح؟", "en": "Sort each sentence: correct or needs a fix."},
+  "targets": [{"id": "yes", "text": {"ar": "صحيحة", "en": "Correct"}}, {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs a fix"}}],
+  "items": [
+   {"id": "m1", "text": {"ar": "ذيس إز ماي برذر.", "en": "This is my brother."}},
+   {"id": "m2", "text": {"ar": "هيي تول.", "en": "He tall."}},
+   {"id": "m3", "text": {"ar": "آي آم هانجري.", "en": "I am hungry."}},
+   {"id": "m4", "text": {"ar": "شي إز ماي أنكل.", "en": "She is my uncle."}},
+   {"id": "m5", "text": {"ar": "آيم هابي.", "en": "I'm happy."}},
+   {"id": "m6", "text": {"ar": "آي إز تايرد.", "en": "I is tired."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "انظر إلى كلمة الربط وكلمة العائلة.", "en": "Check the be word and the family word."},
+   {"ar": "تأكد أن هيي (هو) أو شي (هي) تناسب الشخص.", "en": "Check that he or she matches the person."}
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 3,
+ "skills": {
+  "ct.L03.s1": {
+   "intro": {"ar": "يلا نتعلم نقول سبب لاختيارنا.", "en": "Let's learn to give a reason."},
+   "worked": {"ar": "علي هياخد مية عشان الجو حر.", "en": "Ali takes water because the day is hot."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "السبب بيجاوب على سؤال ليه.", "en": "A reason answers the question why."}, "why": {"ar": "بيقول إيه اللي يخلي الفكرة صح.", "en": "It says what makes an idea true."}, "wrong_why": {"ar": "لأن السبب هو الفكرة نفسها بصوت أعلى.", "en": "Because a reason is the idea said louder."}},
+    {"id": "t2", "text": {"ar": "السبب بيتكلم عن الموضوع نفسه.", "en": "A reason talks about the thing itself."}, "why": {"ar": "بيقول حاجة صحيحة عنه.", "en": "It tells us something true about it."}, "wrong_why": {"ar": "لأن السبب يتحدث عن الشخص الذي قاله.", "en": "Because it talks about the person who said it."}},
+    {"id": "t3", "text": {"ar": "المطر سبب كويس لأخد شمسية.", "en": "Rain is a reason to take an umbrella."}, "why": {"ar": "المطر مرتبط بالشمسية.", "en": "Rain is connected to an umbrella."}, "wrong_why": {"ar": "لأن الشمسيات تكون كبيرة.", "en": "Because umbrellas are big."}},
+    {"id": "t4", "text": {"ar": "الجو الحر سبب لأخد مية.", "en": "A hot day is a reason to take water."}, "why": {"ar": "الجو الحر بيخلينا نعطش.", "en": "Hot weather makes us thirsty."}, "wrong_why": {"ar": "لأن المياه تباع في كل مكان.", "en": "Because water is sold everywhere."}},
+    {"id": "t5", "text": {"ar": "السبب الكويس بيخلي الناس تفهمك.", "en": "A good reason helps others understand you."}, "why": {"ar": "الناس بتشوف طريقة تفكيرك.", "en": "They can see how you think."}, "wrong_why": {"ar": "لأن الناس توافق دائما على أي سبب.", "en": "Because people always agree with any reason."}},
+    {"id": "t6", "text": {"ar": "نقدر نقول السبب في جملة كاملة.", "en": "We can say a reason in a full sentence."}, "why": {"ar": "الجملة الكاملة أسهل في الفهم.", "en": "A full sentence is easy to understand."}, "wrong_why": {"ar": "لأن الجمل الكاملة تأخذ وقتا طويلا.", "en": "Because full sentences take too long."}},
+    {"id": "f1", "text": {"ar": "لو قلتها بصوت عالي تبقى سبب.", "en": "Saying it louder makes it a reason."}, "why": {"ar": "الصوت العالي مش بيقول حاجة عن الفكرة.", "en": "A loud voice tells nothing about the idea."}, "wrong_why": {"ar": "لأن الصوت العالي يقنع الجميع.", "en": "Because a loud voice convinces everyone."}},
+    {"id": "f2", "text": {"ar": "عشان أنا قلت كده سبب.", "en": "Because I said so is a reason."}, "why": {"ar": "مفيهاش حاجة عن الموضوع نفسه.", "en": "It says nothing about the thing."}, "wrong_why": {"ar": "لأن الكبار يقولونها دائما.", "en": "Because older people always say it."}},
+    {"id": "f3", "text": {"ar": "تكرار الفكرة تاني سبب.", "en": "Saying the idea again is a reason."}, "why": {"ar": "السبب لازم يضيف حاجة جديدة.", "en": "A reason must add something new."}, "wrong_why": {"ar": "لأن التكرار يجعل الفكرة أصح.", "en": "Because repeating makes an idea truer."}},
+    {"id": "f4", "text": {"ar": "الجزمة الزرقا سبب نلبس جاكيت.", "en": "Blue shoes are a reason to wear a coat."}, "why": {"ar": "لون الجزمة ملوش علاقة بالبرد.", "en": "Shoe colour has nothing to do with cold."}, "wrong_why": {"ar": "لأن الجاكيت والجزمة يلبسان معا.", "en": "Because a coat and shoes are worn together."}},
+    {"id": "f5", "text": {"ar": "السبب ممكن يبقى أي كلمة.", "en": "A reason can be any word you like."}, "why": {"ar": "لازم يحكي عن الموقف نفسه.", "en": "It must tell about the situation."}, "wrong_why": {"ar": "لأن كل الكلمات تفسر أي شيء.", "en": "Because every word explains something."}},
+    {"id": "f6", "text": {"ar": "مش محتاج سبب لأي اختيار.", "en": "You never need a reason for a choice."}, "why": {"ar": "السبب بيساعدنا نراجع الاختيار.", "en": "A reason helps us check the choice."}, "wrong_why": {"ar": "لأن الاختيار يشرح نفسه.", "en": "Because a choice explains itself."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "يوم على البحر. ليه ناخد قبعة للشمس؟", "en": "Beach day. Why take a sun hat?"}, "options": [{"id": "a", "text": {"ar": "لأن الشمس قوية.", "en": "Because the sun is strong."}}, {"id": "b", "text": {"ar": "لأنني قلت ذلك.", "en": "Because I said so."}}, {"id": "c", "text": {"ar": "لأن البحر أزرق.", "en": "Because the sea is blue."}}], "answer": "a", "explain": {"ar": "الشمس القوية بتقول ليه بنحتاج القبعة.", "en": "Strong sun tells why we need the hat."}},
+    {"id": "c2", "stem": {"ar": "مشتل النباتات. ليه نسقي النباتات الصغيرة؟", "en": "Plant nursery. Why water the small plants?"}, "options": [{"id": "a", "text": {"ar": "لأن النباتات خضراء.", "en": "Because plants are green."}}, {"id": "b", "text": {"ar": "لأن التربة جافة.", "en": "Because the soil is dry."}}, {"id": "c", "text": {"ar": "لأنني أريد ذلك!", "en": "Because I want it!"}}], "answer": "b", "explain": {"ar": "التربة الجافة هي سبب السقي.", "en": "Dry soil is the reason to water."}},
+    {"id": "c3", "stem": {"ar": "استوديو الألعاب. ليه نعمل زر اللعبة كبير؟", "en": "Game studio. Why make the game button big?"}, "options": [{"id": "a", "text": {"ar": "لأنها فكرتي.", "en": "Because it is my idea."}}, {"id": "b", "text": {"ar": "لأن الألعاب فيها ألوان.", "en": "Because games have colours."}}, {"id": "c", "text": {"ar": "لأن الأطفال يضغطون عليه بسهولة.", "en": "Because children press it easily."}}], "answer": "c", "explain": {"ar": "السهولة سبب مرتبط بالزر الكبير.", "en": "Easy pressing links to a big button."}},
+    {"id": "c4", "stem": {"ar": "حديقة الحيوان. ليه نقف ورا الحبل؟", "en": "Zoo. Why stay behind the rope?"}, "options": [{"id": "a", "text": {"ar": "لأنه يحمي الزوار.", "en": "Because it keeps visitors safe."}}, {"id": "b", "text": {"ar": "لأنني قلت ذلك.", "en": "Because I said so."}}, {"id": "c", "text": {"ar": "لأن الحبل طويل.", "en": "Because the rope is long."}}], "answer": "a", "explain": {"ar": "الأمان سبب حقيقي بيخص الموقف.", "en": "Safety is a real reason about the place."}},
+    {"id": "c5", "stem": {"ar": "أنهي جملة فيها سبب حقيقي؟", "en": "Which sentence gives a real reason?"}, "options": [{"id": "a", "text": {"ar": "أريده! أريده!", "en": "I want it! I want it!"}}, {"id": "b", "text": {"ar": "أريد الشمسية لأن السماء تمطر.", "en": "I want the umbrella because it is raining."}}, {"id": "c", "text": {"ar": "أريده لأنني أريده.", "en": "I want it because I want it."}}], "answer": "b", "explain": {"ar": "المطر بيقول ليه محتاجين الشمسية.", "en": "Rain tells why we need the umbrella."}},
+    {"id": "c6", "stem": {"ar": "ليه ننام بدري قبل الامتحان؟", "en": "Why go to bed early before an exam?"}, "options": [{"id": "a", "text": {"ar": "لأن السرير ناعم.", "en": "Because beds are soft."}}, {"id": "b", "text": {"ar": "لأن الليل مظلم.", "en": "Because night is dark."}}, {"id": "c", "text": {"ar": "لأن الراحة تساعدني على التفكير.", "en": "Because rest helps me think."}}], "answer": "c", "explain": {"ar": "الراحة مرتبطة بالتفكير في الامتحان.", "en": "Rest links to thinking in the exam."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات إعطاء سبب.", "en": "Order the steps to give a reason."}, "items": [{"id": "i1", "text": {"ar": "نسأل لماذا.", "en": "Ask why."}}, {"id": "i2", "text": {"ar": "نجد معلومة صحيحة عن الموقف.", "en": "Find a true fact about the situation."}}, {"id": "i3", "text": {"ar": "نربط المعلومة بالفكرة.", "en": "Link the fact to the idea."}}, {"id": "i4", "text": {"ar": "نقولها في جملة كاملة.", "en": "Say it in a full sentence."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في أخذ الماء.", "en": "Order the thinking about taking water."}, "items": [{"id": "i1", "text": {"ar": "أريد أن آخذ ماء.", "en": "I want to take water."}}, {"id": "i2", "text": {"ar": "لماذا؟ لأن اليوم حار.", "en": "Why? The day is hot."}}, {"id": "i3", "text": {"ar": "المشي في الحر يجعلنا نعطش.", "en": "Walking in heat makes us thirsty."}}, {"id": "i4", "text": {"ar": "إذن الماء اختيار جيد.", "en": "So water is a good choice."}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل نفسك: لماذا أريد هذا؟", "en": "Ask yourself: why do I want this?"},
+    {"ar": "ابحث عن شيء صحيح يخص الموقف.", "en": "Look for something true about the situation."},
+    {"ar": "فكر: هل يحكي السبب عن الموقف نفسه؟", "en": "Think: does the reason tell about the situation itself?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الأسباب؟", "en": "What did you learn about reasons?"},
+    {"ar": "أنهي اختيار هتشرح سببه النهارده؟", "en": "Which choice will you explain today?"}
+   ]
+  },
+  "ct.L03.s2": {
+   "intro": {"ar": "يلا نوصل الفكرة بسببها بكلمة عشان.", "en": "Let's join an idea to its reason."},
+   "worked": {"ar": "الفانوس جنب الشباك عشان الناس بره يشوفوا نوره.", "en": "The lantern is by the window because people outside see its light."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "جملة عشان فيها فكرة وسبب.", "en": "A because sentence has an idea and a reason."}, "why": {"ar": "كلمة عشان بتوصلهم ببعض.", "en": "Because joins them together."}, "wrong_why": {"ar": "لأن كلمة لأن هي الفكرة نفسها.", "en": "Because the word because is the idea itself."}},
+    {"id": "t2", "text": {"ar": "السبب لازم يشرح الفكرة.", "en": "The reason must explain the idea."}, "why": {"ar": "كده الجملة تبقى مفهومة.", "en": "Then the sentence makes sense."}, "wrong_why": {"ar": "لأن أي سبب يشرح أي فكرة.", "en": "Because any reason explains any idea."}},
+    {"id": "t3", "text": {"ar": "باخد شمسية عشان بتمطر.", "en": "I take an umbrella because it is raining."}, "why": {"ar": "المطر بيشرح ليه باخد الشمسية.", "en": "Rain explains the umbrella."}, "wrong_why": {"ar": "لأن الشمسية لونها جميل.", "en": "Because the umbrella has a nice colour."}},
+    {"id": "t4", "text": {"ar": "عشان بتمطر، باخد شمسية.", "en": "Because it is raining, I take an umbrella."}, "why": {"ar": "السبب ممكن ييجي الأول.", "en": "The reason can come first."}, "wrong_why": {"ar": "لأن الجملة تصح بهذا الترتيب فقط.", "en": "Because only this order works."}},
+    {"id": "t5", "text": {"ar": "نقدر نشوف إن السبب مناسب.", "en": "We can check if the reason fits."}, "why": {"ar": "نسأل: هل يشرح الفكرة؟", "en": "We ask: does it explain the idea?"}, "wrong_why": {"ar": "لأن المعلم يقبل أي سبب.", "en": "Because the teacher accepts any reason."}},
+    {"id": "t6", "text": {"ar": "كلمة عشان بتوري تفكيرك.", "en": "Using because shows your thinking."}, "why": {"ar": "الناس تقدر تراجعه.", "en": "Others can check it."}, "wrong_why": {"ar": "لأن الناس تحب الجمل الطويلة.", "en": "Because people like long sentences."}},
+    {"id": "f1", "text": {"ar": "أي جملتين بينهم عشان يبقى كلام صح.", "en": "Any two sentences with because make sense."}, "why": {"ar": "السبب لازم يشرح الفكرة.", "en": "The reason must explain the idea."}, "wrong_why": {"ar": "لأن كلمة لأن تصلح أي جملة.", "en": "Because the word because fixes any sentence."}},
+    {"id": "f2", "text": {"ar": "السما الزرقا سبب مناسب لحب الكورة.", "en": "Blue sky is a fitting reason to like football."}, "why": {"ar": "السما مش بتشرح حب الكورة.", "en": "The sky does not explain football."}, "wrong_why": {"ar": "لأننا نلعب الكرة تحت السماء.", "en": "Because we play football under the sky."}},
+    {"id": "f3", "text": {"ar": "السبب لازم ييجي الأول دايما.", "en": "The reason must always come first."}, "why": {"ar": "الترتيبين صح لو مرتبطين.", "en": "Both orders work if they link."}, "wrong_why": {"ar": "لأن الجمل تبدأ بالسبب في اللغة.", "en": "Because sentences start with the reason."}},
+    {"id": "f4", "text": {"ar": "حب العيش سبب مناسب للبس الجاكيت.", "en": "Liking bread is a fitting reason to wear a coat."}, "why": {"ar": "العيش مش بيشرح الجاكيت.", "en": "Bread does not explain the coat."}, "wrong_why": {"ar": "لأن الخبز والجاكيت موجودان في البيت.", "en": "Because bread and coats are both at home."}},
+    {"id": "f5", "text": {"ar": "جملة عشان محتاجة سبب بس.", "en": "A because sentence needs only a reason."}, "why": {"ar": "محتاجة الفكرة كمان.", "en": "It needs the idea too."}, "wrong_why": {"ar": "لأن السبب أهم من الفكرة.", "en": "Because the reason matters more than the idea."}},
+    {"id": "f6", "text": {"ar": "لو الجملة طويلة تبقى صح.", "en": "If a sentence is long, it is right."}, "why": {"ar": "الطول مش بيخلي الجملة صح.", "en": "Length does not make it right."}, "wrong_why": {"ar": "لأن الجملة الطويلة فيها كلمات أكثر.", "en": "Because long sentences have more words."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "بنتبرع بكتب قديمة عشان... أنهي سبب يناسب؟", "en": "We give old books because... Which reason fits?"}, "options": [{"id": "a", "text": {"ar": "يستطيع الأطفال قراءتها.", "en": "Children can read them."}}, {"id": "b", "text": {"ar": "الكتب مغلفة بورق ملون.", "en": "The books have coloured covers."}}, {"id": "c", "text": {"ar": "الكتب ثقيلة.", "en": "Books are heavy."}}], "answer": "a", "explain": {"ar": "القراءة بتشرح ليه بنتبرع بالكتب.", "en": "Reading explains why we give books."}},
+    {"id": "c2", "stem": {"ar": "في العزومة بنحط أطباق أكتر عشان... أنهي سبب يناسب؟", "en": "At the family meal we add plates because... Which fits?"}, "options": [{"id": "a", "text": {"ar": "الأطباق جديدة.", "en": "The plates are new."}}, {"id": "b", "text": {"ar": "الأطباق مرسومة بالورد.", "en": "The plates have flowers on them."}}, {"id": "c", "text": {"ar": "سيأتي ضيوف أكثر.", "en": "More guests are coming."}}], "answer": "c", "explain": {"ar": "الضيوف الأكتر بيشرحوا الأطباق الزيادة.", "en": "More guests explain the extra plates."}},
+    {"id": "c3", "stem": {"ar": "في القصة الخيالية، الطاقم ينظر من الشباك عشان...", "en": "In the story, the crew looks out of the window because..."}, "options": [{"id": "a", "text": {"ar": "الشباك نظيف.", "en": "The window is clean."}}, {"id": "b", "text": {"ar": "يريدون رؤية الكوكب.", "en": "They want to see the planet."}}, {"id": "c", "text": {"ar": "الطاقم متعب.", "en": "The crew is tired."}}], "answer": "b", "explain": {"ar": "رؤية الكوكب بتشرح النظر من الشباك.", "en": "Seeing the planet explains looking out of the window."}},
+    {"id": "c4", "stem": {"ar": "في البرنامج الإذاعي: أنهي جملة سبب مناسب؟", "en": "On the radio: which sentence has a fitting reason?"}, "options": [{"id": "a", "text": {"ar": "نذيع الموسيقى لأن المستمعين يستمتعون بها.", "en": "We play music because listeners enjoy it."}}, {"id": "b", "text": {"ar": "نذيع الموسيقى لأن لدينا ميكروفونا.", "en": "We play music because we have a microphone."}}, {"id": "c", "text": {"ar": "نذيع الموسيقى لأن الاسم جميل.", "en": "We play music because the name is nice."}}], "answer": "a", "explain": {"ar": "استمتاع المستمعين بيشرح الموسيقى.", "en": "Listeners' fun explains the music."}},
+    {"id": "c5", "stem": {"ar": "أصلح: ألبس جاكيت عشان بحب العيش.", "en": "Fix: I wear a coat because I like bread."}, "options": [{"id": "a", "text": {"ar": "لأن الخبز ناعم.", "en": "Because bread is soft."}}, {"id": "b", "text": {"ar": "لأن معي حقيبة.", "en": "Because I have a bag."}}, {"id": "c", "text": {"ar": "لأن الجو بارد.", "en": "Because it is cold."}}], "answer": "c", "explain": {"ar": "البرد هو السبب اللي بيشرح الجاكيت.", "en": "Cold is the reason that explains the coat."}},
+    {"id": "c6", "stem": {"ar": "عشان الجو حر، ناخد مية. فيه طريقة تانية؟", "en": "Because it is hot, we take water. Another way?"}, "options": [{"id": "a", "text": {"ar": "الجو حار لأننا نأخذ ماء.", "en": "It is hot because we take water."}}, {"id": "b", "text": {"ar": "نأخذ ماء لأن الجو حار.", "en": "We take water because it is hot."}}, {"id": "c", "text": {"ar": "نأخذ ماء لأن الجو بارد.", "en": "We take water because it is cold."}}], "answer": "b", "explain": {"ar": "الفكرة وبعدها السبب، والجملة تفضل مفهومة.", "en": "Idea then reason, and it still makes sense."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات بناء جملة لأن.", "en": "Order the steps to build a because sentence."}, "items": [{"id": "i1", "text": {"ar": "نختار الفكرة.", "en": "Choose the idea."}}, {"id": "i2", "text": {"ar": "نسأل لماذا.", "en": "Ask why."}}, {"id": "i3", "text": {"ar": "نربط الفكرة بسببها بكلمة لأن.", "en": "Join idea and reason with because."}}, {"id": "i4", "text": {"ar": "نتأكد أن السبب يشرح الفكرة.", "en": "Check the reason explains the idea."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات إصلاح جملة ضعيفة.", "en": "Order the steps to fix a weak sentence."}, "items": [{"id": "i1", "text": {"ar": "نقرأ: أحب الكرة لأن السماء زرقاء.", "en": "Read: I like football because the sky is blue."}}, {"id": "i2", "text": {"ar": "نسأل: هل يشرح السبب الفكرة؟", "en": "Ask: does the reason explain the idea?"}}, {"id": "i3", "text": {"ar": "لا، لذلك نبحث عن سبب جديد.", "en": "No, so find a new reason."}}, {"id": "i4", "text": {"ar": "نقول: أحب الكرة لأنها ممتعة.", "en": "Say: I like football because it is fun."}}]}
+   ],
+   "hints": [
+    {"ar": "ابحث عن الفكرة أولا، ثم اسأل لماذا.", "en": "Find the idea first, then ask why."},
+    {"ar": "اربط بينهما بكلمة لأن.", "en": "Join the two parts with the word because."},
+    {"ar": "اقرأ الجملة مجددا: هل يشرح السبب الفكرة؟", "en": "Read it again. Does the reason explain the idea?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن جمل عشان؟", "en": "What did you learn about because sentences?"},
+    {"ar": "هتقول أنهي جملة عشان النهارده؟", "en": "Which because sentence will you say today?"}
+   ]
+  },
+  "ct.L03.s3": {
+   "intro": {"ar": "يلا نعرف السبب القوي من الضعيف.", "en": "Let's tell strong reasons from weak ones."},
+   "worked": {"ar": "السبب القوي: التطبيق قال هتمطر والسما رمادي.", "en": "Strong reason: the app says rain and the sky is grey."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "السبب القوي بيبقى صح.", "en": "A strong reason is true."}, "why": {"ar": "نقدر نتأكد إنه حقيقي.", "en": "We can check that it is real."}, "wrong_why": {"ar": "لأن الجميع يقوله.", "en": "Because everyone says it."}},
+    {"id": "t2", "text": {"ar": "السبب القوي مرتبط بالفكرة.", "en": "A strong reason is connected to the idea."}, "why": {"ar": "هو بيشرح الفكرة فعلا.", "en": "It really explains the idea."}, "wrong_why": {"ar": "لأنه قريب منها في الجملة.", "en": "Because it is next to it in the sentence."}},
+    {"id": "t3", "text": {"ar": "توقع المطر سبب قوي لأخد شمسية.", "en": "A rain forecast is a strong reason to take an umbrella."}, "why": {"ar": "صح ومرتبط بالشمسية.", "en": "It is true and linked to the umbrella."}, "wrong_why": {"ar": "لأن التطبيق بألوان جميلة.", "en": "Because the app has nice colours."}},
+    {"id": "t4", "text": {"ar": "السبب الضعيف ممكن يبقى مجرد إحساس.", "en": "A weak reason can be just a feeling."}, "why": {"ar": "الإحساس مش بيثبت حاجة.", "en": "A feeling does not show what is true."}, "wrong_why": {"ar": "لأن الإحساس يفيد في كل قرار.", "en": "Because feelings help every choice."}},
+    {"id": "t5", "text": {"ar": "لون الشمسية سبب ضعيف لأخدها وقت المطر.", "en": "Umbrella colour is a weak reason to take it in rain."}, "why": {"ar": "اللون ملوش علاقة بالمطر.", "en": "Colour has nothing to do with rain."}, "wrong_why": {"ar": "لأن الشمسية الزرقاء أجمل.", "en": "Because a blue umbrella looks nicer."}},
+    {"id": "t6", "text": {"ar": "السبب القصير الصح أقوى من طويل غير مرتبط.", "en": "A short true reason beats a long unlinked one."}, "why": {"ar": "الطول مش بيخلي السبب قوي.", "en": "Length does not make it strong."}, "wrong_why": {"ar": "لأن الجمل القصيرة تعجب الجميع.", "en": "Because everyone likes short sentences."}},
+    {"id": "f1", "text": {"ar": "السبب يبقى قوي لو ناس كتير بتقوله.", "en": "A reason is strong if many people say it."}, "why": {"ar": "كلام الناس الكتير ممكن يبقى مش صح.", "en": "Many people can say something untrue."}, "wrong_why": {"ar": "لأن الناس الكثيرين يعرفون كل شيء.", "en": "Because many people know everything."}},
+    {"id": "f2", "text": {"ar": "السبب الطويل هو سبب قوي.", "en": "A long reason is a strong reason."}, "why": {"ar": "الطول مش بيحدد القوة. لازم يكون صح ومرتبط.", "en": "Length does not decide strength. It must be true and linked."}, "wrong_why": {"ar": "لأن الكلمات الكثيرة تعني معلومات أكثر.", "en": "Because more words give more information."}},
+    {"id": "f3", "text": {"ar": "إحساسي بس سبب قوي.", "en": "Just my feeling is a strong reason."}, "why": {"ar": "الإحساس مش بيحكي عن الفكرة.", "en": "A feeling does not tell about the idea."}, "wrong_why": {"ar": "لأن الإحساس يخبرنا بالحقيقة.", "en": "Because feelings tell us the truth."}},
+    {"id": "f4", "text": {"ar": "السبب غير الصحيح ممكن يبقى قوي.", "en": "A reason that is not true can be strong."}, "why": {"ar": "السبب القوي لازم يكون صح.", "en": "A strong reason must be true."}, "wrong_why": {"ar": "لأن السبب الجميل يبدو صحيحا.", "en": "Because a nice reason sounds true."}},
+    {"id": "f5", "text": {"ar": "سبب من غير ربط بالفكرة ممكن يبقى قوي.", "en": "A reason with no link can be strong."}, "why": {"ar": "لازم يرتبط بالفكرة.", "en": "It must connect to the idea."}, "wrong_why": {"ar": "لأن السبب الغريب يلفت الانتباه.", "en": "Because a strange reason gets attention."}},
+    {"id": "f6", "text": {"ar": "السبب الضعيف مينفعش يتحسن.", "en": "A weak reason cannot be made better."}, "why": {"ar": "نقدر نضيف معلومة صحيحة ومرتبطة.", "en": "We can add a true, linked fact."}, "wrong_why": {"ar": "لأن الأسباب لا تتغير بعد قولها.", "en": "Because reasons never change once said."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "يوم إعادة التدوير. ليه نحط الزجاجات في صندوق التدوير؟", "en": "Recycling day. Why put bottles in the bin?"}, "options": [{"id": "a", "text": {"ar": "لأن الزجاجات تستعمل مرة أخرى.", "en": "Because bottles can be used again."}}, {"id": "b", "text": {"ar": "لأن الصندوق كبير.", "en": "Because the bin is big."}}, {"id": "c", "text": {"ar": "لأن الجميع يفعل ذلك.", "en": "Because everyone does it."}}], "answer": "a", "explain": {"ar": "إعادة الاستعمال سبب صح ومرتبط.", "en": "Re-use is a true, linked reason."}},
+    {"id": "c2", "stem": {"ar": "اليوم الرياضي. مين يبقى حارس المرمى؟", "en": "Sports day. Who should be goalkeeper?"}, "options": [{"id": "a", "text": {"ar": "نختار من يقول الجميع ذلك.", "en": "Pick whoever everyone names."}}, {"id": "b", "text": {"ar": "نختار من يمسك الكرة جيدا.", "en": "Pick whoever catches the ball well."}}, {"id": "c", "text": {"ar": "نختار صاحب القميص الأحمر.", "en": "Pick whoever wears red."}}], "answer": "b", "explain": {"ar": "مسك الكرة مرتبط بحراسة المرمى.", "en": "Catching the ball links to goalkeeping."}},
+    {"id": "c3", "stem": {"ar": "سوق الحي. أنهي سبب أقوى لشراء البرتقال؟", "en": "Neighbourhood market. Which is the strongest reason to buy oranges?"}, "options": [{"id": "a", "text": {"ar": "لأن الكيس جميل.", "en": "Because the bag is pretty."}}, {"id": "b", "text": {"ar": "لأن البائع صوته عال.", "en": "Because the seller is loud."}}, {"id": "c", "text": {"ar": "لأنه يبدو طازجا.", "en": "Because it looks fresh."}}], "answer": "c", "explain": {"ar": "الشكل الطازج سبب صح عن البرتقال نفسه.", "en": "Looking fresh is a true fact about the oranges."}},
+    {"id": "c4", "stem": {"ar": "رحلة المدرسة. ليه ناخد مية؟", "en": "School trip. Why take water?"}, "options": [{"id": "a", "text": {"ar": "لأننا سنمشي كثيرا.", "en": "Because we will walk a lot."}}, {"id": "b", "text": {"ar": "لأن صديقي يحمل زجاجة.", "en": "Because my friend has a bottle."}}, {"id": "c", "text": {"ar": "لأن الزجاجات شفافة.", "en": "Because bottles are clear."}}], "answer": "a", "explain": {"ar": "المشي الكتير بيخلينا نعطش.", "en": "A lot of walking makes us thirsty."}},
+    {"id": "c5", "stem": {"ar": "لن نذهب للحديقة. أنهي سبب مجرد إحساس؟", "en": "We skip the park. Which reason is just a feeling?"}, "options": [{"id": "a", "text": {"ar": "لأن المطر شديد.", "en": "Because it is raining hard."}}, {"id": "b", "text": {"ar": "لأنني أشعر بذلك فقط.", "en": "Because I just feel like it."}}, {"id": "c", "text": {"ar": "لأن البوابة مغلقة.", "en": "Because the gate is locked."}}], "answer": "b", "explain": {"ar": "الإحساس لوحده مش بيقول حاجة عن الحديقة.", "en": "A feeling alone says nothing about the park."}},
+    {"id": "c6", "stem": {"ar": "ضعيف: آخد قبعة لأنها حمراء. سبب أحسن؟", "en": "Weak: I take a hat because it is red. Better reason?"}, "options": [{"id": "a", "text": {"ar": "لأن الأحمر لوني.", "en": "Because red is my colour."}}, {"id": "b", "text": {"ar": "لأن كثيرا من الأطفال يملكونها.", "en": "Because many children have one."}}, {"id": "c", "text": {"ar": "لأن الشمس قوية.", "en": "Because the sun is strong."}}], "answer": "c", "explain": {"ar": "الشمس القوية صح ومرتبطة بالقبعة.", "en": "Strong sun is true and linked to a hat."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات اختبار سبب.", "en": "Order the steps to test a reason."}, "items": [{"id": "i1", "text": {"ar": "نسمع الفكرة ونسأل لماذا.", "en": "Hear the idea and ask why."}}, {"id": "i2", "text": {"ar": "نسمع السبب.", "en": "Listen to the reason."}}, {"id": "i3", "text": {"ar": "نختبره: صحيح ومرتبط؟", "en": "Test it: true and connected?"}}, {"id": "i4", "text": {"ar": "نقول: قوي أو ضعيف.", "en": "Say: strong or weak."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات تقوية سبب ضعيف.", "en": "Order the steps to make a weak reason strong."}, "items": [{"id": "i1", "text": {"ar": "السبب الضعيف: شمسيتي زرقاء.", "en": "The weak reason: my umbrella is blue."}}, {"id": "i2", "text": {"ar": "نسأل: ما الصحيح عن اليوم؟", "en": "Ask: what is true about today?"}}, {"id": "i3", "text": {"ar": "نجد رابطا صحيحا: المطر قادم.", "en": "Find a true link: rain is coming."}}, {"id": "i4", "text": {"ar": "نقول: آخذ شمسية لأن المطر قادم.", "en": "Say: I take an umbrella because rain is coming."}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل: هل السبب صحيح فعلا؟", "en": "Ask: is the reason really true?"},
+    {"ar": "اسأل: هل يشرح هذه الفكرة؟", "en": "Ask: does it explain this idea?"},
+    {"ar": "اسأل: هل يقول السبب شيئا عن الموقف نفسه؟", "en": "Ask: does the reason say something about the situation?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن السبب القوي؟", "en": "What did you learn about strong reasons?"},
+    {"ar": "هتفحص أنهي سبب النهارده؟", "en": "Which reason will you test today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "تحقيق في مطبخ البيت", "en": "Family Kitchen Investigation"},
+  "stem": {"ar": "ليه الغطاء على الحلة؟ رتب الخطوات.", "en": "Why is the lid on the pot? Order the steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اسأل: ليه الغطاء على الحلة؟", "en": "Ask why the lid is on."}},
+   {"id": "p2", "text": {"ar": "اجمع معلومة صحيحة: الحلة تسخن.", "en": "Find a true fact: a pot gets hot."}},
+   {"id": "p3", "text": {"ar": "اربط: الغطاء يحفظ الحرارة داخلها.", "en": "Link it: the lid keeps the heat in."}},
+   {"id": "p4", "text": {"ar": "قل: الغطاء عليها لأنه يحفظ الحرارة.", "en": "Say: lid on, because it keeps heat in."}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بسؤال، لا بإجابة.", "en": "Start with a question, not an answer."},
+   {"ar": "كل خطوة تستخدم الخطوة التي قبلها.", "en": "Each step uses the one before it."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مترو المدينة", "en": "City metro"}, "stem": {"ar": "في المترو نقف خلف الخط. ليه؟", "en": "At the metro we stand behind the line. Why?"}, "options": [{"id": "a", "text": {"ar": "لأن الخط أصفر.", "en": "Because the line is yellow."}}, {"id": "b", "text": {"ar": "لأن ذلك يحمينا من القطار.", "en": "Because it keeps us safe from the train."}}, {"id": "c", "text": {"ar": "لأنني قلت ذلك.", "en": "Because I said so."}}], "answer": "b", "explain": {"ar": "الأمان سبب صح بيخص المترو.", "en": "Safety is a true reason about the metro."}},
+  {"id": "x2", "title": {"ar": "ورشة الروبوت", "en": "Robot workshop"}, "stem": {"ar": "الروبوت وقف وضوء بطاريته أحمر. ليه نغير البطارية؟", "en": "The robot stopped, its battery light is red. Why change it?"}, "options": [{"id": "a", "text": {"ar": "لأن البطاريات لامعة.", "en": "Because batteries are shiny."}}, {"id": "b", "text": {"ar": "لأن روبوتات كثيرة تملكها.", "en": "Because many robots have one."}}, {"id": "c", "text": {"ar": "لأن البطارية فارغة.", "en": "Because the battery is empty."}}], "answer": "c", "explain": {"ar": "الضوء الأحمر صح ومرتبط بالبطارية.", "en": "A red light is true and linked."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الأسباب", "en": "Sort the reasons"},
+  "stem": {"ar": "صنف الجمل: قوية أم ضعيفة.", "en": "Sort the sentences: strong or weak."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "جملة لأن قوية", "en": "Strong because sentence"}},
+   {"id": "no", "text": {"ar": "جملة ضعيفة أو غير مفهومة", "en": "Weak or unclear sentence"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "قبعة، لأن الشمس قوية.", "en": "Hat on, because the sun is strong."}},
+   {"id": "m2", "text": {"ar": "قبعة، لأنني قلت ذلك.", "en": "Hat on, because I said so."}},
+   {"id": "m3", "text": {"ar": "أحب الكرة، لأن السماء زرقاء.", "en": "I like football, because the sky is blue."}},
+   {"id": "m4", "text": {"ar": "جاكيت، لأن الجو بارد.", "en": "Coat on, because it is cold."}},
+   {"id": "m5", "text": {"ar": "اشتره، لأن كثيرا من الناس يقولون ذلك.", "en": "Buy it, because many people say so."}},
+   {"id": "m6", "text": {"ar": "نختاره حارسا، لأنه يمسك الكرة جيدا.", "en": "Pick this goalkeeper, because they catch well."}}
+  ],
+  "bins": {"yes": ["m1", "m4", "m6"], "no": ["m2", "m3", "m5"]},
+  "hints": [
+   {"ar": "تحقق: هل السبب صحيح ومرتبط؟", "en": "Check: is the reason true and linked?"},
+   {"ar": "اختبر كل جملة وحدها.", "en": "Test each sentence on its own."}
+  ]
+ }
+}

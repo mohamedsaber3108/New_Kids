@@ -104,7 +104,7 @@ Blocked tasks are written as `blocked: D-x`.
 
 These come BEFORE T021. VP-10 runs in parallel from the start. One branch and one PR each; screenshots in `docs/execution/evidence/VP-0X/`.
 
-- [~] VP-10 all 2,688 missions on the platform. Step 1 done (every brief is a visible row). Levels 1 and 2 of all seven worlds done: 224 missions built from banks, reviewed twice and published. Missions playable: 224 / 2688 (8.3%). Next: levels 3 to 24 world by world
+- [~] VP-10 all 2,688 missions on the platform. Step 1 done (every brief is a visible row). Levels 1 to 3 of all seven worlds done: 336 missions built from banks, reviewed twice and published. Missions playable: 336 / 2688 (12.5%). Next: levels 4 to 24 world by world
 - [x] VP-1 sign-up and sign-in that work: a verified email approves the parent (flag GUARDIAN_MANUAL_APPROVAL), consent step (flag CHILD_CONSENT_STEP, OFF), family device with child codes, real 404, `/forgot` and `/recover`. Needs an email service on the server (EMAIL_SETUP.md)
 - [x] VP-2 free trial without an account: 3 real missions per world at `/try`, progress in the browser only, save-progress screen after the third, nothing stored on the server (no flag, no migration)
 - [x] VP-3 plans and payment: plans table with the owner prices, one access check, `/pricing`, parent payments page, MPGS Hosted Checkout with server-to-server confirmation, refunds by the owner, reminder emails, level 1 only for free families; all behind `PAYMENTS_ENABLED` (OFF). Owner item O19 (type the bank details on the server, `PAYMENTS_SETUP.md`)

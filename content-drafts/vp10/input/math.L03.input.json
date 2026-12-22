@@ -1,0 +1,792 @@
+{
+ "domain": "math",
+ "level": 3,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L03.s1",
+   "name": {
+    "ar": "الأشكال المستوية",
+    "en": "2D shapes"
+   },
+   "card": {
+    "skill_id": "math.L03.s1",
+    "key_idea_en": "2D shapes are named by their sides and corners: a triangle has 3 sides, a rectangle has 4 sides and 4 right angles, and a square is a rectangle with all sides equal.",
+    "key_idea_ar": "الأشكال المستوية بنسميها بعدد أضلاعها ورؤوسها: المثلث 3 أضلاع، والمستطيل 4 أضلاع و4 زوايا قايمة، والمربع مستطيل أضلاعه متساوية.",
+    "why_it_matters_en": "Seeing shapes by their properties helps in drawing, building and later geometry.",
+    "why_it_matters_ar": "لما نعرف الشكل بخصايصه نقدر نرسم ونبني ونفهم الهندسة بعدين.",
+    "vocabulary": [
+     {
+      "en": "side",
+      "ar": "ضلع"
+     },
+     {
+      "en": "corner (vertex)",
+      "ar": "رأس"
+     },
+     {
+      "en": "triangle",
+      "ar": "مثلث"
+     },
+     {
+      "en": "rectangle",
+      "ar": "مستطيل"
+     },
+     {
+      "en": "square",
+      "ar": "مربع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Count the sides of this book cover.",
+     "question_ar": "عد أضلاع جلدة الكتاب دي.",
+     "expected": "4"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L03.s1.1",
+      "belief_en": "A square turned on its corner is not a square any more; it is a 'diamond'.",
+      "belief_ar": "المربع لو لفيناه على رأسه بقى معين مش مربع.",
+      "fix_en": "Rotate a paper square in front of the child; count sides and check equal lengths and right angles; it is still a square."
+     },
+     {
+      "id": "mc.math.L03.s1.2",
+      "belief_en": "A triangle must have a flat bottom and point up.",
+      "belief_ar": "المثلث لازم قاعدته تحت وراسه لفوق.",
+      "fix_en": "Show long thin and upside-down triangles; any closed shape with 3 straight sides is a triangle."
+     },
+     {
+      "id": "mc.math.L03.s1.3",
+      "belief_en": "A square is not a rectangle.",
+      "belief_ar": "المربع مش مستطيل.",
+      "fix_en": "A rectangle needs 4 sides and 4 right angles; a square has both, so it is a special rectangle."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Is a tilted floor tile still a square?",
+     "steps_en": [
+      "Count sides: 4.",
+      "Measure sides: all equal.",
+      "Check corners with a paper corner: all right angles."
+     ],
+     "answer_en": "Yes, it is a square in any position.",
+     "summary_ar": "البلاطة المايلة لسه مربع: 4 أضلاع متساوية و4 زوايا قايمة."
+    },
+    "concrete_representation": "Straws and modelling clay to build shapes, then drawing on dotted paper, then naming by property lists.",
+    "transfer_contexts": [
+     "Spotting shapes in a mashrabiya window pattern or floor tiles.",
+     "Sorting shapes on traffic signs in the street."
+    ],
+    "mastery_evidence": [
+     "Identifies shapes in any orientation and size.",
+     "Names a shape from a property list (e.g. 3 sides).",
+     "Explains why a square is also a rectangle."
+    ],
+    "accuracy_notes": [
+     "A circle has no straight sides and no vertices.",
+     "Shapes must be closed with straight sides to be polygons."
+    ],
+    "source_refs": [
+     "CCSS 2.G.A.1",
+     "CCSS 1.G.A.1",
+     "England NC Year 2 Geometry: properties of shapes",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L03.s2",
+   "name": {
+    "ar": "المجسمات",
+    "en": "3D shapes"
+   },
+   "card": {
+    "skill_id": "math.L03.s2",
+    "key_idea_en": "3D shapes (solids) have faces, edges and vertices: a cube has 6 square faces, 12 edges and 8 vertices; a cylinder has 2 flat circles and 1 curved surface.",
+    "key_idea_ar": "المجسمات ليها أوجه وأحرف ورؤوس: المكعب 6 أوجه مربعة و12 حرف و8 رؤوس، والأسطوانة ليها دايرتين وسطح منحني.",
+    "why_it_matters_en": "We live among 3D objects; naming their parts helps us build, pack and describe things.",
+    "why_it_matters_ar": "إحنا عايشين وسط مجسمات، ومعرفة أجزائها بتساعدنا نبني ونرص ونوصف.",
+    "vocabulary": [
+     {
+      "en": "face",
+      "ar": "وجه"
+     },
+     {
+      "en": "edge",
+      "ar": "حرف"
+     },
+     {
+      "en": "vertex",
+      "ar": "رأس"
+     },
+     {
+      "en": "cube",
+      "ar": "مكعب"
+     },
+     {
+      "en": "cylinder",
+      "ar": "أسطوانة"
+     },
+     {
+      "en": "sphere",
+      "ar": "كرة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is a coin flat or solid? Is a ball flat or solid?",
+     "question_ar": "العملة مسطحة ولا مجسم؟ والكورة؟",
+     "expected": "a coin is nearly flat; a ball is a solid (sphere)"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L03.s2.1",
+      "belief_en": "A cube and a square are the same thing.",
+      "belief_ar": "المكعب والمربع حاجة واحدة.",
+      "fix_en": "Print each face of a cube on paper: each face is a square, but the cube is solid with 6 of them."
+     },
+     {
+      "id": "mc.math.L03.s2.2",
+      "belief_en": "You count edges by counting the faces again.",
+      "belief_ar": "عدد الأحرف هو عدد الأوجه.",
+      "fix_en": "Run a finger along each edge and mark it with a sticker; a cube has 12 edges but 6 faces."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A tissue box is a cuboid. How many faces, edges and vertices?",
+     "steps_en": [
+      "Faces: top, bottom, front, back, left, right = 6.",
+      "Edges: 4 on top, 4 on bottom, 4 upright = 12.",
+      "Vertices: 4 on top + 4 on bottom = 8."
+     ],
+     "answer_en": "6 faces, 12 edges, 8 vertices.",
+     "summary_ar": "علبة المناديل متوازي مستطيلات: 6 أوجه و12 حرف و8 رؤوس."
+    },
+    "concrete_representation": "Real objects (tissue box, can, ball) and stickers on edges, then pictures, then a property table.",
+    "transfer_contexts": [
+     "Naming shapes of food: a can of beans (cylinder), an orange (sphere), a sugar cube.",
+     "Choosing which boxes stack well in a kitchen cupboard."
+    ],
+    "mastery_evidence": [
+     "Names cube, cuboid, cylinder, sphere, cone and pyramid from real objects.",
+     "Counts faces, edges and vertices of a cube or cuboid correctly.",
+     "Says which shapes roll and which stack, with a reason."
+    ],
+    "accuracy_notes": [
+     "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+     "Sphere has 1 curved surface, no edges, no vertices.",
+     "Square-based pyramid: 5 faces, 8 edges, 5 vertices."
+    ],
+    "source_refs": [
+     "CCSS 2.G.A.1",
+     "CCSS K.G.A.3",
+     "England NC Year 2 Geometry: properties of shapes",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L03.s3",
+   "name": {
+    "ar": "التماثل",
+    "en": "Symmetry"
+   },
+   "card": {
+    "skill_id": "math.L03.s3",
+    "key_idea_en": "A line of symmetry splits a shape into two halves that match exactly when folded. Some shapes have none, some have one, some have many.",
+    "key_idea_ar": "خط التماثل بيقسم الشكل نصين يطابقوا بعض لما نطبقه. فيه أشكال مالهاش، وفيه ليها خط واحد، وفيه ليها كذا خط.",
+    "why_it_matters_en": "Symmetry appears in art, nature and buildings and helps check designs.",
+    "why_it_matters_ar": "التماثل موجود في الفن والطبيعة والمباني، وبيساعدنا نراجع التصميمات.",
+    "vocabulary": [
+     {
+      "en": "symmetry",
+      "ar": "تماثل"
+     },
+     {
+      "en": "line of symmetry",
+      "ar": "خط التماثل"
+     },
+     {
+      "en": "fold",
+      "ar": "يطبق"
+     },
+     {
+      "en": "mirror",
+      "ar": "مراية"
+     },
+     {
+      "en": "half",
+      "ar": "نص"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Fold a paper heart. Do both halves match?",
+     "question_ar": "اطبق قلب ورق. النصين متطابقين؟",
+     "expected": "yes"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L03.s3.1",
+      "belief_en": "A rectangle's diagonal is a line of symmetry.",
+      "belief_ar": "قطر المستطيل خط تماثل.",
+      "fix_en": "Fold a paper rectangle along its diagonal; the corners do not match, so it is not a line of symmetry."
+     },
+     {
+      "id": "mc.math.L03.s3.2",
+      "belief_en": "Any line through the middle is a line of symmetry.",
+      "belief_ar": "أي خط في النص هو خط تماثل.",
+      "fix_en": "Test by folding or a mirror: only lines where both halves match exactly count."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "How many lines of symmetry does a square have?",
+     "steps_en": [
+      "Fold top to bottom: match (1).",
+      "Fold left to right: match (2).",
+      "Fold along each diagonal: match (3, 4)."
+     ],
+     "answer_en": "4 lines of symmetry.",
+     "summary_ar": "المربع له 4 خطوط تماثل: واحد أفقي وواحد رأسي واتنين أقطار."
+    },
+    "concrete_representation": "Paper folding and a small mirror, then drawing the other half on squared paper, then marking lines on shapes.",
+    "transfer_contexts": [
+     "Finding symmetry in a mosque window or church rose window design.",
+     "Completing half of a Ramadan lantern (fanous) drawing."
+    ],
+    "mastery_evidence": [
+     "Finds all lines of symmetry in common shapes by folding.",
+     "Completes a symmetric drawing on squared paper.",
+     "Rejects a non-matching fold with a reason."
+    ],
+    "accuracy_notes": [
+     "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+     "Letter A has 1 vertical line; letter H has 2."
+    ],
+    "source_refs": [
+     "CCSS 4.G.A.3",
+     "England NC Year 4 Geometry: properties of shapes",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L03.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L03.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L03.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L03.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L03.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L03.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+    "Sphere has 1 curved surface, no edges, no vertices.",
+    "Square-based pyramid: 5 faces, 8 edges, 5 vertices."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L03.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+    "Sphere has 1 curved surface, no edges, no vertices.",
+    "Square-based pyramid: 5 faces, 8 edges, 5 vertices."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L03.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+    "Sphere has 1 curved surface, no edges, no vertices.",
+    "Square-based pyramid: 5 faces, 8 edges, 5 vertices."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L03.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+    "Sphere has 1 curved surface, no edges, no vertices.",
+    "Square-based pyramid: 5 faces, 8 edges, 5 vertices."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L03.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+    "Letter A has 1 vertical line; letter H has 2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L03.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+    "Letter A has 1 vertical line; letter H has 2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L03.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+    "Letter A has 1 vertical line; letter H has 2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L03.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+    "Letter A has 1 vertical line; letter H has 2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L03.s1",
+    "math.L03.s2",
+    "math.L03.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons.",
+    "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+    "Sphere has 1 curved surface, no edges, no vertices.",
+    "Square-based pyramid: 5 faces, 8 edges, 5 vertices.",
+    "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+    "Letter A has 1 vertical line; letter H has 2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L03.s1",
+    "math.L03.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons.",
+    "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+    "Sphere has 1 curved surface, no edges, no vertices.",
+    "Square-based pyramid: 5 faces, 8 edges, 5 vertices."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L03.s3",
+    "math.L03.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+    "Letter A has 1 vertical line; letter H has 2.",
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L03.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L03.s1",
+    "math.L03.s2",
+    "math.L03.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "A circle has no straight sides and no vertices.",
+    "Shapes must be closed with straight sides to be polygons.",
+    "Cube and cuboid: 6 faces, 12 edges, 8 vertices.",
+    "Sphere has 1 curved surface, no edges, no vertices.",
+    "Square-based pyramid: 5 faces, 8 edges, 5 vertices.",
+    "Square 4 lines; non-square rectangle 2; equilateral triangle 3; circle infinitely many; parallelogram (non-rectangle) 0.",
+    "Letter A has 1 vertical line; letter H has 2."
+   ]
+  }
+ ]
+}

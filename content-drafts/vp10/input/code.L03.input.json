@@ -1,0 +1,758 @@
+{
+ "domain": "code",
+ "level": 3,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L03.s1",
+   "name": {
+    "ar": "يجد الخطوة الخاطئة",
+    "en": "Find the wrong step"
+   },
+   "card": {
+    "skill_id": "code.L03.s1",
+    "key_idea_en": "To find a bug, I compare what I wanted with what happened and look for the first step that went wrong.",
+    "key_idea_ar": "عشان ألاقي الغلطة: أقارن اللي كنت عايزه باللي حصل، وأدور على أول خطوة غلطت.",
+    "why_it_matters_en": "Finding the first wrong step saves time and guessing.",
+    "why_it_matters_ar": "لما نلاقي أول خطوة غلط، بنوفر وقت ومش بنخمن.",
+    "vocabulary": [
+     {
+      "en": "bug",
+      "ar": "غلطة في الكود"
+     },
+     {
+      "en": "debug",
+      "ar": "يصلح الغلطة"
+     },
+     {
+      "en": "expected",
+      "ar": "اللي كنت مستنيه"
+     },
+     {
+      "en": "step",
+      "ar": "خطوة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does the robot do with [move] [move]?",
+     "question_ar": "الروبوت بيعمل إيه بـ [قدام] [قدام]؟",
+     "expected": "It moves 2 squares."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L03.s1.1",
+      "belief_en": "When a program does not work, I must start again from nothing.",
+      "belief_ar": "لما البرنامج مايشتغلش، لازم أمسحه كله وأبدأ من الأول.",
+      "fix_en": "Show that most of the program was right: mark each correct step with a tick and only one step needs fixing."
+     },
+     {
+      "id": "mc.code.L03.s1.2",
+      "belief_en": "The bug is always the last block.",
+      "belief_ar": "الغلطة دايمًا في آخر قطعة.",
+      "fix_en": "Trace from the top and stop at the first step where the robot is not where you expected."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Karim wants the robot to reach the bus stop: 2 right, then 1 up. His program is → ↑ ↑.",
+     "steps_en": [
+      "Expected: → → ↑.",
+      "Step 1: → . Expected → . Same.",
+      "Step 2: ↑ . Expected → . Different, so this is the first wrong step.",
+      "Fix: change step 2 to →. New program → → ↑ reaches the bus stop."
+     ],
+     "answer_en": "Step 2 is the bug; it must be → instead of ↑.",
+     "summary_ar": "أول خطوة غلط هي التانية: كان لازم يمين مش فوق."
+    },
+    "concrete_representation": "Two arrow strips (planned and actual) placed one above the other; the child slides a finger along both until they differ.",
+    "transfer_contexts": [
+     "Finding where a recipe went wrong: too much salt was added in step 3.",
+     "Checking a copied phone-game path drawn on paper."
+    ],
+    "mastery_evidence": [
+     "Points to the first wrong step in a 4 to 6 step program.",
+     "Fixes the program by changing only that step.",
+     "Explains how they found it (compared expected and actual)."
+    ],
+    "accuracy_notes": [
+     "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+     "A program can have more than one bug; after fixing the first, test again."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-14",
+     "Brennan & Resnick 2012: practice 'testing and debugging'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L03.s2",
+   "name": {
+    "ar": "يختبر خطوة خطوة",
+    "en": "Test one step at a time"
+   },
+   "card": {
+    "skill_id": "code.L03.s2",
+    "key_idea_en": "I can run my program one step at a time and check after each step that it does what I planned.",
+    "key_idea_ar": "أقدر أشغل البرنامج خطوة خطوة وأتأكد بعد كل خطوة إنها صح.",
+    "why_it_matters_en": "Checking each step shows exactly where a problem starts.",
+    "why_it_matters_ar": "لما نتأكد من كل خطوة بنعرف المشكلة بدأت فين بالظبط.",
+    "vocabulary": [
+     {
+      "en": "test",
+      "ar": "يجرب"
+     },
+     {
+      "en": "step by step",
+      "ar": "خطوة خطوة"
+     },
+     {
+      "en": "check",
+      "ar": "يتأكد"
+     },
+     {
+      "en": "plan",
+      "ar": "خطة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Where should the robot be after [move] once?",
+     "question_ar": "الروبوت المفروض يكون فين بعد [قدام] مرة؟",
+     "expected": "1 square ahead."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L03.s2.1",
+      "belief_en": "Testing only means pressing run once and seeing the end.",
+      "belief_ar": "التجربة يعني أشغل مرة واحدة وأشوف الآخر بس.",
+      "fix_en": "Use the step button and say the robot's expected place before each click."
+     },
+     {
+      "id": "mc.code.L03.s2.2",
+      "belief_en": "If the end is right, every step must be right.",
+      "belief_ar": "لو النهاية صح، يبقى كل الخطوات صح.",
+      "fix_en": "Show a robot that reaches the goal but crashes through a wall on the way; step mode reveals it."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Jana's robot should collect 2 dates on its path: → (date) → ↑ (date).",
+     "steps_en": [
+      "Before each step, Jana says where the robot should be.",
+      "Step 1 →: robot on the first date. Collected 1. Matches.",
+      "Step 2 →: robot on an empty square. Matches the plan.",
+      "Step 3 ↑: robot on the second date. Collected 2. Matches."
+     ],
+     "answer_en": "All 3 steps match the plan; the program is correct.",
+     "summary_ar": "جنى جرّبت خطوة خطوة وكل خطوة طلعت زي الخطة."
+    },
+    "concrete_representation": "A 'pause card': after each block the child places a sticky note on the grid where the robot should be, then runs one step to check.",
+    "transfer_contexts": [
+     "Checking a Lego build after each page of instructions.",
+     "Following a map to the grandma's house street by street."
+    ],
+    "mastery_evidence": [
+     "Uses step mode and predicts each position before running it.",
+     "Stops at the first step that does not match the plan.",
+     "Says one reason step testing is better than only running to the end."
+    ],
+    "accuracy_notes": [
+     "Step mode must not change the program's behaviour; only its speed.",
+     "Keep programs to 6 steps or fewer at band A."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-14",
+     "Brennan & Resnick 2012: practice 'testing and debugging'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L03.s3",
+   "name": {
+    "ar": "يصلح ويعيد بهدوء",
+    "en": "Fix and retry calmly"
+   },
+   "card": {
+    "skill_id": "code.L03.s3",
+    "key_idea_en": "Bugs are normal; I take a breath, change one thing, and try again.",
+    "key_idea_ar": "الغلطات في الكود عادية؛ آخد نفس، أغير حاجة واحدة، وأجرب تاني.",
+    "why_it_matters_en": "Calm fixing works better than many random changes.",
+    "why_it_matters_ar": "لما نصلح بهدوء بننجح أكتر من لما نغير حاجات كتير مرة واحدة.",
+    "vocabulary": [
+     {
+      "en": "try again",
+      "ar": "يجرب تاني"
+     },
+     {
+      "en": "calm",
+      "ar": "هادي"
+     },
+     {
+      "en": "change",
+      "ar": "يغير"
+     },
+     {
+      "en": "breathe",
+      "ar": "ياخد نفس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What can you do when you feel upset?",
+     "question_ar": "ممكن تعمل إيه لما تتضايق؟",
+     "expected": "Take a deep breath, ask for help, or take a short break."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L03.s3.1",
+      "belief_en": "If I get a bug, it means I am bad at coding.",
+      "belief_ar": "لو طلعت عندي غلطة يبقى أنا مش شاطر في البرمجة.",
+      "fix_en": "Show that every programmer, even experts, meets bugs; praise the fixing strategy, not being right first time."
+     },
+     {
+      "id": "mc.code.L03.s3.2",
+      "belief_en": "Changing many blocks at once fixes it faster.",
+      "belief_ar": "لو غيرت قطع كتير مرة واحدة هتتصلح أسرع.",
+      "fix_en": "Change one block, run, observe; keep a tally of tries to show steady progress."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Malek's robot keeps missing the watermelon by one square. He feels annoyed.",
+     "steps_en": [
+      "Malek takes 3 slow breaths.",
+      "He looks at the robot: it stops 1 square early.",
+      "He changes one thing: repeat 3 becomes repeat 4.",
+      "He runs again: the robot reaches the watermelon."
+     ],
+     "answer_en": "One calm change (repeat 3 to repeat 4) fixed the bug.",
+     "summary_ar": "مالك هدي، غيّر حاجة واحدة بس، وجرب تاني ونجح."
+    },
+    "concrete_representation": "A 3-step 'fix card': breathe, change one thing, try again, with a box to tick each try.",
+    "transfer_contexts": [
+     "Tying shoelaces again after they come loose.",
+     "Rebuilding a sand castle on the beach in Alexandria."
+    ],
+    "mastery_evidence": [
+     "Makes one change per try when fixing.",
+     "Uses a calm-down step before fixing when frustrated.",
+     "Describes a fix in words: 'I changed ... and then ...'."
+    ],
+    "accuracy_notes": [
+     "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+     "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-15",
+     "Brennan & Resnick 2012: practice 'experimenting and iterating'",
+     "CASEL: Self-management"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L03.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L03.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L03.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L03.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L03.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L03.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Step mode must not change the program's behaviour; only its speed.",
+    "Keep programs to 6 steps or fewer at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L03.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Step mode must not change the program's behaviour; only its speed.",
+    "Keep programs to 6 steps or fewer at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L03.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Step mode must not change the program's behaviour; only its speed.",
+    "Keep programs to 6 steps or fewer at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L03.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Step mode must not change the program's behaviour; only its speed.",
+    "Keep programs to 6 steps or fewer at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L03.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+    "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L03.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+    "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L03.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+    "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L03.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+    "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L03.s1",
+    "code.L03.s2",
+    "code.L03.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again.",
+    "Step mode must not change the program's behaviour; only its speed.",
+    "Keep programs to 6 steps or fewer at band A.",
+    "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+    "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L03.s1",
+    "code.L03.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again.",
+    "Step mode must not change the program's behaviour; only its speed.",
+    "Keep programs to 6 steps or fewer at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L03.s3",
+    "code.L03.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+    "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'.",
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L03.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L03.s1",
+    "code.L03.s2",
+    "code.L03.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Glossary: bug is 'غلطة في الكود' (ar-EG) / 'خطأ برمجي' (MSA); never 'باج'.",
+    "A program can have more than one bug; after fixing the first, test again.",
+    "Step mode must not change the program's behaviour; only its speed.",
+    "Keep programs to 6 steps or fewer at band A.",
+    "Praise effort and strategy, never intelligence or speed (copy lexicon).",
+    "Never present a bug as failure; avoid banned phrases such as 'غلط!' and 'wrong!'."
+   ]
+  }
+ ]
+}
