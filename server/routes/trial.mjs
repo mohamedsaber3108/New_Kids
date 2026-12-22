@@ -9,7 +9,7 @@ import {getMission, isV2, missionPublic, scoreStep, hintFor, stepOf} from '../en
 export const TRIAL_PER_WORLD = 3;
 const DOMAIN_ORDER = ['ai', 'code', 'eng', 'ent', 'ct', 'math', 'life'];
 
-const FEEDBACK = {
+export const FEEDBACK = {
   correct: {ar: 'أحسنت، إجابتك صحيحة.', en: 'Well done, that is correct.'},
   near_miss: {ar: 'قريب. جرّب مرة أخرى.', en: 'Close. Try once more.'},
   incorrect: {ar: 'لننظر في طريقة أخرى.', en: 'Let’s look at another way.'},

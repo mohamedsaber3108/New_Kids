@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {CheckCircle2, Hourglass, ChevronDown, Play} from 'lucide-react';
+import {CheckCircle2, Hourglass, ChevronDown, Play, Lock} from 'lucide-react';
 import {api} from './api';
 import {WorldIcon} from './ui/WorldIcon.jsx';
 
@@ -10,7 +10,7 @@ export const DOMAIN_NAME = {
   ai: ['الذكاء الاصطناعي', 'AI'], code: ['البرمجة', 'Coding'], eng: ['الإنجليزية', 'English'], ent: ['ريادة الأعمال', 'Entrepreneurship'],
   ct: ['التفكير', 'Thinking'], math: ['الرياضيات', 'Math'], life: ['الحياة والرفاه', 'Life and wellbeing'],
 };
-const SLOT_NAME = {
+export const SLOT_NAME = {
   learn: ['تعلّم', 'Learn'], practice: ['تدريب', 'Practice'], apply: ['تطبيق', 'Apply'], challenge: ['تحدٍّ', 'Challenge'],
   level_project: ['مشروع المستوى', 'Level project'], situation: ['موقف', 'Situation'], simulation: ['محاكاة', 'Simulation'],
 };
@@ -20,14 +20,15 @@ export const domainName = (d, lang) => (DOMAIN_NAME[d] || [d, d])[lang === 'ar' 
 const agesText = (band, tr) => { const a = AGES[band]; return a ? tr(`من ${a[0]} إلى ${a[1]} سنوات`, `ages ${a[0]} to ${a[1]}`) : ''; };
 
 /** The 16 missions of one level. One status line stays on screen so a screen reader hears when the list is ready. */
-export function CatalogLevelList({domain, level, tr, lang}) {
+export function CatalogLevelList({domain, level, tr, lang, planLocked = false}) {
   const [data, setData] = useState(null);
+  const [skills, setSkills] = useState([]);
   const [error, setError] = useState(false);
   const [tick, setTick] = useState(0);
   useEffect(() => {
     let live = true;
     setData(null); setError(false);
-    api('/curriculum/catalog/' + domain + '/' + level).then(r => { if (live) setData(r.missions); }).catch(() => { if (live) setError(true); });
+    api('/curriculum/catalog/' + domain + '/' + level).then(r => { if (live) { setData(r.missions); setSkills(r.skills || []); } }).catch(() => { if (live) setError(true); });
     return () => { live = false; };
   }, [domain, level, tick]);
   const ready = data ? data.filter(m => m.playable).length : 0;
@@ -37,11 +38,15 @@ export function CatalogLevelList({domain, level, tr, lang}) {
   return <div className="catalog-level">
     <p className="catalog-count" role="status" aria-live="polite" data-testid="catalog-level-count">{line}</p>
     {error && <button type="button" className="btn outline" onClick={() => setTick(t => t + 1)}>{tr('حاول مرة أخرى', 'Try again')}</button>}
+    {skills.length > 0 && <div className="catalog-skills" data-testid="catalog-skills"><strong>{tr('ماذا يتعلّم الطفل هنا', 'What a child learns here')}</strong><ul>{skills.map(k => <li key={k.id}>{lang === 'ar' ? k.nameAr : k.nameEn}</li>)}</ul></div>}
+    {planLocked && <p className="catalog-lock" data-testid="catalog-lock"><Lock size={16} aria-hidden="true"/> {tr('هذا المستوى يُفتح مع باقة.', 'This level opens with a plan.')} <a href="/pricing">{tr('شاهد الباقات', 'See the plans')}</a></p>}
     {data && <ul className="catalog-list">
       {data.map(m => <li key={m.id} className="catalog-card" data-status={m.status} data-slot={m.slot} data-testid="catalog-card">
         <span className="catalog-slot">{SLOT_NAME[m.slot]?.[lang === 'ar' ? 0 : 1] || m.slot}</span>
         <h4>{(lang === 'ar' ? m.titleAr : m.titleEn) || m.titleEn || m.titleAr}</h4>
-        {m.playable && m.contentId
+        {m.playable && m.contentId && planLocked
+          ? <span className="catalog-status is-locked"><Lock size={16} aria-hidden="true"/>{tr('تُفتح مع باقة', 'Opens with a plan')}</span>
+          : m.playable && m.contentId
           ? <a className="catalog-play" href={'/app/missions/v2/' + encodeURIComponent(m.contentId)}><Play size={16} aria-hidden="true"/>{tr('العب الآن', 'Play now')}</a>
           : <span className="catalog-status is-soon"><Hourglass size={16} aria-hidden="true"/>{tr('قادمة قريبًا', 'Coming soon')}</span>}
         {m.playable && m.contentId && /^[a-z]+\.L01\.s[123]-learn-1$/.test(m.contentId) && <a className="catalog-try" href={'/try/' + m.contentId.split('.')[0] + '/' + encodeURIComponent(m.contentId)}>{tr('جرّبها بدون حساب', 'Try it without an account')}</a>}
@@ -58,6 +63,8 @@ export function CurriculumPage({tr, lang}) {
   const [openDomain, setOpenDomain] = useState(null);
   const [openLevel, setOpenLevel] = useState(null);
   const [tick, setTick] = useState(0);
+  const [paid, setPaid] = useState(false);
+  useEffect(() => { let live = true; api('/plans').then(r => { if (live) setPaid(!!r.paymentsEnabled); }).catch(() => {}); return () => { live = false; }; }, []);
   useEffect(() => {
     let live = true;
     setError(false);
@@ -86,15 +93,16 @@ export function CurriculumPage({tr, lang}) {
             <ChevronDown size={20} aria-hidden="true" className={open ? 'is-open' : ''}/>
           </button></h2>
           <div id={'cw-' + d.domain} hidden={!open}>
+            {open && <p className="catalog-sample"><a href={'/try/' + d.domain} data-testid="catalog-sample">{tr('جرّب 3 مهمات من هذا العالم بلا حساب', 'Try 3 missions of this world, no account')}</a></p>}
             {open && <ol className="catalog-levels">
               {d.levels.map(l => {
                 const lv = openLevel === l.level;
                 return <li key={l.level}>
                   <h3><button type="button" className="catalog-level-head" aria-expanded={lv} aria-controls={`cl-${d.domain}-${l.level}`} onClick={() => setOpenLevel(lv ? null : l.level)}>
                     <span>{tr('المستوى', 'Level')} {l.level}{comma} {agesText(l.band, tr)}</span>
-                    <small>{l.playable} / {l.total}</small>
+                    <small>{paid && l.level > 1 && <Lock size={14} aria-label={tr('يُفتح مع باقة', 'Opens with a plan')} role="img"/>} {l.playable} / {l.total}</small>
                   </button></h3>
-                  <div id={`cl-${d.domain}-${l.level}`} hidden={!lv}>{lv && <CatalogLevelList domain={d.domain} level={l.level} tr={tr} lang={lang}/>}</div>
+                  <div id={`cl-${d.domain}-${l.level}`} hidden={!lv}>{lv && <CatalogLevelList domain={d.domain} level={l.level} tr={tr} lang={lang} planLocked={paid && l.level > 1}/>}</div>
                 </li>;
               })}
             </ol>}

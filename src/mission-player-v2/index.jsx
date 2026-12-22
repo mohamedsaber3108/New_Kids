@@ -170,7 +170,8 @@ export function Activity({activity, lang, tr, onResponse, band}) {
 
 const guideOf = mission => companions.find(c => c.id === mission.companion) || companions[0];
 
-// `trial` (VP-2): {renderDone(missionId)} plays a trial mission without an account: other routes, nothing stored, progress kept by the page that owns the trial.
+// `trial` (VP-2): {renderDone(missionId), base?, query?} plays a mission without an account: other routes, nothing stored, progress kept by the page that owns the trial.
+// VP-8: the admin preview as a child uses the same prop with base '/admin/preview' and the band in `query`.
 export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   const [mission, setMission] = useState(null);
   const [stepN, setStepN] = useState(1);
@@ -205,7 +206,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
     let live = true;
     setLocked(false);
     if (trial) {
-      api('/trial/missions/' + missionId).then(m => { if (live) { setMission(m.mission); setStepN(m.mission.steps[0].n); } })
+      api((trial.base || '/trial') + '/missions/' + missionId + (trial.query || '')).then(m => { if (live) { setMission(m.mission); setStepN(m.mission.steps[0].n); } })
         .catch(() => { if (live) setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
       return () => { live = false; };
     }
@@ -235,7 +236,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   async function submit() {
     setError('');
     try {
-      const result = await api(trial ? '/trial/missions/' + missionId + '/steps/' + stepN + '/answer' : '/learner/missions/' + missionId + '/steps/' + stepN + '/answer', {method: 'POST', body: trial ? {response, hintsUsed: hintsTaken} : {response}});
+      const result = await api(trial ? (trial.base || '/trial') + '/missions/' + missionId + '/steps/' + stepN + '/answer' : '/learner/missions/' + missionId + '/steps/' + stepN + '/answer', {method: 'POST', body: trial ? {response, hintsUsed: hintsTaken} : {response}});
       setFeedback(result);
       if (!result.next_hint_available) setHintDone(true);
       if (result.correct) {
@@ -247,7 +248,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   async function nextHint() {
     setError('');
     try {
-      const next = await api(trial ? '/trial/hint' : '/hints', {method: 'POST', body: trial ? {mission_id: missionId, step: stepN, used: hintsTaken} : {mission_id: missionId, step: stepN}});
+      const next = await api(trial ? (trial.base || '/trial') + '/hint' : '/hints', {method: 'POST', body: trial ? {mission_id: missionId, step: stepN, used: hintsTaken} : {mission_id: missionId, step: stepN}});
       if (next && next.rung != null) {
         setHint(next); setHintsTaken(next.rung);
         if (next.rung >= step.activity.hints_count) setHintDone(true);

@@ -16,6 +16,7 @@ import {handleSkillRoutes} from './routes/skills.mjs';
 import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleTodayRoutes} from './routes/today.mjs';
 import {handleWeekSummaryRoutes} from './routes/week-summary.mjs';
+import {handleContentAdminRoutes} from './routes/content-admin.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleTrialRoutes} from './routes/trial.mjs';
@@ -405,6 +406,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited,clientIp}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
         if(await handleTodayRoutes({db,s,method,p,res,json,requireRole,snapshot,now,planGate:level=>missionGate(db,s.learner_id,level,{paymentsEnabled:paymentsOn()}),practiceOn:skillId=>flagOn('GENERATED_PRACTICE')&&generators.eligible().some(d=>d.skills.includes(skillId))}))return;
+        if(await handleContentAdminRoutes({db,s,method,p,url,req,res,json,fail,body,requireRole,limited}))return;
         if(await handleWeekSummaryRoutes({db,s,method,p,res,json,requireRole,snapshot,now,planGateFor:learnerId=>level=>missionGate(db,learnerId,level,{paymentsEnabled:paymentsOn()})}))return;
         if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions,cmsMode());return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
         if(method==='GET'&&p==='/api/auth/me')return json(res,200,s?{authenticated:true,role:s.learner_id?'LEARNER':s.role,name:s.display_name,email:s.learner_id?undefined:s.email,learnerId:s.learner_id,guardianApproved:!!s.guardian_approved_at,emailVerified:!!s.email_verified_at,emailVerificationRequired:requireEmailVerification,staffRole:staffRole(s)}:{authenticated:false});

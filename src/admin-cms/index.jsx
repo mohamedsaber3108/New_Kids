@@ -1,4 +1,5 @@
 // T015 (P-22): admin CMS. Tree, editor, preview, workflow and versions.
+import {Tabs} from '../admin-content/index.jsx';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {api} from '../api.js';
 import './admin-cms.css';
@@ -84,6 +85,7 @@ export function AdminCms({tr, lang, nav}) {
   return <div className="app-content admin-cms">
     <button className="back-link" onClick={() => nav('/admin')}>{lang === 'ar' ? '→' : '←'} {tr('الإدارة', 'Admin')}</button>
     <h1>{tr('نظام المحتوى', 'Content CMS')}</h1>
+    <Tabs tr={tr} nav={nav} current="/admin/content"/>
     {error && <div role="alert" className="form-error">{error}</div>}
     {saved && <p role="status" className="form-success">{saved}</p>}
     {drift.length > 0 && <p role="note" className="cms-note">{tr('تغيّر ملف المهمات الأصلي بعد الاستيراد لهذه المهمات، والمتعلمون يرون النسخة المستوردة. لتغييرها أنشئ مسودة وانشرها: ', 'The original mission file changed after import for these missions. Learners see the imported version. To change it, create a draft and publish: ')}<bdi dir="ltr">{drift.join(', ')}</bdi></p>}
