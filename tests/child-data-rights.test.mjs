@@ -49,6 +49,7 @@ const covered={
   evidence_observations:d=>d.childData?.evidenceObservations.length>0&&d.childData.evidenceObservations.every(o=>!JSON.stringify(o).includes(MARK)), // T007: names and directions only
   elo_learner_skills:d=>d.childData?.eloRatings.length>0, // T011: rating per skill, rounded
   learner_level_position:d=>d.childData?.levelPositions?.some(p=>p.domain==='math'&&p.currentLevel===9), // T013: domain and level
+  learner_codes:d=>d.childData?.signInCode?.kind==='digits'&&Object.keys(d.childData.signInCode).sort().join()==='kind,setAt', // VP-1: that a code exists and its kind, never the code or its hash
   guardian_notices:d=>d.childData?.supportNotices?.some(n=>n.kind==='CHILD_NEEDS_SUPPORT')&&d.childData.supportNotices.every(n=>Object.keys(n).sort().join()==='createdAt,kind,seenAt'), // GAP-T014: the type and the times, never a word of the child
   practice_items:d=>d.childData?.practiceItems?.some(i=>i.skillId==='math.L05.s2'&&i.correct===1&&!('seed' in i)&&!('publicHash' in i)), // T019: skill, generator, result; never the seed
   mission_step_progress:d=>d.childData?.missionSteps?.some(s=>s.missionId==='m-test'&&s.step===1&&s.correct===1), // T014: step and result, not the response text
@@ -77,6 +78,7 @@ before(async()=>{
   app.db.prepare('INSERT INTO learner_level_position VALUES(?,?,?,?)').run(lid,'math',9,at); // T013
   app.db.prepare('INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,?,?,?,?)').run(lid,'m-test',1,'{}',1,0,0,at); // T014
   app.db.prepare('INSERT INTO guardian_notices(id,guardian_id,learner_id,kind,created_at) VALUES(?,?,?,?,?)').run(randomUUID(),gid,lid,'CHILD_NEEDS_SUPPORT',at); // GAP-T014
+  app.db.prepare('INSERT INTO learner_codes(learner_id,code_hash,kind,set_at) VALUES(?,?,?,?)').run(lid,'x:y','digits',at); // VP-1
   app.db.prepare('INSERT INTO practice_items(token,learner_id,skill_id,generator_id,generator_version,seed,target,difficulty,day_index,counter,public_hash,layout_hash,created_at,answered_at,correct) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)').run('c'.repeat(32),lid,'math.L05.s2','gen.math.mult_arrays',1,'d'.repeat(64),700,700,1,0,'e'.repeat(32),'f'.repeat(32),at,at,1); // T019
   f={guardianId:gid,learnerId:lid,learner:'kids_session='+lt,guardian:'kids_session='+gt};
   const L=(path,method,body)=>call(path,{method,cookie:f.learner,body}),G=(path,method,body)=>call(path,{method,cookie:f.guardian,body});

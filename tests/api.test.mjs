@@ -318,7 +318,8 @@ test('guardian email verification uses one-time links and gates child creation w
   assert.equal((await call('/api/auth/verify-email',{method:'POST',body:{token}})).status,200);
   assert.equal((await call('/api/auth/verify-email',{method:'POST',body:{token}})).status,400);
   assert.equal((await call('/api/auth/me',{cookie:guardian.cookie})).data.emailVerified,true);
-  assert.equal((await call('/api/admin/guardians/'+id+'/approve',{method:'POST',cookie:admin.cookie,body:{attestation:true}})).status,200);
+  // VP-1: the checked email is the approval; no staff step is needed any more
+  assert.equal((await call('/api/auth/me',{cookie:guardian.cookie})).data.guardianApproved,true);
   assert.equal((await call('/api/guardians/learners',{method:'POST',cookie:guardian.cookie,body:{nickname:'Learner',ageBand:'10-12'}})).status,201);
  }finally{await new Promise(resolve=>app.server.close(resolve));app.db.close()}
 });
