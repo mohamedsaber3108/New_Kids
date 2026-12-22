@@ -29,3 +29,14 @@ test('reduced motion: the landing buttons and choices stop moving',()=>{
  const block=landingCss.slice(landingCss.indexOf('@media (prefers-reduced-motion:reduce)'));
  assert.ok(block.includes('transition:none')&&block.includes('transform:none'));
 });
+
+// VP-5: the landing may move while the child scrolls, but only once and only gently: a transition on opacity and a short move, never a loop, and off for reduced motion.
+test('landing sections: reveal is a one-time transition, no loop, no keyframes, and it is off for reduced motion',()=>{
+ const sections=readFileSync(new URL('../src/landing-sections.jsx',import.meta.url),'utf8');
+ assert.ok(sections.includes('prefers-reduced-motion: reduce')&&sections.includes('seen.disconnect()'),'the observer stops after the first time and respects reduced motion');
+ assert.ok(sections.includes("getBoundingClientRect().top < window.innerHeight"),'what is already on screen is never hidden');
+ assert.ok(!/infinite|@keyframes/.test(landingCss),'nothing loops');
+ const block=landingCss.slice(landingCss.indexOf('.reveal{'));
+ assert.ok(/transition:opacity[^}]*transform/.test(block)&&block.includes('.reveal-pending{opacity:0;transform:translateY('),'opacity and a short move only');
+ assert.ok(/@media \(prefers-reduced-motion:reduce\)\{\.reveal,\.reveal-pending\{transition:none;transform:none;opacity:1\}\}/.test(block),'reduced motion shows everything at once');
+});

@@ -77,3 +77,27 @@
 
 /* VP-2: the way from the one-question taste to the real trial missions */
 .mini-mission__more{display:inline-flex;align-items:center;min-block-size:var(--usam-space-48);font-weight:700;text-decoration:underline}
+
+/* VP-5: the worlds as drawn cards, the plans, and a one-time reveal while scrolling. Transitions only: nothing repeats, nothing loops. */
+.world-grid--seven{list-style:none;margin:0;padding:0;display:grid;gap:var(--usam-space-16);grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.world-grid--seven>li{display:grid}
+.world-card--try{display:grid;padding:0}
+.world-card-link{display:grid;gap:var(--usam-space-8);align-content:start;padding:var(--usam-space-24);color:var(--usam-ink);text-decoration:none}
+.world-card-link h3{margin:var(--usam-space-8) 0 0}
+.world-card-link p{margin:0;color:var(--usam-ink-muted)}
+.world-card--try .world-card-footer{display:flex;justify-content:space-between;align-items:center;gap:var(--usam-space-12);margin-block-start:var(--usam-space-8);padding-block-start:var(--usam-space-12);font-weight:700}
+.world-card-link[data-domain=ai]{border-block-start:var(--usam-space-8) solid var(--usam-world-ai)}
+.world-card-link[data-domain=code]{border-block-start:var(--usam-space-8) solid var(--usam-world-code)}
+.world-card-link[data-domain=eng]{border-block-start:var(--usam-space-8) solid var(--usam-world-eng)}
+.world-card-link[data-domain=ent]{border-block-start:var(--usam-space-8) solid var(--usam-world-ent)}
+.world-card-link[data-domain=ct]{border-block-start:var(--usam-space-8) solid var(--usam-world-ct)}
+.world-card-link[data-domain=math]{border-block-start:var(--usam-space-8) solid var(--usam-world-math)}
+.world-card-link[data-domain=life]{border-block-start:var(--usam-space-8) solid var(--usam-world-life)}
+.landing-plan-grid{list-style:none;margin:0;padding:0;display:grid;gap:var(--usam-space-16);grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.landing-plan{display:grid;gap:var(--usam-space-8);padding:var(--usam-space-24);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface);color:var(--usam-ink)}
+.landing-plan h3,.landing-plan p{margin:0}
+.landing-plan-price strong{font-size:2rem}
+.landing-plan-note{margin:var(--usam-space-16) 0 0;color:var(--usam-ink-muted)}
+.reveal{transition:opacity var(--usam-duration-base) var(--usam-ease-standard) var(--reveal-delay,0ms),transform var(--usam-duration-base) var(--usam-ease-standard) var(--reveal-delay,0ms)}
+.reveal-pending{opacity:0;transform:translateY(var(--usam-space-16))}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal-pending{transition:none;transform:none;opacity:1}}
