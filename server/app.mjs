@@ -18,6 +18,7 @@ import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
 import {handleFamilyRoutes} from './routes/family.mjs';
+import {isKnownPage} from './spa-routes.mjs';
 import {handleAdminSecurityRoutes,stepUpActive,clearStepUp} from './routes/admin-security.mjs';
 import {routeAllowed,permissionFor,STEP_UP_PERMISSIONS,TOP_ROLES} from './engines/admin/permissions.mjs';
 import {createVault,masterKey} from './engines/admin/vault.mjs';
@@ -355,7 +356,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method!=='GET'&&method!=='HEAD'){const origin=req.headers.origin;if((publicOrigin&&origin!==publicOrigin)||(!publicOrigin&&origin&&origin!==new URL((req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host).origin)){return fail(res,403,'origin_mismatch')}}
         if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,commit:liveCommit,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
         if(method==='GET'&&p==='/api/health/ready'){db.prepare('SELECT 1 AS ok').get();return json(res,200,{ok:true,ready:true,service:'usam-kids-api',requestId});}
-        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db)});
+        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db),childConsentStep:flagOn('CHILD_CONSENT_STEP'),emailVerification:requireEmailVerification,manualApproval:flagOn('GUARDIAN_MANUAL_APPROVAL')});
         const s=session(req);
         // GAP-T014: a child's JSON write is read once for distress words (flag DISTRESS_SCREEN). Practice answers are code outputs, not free text.
         if(s?.learner_id&&(method==='POST'||method==='PUT'||method==='PATCH')&&!p.startsWith('/api/learner/practice/')&&(req.headers['content-type']||'').startsWith('application/json')&&flagOn('DISTRESS_SCREEN')){
@@ -842,9 +843,10 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
       }
       if(method!=='GET'&&method!=='HEAD')return fail(res,405,'method_not_allowed');
       let file=resolve(dist,'.'+decodeURIComponent(p));if(!file.startsWith(dist+sep)&&file!==dist)return fail(res,403,'forbidden');
-      try{const info=await stat(file);if(info.isDirectory())file=join(file,'index.html')}catch{file=join(dist,'index.html')}
+      let fallback=false;try{const info=await stat(file);if(info.isDirectory())file=join(file,'index.html')}catch{file=join(dist,'index.html');fallback=true}
       let bytes;try{bytes=await readFile(file)}catch{return fail(res,404,'not_found')}
-      res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':file.includes('/assets/')?'public, max-age=31536000, immutable':'no-cache',...securityHeaders});res.end(method==='HEAD'?undefined:bytes);
+      // VP-1: an address the app does not have is a real 404 (the app is still sent, so its not-found page shows)
+      res.writeHead(fallback&&!isKnownPage(p)?404:200,{'Content-Type':mime[extname(file)]||'application/octet-stream','Cache-Control':file.includes('/assets/')?'public, max-age=31536000, immutable':'no-cache',...securityHeaders});res.end(method==='HEAD'?undefined:bytes);
     }catch(e){if(e.status)return fail(res,e.status,e.message);console.error('API error',requestId,e?.message);fail(res,500,'server_error')}
   }
   const server=http.createServer(handler);
