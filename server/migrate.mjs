@@ -896,13 +896,17 @@ export const migrations = [
         status TEXT NOT NULL DEFAULT 'planned' CHECK(status IN ('planned','draft','reviewed','published')),
         content_id TEXT,
         source TEXT NOT NULL DEFAULT 'kit-brief',
-        updated_at TEXT NOT NULL
+        updated_at TEXT NOT NULL,
+        CHECK(status <> 'published' OR content_id IS NOT NULL),
+        CHECK(json_valid(skills_json))
       );
-      CREATE INDEX IF NOT EXISTS catalog_missions_level ON catalog_missions(domain, level, seq);
+      CREATE UNIQUE INDEX IF NOT EXISTS catalog_missions_level ON catalog_missions(domain, level, seq);
       CREATE INDEX IF NOT EXISTS catalog_missions_status ON catalog_missions(status, domain);`);
     },
     // Down: the rows are lost; they are made again from the file server/content/curriculum/catalog.json at the next boot after the migration runs again.
     down(db) {
+      // statuses and links cannot be rebuilt from the file, so a table with progress is not removed by accident
+      if (db.prepare("SELECT 1 FROM catalog_missions WHERE status <> 'planned' OR content_id IS NOT NULL LIMIT 1").get()) throw new Error('catalog_has_progress: back up and reset the statuses first');
       db.exec('DROP TABLE IF EXISTS catalog_missions');
     },
   },

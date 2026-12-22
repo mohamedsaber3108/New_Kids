@@ -2,8 +2,9 @@
 // VP-10 step 1: the 2,688 mission briefs of the kit (168 levels x 16) as one small file the server can read at boot.
 // Source: kit/03_CURRICULUM/briefs/briefs.jsonl (objective, band, skills) and kit/03_CURRICULUM/specs/*.jsonl (skill names, activity types).
 // Output: server/content/curriculum/catalog.json. Run `node scripts/build-catalog-briefs.mjs` to write it, or with --check to compare (the test does this).
-// Only what a child or parent may see is copied: titles, the objective, the band, the skills and the primary activity type. The knowledge cards,
-// answer material, misconceptions and factory acceptance rules of the briefs stay in the kit.
+// Only what a child or parent may see is copied: titles, the band, the skills and the primary activity type. The objective text is NOT copied: in a brief it is the
+// key sentence of the lesson (learn) or the mastery evidence (practice), which a child must not read before playing. Knowledge cards, answer material,
+// misconceptions and factory acceptance rules stay in the kit.
 import {readFileSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {DOMAIN_WORLD} from '../server/content/pillars.mjs';
@@ -31,7 +32,7 @@ export function buildCatalog() {
     const titleAr = core ? spec.skill_ar : (SLOT_AR[b.slot] + ': ' + first.ar);
     return {
       id: b.spec_id, kind: b.kind, slot: b.slot, domain: b.domain, world: DOMAIN_WORLD[b.domain], level: b.level, band: b.band,
-      skills: b.skills, titleAr, titleEn, objectiveAr: core ? b.objective.ar : null, objectiveEn: core ? b.objective.en : null,
+      skills: b.skills, titleAr, titleEn,
       activity: core ? (spec.activities?.primary || null) : (spec.activity?.type || spec.activity || b.kind),
     };
   });

@@ -20,18 +20,18 @@ export function catalogFile() {
 
 /** Idempotent. Returns how many rows were added. */
 export function importCatalog(db, at, file = catalogFile()) {
-  const find = db.prepare('SELECT title_ar,title_en,objective_ar,objective_en,activity,band,seq FROM catalog_missions WHERE id=?');
+  const find = db.prepare('SELECT kind,slot,domain,world,level,skills_json,title_ar,title_en,activity,band,seq FROM catalog_missions WHERE id=?');
   const ins = db.prepare(`INSERT INTO catalog_missions(id,kind,slot,domain,world,level,band,seq,skills_json,title_ar,title_en,objective_ar,objective_en,activity,status,source,updated_at)
     VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,'planned','kit-brief',?)`);
-  const upd = db.prepare('UPDATE catalog_missions SET title_ar=?,title_en=?,objective_ar=?,objective_en=?,activity=?,band=?,seq=?,updated_at=? WHERE id=?');
+  const upd = db.prepare('UPDATE catalog_missions SET kind=?,slot=?,domain=?,world=?,level=?,skills_json=?,title_ar=?,title_en=?,activity=?,band=?,seq=?,updated_at=? WHERE id=?');
   let added = 0;
   const run = fn => { if (db.isTransaction) return fn(); db.exec('BEGIN IMMEDIATE'); try { fn(); db.exec('COMMIT'); } catch (e) { try { db.exec('ROLLBACK'); } catch { /* closed */ } throw e; } };
   run(() => {
     for (const e of file.items) {
       const have = find.get(e.id);
-      if (!have) { ins.run(e.id, e.kind, e.slot, e.domain, e.world, e.level, e.band, e.seq, JSON.stringify(e.skills), e.titleAr, e.titleEn, e.objectiveAr, e.objectiveEn, e.activity, at); added += 1; }
-      else if (have.title_ar !== e.titleAr || have.title_en !== e.titleEn || have.objective_ar !== e.objectiveAr || have.objective_en !== e.objectiveEn || have.activity !== e.activity || have.band !== e.band || have.seq !== e.seq) {
-        upd.run(e.titleAr, e.titleEn, e.objectiveAr, e.objectiveEn, e.activity, e.band, e.seq, at, e.id);
+      if (!have) { ins.run(e.id, e.kind, e.slot, e.domain, e.world, e.level, e.band, e.seq, JSON.stringify(e.skills), e.titleAr, e.titleEn, e.objectiveAr ?? null, e.objectiveEn ?? null, e.activity, at); added += 1; }
+      else if (have.kind !== e.kind || have.slot !== e.slot || have.domain !== e.domain || have.world !== e.world || have.level !== e.level || have.skills_json !== JSON.stringify(e.skills) || have.title_ar !== e.titleAr || have.title_en !== e.titleEn || have.activity !== e.activity || have.band !== e.band || have.seq !== e.seq) {
+        upd.run(e.kind, e.slot, e.domain, e.world, e.level, JSON.stringify(e.skills), e.titleAr, e.titleEn, e.activity, e.band, e.seq, at, e.id);
       }
     }
   });
@@ -59,7 +59,8 @@ export function catalogSummary(db) {
   return {total: all, playable: total.published, published: total.published, byStatus: total, domains};
 }
 
-const view = r => ({id: r.id, kind: r.kind, slot: r.slot, seq: r.seq, domain: r.domain, world: r.world, level: r.level, band: r.band, skills: JSON.parse(r.skills_json), titleAr: r.title_ar, titleEn: r.title_en, objectiveAr: r.objective_ar, objectiveEn: r.objective_en, activity: r.activity, status: r.status, playable: r.status === 'published', contentId: r.status === 'published' ? r.content_id : null});
+/** The public view folds draft and reviewed into `planned` (the build pipeline is not a child's business) and shows a mission id only for a published row. Staff see the real status and the link. */
+const view = (r, staff = false) => ({id: r.id, kind: r.kind, slot: r.slot, seq: r.seq, domain: r.domain, world: r.world, level: r.level, band: r.band, skills: JSON.parse(r.skills_json), titleAr: r.title_ar, titleEn: r.title_en, objectiveAr: r.objective_ar, objectiveEn: r.objective_en, activity: r.activity, status: staff || r.status === 'published' ? r.status : 'planned', playable: r.status === 'published', contentId: staff || r.status === 'published' ? r.content_id : null});
 
 /** The 16 missions of one level, in order. */
 export function catalogLevel(db, domain, level) {
@@ -67,14 +68,20 @@ export function catalogLevel(db, domain, level) {
 }
 
 /** For staff: a filtered list (status, domain, level, band), at most `limit` rows. */
-export function catalogList(db, {status = null, domain = null, level = null, band = null, limit = 200, offset = 0} = {}) {
+export function catalogList(db, {status = null, domain = null, level = null, band = null, limit = 200, offset = 0, staff = false} = {}) {
   const where = [], args = [];
   if (status) { where.push('status=?'); args.push(status); }
   if (domain) { where.push('domain=?'); args.push(domain); }
   if (level) { where.push('level=?'); args.push(level); }
   if (band) { where.push('band=?'); args.push(band); }
   const sql = 'SELECT * FROM catalog_missions' + (where.length ? ' WHERE ' + where.join(' AND ') : '') + ' ORDER BY domain,level,seq LIMIT ? OFFSET ?';
-  return db.prepare(sql).all(...args, Math.min(Math.max(limit, 1), 500), Math.max(offset, 0)).map(view);
+  return db.prepare(sql).all(...args, Math.min(Math.max(limit, 1), 500), Math.max(offset, 0)).map(r => view(r, staff));
+}
+
+/** Rows whose brief is no longer in the file (a level was renamed or removed in the kit). They stay; staff see the number. */
+export function catalogOrphans(db, file = catalogFile()) {
+  const known = new Set(file.items.map(e => e.id));
+  return db.prepare('SELECT id FROM catalog_missions').all().filter(r => !known.has(r.id)).length;
 }
 
 export const isDomain = d => PILLAR_DOMAINS.includes(d);

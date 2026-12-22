@@ -9,7 +9,7 @@ const base = 'http://127.0.0.1:' + app.server.address().port;
 let pass = 0, fail = 0;
 const ok = (name, cond, detail) => { if (cond) { pass++; console.log('  PASS ' + name); } else { fail++; console.log('  FAIL ' + name + ' -> ' + JSON.stringify(detail)); } };
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
-app.db.prepare("UPDATE catalog_missions SET status='published', content_id='demo' WHERE domain='math' AND level=1 AND seq<=3").run();   // three missions are ready, to see both states
+app.db.prepare("UPDATE catalog_missions SET status='published', content_id='demo-' || seq WHERE domain='math' AND level=1 AND seq<=3").run();   // three missions are ready, to see both states
 
 const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
 try {
@@ -35,14 +35,25 @@ try {
     ok(L + 'a level shows its 16 missions', await page.locator('[data-testid=catalog-card]').count() === 16);
     const cards = await page.locator('[data-testid=catalog-card]').allInnerTexts();
     ok(L + 'three cards say "' + ready + '" and thirteen say "' + soon + '"', cards.filter(t => t.includes(ready)).length === 3 && cards.filter(t => t.includes(soon)).length === 13, cards.slice(0, 2));
+    ok(L + 'a ready card has a play link to the mission player', await page.locator('[data-testid=catalog-card] a.catalog-play[href^="/app/missions/v2/demo-"]').count() === 3);
+    ok(L + 'the status line says how many are ready and what to do', (await page.locator('[data-testid=catalog-level-count]').getAttribute('role')) === 'status' && /3/.test(await page.locator('[data-testid=catalog-level-count]').innerText()));
+    ok(L + 'headings nest: one h1, h2 per world, h3 per level, h4 per mission', await page.locator('h1').count() === 1 && await page.locator('h2').count() === 7 && await page.locator('h3').count() === 24 && await page.locator('h4').count() === 16);
+    ok(L + 'every aria-controls points at an element that exists', await page.evaluate(() => [...document.querySelectorAll('[aria-controls]')].every(b => document.getElementById(b.getAttribute('aria-controls')))));
+    ok(L + 'no mission text of a brief objective is shown', !cards.join(' ').includes('By the end') && !cards.join(' ').includes('في الآخر الطفل'));
     ok(L + 'no horizontal overflow with the missions open', await overflow(page));
     if (process.env.SHOTS_DIR) await page.screenshot({path: process.env.SHOTS_DIR + '/curriculum-' + lang + '-' + width + '.png', fullPage: false});
-    // a second level replaces nothing and the first can be closed again
     await level1.press('Enter');
     ok(L + 'Enter closes the level', await page.locator('[data-testid=catalog-card]').count() === 0);
+    // Tab moves to the next control and Space opens a world too
+    await page.locator('.catalog-world[data-domain=ai] .catalog-world-head').focus();
+    await page.keyboard.press('Tab');
+    ok(L + 'Tab moves to the next world', await page.evaluate(() => document.activeElement?.closest('.catalog-world')?.getAttribute('data-domain') === 'code'));
+    await page.keyboard.press('Space');
+    ok(L + 'Space opens a world', (await page.locator('.catalog-world[data-domain=code] .catalog-world-head').getAttribute('aria-expanded')) === 'true');
     if (lang === 'ar') {
       const text = await page.locator('.catalog-page').innerText();
-      ok(L + 'no English eyebrow or internal note on the Arabic page', !/[A-Z]{4,}/.test(text) && !/rule-based|manual operational/i.test(text), text.slice(0, 200));
+      ok(L + 'no Latin letter at all on the Arabic page (no band letter, no English eyebrow, no internal note)', !/[A-Za-z]/.test(text), text.match(/[A-Za-z]+/g)?.slice(0, 5));
+      ok(L + 'ages are written for a child, with Western digits', text.includes('من 7 إلى 8 سنوات') && !/[\u0660-\u0669]/.test(text), text.slice(0, 160));
       ok(L + 'the page is right to left', (await page.evaluate(() => getComputedStyle(document.documentElement).direction)) === 'rtl' || (await page.evaluate(() => document.documentElement.dir)) === 'rtl');
     }
     ok(L + 'the header has a link to the curriculum', await page.locator('a[href="/curriculum"]').count() >= 1);
