@@ -7,6 +7,7 @@ import {PILLAR_DOMAINS} from '../content/pillars.mjs';
 import {LEVELS, WORLDS} from '../content/curriculum/levels.mjs';
 import {skillEvidence} from './skills.mjs';
 import {masteryRecords} from '../engines/mastery-store.mjs';
+import {catalogSummary, catalogLevel, catalogList, isDomain, STATUSES, LEVELS_PER_DOMAIN} from '../content/curriculum/catalog.mjs';
 import {entryLevelFor, levelPath, runPlacement, startPlacement} from '../engines/level-path.mjs';
 import {getPresentation} from './band.mjs';
 import {BAND_LETTER} from '../../src/presentation.js';
@@ -156,6 +157,24 @@ export async function handleCurriculumRoutes(h) {
     return json(res, 200, {learnerId, band: letterOf(presentation?.band), positions: levelPositions(db, learnerId)}), true;
   }
 
+  // VP-10: every mission brief is visible to everyone. No sign-in; titles, objectives, status only (never an answer, a card or a hint).
+  if (method === 'GET' && (p === '/api/curriculum/catalog' || p.startsWith('/api/curriculum/catalog/'))) {
+    if (limited('catalog:' + (req?.socket?.remoteAddress || 'x'), 120)) return fail(res, 429, 'rate_limited'), true;
+    if (p === '/api/curriculum/catalog') return json(res, 200, catalogSummary(db)), true;
+    const m = p.match(/^\/api\/curriculum\/catalog\/([a-z]{2,4})\/(\d{1,2})$/);
+    if (!m || !isDomain(m[1])) return fail(res, 404, 'not_found'), true;
+    const level = Number(m[2]);
+    if (level < 1 || level > LEVELS_PER_DOMAIN) return fail(res, 404, 'not_found'), true;
+    return json(res, 200, {domain: m[1], level, missions: catalogLevel(db, m[1], level)}), true;
+  }
+  if (method === 'GET' && p === '/api/admin/curriculum/catalog') {
+    if (!requireRole(res, s, ['ADMIN'])) return true;
+    const q = k => url.searchParams.get(k);
+    const status = q('status'), domain = q('domain'), band = q('band'), level = q('level') === null ? null : Number(q('level'));
+    if ((status && !STATUSES.includes(status)) || (domain && !isDomain(domain)) || (band && !['A', 'B', 'C', 'D'].includes(band)) || (level !== null && !(Number.isInteger(level) && level >= 1 && level <= LEVELS_PER_DOMAIN))) return fail(res, 400, 'invalid_filter'), true;
+    const num = (k, d) => { const n = Number(q(k)); return Number.isFinite(n) && q(k) !== null ? Math.trunc(n) : d; };
+    return json(res, 200, {summary: catalogSummary(db), missions: catalogList(db, {status, domain, level, band, limit: num('limit', 100), offset: num('offset', 0)})}), true;
+  }
   if (method === 'GET' && p === '/api/curriculum/levels') {
     if (!requireRole(res, s, ['LEARNER', 'GUARDIAN', 'ADMIN'])) return true;
     const domains = url.searchParams.getAll('domain'), askedAll = url.searchParams.getAll('learnerId');

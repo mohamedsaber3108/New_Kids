@@ -872,6 +872,40 @@ export const migrations = [
         BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`);
     },
   },
+  {
+    version: 28,
+    name: 'catalog_missions',
+    // VP-10 step 1: the 2,688 mission briefs of the kit (168 levels x 16) as rows, so every level shows all of its missions. A row is `planned` until a mission is built
+    // for it; then it points at the CMS mission (`content_id`) and goes draft, reviewed, published. Only `published` is playable. The rows hold titles and the objective only.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS catalog_missions(
+        id TEXT PRIMARY KEY,
+        kind TEXT NOT NULL CHECK(kind IN ('core_mission','level_project','situation','simulation')),
+        slot TEXT NOT NULL CHECK(slot IN ('learn','practice','apply','challenge','level_project','situation','simulation')),
+        domain TEXT NOT NULL CHECK(domain IN ('ai','code','eng','ent','ct','math','life')),
+        world TEXT NOT NULL,
+        level INTEGER NOT NULL CHECK(level BETWEEN 1 AND 24),
+        band TEXT NOT NULL CHECK(band IN ('A','B','C','D')),
+        seq INTEGER NOT NULL CHECK(seq >= 1),
+        skills_json TEXT NOT NULL,
+        title_ar TEXT NOT NULL,
+        title_en TEXT NOT NULL,
+        objective_ar TEXT,
+        objective_en TEXT,
+        activity TEXT,
+        status TEXT NOT NULL DEFAULT 'planned' CHECK(status IN ('planned','draft','reviewed','published')),
+        content_id TEXT,
+        source TEXT NOT NULL DEFAULT 'kit-brief',
+        updated_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS catalog_missions_level ON catalog_missions(domain, level, seq);
+      CREATE INDEX IF NOT EXISTS catalog_missions_status ON catalog_missions(status, domain);`);
+    },
+    // Down: the rows are lost; they are made again from the file server/content/curriculum/catalog.json at the next boot after the migration runs again.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS catalog_missions');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
