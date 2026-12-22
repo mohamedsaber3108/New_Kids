@@ -40,7 +40,8 @@ test('every companion is a drawing, not a text face', () => {
 
 test('the companions are told apart by what they wear', () => {
   const marks = new Set(people.map(p => draw({person: p}).match(/<g class="cf-acc">(.*?)<\/g>/)?.[1].slice(0, 60)));
-  assert.ok(marks.size >= 6, 'at least six different accessories, got ' + marks.size);
+  assert.ok(marks.size >= 9, 'at least nine different accessories, got ' + marks.size);
+  assert.ok(people.every(p => draw({person: p}).includes('cf-acc')), 'everyone wears one');
 });
 
 test('four moods draw four different faces', () => {
@@ -58,7 +59,9 @@ test('three looks by age: younger is rounder with bigger eyes', () => {
   const radius = look => Number(draw({person, look}).match(/class="cf-white"[^>]*rx="([\d.]+)"/)[1]);
   assert.ok(radius('young') > radius('mid') && radius('mid') > radius('older'));
   assert.equal(ui.lookForAge('A'), 'young');
-  assert.equal(ui.lookForAge('B'), 'young');
+  assert.equal(ui.lookForAge('B'), 'mid');
+  assert.equal(ui.lookForAge('9'), 'mid');
+  assert.equal(ui.lookForAge('8'), 'young');
   assert.equal(ui.lookForAge('C'), 'mid');
   assert.equal(ui.lookForAge('D'), 'older');
   assert.equal(ui.lookForAge('7'), 'young');

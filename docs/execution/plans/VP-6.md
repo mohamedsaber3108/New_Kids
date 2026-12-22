@@ -1,7 +1,7 @@
 # VP-6 plan: companions you want to look at
 
 ## Goal
-The companions stop being text faces and become drawn 2D characters (SVG). Each has a small accessory, four moods (idle, happy, thinking, encouraging) and three looks by age (young for bands A and B, mid for C, older for D). A child sees the companion of the mission in the mission player, and it reacts to what the child does.
+The companions stop being text faces and become drawn 2D characters (SVG). Each has a small accessory, four moods (idle, happy, thinking, encouraging) and three looks by age (young for band A, mid for B and C, older for D). A child sees the companion of the mission in the mission player, and it reacts to what the child does.
 
 ## Files
 `src/ui/Companion.jsx` (new), `src/companions.css` (new), `src/main.jsx`, `src/styles.css`, `src/public-journey.jsx`, `src/mission-player-v2/index.jsx`, `src/mission-player-v2/mission-player-v2.css`, `server/engines/activities/runtime.mjs`, `scripts/brand/make-character-sheet.mjs` (new), `tests/companions.test.mjs` (new), `tests/companions-browser.e2e.mjs` (new), `package.json`, `docs/execution/**`

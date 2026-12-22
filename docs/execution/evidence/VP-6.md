@@ -1,7 +1,7 @@
 # VP-6 evidence: companions you want to look at
 
 ## What a child can now do
-- See the companion of the mission (for example Codey) in the mission player. It looks young for bands A and B, in between for C, and older for D.
+- See the companion of the mission (for example Codey) in the mission player. It looks young for band A, in between for B and C, and older for D.
 - Watch it react: thinking after a hint, encouraging after a wrong answer, happy at the end of a mission and on the sign-up screen.
 - Meet the six guides on the public page `/characters`, each drawn with its own accessory.
 

@@ -34,7 +34,7 @@ h1{margin:0 0 8px}h2{margin:32px 0 12px}p{color:var(--usam-ink-muted);max-width:
 ${css}
 </style></head><body>
 <h1>USAM Kids character sheet</h1>
-<p>Made from the same component the product uses (src/ui/Companion.jsx). Four moods: idle, happy, thinking, encouraging. Three looks by age: young (6 to 8, bands A and B), mid (9 to 12, band C), older (13 to 15, band D).</p>
+<p>Made from the same component the product uses (src/ui/Companion.jsx). Four moods: idle, happy, thinking, encouraging. Three looks by age: young (6 to 8, band A), mid (9 to 12, bands B and C), older (13 to 15, band D).</p>
 ${section('All companions (idle, mid look)', companions.map(p => cell(p, {look: 'mid'}, `${p.en} · ${p.ar}`)))}
 ${section('Four moods (Azouz)', ui.MOODS.map(m => cell(companions[0], {mood: m, look: 'mid'}, m)))}
 ${section('Three looks by age (Codey, idle)', ui.LOOKS.map(l => cell(companions[2], {look: l}, l)))}

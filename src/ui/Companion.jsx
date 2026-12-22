@@ -13,7 +13,7 @@ export const LOOKS = ['young', 'mid', 'older'];
 export function lookForAge(value) {
   if (!value) return 'mid';
   const text = String(value).trim();
-  const band = {A: 'young', B: 'young', C: 'mid', D: 'older'}[text.toUpperCase()];
+  const band = {A: 'young', B: 'mid', C: 'mid', D: 'older'}[text.toUpperCase()];
   if (band) return band;
   const age = parseInt(text, 10);
   if (!Number.isFinite(age)) return 'mid';
@@ -26,16 +26,16 @@ const LookContext = createContext('mid');
 export const CompanionLook = ({look, children}) => <LookContext.Provider value={look}>{children}</LookContext.Provider>;
 
 const LOOK = {
-  young: {eye: 9.5, eyeY: 62, gap: 17, sx: 1, sy: 1, cheek: 1, brow: false},
-  mid: {eye: 8, eyeY: 62, gap: 17, sx: .96, sy: 1.02, cheek: .8, brow: false},
-  older: {eye: 6.5, eyeY: 63, gap: 17, sx: .9, sy: 1.05, cheek: .55, brow: true},
+  young: {eye: 9.5, eyeY: 62, apart: 17, sx: 1, sy: 1, cheek: 1, brow: false},
+  mid: {eye: 8, eyeY: 62, apart: 17, sx: .96, sy: 1.02, cheek: .8, brow: false},
+  older: {eye: 6.5, eyeY: 63, apart: 17, sx: .9, sy: 1.05, cheek: .55, brow: true},
 };
 
 // the accessory each companion wears, so the six first friends and the six helpers are told apart at a glance
-const KIND = {azouz: 'ears', luma: 'long', codey: 'antenna', nova: 'star', mira: 'curl', adam: 'cap', zein: 'cap', rami: 'goggles', faris: 'ears', tala: 'curl', byte: 'antenna', nour: 'sprout'};
+const KIND = {azouz: 'ears', luma: 'long', codey: 'antenna', nova: 'star', mira: 'curl', adam: 'cap', zein: 'cap', rami: 'goggles', faris: 'crest', tala: 'bow', byte: 'antenna', nour: 'sprout', rex: 'crest', zara: 'bow', atlas: 'phones'};
 
 // a cap and goggles are worn in front of the head; everything else grows from behind it
-const WORN = ['cap', 'goggles'];
+const WORN = ['cap', 'goggles', 'bow', 'phones'];
 
 function Accessory({kind}) {
   switch (kind) {
@@ -53,20 +53,26 @@ function Accessory({kind}) {
       return <g className="cf-acc"><rect x="26" y="28" width="68" height="12" rx="6"/><circle className="cf-glass" cx="44" cy="34" r="9"/><circle className="cf-glass" cx="76" cy="34" r="9"/></g>;
     case 'sprout':
       return <g className="cf-acc"><path className="cf-line" d="M60 20c0-8 0-12-2-16"/><path className="cf-leaf" d="M58 6c-10-8-20-2-20 4 8 2 16 0 20-4z"/><path className="cf-leaf" d="M60 10c8-8 20-4 20 2-8 4-16 2-20-2z"/></g>;
+    case 'bow':
+      return <g className="cf-acc"><path d="M82 24l-14-8v16z"/><path d="M82 24l14-8v16z"/><circle cx="82" cy="24" r="4.5" className="cf-spark"/></g>;
+    case 'crest':
+      return <g className="cf-acc"><path d="M42 24l6-18 6 14 6-20 6 20 6-14 6 18z"/></g>;
+    case 'phones':
+      return <g className="cf-acc"><path className="cf-line" d="M22 66C22 22 98 22 98 66"/><rect x="12" y="56" width="14" height="26" rx="6"/><rect x="94" y="56" width="14" height="26" rx="6"/></g>;
     default:
       return <g className="cf-acc"><circle cx="30" cy="26" r="13"/><circle cx="90" cy="26" r="13"/><circle className="cf-inner" cx="30" cy="26" r="6"/><circle className="cf-inner" cx="90" cy="26" r="6"/></g>;
   }
 }
 
 function Eyes({look, mood, blink}) {
-  const {eye, eyeY, gap} = look;
+  const {eye, eyeY, apart} = look;
   const dx = mood === 'thinking' ? 2.6 : 0;
   const dy = mood === 'thinking' ? -2.4 : 0;
   const closed = mood === 'happy';
   const one = x => closed
     ? <path key={x} className="cf-closed" d={`M${x - eye} ${eyeY + 2}q${eye} -${eye * 1.5} ${eye * 2} 0`}/>
     : <g key={x}><ellipse className="cf-white" cx={x} cy={eyeY} rx={eye} ry={eye * 1.12}/><circle className="cf-pupil" cx={x + dx} cy={eyeY + dy + 1} r={eye * .58}/><circle className="cf-shine" cx={x + dx + eye * .22} cy={eyeY + dy - eye * .12} r={eye * .2}/></g>;
-  return <g className="cf-eyes" data-blink={blink ? 'true' : 'false'}>{one(60 - gap)}{one(60 + gap)}</g>;
+  return <g className="cf-eyes" data-blink={blink ? 'true' : 'false'}>{one(60 - apart)}{one(60 + apart)}</g>;
 }
 
 function Face({look, mood}) {
@@ -97,7 +103,7 @@ function useBlink(live) {
       wait = setTimeout(() => { setBlink(true); shut = setTimeout(() => { setBlink(false); plan(); }, 140); }, 2600 + Math.random() * 3200);
     };
     plan();
-    return () => { clearTimeout(wait); clearTimeout(shut); };
+    return () => { clearTimeout(wait); clearTimeout(shut); setBlink(false); };
   }, [live]);
   return blink;
 }
