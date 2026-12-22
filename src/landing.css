@@ -48,7 +48,7 @@
 @media (max-width:850px){
   .landing-hero{grid-template-columns:minmax(0,1fr);gap:var(--usam-space-32);padding:var(--usam-space-32) var(--usam-space-16) var(--usam-space-32)}
   .proof-steps{grid-template-columns:minmax(0,1fr)}
-  .landing .world-grid{display:flex;overflow-x:auto;gap:var(--usam-space-12);padding-block-end:var(--usam-space-8)}
+  .landing .world-grid:not(.world-grid--seven){display:flex;overflow-x:auto;gap:var(--usam-space-12);padding-block-end:var(--usam-space-8)}
   .landing .world-grid .world-card{flex:0 0 min(78%,18rem);scroll-snap-align:start}
   .landing .section{padding-inline:var(--usam-space-16)}
 }
@@ -101,3 +101,4 @@
 .reveal{transition:opacity var(--usam-duration-base) var(--usam-ease-standard) var(--reveal-delay,0ms),transform var(--usam-duration-base) var(--usam-ease-standard) var(--reveal-delay,0ms)}
 .reveal-pending{opacity:0;transform:translateY(var(--usam-space-16))}
 @media (prefers-reduced-motion:reduce){.reveal,.reveal-pending{transition:none;transform:none;opacity:1}}
+.landing .world-grid--seven{display:grid;overflow:visible;scroll-snap-type:none;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}

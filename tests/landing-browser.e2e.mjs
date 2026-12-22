@@ -61,6 +61,17 @@ try {
     ok(`[${lang}] reduced motion: no block waits to appear, nothing transitions`, await cp.$$eval('.reveal-pending', els => els.length) === 0 && await cp.$eval('.reveal', el => getComputedStyle(el).transitionDuration === '0s' || getComputedStyle(el).transitionProperty === 'none'));
     await calm.close();
   }
+  {
+    const narrow = await browser.newContext({viewport: {width: 320, height: 640}});
+    const np = await narrow.newPage();
+    await np.goto(base + '/', {waitUntil: 'networkidle'});
+    await np.evaluate(() => localStorage.setItem('usamkids-lang', 'ar'));
+    await np.goto(base + '/', {waitUntil: 'networkidle'});
+    await np.waitForSelector('.world-card-link', {timeout: 10000});
+    const widths = await np.$$eval('.world-card-link', els => els.map(e => Math.round(e.getBoundingClientRect().width)));
+    ok('[ar 320] every world card is a full-width card inside the page', widths.length === 7 && widths.every(w => w >= 240 && w <= 320), widths);
+    await narrow.close();
+  }
 } finally {
   await browser.close();
   await new Promise(r => app.server.close(() => { app.db.close(); r(); }));

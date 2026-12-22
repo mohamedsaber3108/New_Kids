@@ -18,11 +18,14 @@ export function Reveal({className = '', children, as: Tag = 'div', ...rest}) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     if (el.getBoundingClientRect().top < window.innerHeight) return undefined;
     el.classList.add('reveal-pending');
-    const seen = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { el.classList.remove('reveal-pending'); seen.disconnect(); }
-    }, {rootMargin: '0px 0px -8% 0px'});
+    let frame = 0;
+    const show = () => { el.classList.remove('reveal-pending'); seen.disconnect(); window.removeEventListener('scroll', onScroll); };
+    const seen = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) show(); }, {rootMargin: '0px 0px -8% 0px'});
+    // a block the reader jumped past (anchor link, fast scroll) never meets the observer: show it once it is above the screen
+    const onScroll = () => { if (frame) return; frame = requestAnimationFrame(() => { frame = 0; if (el.getBoundingClientRect().bottom <= 0) show(); }); };
     seen.observe(el);
-    return () => seen.disconnect();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => { seen.disconnect(); window.removeEventListener('scroll', onScroll); if (frame) cancelAnimationFrame(frame); };
   }, []);
   return <Tag ref={ref} className={('reveal ' + className).trim()} {...rest}>{children}</Tag>;
 }
