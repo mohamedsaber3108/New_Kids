@@ -17,6 +17,9 @@ import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleTrialRoutes} from './routes/trial.mjs';
+import {handleBillingRoutes,runPlanReminders} from './routes/billing.mjs';
+import {readMpgsConfig,createMpgs} from './providers/mpgs.mjs';
+import {missionGate,entitlementOf,guardianOfLearner} from './billing/plans.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
 import {handleFamilyRoutes} from './routes/family.mjs';
 import {isKnownPage} from './spa-routes.mjs';
@@ -148,7 +151,7 @@ function safeGuidance(message,companionId,missionId,missionList=missions){
 
 // The commit this build was started from (set by deploy/deploy.sh as APP_COMMIT). Only a hex sha is ever shown.
 const liveCommit=/^[0-9a-f]{7,40}$/.test(process.env.APP_COMMIT||'')?process.env.APP_COMMIT:'unknown';
-export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch,vaultKey=masterKey(),vaultTesters={},generatorDefinitions=GENERATOR_DEFINITIONS}={}){
+export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROXY==='true',publicOrigin=process.env.PUBLIC_ORIGIN||'',secureCookies=process.env.NODE_ENV==='production',adminEmail=process.env.ADMIN_EMAIL,adminPassword=process.env.ADMIN_PASSWORD,moderatorEmail=process.env.MODERATOR_EMAIL,moderatorPassword=process.env.MODERATOR_PASSWORD,emailSender=null,guardianConsentRequired=process.env.REQUIRE_GUARDIAN_CONSENT==='true',logger=null,aiGuide=null,emailSettings=null,aiSettings=null,paymentSettings=null,fetchImpl=fetch,vaultKey=masterKey(),vaultTesters={},generatorDefinitions=GENERATOR_DEFINITIONS,paymentsEnv=process.env}={}){
   const db=openDatabase(database);
   // T015 gap G10: server-side readers see the live CMS content (published versions first, then the JS list). Raw payloads, never sent to a child as is.
   // The result holds answer keys: read fields one by one, never spread a mission into a learner response.
@@ -159,7 +162,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
   // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
   const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
-  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES','GUARDIAN_MANUAL_APPROVAL','CHILD_CONSENT_STEP'];
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES','GUARDIAN_MANUAL_APPROVAL','CHILD_CONSENT_STEP','PAYMENTS_ENABLED'];
   for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
   const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
   // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
@@ -193,6 +196,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     try{
       try{rules=automations.tick()}catch{failed('automation')}
       if(flagOn('ADMIN_ALERTS_ENABLED')){try{created=alerts.evaluate()}catch{failed('alerts')}}
+      if(flagOn('PAYMENTS_ENABLED')){try{await runPlanReminders({db,mail:mailPlanNotice})}catch{failed('plan_reminders')}}
       try{mail=await alerts.deliverPending()}catch{failed('email')}
     }finally{scheduledBusy=false}
     return {rules,alertsCreated:created,mail};
@@ -266,6 +270,12 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   // GAP-T014 (O10): the distress screen. Flag OFF: nothing happens. Flag ON: a child's text with distress words gives (1) one urgent report with the text for the
   // moderator desk and (2) one notice for the guardian that holds only its type, at most once an hour for the same child, and (3) the calm message for the child.
   // Nothing here touches a score, a mastery value or a limit: the child is never penalised. The text is never logged and never mailed.
+  // VP-3: the MPGS gateway (Bank of Alexandria). Without the four settings in the server environment there is no gateway and the checkout answers payments_not_open.
+  const mpgsConfig=readMpgsConfig(paymentsEnv);
+  if(mpgsConfig?.error)providerLog({level:'error',msg:'mpgs_settings_invalid',detail:mpgsConfig.error});
+  const gateway=mpgsConfig&&!mpgsConfig.error?createMpgs(mpgsConfig,{fetchImpl}):null;
+  // A notice about a paid plan (receipt, plan ends soon). Fixed text, no amount. Throws when email is not set up, so a reminder is tried again later.
+  async function mailPlanNotice(guardianId,kind){if(!emailSender||!publicOrigin)throw new Error('email_disabled');const u=db.prepare('SELECT email FROM users WHERE id=?').get(guardianId);if(!u?.email)throw new Error('no_email');await emailSender({to:u.email,noticeUrl:publicOrigin.replace(/\/$/,'')+'/guardian/payments',noticeKind:kind})}
   function mailGuardianNotice(guardianId){if(!emailSender||!publicOrigin)return;const u=db.prepare('SELECT email FROM users WHERE id=?').get(guardianId);if(!u?.email)return;Promise.resolve().then(()=>emailSender({to:u.email,noticeUrl:publicOrigin.replace(/\/$/,'')+'/guardian',noticeKind:'child_support'})).catch(()=>providerLog({level:'error',msg:'guardian_notice_email_failed'}))}
   function screenChildText(learnerId,payload,source){
     if(!flagOn('DISTRESS_SCREEN'))return null;
@@ -361,7 +371,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method!=='GET'&&method!=='HEAD'){const origin=req.headers.origin;if((publicOrigin&&origin!==publicOrigin)||(!publicOrigin&&origin&&origin!==new URL((req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host).origin)){return fail(res,403,'origin_mismatch')}}
         if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,commit:liveCommit,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
         if(method==='GET'&&p==='/api/health/ready'){db.prepare('SELECT 1 AS ok').get();return json(res,200,{ok:true,ready:true,service:'usam-kids-api',requestId});}
-        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db),childConsentStep:flagOn('CHILD_CONSENT_STEP'),emailVerification:requireEmailVerification,manualApproval:flagOn('GUARDIAN_MANUAL_APPROVAL')});
+        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db),childConsentStep:flagOn('CHILD_CONSENT_STEP'),emailVerification:requireEmailVerification,manualApproval:flagOn('GUARDIAN_MANUAL_APPROVAL'),paymentsEnabled:flagOn('PAYMENTS_ENABLED')});
         const s=session(req);
         // GAP-T014: a child's JSON write is read once for distress words (flag DISTRESS_SCREEN). Practice answers are code outputs, not free text.
         if(s?.learner_id&&(method==='POST'||method==='PUT'||method==='PATCH')&&!p.startsWith('/api/learner/practice/')&&(req.headers['content-type']||'').startsWith('application/json')&&flagOn('DISTRESS_SCREEN')){
@@ -376,11 +386,12 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleAdminEngineRoutes({s,method,p,req,res,json,fail,body,limited,room}))return;
         if(await handleAdminAutomationRoutes({db,s,method,p,req,res,json,fail,body,limited,room,alerts,automations,now}))return;
         if(await handleAdminGeneratorRoutes({s,method,p,req,res,json,fail,body,limited,generators}))return;
-        if(await handlePracticeRoutes({db,s,method,p,url,req,res,json,fail,body,limited,flagOn,generators,now,timeAllowed:learnerId=>timeLimitStatus(learnerId).allowed,record:evt=>recordEvent(db,{band:db.prepare('SELECT experience_band FROM learners WHERE id=?').get(evt.learnerId)?.experience_band||null,...evt},{id,now})}))return;
+        if(await handlePracticeRoutes({db,s,method,p,url,req,res,json,fail,body,limited,flagOn,generators,now,practiceLimit:()=>entitlementOf(db,guardianOfLearner(db,s.learner_id),{paymentsEnabled:flagOn('PAYMENTS_ENABLED')}).practicePerDay,timeAllowed:learnerId=>timeLimitStatus(learnerId).allowed,record:evt=>recordEvent(db,{band:db.prepare('SELECT experience_band FROM learners WHERE id=?').get(evt.learnerId)?.experience_band||null,...evt},{id,now})}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleTrialRoutes({method,p,req,res,json,fail,body,limited,clientIp}))return;
-        if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
+        if(await handleBillingRoutes({db,s,method,p,req,res,json,fail,body,requireRole,now,id,audit,limited,flagOn,gateway,publicOrigin,mail:mailPlanNotice}))return;
+        if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited,planGate:level=>missionGate(db,s.learner_id,level,{paymentsEnabled:flagOn('PAYMENTS_ENABLED')})}))return;
         if(await handleFamilyRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,now,hash,parseCookies,newSession,passwordHashAsync,passwordMatchesAsync,clientIp,secureCookies,randomBytes,requireRole}))return;
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions,flagOn}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited,clientIp}))return;

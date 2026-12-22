@@ -1,0 +1,28 @@
+/* VP-3: plans and payments. Tokens only (spacing 4/8/12/16/24/32/48, radii and colours from the kit). */
+.pricing-page{display:grid;gap:var(--usam-space-16);padding:var(--usam-space-32) var(--usam-space-16);max-inline-size:64rem;margin-inline:auto;color:var(--usam-ink)}
+.pricing-page h1,.pricing-page h2{margin:0}
+.pricing-note{margin:0;color:var(--usam-ink-muted);max-inline-size:60ch}
+.pricing-open{display:flex;align-items:center;gap:var(--usam-space-8);margin:0;padding:var(--usam-space-12) var(--usam-space-16);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface);color:var(--usam-ink)}
+.pricing-period,.pay-buy fieldset{display:flex;flex-wrap:wrap;gap:var(--usam-space-12);border:0;margin:0;padding:0}
+.pricing-period legend,.pay-buy legend{font-weight:700;margin-block-end:var(--usam-space-8)}
+.pricing-choice{display:inline-flex;align-items:center;gap:var(--usam-space-8);min-block-size:var(--usam-space-48);padding-inline:var(--usam-space-16);border:1px solid var(--usam-line);border-radius:var(--usam-radius-pill);background:var(--usam-surface);cursor:pointer}
+.pricing-choice:has(input:checked){border-color:var(--usam-focus);border-width:2px}
+.pricing-cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--usam-space-16);grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.pricing-card{display:grid;gap:var(--usam-space-12);align-content:start;padding:var(--usam-space-24);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface);color:var(--usam-ink)}
+.pricing-card[data-plan=FAMILY]{border:2px solid var(--usam-focus)}
+.pricing-price{margin:0;font-size:1.125rem}
+.pricing-price strong{font-size:2rem}
+.pricing-lines{list-style:none;margin:0;padding:0;display:grid;gap:var(--usam-space-8)}
+.pricing-lines li{display:flex;align-items:center;gap:var(--usam-space-8)}
+.pricing-soon{color:var(--usam-ink-muted);font-weight:700;min-block-size:var(--usam-space-48);display:inline-flex;align-items:center}
+.pricing-page .btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--usam-space-48);text-decoration:none}
+.pay-now,.pay-buy,.pay-orders,.pay-result{display:grid;gap:var(--usam-space-12);padding:var(--usam-space-16);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface);color:var(--usam-ink);justify-items:start}
+.pay-now p,.pay-result p{margin:0}
+.pay-error{margin:0;color:var(--usam-ink);font-weight:700}
+.pay-table{inline-size:100%;border-collapse:collapse}
+.pay-table th,.pay-table td{padding:var(--usam-space-8) var(--usam-space-12);text-align:start;border-block-end:1px solid var(--usam-line)}
+.pay-orders{overflow-x:auto;justify-items:stretch}
+.pay-table code{font-size:.8125rem;word-break:break-all}
+.catalog-status.is-locked{display:inline-flex;align-items:center;gap:var(--usam-space-4);color:var(--usam-ink-muted)}
+.mv2-lock{display:grid;gap:var(--usam-space-12);justify-items:start;padding:var(--usam-space-24);border:2px solid var(--usam-focus);border-radius:var(--usam-radius-md)}
+.mv2-lock h2,.mv2-lock p{margin:0}

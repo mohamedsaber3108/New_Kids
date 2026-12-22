@@ -7,6 +7,7 @@ import {Live} from './live.jsx';
 import {Engines} from './engines.jsx';
 import {Automation} from './automation.jsx';
 import {Generators} from './generators.jsx';
+import {Plans} from './plans.jsx';
 import './admin-control.css';
 
 const ERRORS = {
@@ -55,7 +56,7 @@ const ERRORS = {
 const PROVIDERS = ['ai', 'email', 'payments', 'voice', 'storage', 'other'];
 
 export function AdminControl({tr, lang, nav, path}) {
-  const view = {'/admin/control/secrets': 'secrets', '/admin/control/security': 'security', '/admin/control/live': 'live', '/admin/control/engines': 'engines', '/admin/control/automation': 'automation', '/admin/control/generators': 'generators'}[path.replace(/\/$/, '')] || 'home';
+  const view = {'/admin/control/secrets': 'secrets', '/admin/control/security': 'security', '/admin/control/live': 'live', '/admin/control/engines': 'engines', '/admin/control/automation': 'automation', '/admin/control/generators': 'generators', '/admin/control/plans': 'plans'}[path.replace(/\/$/, '')] || 'home';
   const [status, setStatus] = useState(null);
   const [error, setError] = useState('');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -121,6 +122,7 @@ export function AdminControl({tr, lang, nav, path}) {
           : view === 'engines' ? <Engines tr={tr} say={say}/>
           : view === 'automation' ? <Automation tr={tr} say={say}/>
           : view === 'generators' ? <Generators tr={tr} say={say}/>
+          : view === 'plans' ? <Plans tr={tr} lang={lang} say={say}/>
           : <Home tr={tr} say={say} status={status} refresh={refresh} nav={nav} label={label}/>}
       </section>
     </div>
@@ -148,6 +150,7 @@ const FLAGS = {
   GENERATED_PRACTICE: ['تمارين مولّدة للأطفال', 'Generated practice for children'],
   DISTRESS_SCREEN: ['قراءة كلمات الضيق في كتابة الطفل', 'Read a child\u2019s writing for words of distress'],
   GUARDIAN_MANUAL_APPROVAL: ['موافقة يدوية على كل ولي أمر جديد (بدل التحقق بالبريد)', 'A staff member approves every new parent by hand (instead of the email link)'],
+  PAYMENTS_ENABLED: ['فتح الدفع والباقات (الأسرة المجانية تلعب المستوى 1 فقط)', 'Open payments and plans (a free family plays level 1 only)'],
   CHILD_CONSENT_STEP: ['إقرار ولي الأمر وكلمة السر عند إضافة طفل', 'The parent ticks a box and types the password again to add a child'],
   CMS_FOUR_EYES: ['مراجع ثانٍ إلزامي قبل نشر المحتوى', 'A second person must review content before it is published'],
 };

@@ -125,7 +125,7 @@ try{
  await viewport(1280);await open('/guardian/children/'+childId+'/safety','en');
  const liveAi="[...document.querySelectorAll('label')].find(l=>l.textContent.includes('Allow live AI replies'))";
  ok('Live AI checkbox present, off, and disabled (no provider)',await waitFor(`!!${liveAi}`)&&await evaluate(`${liveAi}.querySelector('input').checked===false&&${liveAi}.querySelector('input').disabled===true`));
- ok('Live AI unavailable message shown',await evaluate(bodyHas('Live AI is not available on this server right now')));
+ ok('Live AI unavailable message shown',await waitFor(bodyHas('Live AI is not available on this server right now')));
  await shot('guardian-safety-en-1280');
  ok('no uncaught page errors on the last screen',await evaluate("!document.querySelector('.form-error[role=alert]')"));
 

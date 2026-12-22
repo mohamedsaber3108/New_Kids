@@ -177,6 +177,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
   const [loadError, setLoadError] = useState('');
+  const [locked, setLocked] = useState(false);
   const headingRef = useRef(null);
   const seenStep = useRef(null);
   // Keyboard and screen reader: when the step changes or the mission ends, focus moves to the new heading so it is read out (not on the first load).
@@ -201,10 +202,12 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
       const stepInfo = m.mission.steps.find(x => x.n === p.resume);
       if (current?.hint?.text) setHint(current.hint);
       if (current && stepInfo && current.hintsUsed >= stepInfo.activity.hints_count) setHintDone(true);
-    }).catch(() => { if (live) setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
+    }).catch(e => { if (!live) return; if (e.message === 'plan_required') setLocked(true); else setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
     return () => { live = false; };
   }, [missionId]);
 
+  // VP-3: with payments open, a mission beyond the free level shows a calm lock. The child is told to ask a parent; only a parent can pay.
+  if (locked) return <div className="mv2-lock" role="status"><h2 ref={headingRef} tabIndex={-1}>{tr('هذه المهمة تفتح مع باقة', 'This mission opens with a plan')}</h2><p>{tr('اطلب من أحد والديك أن يفتح لك كل المستويات.', 'Ask a parent to open all the levels for you.')}</p><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div>;
   if (loadError) return <p role="alert">{loadError}</p>;
   if (!mission) return <p role="status">{tr('نحمّل المهمة…', 'Loading the mission…')}</p>;
   const step = mission.steps.find(s => s.n === stepN);

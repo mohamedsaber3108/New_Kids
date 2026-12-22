@@ -1,0 +1,193 @@
+// VP-3: plans, checkout and the parent's payments page. The payment flag PAYMENTS_ENABLED is OFF until the owner turns it on; until then every
+// family keeps full access and the checkout answers 503 payments_not_open.
+//   GET  /api/plans                          public: the active plans and whether payments are open
+//   GET  /api/guardian/billing               the parent's plan, period end and orders
+//   POST /api/guardian/checkout              {plan, period} -> opens a hosted checkout session for one order
+//   POST /api/guardian/orders/:id/confirm    asks the gateway server to server; only a verified capture opens the period (idempotent)
+//   GET  /api/admin/plans                    every plan (permission prices.write)
+//   PUT  /api/admin/plans/:id                change prices and limits (prices.write: top roles with a fresh step-up)
+//   GET  /api/admin/finance/orders           recent orders (finance.read)
+//   POST /api/admin/orders/:id/refund        full refund of a paid order (prices.write)
+import {listPlans, getPlan, priceFor, PERIODS, grantPeriod, entitlementOf} from '../billing/plans.mjs';
+import {GatewayError} from '../providers/mpgs.mjs';
+
+const MAX_MINOR = 10_000_000;          // 100,000 EGP in piasters: a guard against a typo, not a business rule
+const ORDER_ID = /^ORD[0-9a-f]{24}$/;
+
+const publicPlan = p => ({id: p.id, nameAr: p.nameAr, nameEn: p.nameEn, priceMonthMinor: p.priceMonthMinor, priceYearMinor: p.priceYearMinor, maxChildren: p.maxChildren, levelsOpen: p.levelsOpen, practicePerDay: p.practicePerDay});
+const orderView = o => ({id: o.id, plan: o.plan_id, period: o.period, amountMinor: o.amount_minor, currency: o.currency, status: o.status, createdAt: o.created_at, paidAt: o.paid_at, refundedAt: o.refunded_at});
+const wholeMinor = v => Number.isInteger(v) && v >= 0 && v <= MAX_MINOR;
+
+/** h: db, s, method, p, req, res, json, fail, body, requireRole, now, id, audit, limited, flagOn, gateway (or null), publicOrigin, mail(guardianId, kind) */
+export async function handleBillingRoutes(h) {
+  const {db, s, method, p, req, res, json, fail, body, requireRole, now, id, audit, limited, flagOn, gateway, publicOrigin, mail} = h;
+  if (!p.startsWith('/api/plans') && !p.startsWith('/api/guardian/billing') && !p.startsWith('/api/guardian/checkout') && !p.startsWith('/api/guardian/orders/') && !p.startsWith('/api/admin/plans') && !p.startsWith('/api/admin/finance/orders') && !p.startsWith('/api/admin/orders/')) return false;
+  const paymentsEnabled = flagOn('PAYMENTS_ENABLED');
+
+  /**
+   * Ask the gateway server to server about one waiting order and settle it. Returns the new status of the order. Throws when the gateway cannot be reached
+   * (the order stays as it was). Only a verified capture of the same amount opens the period, and only once (the UPDATE claims the order).
+   */
+  async function settleOrder(order) {
+    const result = await gateway.retrieveOrder({orderId: order.id, amountMinor: order.amount_minor, currency: order.currency});
+    if (result.state === 'PAID') {
+      let granted = false;
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        const changed = db.prepare("UPDATE orders SET status='PAID', gateway_txn_id=?, paid_at=?, updated_at=? WHERE id=? AND status='CREATED'").run(result.transactionId, now(), now(), order.id).changes;
+        if (changed === 1) { grantPeriod(db, order, {id: id()}); granted = true; audit(order.guardian_id, 'ORDER_PAID', 'order', order.id); }
+        db.exec('COMMIT');
+      } catch (e) { db.exec('ROLLBACK'); throw e; }
+      if (granted) { try { await mail(order.guardian_id, 'payment_receipt'); db.prepare('UPDATE orders SET receipt_sent=1 WHERE id=?').run(order.id); } catch { /* the receipt is on the payments page anyway */ } }
+      return 'PAID';
+    }
+    if (result.state === 'MISMATCH') {
+      db.prepare("UPDATE orders SET status='FAILED', updated_at=? WHERE id=? AND status='CREATED'").run(now(), order.id);
+      audit(order.guardian_id, 'ORDER_AMOUNT_MISMATCH', 'order', order.id);
+      return 'FAILED';
+    }
+    if (result.state === 'FAILED') {
+      db.prepare("UPDATE orders SET status='FAILED', updated_at=? WHERE id=? AND status='CREATED'").run(now(), order.id);
+      return 'FAILED';
+    }
+    return 'CREATED';   // still waiting (or the parent closed the bank page): nothing is granted
+  }
+
+  if (method === 'GET' && p === '/api/plans') {
+    return json(res, 200, {paymentsEnabled, currency: 'EGP', vatIncluded: true, plans: listPlans(db).map(publicPlan)}), true;
+  }
+
+  if (method === 'GET' && p === '/api/guardian/billing') {
+    if (!requireRole(res, s, ['GUARDIAN'])) return true;
+    // A parent who paid but never came back from the bank page still gets the plan: waiting orders of the last 2 days are asked about when the page opens.
+    if (gateway) {
+      const waiting = db.prepare("SELECT * FROM orders WHERE guardian_id=? AND status='CREATED' AND gateway_session_id IS NOT NULL AND created_at>? ORDER BY created_at DESC LIMIT 3").all(s.user_id, new Date(Date.now() - 2 * 86400000).toISOString());
+      for (const o of waiting) { try { await settleOrder(o); } catch { /* the gateway is down: the list below still opens */ } }
+    }
+    const orders = db.prepare('SELECT * FROM orders WHERE guardian_id=? ORDER BY created_at DESC LIMIT 30').all(s.user_id).map(orderView);
+    return json(res, 200, {entitlement: entitlementOf(db, s.user_id, {paymentsEnabled}), checkoutOpen: paymentsEnabled && !!gateway, plans: listPlans(db).map(publicPlan), orders}), true;
+  }
+
+  if (method === 'POST' && p === '/api/guardian/checkout') {
+    if (!requireRole(res, s, ['GUARDIAN'])) return true;
+    if (limited('checkout:' + s.user_id, 10)) return fail(res, 429, 'rate_limited'), true;
+    if (!paymentsEnabled || !gateway || !publicOrigin) return fail(res, 503, 'payments_not_open'), true;
+    const b = await body(req);
+    const plan = getPlan(db, b?.plan), period = b?.period;
+    if (!plan || plan.id === 'FREE' || !plan.active || !PERIODS.includes(period)) return fail(res, 400, 'invalid_plan'), true;
+    const amount = priceFor(plan, period);
+    if (!(amount > 0)) return fail(res, 400, 'invalid_plan'), true;
+    const children = db.prepare('SELECT COUNT(*) n FROM learners WHERE guardian_id=?').get(s.user_id).n;
+    if (children > plan.maxChildren) return fail(res, 409, 'too_many_children'), true;
+    const orderId = 'ORD' + id().replace(/-/g, '').slice(0, 24);
+    const at = now();
+    db.prepare('INSERT INTO orders(id,guardian_id,plan_id,period,amount_minor,currency,status,provider,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)')
+      .run(orderId, s.user_id, plan.id, period, amount, 'EGP', 'CREATED', 'mpgs', at, at);
+    try {
+      const session = await gateway.createCheckoutSession({
+        orderId, amountMinor: amount, currency: 'EGP',
+        description: `USAM Kids ${plan.nameEn} plan, ${period === 'YEAR' ? '1 year' : '1 month'}`,
+        returnUrl: publicOrigin.replace(/\/$/, '') + '/guardian/payments/return?order=' + orderId,
+      });
+      db.prepare('UPDATE orders SET gateway_session_id=?, updated_at=? WHERE id=?').run(session.sessionId, now(), orderId);
+      audit(s.user_id, 'ORDER_CREATED', 'order', orderId);
+      return json(res, 200, {orderId, payUrl: gateway.payUrl(session.sessionId)}), true;
+    } catch (e) {
+      db.prepare("UPDATE orders SET status='FAILED', updated_at=? WHERE id=? AND status='CREATED'").run(now(), orderId);
+      audit(s.user_id, 'ORDER_GATEWAY_ERROR', 'order', orderId);
+      return fail(res, 502, e instanceof GatewayError ? 'gateway_unavailable' : 'checkout_failed'), true;
+    }
+  }
+
+  const confirm = p.match(/^\/api\/guardian\/orders\/([^/]+)\/confirm$/);
+  if (method === 'POST' && confirm) {
+    if (!requireRole(res, s, ['GUARDIAN'])) return true;
+    if (limited('confirm:' + s.user_id, 30)) return fail(res, 429, 'rate_limited'), true;
+    if (!ORDER_ID.test(confirm[1])) return fail(res, 404, 'order_not_found'), true;
+    const order = db.prepare('SELECT * FROM orders WHERE id=? AND guardian_id=?').get(confirm[1], s.user_id);
+    if (!order) return fail(res, 404, 'order_not_found'), true;
+    if (order.status !== 'CREATED') return json(res, 200, {status: order.status}), true;
+    if (!gateway) return fail(res, 503, 'payments_not_open'), true;
+    try { return json(res, 200, {status: await settleOrder(order)}), true; } catch { return fail(res, 502, 'gateway_unavailable'), true; }
+  }
+
+  if (method === 'GET' && p === '/api/admin/plans') {
+    if (!requireRole(res, s, ['ADMIN'])) return true;
+    return json(res, 200, {plans: listPlans(db, {onlyActive: false}).map(x => ({...publicPlan(x), active: x.active})), currency: 'EGP', vatIncluded: true, paymentsEnabled}), true;
+  }
+
+  const planPut = p.match(/^\/api\/admin\/plans\/([A-Z]+)$/);
+  if (method === 'PUT' && planPut) {
+    if (!requireRole(res, s, ['ADMIN'])) return true;
+    const plan = getPlan(db, planPut[1]);
+    if (!plan) return fail(res, 404, 'plan_not_found'), true;
+    const b = await body(req);
+    if (!b || typeof b !== 'object') return fail(res, 400, 'invalid_plan'), true;
+    const next = {
+      priceMonthMinor: b.priceMonthMinor ?? plan.priceMonthMinor, priceYearMinor: b.priceYearMinor ?? plan.priceYearMinor,
+      maxChildren: b.maxChildren ?? plan.maxChildren, active: b.active ?? plan.active,
+    };
+    if (!wholeMinor(next.priceMonthMinor) || !wholeMinor(next.priceYearMinor) || !Number.isInteger(next.maxChildren) || next.maxChildren < 1 || next.maxChildren > 10 || typeof next.active !== 'boolean') return fail(res, 400, 'invalid_plan'), true;
+    if (plan.id === 'FREE' && (next.priceMonthMinor !== 0 || next.priceYearMinor !== 0 || !next.active)) return fail(res, 400, 'free_plan_stays_free'), true;
+    if (plan.id !== 'FREE' && next.active && (next.priceMonthMinor === 0 || next.priceYearMinor === 0)) return fail(res, 400, 'paid_plan_needs_a_price'), true;
+    db.prepare('UPDATE plans SET price_month_minor=?, price_year_minor=?, max_children=?, active=?, updated_at=?, updated_by=? WHERE id=?')
+      .run(next.priceMonthMinor, next.priceYearMinor, next.maxChildren, next.active ? 1 : 0, now(), s.user_id, plan.id);
+    audit(s.user_id, 'PLAN_UPDATED', 'plan', plan.id);
+    return json(res, 200, {plan: publicPlan(getPlan(db, plan.id))}), true;
+  }
+
+  if (method === 'GET' && p === '/api/admin/finance/orders') {
+    if (!requireRole(res, s, ['ADMIN'])) return true;
+    const rows = db.prepare('SELECT o.*, u.email AS email FROM orders o JOIN users u ON u.id=o.guardian_id ORDER BY o.created_at DESC LIMIT 100').all();
+    return json(res, 200, {orders: rows.map(o => ({...orderView(o), email: o.email, receiptSent: !!o.receipt_sent}))}), true;
+  }
+
+  const refund = p.match(/^\/api\/admin\/orders\/([^/]+)\/refund$/);
+  if (method === 'POST' && refund) {
+    if (!requireRole(res, s, ['ADMIN'])) return true;
+    if (!ORDER_ID.test(refund[1])) return fail(res, 404, 'order_not_found'), true;
+    const b = await body(req);
+    const reason = typeof b?.reason === 'string' ? b.reason.trim() : '';
+    if (reason.length < 3 || reason.length > 300) return fail(res, 400, 'reason_required'), true;
+    const order = db.prepare('SELECT * FROM orders WHERE id=?').get(refund[1]);
+    if (!order) return fail(res, 404, 'order_not_found'), true;
+    if (order.status !== 'PAID' || !order.gateway_txn_id) return fail(res, 409, 'order_not_refundable'), true;
+    if (!gateway) return fail(res, 503, 'payments_not_open'), true;
+    // the order is marked first, so two clicks cannot refund twice; if the gateway refuses, it goes back to PAID
+    const claimed = db.prepare("UPDATE orders SET status='REFUNDED', refund_reason=?, refunded_at=?, updated_at=? WHERE id=? AND status='PAID'").run(reason, now(), now(), order.id).changes;
+    if (claimed !== 1) return fail(res, 409, 'order_not_refundable'), true;
+    try {
+      await gateway.refund({orderId: order.id, transactionId: order.gateway_txn_id, amountMinor: order.amount_minor, currency: order.currency});
+    } catch {
+      db.prepare("UPDATE orders SET status='PAID', refund_reason=NULL, refunded_at=NULL, updated_at=? WHERE id=?").run(now(), order.id);
+      audit(s.user_id, 'ORDER_REFUND_FAILED', 'order', order.id);
+      return fail(res, 502, 'gateway_unavailable'), true;
+    }
+    db.prepare("UPDATE plan_grants SET status='REFUNDED' WHERE order_id=?").run(order.id);
+    audit(s.user_id, 'ORDER_REFUNDED', 'order', order.id);
+    return json(res, 200, {status: 'REFUNDED'}), true;
+  }
+
+  return false;
+}
+
+/**
+ * Reminder emails for a plan that ends (7 days and 1 day before). The plan is never renewed by itself. Each reminder is sent once per period;
+ * a parent who already paid for the next period (a later grant) gets none. `mail(guardianId, kind)` is best effort.
+ */
+export async function runPlanReminders({db, mail, now = new Date()}) {
+  let sent = 0;
+  const due = (days, column) => db.prepare(`SELECT g.id, g.guardian_id, g.plan_id, g.ends_at FROM plan_grants g WHERE g.status='ACTIVE' AND g.${column}=0 AND g.ends_at>? AND g.ends_at<=?
+    AND NOT EXISTS (SELECT 1 FROM plan_grants n WHERE n.guardian_id=g.guardian_id AND n.plan_id=g.plan_id AND n.status='ACTIVE' AND n.starts_at>=g.ends_at)`).all(now.toISOString(), new Date(now.getTime() + days * 86400000).toISOString());
+  for (const [days, column, kind] of [[1, 'reminded_1', 'plan_ending_1'], [7, 'reminded_7', 'plan_ending_7']]) {
+    for (const g of due(days, column)) {
+      // a grant that is already inside the last day does not also get the 7-day mail
+      if (column === 'reminded_7' && db.prepare('SELECT reminded_1 FROM plan_grants WHERE id=?').get(g.id).reminded_1 === 1) continue;
+      try { await mail(g.guardian_id, kind); sent++; } catch { continue; }   // not marked: tried again at the next tick
+      db.prepare(`UPDATE plan_grants SET ${column}=1 WHERE id=?`).run(g.id);
+      if (column === 'reminded_1') db.prepare('UPDATE plan_grants SET reminded_7=1 WHERE id=?').run(g.id);
+    }
+  }
+  return sent;
+}
+

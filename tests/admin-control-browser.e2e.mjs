@@ -43,7 +43,7 @@ try {
   await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
   await page.waitForSelector('.admin-control .ctl-nav', {timeout: 15000});
   ok('the sidebar lists the 14 sections', await page.locator('.ctl-nav ol > li').count() === 14);
-  ok('every section of the owner that has a page is a button, the others say what they wait for', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 10 && (await page.locator('.ctl-nav .is-off small').first().innerText()).includes('soon P-64'));
+  ok('every section of the owner that has a page is a button, the others say what they wait for', await page.locator('.ctl-nav ol > li button.ctl-section').count() === 11 && (await page.locator('.ctl-nav .is-off small').first().innerText()).includes('soon P-64'));
   ok('the role is shown', (await page.locator('.ctl-main').innerText()).includes('OWNER'));
   await page.keyboard.press('Control+k');
   await page.waitForSelector('[cmdk-input]', {timeout: 5000});
@@ -102,7 +102,7 @@ try {
     ({ctx, page} = await open(second));
     await page.goto(base + '/admin/control', {waitUntil: 'networkidle'});
     await page.waitForSelector('.ctl-flags', {timeout: 15000});
-  ok('control flags: eleven switches, all off, and they are locked until the identity is confirmed', await page.locator('.ctl-flags li').count() === 11 && await page.locator('.ctl-flags [role=switch][aria-checked=true]').count() === 0 && await page.locator('.ctl-flags [role=switch]').first().isDisabled());
+  ok('control flags: twelve switches, all off, and they are locked until the identity is confirmed', await page.locator('.ctl-flags li').count() === 12 && await page.locator('.ctl-flags [role=switch][aria-checked=true]').count() === 0 && await page.locator('.ctl-flags [role=switch]').first().isDisabled());
   await page.locator('.ctl-main input[type=password]').first().fill(PW);
   await page.getByRole('button', {name: 'Confirm'}).click();
   await page.waitForSelector('text=Identity confirmed', {timeout: 10000});

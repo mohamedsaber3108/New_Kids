@@ -14,9 +14,9 @@ const OPEN_MS = 30 * 60 * 1000;          // an unanswered item is given again wi
 const ANSWER_MS = 6 * 60 * 60 * 1000;    // an answer later than this is refused: a forgotten token does not move the rating
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
-/** h: db, s, method, p, url, req, res, json, fail, body, limited, flagOn, generators, record, timeAllowed, now */
+/** h: db, s, method, p, url, req, res, json, fail, body, limited, flagOn, generators, record, timeAllowed, now, practiceLimit (VP-3: items a day for this child, or null) */
 export async function handlePracticeRoutes(h) {
-  const {db, s, method, p, url, req, res, json, fail, body, limited, flagOn, generators, record, timeAllowed, now} = h;
+  const {db, s, method, p, url, req, res, json, fail, body, limited, flagOn, generators, record, timeAllowed, now, practiceLimit} = h;
   const isNext = p === '/api/learner/practice/next';
   const answer = p.match(/^\/api\/learner\/practice\/([a-f0-9]{32})\/answer$/);
   if (!isNext && !answer) return false;
@@ -43,6 +43,9 @@ export async function handlePracticeRoutes(h) {
       const item = openGen.generate({seed: open.seed, targetDifficulty: open.target, band, skillId});
       if (item && layoutHash(item) === open.layout_hash) return json(res, 200, {itemToken: open.token, skillId, item: item.public}), true;
     }
+    // VP-3: a free family (with payments open) gets a fixed number of new items a day. An item already given is never taken back, and an answer is always accepted.
+    const cap = practiceLimit ? practiceLimit() : null;
+    if (cap != null && db.prepare('SELECT COUNT(*) AS n FROM practice_items WHERE learner_id=? AND day_index=?').get(s.learner_id, dayIndex).n >= cap) return json(res, 403, {error: 'daily_limit', limit: cap}), true;
     const last = db.prepare('SELECT max(counter) AS c FROM practice_items WHERE learner_id=? AND skill_id=? AND day_index=?').get(s.learner_id, skillId, dayIndex).c;
     const counter = last === null ? 0 : last + 1;
     const generator = candidates[counter % candidates.length];

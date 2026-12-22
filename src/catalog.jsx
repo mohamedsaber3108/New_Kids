@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {CheckCircle2, Hourglass, ChevronDown, Play} from 'lucide-react';
+import {CheckCircle2, Hourglass, ChevronDown, Play, Lock} from 'lucide-react';
 import {api} from './api';
 
 // VP-10: every mission of the curriculum is visible. A mission that exists can be played; the others show a friendly "coming soon" card, never an empty level.
@@ -29,6 +29,8 @@ export function CatalogLevelList({domain, level, tr, lang}) {
     api('/curriculum/catalog/' + domain + '/' + level).then(r => { if (live) setData(r.missions); }).catch(() => { if (live) setError(true); });
     return () => { live = false; };
   }, [domain, level, tick]);
+  const [pay, setPay] = useState(false);
+  useEffect(() => { api('/config').then(c => setPay(!!c.paymentsEnabled)).catch(() => {}); }, []);
   const ready = data ? data.filter(m => m.playable).length : 0;
   const line = error ? tr('تعذّر تحميل المهمات الآن.', 'The missions could not be loaded now.')
     : !data ? tr('نحمّل المهمات…', 'Loading the missions…')
@@ -44,6 +46,7 @@ export function CatalogLevelList({domain, level, tr, lang}) {
           ? <a className="catalog-play" href={'/app/missions/v2/' + encodeURIComponent(m.contentId)}><Play size={16} aria-hidden="true"/>{tr('العب الآن', 'Play now')}</a>
           : <span className="catalog-status is-soon"><Hourglass size={16} aria-hidden="true"/>{tr('قادمة قريبًا', 'Coming soon')}</span>}
         {m.playable && m.contentId && /^[a-z]+\.L01\.s[123]-learn-1$/.test(m.contentId) && <a className="catalog-try" href={'/try/' + m.contentId.split('.')[0] + '/' + encodeURIComponent(m.contentId)}>{tr('جرّبها بدون حساب', 'Try it without an account')}</a>}
+        {pay && level > 1 && m.playable && <span className="catalog-status is-locked"><Lock size={16} aria-hidden="true"/>{tr('تفتح مع باقة', 'Opens with a plan')}</span>}
         {m.playable && <span className="catalog-status is-ready"><CheckCircle2 size={16} aria-hidden="true"/>{tr('جاهزة للعب', 'Ready to play')}</span>}
       </li>)}
     </ul>}
