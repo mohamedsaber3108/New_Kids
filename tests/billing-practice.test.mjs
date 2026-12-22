@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {startAdminApp} from './admin-test-kit.mjs';
 import {REQUIRED_SEEDS} from '../server/engines/generators/generator-registry.mjs';
+import {ENV, ORIGIN, mockGateway} from './helpers/mock-mpgs.mjs';
 
 const SKILL = 'math.L05.s2', GEN = 'gen.math.mult_arrays';
 const next = (t, who) => t.call('/api/learner/practice/next?skill=' + SKILL, {cookie: who.learner});
@@ -16,7 +17,7 @@ function today(t, kid, count) {
 }
 
 test('free family: 10 new items a day, then a calm 403 with the limit; paid or payments off: no cap', async () => {
-  const t = await startAdminApp();
+  const t = await startAdminApp({publicOrigin: ORIGIN, fetchImpl: mockGateway().fetchImpl, paymentsEnv: ENV});
   try {
     t.flag('GENERATED_PRACTICE', true);
     t.app.generators.recordPropertyRun(GEN, {version: 1, seeds: REQUIRED_SEEDS, passed: true}, 'runner');

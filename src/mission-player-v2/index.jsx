@@ -186,9 +186,11 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
     if (seenStep.current !== null && seenStep.current !== stepN + (done ? 'x' : '')) headingRef.current?.focus();
     seenStep.current = stepN + (done ? 'x' : '');
   }, [stepN, done, mission]);
+  useEffect(() => { if (locked) headingRef.current?.focus(); }, [locked]);
 
   useEffect(() => {
     let live = true;
+    setLocked(false);
     if (trial) {
       api('/trial/missions/' + missionId).then(m => { if (live) { setMission(m.mission); setStepN(m.mission.steps[0].n); } })
         .catch(() => { if (live) setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
@@ -223,7 +225,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
       if (result.correct) {
         if (result.resume === null) setDone(true); else { setStepN(result.resume); setResponse(null); setFeedback(null); setHint(null); setHintDone(false); setHintsTaken(0); }
       }
-    } catch (e) { setError(e.message); }
+    } catch (e) { if (e.message === 'plan_required') setLocked(true); else setError(e.message); }
   }
 
   async function nextHint() {
@@ -234,7 +236,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
         setHint(next); setHintsTaken(next.rung);
         if (next.rung >= step.activity.hints_count) setHintDone(true);
       } else setHintDone(true);
-    } catch (e) { setError(e.message); }
+    } catch (e) { if (e.message === 'plan_required') setLocked(true); else setError(e.message); }
   }
 
   return <div className="mv2" dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>

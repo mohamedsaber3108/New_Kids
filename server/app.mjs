@@ -17,7 +17,7 @@ import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleTrialRoutes} from './routes/trial.mjs';
-import {handleBillingRoutes,runPlanReminders} from './routes/billing.mjs';
+import {handleBillingRoutes,runPlanReminders,createSettler} from './routes/billing.mjs';
 import {readMpgsConfig,createMpgs} from './providers/mpgs.mjs';
 import {missionGate,entitlementOf,guardianOfLearner} from './billing/plans.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
@@ -196,7 +196,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     try{
       try{rules=automations.tick()}catch{failed('automation')}
       if(flagOn('ADMIN_ALERTS_ENABLED')){try{created=alerts.evaluate()}catch{failed('alerts')}}
-      if(flagOn('PAYMENTS_ENABLED')){try{await runPlanReminders({db,mail:mailPlanNotice})}catch{failed('plan_reminders')}}
+      if(paymentsOn()){try{await settler.reconcile();await runPlanReminders({db,mail:mailPlanNotice})}catch{failed('plan_reminders')}}
       try{mail=await alerts.deliverPending()}catch{failed('email')}
     }finally{scheduledBusy=false}
     return {rules,alertsCreated:created,mail};
@@ -275,7 +275,12 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   if(mpgsConfig?.error)providerLog({level:'error',msg:'mpgs_settings_invalid',detail:mpgsConfig.error});
   const gateway=mpgsConfig&&!mpgsConfig.error?createMpgs(mpgsConfig,{fetchImpl}):null;
   // A notice about a paid plan (receipt, plan ends soon). Fixed text, no amount. Throws when email is not set up, so a reminder is tried again later.
+  // Payments are open only when the flag is ON and the gateway and the public address are set: a flag turned on by mistake never locks children out of what a parent cannot pay for.
+  const paymentsOn=()=>flagOn('PAYMENTS_ENABLED')&&!!gateway&&!!publicOrigin;
   async function mailPlanNotice(guardianId,kind){if(!emailSender||!publicOrigin)throw new Error('email_disabled');const u=db.prepare('SELECT email FROM users WHERE id=?').get(guardianId);if(!u?.email)throw new Error('no_email');await emailSender({to:u.email,noticeUrl:publicOrigin.replace(/\/$/,'')+'/guardian/payments',noticeKind:kind})}
+  // VP-3: the older missions (data.js and the CMS) are gated by their level too, so a free family cannot reach beyond level 1 through them. A mission without a level counts as locked.
+  const legacyLocked=(learnerId,missionId)=>{if(!paymentsOn())return false;const m=runtimeMission(db,missionId,missions,cmsMode())?.mission;return !!m&&!missionGate(db,learnerId,m.level,{paymentsEnabled:true}).ok};
+  const settler=createSettler({db,gateway,mail:mailPlanNotice,now,id,audit});
   function mailGuardianNotice(guardianId){if(!emailSender||!publicOrigin)return;const u=db.prepare('SELECT email FROM users WHERE id=?').get(guardianId);if(!u?.email)return;Promise.resolve().then(()=>emailSender({to:u.email,noticeUrl:publicOrigin.replace(/\/$/,'')+'/guardian',noticeKind:'child_support'})).catch(()=>providerLog({level:'error',msg:'guardian_notice_email_failed'}))}
   function screenChildText(learnerId,payload,source){
     if(!flagOn('DISTRESS_SCREEN'))return null;
@@ -371,7 +376,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method!=='GET'&&method!=='HEAD'){const origin=req.headers.origin;if((publicOrigin&&origin!==publicOrigin)||(!publicOrigin&&origin&&origin!==new URL((req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host).origin)){return fail(res,403,'origin_mismatch')}}
         if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,commit:liveCommit,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
         if(method==='GET'&&p==='/api/health/ready'){db.prepare('SELECT 1 AS ok').get();return json(res,200,{ok:true,ready:true,service:'usam-kids-api',requestId});}
-        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db),childConsentStep:flagOn('CHILD_CONSENT_STEP'),emailVerification:requireEmailVerification,manualApproval:flagOn('GUARDIAN_MANUAL_APPROVAL'),paymentsEnabled:flagOn('PAYMENTS_ENABLED')});
+        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db),childConsentStep:flagOn('CHILD_CONSENT_STEP'),emailVerification:requireEmailVerification,manualApproval:flagOn('GUARDIAN_MANUAL_APPROVAL'),paymentsEnabled:paymentsOn()});
         const s=session(req);
         // GAP-T014: a child's JSON write is read once for distress words (flag DISTRESS_SCREEN). Practice answers are code outputs, not free text.
         if(s?.learner_id&&(method==='POST'||method==='PUT'||method==='PATCH')&&!p.startsWith('/api/learner/practice/')&&(req.headers['content-type']||'').startsWith('application/json')&&flagOn('DISTRESS_SCREEN')){
@@ -386,12 +391,12 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleAdminEngineRoutes({s,method,p,req,res,json,fail,body,limited,room}))return;
         if(await handleAdminAutomationRoutes({db,s,method,p,req,res,json,fail,body,limited,room,alerts,automations,now}))return;
         if(await handleAdminGeneratorRoutes({s,method,p,req,res,json,fail,body,limited,generators}))return;
-        if(await handlePracticeRoutes({db,s,method,p,url,req,res,json,fail,body,limited,flagOn,generators,now,practiceLimit:()=>entitlementOf(db,guardianOfLearner(db,s.learner_id),{paymentsEnabled:flagOn('PAYMENTS_ENABLED')}).practicePerDay,timeAllowed:learnerId=>timeLimitStatus(learnerId).allowed,record:evt=>recordEvent(db,{band:db.prepare('SELECT experience_band FROM learners WHERE id=?').get(evt.learnerId)?.experience_band||null,...evt},{id,now})}))return;
+        if(await handlePracticeRoutes({db,s,method,p,url,req,res,json,fail,body,limited,flagOn,generators,now,practiceLimit:()=>entitlementOf(db,guardianOfLearner(db,s.learner_id),{paymentsEnabled:paymentsOn()}).practicePerDay,timeAllowed:learnerId=>timeLimitStatus(learnerId).allowed,record:evt=>recordEvent(db,{band:db.prepare('SELECT experience_band FROM learners WHERE id=?').get(evt.learnerId)?.experience_band||null,...evt},{id,now})}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleTrialRoutes({method,p,req,res,json,fail,body,limited,clientIp}))return;
-        if(await handleBillingRoutes({db,s,method,p,req,res,json,fail,body,requireRole,now,id,audit,limited,flagOn,gateway,publicOrigin,mail:mailPlanNotice}))return;
-        if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited,planGate:level=>missionGate(db,s.learner_id,level,{paymentsEnabled:flagOn('PAYMENTS_ENABLED')})}))return;
+        if(await handleBillingRoutes({db,s,method,p,req,res,json,fail,body,requireRole,now,id,audit,limited,flagOn,paymentsOn,gateway,publicOrigin,emailOn:!!emailSender&&!!publicOrigin,stepUp:()=>stepUpActive(db,s.user_id,s.session_hash),settler}))return;
+        if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited,planGate:level=>missionGate(db,s.learner_id,level,{paymentsEnabled:paymentsOn()})}))return;
         if(await handleFamilyRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,now,hash,parseCookies,newSession,passwordHashAsync,passwordMatchesAsync,clientIp,secureCookies,randomBytes,requireRole}))return;
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions,flagOn}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited,clientIp}))return;
@@ -485,6 +490,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method==='POST'&&p==='/api/guardians/learners'){
           if(!requireRole(res,s,['GUARDIAN']))return;if(requireEmailVerification&&!s.email_verified_at)return fail(res,403,'email_verification_required');if(!s.guardian_approved_at)return fail(res,403,'guardian_approval_required');if(guardianConsentRequired&&!db.prepare('SELECT 1 FROM guardian_consents WHERE guardian_id=? AND policy_version=? AND withdrawn_at IS NULL').get(s.user_id,'2026-10-child-service-v1'))return fail(res,403,'guardian_consent_required');
           const b=await body(req);
+          // VP-3: a paid plan has a number of children it covers (Child 1, Family 4). The free level has no limit of its own. Children already added are never removed.
+          {const cap=entitlementOf(db,s.user_id,{paymentsEnabled:paymentsOn()});if(cap.planId!=='FREE'&&cap.maxChildren!=null&&db.prepare('SELECT COUNT(*) n FROM learners WHERE guardian_id=?').get(s.user_id).n>=cap.maxChildren)return json(res,403,{error:'plan_child_limit',needs:'FAMILY'})}
           // VP-1 (flag CHILD_CONSENT_STEP): a tick box and the parent's password again. The proof is an audit line; the password is never stored or logged.
           const consentStep=flagOn('CHILD_CONSENT_STEP');
           if(consentStep){if(limited('consent:'+s.user_id,8))return fail(res,429,'rate_limited');if(b.consent!==true)return fail(res,400,'consent_required');const owner=db.prepare('SELECT password_hash FROM users WHERE id=?').get(s.user_id);if(typeof b.password!=='string'||!owner||!(await passwordMatchesAsync(b.password,owner.password_hash))){audit(s.user_id,'CHILD_CONSENT_PASSWORD_FAILED','user',s.user_id);return fail(res,403,'invalid_password')}}
@@ -565,7 +572,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='POST'&&p==='/api/attempts'){
           if(!requireRole(res,s,['LEARNER']))return;if(limited('attempt:'+s.learner_id,40))return fail(res,429,'rate_limited');
-          const b=await body(req);let result;try{const resolved=runtimeMission(db,b.missionId,missions,cmsMode());if(!resolved)throw new Error('invalid_attempt');result=scoreMissionData(resolved.mission,b.answers)}catch{return fail(res,400,'invalid_attempt')}
+          const b=await body(req);if(typeof b?.missionId==='string'&&legacyLocked(s.learner_id,b.missionId))return json(res,403,{error:'plan_required',needs:'CHILD'});let result;try{const resolved=runtimeMission(db,b.missionId,missions,cmsMode());if(!resolved)throw new Error('invalid_attempt');result=scoreMissionData(resolved.mission,b.answers)}catch{return fail(res,400,'invalid_attempt')}
           const count=db.prepare('SELECT count(*) AS n FROM attempts WHERE learner_id=? AND mission_id=?').get(s.learner_id,b.missionId).n+1,at=now();
           const next=nextReviewAt(at,result.score,result.total,count),attemptId=id();
           const attemptHints=hintsFor(s.learner_id,"session_id IS NULL AND item_id=? AND created_at>COALESCE((SELECT max(created_at) FROM attempts WHERE learner_id=? AND mission_id=?),'')",b.missionId,s.learner_id,b.missionId);
@@ -576,6 +583,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method==='POST'&&p==='/api/learning-sessions'){
           if(!requireRole(res,s,['LEARNER']))return;
           const b=await body(req);if(!['MISSION','PRACTICE'].includes(b.mode)||typeof b.missionId!=='string')return fail(res,400,'invalid_session');
+          if(legacyLocked(s.learner_id,b.missionId))return json(res,403,{error:'plan_required',needs:'CHILD'});
           let sessionRow=db.prepare("SELECT * FROM learning_sessions WHERE learner_id=? AND mission_id=? AND mode=? AND status='IN_PROGRESS' ORDER BY updated_at DESC LIMIT 1").get(s.learner_id,b.missionId,b.mode);
           // An in-progress session is resumed even if the mission was retired since (it carries its own snapshot).
           const resolved=sessionRow?null:runtimeMission(db,b.missionId,missions,cmsMode());if(!sessionRow&&!resolved)return fail(res,400,'invalid_session');
@@ -867,7 +875,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     }catch(e){if(e.status)return fail(res,e.status,e.message);console.error('API error',requestId,e?.message);fail(res,500,'server_error')}
   }
   const server=http.createServer(handler);
-  return {server,db,cleanupExpired,runScheduled,generators,close:()=>{server.close();db.close()}};
+  return {server,db,cleanupExpired,runScheduled,generators,settler,close:()=>{server.close();db.close()}};
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

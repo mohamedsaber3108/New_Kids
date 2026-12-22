@@ -967,10 +967,12 @@ export const migrations = [
         period TEXT NOT NULL CHECK(period IN ('MONTH','YEAR')),
         amount_minor INTEGER NOT NULL CHECK(amount_minor > 0),
         currency TEXT NOT NULL CHECK(currency = 'EGP'),
-        status TEXT NOT NULL CHECK(status IN ('CREATED','PAID','FAILED','CANCELED','REFUNDED')),
+        status TEXT NOT NULL CHECK(status IN ('CREATED','PAID','FAILED','CANCELED','REVIEW','REFUND_PENDING','REFUNDED')),
         provider TEXT NOT NULL,
         gateway_session_id TEXT,
         gateway_txn_id TEXT,
+        captured_minor INTEGER CHECK(captured_minor IS NULL OR captured_minor >= 0),
+        refund_txn_id TEXT,
         receipt_sent INTEGER NOT NULL DEFAULT 0 CHECK(receipt_sent IN (0,1)),
         refund_reason TEXT,
         created_at TEXT NOT NULL, updated_at TEXT NOT NULL, paid_at TEXT, refunded_at TEXT
@@ -991,12 +993,14 @@ export const migrations = [
       // Prices decided by the owner on 2026-12-22 (EGP, VAT included). They are rows, so the admin changes them without a release.
       const at = new Date().toISOString();
       const put = db.prepare('INSERT OR IGNORE INTO plans(id,name_ar,name_en,price_month_minor,price_year_minor,max_children,levels_open,practice_per_day,active,sort,updated_at,updated_by) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)');
-      put.run('FREE', 'مجاني', 'Free', 0, 0, 1, 1, 10, 1, 1, at, 'migration');
+      put.run('FREE', 'مجاني', 'Free', 0, 0, 4, 1, 10, 1, 1, at, 'migration');   // the owner set no child limit for the free level, so it is the widest one
       put.run('CHILD', 'طفل', 'Child', 19900, 199000, 1, null, null, 1, 2, at, 'migration');
       put.run('FAMILY', 'عائلة', 'Family', 29900, 299000, 4, null, null, 1, 3, at, 'migration');
     },
     // Down: every plan, order and paid period is lost. Back up first. Families keep full access while PAYMENTS_ENABLED is off.
     down(db) {
+      // Money records are never dropped by a rollback: with a single order in the table the step refuses (export the orders and clear them by hand first).
+      if (db.prepare('SELECT COUNT(*) AS n FROM orders').get().n > 0) throw new Error('orders_exist_rollback_refused');
       db.exec('DROP TABLE IF EXISTS plan_grants');
       db.exec('DROP TABLE IF EXISTS orders');
       db.exec('DROP TABLE IF EXISTS plans');

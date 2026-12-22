@@ -23,6 +23,11 @@
 .pay-table th,.pay-table td{padding:var(--usam-space-8) var(--usam-space-12);text-align:start;border-block-end:1px solid var(--usam-line)}
 .pay-orders{overflow-x:auto;justify-items:stretch}
 .pay-table code{font-size:.8125rem;word-break:break-all}
-.catalog-status.is-locked{display:inline-flex;align-items:center;gap:var(--usam-space-4);color:var(--usam-ink-muted)}
 .mv2-lock{display:grid;gap:var(--usam-space-12);justify-items:start;padding:var(--usam-space-24);border:2px solid var(--usam-focus);border-radius:var(--usam-radius-md)}
 .mv2-lock h2,.mv2-lock p{margin:0}
+.pay-wait{display:grid;gap:var(--usam-space-12);justify-items:start;padding:var(--usam-space-16);border:2px solid var(--usam-focus);border-radius:var(--usam-radius-md);background:var(--usam-surface);color:var(--usam-ink)}
+.pay-wait p{margin:0}
+.pay-caption{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pay-scroll{overflow-x:auto}
+.pricing-choice:has(input:focus-visible){outline:2px solid var(--usam-focus);outline-offset:2px}
+.mv2-lock{background:var(--usam-surface);color:var(--usam-ink)}

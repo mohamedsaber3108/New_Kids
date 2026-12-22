@@ -38,7 +38,8 @@ async function start({env = ENV} = {}) {
     return {id: learner, cookie};
   };
   const setFlag = (key, on) => app.db.prepare('UPDATE feature_flags SET enabled=? WHERE key=?').run(on ? 1 : 0, key);
-  return {app, gw, sent, call, admin, guardian, child, setFlag, stop: () => new Promise(r => app.server.close(() => { app.db.close?.(); r(); }))};
+  const stepUp = async cookie => (await call('/api/admin/security/step-up', {method: 'POST', cookie, body: {password: PW}})).status;
+  return {app, gw, sent, call, admin, stepUp, guardian, child, setFlag, stop: () => new Promise(r => app.server.close(() => { app.db.close?.(); r(); }))};
 }
 
 const checkout = (t, g, plan = 'CHILD', period = 'MONTH') => t.call('/api/guardian/checkout', {method: 'POST', cookie: g.cookie, body: {plan, period}});
@@ -137,7 +138,8 @@ test('the redirect alone grants nothing; only a capture confirmed by the gateway
     t.gw.setWrongAmount(true);
     const c2 = await checkout(t, other, 'CHILD', 'MONTH'); t.gw.pay(c2.data.orderId);
     const bad = await t.call('/api/guardian/orders/' + c2.data.orderId + '/confirm', {method: 'POST', cookie: other.cookie, body: {}});
-    assert.equal(bad.data.status, 'FAILED'); assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants WHERE guardian_id=?').get(other.id).n, 0);
+    assert.equal(bad.data.status, 'REVIEW'); assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants WHERE guardian_id=?').get(other.id).n, 0);
+    assert.equal(t.app.db.prepare('SELECT captured_minor c FROM orders WHERE id=?').get(c2.data.orderId).c, 100, 'what the bank really took is kept for the owner');
   } finally { await t.stop(); }
 });
 
@@ -182,7 +184,7 @@ test('who may call what: no sign-in, a child, a wrong origin and a gateway outag
     t.gw.setDown(true);
     const down = await checkout(t, g);
     assert.equal(down.status, 502); assert.equal(down.data.error, 'gateway_unavailable');
-    assert.equal(t.app.db.prepare("SELECT status FROM orders").get().status, 'FAILED');
+    assert.equal(t.app.db.prepare("SELECT status FROM orders").get().status, 'CANCELED', 'no session was made, so nothing can be paid on it');
     assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n, 0);
   } finally { await t.stop(); }
 });
@@ -204,10 +206,12 @@ test('the admin changes prices in the table (checked, audited), and the new pric
     const g = await t.guardian('price@example.test');
     assert.equal((await t.call('/api/admin/plans', {cookie: t.admin})).data.plans.length, 3);
     const put = (id, body) => t.call('/api/admin/plans/' + id, {method: 'PUT', cookie: t.admin, body});
+    assert.equal((await put('CHILD', {priceMonthMinor: 24900})).status, 403, 'a price change needs a fresh step-up even with the flag off');
+    assert.equal(await t.stepUp(t.admin), 200);
     assert.equal((await put('CHILD', {priceMonthMinor: 24900})).status, 200);
     await checkout(t, g, 'CHILD', 'MONTH');
     assert.equal(t.gw.calls.filter(x => x.path.endsWith('/session')).at(-1).body.order.amount, '249.00');
-    for (const body of [{priceMonthMinor: -1}, {priceMonthMinor: 1.5}, {priceMonthMinor: '199'}, {priceYearMinor: 99999999999}, {maxChildren: 0}, {active: 'yes'}, {priceMonthMinor: 0}]) assert.equal((await put('CHILD', body)).status, 400, JSON.stringify(body));
+    for (const body of [{priceMonthMinor: -1}, {priceMonthMinor: 1.5}, {priceMonthMinor: '199'}, {priceMonthMinor: null}, {priceYearMinor: 99999999999}, {maxChildren: 0}, {active: 'yes'}, {priceMonthMinor: 0}]) assert.equal((await put('CHILD', body)).status, 400, JSON.stringify(body));
     assert.equal((await put('FREE', {priceMonthMinor: 100})).status, 400); assert.equal((await put('FREE', {active: false})).status, 400);
     assert.equal((await put('NOPE', {})).status, 404); assert.equal((await put('__proto__', {})).status, 404);
     assert.ok(t.app.db.prepare("SELECT COUNT(*) n FROM audit WHERE action='PLAN_UPDATED'").get().n >= 1);
@@ -215,31 +219,114 @@ test('the admin changes prices in the table (checked, audited), and the new pric
   } finally { await t.stop(); }
 });
 
-test('a refund is admin only, needs a reason, goes to the gateway once, and closes the period', async () => {
+test('a refund is admin only with a fresh step-up, needs a reason, is claimed first, and survives a bank that times out or refuses', async () => {
   const t = await start();
   try {
     t.setFlag('PAYMENTS_ENABLED', true);
     const g = await t.guardian('rf@example.test'), k = await t.child(g, 'Kid');
-    const paid = await checkout(t, g, 'CHILD', 'MONTH'); t.gw.pay(paid.data.orderId);
-    await t.call('/api/guardian/orders/' + paid.data.orderId + '/confirm', {method: 'POST', cookie: g.cookie, body: {}});
+    const first = async () => { const c = await checkout(t, g, 'CHILD', 'MONTH'); t.gw.pay(c.data.orderId); await t.call('/api/guardian/orders/' + c.data.orderId + '/confirm', {method: 'POST', cookie: g.cookie, body: {}}); return c.data.orderId; };
+    const id1 = await first();
     assert.equal((await t.call('/api/learner/missions/life.L02.s1-learn-1', {cookie: k.cookie})).status, 200);
-    const url = '/api/admin/orders/' + paid.data.orderId + '/refund';
-    assert.equal((await t.call(url, {method: 'POST', cookie: t.admin, body: {}})).status, 400, 'a reason is required');
-    assert.equal((await t.call(url, {method: 'POST', cookie: g.cookie, body: {reason: 'please'}})).status, 403, 'a parent cannot refund');
-    assert.equal((await t.call(url, {method: 'POST', cookie: t.admin, body: {reason: 'asked by the parent'}})).data.status, 'REFUNDED');
+    const url = id => '/api/admin/orders/' + id + '/refund';
+    const post = (id, body, cookie = t.admin) => t.call(url(id), {method: 'POST', cookie, body});
+    assert.equal((await post(id1, {reason: 'asked by the parent'})).status, 403, 'no step-up yet: refused even with the flag off');
+    assert.equal(await t.stepUp(t.admin), 200);
+    assert.equal((await post(id1, {})).status, 400, 'a reason is required');
+    assert.equal((await post(id1, {reason: 'please'}, g.cookie)).status, 403, 'a parent cannot refund');
+    assert.equal((await post(id1, {reason: 'asked by the parent'})).data.status, 'REFUNDED');
     const rcall = t.gw.calls.find(x => x.method === 'PUT');
-    assert.equal(rcall.body.apiOperation, 'REFUND'); assert.equal(rcall.body.transaction.targetTransactionId, 'TXN-' + paid.data.orderId); assert.equal(rcall.body.transaction.amount, '199.00');
-    assert.equal((await t.call(url, {method: 'POST', cookie: t.admin, body: {reason: 'again'}})).status, 409, 'not twice');
+    assert.equal(rcall.body.apiOperation, 'REFUND'); assert.equal(rcall.body.transaction.targetTransactionId, 'TXN-' + id1); assert.equal(rcall.body.transaction.amount, '199.00');
+    assert.equal((await post(id1, {reason: 'again'})).status, 409, 'not twice');
     assert.equal(t.gw.calls.filter(x => x.method === 'PUT').length, 1);
     assert.equal((await t.call('/api/learner/missions/life.L02.s1-learn-1', {cookie: k.cookie})).status, 403, 'access ends with the refund');
-    // a gateway that refuses leaves the order paid
-    const second = await checkout(t, g, 'CHILD', 'MONTH'); t.gw.pay(second.data.orderId);
-    await t.call('/api/guardian/orders/' + second.data.orderId + '/confirm', {method: 'POST', cookie: g.cookie, body: {}});
-    t.gw.setDown(true);
-    assert.equal((await t.call('/api/admin/orders/' + second.data.orderId + '/refund', {method: 'POST', cookie: t.admin, body: {reason: 'try'}})).status, 502);
-    assert.equal(t.app.db.prepare('SELECT status FROM orders WHERE id=?').get(second.data.orderId).status, 'PAID');
-    assert.ok((await t.call('/api/admin/finance/orders', {cookie: t.admin})).data.orders.length >= 2);
+    assert.equal(t.app.db.prepare('SELECT refund_txn_id r FROM orders WHERE id=?').get(id1).r, 'refund-' + id1);
+
+    // the bank refuses clearly: everything goes back, the family keeps the plan
+    const id2 = await first(); t.gw.setRefuse(true);
+    assert.equal((await post(id2, {reason: 'try'})).status, 502);
+    assert.equal(t.app.db.prepare('SELECT status FROM orders WHERE id=?').get(id2).status, 'PAID');
+    assert.equal(t.app.db.prepare("SELECT status FROM plan_grants WHERE order_id=?").get(id2).status, 'ACTIVE');
+    assert.equal((await t.call('/api/learner/missions/life.L02.s1-learn-1', {cookie: k.cookie})).status, 200);
+    t.gw.setRefuse(false);
+
+    // the bank did the refund but the answer never arrived: the order waits as REFUND_PENDING and access stays closed; the retry asks the bank first and does not refund twice
+    t.gw.setFailAfterRefund(true);
+    const unsure = await post(id2, {reason: 'timeout case'});
+    assert.equal(unsure.status, 202); assert.equal(unsure.data.status, 'REFUND_PENDING');
+    assert.equal(t.app.db.prepare("SELECT status FROM plan_grants WHERE order_id=?").get(id2).status, 'REFUNDED', 'the period is closed while the refund is not sure');
+    t.gw.setFailAfterRefund(false);
+    const puts = t.gw.calls.filter(x => x.method === 'PUT').length;
+    const retry = await post(id2, {reason: 'timeout case'});
+    assert.equal(retry.status, 200); assert.equal(retry.data.status, 'REFUNDED');
+    assert.equal(t.gw.calls.filter(x => x.method === 'PUT').length, puts, 'the bank had already refunded: no second refund call');
+
+    // money captured for another amount: no plan, REVIEW, and the owner refunds what was really taken
+    t.gw.setWrongAmount(true);
+    const c3 = await checkout(t, g, 'CHILD', 'MONTH'); t.gw.pay(c3.data.orderId);
+    assert.equal((await t.call('/api/guardian/orders/' + c3.data.orderId + '/confirm', {method: 'POST', cookie: g.cookie, body: {}})).data.status, 'REVIEW');
+    assert.equal((await post(c3.data.orderId, {reason: 'wrong amount taken'})).data.status, 'REFUNDED');
+    assert.equal(t.gw.calls.filter(x => x.method === 'PUT').at(-1).body.transaction.amount, '1.00', 'only what was captured goes back');
+    assert.ok((await t.call('/api/admin/finance/orders', {cookie: t.admin})).data.orders.length >= 3);
   } finally { await t.stop(); }
+});
+
+test('a failed bank attempt can still be paid on the same session; the same plan and period reopens the same order; the scheduled pass settles a parent who never came back', async () => {
+  const t = await start();
+  try {
+    t.setFlag('PAYMENTS_ENABLED', true);
+    const g = await t.guardian('retry@example.test');
+    const c = await checkout(t, g, 'CHILD', 'MONTH');
+    const again = await checkout(t, g, 'CHILD', 'MONTH');
+    assert.equal(again.data.orderId, c.data.orderId, 'a double click does not make a second order'); assert.equal(again.data.payUrl, c.data.payUrl);
+    assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM orders').get().n, 1);
+    assert.notEqual((await checkout(t, g, 'FAMILY', 'MONTH')).data.orderId, c.data.orderId, 'another plan is another order');
+    t.gw.fail(c.data.orderId);
+    const url = '/api/guardian/orders/' + c.data.orderId + '/confirm';
+    assert.equal((await t.call(url, {method: 'POST', cookie: g.cookie, body: {}})).data.status, 'FAILED');
+    assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n, 0);
+    t.gw.pay(c.data.orderId);   // the parent tried the card again on the same bank session and it went through
+    assert.equal((await t.call(url, {method: 'POST', cookie: g.cookie, body: {}})).data.status, 'PAID');
+    assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n, 1);
+    // the scheduled pass: paid at the bank, parent never returned, nobody opened the page
+    const lost = await checkout(t, g, 'FAMILY', 'YEAR'); t.gw.pay(lost.data.orderId);
+    t.app.db.prepare('UPDATE orders SET updated_at=? WHERE id=?').run(new Date(Date.now() - 120000).toISOString(), lost.data.orderId);
+    assert.equal(await t.app.settler.reconcile(), 1);
+    assert.equal(t.app.db.prepare('SELECT status FROM orders WHERE id=?').get(lost.data.orderId).status, 'PAID');
+    // two confirms at the same moment grant once
+    const racy = await checkout(t, g, 'FAMILY', 'MONTH'); t.gw.pay(racy.data.orderId);
+    const rurl = '/api/guardian/orders/' + racy.data.orderId + '/confirm';
+    const both = await Promise.all([t.call(rurl, {method: 'POST', cookie: g.cookie, body: {}}), t.call(rurl, {method: 'POST', cookie: g.cookie, body: {}})]);
+    assert.deepEqual(both.map(x => x.data.status), ['PAID', 'PAID']);
+    assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants WHERE order_id=?').get(racy.data.orderId).n, 1);
+  } finally { await t.stop(); }
+});
+
+test('payments are open only with the flag AND the gateway; older missions are gated by level too; a staff role below the top cannot change prices', async () => {
+  const t = await start({env: {}});
+  try {
+    t.setFlag('PAYMENTS_ENABLED', true);
+    const g = await t.guardian('open@example.test'), k = await t.child(g, 'Kid');
+    assert.equal((await t.call('/api/plans')).data.paymentsEnabled, false, 'the flag is ON but there is no gateway: payments are not open');
+    assert.equal((await t.call('/api/config')).data.paymentsEnabled, false);
+    assert.equal((await t.call('/api/learner/missions/life.L02.s1-learn-1', {cookie: k.cookie})).status, 200, 'so no child is locked out');
+  } finally { await t.stop(); }
+  const u = await start();
+  try {
+    u.setFlag('PAYMENTS_ENABLED', true);
+    const g = await u.guardian('legacy@example.test'), k = await u.child(g, 'Kid');
+    assert.equal((await u.call('/api/config')).data.paymentsEnabled, true);
+    // an older mission of level 2 (data.js) cannot be started, answered or hinted by a free family; level 1 can
+    const level2 = (await import('../src/data.js')).missions.find(m => m.level === 2), level1 = (await import('../src/data.js')).missions.find(m => m.level === 1);
+    const start1 = id => u.call('/api/learning-sessions', {method: 'POST', cookie: k.cookie, body: {mode: 'MISSION', missionId: id}});
+    assert.equal((await start1(level2.id)).status, 403); assert.equal((await start1(level2.id)).data.error, 'plan_required');
+    assert.equal((await start1(level1.id)).status, 200);
+    assert.equal((await u.call('/api/attempts', {method: 'POST', cookie: k.cookie, body: {missionId: level2.id, answers: []}})).status, 403);
+    // a staff role below the top never changes a price or refunds, with or without step-up
+    u.app.db.prepare("INSERT OR REPLACE INTO staff_roles(user_id,role,granted_by,granted_at) VALUES((SELECT id FROM users WHERE email='admin@example.test'),'ADMIN','x','x')").run();
+    assert.equal(await u.stepUp(u.admin), 200);
+    assert.equal((await u.call('/api/admin/plans/CHILD', {method: 'PUT', cookie: u.admin, body: {priceMonthMinor: 20000}})).status, 403);
+    assert.equal((await u.call('/api/admin/orders/ORD000000000000000000000000/refund', {method: 'POST', cookie: u.admin, body: {reason: 'no'}})).status, 403);
+  } finally { await u.stop(); }
 });
 
 test('reminders: one email 7 days before and one 1 day before the end, never twice, none when the next period is already paid; no auto-renew', async () => {
@@ -290,7 +377,8 @@ test('missionGate: no limit when payments are off, level 1 only for free, and an
     assert.deepEqual(missionGate(t.app.db, k.id, 5, {paymentsEnabled: false}), {ok: true});
     assert.deepEqual(missionGate(t.app.db, k.id, 1, {paymentsEnabled: true}), {ok: true});
     assert.deepEqual(missionGate(t.app.db, k.id, 2, {paymentsEnabled: true}), {ok: false, needs: 'CHILD'});
-    assert.equal(missionGate(t.app.db, k.id, undefined, {paymentsEnabled: true}).ok, true, 'a mission without a level is not locked by level');
+    assert.equal(missionGate(t.app.db, k.id, undefined, {paymentsEnabled: true}).ok, false, 'a mission without a level is locked (fail closed)');
+    assert.equal(missionGate(t.app.db, k.id, '1', {paymentsEnabled: true}).ok, false, 'a level that is not a whole number is locked');
   } finally { await t.stop(); }
 });
 
@@ -302,6 +390,7 @@ test('a parent who paid but never came back from the bank page still gets the pl
     const c = await checkout(t, g, 'CHILD', 'MONTH');
     assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n, 0);
     t.gw.pay(c.data.orderId);   // the bank captured; the parent closed the tab and never reached our return page
+    t.app.db.prepare('UPDATE orders SET updated_at=? WHERE id=?').run(new Date(Date.now() - 60000).toISOString(), c.data.orderId);   // an order asked about in the last 20 seconds is left alone
     const page = await t.call('/api/guardian/billing', {cookie: g.cookie});
     assert.equal(page.data.entitlement.planId, 'CHILD'); assert.equal(page.data.orders[0].status, 'PAID');
     assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n, 1);
@@ -309,11 +398,47 @@ test('a parent who paid but never came back from the bank page still gets the pl
     assert.equal(t.app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n, 1, 'opening the page again grants nothing more');
     // an order older than 2 days is no longer asked about on its own
     const old = await checkout(t, g, 'FAMILY', 'MONTH'); t.gw.pay(old.data.orderId);
-    t.app.db.prepare('UPDATE orders SET created_at=? WHERE id=?').run(new Date(Date.now() - 3 * 86400000).toISOString(), old.data.orderId);
+    t.app.db.prepare('UPDATE orders SET created_at=?, updated_at=? WHERE id=?').run(new Date(Date.now() - 3 * 86400000).toISOString(), new Date(Date.now() - 3 * 86400000).toISOString(), old.data.orderId);
     await t.call('/api/guardian/billing', {cookie: g.cookie});
     assert.equal(t.app.db.prepare('SELECT status FROM orders WHERE id=?').get(old.data.orderId).status, 'CREATED');
     // the gateway being down does not break the page
     t.gw.setDown(true);
     assert.equal((await t.call('/api/guardian/billing', {cookie: g.cookie})).status, 200);
+  } finally { await t.stop(); }
+});
+
+test('a paid plan covers a number of children (Child 1, Family 4); the free level and payments-off have no child limit', async () => {
+  const t = await start();
+  try {
+    const add = (g, name) => t.call('/api/guardians/learners', {method: 'POST', cookie: g.cookie, body: {nickname: name, ageYear: 8}});
+    const off = await t.guardian('limit-off@example.test');
+    for (const n of ['Kid Aa', 'Kid Bb', 'Kid Cc']) assert.equal((await add(off, n)).status, 201, 'payments off: no limit');
+    t.setFlag('PAYMENTS_ENABLED', true);
+    assert.equal((await add(off, 'Kid Dd')).status, 201, 'free level: no child limit of its own');
+    const g = await t.guardian('limit-paid@example.test');
+    assert.equal((await add(g, 'Kid One')).status, 201);
+    await pay(t, g, 'CHILD', 'MONTH');
+    const second = await add(g, 'Kid Two');
+    assert.equal(second.status, 403); assert.equal(second.data.error, 'plan_child_limit'); assert.equal(second.data.needs, 'FAMILY');
+    await pay(t, g, 'FAMILY', 'MONTH');
+    for (const n of ['Kid Two', 'Kid Three', 'Kid Four']) assert.equal((await add(g, n)).status, 201, n);
+    assert.equal((await add(g, 'Kid Five')).status, 403, 'the Family plan covers 4');
+  } finally { await t.stop(); }
+});
+
+test('migration 30: rollback works while there are no orders and refuses once money records exist', async () => {
+  const {runMigrations, rollbackMigration} = await import('../server/migrate.mjs');
+  const t = await start();
+  try {
+    const db = t.app.db;
+    assert.equal(db.prepare('SELECT COUNT(*) n FROM plans').get().n, 3);
+    assert.equal(rollbackMigration(db, 30), true);
+    assert.equal(db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name IN ('plans','orders','plan_grants')").get().n, 0);
+    runMigrations(db);
+    const g = await t.guardian('rollback@example.test');
+    const at = new Date().toISOString();
+    db.prepare("INSERT INTO orders(id,guardian_id,plan_id,period,amount_minor,currency,status,provider,created_at,updated_at) VALUES('ORD000000000000000000000001',?,'CHILD','MONTH',19900,'EGP','PAID','mpgs',?,?)").run(g.id, at, at);
+    assert.throws(() => rollbackMigration(db, 30), /orders_exist_rollback_refused/);
+    assert.equal(db.prepare('SELECT COUNT(*) n FROM orders').get().n, 1, 'the order is still there');
   } finally { await t.stop(); }
 });

@@ -12,7 +12,8 @@ const MERCHANT = /^[A-Za-z0-9_.-]{1,40}$/;
 const VERSION = /^\d{2,3}$/;
 
 export class GatewayError extends Error {
-  constructor(code, status) { super(code); this.code = code; this.status = status || null; }
+  /** `definite` is true when the gateway clearly said no (a 4xx answer other than a credentials, timeout or throttle problem). Anything else (no answer, 5xx) may have happened at the bank. */
+  constructor(code, status, definite = false) { super(code); this.code = code; this.status = status || null; this.definite = definite; }
 }
 
 /** The settings from the environment, or null when MPGS is not set up. Returns {error} when something is set but wrong (the server then refuses to start payments). */
@@ -46,7 +47,7 @@ export function createMpgs(config, {fetchImpl = fetch, timeoutMs = 15000} = {}) 
     } catch { throw new GatewayError('gateway_unreachable'); }
     let data = null;
     try { data = await res.json(); } catch { /* the code below names the problem */ }
-    if (!res.ok || !data) throw new GatewayError(res.status === 401 || res.status === 403 ? 'gateway_refused_credentials' : 'gateway_error', res.status);
+    if (!res.ok || !data) throw new GatewayError(res.status === 401 || res.status === 403 ? 'gateway_refused_credentials' : 'gateway_error', res.status, res.status >= 400 && res.status < 500 && ![401, 403, 408, 429].includes(res.status));
     return data;
   }
   return {
@@ -77,12 +78,14 @@ export function createMpgs(config, {fetchImpl = fetch, timeoutMs = 15000} = {}) 
       const payment = txns.find(t => t && t.type === 'PAYMENT' && t.result === 'SUCCESS');
       const captured = data.status === 'CAPTURED' && data.result === 'SUCCESS';
       if (captured && payment && typeof payment.id === 'string') {
-        const sameAmount = Number(data.totalCapturedAmount ?? data.amount) === Number(minorToDecimal(amountMinor)) && data.currency === currency;
-        if (!sameAmount) return {state: 'MISMATCH'};
-        return {state: 'PAID', transactionId: payment.id};
+        const capturedMinor = Math.round(Number(data.totalCapturedAmount ?? data.amount) * 100);
+        const sameAmount = capturedMinor === Math.trunc(amountMinor) && data.currency === currency;
+        // money was taken but not the amount we asked for: nothing is granted, the owner decides (a refund of what was really captured)
+        if (!sameAmount) return {state: 'MISMATCH', transactionId: payment.id, capturedMinor: Number.isFinite(capturedMinor) ? capturedMinor : null};
+        return {state: 'PAID', transactionId: payment.id, capturedMinor};
       }
+      if (data.status === 'REFUNDED') return {state: 'REFUNDED'};
       if (data.status === 'FAILED' || data.result === 'FAILURE') return {state: 'FAILED'};
-      if (data.status === 'REFUNDED' || data.status === 'PARTIALLY_REFUNDED') return {state: 'REFUNDED'};
       return {state: 'PENDING'};
     },
 
@@ -92,7 +95,7 @@ export function createMpgs(config, {fetchImpl = fetch, timeoutMs = 15000} = {}) 
         apiOperation: 'REFUND',
         transaction: {amount: minorToDecimal(amountMinor), currency, targetTransactionId: transactionId},
       });
-      if (data.result !== 'SUCCESS') throw new GatewayError('gateway_refund_refused');
+      if (data.result !== 'SUCCESS') throw new GatewayError('gateway_refund_refused', 200, true);
       return {refundTransactionId: 'refund-' + orderId};
     },
   };

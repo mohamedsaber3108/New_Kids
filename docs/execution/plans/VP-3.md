@@ -28,7 +28,7 @@ Migration 30: `plans` (prices in piasters, VAT included; seeded Free 0, Child 19
 - Until the owner switches on `PAYMENTS_ENABLED`, every family keeps full access: `billing.test` (flag OFF).
 
 ## Rollback
-Turn off `PAYMENTS_ENABLED`. To remove the code, revert the PR; migration 30 has a down step that drops the three tables (back up first).
+Turn off `PAYMENTS_ENABLED`. To remove the code, revert the PR; migration 30 has a down step that drops the three tables, and refuses when any order exists (money records are never dropped by a rollback).
 
 ## Decisions needed
 none (the owner's prices and the MPGS choice are in `VISIBLE_PRODUCT_PLAN.md`).

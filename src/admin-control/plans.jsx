@@ -4,7 +4,8 @@ import React, {useEffect, useState} from 'react';
 import {api} from '../api.js';
 import {egp} from '../pricing.jsx';
 
-const toMinor = text => { const n = Number(String(text).replace(/,/g, '')); return Number.isFinite(n) ? Math.round(n * 100) : NaN; };
+// digits 0-9 only (a typo or an Arabic-Indic digit is refused here and told, never saved as something else)
+const toMinor = text => (/^\d{1,6}(\.\d{1,2})?$/.test(String(text).trim().replace(/,/g, '')) ? Math.round(Number(String(text).trim().replace(/,/g, '')) * 100) : null);
 
 function Row({plan, tr, lang, say, onSaved}) {
   const [month, setMonth] = useState(String(plan.priceMonthMinor / 100));
@@ -17,9 +18,12 @@ function Row({plan, tr, lang, say, onSaved}) {
   const save = async e => {
     e.preventDefault();
     if (busy) return;
+    const body = {maxChildren: Number(kids), active};
+    if (!free) { body.priceMonthMinor = toMinor(month); body.priceYearMinor = toMinor(year); }
+    if (!free && (body.priceMonthMinor === null || body.priceYearMinor === null)) { setNote(tr('اكتب السعر بأرقام 0-9 فقط، مثل 199 أو 199.50.', 'Type the price with the digits 0-9 only, like 199 or 199.50.')); return; }
     setBusy(true); setNote('');
     try {
-      await api('/admin/plans/' + plan.id, {method: 'PUT', body: {priceMonthMinor: toMinor(month), priceYearMinor: toMinor(year), maxChildren: Number(kids), active}});
+      await api('/admin/plans/' + plan.id, {method: 'PUT', body});
       setNote(tr('حُفظ.', 'Saved.')); onSaved();
     } catch (err) { setNote(say(err.message)); }
     setBusy(false);
@@ -32,7 +36,8 @@ function Row({plan, tr, lang, say, onSaved}) {
     <label className="ctl-check"><input type="checkbox" checked={active} disabled={free} onChange={e => setActive(e.target.checked)}/> {tr('معروضة للبيع', 'On sale')}</label>
     <p className="ctl-note">{tr('الآن:', 'Now:')} {egp(plan.priceMonthMinor)} / {egp(plan.priceYearMinor)} {tr('جنيه', 'EGP')}</p>
     <button type="submit" className="btn primary" disabled={busy}>{tr('احفظ', 'Save')}</button>
-    {note && <p role="status" className="ctl-note">{note}</p>}
+    {free && <p className="ctl-note" id={'free-' + plan.id}>{tr('الباقة المجانية تبقى مجانية.', 'Free stays free.')}</p>}
+    <p role="status" className="ctl-note">{note}</p>
   </form>;
 }
 
@@ -43,9 +48,9 @@ export function Plans({tr, lang = 'en', say}) {
   useEffect(() => { api('/admin/plans').then(setData).catch(e => setError(say(e.message))); }, [tick]);
   return <div className="ctl-stack">
     <h2>{tr('الباقات والأسعار', 'Plans and prices')}</h2>
-    <p className="ctl-note">{tr('الأسعار بالجنيه المصري وتشمل الضريبة. السنة = 10 أشهر. الدفع لفترة محددة بلا تجديد تلقائي. الدفع نفسه مغلق حتى يُفعَّل العلم PAYMENTS_ENABLED.', 'Prices are in Egyptian pounds, VAT included. A year is 10 months. Payment is for one period, with no automatic renewal. Payment stays closed until the flag PAYMENTS_ENABLED is turned on.')}</p>
+    <p className="ctl-note">{tr('الأسعار بالجنيه المصري وتشمل الضريبة. الدفع لفترة محددة بلا تجديد تلقائي. يرى ولي الأمر كم شهرًا يساوي السعر السنوي. تغيير السعر يحتاج تأكيد هويتك أولًا. الدفع نفسه مغلق حتى يُفعَّل العلم PAYMENTS_ENABLED وتُضبط بيانات البنك على الخادم.', 'Prices are in Egyptian pounds, VAT included. Payment is for one period, with no automatic renewal. The parent sees how many months the yearly price equals. A price change needs you to confirm your identity first. Payment stays closed until the flag PAYMENTS_ENABLED is on and the bank details are set on the server.')}</p>
     {error && <p role="alert" className="ctl-note" >{error}</p>}
-    {data && <p role="status" className="ctl-num-line">{tr('الدفع:', 'Payments:')} <strong>{data.paymentsEnabled ? tr('مفتوح', 'open') : tr('مغلق', 'closed')}</strong></p>}
+    {data && <p role="status" className="ctl-num-line">{tr('الدفع:', 'Payments:')} <strong>{data.paymentsEnabled && data.gatewayReady ? tr('مفتوح', 'open') : tr('مغلق', 'closed')}</strong>{data.paymentsEnabled && !data.gatewayReady && <> · {tr('العلم مفعّل لكن بيانات البنك غير مضبوطة على الخادم', 'the flag is on but the bank details are not set on the server')}</>}</p>}
     {data && <div className="ctl-cards">{data.plans.map(p => <Row key={p.id} plan={p} tr={tr} lang={lang} say={say} onSaved={() => setTick(t => t + 1)}/>)}</div>}
   </div>;
 }

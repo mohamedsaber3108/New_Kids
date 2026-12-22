@@ -49,9 +49,10 @@ try {
   await page.waitForSelector('.pricing-card', {timeout: 10000});
   const text = await page.locator('.pricing-cards').innerText();
   ok('pricing: three plans with the owner prices (199 and 299 a month)', await page.locator('.pricing-card').count() === 3 && /199/.test(text) && /299/.test(text) && /\b0\b/.test(text), text.slice(0, 200));
-  await page.getByLabel('One year (pay for 10 months)').check();
+  await page.getByLabel('One year', {exact: true}).check();
   const yearly = await page.locator('.pricing-cards').innerText();
   ok('pricing: the year shows 1,990 and 2,990', /1,990/.test(yearly) && /2,990/.test(yearly), yearly.slice(0, 200));
+  ok('pricing: a year says how many months it costs, from the table', /You pay for 10 months for a full year/.test(await page.locator('.pricing-cards').innerText()));
   ok('pricing: payments closed says so, paid plans say coming soon', /not open yet/.test(await page.locator('.pricing-open').innerText()) && await page.locator('.pricing-soon').count() === 2);
   ok('pricing: no one is charged by the page (no checkout link while closed)', await page.locator('a[href^="/guardian/payments"]').count() === 0);
   if (shots) await page.screenshot({path: shots + '/pricing-closed-en-1280.png'});
@@ -78,6 +79,12 @@ try {
   await cp.goto(base + '/app/missions/v2/life.L01.s1-learn-1', {waitUntil: 'networkidle'});
   ok('child: level 1 still plays', await cp.waitForSelector('.mv2-stem', {timeout: 15000}).then(() => true).catch(() => false));
 
+  // 3b. a child on /pricing sees no price and no sign-up button
+  await cp.goto(base + '/pricing', {waitUntil: 'networkidle'});
+  await cp.waitForSelector('.pricing-page h1', {timeout: 10000});
+  const childPricing = await cp.locator('.pricing-page').innerText();
+  ok('child on /pricing: a calm "ask a parent", no price, no sign-up', /[\u0600-\u06FF]/.test(childPricing) && !/\d{3}/.test(childPricing) && await cp.locator('a[href="/signup"]').count() === 0, childPricing.slice(0, 200));
+
   // 4. the parent pays on the "bank page" and comes back
   await page.goto(base + '/guardian/payments?plan=CHILD&period=MONTH', {waitUntil: 'networkidle'});
   await page.waitForSelector('.pay-buy', {timeout: 10000});
@@ -89,11 +96,17 @@ try {
   await page.waitForURL(/test-gateway\.example\.com/, {timeout: 15000});
   ok('payments: the parent is taken to the bank page by navigation', /^https:\/\/test-gateway\.example\.com\/checkout\/pay\/SESSION\d+/.test(bankUrl || ''), bankUrl);
   const order = app.db.prepare("SELECT * FROM orders WHERE status='CREATED'").get();
+  await page.goto(base + '/guardian/payments', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.pay-wait', {timeout: 10000});
+  ok('payments: a waiting payment is shown with "Check again", before a second payment', /do not pay again/.test(await page.locator('.pay-wait').innerText()) && await page.locator('.pay-wait a').count() === 1);
+  await page.goto(base + '/guardian/payments/return?order=ORDnotreal', {waitUntil: 'networkidle'});
+  await page.waitForFunction(() => /could not find this payment/.test(document.querySelector('.pay-result')?.innerText || ''), null, {timeout: 10000});
+  ok('return with a bad order id: a calm answer at once, not a spinner', true);
   ok('payments: an order waits, nothing is granted yet', !!order && app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n === 0);
   await page.goto(base + '/guardian/payments/return?order=' + order.id, {waitUntil: 'networkidle'});
   await page.waitForSelector('.pay-result', {timeout: 10000});
   await page.waitForFunction(() => /not confirmed yet|received your payment/.test(document.querySelector('.pay-result')?.innerText || ''), null, {timeout: 20000});
-  ok('return before the bank confirms: "not confirmed yet", no plan', /not confirmed yet/.test(await page.locator('.pay-result').innerText()) && app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n === 0);
+  ok('return before the bank confirms: "not confirmed yet", a Check again button, no plan', /not confirmed yet/.test(await page.locator('.pay-result').innerText()) && await page.getByRole('button', {name: 'Check again'}).count() === 1 && app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n === 0);
   gw.pay(order.id);
   await page.goto(base + '/guardian/payments/return?order=' + order.id, {waitUntil: 'networkidle'});
   await page.waitForFunction(() => /received your payment/.test(document.querySelector('.pay-result')?.innerText || ''), null, {timeout: 20000});
@@ -107,6 +120,8 @@ try {
   ok('child: level 2 plays after the payment', await cp.waitForSelector('.mv2-stem', {timeout: 15000}).then(() => true).catch(() => false));
 
   // 6. the admin changes a price in the plans table
+  // a price change always needs a fresh step-up (password); the test confirms it first, as the owner does on the control center home page
+  await call('/api/admin/security/step-up', {method: 'POST', cookie: admin, body: {password: PW}});
   const adminCtx = await browser.newContext({viewport: {width: 1280, height: 900}});
   await adminCtx.addCookies([{name: 'kids_session', value: val(admin), url: base, httpOnly: true, sameSite: 'Lax'}]);
   const ap = await adminCtx.newPage();

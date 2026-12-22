@@ -74,6 +74,7 @@ export function guardianOfLearner(db, learnerId) {
 export function missionGate(db, learnerId, level, {paymentsEnabled, now = new Date()}) {
   if (!paymentsEnabled) return {ok: true};
   const ent = entitlementOf(db, guardianOfLearner(db, learnerId), {paymentsEnabled, now});
-  if (ent.levelsOpen == null || !Number.isInteger(level) || level <= ent.levelsOpen) return {ok: true};
-  return {ok: false, needs: 'CHILD'};
+  if (ent.levelsOpen == null) return {ok: true};                       // a paid family: every level
+  if (Number.isInteger(level) && level <= ent.levelsOpen) return {ok: true};
+  return {ok: false, needs: 'CHILD'};                                    // beyond the free level, or a level that is missing: locked (fail closed)
 }
