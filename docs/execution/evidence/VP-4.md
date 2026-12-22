@@ -17,12 +17,20 @@ missions playable 336 / 2688 (12.5%). Nothing here changes data or flags.
 
 ## Tests
 - `npm test`: 987 tests, 985 pass, 0 fail (new: `tests/copy-lint.test.mjs`; `tests/usam-logo.test.mjs` now follows the owner decision).
-- `node tests/brand-browser.e2e.mjs`: BRAND 28 passed, 0 failed (files and manifest served with the right type, header symbol and wordmark in both languages, heading face loaded for Arabic and Latin, 16 public pages without an English-only eyebrow or an internal note, world icons are SVG).
-- `npm run verify:browser`: all green (BROWSER 50, LEVEL PATH 17, MISSION PLAYER 11/15/14, CMS 10, ADMIN CONTROL 54, DISTRESS 30, CATALOG 38, FAMILY DEVICE 23, VP-10 PLAY 86, TRIAL 32, BILLING 25, BRAND 28).
+- `node tests/brand-browser.e2e.mjs`: BRAND 32 passed, 0 failed (files and manifest served with the right type, header symbol and wordmark in both languages, heading face loaded for Arabic and Latin, 16 public pages without an English-only eyebrow or an internal note, world icons are SVG, white on each world colour is at least 4.5:1, the wordmark is readable on the dark theme).
+- `npm run verify:browser`: all green (BROWSER 50, LEVEL PATH 17, MISSION PLAYER 11/15/14, CMS 10, ADMIN CONTROL 54, DISTRESS 30, CATALOG 38, FAMILY DEVICE 23, VP-10 PLAY 86, TRIAL 32, BILLING 25, BRAND 32).
+- `npm run ui:gate:ci`: 0 blocking, token lint 0, copy lint 0; all JS 251.8 KB of the 250 KB budget and fonts 604 KB of 120 KB (both are P2 warnings until UI-22; code splitting and font subsetting are in VP-5).
 - `npm run verify`: passes. `verify:routes` 344 clean, `verify:forms` 18/0, `verify:navigation` 24/0. `npm run lint`: 0 errors. Token lint 0 violations. Fonts: 24 woff2 files self-hosted, none from a font host.
 
 ## Reviewers
-See the PR conversation.
+One read-only reviewer (brand, copy, accessibility). Round 1 NEEDS WORK, all serious items fixed:
+- the wordmark was unreadable on the dark theme (now a light wordmark and a lighter orange, tested at 4.5:1);
+- the logo link name did not contain the visible brand name (now "USAM Kids - Home page");
+- public copy still held internal notes and contradicted itself ("operational verification", "approved guardian", "owner review", "preview" and "demo" on the cookies page, the "five worlds" count); rewritten for parents, count-free, and the lint list extended with word boundaries;
+- the panel on the public info pages said "progress is kept in the family account" in the no-server mode;
+- white drawings on the lighter world colours were 2.5 to 4.4:1 (now each world colour is darkened behind the drawing, 4.5:1 and more);
+- minor: brand orange darker for 4.5:1, no letter-spacing on Arabic text anywhere, world icons only on `/worlds` cards (not on other feature cards), the logo test now checks the official PNG by hash, the logo sheet notes its font fallback.
+Left on purpose (OPEN_GAPS G43): unused font weights audit, the older text marks on other pages, the English world colour differs between the icon and the world page.
 
 ## Rollback
 Revert the PR. No data.
