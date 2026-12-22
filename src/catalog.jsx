@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {CheckCircle2, Hourglass, ChevronDown, Play} from 'lucide-react';
 import {api} from './api';
+import {WorldIcon} from './ui/WorldIcon.jsx';
 
 // VP-10: every mission of the curriculum is visible. A mission that exists can be played; the others show a friendly "coming soon" card, never an empty level.
 // A card shows its slot, the skill it trains and its status. The text of a brief's objective is never shown: it holds the key sentence of the lesson.
@@ -81,7 +82,7 @@ export function CurriculumPage({tr, lang}) {
         const open = openDomain === d.domain;
         return <article key={d.domain} className="catalog-world" data-domain={d.domain}>
           <h2><button type="button" className="catalog-world-head" aria-expanded={open} aria-controls={'cw-' + d.domain} onClick={() => { setOpenDomain(open ? null : d.domain); setOpenLevel(null); }}>
-            <span><strong>{domainName(d.domain, lang)}</strong><small>{d.total} {tr('مهمة', 'missions')}{comma} {d.levels.length} {tr('مستوى', 'levels')}{comma} {d.playable} {tr('جاهزة', 'ready')}</small></span>
+            <span className="catalog-world-name"><WorldIcon id={d.domain} size={36}/><span><strong>{domainName(d.domain, lang)}</strong><small>{d.total} {tr('مهمة', 'missions')}{comma} {d.levels.length} {tr('مستوى', 'levels')}{comma} {d.playable} {tr('جاهزة', 'ready')}</small></span></span>
             <ChevronDown size={20} aria-hidden="true" className={open ? 'is-open' : ''}/>
           </button></h2>
           <div id={'cw-' + d.domain} hidden={!open}>

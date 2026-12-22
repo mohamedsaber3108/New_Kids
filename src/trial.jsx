@@ -4,6 +4,7 @@ import {api} from './api';
 import {SpaLink} from './spa-link.jsx';
 import {MissionPlayerV2} from './mission-player-v2/index.jsx';
 import {domainName} from './catalog';
+import {WorldIcon} from './ui/WorldIcon.jsx';
 import './trial.css';
 
 // VP-2: try three real missions in every world without an account. The browser keeps the list of finished missions on this device only;
@@ -77,7 +78,7 @@ export function TrialPage({tr, lang, nav, path}) {
   if (world) {
     return <div className="trial-page" dir={dir} data-domain={domain}>
       <SpaLink href="/try" nav={nav} className="back-link">{tr('كل العوالم', 'All worlds')}</SpaLink>
-      <h1>{tr(`جرّب ${world.missions.length} مهمات في عالم ${domainName(domain, 'ar')}`, `Try ${world.missions.length} missions in ${domainName(domain, 'en')}`)}</h1>
+      <h1><WorldIcon id={domain} size={48}/> {tr(`جرّب ${world.missions.length} مهمات في عالم ${domainName(domain, 'ar')}`, `Try ${world.missions.length} missions in ${domainName(domain, 'en')}`)}</h1>
       <p className="trial-note">{tr('بدون حساب. تبقى إنجازاتك في هذا المتصفح فقط.', 'No account. What you finish stays in this browser only.')}</p>
       <ol className="trial-missions">
         {world.missions.map((m, i) => <li key={m.id} className="trial-card" data-done={done.includes(m.id)}>
@@ -96,7 +97,7 @@ export function TrialPage({tr, lang, nav, path}) {
     <p className="trial-note">{tr('ثلاث مهمات حقيقية في كل عالم. بدون حساب وبدون بيانات شخصية.', 'Three real missions in every world. No account and no personal details.')}</p>
     <ul className="trial-worlds">
       {data.worlds.map(w => <li key={w.domain} className="trial-world" data-domain={w.domain}>
-        <h2>{domainName(w.domain, lang)}</h2>
+        <h2><WorldIcon id={w.domain} size={40}/> {domainName(w.domain, lang)}</h2>
         <p>{count(w)} / {w.missions.length} {tr('مهمات منجزة', 'missions done')}</p>
         <SpaLink href={`/try/${w.domain}`} nav={nav} className="btn primary">{tr(`جرّب ${w.missions.length} مهمات`, `Try ${w.missions.length} missions`)}</SpaLink>
       </li>)}
