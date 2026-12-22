@@ -1,0 +1,38 @@
+/* VP-6: the drawn companions. Colour of the body comes from the companion (--character); the shades are mixed from it. */
+.companion-figure{display:inline-block;flex:none;vertical-align:middle;overflow:visible;--cf-ink:#2b2118}/* ui-gate-ignore: drawing ink */
+.companion-figure .cf-body,.companion-figure .cf-acc{fill:var(--character);stroke:color-mix(in srgb,var(--character) 62%,var(--cf-ink));stroke-width:3;stroke-linejoin:round}/* ui-gate-ignore: shade of the companion colour */
+.companion-figure .cf-acc .cf-inner{fill:color-mix(in srgb,var(--character) 45%,#fff);stroke:none}/* ui-gate-ignore: inner ear */
+.companion-figure .cf-belly{fill:color-mix(in srgb,var(--character) 38%,#fff);stroke:none}/* ui-gate-ignore: belly */
+.companion-figure .cf-shadow{fill:var(--cf-ink);opacity:.14}
+.companion-figure .cf-line{fill:none;stroke:color-mix(in srgb,var(--character) 62%,var(--cf-ink));stroke-width:4;stroke-linecap:round}/* ui-gate-ignore: shade */
+.companion-figure .cf-spark{fill:#ffd35c;stroke:#c98a12;stroke-width:1.5;stroke-linejoin:round}/* ui-gate-ignore: spark yellow */
+.companion-figure .cf-brim{fill:color-mix(in srgb,var(--character) 70%,var(--cf-ink))}/* ui-gate-ignore: cap brim */
+.companion-figure .cf-glass{fill:#d8f1ff;stroke:var(--cf-ink);stroke-width:2.5}/* ui-gate-ignore: glass */
+.companion-figure .cf-leaf{fill:#6cc27c;stroke:#2f7a45;stroke-width:2}/* ui-gate-ignore: leaf green */
+.companion-figure .cf-white{fill:#fff;stroke:var(--cf-ink);stroke-width:1.6}/* ui-gate-ignore: eye white */
+.companion-figure .cf-pupil{fill:var(--cf-ink)}
+.companion-figure .cf-shine{fill:#fff}/* ui-gate-ignore: eye shine */
+.companion-figure .cf-closed,.companion-figure .cf-mouth,.companion-figure .cf-brows path{fill:none;stroke:var(--cf-ink);stroke-width:3.4;stroke-linecap:round}
+.companion-figure .cf-mouth-open{fill:var(--cf-ink);stroke:var(--cf-ink);stroke-width:3;stroke-linejoin:round}
+.companion-figure .cf-cheeks ellipse{fill:#ff8fa3;opacity:.55}/* ui-gate-ignore: blush */
+.companion-figure .cf-dots circle{fill:#fff;stroke:var(--cf-ink);stroke-width:1.5}/* ui-gate-ignore: thought dots */
+.companion-figure .cf-arm{fill:none;stroke:color-mix(in srgb,var(--character) 62%,var(--cf-ink));stroke-width:9;stroke-linecap:round}/* ui-gate-ignore: arm */
+.companion-figure .cf-hand rect,.companion-figure .cf-hand path{fill:var(--character);stroke:color-mix(in srgb,var(--character) 62%,var(--cf-ink));stroke-width:3;stroke-linejoin:round}/* ui-gate-ignore: hand */
+.companion-figure .cf-eyes{transform-box:fill-box;transform-origin:center;transition:transform 80ms ease-out}
+.companion-figure .cf-eyes[data-blink=true]{transform:scaleY(.12)}
+.companion-figure .cf-pop{transform-box:fill-box;transform-origin:center;animation:cf-pop 240ms var(--usam-motion-easing-standard,ease-out) backwards}
+@keyframes cf-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.companion-figure .cf-pop{animation:none}.companion-figure .cf-eyes{transition:none}}
+
+.character{display:inline-block;flex:none;width:94px;height:102px}
+.character.sm{width:43px;height:47px}
+.character.md{width:70px;height:76px}
+.character.lg{width:128px;height:139px}
+.character.xl{width:212px;height:230px}
+.character.xxl{width:238px;height:260px}
+
+/* the character sheet: every companion, in every mood and look (docs/execution/brand/characters.html is made from the same component) */
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:var(--usam-space-16);list-style:none;margin:0;padding:0}
+.sheet-cell{display:grid;justify-items:center;gap:var(--usam-space-8);padding:var(--usam-space-16);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface);color:var(--usam-ink)}
+.sheet-cell small{color:var(--usam-ink-muted)}
+.public-feature>span:has(.companion-figure){width:auto;height:auto;background:none;border-radius:0;justify-items:start}
