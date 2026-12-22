@@ -108,7 +108,8 @@ export function bankProblems(bank, {domain, level, cards = null} = {}) {
     for (const phrase of LEXICON.banned_en) if (en.toLowerCase().includes(phrase.toLowerCase())) bad(`${path}: banned phrase "${phrase}"`);
     for (const re of LEXICON.banned_patterns_regex) if (new RegExp(re, 'i').test(ar + ' ' + en)) bad(`${path}: banned pattern`);
     // length: a sentence of a say or a prompt stays within the band's limit; a say within the say limit
-    const limit = field === 'say' ? limits.max_say_words : field === 'prompt' ? limits.max_prompt_words : limits.max_words_per_sentence * (field === 'statement' || field === 'feedback' ? 1.6 : 1.25);
+    // a statement may carry its setup ("the robot faces up and the shop is 1 square right") as a second sentence: at most 22 words for band A in all, each sentence within its own limit
+    const limit = field === 'say' ? limits.max_say_words : field === 'prompt' ? limits.max_prompt_words : field === 'statement' ? limits.max_words_per_sentence * 2.75 : limits.max_words_per_sentence * (field === 'feedback' ? 1.6 : 1.25);
     for (const lang of ['ar', 'en']) if (words(value[lang]).length > Math.ceil(limit)) bad(`${path}: ${words(value[lang]).length} words in ${lang}, at most ${Math.ceil(limit)} for band ${band}`);
     for (const lang of ['ar', 'en']) for (const sent of sentences(value[lang])) if (words(sent).length > limits.max_words_per_sentence * 1.6) bad(`${path}: a sentence of ${words(sent).length} words in ${lang}`);
     // register: options and hints are simple MSA, so an Egyptian marker word there is a problem

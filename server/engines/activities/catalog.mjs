@@ -45,11 +45,13 @@ export function missionProblems(mission) {
 }
 
 // VP-10: the missions built from the kit briefs live in one file per domain and level, in server/content/missions-v2/. They are loaded with the main file.
-export function loadMissionCatalog(file = new URL('../../content/missions-v2.json', import.meta.url), dir = new URL('../../content/missions-v2/', import.meta.url)) {
+const DEFAULT_FILE = new URL('../../content/missions-v2.json', import.meta.url), DEFAULT_DIR = new URL('../../content/missions-v2/', import.meta.url);
+// A caller that names its own file gets that file alone (a test, a trial); the folder is read with the default file.
+export function loadMissionCatalog(file = DEFAULT_FILE, dir = file === DEFAULT_FILE ? DEFAULT_DIR : null) {
   let items = [];
   const read = f => { try { const parsed = JSON.parse(readFileSync(f, 'utf8')); return Array.isArray(parsed) ? parsed : []; } catch { return []; } };
   items = read(file);
-  try { for (const name of readdirSync(dir).filter(n => n.endsWith('.json')).sort()) items = items.concat(read(new URL(name, dir))); } catch { /* no folder yet */ }
+  try { if (dir) for (const name of readdirSync(dir).filter(n => n.endsWith('.json')).sort()) items = items.concat(read(new URL(name, dir))); } catch { /* no folder yet */ }
   const v2 = items.filter(m => m && m.id && Number(m.schema_version) >= 2 && missionProblems(m).length === 0);
   setMissionCatalog(v2);
   return v2.length;

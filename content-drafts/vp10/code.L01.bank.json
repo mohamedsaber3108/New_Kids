@@ -90,7 +90,7 @@
     {
      "id": "t6",
      "text": {
-      "ar": "الروبوت يشيل الشنطة بعد أن يتحرك 2 مربع.",
+      "ar": "الروبوت يشيل الشنطة بعد أن يتحرك 2 من المربعات.",
       "en": "The robot picks up the bag after moving 2 squares."
      },
      "why": {
@@ -135,12 +135,12 @@
     {
      "id": "f3",
      "text": {
-      "ar": "الروبوت يشيل الشنطة قبل أن يتحرك.",
-      "en": "The robot picks up the bag before it moves."
+      "ar": "في برنامج مريم، الروبوت يشيل الشنطة قبل أن يتحرك.",
+      "en": "In Mariam's program, the robot picks up the bag before it moves."
      },
      "why": {
-      "ar": "قطعة الشيل هي رقم 3 وتأتي بعد التحرك.",
-      "en": "Pick up is the 3rd block and comes after moving."
+      "ar": "قطعة الشيل هي رقم 3 وتأتي بعد قطعتي قدام.",
+      "en": "Pick up is block 3, after the two forward blocks."
      },
      "wrong_why": {
       "ar": "لأن أهم قطعة تعمل أولا.",
@@ -150,8 +150,8 @@
     {
      "id": "f4",
      "text": {
-      "ar": "عربية الفول تحتاج 2 قطع فقط.",
-      "en": "The ful cart job needs only 2 blocks."
+      "ar": "للوصول إلى العربية وشيل الشنطة تكفي 2 قطعة.",
+      "en": "To reach the cart and pick up the bag, 2 blocks work."
      },
      "why": {
       "ar": "تحتاج 3 قطع: قدام، قدام، شيل.",
@@ -197,7 +197,7 @@
     {
      "id": "c1",
      "stem": {
-      "ar": "يوسف كتب خطوات للروبوت. كيف ينفذها؟",
+      "ar": "يوسف كتب خطوات للروبوت. بينفذها إزاي؟",
       "en": "Youssef wrote steps for a robot. How does it run them?"
      },
      "options": [
@@ -225,14 +225,14 @@
      ],
      "answer": "b",
      "explain": {
-      "ar": "الكمبيوتر ينفذ الخطوات واحدة بعد الأخرى بالترتيب.",
+      "ar": "الكمبيوتر بينفذ الخطوات واحدة ورا التانية بالترتيب.",
       "en": "The computer runs steps one after another, in order."
      }
     },
     {
      "id": "c2",
      "stem": {
-      "ar": "نور نسيت خطوة في برنامج الروبوت. ماذا يحدث؟",
+      "ar": "نور نسيت خطوة في برنامج الروبوت. هيحصل إيه؟",
       "en": "Nour forgot a step in the robot program. What happens?"
      },
      "options": [
@@ -253,56 +253,56 @@
       {
        "id": "c",
        "text": {
-        "ar": "قد تتعطل المهمة عند تلك الخطوة",
-        "en": "The task may break at that step"
+        "ar": "قد لا تنجح المهمة",
+        "en": "The task may not work"
        }
       }
      ],
      "answer": "c",
      "explain": {
-      "ar": "الكمبيوتر يعمل المكتوب فقط، وخطوة ناقصة تعطل المهمة.",
+      "ar": "هو بيعمل المكتوب بس، وخطوة ناقصة بتعطل المهمة.",
       "en": "It does only what is written, so a missing step breaks it."
      }
     },
     {
      "id": "c3",
      "stem": {
-      "ar": "العربية على بعد 2 مربع. أي برنامج يشيل الشنطة؟",
-      "en": "The cart is 2 squares ahead. Which program picks up the bag?"
+      "ar": "الشنطة على بعد 2 مربع قدام. أنهي برنامج يشيلها؟",
+      "en": "The bag waits 2 squares ahead. Which program picks it up?"
      },
      "options": [
       {
        "id": "a",
        "text": {
-        "ar": "قدام، قدام، شيل",
+        "ar": "إلى الأمام، إلى الأمام، التقط",
         "en": "Forward, forward, pick up"
        }
       },
       {
        "id": "b",
        "text": {
-        "ar": "شيل، قدام، قدام",
+        "ar": "التقط، إلى الأمام، إلى الأمام",
         "en": "Pick up, forward, forward"
        }
       },
       {
        "id": "c",
        "text": {
-        "ar": "قدام، شيل، قدام",
+        "ar": "إلى الأمام، التقط، إلى الأمام",
         "en": "Forward, pick up, forward"
        }
       }
      ],
      "answer": "a",
      "explain": {
-      "ar": "القطعتان قدام توصلان للعربية ثم يأتي الشيل.",
+      "ar": "القطعتين قدام بيوصلوا للعربية وبعدين الشيل.",
       "en": "Two forward blocks reach the cart, then pick up runs."
      }
     },
     {
      "id": "c4",
      "stem": {
-      "ar": "نعد الشاي مع ماما. ما الخطوة الأولى؟",
+      "ar": "بنعمل شاي مع ماما. إيه أول خطوة؟",
       "en": "Making tea with Mama. Which step comes first?"
      },
      "options": [
@@ -330,15 +330,15 @@
      ],
      "answer": "b",
      "explain": {
-      "ar": "نغلي الماء أولا، ثم نضع الكيس، ثم نصب.",
-      "en": "Boil the water first, then the tea bag, then pour."
+      "ar": "الماء بيتغلي الأول، وبعدين الصب.",
+      "en": "Boil the water first, then pour."
      }
     },
     {
      "id": "c5",
      "stem": {
-      "ar": "مريم تقول إن القطع تعمل معا. كيف نتأكد؟",
-      "en": "Mariam says all blocks run together. How can we check?"
+      "ar": "صديق بيقول إن القطع بتشتغل مع بعض. نتأكد إزاي؟",
+      "en": "A friend says all blocks run together. How can we check?"
      },
      "options": [
       {
@@ -358,21 +358,21 @@
       {
        "id": "c",
        "text": {
-        "ar": "نشغله مرة واحدة وننظر بعيدا",
-        "en": "Run it once and look far away"
+        "ar": "نسأل الروبوت بصوت عال",
+        "en": "Ask the robot out loud"
        }
       }
      ],
      "answer": "a",
      "explain": {
-      "ar": "وضع الخطوات يضيء كل قطعة أثناء تشغيلها.",
+      "ar": "وضع الخطوات بينور كل قطعة وهي شغالة.",
       "en": "Step mode lights up each block as it runs."
      }
     },
     {
      "id": "c6",
      "stem": {
-      "ar": "للروبوت 3 قطع. ماذا يعمل بعد القطعة 2؟",
+      "ar": "للروبوت 3 قطع. إيه اللي بيشتغل بعد القطعة 2؟",
       "en": "The robot has 3 blocks. What runs after block 2?"
      },
      "options": [
@@ -400,7 +400,7 @@
      ],
      "answer": "c",
      "explain": {
-      "ar": "القطعة 3 تعمل فقط بعد انتهاء القطعة 2.",
+      "ar": "القطعة 3 بتشتغل بس بعد ما 2 تخلص.",
       "en": "Block 3 runs only after block 2 is done."
      }
     }
@@ -416,7 +416,7 @@
       {
        "id": "i1",
        "text": {
-        "ar": "خذ 2 شريحة من الخبز",
+        "ar": "خذ 2 من شرائح الخبز",
         "en": "Take 2 bread slices"
        }
       },
@@ -453,22 +453,22 @@
       {
        "id": "i1",
        "text": {
-        "ar": "اغل الماء",
-        "en": "Boil the water"
+        "ar": "ماما تغلي الماء",
+        "en": "Mama boils the water"
        }
       },
       {
        "id": "i2",
        "text": {
-        "ar": "ضع كيس الشاي في الكوب",
-        "en": "Put the tea bag in the cup"
+        "ar": "ماما تصب الماء في الكوب",
+        "en": "Mama pours the water into the cup"
        }
       },
       {
        "id": "i3",
        "text": {
-        "ar": "اسكب الماء",
-        "en": "Pour the water"
+        "ar": "اشرب الشاي بعد أن يبرد",
+        "en": "Drink the tea when it cools"
        }
       }
      ]
@@ -557,8 +557,8 @@
     {
      "id": "t4",
      "text": {
-      "ar": "عمر يلف يمين ثم يمشي قدام فيصل إلى المحل.",
-      "en": "Omar turns right, then moves forward and reaches the shop."
+      "ar": "عمر يبص لفوق والمحل 1 مربع يمين. روبوته يلف يمين ثم يمشي قدام فيصل إلى المحل.",
+      "en": "Omar's robot faces up and the shop is 1 square right. It turns right, then moves forward and reaches the shop."
      },
      "why": {
       "ar": "يواجه اليمين أولا ثم يمشي 1 مربع يمين.",
@@ -587,8 +587,8 @@
     {
      "id": "t6",
      "text": {
-      "ar": "قدام ثم لف يمين ينتهي بعد 1 مربع فوق، وليس عند المحل.",
-      "en": "Forward then turn right ends 1 square up, not at the shop."
+      "ar": "الروبوت يبص لفوق والمحل 1 مربع يمين. قدام ثم يمين ينتهي بعد 1 مربع فوق، لا عند المحل.",
+      "en": "The robot faces up; the shop is 1 square right. Forward then right ends 1 square up, not at the shop."
      },
      "why": {
       "ar": "الروبوت تحرك لفوق أولا ثم لف فقط.",
@@ -632,16 +632,16 @@
     {
      "id": "f3",
      "text": {
-      "ar": "البرنامج B يصل إلى المحل مثل البرنامج A.",
-      "en": "Program B reaches the shop like Program A."
+      "ar": "الروبوت يبص لفوق والمحل 1 مربع يمين. \"قدام ثم يمين\" يصل إلى المحل، مثل \"يمين ثم قدام\".",
+      "en": "The robot faces up; the shop is 1 square right. \"Forward, then right\" reaches the shop, like \"right, then forward\"."
      },
      "why": {
-      "ar": "B يمشي لفوق أولا ثم يلف، فلا يصل.",
-      "en": "B moves up first, then turns, so it misses the shop."
+      "ar": "الأول يمشي لفوق ثم يلف، فلا يصل إلى المحل.",
+      "en": "The first moves up, then turns, so it misses the shop."
      },
      "wrong_why": {
-      "ar": "لأن B فيه نفس 2 قطع.",
-      "en": "Because B has the same 2 blocks."
+      "ar": "لأن للبرنامجين نفس القطع.",
+      "en": "Because both programs have the same blocks."
      }
     },
     {
@@ -677,16 +677,16 @@
     {
      "id": "f6",
      "text": {
-      "ar": "كلمة الأخير تعني الخطوة التي تبدأ أولا.",
-      "en": "The word last means the step that goes first."
+      "ar": "اللف مرتين متتاليتين يحرك الروبوت 2 مربع.",
+      "en": "Turning twice in a row moves the robot 2 squares."
      },
      "why": {
-      "ar": "الأخير هو الخطوة الأخيرة، والأولى قبلها.",
-      "en": "Last is the final step, and first comes before it."
+      "ar": "اللف يغير الاتجاه فقط، حتى لو لف مرتين.",
+      "en": "Turning changes only the facing, even twice."
      },
      "wrong_why": {
-      "ar": "لأن الأخير هو الأهم.",
-      "en": "Because last means the most important."
+      "ar": "لأن كل لفة تحرك الروبوت 1 مربع.",
+      "en": "Because each turn moves the robot 1 square."
      }
     }
    ],
@@ -694,7 +694,7 @@
     {
      "id": "c1",
      "stem": {
-      "ar": "غسل اليدين: أي ترتيب أفضل؟",
+      "ar": "بنغسل إيدينا: أنهي ترتيب أحسن؟",
       "en": "Washing hands: which order is better?"
      },
      "options": [
@@ -722,15 +722,15 @@
      ],
      "answer": "b",
      "explain": {
-      "ar": "الصابون ثم الشطف. الترتيب يغير النتيجة.",
+      "ar": "الصابون وبعدين الشطف. الترتيب بيغير النتيجة.",
       "en": "Soap then rinse works. Order changes the result."
      }
     },
     {
      "id": "c2",
      "stem": {
-      "ar": "ملابس العيد: ماذا نلبس أولا؟",
-      "en": "Dressing for Eid: which goes on first?"
+      "ar": "ملابس العيد: أنهي ترتيب صحيح؟",
+      "en": "Dressing for Eid: which order is right?"
      },
      "options": [
       {
@@ -757,49 +757,49 @@
      ],
      "answer": "c",
      "explain": {
-      "ar": "القميص قبل الجاكيت.",
+      "ar": "القميص بيتلبس قبل الجاكيت.",
       "en": "The shirt goes on before the jacket."
      }
     },
     {
      "id": "c3",
      "stem": {
-      "ar": "الروبوت ينظر لفوق. المحل 1 مربع يمين. أي برنامج؟",
+      "ar": "الروبوت بيبص لفوق. المحل 1 مربع يمين. أنهي برنامج؟",
       "en": "The robot faces up. The shop is 1 square right. Which program?"
      },
      "options": [
       {
        "id": "a",
        "text": {
-        "ar": "لف يمين، ثم قدام",
+        "ar": "استدر يمينا، ثم تقدم",
         "en": "Turn right, then forward"
        }
       },
       {
        "id": "b",
        "text": {
-        "ar": "قدام، ثم لف يمين",
+        "ar": "تقدم، ثم استدر يمينا",
         "en": "Forward, then turn right"
        }
       },
       {
        "id": "c",
        "text": {
-        "ar": "لف يمين، ثم لف يمين",
+        "ar": "استدر يمينا، ثم استدر يمينا",
         "en": "Turn right, then turn right"
        }
       }
      ],
      "answer": "a",
      "explain": {
-      "ar": "يلف يمين أولا ثم يمشي 1 مربع، فيصل إلى المحل.",
+      "ar": "بيلف يمين الأول وبعدين يمشي 1 مربع، فيوصل المحل.",
       "en": "He turns right first, then moves 1 square to the shop."
      }
     },
     {
      "id": "c4",
      "stem": {
-      "ar": "الروبوت لف يمين. هل انتقل إلى مربع جديد؟",
+      "ar": "الروبوت لف يمين. راح لمربع جديد؟",
       "en": "The robot turned right. Did it move to a new square?"
      },
      "options": [
@@ -827,14 +827,14 @@
      ],
      "answer": "b",
      "explain": {
-      "ar": "اللف يغير الاتجاه فقط، والمربع كما هو.",
+      "ar": "اللف بيغير الاتجاه بس، والمربع زي ما هو.",
       "en": "Turning changes direction only. The square stays the same."
      }
     },
     {
      "id": "c5",
      "stem": {
-      "ar": "برنامجان بنفس القطع وبترتيبين مختلفين. ماذا نفعل؟",
+      "ar": "برنامجين بنفس القطع بترتيب مختلف. نعمل إيه؟",
       "en": "Two programs use the same blocks, ordered differently. What now?"
      },
      "options": [
@@ -862,14 +862,14 @@
      ],
      "answer": "a",
      "explain": {
-      "ar": "تشغيل البرنامجين معا يوضح أن الترتيب غير المكان.",
+      "ar": "تشغيل البرنامجين بيوضح إن الترتيب بيغير المكان.",
       "en": "Running both shows that order changes the place."
      }
     },
     {
      "id": "c6",
      "stem": {
-      "ar": "القطع صحيحة، والترتيب ليس كذلك. كيف نصلحه؟",
+      "ar": "القطع صح، والترتيب لأ. نصلحه إزاي؟",
       "en": "The blocks are right, the order is not. How to fix it?"
      },
      "options": [
@@ -897,7 +897,7 @@
      ],
      "answer": "c",
      "explain": {
-      "ar": "تغيير ترتيب القطع نفسها قد يصلح البرنامج.",
+      "ar": "تغيير ترتيب نفس القطع ممكن يصلح البرنامج.",
       "en": "Reordering the same blocks can fix the program."
      }
     }
@@ -936,21 +936,21 @@
     {
      "id": "q2",
      "stem": {
-      "ar": "رتب برنامج عمر إلى المحل.",
-      "en": "Order Omar's program to the shop."
+      "ar": "الروبوت يبص لفوق والمحل 1 مربع يمين. رتب البرنامج.",
+      "en": "The robot faces up; the shop is 1 square right. Order it."
      },
      "items": [
       {
        "id": "i1",
        "text": {
-        "ar": "لف يمين",
+        "ar": "استدر يمينا",
         "en": "Turn right"
        }
       },
       {
        "id": "i2",
        "text": {
-        "ar": "تحرك قدام",
+        "ar": "تقدم إلى الأمام",
         "en": "Move forward"
        }
       },
@@ -1047,8 +1047,8 @@
     {
      "id": "t4",
      "text": {
-      "ar": "طبق كشري سلمى يحتاج 5 أسهم.",
-      "en": "Salma's koshary plate needs 5 arrows."
+      "ar": "طبق سلمى 3 يمين و2 فوق، فيحتاج 5 أسهم.",
+      "en": "Salma's plate is 3 right, 2 up, so it needs 5 arrows."
      },
      "why": {
       "ar": "3 أسهم يمين و2 فوق يساوي 5 أسهم.",
@@ -1082,7 +1082,7 @@
      },
      "why": {
       "ar": "بدون حواجز، 3 يمين و2 فوق تنجح بأي ترتيب.",
-      "en": "With no walls, 3 right and 2 up work in either order."
+      "en": "With no walls, 3 right and 2 up work in any order."
      },
      "wrong_why": {
       "ar": "لأن الهدف يتحرك نحو الروبوت.",
@@ -1122,8 +1122,8 @@
     {
      "id": "f3",
      "text": {
-      "ar": "طبق سلمى يحتاج 6 أسهم.",
-      "en": "Salma's plate needs 6 arrows."
+      "ar": "طبق سلمى 3 يمين و2 فوق، فيحتاج 6 أسهم.",
+      "en": "Salma's plate is 3 right, 2 up, so it needs 6 arrows."
      },
      "why": {
       "ar": "3 يمين و2 فوق يساوي 5 أسهم.",
@@ -1137,16 +1137,16 @@
     {
      "id": "f4",
      "text": {
-      "ar": "سهم فوق يحرك الروبوت إلى اليمين.",
-      "en": "An up arrow moves the robot to the right."
+      "ar": "للذهاب 4 مربعات يمين نستخدم 5 أسهم.",
+      "en": "To go 4 squares right we use 5 arrows."
      },
      "why": {
-      "ar": "سهم فوق يحركه 1 مربع لفوق.",
-      "en": "An up arrow moves it 1 square up."
+      "ar": "سهم لكل مربع، فنستخدم 4 أسهم.",
+      "en": "One arrow per square, so we use 4 arrows."
      },
      "wrong_why": {
-      "ar": "لأن كل الأسهم تحرك لليمين.",
-      "en": "Because every arrow moves right."
+      "ar": "لأن مربع البداية يحتاج سهما.",
+      "en": "Because the start square needs an arrow."
      }
     },
     {
@@ -1167,8 +1167,8 @@
     {
      "id": "f6",
      "text": {
-      "ar": "↑ ↑ → → → لا يصل إلى طبق سلمى.",
-      "en": "↑ ↑ → → → does not reach Salma's plate."
+      "ar": "طبق سلمى 3 يمين و2 فوق. ↑ ↑ → → → لا يصل إليه.",
+      "en": "Salma's plate is 3 right, 2 up. ↑ ↑ → → → does not reach it."
      },
      "why": {
       "ar": "يصل أيضا، وهو 5 أسهم أيضا.",
@@ -1184,7 +1184,7 @@
     {
      "id": "c1",
      "stem": {
-      "ar": "الروبوت يريد الذهاب 2 مربع شمال. أي أسهم؟",
+      "ar": "الروبوت لازم يروح 2 مربع شمال. أنهي أسهم؟",
       "en": "The robot must go 2 squares left. Which arrows?"
      },
      "options": [
@@ -1212,14 +1212,14 @@
      ],
      "answer": "b",
      "explain": {
-      "ar": "كل سهم ← يحركه 1 مربع شمال، ونحتاج 2.",
+      "ar": "كل سهم ← بيحركه 1 مربع شمال، فنحتاج 2.",
       "en": "Each ← moves it 1 square left, so we need 2."
      }
     },
     {
      "id": "c2",
      "stem": {
-      "ar": "الهدف على بعد 4 مربعات يمين. كم سهما نحتاج؟",
+      "ar": "الهدف 4 مربعات يمين. محتاجين كام سهم؟",
       "en": "The target is 4 squares right. How many arrows?"
      },
      "options": [
@@ -1247,14 +1247,14 @@
      ],
      "answer": "c",
      "explain": {
-      "ar": "سهم لكل مربع، فنحتاج 4 أسهم يمين.",
+      "ar": "سهم لكل مربع، يعني 4 أسهم يمين.",
       "en": "One arrow per square, so 4 right arrows."
      }
     },
     {
      "id": "c3",
      "stem": {
-      "ar": "كيف نعد حركات الروبوت؟",
+      "ar": "بنعد حركات الروبوت إزاي؟",
       "en": "How do we count the robot's moves?"
      },
      "options": [
@@ -1282,14 +1282,14 @@
      ],
      "answer": "a",
      "explain": {
-      "ar": "نضع الإصبع على البداية ونقول صفر، ثم واحد للقفزة الأولى.",
+      "ar": "بنحط الصباع على البداية ونقول صفر، وبعدين واحد للقفزة الأولى.",
       "en": "Finger on the start says zero, then one for the first jump."
      }
     },
     {
      "id": "c4",
      "stem": {
-      "ar": "طبق سلمى 3 يمين و2 فوق. أي طريق يصل؟",
+      "ar": "طبق سلمى 3 يمين و2 فوق. أنهي طريق يوصل؟",
       "en": "Salma's plate is 3 right, 2 up. Which path reaches it?"
      },
      "options": [
@@ -1324,7 +1324,7 @@
     {
      "id": "c5",
      "stem": {
-      "ar": "صديق يقول إن طريقا واحدا فقط يصح. ماذا نريه؟",
+      "ar": "صاحبك بيقول طريق واحد بس صح. نوريله إيه؟",
       "en": "A friend says only one path works. What do we show?"
      },
      "options": [
@@ -1345,21 +1345,21 @@
       {
        "id": "c",
        "text": {
-        "ar": "طريقا واحدا بلا أي سهم",
-        "en": "One path with no arrows at all"
+        "ar": "نعد الأسهم مرة أخرى",
+        "en": "Count the arrows again"
        }
       }
      ],
      "answer": "a",
      "explain": {
-      "ar": "طريقان مختلفان يصلان إلى الهدف نفسه.",
+      "ar": "طريقين مختلفين بيوصلوا للهدف نفسه.",
       "en": "Two different paths can reach the same target."
      }
     },
     {
      "id": "c6",
      "stem": {
-      "ar": "نصف لصديق الطريق إلى الفصل. ما الأفضل؟",
+      "ar": "بنوصف لصاحبنا الطريق للفصل. إيه الأحسن؟",
       "en": "Telling a friend the way to class. What helps most?"
      },
      "options": [
@@ -1387,7 +1387,7 @@
      ],
      "answer": "c",
      "explain": {
-      "ar": "الأسهم الدقيقة تصف الطريق مثل الخريطة.",
+      "ar": "الأسهم الدقيقة بتوصف الطريق زي الخريطة.",
       "en": "Exact arrows describe the way like a map."
      }
     }
@@ -1440,15 +1440,22 @@
       {
        "id": "i2",
        "text": {
-        "ar": "اكتب 3 أسهم يمين",
-        "en": "Write 3 right arrows"
+        "ar": "عد القفزات: 3 يمين و2 فوق",
+        "en": "Count the jumps: 3 right and 2 up"
        }
       },
       {
        "id": "i3",
        "text": {
-        "ar": "اكتب 2 أسهم فوق",
-        "en": "Write 2 up arrows"
+        "ar": "اكتب 5 أسهم: 3 يمين و2 فوق",
+        "en": "Write 5 arrows: 3 right and 2 up"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "شغل الأسهم وشاهد الروبوت يصل",
+        "en": "Run the arrows and watch the robot arrive"
        }
       }
      ]
@@ -1460,8 +1467,8 @@
      "en": "Find the start and the target."
     },
     {
-     "ar": "عد القفزات ولا تعد مربع البداية.",
-     "en": "Count the jumps, not the start square."
+     "ar": "فكر: من أين يبدأ العد؟",
+     "en": "Think: where does the counting begin?"
     },
     {
      "ar": "سهم واحد لكل مربع يتحرك فيه الروبوت.",
@@ -1483,10 +1490,10 @@
  "project": {
   "title": {
    "ar": "لعبة الروبوت",
-   "en": "My robot game"
+   "en": "The robot game"
   },
   "stem": {
-   "ar": "نبني لعبة صغيرة: الروبوت يصل إلى الهدف.",
+   "ar": "هنبني لعبة صغيرة: الروبوت يوصل للهدف.",
    "en": "Let's build a small game: the robot reaches the target."
   },
   "steps": [
@@ -1500,15 +1507,15 @@
    {
     "id": "p2",
     "text": {
-     "ar": "عد المربعات من البداية إلى الهدف",
-     "en": "Count the squares from start to target"
+     "ar": "عد القفزات من البداية إلى الهدف",
+     "en": "Count the jumps from the start to the target"
     }
    },
    {
     "id": "p3",
     "text": {
-     "ar": "رتب قطع الأسهم بالترتيب الصحيح",
-     "en": "Put the arrow blocks in the right order"
+     "ar": "ضع سهما لكل قفزة",
+     "en": "Add one arrow for each jump"
     }
    },
    {
@@ -1521,8 +1528,8 @@
   ],
   "hints": [
    {
-    "ar": "ابدأ بالأماكن قبل الأسهم.",
-    "en": "Start with the places before the arrows."
+    "ar": "فكر: ماذا نحتاج على الشبكة قبل العد؟",
+    "en": "Think: what must be on the grid before we count?"
    },
    {
     "ar": "بعد كل قطعة، انظر أين يقف الروبوت.",
@@ -1538,7 +1545,7 @@
     "en": "A school trip bug"
    },
    "stem": {
-    "ar": "قطع الروبوت صحيحة لكنه يقف بعيدا. ماذا نفعل؟",
+    "ar": "قطع الروبوت صح بس بيقف بعيد. نعمل إيه؟",
     "en": "The robot's blocks are right, but it stops far away. What now?"
    },
    "options": [
@@ -1566,7 +1573,7 @@
    ],
    "answer": "a",
    "explain": {
-    "ar": "الترتيب يغير مكان الوصول، فنعيد ترتيب القطع.",
+    "ar": "الترتيب بيغير مكان الوصول، فنرتب القطع من جديد.",
     "en": "Order changes where the robot ends, so we reorder the blocks."
    }
   },
@@ -1577,7 +1584,7 @@
     "en": "A game at the clinic"
    },
    "stem": {
-    "ar": "صديقك يعد البداية كحركة. ماذا تقول؟",
+    "ar": "صاحبك بيعد البداية كحركة. تقول له إيه؟",
     "en": "A friend counts the start as a move. What do you say?"
    },
    "options": [
@@ -1605,7 +1612,7 @@
    ],
    "answer": "c",
    "explain": {
-    "ar": "نعد القفزات، والبداية صفر.",
+    "ar": "بنعد القفزات، والبداية صفر.",
     "en": "We count jumps, and the start is zero."
    }
   }
@@ -1616,22 +1623,22 @@
    "en": "What changes the result?"
   },
   "stem": {
-   "ar": "رتب 6 أشياء: هل تغير مكان وقوف الروبوت؟",
-   "en": "Sort 6 things: does it change where the robot ends?"
+   "ar": "صنف 6 حاجات: ممكن تغير مكان وقوف الروبوت؟",
+   "en": "Sort 6 things: can they change where the robot ends?"
   },
   "targets": [
    {
     "id": "yes",
     "text": {
-     "ar": "يغير المكان",
-     "en": "Changes the place"
+     "ar": "قد يغير المكان",
+     "en": "Can change the place"
     }
    },
    {
     "id": "no",
     "text": {
-     "ar": "لا يغير المكان",
-     "en": "Does not change it"
+     "ar": "لا يغير المكان أبدا",
+     "en": "Never changes the place"
     }
    }
   ],
@@ -1693,12 +1700,12 @@
   },
   "hints": [
    {
-    "ar": "اسأل: هل سينتهي الروبوت في مكان آخر؟",
-    "en": "Ask: will the robot end somewhere else?"
+    "ar": "اسأل: هل قد ينتهي الروبوت في مكان آخر؟",
+    "en": "Ask: could the robot end somewhere else?"
    },
    {
-    "ar": "فكر في الترتيب والخطوات واتجاه النظر.",
-    "en": "Think about order, steps and facing."
+    "ar": "فكر فيما يفعله الروبوت وأين يمشي.",
+    "en": "Think about what the robot does and where it goes."
    }
   ]
  }
