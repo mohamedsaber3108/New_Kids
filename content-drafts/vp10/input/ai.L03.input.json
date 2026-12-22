@@ -1,0 +1,745 @@
+{
+ "domain": "ai",
+ "level": 3,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L03.s1",
+   "name": {
+    "ar": "يفرز بخاصية واحدة",
+    "en": "Sort objects by one feature"
+   },
+   "card": {
+    "skill_id": "ai.L03.s1",
+    "key_idea_en": "To sort by one feature, pick one thing to look at, like colour or size, and put each object in a group by that thing only.",
+    "key_idea_ar": "عشان تفرز بخاصية واحدة، اختار حاجة واحدة تبص عليها زي اللون أو الحجم، وحط كل حاجة في مجموعتها على أساسها بس.",
+    "why_it_matters_en": "Machines sort by looking at features, so sorting by one feature is the first step to how they classify.",
+    "why_it_matters_ar": "الآلات بتفرز بالخصائص، فالفرز بخاصية واحدة هو أول خطوة لفهم إزاي بتصنف.",
+    "vocabulary": [
+     {
+      "en": "sort",
+      "ar": "يفرز"
+     },
+     {
+      "en": "feature",
+      "ar": "خاصية"
+     },
+     {
+      "en": "group",
+      "ar": "مجموعة"
+     },
+     {
+      "en": "colour",
+      "ar": "لون"
+     },
+     {
+      "en": "size",
+      "ar": "حجم"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is a watermelon big or small compared to a grape?",
+     "question_ar": "البطيخة كبيرة ولا صغيرة جنب حباية العنب؟",
+     "expected": "Big."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L03.s1.1",
+      "belief_en": "You can change the feature halfway through sorting.",
+      "belief_ar": "ممكن أغير الخاصية وأنا بفرز في النص.",
+      "fix_en": "Sort fruit by colour, then put in one item 'because it is big'; ask whether a machine using the colour rule would do that. Keep one rule for all items."
+     },
+     {
+      "id": "mc.ai.L03.s1.2",
+      "belief_en": "There is only one right way to sort a set.",
+      "belief_ar": "فيه طريقة واحدة بس صح للفرز.",
+      "fix_en": "Sort the same balls by colour and then by size; both are right if each uses one clear feature."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Laila has 6 football shirts: red big, red small, white big, white small, red small, white big. She sorts by colour.",
+     "steps_en": [
+      "Choose the feature: colour.",
+      "Red group: red big, red small, red small (3 shirts).",
+      "White group: white big, white small, white big (3 shirts).",
+      "Size is ignored for this sort."
+     ],
+     "answer_en": "Two groups of 3: red shirts and white shirts.",
+     "summary_ar": "ليلى فرزت القمصان باللون بس: 3 حمرا و3 بيضا، ومبصتش على الحجم."
+    },
+    "concrete_representation": "Drag-and-drop picture cards into two labelled boxes, with a feature chooser button (colour, size, shape) that must be set before sorting.",
+    "transfer_contexts": [
+     "Sorting clothes for washing by colour at home.",
+     "Sorting school books by subject on a shelf."
+    ],
+    "mastery_evidence": [
+     "Sorts 6 to 8 items correctly using one stated feature.",
+     "Re-sorts the same items by a different feature when asked.",
+     "Names the feature used before starting."
+    ],
+    "accuracy_notes": [
+     "A feature is something you can observe about an object (colour, size, shape)."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L03.s2",
+   "name": {
+    "ar": "يفرز بخاصيتين",
+    "en": "Sort by two features"
+   },
+   "card": {
+    "skill_id": "ai.L03.s2",
+    "key_idea_en": "Sorting by two features means each group must match both features, like 'red AND big'.",
+    "key_idea_ar": "الفرز بخاصيتين يعني كل مجموعة لازم توافق الخاصيتين مع بعض، زي \"أحمر و كبير\".",
+    "why_it_matters_en": "Using two features makes groups more exact, the way machines combine features to tell things apart.",
+    "why_it_matters_ar": "لما تستخدم خاصيتين المجموعات بتبقى أدق، زي ما الآلات بتجمع الخصائص عشان تفرق بين الحاجات.",
+    "vocabulary": [
+     {
+      "en": "two features",
+      "ar": "خاصيتين"
+     },
+     {
+      "en": "and",
+      "ar": "و"
+     },
+     {
+      "en": "table",
+      "ar": "جدول"
+     },
+     {
+      "en": "row",
+      "ar": "صف"
+     },
+     {
+      "en": "column",
+      "ar": "عمود"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Sort these by colour: red ball, blue ball, red cup.",
+     "question_ar": "افرز دول باللون: كورة حمرا، كورة زرقا، كوباية حمرا.",
+     "expected": "Red: red ball, red cup. Blue: blue ball."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L03.s2.1",
+      "belief_en": "An object can go in a group if it matches only one of the two features.",
+      "belief_ar": "الحاجة تدخل المجموعة لو وافقت خاصية واحدة بس.",
+      "fix_en": "Use a 2x2 grid with colour as columns and size as rows; an item fits only in the box where both match."
+     },
+     {
+      "id": "mc.ai.L03.s2.2",
+      "belief_en": "Two features means just two groups.",
+      "belief_ar": "خاصيتين يعني مجموعتين بس.",
+      "fix_en": "Count the boxes in the 2x2 grid together: two features with two values each give 4 groups."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mina has lanterns: big red, small red, big yellow, small yellow, big red. He sorts by colour and size.",
+     "steps_en": [
+      "Make a grid: columns red and yellow, rows big and small.",
+      "Big red box: 2 lanterns.",
+      "Small red box: 1 lantern.",
+      "Big yellow box: 1 lantern; small yellow box: 1 lantern."
+     ],
+     "answer_en": "4 groups: big red (2), small red (1), big yellow (1), small yellow (1).",
+     "summary_ar": "مينا عمل جدول باللون والحجم، وطلعوا 4 مجموعات. كل فانوس لازم يوافق الخاصيتين."
+    },
+    "concrete_representation": "A 2x2 sorting grid with picture headers for each feature; items snap only into the box that matches both features.",
+    "transfer_contexts": [
+     "Organising snacks for a school trip by type (sweet or salty) and size (big or small).",
+     "Sorting family photos by person and place."
+    ],
+    "mastery_evidence": [
+     "Places all items correctly in a 2x2 grid.",
+     "Explains why an item does not fit a box ('it is red but not big').",
+     "Says how many groups two two-value features make."
+    ],
+    "accuracy_notes": [
+     "Two features with two values each give 4 possible groups; some groups may be empty."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L03.s3",
+   "name": {
+    "ar": "يشرح قاعدة الفرز",
+    "en": "Explain a sorting rule"
+   },
+   "card": {
+    "skill_id": "ai.L03.s3",
+    "key_idea_en": "A sorting rule tells which feature decides the group, so anyone (or any machine) using the rule gets the same groups.",
+    "key_idea_ar": "قاعدة الفرز بتقول أنهي خاصية بتحدد المجموعة، فأي حد أو أي آلة يستخدمها يوصل لنفس المجموعات.",
+    "why_it_matters_en": "Machines need clear rules; if you can say your rule, you can check it and teach it.",
+    "why_it_matters_ar": "الآلة محتاجة قواعد واضحة، ولو عرفت تقول قاعدتك هتعرف تراجعها وتعلمها.",
+    "vocabulary": [
+     {
+      "en": "rule",
+      "ar": "قاعدة"
+     },
+     {
+      "en": "if",
+      "ar": "لو"
+     },
+     {
+      "en": "group",
+      "ar": "مجموعة"
+     },
+     {
+      "en": "same",
+      "ar": "نفس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Sort a red cup and a blue cup by colour.",
+     "question_ar": "افرز كوباية حمرا وكوباية زرقا باللون.",
+     "expected": "Two groups: red cup, blue cup."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L03.s3.1",
+      "belief_en": "'I just put them where they looked nice' is a rule.",
+      "belief_ar": "\"حطيتهم في المكان اللي شكله حلو\" دي قاعدة.",
+      "fix_en": "Give the 'rule' to a friend to sort new items; if they get different groups, the rule is not clear. Rewrite it as 'if ... then this group'."
+     },
+     {
+      "id": "mc.ai.L03.s3.2",
+      "belief_en": "A rule only has to work for the items you already sorted.",
+      "belief_ar": "القاعدة لازم تنفع للحاجات اللي فرزتها بس.",
+      "fix_en": "Add a new item and test whether the rule says where it goes; a good rule works on new items too."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Rokaya sorted fruit into two boxes: box A has banana, lemon, mango; box B has apple, strawberry, tomato. What is her rule?",
+     "steps_en": [
+      "Look for what is the same in box A: banana, lemon, mango are yellow (or yellow-orange).",
+      "Look at box B: apple, strawberry, tomato are red.",
+      "Write the rule: 'If it is yellow, box A; if it is red, box B.'",
+      "Test with a new item: a red pepper goes to box B."
+     ],
+     "answer_en": "Rule: yellow fruit go to box A, red fruit go to box B.",
+     "summary_ar": "رقية فرزت بالقاعدة دي: لو أصفر في صندوق أ، ولو أحمر في صندوق ب. وجربتها على حاجة جديدة."
+    },
+    "concrete_representation": "A 'guess my rule' game: sorted boxes are shown, the child picks the rule from cards (colour, size, shape) and then tests it by dropping a new item.",
+    "transfer_contexts": [
+     "Explaining how the class line is ordered (by height or by name).",
+     "Explaining how a shop arranges juice bottles on shelves."
+    ],
+    "mastery_evidence": [
+     "States a sorting rule in an 'if ... then' sentence.",
+     "Finds the hidden rule from two sorted groups.",
+     "Uses the rule to place a new item correctly."
+    ],
+    "accuracy_notes": [
+     "Many machines classify with rules learned from examples; at this level the rule is written by the child."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L03.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L03.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A feature is something you can observe about an object (colour, size, shape)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L03.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A feature is something you can observe about an object (colour, size, shape)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L03.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A feature is something you can observe about an object (colour, size, shape)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L03.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A feature is something you can observe about an object (colour, size, shape)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L03.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Two features with two values each give 4 possible groups; some groups may be empty."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L03.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Two features with two values each give 4 possible groups; some groups may be empty."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L03.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Two features with two values each give 4 possible groups; some groups may be empty."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L03.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Two features with two values each give 4 possible groups; some groups may be empty."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L03.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many machines classify with rules learned from examples; at this level the rule is written by the child."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L03.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many machines classify with rules learned from examples; at this level the rule is written by the child."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L03.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many machines classify with rules learned from examples; at this level the rule is written by the child."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L03.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Many machines classify with rules learned from examples; at this level the rule is written by the child."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L03.s1",
+    "ai.L03.s2",
+    "ai.L03.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "A feature is something you can observe about an object (colour, size, shape).",
+    "Two features with two values each give 4 possible groups; some groups may be empty.",
+    "Many machines classify with rules learned from examples; at this level the rule is written by the child."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L03.s1",
+    "ai.L03.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "A feature is something you can observe about an object (colour, size, shape).",
+    "Two features with two values each give 4 possible groups; some groups may be empty."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L03.s3",
+    "ai.L03.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Many machines classify with rules learned from examples; at this level the rule is written by the child.",
+    "A feature is something you can observe about an object (colour, size, shape)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L03.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L03.s1",
+    "ai.L03.s2",
+    "ai.L03.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "A feature is something you can observe about an object (colour, size, shape).",
+    "Two features with two values each give 4 possible groups; some groups may be empty.",
+    "Many machines classify with rules learned from examples; at this level the rule is written by the child."
+   ]
+  }
+ ]
+}

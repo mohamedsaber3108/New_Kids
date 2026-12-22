@@ -1,0 +1,1704 @@
+{
+ "domain": "ent",
+ "level": 3,
+ "skills": {
+  "ent.L03.s1": {
+   "intro": {
+    "ar": "يلا نتخيل الشخص التاني حاسس بإيه!",
+    "en": "Let's imagine how another person feels!"
+   },
+   "worked": {
+    "ar": "جدو متضايق من البحث. محتاج نضارته في مكان سهل.",
+    "en": "Grandpa is annoyed. He needs his glasses in one easy place."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "التعاطف يعني أن أتخيل كيف يشعر شخص آخر.",
+      "en": "Empathy means imagining how another person feels."
+     },
+     "why": {
+      "ar": "ننظر إلى الوجه والكلام والموقف.",
+      "en": "We look at the face, the words and the situation."
+     },
+     "wrong_why": {
+      "ar": "لأن كل الناس يشعرون مثلي تماما.",
+      "en": "Because everyone feels exactly the same as me."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "العبوس قد يدل على أن الشخص منزعج.",
+      "en": "A frown can show that a person is annoyed."
+     },
+     "why": {
+      "ar": "الوجه يعطينا دليلا على الشعور.",
+      "en": "The face gives us a clue about a feeling."
+     },
+     "wrong_why": {
+      "ar": "لأن العبوس يعني دائما الغضب منا.",
+      "en": "Because a frown always means anger at us."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "شخصان قد يشعران بشكل مختلف من الشيء نفسه.",
+      "en": "Two people can feel differently about the same thing."
+     },
+     "why": {
+      "ar": "الجدة قد تقلق، والطفل قد يمل.",
+      "en": "Grandma may feel worried and a child may feel bored."
+     },
+     "wrong_why": {
+      "ar": "لأن مشاعر الكبير هي المهمة فقط.",
+      "en": "Because only the older person's feelings count."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "كلام الشخص يساعدنا على تخمين شعوره.",
+      "en": "A person's words help us guess a feeling."
+     },
+     "why": {
+      "ar": "قول أين هي مرة أخرى يدل على الانزعاج.",
+      "en": "Saying 'Where are they again?' shows annoyance."
+     },
+     "wrong_why": {
+      "ar": "لأن الكلام يقول الشعور كله دائما.",
+      "en": "Because words always tell the whole feeling."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "المشاعر مهمة عندما نصنع شيئا.",
+      "en": "Feelings matter when we make something."
+     },
+     "why": {
+      "ar": "أداة تجعل الناس متوترين لن يستعملوها.",
+      "en": "A tool that stresses people will not be used."
+     },
+     "wrong_why": {
+      "ar": "لأن الناس يستعملون أي أداة تعمل.",
+      "en": "Because people use any tool that works."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الجد يحتاج نضارته في مكان واحد سهل.",
+      "en": "Grandpa needs his glasses in one easy place."
+     },
+     "why": {
+      "ar": "تخيل الشعور يساعدنا على معرفة الحاجة.",
+      "en": "Imagining the feeling helps us find the need."
+     },
+     "wrong_why": {
+      "ar": "لأن الحاجة هي ما نريده فقط.",
+      "en": "Because a need is only what we want."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "كل الناس يشعرون مثلي.",
+      "en": "Everyone feels the same as me."
+     },
+     "why": {
+      "ar": "الجدة قد تقلق، والطفل قد يمل.",
+      "en": "Grandma may feel worried and a child may feel bored."
+     },
+     "wrong_why": {
+      "ar": "لأن أفراد العائلة الواحدة يشعرون بالمثل.",
+      "en": "Because people in one family feel alike."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "المشاعر لا علاقة لها بما نصنعه.",
+      "en": "Feelings have nothing to do with what we make."
+     },
+     "why": {
+      "ar": "أداة تسبب التوتر لن يستعملها أحد.",
+      "en": "A tool that causes stress will not be used."
+     },
+     "wrong_why": {
+      "ar": "لأن المهم فقط أن تعمل الأداة.",
+      "en": "Because only how it works matters."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الابتسامة تعني دائما أن الشخص سعيد.",
+      "en": "A smile always means the person is happy."
+     },
+     "why": {
+      "ar": "ننظر إلى الوجه والكلام والموقف معا.",
+      "en": "We look at the face, words and situation together."
+     },
+     "wrong_why": {
+      "ar": "لأن الابتسامة أوضح دليل على الشعور.",
+      "en": "Because a smile is the clearest clue."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "التعاطف يعني أن أقول للناس كيف يشعرون.",
+      "en": "Empathy means telling people how to feel."
+     },
+     "why": {
+      "ar": "التعاطف يعني أن نتخيل، لا أن نأمر.",
+      "en": "Empathy is imagining, not giving orders."
+     },
+     "wrong_why": {
+      "ar": "لأنني أعرف أفضل منهم كيف يشعرون.",
+      "en": "Because I know best how they should feel."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "صاحب المحل يرتاح عندما يكون الزبائن غير مهذبين.",
+      "en": "A shop owner feels fine when customers are rude."
+     },
+     "why": {
+      "ar": "قد يضايق الزبائن غير المهذبين صاحب المحل.",
+      "en": "Rude customers can upset the owner."
+     },
+     "wrong_why": {
+      "ar": "لأن أصحاب المحلات تعودوا على ذلك.",
+      "en": "Because shop owners are used to it."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "يكفي أن ننظر إلى الوجه فقط.",
+      "en": "Looking at the face is enough."
+     },
+     "why": {
+      "ar": "الكلام والموقف يعطيان أدلة أخرى أيضا.",
+      "en": "Words and the situation give clues too."
+     },
+     "wrong_why": {
+      "ar": "لأن الوجه يحكي القصة كلها دائما.",
+      "en": "Because the face always tells the whole story."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "على الشاطئ، هناء جالسة وحدها. ممكن تحس بإيه؟",
+      "en": "At the beach, Hana sits alone. How might she feel?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "سعيدة، لأن الجميع يحب الشاطئ",
+        "en": "Happy, because everyone loves the beach"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "وحيدة، وقد تريد من ينضم إليها",
+        "en": "Lonely, and she may want someone to join"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "غاضبة، لأن الرمل ساخن جدا",
+        "en": "Angry, because the sand is too hot"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الجلوس وحدها دليل. نسألها بلطف.",
+      "en": "Sitting alone is a clue. We ask her kindly."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في المشتل، عمر يتنهد. نعمل إيه؟",
+      "en": "At the nursery, Omar sighs. What do we do?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نتخيل شعور عمر ونسأله بلطف",
+        "en": "Imagine how Omar feels and ask kindly"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نطلب من عمر أن يبتسم ويتوقف",
+        "en": "Tell Omar to smile and stop sighing"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نتكلم عن مدى سعادتنا نحن",
+        "en": "Talk about how happy we feel"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نتخيل شعوره ونسأله. ما نفرضش شعورنا عليه.",
+      "en": "We imagine his feeling and ask. We do not push ours."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في الاستوديو، لاعب تجربة بيتثاءب. نخمن إيه؟",
+      "en": "In the studio, a tester yawns. What do we guess?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "اللاعب لا يحبنا عن قصد",
+        "en": "The tester dislikes us on purpose"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كل اللاعبين يشعرون بنفس الشعور",
+        "en": "Every tester feels the same way"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "قد تكون اللعبة مملة بالنسبة له",
+        "en": "The game may feel boring to them"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "التثاؤب دليل. نسأله عن اللعبة بلطف.",
+      "en": "A yawn is a clue. We ask about the game kindly."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في حديقة الحيوان، سارة تغطي أذنيها. ممكن تحتاج إيه؟",
+      "en": "At the zoo, Sara covers her ears. What might she need?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أن نمشي أسرع إلى الحيوان التالي",
+        "en": "To walk faster to the next animal"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مكانا أهدأ تقف فيه قليلا",
+        "en": "A quieter place to stand for a while"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا شيء، لأن الضجيج ممتع للجميع",
+        "en": "Nothing, because noise is fun for everyone"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "تغطية الأذنين دليل. هي محتاجة مكان أهدى.",
+      "en": "Covering ears is a clue. She needs a quieter place."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "الجدة وعلي في طابور طويل. هل شعورهما واحد؟",
+      "en": "Grandma and Ali wait in a long line. Do they feel alike?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، لأنهما يقفان في الطابور نفسه",
+        "en": "Yes, because they stand in the same line"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ربما لا: واحد متعب وواحد يمل",
+        "en": "Maybe not: one is tired, one is bored"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، لأنهما من عائلة واحدة",
+        "en": "Yes, because they are in one family"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "كل واحد ممكن يحس بحاجة مختلفة.",
+      "en": "Each person may feel something different."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي دليل يقول لنا بيحس بإيه الشخص؟",
+      "en": "Which clue tells us how a person feels?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لون القميص الذي يرتديه الشخص الآخر",
+        "en": "The colour of the other person's shirt"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ما نشعر به نحن الآن",
+        "en": "What we feel ourselves right now"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "وجه الشخص وكلامه وموقفه",
+        "en": "Their face, words and situation"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نبص على الوجه والكلام والموقف.",
+      "en": "We look at the face, words and situation."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب كيف نفهم شعور جدو.",
+      "en": "Order how we understand Grandpa's feeling."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ننظر إلى وجهه ونسمع كلامه",
+        "en": "We look at his face and hear his words"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نتخيل ونقول: هو منزعج لأنه لا يجدها",
+        "en": "We say: he is annoyed as he cannot find them"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نفكر ماذا يحتاج: مكانا سهلا للنضارة",
+        "en": "We think what he needs: an easy glasses place"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب قصة هناء على الشاطئ.",
+      "en": "Order Hana's story at the beach."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "هناء تجلس وحدها وتنظر إلى الأرض",
+        "en": "Hana sits alone and looks down"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نتخيل أنها قد تشعر بالوحدة",
+        "en": "We imagine she may feel lonely"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نسألها بلطف إن كانت تريد اللعب معنا",
+        "en": "We ask kindly if she wants to play with us"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ما الدلائل التي نراها أو نسمعها؟",
+     "en": "What clues can we see or hear?"
+    },
+    {
+     "ar": "ماذا يقول وجه كل شخص هنا؟",
+     "en": "What does each person's face say here?"
+    },
+    {
+     "ar": "ماذا قد يحتاج هذا الشخص أكثر شيء؟",
+     "en": "What might this person need most?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "أنهي شخص تخيلت شعوره النهارده؟",
+     "en": "Whose feeling did you imagine today?"
+    },
+    {
+     "ar": "هتتخيل شعور مين الأسبوع ده؟",
+     "en": "Whose feeling will you imagine this week?"
+    }
+   ]
+  },
+  "ent.L03.s2": {
+   "intro": {
+    "ar": "يلا نسأل أسئلة حلوة تكشف الاحتياج!",
+    "en": "Let's ask good questions that show needs!"
+   },
+   "worked": {
+    "ar": "سلمى سألت جدو: بتحط نضارتك فين بالليل؟",
+    "en": "Salma asks Grandpa: Where do you put your glasses at night?"
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "السؤال المفتوح يبدأ غالبا بكيف أو ماذا أو لماذا.",
+      "en": "An open question often starts with how, what or why."
+     },
+     "why": {
+      "ar": "هو يدعو إلى جواب أطول.",
+      "en": "It invites a longer answer."
+     },
+     "wrong_why": {
+      "ar": "لأن هذه الكلمات تجعل السؤال مهذبا.",
+      "en": "Because those words make the question polite."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "«احكي لي عن آخر مرة» سؤال جيد.",
+      "en": "'Tell me about the last time' is a good question."
+     },
+     "why": {
+      "ar": "هو يسأل عن تجربة حقيقية.",
+      "en": "It asks about a real experience."
+     },
+     "wrong_why": {
+      "ar": "لأنه يطلب قصة سعيدة فقط.",
+      "en": "Because it asks for a happy story only."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "السؤال الجيد لا يفرض فكرتي.",
+      "en": "A good question does not push my idea."
+     },
+     "why": {
+      "ar": "نريد أن نعرف رأيه، لا أن نسمع نعم.",
+      "en": "We want to learn their view, not hear yes."
+     },
+     "wrong_why": {
+      "ar": "لأن الآخرين لا يهمهم رأيي.",
+      "en": "Because others do not care about my view."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "«أين تضع نضارتك في الليل؟» سؤال مفتوح.",
+      "en": "'Where do you put your glasses at night?' is open."
+     },
+     "why": {
+      "ar": "هو يسأل عما يفعله الشخص فعلا.",
+      "en": "It asks what the person really does."
+     },
+     "wrong_why": {
+      "ar": "لأن جوابه قد يكون نعم.",
+      "en": "Because its answer can be yes."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الأسئلة الجيدة تكشف ما يحتاجه الناس.",
+      "en": "Good questions reveal what people need."
+     },
+     "why": {
+      "ar": "الأجوبة الحقيقية تظهر الاحتياج الحقيقي.",
+      "en": "Real answers show the real need."
+     },
+     "wrong_why": {
+      "ar": "لأنها تجعل الناس يوافقون علينا.",
+      "en": "Because they make people agree with us."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "يمكن أن نحول «هل هو صعب؟» إلى «ما الصعب فيه؟»",
+      "en": "'Is it hard?' can become 'What is hard?'"
+     },
+     "why": {
+      "ar": "النسخة المفتوحة تعطي تفاصيل أكثر.",
+      "en": "The open version gives more detail."
+     },
+     "wrong_why": {
+      "ar": "لأن السؤال الأطول أفضل دائما.",
+      "en": "Because a longer question is always better."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "«ألا تحب فكرتي؟» سؤال جيد.",
+      "en": "'Don't you love my idea?' is a good question."
+     },
+     "why": {
+      "ar": "هو يدفع الشخص إلى قول نعم.",
+      "en": "It pushes the person to say yes."
+     },
+     "wrong_why": {
+      "ar": "لأنه يبين أنني فخور بفكرتي.",
+      "en": "Because it shows I am proud of my idea."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "أسئلة نعم أو لا تخبرنا بكل شيء.",
+      "en": "Yes or no questions tell us everything."
+     },
+     "why": {
+      "ar": "الأسئلة المفتوحة تعطي أكثر عن التجربة.",
+      "en": "Open questions give more about real experience."
+     },
+     "wrong_why": {
+      "ar": "لأن نعم أو لا أوضح جواب.",
+      "en": "Because yes or no is the clearest answer."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "السؤال الجيد يبدأ بذكر فكرتي.",
+      "en": "A good question starts by telling my idea."
+     },
+     "why": {
+      "ar": "نسأل عن تجربتهم، لا عن فكرتنا.",
+      "en": "We ask about their experience, not our idea."
+     },
+     "wrong_why": {
+      "ar": "لأنهم يجب أن يعرفوا فكرتي أولا.",
+      "en": "Because they must know my idea first."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "«هل تريد علبة نضارة؟» سؤال أول جيد.",
+      "en": "'Do you want a glasses box?' is a good first question."
+     },
+     "why": {
+      "ar": "هو يعرض فكرتنا قبل أن نعرف الحاجة.",
+      "en": "It offers our idea before we learn the need."
+     },
+     "wrong_why": {
+      "ar": "لأنه قصير وسهل الجواب.",
+      "en": "Because it is short and easy to answer."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الأسئلة عن الماضي لا فائدة منها.",
+      "en": "Questions about the past are not useful."
+     },
+     "why": {
+      "ar": "آخر مرة حدثت فيها المشكلة تكشف الحقيقة.",
+      "en": "The last time it happened shows the real problem."
+     },
+     "wrong_why": {
+      "ar": "لأن الماضي انتهى ولا يتغير.",
+      "en": "Because the past is over and cannot change."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نستطيع أن نسأل أي غريب نقابله.",
+      "en": "We can interview any stranger we meet."
+     },
+     "why": {
+      "ar": "نسأل أفراد العائلة أو المعلمين فقط.",
+      "en": "We ask only family members or teachers."
+     },
+     "wrong_why": {
+      "ar": "لأن الغرباء يعطون أصدق جواب.",
+      "en": "Because strangers give the most honest answer."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "حملة خير: نسأل المعلمة. أنهي سؤال أحسن؟",
+      "en": "Charity drive: we ask our teacher. Which question is best?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ألا ترى أن صندوقنا رائع؟",
+        "en": "Don't you think our box is great?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هل تريد صندوق الطعام عندنا؟",
+        "en": "Would you like our food box?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ماذا يحتاج أطفال المدرسة أكثر؟",
+        "en": "What do the school children need most?"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "السؤال المفتوح بيعرفنا الاحتياج الحقيقي.",
+      "en": "An open question shows the real need."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في العزومة نسأل طنط منى. أنهي سؤال بيفيد؟",
+      "en": "At the party, we ask Aunt Mona. Which question helps?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل يوجد طعام كاف في الحفلات؟",
+        "en": "Is there enough food at parties?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "احكي لي عن آخر وجبة في حفلة",
+        "en": "Tell me about your last party meal"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ألا تحبين الخطة التي وضعناها؟",
+        "en": "Don't you like the plan we made?"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "بنسأل عن تجربة حقيقية، من غير ما نفرض فكرتنا.",
+      "en": "We ask about a real experience, without pushing our idea."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في محطة الفضاء نسأل القائدة نور. أنهي سؤال مفتوح؟",
+      "en": "On a space station, we ask Captain Noor. Which question is open?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كيف تنامين في المحطة؟",
+        "en": "How do you sleep on the station?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هل غرفة النوم صغيرة جدا؟",
+        "en": "Is the sleeping room too small?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ألا تحبين فكرة سريرنا الجديد؟",
+        "en": "Don't you love our new bed idea?"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "كلمة كيف بتفتح الجواب ومش بتفرض فكرة.",
+      "en": "How opens the answer and pushes no idea."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في البرنامج الإذاعي نسأل معلمتنا الضيفة. أنهي سؤال أحسن؟",
+      "en": "On the radio show, we ask our teacher. Which is better?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل صباحك صعب أم سهل؟",
+        "en": "Is your morning hard or easy?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ما الصعب في صباحك؟",
+        "en": "What is hard about your morning?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أليس برنامج الصباح فكرة جيدة؟",
+        "en": "Isn't a morning show a good idea?"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "سؤال ما الصعب بيخلي المعلمة تحكي بالتفصيل.",
+      "en": "What is hard lets the teacher tell details."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي سؤال مفتوح بدل «هل هو صعب؟»",
+      "en": "Which open question replaces 'Is it hard?'"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ما الصعب فيه؟",
+        "en": "What is hard about it?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هل هو صعب حقا؟",
+        "en": "Is it really very hard?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "هل هو صعب أم لا؟",
+        "en": "Is it hard or not?"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "سؤال ما الصعب بيدي إجابة أطول من آه ولا لأ.",
+      "en": "What gives a longer answer than yes or no."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي سؤال بيسأل عن لحظة حقيقية حصلت؟",
+      "en": "Which question asks about a real past moment?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل تحب لبس النضارة؟",
+        "en": "Do you like wearing glasses?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هل تفيدك علبة للنضارة؟",
+        "en": "Would a glasses box help you?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "احكي لي عن آخر مرة",
+        "en": "Tell me about the last time"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "آخر مرة بتكشف المشكلة الحقيقية.",
+      "en": "The last time shows the real problem."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب كيف نحول سؤالا مغلقا إلى سؤال مفتوح.",
+      "en": "Order how we open a closed question."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب سؤالا مغلقا: هل هو صعب؟",
+        "en": "We write a closed question: Is it hard?"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نحوله إلى سؤال مفتوح",
+        "en": "We change it into an open question"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نسأل به أحد أفراد العائلة",
+        "en": "We ask a family member"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب ما عرفناه من الجواب",
+        "en": "We write what we learned from the answer"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب إصلاح سؤال يفرض فكرتي.",
+      "en": "Order how we fix a pushy question."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نلاحظ أن «ألا تحب فكرتي؟» يدفع إلى نعم",
+        "en": "We notice 'Don't you love my idea?' pushes yes"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نغيره إلى سؤال مفتوح: ما الصعب فيه؟",
+        "en": "We change it: What is hard about it?"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نسأله وننتظر الجواب",
+        "en": "We ask it and wait for the answer"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "هل يدفعك السؤال إلى قول نعم؟",
+     "en": "Does the question push you to say yes?"
+    },
+    {
+     "ar": "هل يمكن أن نجيب عنه بكلمة واحدة؟",
+     "en": "Can it be answered with just one word?"
+    },
+    {
+     "ar": "هل يسأل عما حدث فعلا للشخص؟",
+     "en": "Does it ask what really happened to the person?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "أنهي سؤال مفتوح سألته النهارده؟",
+     "en": "Which open question did you ask today?"
+    },
+    {
+     "ar": "هتسأل مين سؤال حلو المرة الجاية؟",
+     "en": "Who will you ask a good question next?"
+    }
+   ]
+  },
+  "ent.L03.s3": {
+   "intro": {
+    "ar": "يلا ننصت للي بيتكلم لحد آخر كلمة!",
+    "en": "Let's listen to the speaker to the end!"
+   },
+   "worked": {
+    "ar": "قلت لجدو: يعني بتنساها بعد الصلاة؟",
+    "en": "I said back: So you lose them after prayer?"
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الإنصات يعني أن أنظر إلى المتكلم.",
+      "en": "Listening means looking at the speaker."
+     },
+     "why": {
+      "ar": "عيوننا تظهر أننا مهتمون.",
+      "en": "Our eyes show that we care."
+     },
+     "wrong_why": {
+      "ar": "لأن المتكلم يتكلم أسرع عندئذ.",
+      "en": "Because the speaker talks faster then."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "ننتظر حتى ينتهي المتكلم.",
+      "en": "We wait until the speaker finishes."
+     },
+     "why": {
+      "ar": "الجملة التالية قد تحمل الحاجة المهمة.",
+      "en": "The next sentence may hold the key need."
+     },
+     "wrong_why": {
+      "ar": "لأن الكبار يتكلمون وقتا أطول دائما.",
+      "en": "Because grown-ups always talk longer."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نستطيع أن نعيد ما سمعناه.",
+      "en": "We can say back what we heard."
+     },
+     "why": {
+      "ar": "هذا يؤكد أننا فهمنا.",
+      "en": "It checks that we understood."
+     },
+     "wrong_why": {
+      "ar": "لأنه يعطينا دورنا في الكلام.",
+      "en": "Because it gives us our turn to talk."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "«يعني تنساها بعد الصلاة؟» مثال على الإنصات.",
+      "en": "'So you lose them after prayer?' shows listening."
+     },
+     "why": {
+      "ar": "هي تعيد اللحظة المهمة بكلماتنا.",
+      "en": "It repeats the key moment in our words."
+     },
+     "wrong_why": {
+      "ar": "لأنها تقول لجدو ماذا يفعل.",
+      "en": "Because it tells Grandpa what to do."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الناس يحكون أكثر عندما يشعرون أننا نسمعهم.",
+      "en": "People share more when they feel heard."
+     },
+     "why": {
+      "ar": "هكذا نعرف الحاجة الحقيقية.",
+      "en": "That way we learn the real need."
+     },
+     "wrong_why": {
+      "ar": "لأنهم يحبون من يتكلم كثيرا.",
+      "en": "Because they like people who talk a lot."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "هز الرأس يبين أننا نتابع.",
+      "en": "A nod shows that we follow."
+     },
+     "why": {
+      "ar": "الإشارات الصغيرة تقول إننا ننصت.",
+      "en": "Small signs say that we are listening."
+     },
+     "wrong_why": {
+      "ar": "لأن هز الرأس يعني أننا موافقون.",
+      "en": "Because a nod means that we agree."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الإنصات يعني أن أنتظر دوري في الكلام.",
+      "en": "Listening means waiting for my turn to talk."
+     },
+     "why": {
+      "ar": "نفهم أولا حين نعيد ما سمعناه.",
+      "en": "We understand first by saying back what we heard."
+     },
+     "wrong_why": {
+      "ar": "لأن الرد السريع يدل على الفهم.",
+      "en": "Because a quick reply shows I understood."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "المقاطعة بفكرتي مساعدة.",
+      "en": "Interrupting with my idea is helping."
+     },
+     "why": {
+      "ar": "الجملة التالية غالبا تحمل الحاجة المهمة.",
+      "en": "The next sentence often holds the key need."
+     },
+     "wrong_why": {
+      "ar": "لأن الفكرة السريعة توفر الوقت.",
+      "en": "Because a quick idea saves time."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "يمكن أن أنظر إلى ورقتي والآخر يتكلم.",
+      "en": "I can look at my paper while someone talks."
+     },
+     "why": {
+      "ar": "ننظر إلى الشخص الذي يتكلم.",
+      "en": "We look at the person who is talking."
+     },
+     "wrong_why": {
+      "ar": "لأن أذني تعمل بدون عيني.",
+      "en": "Because my ears work without my eyes."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "إعادة الكلام تضيع وقت المتكلم.",
+      "en": "Saying back wastes the speaker's time."
+     },
+     "why": {
+      "ar": "تتأكد أننا فهمنا وتمنع الأخطاء.",
+      "en": "It checks we understood and avoids mistakes."
+     },
+     "wrong_why": {
+      "ar": "لأن المتكلم يعرف ما قاله.",
+      "en": "Because the speaker knows what they said."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "إذا سمعت أول الكلام عرفت الباقي.",
+      "en": "If I hear the start, I know the rest."
+     },
+     "why": {
+      "ar": "آخر الكلام قد يحمل الحاجة الحقيقية.",
+      "en": "The end may hold the real need."
+     },
+     "wrong_why": {
+      "ar": "لأن أغلب القصص تنتهي كما أتوقع.",
+      "en": "Because most stories end the way I guess."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "ننصت فقط إلى الأشخاص الذين يوافقوننا في الرأي.",
+      "en": "We listen only to people who agree with us."
+     },
+     "why": {
+      "ar": "ننصت لنعرف ما يحتاجه كل شخص.",
+      "en": "We listen to learn what each person needs."
+     },
+     "wrong_why": {
+      "ar": "لأن من يخالفني قد يربكني.",
+      "en": "Because people who disagree may confuse me."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في يوم التدوير، منى بتقول إن الصناديق بعيدة. أنهي إنصات حلو؟",
+      "en": "Mona says the bins are too far. Which is good listening?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ننظر إلى منى وننتظر حتى تنتهي",
+        "en": "Look at Mona and wait until she finishes"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نقول لمنى فكرتنا قبل أن تنتهي",
+        "en": "Tell Mona our idea before she finishes"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نخطط للعبتنا التالية وهي تتكلم",
+        "en": "Plan our next game while Mona talks"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نبص عليها ونستنى لحد ما تخلص.",
+      "en": "We look at her and wait until she is done."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "علي قال: ما مررش لي حد الكرة. نرد بإيه؟",
+      "en": "Ali says: Nobody passed me the ball. Which reply is best?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "اطلب الكرة فقط في المرة القادمة",
+        "en": "Just ask for the ball next time"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "إذن لم يمرر لك أحد الكرة؟",
+        "en": "So nobody passed you the ball?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أنا أحصل على الكرة بنفسي دائما",
+        "en": "I always get the ball myself"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "بنعيد اللي سمعناه عشان نتأكد إننا فهمنا.",
+      "en": "We say back what we heard to check we understood."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في سوق الحي، بائع لسه بيتكلم. عندنا فكرة. نعمل إيه؟",
+      "en": "A market seller is still talking. We have an idea. What now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نقول فكرتنا بأسرع وقت ممكن",
+        "en": "Share our idea as soon as we can"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نبتعد لنفكر في أفكارنا",
+        "en": "Walk away to think of our ideas"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ننتظر ثم نعيد ما سمعناه",
+        "en": "Wait, then say back what we heard"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نستنى، وبعدين نعيد اللي سمعناه.",
+      "en": "We wait, then say back what we heard."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في الرحلة، هناء تقول إنها تعبانة. أنهي رد إنصات؟",
+      "en": "On the trip, Hana says she feels tired. Which is listening?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ننظر إلى هناء ونعيد ما سمعناه",
+        "en": "Look at Hana and say back what we heard"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نقول إنك بخير واستمري في المشي",
+        "en": "Say you are fine and keep walking"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نحكي عن رحلتنا الماضية ولا نرد على كلامها",
+        "en": "Tell about our last trip, no reply to her words"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "بنبص عليها ونعيد كلامها، وبعدين نفكر.",
+      "en": "We look at her and repeat her words, then think."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "ليه نعيد اللي سمعناه؟",
+      "en": "Why do we say back what we heard?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لنأخذ دورنا في الكلام",
+        "en": "To get our turn to talk"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لنتأكد أننا فهمنا",
+        "en": "To check we understood"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لنجعل المتكلم يتوقف قبل الوقت",
+        "en": "To make the speaker stop sooner"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "لما نعيد الكلام، بنتأكد إننا فهمنا صح.",
+      "en": "Saying back checks that we understood well."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "جدو بيخلع نضارته للصلاة وبعدين بينسى مكانها. إيه اللحظة المهمة؟",
+      "en": "Grandpa takes glasses off to pray, then forgets. What moment matters?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هو لا يريد أن يلبسها",
+        "en": "He does not want to wear them"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تضيع في كل مكان بالبيت",
+        "en": "They get lost everywhere in the house"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تضيع بعد الصلاة مباشرة",
+        "en": "They get lost right after prayer"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "عرفنا اللحظة المهمة: بعد الصلاة.",
+      "en": "We learned the key moment: after prayer."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات الإنصات الجيد.",
+      "en": "Order the steps of good listening."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ننظر إلى المتكلم وننتظر حتى ينتهي",
+        "en": "We look at the speaker and wait until they finish"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعيد ما سمعناه: أنت قلت ...",
+        "en": "We say back: You said ..."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "بعد ذلك نقول فكرتنا",
+        "en": "Only then do we share our idea"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب إنصاتنا لجدو.",
+      "en": "Order how we listen to Grandpa."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "جدو يقول إنه يخلع نضارته للصلاة",
+        "en": "Grandpa says he takes his glasses off to pray"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "ثم يقول إنه ينسى أين وضعها",
+        "en": "Then he says he forgets where he put them"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نعيد: يعني تنساها بعد الصلاة؟",
+        "en": "We say back: So you lose them after prayer?"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نعرف أن اللحظة المهمة بعد الصلاة",
+        "en": "We learn the key moment is after prayer"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا تفعل عيوننا حين يتكلم أحد؟",
+     "en": "What do our eyes do when someone talks?"
+    },
+    {
+     "ar": "هل يعيد هذا الرد ما سمعناه؟",
+     "en": "Does this reply repeat what we heard?"
+    },
+    {
+     "ar": "هل ينتظر هذا الرد المتكلم حتى ينتهي؟",
+     "en": "Does this reply wait for the speaker to finish?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا سمعت من حد النهارده؟",
+     "en": "What did you hear from someone today?"
+    },
+    {
+     "ar": "هتنصت لمين لحد آخر كلمة؟",
+     "en": "Who will you listen to until the end?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة فكرة لمطبخ البيت",
+   "en": "An idea plan for the family kitchen"
+  },
+  "stem": {
+   "ar": "نساعد حد من العيلة في مطبخ البيت.",
+   "en": "We help someone in the family kitchen."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نختار فردا من العائلة لنساعده",
+     "en": "Pick a family member to help"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نسأله أسئلة مفتوحة عن المطبخ",
+     "en": "Ask open questions about the kitchen"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "ننصت ونعيد ما سمعناه",
+     "en": "Listen and say back what we heard"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نقول شعور الشخص وحاجته ثم نعرض فكرتنا",
+     "en": "Say their feeling and need, then share our idea"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا يجب أن نعرف قبل أن نسأل؟",
+    "en": "What must we know before we ask?"
+   },
+   {
+    "ar": "أي خطوة تحتاج الأجوبة أولا؟",
+    "en": "Which step needs the answers first?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مترو المدينة",
+    "en": "City metro"
+   },
+   "stem": {
+    "ar": "جدتي عابسة قدام خريطة المترو. أنهي سؤال بيفيد؟",
+    "en": "Grandma frowns at the metro map. Which question helps?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "ألا ترى أن الخريطة واضحة؟",
+      "en": "Don't you think the map is clear?"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "ما الصعب في الخريطة؟",
+      "en": "What is hard about the map?"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "هل تريد أن أقرأها لك؟",
+      "en": "Do you need me to read it?"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "السؤال المفتوح بيفهمنا اللي مضايقه من غير ما نفرض فكرتنا.",
+    "en": "An open question shows what bothers them without pushing our idea."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "ورشة الروبوت",
+    "en": "Robot workshop"
+   },
+   "stem": {
+    "ar": "الزبونة سما بتشرح مشكلة روبوتها. عندنا فكرة حل. نعمل إيه؟",
+    "en": "Customer Sama explains her robot problem. We have a fix. What now?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "ننصت إلى النهاية ثم نعيد كلامها",
+      "en": "Listen to the end, then say it back"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نقول فكرة الحل فورا",
+      "en": "Give our fix idea at once"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نشرح لها كيف يعمل روبوتنا",
+      "en": "Explain how our robot works"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "ننصت لها ونعيد كلامها، وبعدين نقترح الحل.",
+    "en": "We listen and say it back, then suggest a fix."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "ما الذي يساعدنا على فهم الناس؟",
+   "en": "What helps us understand people?"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: تساعد أو تعطل الفهم.",
+   "en": "Sort the actions: helps or gets in the way."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "يساعد على الفهم",
+     "en": "Helps us understand"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "يعطل الفهم",
+     "en": "Gets in the way"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نلاحظ العبوس ونخمن الشعور",
+     "en": "Noticing a frown and guessing the feeling"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نقول: «ألا تحب فكرتي؟»",
+     "en": "Saying: Don't you love my idea?"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نقول: احكي لي عن آخر مرة",
+     "en": "Saying: Tell me about the last time"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نقاطع المتكلم بفكرتنا",
+     "en": "Cutting in with our own idea"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نعيد ما قاله الشخص بكلماتنا",
+     "en": "Saying back what the person said"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نظن أن الجميع يشعرون مثلنا",
+     "en": "Thinking everyone feels like us"
+    }
+   }
+  ],
+  "bins": {
+   "yes": ["m1", "m3", "m5"],
+   "no": ["m2", "m4", "m6"]
+  },
+  "hints": [
+   {
+    "ar": "هل يساعدنا هذا على معرفة الحاجة الحقيقية؟",
+    "en": "Does this help us learn the real need?"
+   },
+   {
+    "ar": "لنفكر كيف يشعر الشخص الآخر بعد ما نفعله.",
+    "en": "Let's think how the other person feels afterwards."
+   }
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+PASS
+Evidence: all 4 SERIOUS items of review1 are fixed (grep finds no tashkeel and no Eastern digits; s1.f3 now "never more than 1 bug"; s3.q2 now breathe, see, change, result; s1/s2/s3 hints no longer state the moves). I traced every program (s1.c1-c3, q2; s2.c1, q2; s3.c2, q2; x1) and read all 12+12+12 statements, 18 scenarios, 6 sequences, project, 2 situations and the sim bins: every marked answer is the only defensible one, bins are unambiguous, names are Karim/Jana/Malek/Mona/Layla (no Hana), repeats max 5, no card contradiction found.
+
+code.L03.s2.scenarios[0].explain (ar); code.L03.s2.scenarios[2].options[0] (ar) -- MINOR -- "كل خطوة تحرك مربع 1" and "كل الخطوات 3" are not natural Arabic. -- explain ar: "كل خطوة تحرك الروبوت مربع 1، فبعد الخطوة 2 نكون عند المربع 2." ; option a ar: "الخطوات الثلاث كلها"  (keep en "All 3 steps").
+
+code.L03.s2.scenarios[1] (c2) -- MINOR -- "crosses a wall" / "عدى من جدار" is vague; the card says the robot crashes through a wall, and t5 says "hit a wall". -- stem en: "The robot reaches the flag. It crashed through a wall. What now?" ; ar: "الروبوت وصل العلم. لكنه اخترق جدارا في الطريق. نعمل إيه؟" ; explain ar: "وضع الخطوات يكشف الخطوة اللي اخترقت الجدار."
+
+code.L03.s3.scenarios[5] (c6) ar stem -- MINOR -- "لسه بيخطئ" says the robot "makes mistakes"; the English says it misses the target. -- ar: "الروبوت لسه بيفوت الهدف بعد 3 محاولات. نعمل إيه؟"
+
+code.L03.situations[1] (x2) ar stem -- MINOR -- "صديق" is masculine and adds "friend"; English says "teammate" (gender-neutral). -- ar: "الروبوت فوت الهدف. حد من الفريق زعلان. نعمل إيه بعد كده؟"
+
+code.L03.project.hints[0..1] -- MINOR -- hint 1 "Start by calming down" is exactly step p1, and hint 2 gives the order p2 before p4; hint 1 should not be the first step itself. -- [0] en "Look at what the plan and the robot each do." ar "انظر إلى ما تفعله الخطة وما يفعله الروبوت." ; keep [1].
+
+code.L03.s2.statements[6] (f1) and s2.statements[9] (f4) -- MINOR -- near duplicates ("press run once and look at the end" vs "one click of run is enough"), same misconception twice, none for the card's second one except f2. -- f4 en: "A robot that reaches the goal took only good steps." ar: "الروبوت الذي يصل إلى الهدف خطا خطوات جيدة فقط." why en "It may hit a wall on the way." ar "قد يصطدم بجدار في الطريق." wrong_why en "Because the goal shows every step." ar "لأن الهدف يبين كل خطوة."
+
+code.L03.s1.statements[8] (f3) ar why; s1.statements[5] (t6) ar text -- MINOR -- "بعد إصلاح 1 أجرب" has a number with no noun; "خطط كريم" without vowels reads as the noun "plans". -- f3 why ar: "بعد إصلاح خطأ 1 أجرب مرة أخرى لأرى غيره." ; t6 ar: "أراد كريم يمين، يمين، فوق، لكنه كتب يمين، فوق، فوق."
+
+code.L03.s3.statements[3] (t4) ar -- MINOR -- Arabic adds "على ورقة" and wrong_why says "الورقة الطويلة" while English has no paper. -- ar text: "تسجيل المحاولات يبين تقدمي." ; wrong_why ar: "لأن القائمة الطويلة تعني أن البرنامج صحيح." (en "tally" stays).
+
+code.L03.s2.hints[2] ar -- MINOR -- "عندما لا يطابق مكان واحد الخطة" is clumsy. -- ar: "توقف عندما لا يطابق مكان الروبوت الخطة."

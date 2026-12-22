@@ -1,0 +1,753 @@
+{
+ "domain": "ent",
+ "level": 3,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L03.s1",
+   "name": {
+    "ar": "يتخيل شعور الآخرين",
+    "en": "Imagine how others feel"
+   },
+   "card": {
+    "skill_id": "ent.L03.s1",
+    "key_idea_en": "Empathy means imagining how another person feels and what they need. We look at their face, their words and their situation.",
+    "key_idea_ar": "التعاطف يعني إني أتخيل الشخص التاني حاسس بإيه ومحتاج إيه. بنبص على وشه وكلامه وظروفه.",
+    "why_it_matters_en": "Products that respect feelings and needs help people more.",
+    "why_it_matters_ar": "المنتجات اللي بتحترم المشاعر والاحتياجات بتفيد الناس أكتر.",
+    "vocabulary": [
+     {
+      "en": "feel",
+      "ar": "يحس"
+     },
+     {
+      "en": "empathy",
+      "ar": "تعاطف"
+     },
+     {
+      "en": "need",
+      "ar": "يحتاج"
+     },
+     {
+      "en": "imagine",
+      "ar": "يتخيل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How do you feel when you lose a toy?",
+     "question_ar": "بتحس بإيه لما لعبتك تضيع؟",
+     "expected": "sad or worried"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L03.s1.1",
+      "belief_en": "Everyone feels the same as me.",
+      "belief_ar": "كل الناس بتحس زيي.",
+      "fix_en": "Ask: Grandma may feel worried about forgetting; a child may feel bored."
+     },
+     {
+      "id": "mc.ent.L03.s1.2",
+      "belief_en": "Feelings do not matter for making things.",
+      "belief_ar": "المشاعر ملهاش علاقة بالحاجات اللي بنعملها.",
+      "fix_en": "A tool that makes someone feel stressed will not be used."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Grandpa takes a long time to find his glasses. How might he feel?",
+     "steps_en": [
+      "Look at his face: he frowns.",
+      "Listen: he says 'Where are they again?'",
+      "Imagine: he feels annoyed and a bit embarrassed."
+     ],
+     "answer_en": "He feels annoyed; he needs his glasses in one easy place.",
+     "summary_ar": "جدو بيدور على نضارته كتير، أكيد متضايق ومحتاجها في مكان سهل."
+    },
+    "concrete_representation": "Feeling-face cards matched to story pictures, then role-play, then saying 'He feels ... because ...'.",
+    "transfer_contexts": [
+     "Imagining how a new classmate feels on the first day.",
+     "Imagining how a shop owner feels when customers are rude."
+    ],
+    "mastery_evidence": [
+     "Names a likely feeling and a need from a story picture.",
+     "Gives a clue (face, words, situation) for the feeling.",
+     "Says two people may feel differently."
+    ],
+    "accuracy_notes": [
+     "Feelings handled through choices; no free-text about the child's own feelings.",
+     "EntreComp: Working with others."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Working with others",
+     "EntreComp 2016: Spotting opportunities"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L03.s2",
+   "name": {
+    "ar": "يسأل أسئلة جيدة",
+    "en": "Ask good questions"
+   },
+   "card": {
+    "skill_id": "ent.L03.s2",
+    "key_idea_en": "Good questions are open (how, what, why, tell me about), are about the person's real experience, and do not push your own idea.",
+    "key_idea_ar": "السؤال الحلو مفتوح (إزاي، إيه، ليه، احكيلي)، وعن تجربة الشخص الحقيقية، ومش بيفرض فكرتك.",
+    "why_it_matters_en": "Good questions reveal what people really need.",
+    "why_it_matters_ar": "الأسئلة الحلوة بتكشف الناس محتاجة إيه فعلًا.",
+    "vocabulary": [
+     {
+      "en": "question",
+      "ar": "سؤال"
+     },
+     {
+      "en": "open question",
+      "ar": "سؤال مفتوح"
+     },
+     {
+      "en": "how",
+      "ar": "إزاي"
+     },
+     {
+      "en": "tell me",
+      "ar": "احكيلي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is a question: 'I like juice.' or 'Do you like juice?'",
+     "question_ar": "أنهي سؤال: 'أنا بحب العصير' ولا 'بتحب العصير؟'",
+     "expected": "Do you like juice?"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L03.s2.1",
+      "belief_en": "'Don't you love my idea?' is a good question.",
+      "belief_ar": "'مش فكرتي حلوة؟' سؤال كويس.",
+      "fix_en": "That question pushes a yes. Ask 'What is hard about finding your glasses?'"
+     },
+     {
+      "id": "mc.ent.L03.s2.2",
+      "belief_en": "Yes/no questions tell you everything.",
+      "belief_ar": "أسئلة آه ولا لأ كفاية.",
+      "fix_en": "Compare answers to 'Is it hard?' and 'Tell me about the last time it was hard'."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Salma wants to ask Grandpa about his glasses.",
+     "steps_en": [
+      "Avoid: 'Do you want a glasses box?'",
+      "Ask: 'Where do you put your glasses at night?'",
+      "Ask: 'Tell me about the last time you lost them.'"
+     ],
+     "answer_en": "Two open questions about his real experience.",
+     "summary_ar": "سلمى سألت جدو: 'بتحط نضارتك فين بالليل؟' و'احكيلي آخر مرة ضاعت'."
+    },
+    "concrete_representation": "Sorting question cards into 'open' and 'closed' piles, then picking the better question in a story.",
+    "transfer_contexts": [
+     "Asking a sibling about their favourite snack.",
+     "Asking the teacher what makes the class noisy."
+    ],
+    "mastery_evidence": [
+     "Chooses open questions over leading ones.",
+     "Asks about past real experiences.",
+     "Turns a closed question into an open one."
+    ],
+    "accuracy_notes": [
+     "Band A: questions chosen from cards; interviews only with family/teachers.",
+     "EntreComp: Working with others."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Working with others",
+     "EntreComp 2016: Spotting opportunities"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L03.s3",
+   "name": {
+    "ar": "ينصت جيدًا",
+    "en": "Listen fully"
+   },
+   "card": {
+    "skill_id": "ent.L03.s3",
+    "key_idea_en": "Listening fully means looking at the speaker, not interrupting, and saying back what you heard to check you understood.",
+    "key_idea_ar": "الإنصات الكويس يعني أبص للي بيتكلم، ومقاطعهوش، وأقول تاني اللي سمعته عشان أتأكد إني فهمت.",
+    "why_it_matters_en": "People share more when they feel heard, and you learn the real need.",
+    "why_it_matters_ar": "الناس بتحكي أكتر لما يحسوا إننا سامعينهم، وبنعرف الاحتياج الحقيقي.",
+    "vocabulary": [
+     {
+      "en": "listen",
+      "ar": "ينصت"
+     },
+     {
+      "en": "interrupt",
+      "ar": "يقاطع"
+     },
+     {
+      "en": "repeat back",
+      "ar": "يعيد اللي سمعه"
+     },
+     {
+      "en": "understand",
+      "ar": "يفهم"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What do your eyes do when someone talks to you?",
+     "question_ar": "عينيك بتعمل إيه لما حد بيكلمك؟",
+     "expected": "look at the person"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L03.s3.1",
+      "belief_en": "Listening means waiting for my turn to talk.",
+      "belief_ar": "الإنصات يعني أستنى دوري.",
+      "fix_en": "Practise saying back: 'You said ...' before answering."
+     },
+     {
+      "id": "mc.ent.L03.s3.2",
+      "belief_en": "If I interrupt with my idea, I am helping.",
+      "belief_ar": "لو قاطعت بفكرتي أبقى بساعد.",
+      "fix_en": "Wait until the speaker finishes; their next sentence often holds the key need."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Grandpa says: 'I take my glasses off to pray, then forget where I put them.'",
+     "steps_en": [
+      "Look at him and nod.",
+      "Do not jump in with 'I'll make a box!'",
+      "Say back: 'So you lose them after prayer?'"
+     ],
+     "answer_en": "Learned the key moment: after prayer.",
+     "summary_ar": "سمعت جدو للآخر وقلتله: 'يعني بتنساها بعد الصلاة؟' كده عرفت إمتى بتضيع."
+    },
+    "concrete_representation": "Partner game: one talks, the other repeats with picture prompts, then a story where the child picks the good listener.",
+    "transfer_contexts": [
+     "Listening to a sibling's complaint before suggesting a fix.",
+     "Listening to a classmate's idea in group work."
+    ],
+    "mastery_evidence": [
+     "Shows listening behaviours in role play.",
+     "Repeats the main point of what was heard.",
+     "Identifies a new need that came from listening."
+    ],
+    "accuracy_notes": [
+     "Treat religious practices respectfully and neutrally in examples.",
+     "EntreComp: Working with others."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Working with others"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L03.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L03.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L03.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L03.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L03.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L03.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: questions chosen from cards; interviews only with family/teachers.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L03.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: questions chosen from cards; interviews only with family/teachers.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L03.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: questions chosen from cards; interviews only with family/teachers.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L03.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Band A: questions chosen from cards; interviews only with family/teachers.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L03.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Treat religious practices respectfully and neutrally in examples.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L03.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Treat religious practices respectfully and neutrally in examples.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L03.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Treat religious practices respectfully and neutrally in examples.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L03.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Treat religious practices respectfully and neutrally in examples.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L03.s1",
+    "ent.L03.s2",
+    "ent.L03.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others.",
+    "Band A: questions chosen from cards; interviews only with family/teachers.",
+    "EntreComp: Working with others.",
+    "Treat religious practices respectfully and neutrally in examples.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L03.s1",
+    "ent.L03.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others.",
+    "Band A: questions chosen from cards; interviews only with family/teachers.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L03.s3",
+    "ent.L03.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Treat religious practices respectfully and neutrally in examples.",
+    "EntreComp: Working with others.",
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L03.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L03.s1",
+    "ent.L03.s2",
+    "ent.L03.s3"
+   ],
+   "goal": "S4_market",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Feelings handled through choices; no free-text about the child's own feelings.",
+    "EntreComp: Working with others.",
+    "Band A: questions chosen from cards; interviews only with family/teachers.",
+    "EntreComp: Working with others.",
+    "Treat religious practices respectfully and neutrally in examples.",
+    "EntreComp: Working with others."
+   ]
+  }
+ ]
+}

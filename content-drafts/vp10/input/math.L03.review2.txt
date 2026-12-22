@@ -1,0 +1,20 @@
+VERDICT: NEEDS WORK (2 SERIOUS, 6 MINOR). The 7 SERIOUS items of review 1 are all fixed (no Latin letters in Arabic; f1 and c4 say "long/non-square"; q2 and project order fixed; c2 says "diamond, not a square"; hint is MSA).
+
+SERIOUS
+math.L03.s3.scenarios[3] (c4) option c -- SERIOUS -- "It becomes half a paper" / "يصبح نصف ورقة فقط" is defensible: a paper folded on its diagonal does become a half-size triangle. Two options can then be called right. -- option c ar "تتطابق الأضلاع الطويلة مع القصيرة" en "Long sides fit on short sides" (false for a non-square rectangle, so only b is right).
+
+math.L03.s3.statements[8] (f3) and math.L03.s3.scenarios[4] (c5) option c -- SERIOUS -- "slanted parallelogram with unequal sides" still fits a tilted (rotated) rectangle: a rectangle is a parallelogram with unequal sides, and it has 2 lines. The card's 0 lines applies only to a parallelogram that is not a rectangle. A child can defend "2 lines" as true. -- f3 ar "لمتوازي أضلاع مائل بلا زوايا قائمة وأضلاعه غير متساوية 2 خط تماثل." en "A slanted parallelogram with no right angles and unequal sides has 2 lines of symmetry." c5 option c ar "متوازي أضلاع بلا زوايا قائمة وأضلاعه غير متساوية" en "Parallelogram, no right angles, unequal sides".
+
+MINOR
+1. math.L03.s3.statements[2] (t3) ar, s3.statements[8] (f3) ar, s2.statements[3] (t4) ar -- MINOR -- "2 من خطوط التماثل" / "2 من الدوائر المسطحة" is unnatural Arabic. -- t3 ar "للمستطيل غير المربع 2 خط تماثل."; t4 (s2) ar "للأسطوانة 2 دائرة مسطحة وسطح منحن."
+2. math.L03.s3.statements[5] (t6) wrong_why ar -- MINOR -- "لأن للقلب 2 من الجانبين المنحنيين" is unnatural. -- ar "لأن للقلب 2 جانب منحن."
+3. math.L03.s2.scenarios[4] (c5) option c -- MINOR -- ar "زوايا حادة" means acute angles, English says "sharp corners"; different meaning. -- ar "تثبت لأن لها رؤوسا مدببة" (or "حروفا حادة"), en unchanged.
+4. math.L03.s1.statements[8] (f3) text -- MINOR -- English says "point up with a flat bottom", Arabic only "رأسه إلى الأعلى". -- ar "المثلث يجب أن يكون رأسه إلى الأعلى وقاعدته مسطحة."
+5. math.L03.project.stem and steps -- MINOR -- stem promises "plan a kitchen shelf by shape" but no step places anything on a shelf (the can and orange are only named). -- stem ar "نختار شكل علبة للرف ونختبر تماثله." en "We pick a box shape for the shelf and test its symmetry."
+6. math.L03.s3.statements[4] (t5) and math.L03.simulation.items[0] (m1) -- MINOR -- same fact (circle has many lines) twice; also the cube/pyramid facts repeat in s2 (t1-t3, c1, c3, q1, worked). -- change m1 to "للمثلث متساوي الأضلاع 3 خطوط تماثل." en "An equilateral triangle has 3 lines of symmetry.". The new sentence is true, so bins stay.
+
+PASS (checked, no finding)
+- Arithmetic recomputed: cube 6 faces, 12 edges (4+4+4), 8 vertices (4+4); 4+4=8, 8+4=12, 1+4=5; pyramid 5 faces; every marked answer in the 18 scenarios and 2 situations is the one right option except s3 c4 (above); positions vary (s1 b,c,a,b,a,c; s2 b,c,a,c,a,b; s3 b,c,a,b,c,a; x1 b, x2 c).
+- 36 statements: all true ones true, all false ones false under the cards (except f3 s3 arguable, above). Simulation bins correct: yes m1,m3,m5; no m2,m4,m6.
+- Sequences and project steps: orders fixed by the item texts (numbers chain in s2 q1, "the line" in s3 q2, "1 of the 6 faces" in p3). No hint gives an answer. No personal names (Hana not used), no safety, tone or gender issue, no Latin letters in Arabic, digits match.
+- Not checked: word counts and word-list share (program checks).

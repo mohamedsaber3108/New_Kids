@@ -1,0 +1,22 @@
+VERDICT: NEEDS WORK (round 2). Every SERIOUS item of round 1 was checked and is fixed. 4 new SERIOUS items remain, 8 MINOR. Format: path -- SERIOUS|MINOR -- problem -- exact fix.
+
+== SERIOUS ==
+life.L03.s3.scenarios[4].options[1] (c5 b) -- SERIOUS -- "أسكت وأبعد عنه / Stay quiet and keep away" is also defensible. The card says do not force a child to play with someone unsafe, and staying away does that. So b and c are both acceptable, and the item has two defensible options. -- b: ar "ألعب معه بعيدا عن الكبار" en "Play with them away from the grown-ups".
+life.L03.s3.scenarios[4].stem -- SERIOUS -- ar "طفل بيخليني مش آمن وعايز يلعب." is ungrammatical and unclear. It reads "makes me not safe". The English is "makes me feel unsafe". -- ar "بحس إني مش في أمان مع طفل عايز يلعب معانا." en "I feel unsafe with a child who wants to join."
+life.L03.situations[0].stem (x1) -- SERIOUS -- the English "My cousin and I want the same window seat." has 9 words, and the sentence limit is 8. The program would refuse the file. -- en "We both want the same window seat." (the Arabic has 8 words and stays).
+life.L03.s3.scenarios[0].options[2] (c1 c) -- SERIOUS -- ar "آكل بسرعة وأغادر المكان" contains "بسرعة", and "بسرعة" is on the banned-phrase list (time pressure). -- ar "آكل وأغادر المكان" en "Eat and then leave".
+
+== MINOR (8) ==
+life.L03.s1.sequences[1] -- MINOR -- i2 "ask kindly for a turn" could also come after i3 ("they get off"), so the order is not the only sensible one. -- i2 ar "أقول له: أريد دورا بعد دورك" en "I say: I would like a turn after yours".
+life.L03.s2.worked -- MINOR -- the Arabic has "بدل ما تضحك" (instead of laughing) and the English does not, so the meaning differs. -- en "Retaj asked, 'Do you want help?' and helped instead of laughing."
+life.L03.s3.scenarios[3].stem -- MINOR -- ar "أصحاب" (friends) vs en "best friends". The card word is أنتيم. -- ar "لازم نبقى أنتيم؟"
+life.L03.s1.scenarios[5].stem -- MINOR -- the Arabic says "دور واحد" (one turn) and the English "lends me a ball" has no turn, though the explain is about the turn ending. -- en "A friend lets me use their ball for one turn. What next?"
+life.L03.s2.scenarios[4].options[1], s3.scenarios[4].options[0], s2.scenarios[5].stem -- MINOR -- the narrator is male in the Arabic ("غاضبا", "مهذبا", "عايز"), while the English is neutral. -- s2.c5 b ar "أصمت ولا أرد عليه"; s3.c5 a ar "أقول نعم حتى لا أضايقه"; s2.c6 ar "نفسي حد من إخواتي يناولني المياه."
+life.L03.s1.scenarios[1].options[2], s1.scenarios[3].options[0], simulation.items[1] -- MINOR -- "الدراع" is a colloquial word (and also means "arm") inside MSA options. -- ar "جهاز التحكم" (c2 c: "أترك جهاز التحكم لبنت عمي للأبد"; c4 a: "أخطف جهاز التحكم من بنت عمي"; m2: "أخطف جهاز التحكم من صاحبي").
+life.L03.s2.scenarios[2].explain -- MINOR -- "آسف بتصلح الموقف" overclaims, since sorry does not always repair. Option c, "tell the same joke again", is a silly distractor. -- explain ar "آسف بتساعد. وأسألها حاسة بإيه." en "Sorry helps. I ask how they feel."; c ar "أقول نكتة أخرى مضحكة" en "Tell another funny joke".
+life.L03.s3.sequences[1] -- MINOR -- i2 "I walk over to my cousin and come close" repeats itself and is almost the same step as i3. -- i2 ar "أمشي نحو ابن عمي" en "I walk over to my cousin".
+
+== Round 1 check ==
+Fixed: s2.c1/s1.c4 explains now match their stems. s2.c4 option c (revenge threat) is gone. s1.c2 distractors are realistic. s3.c4 is a real situation. s3.f3/f5/t1, s2.t2/f4, s2 and s3 sequences, and the s3 hints are rewritten. s3 f6 and the crutches stem are now natural inclusion. The s2.c6 and s3 t3/t4/f4 Arabic is corrected. Answer positions vary: s1 b,a,c,b,c,a; s2 c,a,b,c,a,b; s3 a,c,b,a,c,b; x1 a; x2 b.
+Hana/هناء: not used. Names are only Hamza, Malak, Retaj, Mina and Judy, all from the cards. The sim bins (m1, m3, m5 yes; m2, m4, m6 no) and the project order p1 to p4 are sound.
+Not checked: the word-list share (offlist), because the lists were not provided.
