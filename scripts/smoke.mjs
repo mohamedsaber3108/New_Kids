@@ -74,7 +74,7 @@ if(learner){
 
 // ---------- real browser renders ----------
 const pages={
- public:['/','/worlds','/characters','/how-it-works','/parents','/safety','/faq','/privacy','/terms','/cookies','/login','/signup','/forgot-password'],
+ public:['/','/worlds','/curriculum','/characters','/how-it-works','/parents','/safety','/faq','/privacy','/terms','/cookies','/login','/signup','/forgot-password'],
  learner:['/app','/app/worlds','/app/learn','/app/missions/coding-square','/app/practice','/app/challenges','/app/coding/challenges','/app/english','/app/ai','/app/projects','/app/progress','/app/rewards','/app/characters','/app/portfolio','/app/settings'],
  guardian:['/guardian','/guardian/settings','/guardian/goals','/guardian/recommendations'],
  admin:['/admin','/admin/missions','/admin/analytics'],
