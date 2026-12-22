@@ -204,3 +204,22 @@ test('deleting a child removes the code; an expired device is refused', async ()
     assert.equal(t.app.db.prepare('SELECT count(*) AS n FROM learner_codes').get().n, 0);
   } finally { await t.stop(); }
 });
+
+test('an expired, used or made-up verification link approves nobody', async () => {
+  const t = await start();
+  try {
+    const cookie = await register(t, 'j@example.test');
+    const token = tokenOf(t, 'j@example.test');
+    t.app.db.prepare('UPDATE email_verifications SET expires_at=?').run(Date.now() - 1);
+    assert.equal((await t.call('/api/auth/verify-email', {method: 'POST', body: {token}})).data.error, 'invalid_or_expired_token');
+    assert.equal((await t.call('/api/auth/verify-email', {method: 'POST', body: {token: 'z'.repeat(43)}})).status, 400);
+    assert.equal((await t.call('/api/auth/me', {cookie})).data.guardianApproved, false);
+    // a new link (resend) works once, and the second use fails
+    assert.equal((await t.call('/api/auth/verify-email/resend', {method: 'POST', cookie, body: {}})).status, 200);
+    const fresh = tokenOf(t, 'j@example.test');
+    assert.notEqual(fresh, token);
+    assert.equal((await t.call('/api/auth/verify-email', {method: 'POST', body: {token: fresh}})).status, 200);
+    assert.equal((await t.call('/api/auth/verify-email', {method: 'POST', body: {token: fresh}})).status, 400);
+    assert.equal((await t.call('/api/auth/me', {cookie})).data.guardianApproved, true);
+  } finally { await t.stop(); }
+});

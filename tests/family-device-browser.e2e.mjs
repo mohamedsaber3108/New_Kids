@@ -14,6 +14,7 @@ const app = createApp({database: ':memory:', secureCookies: false, publicOrigin:
 await new Promise(r => app.server.listen(port, '127.0.0.1', r));
 let pass = 0, fail = 0;
 const ok = (name, cond, detail) => { if (cond) { pass++; console.log('  PASS ' + name); } else { fail++; console.log('  FAIL ' + name + ' -> ' + JSON.stringify(detail)); } };
+const shot = (page, name) => process.env.SHOTS_DIR ? page.screenshot({path: process.env.SHOTS_DIR + '/' + name + '.png'}) : null;
 const overflow = page => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 
 const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
@@ -57,6 +58,7 @@ try {
   await page.waitForFunction(() => /The code is saved/.test(document.body.innerText), null, {timeout: 10000});
   ok('the code is saved (as a hash)', !!app.db.prepare('SELECT 1 FROM learner_codes').get() && !JSON.stringify(app.db.prepare('SELECT * FROM learner_codes').all()).includes('4827'));
   ok('the parent page has no horizontal overflow', await overflow(page));
+  await page.locator('.family-device').scrollIntoViewIfNeeded(); await shot(page, 'parent-family-device-en-1280');
 
   // ---- the parent signs out; the child comes in on the same device
   await page.evaluate(() => fetch('/api/auth/logout', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'}));
@@ -68,6 +70,7 @@ try {
   await kid.waitForSelector('[data-testid=who-child]', {timeout: 15000});
   ok('ar 390: "من سيتعلّم الآن؟" and the child card', (await kid.locator('h1').innerText()).includes('من سيتعلّم الآن') && (await kid.locator('[data-testid=who-child]').innerText()).includes('Mango'));
   ok('ar 390: no horizontal overflow on the chooser', await overflow(kid));
+  await shot(kid, 'who-ar-390');
   await kid.locator('[data-testid=who-child]').click();
   const press = async digits => { for (const d of digits) await kid.locator('.code-key', {hasText: new RegExp('^' + d + '$')}).click(); };
   ok('ar 390: the code pad has big keys (at least 48 px)', await kid.evaluate(() => [...document.querySelectorAll('.code-key')].every(b => b.getBoundingClientRect().width >= 48 && b.getBoundingClientRect().height >= 48)));
@@ -75,6 +78,7 @@ try {
   await kid.waitForSelector('[data-testid=who-error]', {timeout: 8000});
   ok('ar 390: a wrong code gives a calm message and clears the dots', (await kid.locator('[data-testid=who-error]').innerText()).includes('الرمز غير صحيح') && await kid.locator('.code-dot.is-full').count() === 0);
   ok('ar 390: no horizontal overflow on the code pad', await overflow(kid));
+  await shot(kid, 'code-pad-ar-390');
   // keyboard: Tab to a key and press Enter
   await kid.locator('.code-key', {hasText: /^4$/}).focus(); await kid.keyboard.press('Enter');
   ok('ar 390: a key works from the keyboard', await kid.locator('.code-dot.is-full').count() === 1);
@@ -90,6 +94,7 @@ try {
   ok('a wrong address answers 404', resp.status() === 404, resp.status());
   await wrong.waitForSelector('[data-testid=not-found]', {timeout: 8000});
   ok('and shows a real not-found page with ways back', /does not exist|غير موجودة/.test(await wrong.locator('[data-testid=not-found] h1').innerText()) && await wrong.locator('[data-testid=not-found] button').count() >= 3);
+  await shot(wrong, 'not-found-en-1280');
   const recover = await ctx.newPage();
   await recover.goto(origin + '/forgot', {waitUntil: 'networkidle'});
   ok('/forgot opens the forgot-password page', (await recover.locator('h1').first().innerText()).length > 0 && !(await recover.locator('[data-testid=not-found]').count()));
