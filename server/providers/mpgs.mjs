@@ -90,13 +90,14 @@ export function createMpgs(config, {fetchImpl = fetch, timeoutMs = 15000} = {}) 
     },
 
     /** Full refund of a captured order. */
-    async refund({orderId, transactionId, amountMinor, currency}) {
-      const data = await call('PUT', `/order/${encodeURIComponent(orderId)}/transaction/${encodeURIComponent('refund-' + orderId)}`, {
+    /** `refundTransactionId` is chosen by the caller and kept in the order: the same id is reused for a retry after an unsure answer, a new one after a clear refusal (the gateway keeps a refused id). */
+    async refund({orderId, transactionId, refundTransactionId, amountMinor, currency}) {
+      const data = await call('PUT', `/order/${encodeURIComponent(orderId)}/transaction/${encodeURIComponent(refundTransactionId)}`, {
         apiOperation: 'REFUND',
         transaction: {amount: minorToDecimal(amountMinor), currency, targetTransactionId: transactionId},
       });
       if (data.result !== 'SUCCESS') throw new GatewayError('gateway_refund_refused', 200, true);
-      return {refundTransactionId: 'refund-' + orderId};
+      return {refundTransactionId};
     },
   };
 }

@@ -196,7 +196,8 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
     try{
       try{rules=automations.tick()}catch{failed('automation')}
       if(flagOn('ADMIN_ALERTS_ENABLED')){try{created=alerts.evaluate()}catch{failed('alerts')}}
-      if(paymentsOn()){try{await settler.reconcile();await runPlanReminders({db,mail:mailPlanNotice})}catch{failed('plan_reminders')}}
+      if(gateway){try{await settler.reconcile()}catch{failed('payments_reconcile')}}   // settled whatever the flag says: a paid order or a refund in flight is never forgotten
+      if(paymentsOn()){try{await runPlanReminders({db,mail:mailPlanNotice})}catch{failed('plan_reminders')}}
       try{mail=await alerts.deliverPending()}catch{failed('email')}
     }finally{scheduledBusy=false}
     return {rules,alertsCreated:created,mail};

@@ -50,7 +50,7 @@ export function Plans({tr, lang = 'en', say}) {
     <h2>{tr('الباقات والأسعار', 'Plans and prices')}</h2>
     <p className="ctl-note">{tr('الأسعار بالجنيه المصري وتشمل الضريبة. الدفع لفترة محددة بلا تجديد تلقائي. يرى ولي الأمر كم شهرًا يساوي السعر السنوي. تغيير السعر يحتاج تأكيد هويتك أولًا. الدفع نفسه مغلق حتى يُفعَّل العلم PAYMENTS_ENABLED وتُضبط بيانات البنك على الخادم.', 'Prices are in Egyptian pounds, VAT included. Payment is for one period, with no automatic renewal. The parent sees how many months the yearly price equals. A price change needs you to confirm your identity first. Payment stays closed until the flag PAYMENTS_ENABLED is on and the bank details are set on the server.')}</p>
     {error && <p role="alert" className="ctl-note" >{error}</p>}
-    {data && <p role="status" className="ctl-num-line">{tr('الدفع:', 'Payments:')} <strong>{data.paymentsEnabled && data.gatewayReady ? tr('مفتوح', 'open') : tr('مغلق', 'closed')}</strong>{data.paymentsEnabled && !data.gatewayReady && <> · {tr('العلم مفعّل لكن بيانات البنك غير مضبوطة على الخادم', 'the flag is on but the bank details are not set on the server')}</>}</p>}
+    {data && <p role="status" className="ctl-num-line">{tr('الدفع:', 'Payments:')} <strong>{data.paymentsEnabled ? tr('مفتوح', 'open') : tr('مغلق', 'closed')}</strong>{data.flagOn && !data.gatewayReady && <> · {tr('العلم مفعّل لكن بيانات البنك غير مضبوطة على الخادم', 'the flag is on but the bank details are not set on the server')}</>}</p>}
     {data && <div className="ctl-cards">{data.plans.map(p => <Row key={p.id} plan={p} tr={tr} lang={lang} say={say} onSaved={() => setTick(t => t + 1)}/>)}</div>}
   </div>;
 }

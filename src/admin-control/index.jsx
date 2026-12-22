@@ -11,7 +11,7 @@ import {Plans} from './plans.jsx';
 import './admin-control.css';
 
 const ERRORS = {
-  step_up_required: ['أكّد هويتك أولًا (كلمة السر والرمز).', 'Confirm your identity first (password and code).'],
+  step_up_required: ['أكّد هويتك أولًا (كلمة السر والرمز) من الصفحة الرئيسية للوحة التحكم.', 'Confirm your identity first (password and code) on the Home page of the control center.'],
   vault_not_configured: ['الخزنة غير مفعّلة: لم يُضبط مفتاح الخادم.', 'The vault is off: the server key is not set.'],
   two_factor_not_configured: ['المصادقة الثنائية غير مفعّلة: لم يُضبط مفتاح الخادم.', 'Two-factor is off: the server key is not set.'],
   invalid_code: ['الرمز غير صحيح أو استُخدم من قبل. انتظر الرمز التالي.', 'The code is wrong or was already used. Wait for the next code.'],
@@ -25,6 +25,7 @@ const ERRORS = {
   plan_not_found: ['لم نجد هذه الباقة.', 'We could not find this plan.'],
   order_not_refundable: ['لا يمكن استرداد هذا الطلب.', 'This order cannot be refunded.'],
   reason_required: ['اكتب سببًا من 3 أحرف على الأقل.', 'Write a reason of at least 3 characters.'],
+  refund_in_progress: ['استرداد هذا الطلب قيد التنفيذ. انتظر دقيقة ثم حاول.', 'A refund for this order is already in progress. Wait a minute, then try again.'],
   gateway_refused: ['رفض البنك الاسترداد. لم يتغير شيء.', 'The bank refused the refund. Nothing changed.'],
   gateway_unavailable: ['تعذّر الوصول إلى البنك. حاول بعد قليل.', 'We could not reach the bank. Try again in a moment.'],
   invalid_provider: ['اختر مزودًا من القائمة.', 'Choose a provider from the list.'],

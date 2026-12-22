@@ -239,7 +239,7 @@ test('a refund is admin only with a fresh step-up, needs a reason, is claimed fi
     assert.equal((await post(id1, {reason: 'again'})).status, 409, 'not twice');
     assert.equal(t.gw.calls.filter(x => x.method === 'PUT').length, 1);
     assert.equal((await t.call('/api/learner/missions/life.L02.s1-learn-1', {cookie: k.cookie})).status, 403, 'access ends with the refund');
-    assert.equal(t.app.db.prepare('SELECT refund_txn_id r FROM orders WHERE id=?').get(id1).r, 'refund-' + id1);
+    assert.match(t.app.db.prepare('SELECT refund_txn_id r FROM orders WHERE id=?').get(id1).r, new RegExp('^refund-' + id1 + '-[0-9a-f]{8}$'));
 
     // the bank refuses clearly: everything goes back, the family keeps the plan
     const id2 = await first(); t.gw.setRefuse(true);
@@ -248,6 +248,7 @@ test('a refund is admin only with a fresh step-up, needs a reason, is claimed fi
     assert.equal(t.app.db.prepare("SELECT status FROM plan_grants WHERE order_id=?").get(id2).status, 'ACTIVE');
     assert.equal((await t.call('/api/learner/missions/life.L02.s1-learn-1', {cookie: k.cookie})).status, 200);
     t.gw.setRefuse(false);
+    assert.equal(t.app.db.prepare('SELECT refund_txn_id r FROM orders WHERE id=?').get(id2).r, null, 'a refused refund id is forgotten: the gateway keeps it, so the next try needs a new one');
 
     // the bank did the refund but the answer never arrived: the order waits as REFUND_PENDING and access stays closed; the retry asks the bank first and does not refund twice
     t.gw.setFailAfterRefund(true);
@@ -256,6 +257,7 @@ test('a refund is admin only with a fresh step-up, needs a reason, is claimed fi
     assert.equal(t.app.db.prepare("SELECT status FROM plan_grants WHERE order_id=?").get(id2).status, 'REFUNDED', 'the period is closed while the refund is not sure');
     t.gw.setFailAfterRefund(false);
     const puts = t.gw.calls.filter(x => x.method === 'PUT').length;
+    t.app.db.prepare('UPDATE orders SET updated_at=? WHERE id=?').run(new Date(Date.now() - 120000).toISOString(), id2);   // the first answer is old enough that the retry may go
     const retry = await post(id2, {reason: 'timeout case'});
     assert.equal(retry.status, 200); assert.equal(retry.data.status, 'REFUNDED');
     assert.equal(t.gw.calls.filter(x => x.method === 'PUT').length, puts, 'the bank had already refunded: no second refund call');
@@ -267,6 +269,47 @@ test('a refund is admin only with a fresh step-up, needs a reason, is claimed fi
     assert.equal((await post(c3.data.orderId, {reason: 'wrong amount taken'})).data.status, 'REFUNDED');
     assert.equal(t.gw.calls.filter(x => x.method === 'PUT').at(-1).body.transaction.amount, '1.00', 'only what was captured goes back');
     assert.ok((await t.call('/api/admin/finance/orders', {cookie: t.admin})).data.orders.length >= 3);
+  } finally { await t.stop(); }
+});
+
+test('two refunds at the same moment refund once and never put the order back; failed attempts do not starve the scheduled pass; a refund in flight is closed by the pass', async () => {
+  const t = await start();
+  try {
+    t.setFlag('PAYMENTS_ENABLED', true);
+    const g = await t.guardian('race@example.test'), k = await t.child(g, 'Kid');
+    const c = await checkout(t, g, 'CHILD', 'MONTH'); t.gw.pay(c.data.orderId);
+    await t.call('/api/guardian/orders/' + c.data.orderId + '/confirm', {method: 'POST', cookie: g.cookie, body: {}});
+    assert.equal(await t.stepUp(t.admin), 200);
+    const refund = () => t.call('/api/admin/orders/' + c.data.orderId + '/refund', {method: 'POST', cookie: t.admin, body: {reason: 'double click'}});
+    const both = await Promise.all([refund(), refund()]);
+    assert.equal(both.filter(r => r.status === 200).length, 1, JSON.stringify(both.map(r => [r.status, r.data])));
+    assert.ok(both.every(r => [200, 409].includes(r.status)));
+    assert.equal(t.app.db.prepare('SELECT status FROM orders WHERE id=?').get(c.data.orderId).status, 'REFUNDED', 'a second call never flips the order back to PAID');
+    assert.equal(t.app.db.prepare('SELECT status FROM plan_grants WHERE order_id=?').get(c.data.orderId).status, 'REFUNDED');
+    assert.equal(t.gw.calls.filter(x => x.method === 'PUT').length, 1);
+    assert.equal((await t.call('/api/learner/missions/life.L02.s1-learn-1', {cookie: k.cookie})).status, 403);
+
+    // twenty failed attempts do not keep a paid order from being asked about
+    const old = new Date(Date.now() - 600000).toISOString();
+    for (let i = 0; i < 25; i++) {
+      t.app.db.prepare("INSERT INTO orders(id,guardian_id,plan_id,period,amount_minor,currency,status,provider,gateway_session_id,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)")
+        .run('ORD' + String(i).padStart(24, '0'), g.id, 'CHILD', 'MONTH', 19900, 'EGP', 'FAILED', 'mpgs', 'SESSION-OLD-' + i, old, old);
+    }
+    const paid = await checkout(t, g, 'FAMILY', 'MONTH'); t.gw.pay(paid.data.orderId);
+    t.app.db.prepare('UPDATE orders SET updated_at=? WHERE id=?').run(new Date(Date.now() - 120000).toISOString(), paid.data.orderId);
+    let passes = 0;
+    while (t.app.db.prepare('SELECT status FROM orders WHERE id=?').get(paid.data.orderId).status !== 'PAID' && passes < 5) { await t.app.settler.reconcile(); passes++; }
+    assert.ok(passes <= 2, 'the paid order is settled in the first passes, not after every failed one (passes: ' + passes + ')');
+
+    // a refund whose answer was lost is closed by the scheduled pass once the bank shows it as refunded
+    t.gw.setFailAfterRefund(true);
+    const unsure = await t.call('/api/admin/orders/' + paid.data.orderId + '/refund', {method: 'POST', cookie: t.admin, body: {reason: 'lost answer'}});
+    assert.equal(unsure.data.status, 'REFUND_PENDING');
+    const again = await t.call('/api/admin/orders/' + paid.data.orderId + '/refund', {method: 'POST', cookie: t.admin, body: {reason: 'lost answer'}});
+    assert.equal(again.status, 409); assert.equal(again.data.error, 'refund_in_progress', 'a retry while the first is fresh does not call the bank');
+    t.app.db.prepare('UPDATE orders SET updated_at=? WHERE id=?').run(new Date(Date.now() - 300000).toISOString(), paid.data.orderId);
+    await t.app.settler.reconcile();
+    assert.equal(t.app.db.prepare('SELECT status FROM orders WHERE id=?').get(paid.data.orderId).status, 'REFUNDED');
   } finally { await t.stop(); }
 });
 

@@ -43,7 +43,7 @@ export function createSettler({db, gateway, mail, now, id, audit}) {
       const changed = db.prepare(`UPDATE orders SET status='REVIEW', gateway_txn_id=?, captured_minor=?, updated_at=? WHERE id=? AND status IN ${OPEN}`).run(result.transactionId, result.capturedMinor, now(), order.id).changes;
       if (changed === 1) audit(order.guardian_id, 'ORDER_AMOUNT_MISMATCH', 'order', order.id);
     } else if (result.state === 'FAILED') {
-      db.prepare("UPDATE orders SET status='FAILED', updated_at=? WHERE id=? AND status='CREATED'").run(now(), order.id);
+      db.prepare(`UPDATE orders SET status='FAILED', updated_at=? WHERE id=? AND status IN ${OPEN}`).run(now(), order.id);   // asked: it moves to the back of the queue, so failed attempts never starve a paid order
     } else {
       db.prepare(`UPDATE orders SET updated_at=? WHERE id=? AND status IN ${OPEN}`).run(now(), order.id);   // asked, still waiting
     }
@@ -53,41 +53,53 @@ export function createSettler({db, gateway, mail, now, id, audit}) {
   /** The scheduled pass: orders that were started in the last 3 days and were not asked about in the last minute. Never throws. */
   async function reconcile({limit = 20} = {}) {
     if (!gateway) return 0;
-    const rows = db.prepare(`SELECT * FROM orders WHERE status IN ${OPEN} AND gateway_session_id IS NOT NULL AND created_at>? AND updated_at<? ORDER BY created_at LIMIT ?`)
+    const rows = db.prepare(`SELECT * FROM orders WHERE status IN ${OPEN} AND gateway_session_id IS NOT NULL AND created_at>? AND updated_at<? ORDER BY updated_at LIMIT ?`)
       .all(new Date(Date.now() - 3 * 86400000).toISOString(), new Date(Date.now() - 60000).toISOString(), limit);
     let settled = 0;
     for (const o of rows) { try { if ((await settleOrder(o)) === 'PAID') settled++; } catch { /* the gateway is down: the next pass asks again */ } }
+    // a refund the gateway may have done while our answer was lost: if the bank shows the order as refunded, the order is closed as REFUNDED
+    const pending = db.prepare("SELECT * FROM orders WHERE status='REFUND_PENDING' AND updated_at<? ORDER BY updated_at LIMIT 10").all(new Date(Date.now() - 120000).toISOString());
+    for (const o of pending) {
+      try {
+        const seen = await gateway.retrieveOrder({orderId: o.id, amountMinor: o.captured_minor ?? o.amount_minor, currency: o.currency});
+        if (seen.state === 'REFUNDED') { db.prepare("UPDATE orders SET status='REFUNDED', refunded_at=?, updated_at=? WHERE id=? AND status='REFUND_PENDING'").run(now(), now(), o.id); audit(o.guardian_id, 'ORDER_REFUNDED', 'order', o.id); }
+      } catch { /* asked again at the next pass */ }
+    }
     return settled;
   }
 
   /**
    * A full refund, safe for money. The order and its period are claimed first (REFUND_PENDING, period closed), then the gateway is asked.
-   * A clear refusal puts everything back. A timeout or a 5xx leaves REFUND_PENDING (the bank may have refunded): the next try asks the gateway first.
+   * - Only one caller can hold the claim: a second click, or a retry while the first call is still running, finds a fresh REFUND_PENDING and gets `inProgress`.
+   * - A clear refusal of the refund itself puts everything back and forgets the refund transaction id (the gateway keeps a refused id), so the next try uses a new one.
+   * - A timeout, a 5xx, or any problem before the refund was sent leaves REFUND_PENDING (the bank may have refunded): the next try asks the gateway first and reuses the same id.
    */
   async function refundOrder(order, reason, actor) {
     const was = order.status === 'REFUND_PENDING' ? (order.paid_at ? 'PAID' : 'REVIEW') : order.status;
+    const refundTxn = order.refund_txn_id || 'refund-' + order.id + '-' + id().replace(/-/g, '').slice(0, 8);
     db.exec('BEGIN IMMEDIATE');
     try {
-      const changed = db.prepare("UPDATE orders SET status='REFUND_PENDING', refund_reason=COALESCE(refund_reason,?), updated_at=? WHERE id=? AND status IN ('PAID','REVIEW','REFUND_PENDING')").run(reason, now(), order.id).changes;
-      if (changed !== 1) { db.exec('ROLLBACK'); return {conflict: true}; }
+      const changed = db.prepare("UPDATE orders SET status='REFUND_PENDING', refund_reason=COALESCE(refund_reason,?), refund_txn_id=?, updated_at=? WHERE id=? AND (status IN ('PAID','REVIEW') OR (status='REFUND_PENDING' AND updated_at<?))")
+        .run(reason, refundTxn, now(), order.id, new Date(Date.now() - 60000).toISOString()).changes;
+      if (changed !== 1) { db.exec('ROLLBACK'); return {inProgress: order.status === 'REFUND_PENDING', conflict: order.status !== 'REFUND_PENDING'}; }
       db.prepare("UPDATE plan_grants SET status='REFUNDED' WHERE order_id=?").run(order.id);
       db.exec('COMMIT');
     } catch (e) { db.exec('ROLLBACK'); throw e; }
     audit(actor, 'ORDER_REFUND_ASKED', 'order', order.id);
     const amount = order.captured_minor ?? order.amount_minor;
+    const finish = txn => { db.prepare("UPDATE orders SET status='REFUNDED', refund_txn_id=?, refunded_at=?, updated_at=? WHERE id=? AND status='REFUND_PENDING'").run(txn, now(), now(), order.id); audit(actor, 'ORDER_REFUNDED', 'order', order.id); return {status: 'REFUNDED'}; };
+    let seen;
+    try { seen = await gateway.retrieveOrder({orderId: order.id, amountMinor: amount, currency: order.currency}); } catch { audit(actor, 'ORDER_REFUND_UNCERTAIN', 'order', order.id); return {status: 'REFUND_PENDING'}; }
+    if (seen.state === 'REFUNDED') return finish(order.refund_txn_id || refundTxn);
     try {
-      const seen = await gateway.retrieveOrder({orderId: order.id, amountMinor: amount, currency: order.currency});
-      let refundTxn = 'refund-' + order.id;
-      if (seen.state !== 'REFUNDED') ({refundTransactionId: refundTxn} = await gateway.refund({orderId: order.id, transactionId: order.gateway_txn_id, amountMinor: amount, currency: order.currency}));
-      db.prepare("UPDATE orders SET status='REFUNDED', refund_txn_id=?, refunded_at=?, updated_at=? WHERE id=?").run(refundTxn, now(), now(), order.id);
-      audit(actor, 'ORDER_REFUNDED', 'order', order.id);
-      return {status: 'REFUNDED'};
+      const done = await gateway.refund({orderId: order.id, transactionId: order.gateway_txn_id, refundTransactionId: refundTxn, amountMinor: amount, currency: order.currency});
+      return finish(done.refundTransactionId);
     } catch (e) {
       if (e instanceof GatewayError && e.definite) {
         db.exec('BEGIN IMMEDIATE');
         try {
-          db.prepare('UPDATE orders SET status=?, refund_reason=NULL, updated_at=? WHERE id=?').run(was, now(), order.id);
-          if (was === 'PAID') db.prepare("UPDATE plan_grants SET status='ACTIVE' WHERE order_id=?").run(order.id);
+          const back = db.prepare("UPDATE orders SET status=?, refund_reason=NULL, refund_txn_id=NULL, updated_at=? WHERE id=? AND status='REFUND_PENDING'").run(was, now(), order.id).changes;
+          if (back === 1 && was === 'PAID') db.prepare("UPDATE plan_grants SET status='ACTIVE' WHERE order_id=?").run(order.id);
           db.exec('COMMIT');
         } catch (err) { db.exec('ROLLBACK'); throw err; }
         audit(actor, 'ORDER_REFUND_REFUSED', 'order', order.id);
@@ -173,7 +185,7 @@ export async function handleBillingRoutes(h) {
 
   if (method === 'GET' && p === '/api/admin/plans') {
     if (!requireRole(res, s, ['ADMIN'])) return true;
-    return json(res, 200, {plans: listPlans(db, {onlyActive: false}).map(x => ({...publicPlan(x), active: x.active})), currency: 'EGP', vatIncluded: true, paymentsEnabled: flagOn('PAYMENTS_ENABLED'), gatewayReady: !!gateway && !!publicOrigin}), true;
+    return json(res, 200, {plans: listPlans(db, {onlyActive: false}).map(x => ({...publicPlan(x), active: x.active})), currency: 'EGP', vatIncluded: true, paymentsEnabled: open, flagOn: flagOn('PAYMENTS_ENABLED'), gatewayReady: !!gateway && !!publicOrigin}), true;
   }
 
   const planPut = p.match(/^\/api\/admin\/plans\/([A-Z]+)$/);
@@ -216,8 +228,10 @@ export async function handleBillingRoutes(h) {
     const order = db.prepare('SELECT * FROM orders WHERE id=?').get(refund[1]);
     if (!order) return fail(res, 404, 'order_not_found'), true;
     if (!['PAID', 'REVIEW', 'REFUND_PENDING'].includes(order.status) || !order.gateway_txn_id) return fail(res, 409, 'order_not_refundable'), true;
+    if (order.status === 'REVIEW' && order.captured_minor == null) return fail(res, 409, 'order_not_refundable'), true;   // the captured amount is not known: staff refund it at the bank by hand
     if (!gateway) return fail(res, 503, 'payments_not_open'), true;
     const done = await settler.refundOrder(order, reason, s.user_id);
+    if (done.inProgress) return fail(res, 409, 'refund_in_progress'), true;
     if (done.conflict) return fail(res, 409, 'order_not_refundable'), true;
     if (done.refused) return fail(res, 502, 'gateway_refused'), true;
     return json(res, done.status === 'REFUNDED' ? 200 : 202, {status: done.status}), true;

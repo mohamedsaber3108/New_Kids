@@ -8,6 +8,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {status,
 /** A tiny MPGS: sessions, order lookups, refunds. `pay(orderId)` plays the parent paying on the bank's page. */
 export function mockGateway() {
   const orders = new Map(), calls = [];
+  const usedRefundIds = new Set();   // the gateway keeps every transaction id it has seen, a refused one too
   let n = 0, down = false, wrongAmount = false, refuse = false, failAfterRefund = false;
   const fetchImpl = async (url, opts = {}) => {
     const u = new URL(url), method = opts.method || 'GET';
@@ -30,6 +31,8 @@ export function mockGateway() {
       return json({result: 'SUCCESS', status: 'CAPTURED', id: m[1], amount: wrongAmount ? 1 : Number(o.amount), totalCapturedAmount: wrongAmount ? 1 : Number(o.amount), currency: o.currency, transaction: [{result: 'SUCCESS', transaction: {id: o.txn, type: 'PAYMENT'}}]});
     }
     if (method === 'PUT' && body?.apiOperation === 'REFUND') {
+      if (usedRefundIds.has(m[2])) return json({result: 'ERROR', error: {explanation: 'duplicate transaction id'}}, 400);
+      usedRefundIds.add(m[2]);
       if (refuse) return json({result: 'ERROR', error: {cause: 'INVALID_REQUEST'}}, 400);
       if (o.refunded) return json({result: 'ERROR', error: {explanation: 'duplicate transaction id'}}, 400);   // the real gateway never refunds one order twice with the same id
       o.refunded = body.transaction.targetTransactionId; o.refundAmount = body.transaction.amount;

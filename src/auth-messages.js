@@ -1,6 +1,8 @@
 // Human messages for API error codes on the sign-in and sign-up pages (Arabic and English).
 // A raw code such as invalid_credentials is never shown to a guardian.
 const MESSAGES={
+ plan_child_limit:['باقتك الحالية تشمل عددًا محددًا من الأطفال. افتح صفحة الباقة والمدفوعات واختر باقة العائلة.','Your plan covers a set number of children. Open Plan and payments and choose the Family plan.'],
+ plan_required:['هذه المهمة تفتح مع باقة. اطلب من أحد والديك.','This opens with a plan. Ask a parent.'],
  invalid_credentials:['البريد أو كلمة المرور غير صحيحة. جرّب مرة أخرى.','The email or password is not right. Please try again.'],
  rate_limited:['محاولات كثيرة. انتظر دقيقة ثم جرّب مرة أخرى.','Too many tries. Wait a minute, then try again.'],
  email_exists:['هذا البريد مسجّل بالفعل. سجّل الدخول أو استعد كلمة المرور.','This email already has an account. Sign in or reset the password.'],

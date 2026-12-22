@@ -94,11 +94,12 @@ export function GuardianPayments({tr, lang, nav, path}) {
         {(outcome === 'FAILED' || outcome === 'CANCELED') && <p>{tr('لم يكتمل الدفع، ولم نفتح أي باقة. يمكنك المحاولة مرة أخرى.', 'The payment did not complete and no plan was opened. You can try again.')}</p>}
         {outcome === 'REVIEW' && <p>{tr('استلم البنك مبلغًا يختلف عن سعر الباقة. لم نفتح باقة. سنراجع الأمر معك ونعيد المال إن لزم.', 'The bank took an amount that is not the plan price. No plan was opened. We will check it and return the money if needed.')}</p>}
         {outcome === 'UNSURE' && <p>{tr('لم نستطع التأكد من البنك الآن. إن كنت قد دفعت فلا تدفع مرة ثانية. اضغط «تحقق مرة أخرى» بعد قليل.', 'We could not check with the bank just now. If you paid, please do not pay again. Press “Check again” in a few minutes.')}</p>}
+        {['REFUND_PENDING', 'REFUNDED'].includes(outcome) && <p>{tr('تم استرداد هذا الدفع أو هو قيد الاسترداد.', 'This payment was refunded, or a refund is on its way.')}</p>}
         {outcome === 'NOTFOUND' && <p>{tr('لم نجد هذا الدفع. انظر إلى قائمة المدفوعات أدناه.', 'We could not find this payment. See your payments below.')}</p>}
       </div>
       {(outcome === 'CREATED' || outcome === 'UNSURE') && <button type="button" className="btn outline" onClick={() => setChecking(c => c + 1)}>{tr('تحقق مرة أخرى', 'Check again')}</button>}
     </section>}
-    {error && <p role="alert" className="pay-error">{error}</p>}
+    {error && <p role="alert" className="pay-error" tabIndex={-1} ref={el => el?.focus()}>{error}</p>}
 
     <section className="pay-now" aria-labelledby="pay-plan-h">
       <h2 id="pay-plan-h">{tr('باقتك الآن', 'Your plan now')}</h2>
@@ -110,7 +111,7 @@ export function GuardianPayments({tr, lang, nav, path}) {
         : tr('لن نجدد الاشتراك تلقائيًا. تاريخ النهاية مكتوب هنا، فعد إلى هذه الصفحة قبله.', 'We never renew by ourselves. The end date is written here, so come back to this page before it.')}</p>}
     </section>
 
-    {waiting && <section className="pay-wait" role="status">
+    {waiting && !isReturn && <section className="pay-wait" role="status">
       <p>{tr('لديك دفعة بانتظار تأكيد البنك. إن كنت قد دفعت فلا تدفع مرة ثانية.', 'You have a payment waiting for the bank. If you paid, please do not pay again.')}</p>
       <SpaLink href={'/guardian/payments/return?order=' + waiting.id} nav={nav} className="btn outline">{tr('تحقق مرة أخرى', 'Check again')}</SpaLink>
     </section>}
