@@ -1,6 +1,7 @@
 // VP-1: sign-up that works without a person in the middle (a verified email approves the parent), the consent step when a child is added (flag CHILD_CONSENT_STEP),
 // and a child's own sign-in on the family device (code, lock, no parent area).
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {createApp} from '../server/app.mjs';
 import {migrations, rollbackMigration, runMigrations} from '../server/migrate.mjs';
@@ -221,5 +222,73 @@ test('an expired, used or made-up verification link approves nobody', async () =
     assert.equal((await t.call('/api/auth/verify-email', {method: 'POST', body: {token: fresh}})).status, 200);
     assert.equal((await t.call('/api/auth/verify-email', {method: 'POST', body: {token: fresh}})).status, 400);
     assert.equal((await t.call('/api/auth/me', {cookie})).data.guardianApproved, true);
+  } finally { await t.stop(); }
+});
+
+// ---------------------------------------------------------------- review round 1
+
+test('a burst of parallel wrong codes cannot get past the lock: at most five are judged, the rest are refused', async () => {
+  const t = await start();
+  try {
+    const f = await family(t, 'k@example.test', {code: '4827'});
+    const device = await deviceFor(t, f.cookie);
+    const tries = await Promise.all(Array.from({length: 20}, () => t.call('/api/family/enter', {method: 'POST', cookie: device, body: {learnerId: f.learnerId, code: '1357'}})));
+    const judged = tries.filter(r => r.data.error === 'wrong_code').length;
+    assert.ok(judged <= 5, 'judged wrong: ' + judged);
+    assert.ok(tries.every(r => ['wrong_code', 'code_locked'].includes(r.data.error)), JSON.stringify(tries.map(r => r.data.error)));
+    assert.equal((await t.call('/api/family/enter', {method: 'POST', cookie: device, body: {learnerId: f.learnerId, code: '4827'}})).data.error, 'code_locked', 'the right code waits too');
+  } finally { await t.stop(); }
+});
+
+test('each lock is longer than the one before (15 minutes, 1 hour, 24 hours); a right code or a new code starts again', async () => {
+  const t = await start();
+  try {
+    const f = await family(t, 'l@example.test', {code: '4827'});
+    const device = await deviceFor(t, f.cookie);
+    const enter = code => t.call('/api/family/enter', {method: 'POST', cookie: device, body: {learnerId: f.learnerId, code}});
+    const lockFor = async () => { for (let i = 0; i < 5; i++) await enter('1357'); const row = t.app.db.prepare('SELECT locked_until,lock_level FROM learner_codes').get(); return [Math.round((row.locked_until - Date.now()) / 60000), row.lock_level]; };
+    const free = () => t.app.db.prepare('UPDATE learner_codes SET locked_until=0').run();
+    const [m1] = await lockFor(); free();
+    const [m2] = await lockFor(); free();
+    const [m3, level] = await lockFor(); free();
+    assert.deepEqual([m1, m2, m3, level], [15, 60, 1440, 3]);
+    const [m4] = await lockFor(); free();
+    assert.equal(m4, 1440, 'the longest lock stays at a day');
+    assert.equal((await enter('4827')).status, 200);
+    assert.equal(t.app.db.prepare('SELECT lock_level FROM learner_codes').get().lock_level, 0, 'a right code starts again');
+    await lockFor(); assert.equal(t.app.db.prepare('SELECT lock_level FROM learner_codes').get().lock_level, 1);
+    assert.equal((await t.call('/api/guardians/learners/' + f.learnerId + '/code', {method: 'PUT', cookie: f.cookie, body: {code: '2580', password: PW}})).status, 200);
+    assert.deepEqual({...t.app.db.prepare('SELECT lock_level,locked_until,failed FROM learner_codes').get()}, {lock_level: 0, locked_until: 0, failed: 0}, 'the parent clears a lock by setting the code again');
+  } finally { await t.stop(); }
+});
+
+test('switching the devices off signs the children out; a password reset or change switches the devices off; a child session on a device is short', async () => {
+  const t = await start();
+  try {
+    const f = await family(t, 'm@example.test', {code: '4827'});
+    const device = await deviceFor(t, f.cookie);
+    const entered = await t.call('/api/family/enter', {method: 'POST', cookie: device, body: {learnerId: f.learnerId, code: '4827'}});
+    const row = t.app.db.prepare('SELECT expires_at FROM sessions WHERE learner_id=?').get(f.learnerId);
+    assert.ok(row.expires_at - Date.now() <= 12 * 3600000 + 5000, 'twelve hours at most');
+    assert.equal((await t.call('/api/auth/me', {cookie: entered.cookie})).data.role, 'LEARNER');
+    assert.equal((await t.call('/api/guardians/family-device', {method: 'DELETE', cookie: f.cookie})).status, 200);
+    assert.equal((await t.call('/api/auth/me', {cookie: entered.cookie})).data.authenticated, false, 'the child is signed out with the device');
+    // a reset of the password switches the devices off
+    const device2 = await deviceFor(t, f.cookie);
+    assert.equal((await t.call('/api/family/children', {cookie: device2})).status, 200);
+    t.app.db.prepare('INSERT INTO password_resets VALUES(?,?,?,?)').run(createHash('sha256').update('r'.repeat(43)).digest('hex'), (t.app.db.prepare("SELECT id FROM users WHERE email='m@example.test'").get()).id, Date.now() + 60000, new Date().toISOString());
+    assert.equal((await t.call('/api/auth/reset-password', {method: 'POST', body: {token: 'r'.repeat(43), password: 'A-New-Password-12345'}})).status, 200);
+    assert.equal((await t.call('/api/family/children', {cookie: device2})).status, 401, 'a stolen device does not survive a password reset');
+  } finally { await t.stop(); }
+});
+
+test('a wrong password on the consent step is audited, and the password is not', async () => {
+  const t = await start();
+  try {
+    const f = await family(t, 'n@example.test');
+    t.flag('CHILD_CONSENT_STEP', true);
+    await t.call('/api/guardians/learners', {method: 'POST', cookie: f.cookie, body: {nickname: 'Pear', ageYear: 8, consent: true, password: 'Wrong-Password-123'}});
+    assert.equal(t.app.db.prepare("SELECT count(*) AS n FROM audit WHERE action='CHILD_CONSENT_PASSWORD_FAILED'").get().n, 1);
+    assert.ok(!JSON.stringify(t.app.db.prepare('SELECT * FROM audit').all()).includes('Wrong-Password-123'));
   } finally { await t.stop(); }
 });

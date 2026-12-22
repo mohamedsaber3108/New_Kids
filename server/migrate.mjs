@@ -931,6 +931,7 @@ export const migrations = [
         kind TEXT NOT NULL CHECK(kind IN ('digits','pictures')),
         failed INTEGER NOT NULL DEFAULT 0 CHECK(failed >= 0),
         locked_until INTEGER NOT NULL DEFAULT 0,
+        lock_level INTEGER NOT NULL DEFAULT 0 CHECK(lock_level >= 0),
         set_at TEXT NOT NULL
       );`);
     },

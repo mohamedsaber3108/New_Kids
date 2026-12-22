@@ -53,6 +53,9 @@ try {
   ok('the device is set up', !!app.db.prepare('SELECT 1 FROM family_devices').get());
   await page.locator('.family-device input[type=password]').fill(PW);
   await page.locator('.family-device .who-card').first().click();
+  await page.locator('.family-code select').selectOption('pictures');
+  ok('the parent sees which picture is which digit when choosing pictures', await page.locator('.picture-legend .legend-item').count() === 10);
+  await page.locator('.family-code select').selectOption('digits');
   await page.locator('.family-code input[inputmode=numeric]').fill('4827');
   await page.getByRole('button', {name: 'Save the code'}).click();
   await page.waitForFunction(() => /The code is saved/.test(document.body.innerText), null, {timeout: 10000});
@@ -73,17 +76,20 @@ try {
   await shot(kid, 'who-ar-390');
   await kid.locator('[data-testid=who-child]').click();
   const press = async digits => { for (const d of digits) await kid.locator('.code-key', {hasText: new RegExp('^' + d + '$')}).click(); };
+  ok('ar 390: the pad reads 1 2 3 from left to right, also in Arabic', await kid.evaluate(() => { const x = d => [...document.querySelectorAll('.code-key')].find(b => b.textContent.trim() === d).getBoundingClientRect().x; return x('1') < x('2') && x('2') < x('3'); }));
   ok('ar 390: the code pad has big keys (at least 48 px)', await kid.evaluate(() => [...document.querySelectorAll('.code-key')].every(b => b.getBoundingClientRect().width >= 48 && b.getBoundingClientRect().height >= 48)));
   await press('1357');
   await kid.waitForSelector('[data-testid=who-error]', {timeout: 8000});
   ok('ar 390: a wrong code gives a calm message and clears the dots', (await kid.locator('[data-testid=who-error]').innerText()).includes('الرمز غير صحيح') && await kid.locator('.code-dot.is-full').count() === 0);
+  ok('ar 390: after a wrong code the focus is on a key of the pad, not lost', await kid.evaluate(() => document.activeElement?.classList.contains('code-key')));
+  ok('ar 390: the dots are announced to a screen reader (a status line)', (await kid.locator('.code-pad [role=status]').innerText()).includes('4'));
   ok('ar 390: no horizontal overflow on the code pad', await overflow(kid));
   await shot(kid, 'code-pad-ar-390');
   // keyboard: Tab to a key and press Enter
   await kid.locator('.code-key', {hasText: /^4$/}).focus(); await kid.keyboard.press('Enter');
   ok('ar 390: a key works from the keyboard', await kid.locator('.code-dot.is-full').count() === 1);
   await kid.locator('.code-erase').click();
-  await press('4827');
+  await kid.keyboard.type('4827');   // a real keyboard works without tabbing to the keys
   await kid.waitForURL(/\/app/, {timeout: 15000});
   const me = await kid.evaluate(() => fetch('/api/auth/me').then(r => r.json()));
   ok('ar 390: the right code opens the child\'s own space', me.role === 'LEARNER' && me.authenticated === true, me);

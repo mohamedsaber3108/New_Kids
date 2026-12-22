@@ -10,7 +10,11 @@
 
 const DEVICE_COOKIE = 'kids_family';
 const DEVICE_TTL_MS = 90 * 86400000;
-const MAX_WRONG = 5, LOCK_MS = 15 * 60000;
+const MAX_WRONG = 5;
+// Each lock is longer than the one before (15 minutes, 1 hour, 24 hours); a right code or a new code from the parent starts again. A sibling on the same tablet
+// can lock a child out, but never more than a few tries a day, and the parent can clear it by setting the code again.
+const LOCK_STEPS_MS = [15 * 60000, 3600000, 86400000];
+const FAMILY_SESSION_MS = 12 * 3600000;   // a child's session made on a family device is short; the device asks for the code again
 const CODE_RE = /^\d{4}$/;
 
 /** A code that is too easy to guess is refused: the same digit four times, or a run up or down. */
@@ -55,6 +59,8 @@ export async function handleFamilyRoutes(h) {
     }
     if (method === 'DELETE') {
       db.prepare("UPDATE family_devices SET revoked_at=? WHERE guardian_id=? AND revoked_at IS NULL").run(now(), s.user_id);
+      // children signed in on a device are signed out with it (their sessions are not tied to one device, so all the family's child sessions end)
+      db.prepare('DELETE FROM sessions WHERE user_id=? AND learner_id IS NOT NULL').run(s.user_id);
       res.setHeader('Set-Cookie', deviceCookie('', secureCookies, 0));
       audit(s.user_id, 'FAMILY_DEVICES_REVOKED', 'user', s.user_id);
       return json(res, 200, {ok: true}), true;
@@ -75,7 +81,7 @@ export async function handleFamilyRoutes(h) {
       if (weakCode(b.code)) return fail(res, 400, 'code_too_easy'), true;
       const kind = b.kind === 'pictures' ? 'pictures' : 'digits';
       const hashed = await passwordHashAsync(b.code);
-      db.prepare('INSERT INTO learner_codes(learner_id,code_hash,kind,failed,locked_until,set_at) VALUES(?,?,?,0,0,?) ON CONFLICT(learner_id) DO UPDATE SET code_hash=excluded.code_hash,kind=excluded.kind,failed=0,locked_until=0,set_at=excluded.set_at').run(child.id, hashed, kind, now());
+      db.prepare('INSERT INTO learner_codes(learner_id,code_hash,kind,failed,locked_until,lock_level,set_at) VALUES(?,?,?,0,0,0,?) ON CONFLICT(learner_id) DO UPDATE SET code_hash=excluded.code_hash,kind=excluded.kind,failed=0,locked_until=0,lock_level=0,set_at=excluded.set_at').run(child.id, hashed, kind, now());
       audit(s.user_id, 'CHILD_CODE_SET', 'learner', child.id);
       return json(res, 200, {ok: true, kind}), true;
     }
@@ -102,19 +108,26 @@ export async function handleFamilyRoutes(h) {
     if (typeof b.learnerId !== 'string' || typeof b.code !== 'string' || !CODE_RE.test(b.code)) return fail(res, 400, 'invalid_code'), true;
     const child = db.prepare('SELECT id FROM learners WHERE id=? AND guardian_id=?').get(b.learnerId, d.guardian_id);
     if (!child) return fail(res, 404, 'learner_not_found'), true;
-    const row = db.prepare('SELECT code_hash,failed,locked_until FROM learner_codes WHERE learner_id=?').get(child.id);
-    if (!row) return fail(res, 409, 'code_not_set'), true;
-    if (row.locked_until > Date.now()) return fail(res, 429, 'code_locked'), true;
-    if (!(await passwordMatchesAsync(b.code, row.code_hash))) {
-      const failed = row.failed + 1;
-      if (failed >= MAX_WRONG) { db.prepare('UPDATE learner_codes SET failed=0,locked_until=? WHERE learner_id=?').run(Date.now() + LOCK_MS, child.id); audit(d.guardian_id, 'CHILD_CODE_LOCKED', 'learner', child.id); }
-      else db.prepare('UPDATE learner_codes SET failed=? WHERE learner_id=?').run(failed, child.id);
+    const exists = db.prepare('SELECT locked_until FROM learner_codes WHERE learner_id=?').get(child.id);
+    if (!exists) return fail(res, 409, 'code_not_set'), true;
+    if (exists.locked_until > Date.now()) return fail(res, 429, 'code_locked'), true;
+    // Every try is counted BEFORE the slow comparison, in one statement, so a burst of parallel tries cannot all see "0 wrong so far".
+    const tried = db.prepare('UPDATE learner_codes SET failed=failed+1 WHERE learner_id=? AND locked_until<=? RETURNING code_hash,failed,lock_level').get(child.id, Date.now());
+    if (!tried) return fail(res, 429, 'code_locked'), true;
+    const lockNow = () => {
+      const level = Math.min(tried.lock_level, LOCK_STEPS_MS.length - 1);
+      db.prepare('UPDATE learner_codes SET failed=0,locked_until=?,lock_level=lock_level+1 WHERE learner_id=?').run(Date.now() + LOCK_STEPS_MS[level], child.id);
+      audit(d.guardian_id, 'CHILD_CODE_LOCKED', 'learner', child.id);
+    };
+    if (tried.failed > MAX_WRONG) { lockNow(); return fail(res, 429, 'code_locked'), true; }
+    if (!(await passwordMatchesAsync(b.code, tried.code_hash))) {
+      if (tried.failed >= MAX_WRONG) lockNow();
       return fail(res, 401, 'wrong_code'), true;
     }
-    db.prepare('UPDATE learner_codes SET failed=0,locked_until=0 WHERE learner_id=?').run(child.id);
+    db.prepare('UPDATE learner_codes SET failed=0,locked_until=0,lock_level=0 WHERE learner_id=?').run(child.id);
     const old = parseCookies(req.headers.cookie).kids_session;
     if (old) db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(old));
-    newSession(res, d.guardian_id, child.id);
+    newSession(res, d.guardian_id, child.id, FAMILY_SESSION_MS);
     audit(d.guardian_id, 'CHILD_SIGNED_IN_FAMILY_DEVICE', 'learner', child.id);
     return json(res, 200, {role: 'LEARNER', learnerId: child.id}), true;
   }

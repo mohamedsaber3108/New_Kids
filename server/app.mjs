@@ -398,7 +398,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(!validPassword(b.newPassword)||b.currentPassword===b.newPassword)return fail(res,400,'invalid_new_password');
           const currentToken=hash(parseCookies(req.headers.cookie).kids_session||''),newHash=await passwordHashAsync(b.newPassword);
           db.exec('BEGIN IMMEDIATE');try{
-            db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(newHash,s.user_id);
+            db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(newHash,s.user_id);db.prepare('UPDATE family_devices SET revoked_at=? WHERE guardian_id=? AND revoked_at IS NULL').run(now(),s.user_id);
             db.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>?').run(s.user_id,currentToken);
             audit(s.user_id,'PASSWORD_CHANGED','user',s.user_id);
             db.exec('COMMIT');
@@ -454,7 +454,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(limited('reset:'+clientIp(req),8))return fail(res,429,'rate_limited');const b=await body(req);
           if(typeof b.token!=='string'||b.token.length<32||!validPassword(b.password))return fail(res,400,'invalid_reset');const resetHash=await passwordHashAsync(b.password);
           const row=db.prepare('SELECT user_id FROM password_resets WHERE token_hash=? AND expires_at>?').get(hash(b.token),Date.now());if(!row)return fail(res,400,'invalid_or_expired_token');
-          db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(resetHash,row.user_id);db.prepare('DELETE FROM password_resets WHERE user_id=?').run(row.user_id);db.prepare('DELETE FROM sessions WHERE user_id=?').run(row.user_id);audit(row.user_id,'PASSWORD_RESET','user',row.user_id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}
+          db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(resetHash,row.user_id);db.prepare('UPDATE family_devices SET revoked_at=? WHERE guardian_id=? AND revoked_at IS NULL').run(now(),row.user_id);db.prepare('DELETE FROM password_resets WHERE user_id=?').run(row.user_id);db.prepare('DELETE FROM sessions WHERE user_id=?').run(row.user_id);audit(row.user_id,'PASSWORD_RESET','user',row.user_id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}
           return json(res,200,{reset:true});
         }
         if(method==='POST'&&p==='/api/auth/logout'){if(s&&s.learner_id)return fail(res,403,'parent_gate_required');if(s){const token=parseCookies(req.headers.cookie).kids_session;db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(token));db.prepare('DELETE FROM staff_stepup WHERE session_hash=?').run(hash(token))}res.setHeader('Set-Cookie','kids_session=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0'+(secureCookies?'; Secure':''));return json(res,200,{ok:true})}
@@ -472,7 +472,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           const b=await body(req);
           // VP-1 (flag CHILD_CONSENT_STEP): a tick box and the parent's password again. The proof is an audit line; the password is never stored or logged.
           const consentStep=flagOn('CHILD_CONSENT_STEP');
-          if(consentStep){if(limited('consent:'+s.user_id,8))return fail(res,429,'rate_limited');if(b.consent!==true)return fail(res,400,'consent_required');const owner=db.prepare('SELECT password_hash FROM users WHERE id=?').get(s.user_id);if(typeof b.password!=='string'||!owner||!(await passwordMatchesAsync(b.password,owner.password_hash)))return fail(res,403,'invalid_password')}
+          if(consentStep){if(limited('consent:'+s.user_id,8))return fail(res,429,'rate_limited');if(b.consent!==true)return fail(res,400,'consent_required');const owner=db.prepare('SELECT password_hash FROM users WHERE id=?').get(s.user_id);if(typeof b.password!=='string'||!owner||!(await passwordMatchesAsync(b.password,owner.password_hash))){audit(s.user_id,'CHILD_CONSENT_PASSWORD_FAILED','user',s.user_id);return fail(res,403,'invalid_password')}}
           const ageYear=b.ageYear===undefined?null:b.ageYear,ageBand=ageYear===null?b.ageBand:ageYear<=9?'7-9':ageYear<=12?'10-12':'13-15';if(!validNickname(b.nickname)||!['7-9','10-12','13-15'].includes(ageBand)||ageYear!==null&&(!Number.isInteger(ageYear)||ageYear<7||ageYear>15||b.ageBand!==undefined&&b.ageBand!==ageBand))return fail(res,400,'invalid_learner');
           const grade=b.grade===undefined?null:b.grade;if(grade!==null&&!(Number.isInteger(grade)&&grade>=1&&grade<=10))return fail(res,400,'invalid_learner');const learnerId=id();db.prepare('INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,grade,created_at) VALUES(?,?,?,?,?,?,?)').run(learnerId,s.user_id,b.nickname.trim(),ageBand,ageYear,grade,now());syncBand(db,learnerId);audit(s.user_id,'LEARNER_CREATED','learner',learnerId);if(consentStep)audit(s.user_id,'CHILD_CONSENT_GIVEN','learner',learnerId);return json(res,201,{id:learnerId,nickname:b.nickname.trim(),ageBand,ageYear,grade});
         }
