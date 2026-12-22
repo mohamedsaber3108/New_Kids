@@ -64,7 +64,7 @@ import {learningSignals,gamificationSummary,dailyGoalProgress} from '../src/plat
 
 const root=resolve(fileURLToPath(new URL('../',import.meta.url)));
 const dist=join(root,'dist');
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2','.webmanifest':'application/manifest+json'};
 const id=()=>randomUUID(),now=()=>new Date().toISOString();
 const hash=t=>createHash('sha256').update(t).digest('hex');
 function passwordHash(p){const salt=randomBytes(16).toString('hex');return salt+':'+scryptSync(p,salt,64).toString('hex')}

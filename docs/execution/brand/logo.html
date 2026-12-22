@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USAM Kids: the one logo</title>
+<link rel="icon" href="../../../public/favicon.svg" type="image/svg+xml">
+<style>
+  :root{--green:#105e43;--ink:#183327;--muted:#5b6b61;--cream:#f7f6ef;--spark:#f6c453;--orange:#b0662b}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 'Tajawal','DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);padding:32px 16px 64px}
+  main{max-width:1000px;margin:0 auto;display:grid;gap:32px}
+  h1,h2{font-family:'Baloo Bhaijaan 2','Tajawal',system-ui,sans-serif;margin:0}
+  p{margin:0;color:var(--muted);max-width:62ch}
+  section{background:#fff;border:1px solid #dde5de;border-radius:20px;padding:24px;display:grid;gap:16px}
+  .row{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+  .dark{background:#14231b;border-color:#14231b}.dark p,.dark h2{color:#e8f3ec}
+  .mark{display:inline-flex;align-items:center;gap:10px}
+  .word{font-family:'Baloo Bhaijaan 2','Tajawal',system-ui,sans-serif;font-weight:700;font-size:28px;line-height:1;display:inline-flex;gap:8px;align-items:baseline}
+  .word i{font-style:normal;color:var(--orange)}
+  .dark .word{color:#fff}.dark .word i{color:#f1b36b}
+  .sizes{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .sizes figure{margin:0;text-align:center;font-size:12px;color:var(--muted)}
+  .tab{display:inline-flex;align-items:center;gap:8px;background:#e9efe9;border-radius:10px 10px 0 0;padding:8px 14px;font-size:13px}
+  .phone{width:220px;border-radius:32px;background:linear-gradient(160deg,#2d6a8f,#7fb3a1);padding:28px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;color:#fff;font-size:11px;text-align:center}
+  .phone span{display:grid;gap:6px;justify-items:center}
+  .phone .ph{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.35)}
+  .code{font:13px/1.5 ui-monospace,monospace;background:#eef3ee;border-radius:10px;padding:12px;overflow:auto;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>USAM Kids: the one logo</h1>
+    <p>One symbol and one wordmark. The symbol is a green tile with a "U" that is also a smile, and a small spark: curiosity lighting up. The wordmark is live text in Baloo Bhaijaan 2 (rounded, Arabic and Latin, OFL). The official USAM PNG logo is not changed: it stays in the footer as the parent brand.</p>
+  </header>
+
+  <section>
+    <h2>Wordmark, Arabic and Latin, on light</h2>
+    <div class="row">
+      <span class="mark"><img src="../../../public/brand/usam-kids-symbol.svg" width="56" height="56" alt=""><span class="word" lang="en"><b>USAM</b> <i>Kids</i></span></span>
+      <span class="mark" dir="rtl"><img src="../../../public/brand/usam-kids-symbol.svg" width="56" height="56" alt=""><span class="word" lang="ar"><b>يوسام</b> <i>كيدز</i></span></span>
+    </div>
+  </section>
+
+  <section class="dark">
+    <h2>On dark</h2>
+    <div class="row">
+      <span class="mark"><img src="../../../public/brand/usam-kids-symbol.svg" width="56" height="56" alt=""><span class="word" lang="en"><b>USAM</b> <i>Kids</i></span></span>
+      <span class="mark" dir="rtl"><img src="../../../public/brand/usam-kids-symbol.svg" width="56" height="56" alt=""><span class="word" lang="ar"><b>يوسام</b> <i>كيدز</i></span></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>The symbol from 16 px to 128 px</h2>
+    <div class="sizes">
+      <figure><img src="../../../public/favicon.svg" width="16" height="16" alt=""><br>16</figure>
+      <figure><img src="../../../public/favicon.svg" width="24" height="24" alt=""><br>24</figure>
+      <figure><img src="../../../public/favicon.svg" width="32" height="32" alt=""><br>32</figure>
+      <figure><img src="../../../public/favicon.svg" width="48" height="48" alt=""><br>48</figure>
+      <figure><img src="../../../public/favicon.svg" width="64" height="64" alt=""><br>64</figure>
+      <figure><img src="../../../public/favicon.svg" width="128" height="128" alt=""><br>128</figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>In the browser tab and on a phone home screen</h2>
+    <div class="row">
+      <div><span class="tab"><img src="../../../public/favicon.svg" width="16" height="16" alt=""> USAM Kids | عالم يتعلم معك</span></div>
+      <div class="phone" aria-label="A phone home screen with the USAM Kids icon">
+        <span><img src="../../../public/apple-touch-icon.png" width="48" height="48" alt="" style="border-radius:12px">USAM Kids</span>
+        <span><i class="ph"></i>Photos</span><span><i class="ph"></i>Maps</span>
+        <span><i class="ph"></i>Music</span><span><i class="ph"></i>Notes</span><span><i class="ph"></i>Clock</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Files</h2>
+    <p>All in <code>public/</code>. The PNG icons are made from the symbol by <code>node scripts/brand/make-icons.mjs</code>.</p>
+    <div class="code">favicon.svg (browser tab) · brand/usam-kids-symbol.svg (the same drawing, with a title) · apple-touch-icon.png (180) · brand/icon-192.png · brand/icon-512.png · brand/icon-maskable-512.png (smaller symbol, full green, for Android masks) · site.webmanifest</div>
+  </section>
+</main>
+</body>
+</html>

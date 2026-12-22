@@ -24,5 +24,6 @@ Dev-only. None of this ships in the browser bundle or the API image.
 | fraction.js | 5.3.4 | MIT | Exact fraction arithmetic in the fraction generators and their solvers (T019, server only) |
 | seedrandom | 3.0.5 | MIT | Seeded random numbers: one seed, one item (T019, server only) |
 | fast-check | 4.11.0 | MIT | Property tests of the generators (dev only; 4.11.0, not 5.0.1, because of the 7-day rule) (T019) |
+| @fontsource/baloo-bhaijaan-2 | 5.3.1 | OFL-1.1 | Heading face, Arabic and Latin, weight 700, self-hosted (VP-4); published 2026-12-06, older than 7 days |
 
 Agent skills copied into `.kiro/skills/` are listed with their commit and licence in `.kiro/skills/THIRD_PARTY.md`.
