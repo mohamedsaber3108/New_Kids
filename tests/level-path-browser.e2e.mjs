@@ -52,6 +52,11 @@ try {
   ok('three skills show their state', await page.locator('[data-testid="level-content"] [data-skill]').count() === 3);
   ok('skill names are shown, not raw ids', !panel.includes('math.L09.s1') && panel.includes('Not started'), panel);
   ok('no horizontal overflow', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
+  // VP-10: the same panel lists all 16 missions of the level, each with a status; none is an empty level
+  await page.waitForSelector('[data-testid="catalog-card"]', {timeout: 15000});
+  ok('the level panel lists the 16 missions of the level (VP-10)', await page.locator('[data-testid="level-content"] [data-testid="catalog-card"]').count() === 16);
+  ok('every mission without a build shows "Coming soon"', (await page.locator('[data-testid="level-content"] .catalog-status.is-soon').count()) === 16 && (await page.locator('[data-testid="catalog-level-count"]').innerText()).includes('0 of 16'));
+  ok('no horizontal overflow with the missions listed', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
 
   // Guardian dashboard: the same positions are visible read-only.
   g = (await call('/api/auth/login', {method: 'POST', body: {email: 'levelpath@example.test', password: 'Guardian-Password-123'}})).cookie;

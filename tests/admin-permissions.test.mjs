@@ -46,6 +46,7 @@ const MATRIX = [
   ['GET', '/api/admin/catalog', ['OWNER', 'SUPER_ADMIN', 'ADMIN', 'CONTENT_LEAD', 'CONTENT_EDITOR']],
   ['POST', '/api/admin/curriculum/drafts', ['OWNER', 'SUPER_ADMIN', 'ADMIN', 'CONTENT_LEAD', 'CONTENT_EDITOR']],
   ['GET', '/api/admin/curriculum/coverage', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
+  ['GET', '/api/admin/curriculum/catalog', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
   ['PATCH', '/api/admin/curriculum/drafts/d1', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
   ['GET', '/api/admin/audit', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
   ['GET', '/api/admin/insights', ['OWNER', 'SUPER_ADMIN', 'ADMIN']],
@@ -126,7 +127,7 @@ test('every admin and moderation path written in server/ has a row, or is knowin
   // These are under admin.all on purpose (ADMIN and the top roles only). A new path must be added here or get its own row.
   const ADMIN_ALL = new Set(['/api/admin/audit/export']);
   const open = [...found].filter(path => permissionFor('GET', path) === 'admin.all' && !ADMIN_ALL.has(path));
-  const known = ['/api/admin/curriculum/coverage', '/api/admin/insights', '/api/admin/operations', '/api/admin/integrations', '/api/admin/agents', '/api/admin/experiments', '/api/admin/feature-flags', '/api/admin/analytics', '/api/admin/curriculum/drafts'];
+  const known = ['/api/admin/curriculum/coverage', '/api/admin/curriculum/catalog', '/api/admin/insights', '/api/admin/operations', '/api/admin/integrations', '/api/admin/agents', '/api/admin/experiments', '/api/admin/feature-flags', '/api/admin/analytics', '/api/admin/curriculum/drafts'];
   for (const path of open) assert.ok(known.some(k => path === k || path.startsWith(k)), 'no permission row and not on the admin.all list: ' + path);
   const permissions = new Set([...ROUTES.map(r => r[2]), 'admin.all', 'moderation.work']);
   for (const path of found) assert.ok(permissions.has(permissionFor('GET', path)), 'unknown permission for ' + path);

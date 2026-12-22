@@ -4,6 +4,7 @@ import React, {useEffect, useState} from 'react';
 import {api} from './api.js';
 import {questionsForDomain} from './placement.js';
 import {Check, LockKeyhole} from 'lucide-react';
+import {CatalogLevelList} from './catalog.jsx';
 
 const STATE_COPY = {
   locked: ['مغلق', 'Locked'],
@@ -109,6 +110,7 @@ export function LevelPath({tr, lang, worldId, enabled}) {
             <h3>{lang === 'ar' ? l.titleAr : l.titleEn}</h3>
             <p>{tr('المستوى', 'Level')} {l.level}</p>
             <ul>{(l.skills || []).map(s => <li key={s.id} data-skill={s.id}>{(lang === 'ar' ? s.nameAr : s.nameEn) || s.id}: {word(SKILL_COPY, s.state, tr)}</li>)}</ul>
+            <CatalogLevelList domain={l.domain} level={l.level} tr={tr} lang={lang}/>
           </div>}
         </li>;
       })}

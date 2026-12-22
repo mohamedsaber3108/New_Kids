@@ -3,7 +3,7 @@
 const EXACT = new Set([
   '/', '/how-it-works', '/learn', '/worlds', '/characters', '/english', '/coding', '/ai-literacy', '/creativity', '/projects', '/voice', '/parents', '/safety',
   '/pricing', '/privacy', '/terms', '/cookies', '/help', '/faq', '/session-expired', '/unauthorized', '/application',
-  '/login', '/signup', '/forgot-password', '/reset-password', '/forgot', '/recover', '/verify', '/who',
+  '/login', '/signup', '/forgot-password', '/reset-password', '/forgot', '/recover', '/verify', '/who', '/curriculum',
 ]);
 const PREFIXES = ['/app', '/guardian', '/admin', '/moderator'];
 
