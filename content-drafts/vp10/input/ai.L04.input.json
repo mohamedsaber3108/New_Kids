@@ -1,0 +1,752 @@
+{
+ "domain": "ai",
+ "level": 4,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L04.s1",
+   "name": {
+    "ar": "يعرف أن الأمثلة تعلّم الأنماط",
+    "en": "Know that examples teach patterns"
+   },
+   "card": {
+    "skill_id": "ai.L04.s1",
+    "key_idea_en": "A machine learns a pattern by looking at many labelled examples, not by being told the answer one time.",
+    "key_idea_ar": "الآلة بتتعلم النمط لما تشوف أمثلة كتير عليها اسمها، مش لما حد يقولها الإجابة مرة واحدة.",
+    "why_it_matters_en": "The examples you give a machine decide what it learns, so good examples make a better helper.",
+    "why_it_matters_ar": "الأمثلة اللي بتديها للآلة هي اللي بتحدد هتتعلم إيه، فالأمثلة الكويسة بتعمل مساعد أحسن.",
+    "vocabulary": [
+     {
+      "en": "example",
+      "ar": "مثال"
+     },
+     {
+      "en": "pattern",
+      "ar": "نمط"
+     },
+     {
+      "en": "label",
+      "ar": "تصنيف"
+     },
+     {
+      "en": "learn",
+      "ar": "يتعلم"
+     },
+     {
+      "en": "training",
+      "ar": "تدريب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is next: red, blue, red, blue, ...?",
+     "question_ar": "إيه اللي بعده: أحمر، أزرق، أحمر، أزرق، ...؟",
+     "expected": "Red."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L04.s1.1",
+      "belief_en": "One example is enough for a machine to learn.",
+      "belief_ar": "مثال واحد كفاية الآلة تتعلم.",
+      "fix_en": "Train a pretend sorter with one cat photo; it then calls a dog a cat. Add more cat and dog examples and test again."
+     },
+     {
+      "id": "mc.ai.L04.s1.2",
+      "belief_en": "The machine learns the meaning of the word, like a person.",
+      "belief_ar": "الآلة بتفهم معنى الكلمة زي البني آدم.",
+      "fix_en": "Show it learns only what is common in the examples (shape, colour); if all cat pictures are on grass, it may link grass with 'cat'."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Youssef wants a game to tell apples from oranges. He shows it 10 pictures of apples labelled 'apple' and 10 of oranges labelled 'orange'.",
+     "steps_en": [
+      "Each picture has a label: the right name.",
+      "The game finds what is common: apples are often red or green and round with a stem; oranges are orange with bumpy skin.",
+      "Youssef shows a new orange picture without a label.",
+      "The game says 'orange' because it matches the pattern from the examples."
+     ],
+     "answer_en": "The game learned a pattern from 20 labelled examples and used it on a new picture.",
+     "summary_ar": "يوسف ورى اللعبة 20 صورة عليها أسماء، فاتعلمت النمط وعرفت صورة البرتقانة الجديدة."
+    },
+    "concrete_representation": "A 'teach the robot' screen: the child drops labelled picture cards into two training bins, then hits 'test' and the robot guesses a new card.",
+    "transfer_contexts": [
+     "Learning to tell a Zamalek shirt from an Ahly shirt by seeing many fans.",
+     "A younger sibling learning what a 'bird' is from many birds in a picture book."
+    ],
+    "mastery_evidence": [
+     "Says a machine learns from many examples with labels.",
+     "Chooses more examples when a test fails.",
+     "Explains a guess using the pattern ('it is orange and bumpy')."
+    ],
+    "accuracy_notes": [
+     "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+     "Use 'label' (تصنيف) for the correct name attached to each example."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L04.s2",
+   "name": {
+    "ar": "يختار أمثلة متنوعة",
+    "en": "Choose varied examples"
+   },
+   "card": {
+    "skill_id": "ai.L04.s2",
+    "key_idea_en": "Good training examples are varied: different colours, sizes, angles and places, so the machine learns what really matters.",
+    "key_idea_ar": "الأمثلة الكويسة للتدريب بتبقى متنوعة: ألوان وأحجام وزوايا وأماكن مختلفة، عشان الآلة تتعلم المهم بجد.",
+    "why_it_matters_en": "If all examples look the same, the machine fails on anything a little different.",
+    "why_it_matters_ar": "لو كل الأمثلة شبه بعض، الآلة هتغلط في أي حاجة مختلفة شوية.",
+    "vocabulary": [
+     {
+      "en": "varied",
+      "ar": "متنوع"
+     },
+     {
+      "en": "different",
+      "ar": "مختلف"
+     },
+     {
+      "en": "angle",
+      "ar": "زاوية"
+     },
+     {
+      "en": "background",
+      "ar": "خلفية"
+     },
+     {
+      "en": "example",
+      "ar": "مثال"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Do all cats have the same colour?",
+     "question_ar": "هي كل القطط لونها واحد؟",
+     "expected": "No; cats come in many colours."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L04.s2.1",
+      "belief_en": "More copies of the same picture make the machine smarter.",
+      "belief_ar": "نسخ كتير من نفس الصورة تخلي الآلة أشطر.",
+      "fix_en": "Train with 10 copies of one red apple, then test with a green apple; it fails. Swap copies for 10 different apples."
+     },
+     {
+      "id": "mc.ai.L04.s2.2",
+      "belief_en": "Only the object matters, not the background.",
+      "belief_ar": "الحاجة نفسها هي المهمة بس، مش الخلفية.",
+      "fix_en": "Show a sorter that learned 'bird' only from sky backgrounds and calls a plane a bird; vary the backgrounds."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Nour is choosing 4 pictures to teach a machine 'cat'. Her options: A) 3 copies of the same white cat on a sofa, B) a white cat, a black cat, an orange cat on a street, a small grey kitten in a box.",
+     "steps_en": [
+      "Look at set A: same cat, same place, same colour.",
+      "Look at set B: different colours, sizes and places.",
+      "Ask: which set shows more ways a cat can look?",
+      "Set B, so the machine is less likely to learn only 'white thing on a sofa'."
+     ],
+     "answer_en": "Choose set B, the varied pictures.",
+     "summary_ar": "نور اختارت الصور المتنوعة: قطط بألوان وأماكن مختلفة، عشان الآلة متتعلمش إن القطة يعني حاجة بيضا على كنبة."
+    },
+    "concrete_representation": "A picture-picker: the child chooses 4 of 8 cards to train a sorter and sees a 'variety meter' (colour, size, place) fill up, then tests on surprise pictures.",
+    "transfer_contexts": [
+     "Choosing photos of many kinds of koshary plates to teach a food app.",
+     "Picking football players of different teams to teach a 'player or referee' game."
+    ],
+    "mastery_evidence": [
+     "Picks a varied training set over a repeated one and says why.",
+     "Names two ways examples can vary (colour, place, angle, size).",
+     "Predicts which new picture a narrow training set will get wrong."
+    ],
+    "accuracy_notes": [
+     "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L04.s3",
+   "name": {
+    "ar": "يكتشف المثال الخاطئ",
+    "en": "Spot a wrong example that confuses"
+   },
+   "card": {
+    "skill_id": "ai.L04.s3",
+    "key_idea_en": "One example with the wrong label can confuse a machine, so we check labels before training.",
+    "key_idea_ar": "مثال واحد عليه اسم غلط ممكن يلخبط الآلة، فلازم نراجع الأسامي قبل التدريب.",
+    "why_it_matters_en": "Machines cannot tell a wrong label is a mistake; they learn it as if it were true.",
+    "why_it_matters_ar": "الآلة مش بتعرف إن الاسم غلط، بتتعلمه كأنه صح.",
+    "vocabulary": [
+     {
+      "en": "mistake",
+      "ar": "غلطة"
+     },
+     {
+      "en": "label",
+      "ar": "تصنيف"
+     },
+     {
+      "en": "check",
+      "ar": "يراجع"
+     },
+     {
+      "en": "confuse",
+      "ar": "يلخبط"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is a banana a fruit or a vegetable?",
+     "question_ar": "الموزة فاكهة ولا خضار؟",
+     "expected": "A fruit."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L04.s3.1",
+      "belief_en": "A machine will notice a wrong label and ignore it.",
+      "belief_ar": "الآلة هتاخد بالها من الاسم الغلط وتتجاهله.",
+      "fix_en": "Train with a cat picture labelled 'dog' and show the sorter starting to call similar cats 'dog'; then fix the label and retrain."
+     },
+     {
+      "id": "mc.ai.L04.s3.2",
+      "belief_en": "Only a picture of something very strange can be a bad example.",
+      "belief_ar": "المثال الوحش لازم يكون صورة غريبة.",
+      "fix_en": "Show that a normal, clear picture with the wrong label is the most common bad example; check the label, not just the picture."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Amr's training set for 'ball' and 'not ball' has 6 pictures: football (ball), tennis ball (ball), orange fruit (ball), shoe (not ball), basketball (ball), book (not ball).",
+     "steps_en": [
+      "Check each picture against its label.",
+      "Football, tennis ball, basketball: labelled ball, correct.",
+      "Shoe and book: labelled not ball, correct.",
+      "Orange fruit labelled ball: wrong; it is round but it is not a ball."
+     ],
+     "answer_en": "The orange labelled 'ball' is the confusing example; relabel it 'not ball'.",
+     "summary_ar": "عمرو لقى البرتقانة مكتوب عليها كورة. ده المثال اللي هيلخبط الآلة، فصلح اسمها."
+    },
+    "concrete_representation": "A 'label inspector' tray: training cards with name tags; the child flips any tag that is wrong and sees the robot's test score go up.",
+    "transfer_contexts": [
+     "Finding a wrongly placed book on the class library shelf.",
+     "Spotting a wrong name on a family WhatsApp group photo caption."
+    ],
+    "mastery_evidence": [
+     "Finds the wrongly labelled example in a set of 6 to 8.",
+     "Explains how a wrong label could change the machine's guesses.",
+     "Fixes the label before pressing 'train'."
+    ],
+    "accuracy_notes": [
+     "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L04.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L04.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L04.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L04.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L04.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L04.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L04.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L04.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L04.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L04.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L04.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L04.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L04.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L04.s1",
+    "ai.L04.s2",
+    "ai.L04.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example.",
+    "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers.",
+    "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L04.s1",
+    "ai.L04.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example.",
+    "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L04.s3",
+    "ai.L04.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own.",
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L04.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L04.s1",
+    "ai.L04.s2",
+    "ai.L04.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Machine learning finds statistical patterns in examples; it does not understand meaning.",
+    "Use 'label' (تصنيف) for the correct name attached to each example.",
+    "Variety in training data usually helps a model work on new cases; it does not guarantee correct answers.",
+    "Wrong labels (label noise) lower model quality; a model has no way to know a label is wrong on its own."
+   ]
+  }
+ ]
+}

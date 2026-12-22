@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 4,
+ "skills": {
+  "ct.L04.s1": {
+   "intro": {"ar": "يلا نلاقي القاعدة ونكمل النمط.", "en": "Let's find the rule and continue the pattern."},
+   "worked": {"ar": "الفوانيس: أحمر، أصفر، أصفر، وبعدين بتتكرر. بعد الأحمر أصفر.", "en": "Lanterns: red, yellow, yellow, again. After red comes yellow."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "النمط بيتكرر بقاعدة.", "en": "A pattern repeats by a rule."}, "why": {"ar": "القاعدة بتقول اللي جاي.", "en": "The rule tells us what comes next."}, "wrong_why": {"ar": "لأن النمط يتغير في كل مرة.", "en": "Because a pattern changes every time."}},
+    {"id": "t2", "text": {"ar": "الأول ندور على الجزء اللي بيتكرر.", "en": "Find the repeating part first."}, "why": {"ar": "كده نعرف اللي جاي.", "en": "Then we know what is next."}, "wrong_why": {"ar": "لأن آخر عنصر يكفي دائما.", "en": "Because the last item is always enough."}},
+    {"id": "t3", "text": {"ar": "في الفوانيس، أحمر، أصفر، أصفر جزء يتكرر.", "en": "In the lantern string, red, yellow, yellow repeats."}, "why": {"ar": "بيرجع تاني بنفس الترتيب.", "en": "It comes again in the same order."}, "wrong_why": {"ar": "لأن الأصفر هو اللون الأكثر.", "en": "Because yellow is the most common colour."}},
+    {"id": "t4", "text": {"ar": "الأرقام كمان ممكن تعمل نمط.", "en": "Numbers can make a pattern too."}, "why": {"ar": "1، 2، 3 بتزيد 1 كل مرة.", "en": "1, 2, 3 adds 1 each time."}, "wrong_why": {"ar": "لأن الأنماط للألوان فقط.", "en": "Because patterns are only for colours."}},
+    {"id": "t5", "text": {"ar": "بعد 1، 3، 5 بييجي 7.", "en": "After 1, 3, 5 comes 7."}, "why": {"ar": "القاعدة نزود 2.", "en": "The rule is add 2."}, "wrong_why": {"ar": "لأن الرقم الأخير يتكرر.", "en": "Because the last number repeats."}},
+    {"id": "t6", "text": {"ar": "إيقاع التصفيق ممكن يتكرر كمان.", "en": "A clap rhythm can repeat too."}, "why": {"ar": "الأصوات ممكن يبقى ليها قاعدة.", "en": "Sounds can follow a rule."}, "wrong_why": {"ar": "لأن الأنماط لا تسمع.", "en": "Because patterns cannot be heard."}},
+    {"id": "f1", "text": {"ar": "النمط بيكرر ألوان بس.", "en": "A pattern only repeats colours."}, "why": {"ar": "ممكن يكرر أرقام وأصوات.", "en": "It can repeat numbers and sounds."}, "wrong_why": {"ar": "لأن الأشكال والأرقام لا تتكرر.", "en": "Because shapes and numbers never come back."}},
+    {"id": "f2", "text": {"ar": "آخر حاجة لوحدها بتقول القاعدة.", "en": "The last item alone gives the rule."}, "why": {"ar": "محتاجين الجزء المتكرر كله.", "en": "We need the whole repeating part."}, "wrong_why": {"ar": "لأن آخر شيء هو الأهم.", "en": "Because the last thing matters most."}},
+    {"id": "f3", "text": {"ar": "بعد أحمر، أحمر، أزرق، أحمر، أحمر بييجي أحمر.", "en": "After red, red, blue, red, red comes red."}, "why": {"ar": "الجزء أحمر، أحمر، أزرق؛ فالأزرق هو اللي جاي.", "en": "The part is red, red, blue. Blue is next."}, "wrong_why": {"ar": "لأن آخر لون كان أحمر.", "en": "Because the last colour was red."}},
+    {"id": "f4", "text": {"ar": "بعد 2، 4، 6 بييجي 7.", "en": "After 2, 4, 6 comes 7."}, "why": {"ar": "القاعدة نزود 2، فبييجي 8.", "en": "The rule is add 2, so 8 comes."}, "wrong_why": {"ar": "لأن 7 يأتي بعد 6 دائما.", "en": "Because 7 always follows 6."}},
+    {"id": "f5", "text": {"ar": "النمط لازم يكون فيه حاجتين بس.", "en": "A pattern must have only two things."}, "why": {"ar": "النمط ممكن يكون فيه أجزاء كتير.", "en": "A pattern can have many parts."}, "wrong_why": {"ar": "لأن الأنماط قصيرة دائما.", "en": "Because patterns are always short."}},
+    {"id": "f6", "text": {"ar": "كفاية نبص على أول عنصرين عشان نعرف القاعدة.", "en": "The first two items give the rule."}, "why": {"ar": "لازم نبص على النمط كله.", "en": "We must look at the whole pattern."}, "wrong_why": {"ar": "لأن القاعدة واضحة دائما.", "en": "Because the rule is always obvious."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أضواء المحطة: أخضر، أزرق، أزرق، أخضر، أزرق، ... اللي بعده؟", "en": "Station lights: green, blue, blue, green, blue, ... Next?"}, "options": [{"id": "a", "text": {"ar": "أخضر", "en": "Green"}}, {"id": "b", "text": {"ar": "أزرق", "en": "Blue"}}, {"id": "c", "text": {"ar": "أحمر", "en": "Red"}}], "answer": "b", "explain": {"ar": "الجزء: أخضر، أزرق، أزرق. بعد الأخضر أزرق.", "en": "The part is green, blue, blue. Blue follows green."}},
+    {"id": "c2", "stem": {"ar": "العدائين لابسين أرقام: 2، 4، 6، 8، ... إيه اللي بعده؟", "en": "Runners wear numbers: 2, 4, 6, 8, ... What is next?"}, "options": [{"id": "a", "text": {"ar": "10", "en": "10"}}, {"id": "b", "text": {"ar": "9", "en": "9"}}, {"id": "c", "text": {"ar": "12", "en": "12"}}], "answer": "a", "explain": {"ar": "بنزود 2 كل مرة: 8 و2 يبقوا 10.", "en": "Add 2 each time. 8 and 2 make 10."}},
+    {"id": "c3", "stem": {"ar": "الراديو: تصفيق، تصفيق، دق بالقدم، تصفيق، تصفيق، ... اللي بعده؟", "en": "The radio: clap, clap, stomp, clap, clap, ... Next?"}, "options": [{"id": "a", "text": {"ar": "تصفيق", "en": "Clap"}}, {"id": "b", "text": {"ar": "توقف", "en": "Pause"}}, {"id": "c", "text": {"ar": "دق بالقدم", "en": "Stomp"}}], "answer": "c", "explain": {"ar": "الجزء: تصفيق، تصفيق، دق بالقدم. فبييجي الدق.", "en": "The part is clap, clap, stomp. So stomp is next."}},
+    {"id": "c4", "stem": {"ar": "صناديق البرتقال: 5، 7، 9، 11، ... اللي بعده؟", "en": "Orange crates: 5, 7, 9, 11, ... What is next?"}, "options": [{"id": "a", "text": {"ar": "12", "en": "12"}}, {"id": "b", "text": {"ar": "13", "en": "13"}}, {"id": "c", "text": {"ar": "15", "en": "15"}}], "answer": "b", "explain": {"ar": "بنزود 2: 11 و2 يبقوا 13.", "en": "Add 2: 11 and 2 make 13."}},
+    {"id": "c5", "stem": {"ar": "النمط: أحمر، أزرق، أحمر، أزرق. إيه القاعدة؟", "en": "Pattern: red, blue, red, blue. What is the rule?"}, "options": [{"id": "a", "text": {"ar": "الأزرق يتكرر وحده.", "en": "Blue repeats alone."}}, {"id": "b", "text": {"ar": "الأحمر والأزرق يتناوبان.", "en": "Red and blue take turns."}}, {"id": "c", "text": {"ar": "الأحمر آخر لون دائما.", "en": "Red is always last."}}], "answer": "b", "explain": {"ar": "الأحمر والأزرق بيرجعوا واحد ورا التاني.", "en": "Red and blue come back in turn."}},
+    {"id": "c6", "stem": {"ar": "بنصفق: 1، 2، 1، 2، 1، ... كام تصفيقة بعد كده؟", "en": "We clap: 1, 2, 1, 2, 1, ... How many claps next?"}, "options": [{"id": "a", "text": {"ar": "2", "en": "2"}}, {"id": "b", "text": {"ar": "1", "en": "1"}}, {"id": "c", "text": {"ar": "3", "en": "3"}}], "answer": "a", "explain": {"ar": "الجزء 1 ثم 2 بيتكرر. فبعد 1 بييجي 2.", "en": "The part 1, 2 repeats. After 1 comes 2."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات إكمال نمط.", "en": "Order the steps to continue a pattern."}, "items": [{"id": "i1", "text": {"ar": "ننظر إلى النمط كله.", "en": "Look at the whole pattern."}}, {"id": "i2", "text": {"ar": "نجد الجزء الذي يتكرر.", "en": "Find the part that repeats."}}, {"id": "i3", "text": {"ar": "نقول القاعدة.", "en": "Say the rule."}}, {"id": "i4", "text": {"ar": "نستخدم القاعدة لنسمي التالي.", "en": "Use the rule to name the next one."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في الفوانيس.", "en": "Order the thinking about the lanterns."}, "items": [{"id": "i1", "text": {"ar": "نرى أحمر، أصفر، أصفر، أحمر، أصفر، أصفر.", "en": "We see red, yellow, yellow, red, yellow, yellow."}}, {"id": "i2", "text": {"ar": "الجزء أحمر، أصفر، أصفر يتكرر.", "en": "The part red, yellow, yellow repeats."}}, {"id": "i3", "text": {"ar": "هذا الجزء انتهى، فنبدأ من جديد.", "en": "That part is done, so we start again."}}, {"id": "i4", "text": {"ar": "إذن التالي هو الأحمر.", "en": "So red comes next."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى النمط كله لا إلى عنصر واحد.", "en": "Look at the whole pattern, not one item."},
+    {"ar": "ابحث عن الجزء الصغير الذي يعود.", "en": "Find the small part that comes again."},
+    {"ar": "تأكد أن الجزء يتكرر قبل أن تختار.", "en": "Check the part repeats before you choose."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الأنماط؟", "en": "What did you learn about patterns?"},
+    {"ar": "هتدور على أنهي نمط النهارده؟", "en": "Which pattern will you look for today?"}
+   ]
+  },
+  "ct.L04.s2": {
+   "intro": {"ar": "يلا نتوقع اللي هيحصل بدليل.", "en": "Let's predict what will happen, with a clue."},
+   "worked": {"ar": "الجبنة خلصت بدري كل يوم. غالبا هتخلص بكرة كمان.", "en": "Cheese ran out early every day. Probably tomorrow too."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "التوقع تخمين ذكي.", "en": "A prediction is a smart guess."}, "why": {"ar": "بيستخدم دليل.", "en": "It uses a clue."}, "wrong_why": {"ar": "لأن التخمين العشوائي هو نفسه.", "en": "Because a random guess is the same."}},
+    {"id": "t2", "text": {"ar": "التوقع الكويس بيستخدم دليل.", "en": "A good prediction uses a clue."}, "why": {"ar": "الدليل بيقول ليه بنفكر كده.", "en": "The clue shows why we think so."}, "wrong_why": {"ar": "لأن الدليل يغير ما يحدث.", "en": "Because a clue changes what happens."}},
+    {"id": "t3", "text": {"ar": "السحب الغامقة دليل على المطر.", "en": "Dark clouds are a clue for rain."}, "why": {"ar": "المطر غالبا بييجي بعد السحب الغامقة.", "en": "Rain often comes after dark clouds."}, "wrong_why": {"ar": "لأن السحب الغامقة تعني المطر دائما.", "en": "Because dark clouds always mean rain."}},
+    {"id": "t4", "text": {"ar": "بنقول غالبا، مش أكيد.", "en": "We say probably, not for sure."}, "why": {"ar": "التوقع مش وعد بإن ده هيحصل.", "en": "A prediction is not a promise."}, "wrong_why": {"ar": "لأن الكبار فقط يقولون غالبا.", "en": "Because only adults say probably."}},
+    {"id": "t5", "text": {"ar": "التوقع الكويس ممكن ما يحصلش.", "en": "A good prediction may not happen."}, "why": {"ar": "هو لسه استخدم دليل.", "en": "It still used a clue."}, "wrong_why": {"ar": "لأن الأدلة تخدع دائما.", "en": "Because clues always trick us."}},
+    {"id": "t6", "text": {"ar": "التوقع بيساعدنا نعمل خطة.", "en": "A prediction helps us make a plan."}, "why": {"ar": "نقدر نستعد بدري.", "en": "We can get ready early."}, "wrong_why": {"ar": "لأن الخطة تحدد ما سيحدث.", "en": "Because a plan decides what happens."}},
+    {"id": "f1", "text": {"ar": "التوقع تخمين عشوائي.", "en": "A prediction is a random guess."}, "why": {"ar": "التوقع محتاج دليل.", "en": "A prediction needs a clue."}, "wrong_why": {"ar": "لأن أي تخمين يصبح توقعا.", "en": "Because any guess is a prediction."}},
+    {"id": "f2", "text": {"ar": "التوقع الكويس دايما بيطلع صح.", "en": "A good prediction is always right."}, "why": {"ar": "الأدلة بتساعد، بس مفيش حد دايما صح.", "en": "Clues help, but nobody is always right."}, "wrong_why": {"ar": "لأن الدليل القوي يعني نتيجة أكيدة.", "en": "Because a strong clue means a sure result."}},
+    {"id": "f3", "text": {"ar": "التوقع اللي ما حصلش كان توقع وحش.", "en": "A prediction that failed was a bad one."}, "why": {"ar": "كان توقعا جيدا لو استخدم أدلة.", "en": "It was good if it used clues."}, "wrong_why": {"ar": "لأن الخطأ يعني عدم التفكير.", "en": "Because a mistake means no thinking."}},
+    {"id": "f4", "text": {"ar": "التوقع معناه إننا متأكدين.", "en": "A prediction means we are certain."}, "why": {"ar": "بنقول غالبا لأننا مش متأكدين.", "en": "We say probably as we are not certain."}, "wrong_why": {"ar": "لأن كلمة غالبا تعني دائما.", "en": "Because probably means always."}},
+    {"id": "f5", "text": {"ar": "إمبارح مبيقولش حاجة عن بكرة.", "en": "Yesterday tells us nothing about tomorrow."}, "why": {"ar": "الأنماط اللي فاتت بتساعدنا نخمن.", "en": "Past patterns help us guess."}, "wrong_why": {"ar": "لأن كل يوم جديد تماما.", "en": "Because every day is completely new."}},
+    {"id": "f6", "text": {"ar": "الأتوبيس اتأخر مرة، يبقى دايما هيتأخر.", "en": "One late bus means it is always late."}, "why": {"ar": "مرة واحدة مش نمط.", "en": "One time is not a pattern."}, "wrong_why": {"ar": "لأن التأخير يتكرر دائما.", "en": "Because lateness always repeats."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "كل أيام الأسبوع كانت حارة. توقع الجو بكرة.", "en": "Every day this week was hot. Predict tomorrow's weather."}, "options": [{"id": "a", "text": {"ar": "غالبا سيكون الجو باردا.", "en": "It will probably be cold."}}, {"id": "b", "text": {"ar": "غالبا سيكون الجو حارا.", "en": "It will probably be hot."}}, {"id": "c", "text": {"ar": "غالبا سيثلج غدا.", "en": "It will probably snow."}}], "answer": "b", "explain": {"ar": "كل الأيام حارة، فغالبا بكرة حار كمان.", "en": "All days were hot. Tomorrow is probably hot."}},
+    {"id": "c2", "stem": {"ar": "إبريق اللبن بيفضى قبل الضهر كل يوم. توقع بكرة.", "en": "The milk jug is empty by noon daily. Predict tomorrow."}, "options": [{"id": "a", "text": {"ar": "غالبا سيفرغ مرة أخرى.", "en": "It will probably empty again."}}, {"id": "b", "text": {"ar": "غالبا سيبقى ممتلئا طوال اليوم.", "en": "It will probably stay full all day."}}, {"id": "c", "text": {"ar": "غالبا لن يستعمل أبدا.", "en": "It will probably never be used."}}], "answer": "a", "explain": {"ar": "اتكرر كل يوم، فغالبا هيتكرر بكرة.", "en": "It repeated each day. It will probably repeat."}},
+    {"id": "c3", "stem": {"ar": "النيل هادي والهوا خفيف. توقع الرحلة بالمركب.", "en": "The Nile is calm, the wind soft. Predict the boat ride."}, "options": [{"id": "a", "text": {"ar": "غالبا رحلة سريعة وخشنة.", "en": "Probably a fast, rough ride."}}, {"id": "b", "text": {"ar": "غالبا رحلة عالية الصوت.", "en": "Probably a very loud ride."}}, {"id": "c", "text": {"ar": "غالبا رحلة هادئة وسلسة.", "en": "Probably a calm, smooth ride."}}], "answer": "c", "explain": {"ar": "الميه الهادية والهوا الخفيف دليل على رحلة هادية.", "en": "Calm water, soft wind: a calm ride."}},
+    {"id": "c4", "stem": {"ar": "الفراخ باضت كل صبح الأسبوع ده. توقع بكرة.", "en": "The hens laid eggs every morning this week. Predict tomorrow."}, "options": [{"id": "a", "text": {"ar": "غالبا لا بيض لأن الدجاج يرتاح.", "en": "Probably no eggs, hens rest."}}, {"id": "b", "text": {"ar": "غالبا ضعف عدد البيض.", "en": "Probably double the eggs."}}, {"id": "c", "text": {"ar": "غالبا سيكون هناك بيض أيضا.", "en": "Probably eggs again."}}], "answer": "c", "explain": {"ar": "حصل كل يوم، فغالبا هيحصل بكرة. مش أكيد.", "en": "It happened daily, so probably again. Not for sure."}},
+    {"id": "c5", "stem": {"ar": "أنهي جملة فيها توقع بدليل؟", "en": "Which sentence is a prediction with a clue?"}, "options": [{"id": "a", "text": {"ar": "غالبا سيمطر لأنني أريد ذلك.", "en": "Probably rain, because I want it."}}, {"id": "b", "text": {"ar": "غالبا سيمطر لأن السحب غامقة.", "en": "Probably rain, as clouds are dark."}}, {"id": "c", "text": {"ar": "غالبا سيمطر لأن اليوم الثلاثاء.", "en": "Probably rain, as it is Tuesday."}}], "answer": "b", "explain": {"ar": "السحب الغامقة دليل حقيقي.", "en": "Dark clouds are a real clue."}},
+    {"id": "c6", "stem": {"ar": "ساندويتشات الجبنة بتخلص بدري كل يوم. إيه الخطة؟", "en": "Cheese sandwiches always sell out early. What is the plan?"}, "options": [{"id": "a", "text": {"ar": "أشتري عند الفسحة الثانية.", "en": "Buy at the second break."}}, {"id": "b", "text": {"ar": "لا أشتري ساندويتشا أبدا.", "en": "Never buy a sandwich."}}, {"id": "c", "text": {"ar": "أشتري عند الفسحة الأولى.", "en": "Buy at the first break."}}], "answer": "c", "explain": {"ar": "هتخلص بدري، فنشتري بدري.", "en": "They sell out early, so we buy early."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات التوقع.", "en": "Order the steps to predict."}, "items": [{"id": "i1", "text": {"ar": "ننظر إلى ما حدث من قبل.", "en": "Look at what happened before."}}, {"id": "i2", "text": {"ar": "نجد النمط.", "en": "Find the pattern."}}, {"id": "i3", "text": {"ar": "نقول ما سيحدث غالبا.", "en": "Say what will probably happen."}}, {"id": "i4", "text": {"ar": "نضع خطة.", "en": "Make a plan."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في ساندويتش الجبنة.", "en": "Order the thinking about cheese sandwiches."}, "items": [{"id": "i1", "text": {"ar": "نفدت الجبنة مبكرا طوال الأسبوع.", "en": "Cheese ran out early all week."}}, {"id": "i2", "text": {"ar": "إذن غدا غالبا سيكون مثل ذلك.", "en": "So tomorrow will probably be the same."}}, {"id": "i3", "text": {"ar": "إذن نشتري واحدا في الفسحة الأولى.", "en": "So we buy one at the first break."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى ما حدث من قبل.", "en": "Look at what happened before."},
+    {"ar": "اسأل: ما الدليل الذي يدعم تخميني؟", "en": "Ask: what clue supports my guess?"},
+    {"ar": "تذكر: التوقع ليس وعدا.", "en": "Remember: a prediction is not a promise."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن التوقع؟", "en": "What did you learn about predicting?"},
+    {"ar": "هتتوقع إيه بكرة وبأنهي دليل؟", "en": "What will you predict? With which clue?"}
+   ]
+  },
+  "ct.L04.s3": {
+   "intro": {"ar": "يلا نتأكد من توقعنا ونغير فكرتنا لو لزم.", "en": "Let's check our guess. Change it if needed."},
+   "worked": {"ar": "الكورة نزلت قبل الورقة المفرودة. الهوا بيبطأ الورقة.", "en": "The ball lands before flat paper. Air slows the paper."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "بعد التوقع، بنشوف اللي حصل.", "en": "After predicting, we check what happened."}, "why": {"ar": "التأكد بيخلي توقعنا الجاي أحسن.", "en": "Checking makes the next guess better."}, "wrong_why": {"ar": "لأن الفحص يغير ما حدث.", "en": "Because checking changes what happened."}},
+    {"id": "t2", "text": {"ar": "لو النتيجة مختلفة، نغير الفكرة.", "en": "If the result differs, change the idea."}, "why": {"ar": "كده عرفنا أكتر.", "en": "Now we know more."}, "wrong_why": {"ar": "لأن تغيير الفكرة يعني الاستسلام.", "en": "Because changing means giving up."}},
+    {"id": "t3", "text": {"ar": "النتيجة ممكن تطابق توقعنا.", "en": "A result can match our prediction."}, "why": {"ar": "يبقى فكرتنا نجحت المرة دي.", "en": "Then our idea worked this time."}, "wrong_why": {"ar": "لأن التوقع يصنع النتيجة.", "en": "Because the guess makes the result."}},
+    {"id": "t4", "text": {"ar": "الورقة المفرودة بتنزل أبطأ من الكورة.", "en": "Flat paper falls slower than a ball."}, "why": {"ar": "الهوا بيبطأ المفرودة أكتر.", "en": "Air slows flat paper more."}, "wrong_why": {"ar": "لأن الورقة أخف فقط.", "en": "Because paper is only lighter."}},
+    {"id": "t5", "text": {"ar": "الورقة المكرمشة بتنزل أسرع من المفرودة.", "en": "Crumpled paper falls faster than flat paper."}, "why": {"ar": "الهوا بيبطئها أقل.", "en": "Air slows it less."}, "wrong_why": {"ar": "لأن الورق المكرمش أثقل.", "en": "Because crumpled paper is heavier."}},
+    {"id": "t6", "text": {"ar": "بنتأكد من كل توقع، حتى المتأكدين منه.", "en": "We check every prediction, even sure ones."}, "why": {"ar": "التأكد عادة كويسة.", "en": "Checking is a good habit."}, "wrong_why": {"ar": "لأن الواثق لا يخطئ.", "en": "Because a sure person is never wrong."}},
+    {"id": "f1", "text": {"ar": "لو النتيجة مختلفة يبقى فشلت.", "en": "A different result means I failed."}, "why": {"ar": "معناه إننا اتعلمنا حاجة جديدة.", "en": "It means we learned something new."}, "wrong_why": {"ar": "لأن التوقع الصحيح فقط يفيد.", "en": "Because only right guesses help."}},
+    {"id": "f2", "text": {"ar": "بنتأكد بس لما نحس إننا مش صح.", "en": "We check only when we feel unsure."}, "why": {"ar": "بنتأكد كل مرة.", "en": "We check every time."}, "wrong_why": {"ar": "لأن الشعور بالصواب يكفي.", "en": "Because feeling right is enough."}},
+    {"id": "f3", "text": {"ar": "نفضل على فكرتنا حتى لو التجربة مختلفة.", "en": "Keep your idea even if the test differs."}, "why": {"ar": "النتيجة الجديدة ممكن تعلمنا.", "en": "A new result can teach us."}, "wrong_why": {"ar": "لأن الفكرة الأولى هي الأفضل دائما.", "en": "Because the first idea is always best."}},
+    {"id": "f4", "text": {"ar": "الحاجة التقيلة بتنزل أسرع دايما.", "en": "A heavier thing always falls faster."}, "why": {"ar": "الهوا مهم كمان، زي الورقة المفرودة.", "en": "Air matters too, like flat paper."}, "wrong_why": {"ar": "لأن الثقل هو السبب الوحيد.", "en": "Because weight is the only cause."}},
+    {"id": "f5", "text": {"ar": "مش لازم نكتب التوقع الأول.", "en": "We need not write the guess first."}, "why": {"ar": "التوقع المكتوب بيخلينا نقارن.", "en": "A written guess lets us compare."}, "wrong_why": {"ar": "لأننا نتذكر دائما بدون كتابة.", "en": "Because we always remember without writing."}},
+    {"id": "f6", "text": {"ar": "تجربة واحدة بتثبت الفكرة للأبد.", "en": "One test proves the idea forever."}, "why": {"ar": "تجارب أكتر ممكن تكشف حاجات جديدة.", "en": "More tests can show new things."}, "wrong_why": {"ar": "لأن التجربة الأولى هي الأدق.", "en": "Because the first test is the most exact."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "توقعنا إن الفريق يسجل. ما سجلش. نعمل إيه؟", "en": "We predicted the team scores. It did not. What now?"}, "options": [{"id": "a", "text": {"ar": "نغير الفكرة وننظر إلى أدلة جديدة.", "en": "Change the idea, look at new clues."}}, {"id": "b", "text": {"ar": "نقول إن التأكد كان خاطئا.", "en": "Say the check was mistaken."}}, {"id": "c", "text": {"ar": "لا نتوقع أبدا مرة أخرى.", "en": "Never predict again."}}], "answer": "a", "explain": {"ar": "بنغير فكرتنا بعد ما نشوف النتيجة.", "en": "We change our idea after seeing the result."}},
+    {"id": "c2", "stem": {"ar": "توقعت إن 10 أرغفة تتباع قبل الضهر. اتباعت 6 بس.", "en": "I predicted 10 loaves sold by noon. Only 6 sold."}, "options": [{"id": "a", "text": {"ar": "أقول إن 10 بيعت على أي حال.", "en": "Say 10 sold anyway."}}, {"id": "b", "text": {"ar": "أغير توقعي إلى أقل من 10.", "en": "Change my guess to fewer than 10."}}, {"id": "c", "text": {"ar": "لا أعد الأرغفة مرة أخرى.", "en": "Do not count loaves again."}}], "answer": "b", "explain": {"ar": "الفرق بين 10 و6 بيقول إننا نغير توقعنا.", "en": "10 versus 6: we change our guess."}},
+    {"id": "c3", "stem": {"ar": "توقعت إن النموذج حجر. لمسته، فلقيته خشب. نعمل إيه؟", "en": "I guessed the model is stone. I touched it: wood. What now?"}, "options": [{"id": "a", "text": {"ar": "أبقى على الحجر لأن اللمس خاطئ.", "en": "Keep stone; touching was wrong."}}, {"id": "b", "text": {"ar": "أتجاهل ما لمسته تماما.", "en": "Ignore what I touched."}}, {"id": "c", "text": {"ar": "أغير فكرتي وأقول إنه خشب.", "en": "Change my idea: it is wood."}}], "answer": "c", "explain": {"ar": "اللمس نتيجة حقيقية، فنغير فكرتنا.", "en": "Touching gave a real result. We change the idea."}},
+    {"id": "c4", "stem": {"ar": "توقعت إن ليل الصحرا بارد. أتأكد إزاي؟", "en": "I guessed a desert night is cold. How do I check?"}, "options": [{"id": "a", "text": {"ar": "أتأكد وقت الظهر فقط.", "en": "Check only at noon."}}, {"id": "b", "text": {"ar": "أنتظر الليل وأقارن بتوقعي.", "en": "Wait for night, compare with guess."}}, {"id": "c", "text": {"ar": "لا أتأكد لأنني واثق.", "en": "Do not check, I am sure."}}], "answer": "b", "explain": {"ar": "نتأكد وقت اللي بنتوقعه ونقارن.", "en": "We check at the predicted time and compare."}},
+    {"id": "c5", "stem": {"ar": "توقعنا إن الكورة والورقة ينزلوا معا. الكورة نزلت الأول. ليه؟", "en": "We guessed ball and paper land together. The ball landed first. Why?"}, "options": [{"id": "a", "text": {"ar": "الأثقل يفوز دائما.", "en": "Heavier things always win."}}, {"id": "b", "text": {"ar": "الهواء يبطئ الورقة المفرودة أكثر.", "en": "Air slows flat paper more."}}, {"id": "c", "text": {"ar": "التجربة لا بد أنها خاطئة.", "en": "The test must be wrong."}}], "answer": "b", "explain": {"ar": "الهوا بيبطأ المفرودة أكتر، فغيرنا الفكرة.", "en": "Air slows flat paper more. So we change the idea."}},
+    {"id": "c6", "stem": {"ar": "إيه أحسن طريقة نتأكد بيها من توقع؟", "en": "What is the best way to check?"}, "options": [{"id": "a", "text": {"ar": "أنتظر وأشعر بالثقة.", "en": "Wait and feel sure."}}, {"id": "b", "text": {"ar": "أطلب من أصدقاء كثيرين الموافقة.", "en": "Ask many friends to agree."}}, {"id": "c", "text": {"ar": "أجرب ثم أقارن النتيجة.", "en": "Test it, then compare results."}}], "answer": "c", "explain": {"ar": "التجربة والمقارنة بيقولوا الحقيقة.", "en": "Testing and comparing show what is true."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات اختبار توقع.", "en": "Order the steps to test a guess."}, "items": [{"id": "i1", "text": {"ar": "نكتب توقعنا.", "en": "Write the guess."}}, {"id": "i2", "text": {"ar": "نجري التجربة.", "en": "Do the test."}}, {"id": "i3", "text": {"ar": "ننظر إلى النتيجة.", "en": "Look at the result."}}, {"id": "i4", "text": {"ar": "نغير الفكرة إن اختلفت.", "en": "Change the idea if it differs."}}]},
+    {"id": "q2", "stem": {"ar": "رتب تجربة الكورة والورقة.", "en": "Order the ball and paper test."}, "items": [{"id": "i1", "text": {"ar": "نتوقع أن الكورة تنزل أولا.", "en": "Predict the ball lands first."}}, {"id": "i2", "text": {"ar": "نسقط الكورة والورقة المفرودة معا.", "en": "Drop the ball and flat paper together."}}, {"id": "i3", "text": {"ar": "الكورة نزلت أولا.", "en": "The ball lands first."}}, {"id": "i4", "text": {"ar": "نكرمش الورقة ونسقطها مرة أخرى.", "en": "Crumple the paper and drop again."}}]}
+   ],
+   "hints": [
+    {"ar": "اكتب توقعك قبل أن تجرب.", "en": "Write your guess before you test."},
+    {"ar": "قارن ما حدث بتوقعك.", "en": "Compare what happened with your guess."},
+    {"ar": "إن اختلفا، اسأل: ماذا تعلمت؟", "en": "If they differ, ask what you learned."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن التأكد من التوقع؟", "en": "What did you learn about checking guesses?"},
+    {"ar": "هتتأكد من أنهي توقع النهارده؟", "en": "Which guess will you check today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "تحقيق في مترو المدينة", "en": "City Metro Investigation"},
+  "stem": {"ar": "هل المترو زحمة الصبح؟ رتب الخطوات.", "en": "Is the metro crowded in the morning? Order the steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "راقب الزحام 3 صباحات مع شخص كبير.", "en": "Watch the crowd 3 mornings with a grown-up."}},
+   {"id": "p2", "text": {"ar": "اكتشف النمط في الزحام.", "en": "Find the pattern in the crowd."}},
+   {"id": "p3", "text": {"ar": "توقع بكرة بالنمط.", "en": "Predict tomorrow with the pattern."}},
+   {"id": "p4", "text": {"ar": "تأكد بكرة وغير فكرتك لو لزم.", "en": "Check tomorrow and change the idea if needed."}}
+  ],
+  "hints": [
+   {"ar": "فكر فيما تحتاج إلى معرفته أولا.", "en": "Think about what you need to know first."},
+   {"ar": "كل خطوة تستخدم الخطوة التي قبلها.", "en": "Each step uses the one before it."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مكتبة المدرسة", "en": "School library"}, "stem": {"ar": "الكتب المرجعة في 3 أيام: 2، 4، 6. توقع اليوم 4.", "en": "Books returned on 3 days: 2, 4, 6. Predict day 4."}, "options": [{"id": "a", "text": {"ar": "غالبا نحو 5.", "en": "Probably about 5."}}, {"id": "b", "text": {"ar": "غالبا نحو 12.", "en": "Probably about 12."}}, {"id": "c", "text": {"ar": "غالبا نحو 8.", "en": "Probably about 8."}}], "answer": "c", "explain": {"ar": "بنزود 2 كل يوم: 6 و2 يبقوا 8.", "en": "Add 2 each day: 6 and 2 make 8."}},
+  {"id": "x2", "title": {"ar": "معرض العلوم", "en": "Science fair"}, "stem": {"ar": "الأضواء: أحمر، أزرق، أحمر، أزرق. توقعنا أحمر وشفنا أحمر. ده بيوضح إيه؟", "en": "Red, blue, red, blue. Guessed red, saw red. What does it show?"}, "options": [{"id": "a", "text": {"ar": "التوقع كان تخمينا عشوائيا.", "en": "The guess was random."}}, {"id": "b", "text": {"ar": "توقعنا طابق النمط.", "en": "Our guess matched the pattern."}}, {"id": "c", "text": {"ar": "نغير القاعدة فورا.", "en": "Change the rule at once."}}], "answer": "b", "explain": {"ar": "النمط قال أحمر، والنتيجة طابقت.", "en": "The pattern said red, and the result matched."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف الجمل: جيدة أم تحتاج نظرة أخرى.", "en": "Sort the sentences: good or needs another look."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "تفكير جيد", "en": "Good thinking"}},
+   {"id": "no", "text": {"ar": "يحتاج نظرة أخرى", "en": "Needs another look"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أحمر، أزرق، أحمر، أزرق: التالي أحمر.", "en": "Red, blue, red, blue: next is red."}},
+   {"id": "m2", "text": {"ar": "سيمطر لأنني أريد ذلك.", "en": "It will rain, because I want it."}},
+   {"id": "m3", "text": {"ar": "سحب غامقة، فغالبا سيمطر.", "en": "Dark clouds, so it probably rains."}},
+   {"id": "m4", "text": {"ar": "نتيجة مختلفة، لكنني أبقي فكرتي.", "en": "Different result, but I keep my idea."}},
+   {"id": "m5", "text": {"ar": "نتيجة مختلفة، فنغير الفكرة.", "en": "Different result, so we change the idea."}},
+   {"id": "m6", "text": {"ar": "2، 4، 6، 8: التالي 9.", "en": "2, 4, 6, 8: next is 9."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل توجد قاعدة أو دليل؟", "en": "Ask: is there a rule or a clue?"},
+   {"ar": "انظر إلى ما حدث بعد التجربة.", "en": "Look at what happened after the test."}
+  ]
+ }
+}

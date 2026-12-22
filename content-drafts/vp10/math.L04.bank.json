@@ -1,0 +1,1726 @@
+{
+ "domain": "math",
+ "level": 4,
+ "skills": {
+  "math.L04.s1": {
+   "intro": {
+    "ar": "يلا نقيس الأطوال في محطة الفضاء!",
+    "en": "Let's measure lengths in the space station!"
+   },
+   "worked": {
+    "ar": "قلم من 2 إلى 9 طوله 7 سم.",
+    "en": "A crayon from 2 to 9 is 7 cm long."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نضع طرف الشيء عند 0 على المسطرة.",
+      "en": "We line up one end with 0 on the ruler."
+     },
+     "why": {
+      "ar": "فيدل الطرف الآخر على الطول.",
+      "en": "Then the other end shows the length."
+     },
+     "wrong_why": {
+      "ar": "لأننا نبدأ دائما من الرقم 1.",
+      "en": "Because we always start at the number 1."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "1 متر يساوي 100 سنتيمتر.",
+      "en": "1 metre is 100 centimetres."
+     },
+     "why": {
+      "ar": "100 سنتيمتر تملأ طول 1 متر.",
+      "en": "100 small centimetres fill 1 metre."
+     },
+     "wrong_why": {
+      "ar": "لأن 1 متر فيه 10 سنتيمترات.",
+      "en": "Because 1 metre has 10 centimetres."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "شيء من 2 إلى 9 على المسطرة طوله 7 سم.",
+      "en": "An object from 2 to 9 is 7 cm long."
+     },
+     "why": {
+      "ar": "نطرح: 9 - 2 = 7.",
+      "en": "We subtract: 9 - 2 = 7."
+     },
+     "wrong_why": {
+      "ar": "لأنه ينتهي عند العلامة 9.",
+      "en": "Because it ends at the mark 9."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الطول هو عدد المسافات لا عدد العلامات.",
+      "en": "Length counts the spaces, not the marks."
+     },
+     "why": {
+      "ar": "من 0 إلى 3 توجد 3 مسافات.",
+      "en": "From 0 to 3 there are 3 spaces."
+     },
+     "wrong_why": {
+      "ar": "لأن العلامات أسهل في العد.",
+      "en": "Because marks are easier to count."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نقيس القلم بالسنتيمتر والغرفة بالمتر.",
+      "en": "Pencils use cm and rooms use m."
+     },
+     "why": {
+      "ar": "الأشياء الصغيرة بالسنتيمتر والكبيرة بالمتر.",
+      "en": "Small things use cm; big things use m."
+     },
+     "wrong_why": {
+      "ar": "لأن السنتيمتر للأشياء الرفيعة فقط.",
+      "en": "Because cm is only for thin things."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "عصا طولها 2 متر طولها 200 سنتيمتر.",
+      "en": "A 2 m stick is 200 cm long."
+     },
+     "why": {
+      "ar": "100 + 100 = 200.",
+      "en": "100 + 100 = 200."
+     },
+     "wrong_why": {
+      "ar": "لأن 2 متر يساوي 20 سنتيمترا.",
+      "en": "Because 2 m is 20 cm."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "نبدأ القياس عند الرقم 1.",
+      "en": "To measure, we start at the number 1."
+     },
+     "why": {
+      "ar": "نبدأ من 0، والبدء من 1 يزيد سنتيمترا.",
+      "en": "Start at 0; starting at 1 adds an extra centimetre."
+     },
+     "wrong_why": {
+      "ar": "لأن 0 ليس رقما على المسطرة.",
+      "en": "Because 0 is not a number on the ruler."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "شيء من 2 إلى 9 طوله 9 سم.",
+      "en": "An object from 2 to 9 is 9 cm long."
+     },
+     "why": {
+      "ar": "نعد المسافات: 9 - 2 = 7 سم.",
+      "en": "Count the spaces: 9 - 2 = 7 cm."
+     },
+     "wrong_why": {
+      "ar": "لأن علامة النهاية هي الطول.",
+      "en": "Because the end mark is the length."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "1 متر = 10 سم.",
+      "en": "1 m is 10 cm."
+     },
+     "why": {
+      "ar": "1 متر يساوي 100 سنتيمتر.",
+      "en": "1 m is 100 cm."
+     },
+     "wrong_why": {
+      "ar": "لأن المتر وحدة صغيرة.",
+      "en": "Because a metre is a small unit."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الطول هو عدد العلامات.",
+      "en": "Length is the number of marks."
+     },
+     "why": {
+      "ar": "الطول هو عدد المسافات بين العلامات.",
+      "en": "Length is the number of spaces between marks."
+     },
+     "wrong_why": {
+      "ar": "لأن العلامات أسهل في الرؤية.",
+      "en": "Because marks are easier to see."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الأنسب قياس القلم بالمتر.",
+      "en": "A pencil is best measured in metres."
+     },
+     "why": {
+      "ar": "القلم قصير، فالسنتيمتر أنسب.",
+      "en": "A pencil is short, so cm is better."
+     },
+     "wrong_why": {
+      "ar": "لأن المتر هو أكبر وحدة.",
+      "en": "Because the metre is the biggest unit."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "شيء من 3 إلى 8 طوله 11 سم.",
+      "en": "An object from 3 to 8 is 11 cm long."
+     },
+     "why": {
+      "ar": "نطرح: 8 - 3 = 5.",
+      "en": "We subtract: 8 - 3 = 5."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع العلامتين.",
+      "en": "Because we add the two marks."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "قلم ملون من 3 إلى 11. كام طوله؟",
+      "en": "A crayon lies from 3 to 11. How long is it?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "11 سم",
+        "en": "11 cm"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8 سم",
+        "en": "8 cm"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "14 سم",
+        "en": "14 cm"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نعد المسافات: 11 - 3 = 8.",
+      "en": "Count the spaces: 11 - 3 = 8."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "قلم رصاص يبدأ من 0 وينتهي عند 12. كام طوله؟",
+      "en": "A pencil starts at 0 and ends at 12. How long?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "13 سم",
+        "en": "13 cm"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "11 سم",
+        "en": "11 cm"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "12 سم",
+        "en": "12 cm"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "البداية عند 0، فعلامة النهاية هي الطول.",
+      "en": "It starts at 0, so end mark equals length."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "كام سنتيمتر في 1 متر؟",
+      "en": "How many cm make 1 m?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "100",
+        "en": "100"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "10",
+        "en": "10"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1000",
+        "en": "1000"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "1 متر = 100 سنتيمتر.",
+      "en": "1 m = 100 cm."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "نبتة نمت من 6 سم إلى 15 سم. كام زادت؟",
+      "en": "A plant grew from 6 cm to 15 cm. By how much?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "21 سم",
+        "en": "21 cm"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "15 سم",
+        "en": "15 cm"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "9 سم",
+        "en": "9 cm"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نطرح: 15 - 6 = 9.",
+      "en": "We subtract: 15 - 6 = 9."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "الصفر ليس عند طرف المسطرة. من أين نبدأ العد؟",
+      "en": "Zero is not at the ruler's edge. Where do we start?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "من علامة الصفر",
+        "en": "From the zero mark"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "من طرف المسطرة",
+        "en": "From the ruler's edge"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "من علامة 1",
+        "en": "From the 1 mark"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الصفر هو البداية، أينما كان.",
+      "en": "Zero is the start, wherever it is."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "حبل طوله 200 سم. كام مترا هو؟",
+      "en": "A rope is 200 cm long. How many metres?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "20 مترا",
+        "en": "20 metres"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2 متر",
+        "en": "2 metres"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "200 متر",
+        "en": "200 metres"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "100 + 100 = 200، يعني 2 متر.",
+      "en": "100 + 100 = 200, so 2 metres."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات قياس قلم رصاص.",
+      "en": "Order the steps to measure a pencil."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد علامة 0 على المسطرة.",
+        "en": "Find the 0 mark on the ruler."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضع طرف القلم عند 0.",
+        "en": "Put one end of the pencil at 0."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "ننظر إلى الطرف الآخر للقلم.",
+        "en": "Look at the other end of the pencil."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقرأ الرقم هناك: هو الطول.",
+        "en": "Read the number there: it is the length."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات قياس قلم من 2 إلى 9.",
+      "en": "Order the steps for a crayon from 2 to 9."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرأ الطرفين: 2 و9.",
+        "en": "Read both ends: 2 and 9."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطرح الأصغر من الأكبر: 9 - 2.",
+        "en": "Subtract the smaller from the bigger: 9 - 2."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول الطول: 7 سم.",
+        "en": "Say the length: 7 cm."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر أين تبدأ الأرقام على المسطرة.",
+     "en": "Look at where the numbers begin on the ruler."
+    },
+    {
+     "ar": "انظر من أين يبدأ الشيء.",
+     "en": "Check where the object starts."
+    },
+    {
+     "ar": "عد المسافات ولا تعد العلامات.",
+     "en": "Count the spaces, not the marks."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن القياس؟",
+     "en": "What did you learn about measuring?"
+    },
+    {
+     "ar": "أي شيء ستقيسه اليوم؟",
+     "en": "Which object will you measure today?"
+    }
+   ]
+  },
+  "math.L04.s2": {
+   "intro": {
+    "ar": "يلا نقرأ الساعة في رحلة المدرسة!",
+    "en": "Let's read the clock on the school trip!"
+   },
+   "worked": {
+    "ar": "العقرب الطويل على 6 والساعة 7: الساعة 7 ونص.",
+    "en": "Long hand on 6, hour 7: half past 7."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "العقرب القصير يبين الساعة.",
+      "en": "The short hand shows the hour."
+     },
+     "why": {
+      "ar": "والعقرب الطويل يبين الدقائق.",
+      "en": "The long hand shows the minutes."
+     },
+     "wrong_why": {
+      "ar": "لأن العقرب القصير يتحرك أسرع.",
+      "en": "Because the short hand moves faster."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "عند الساعة 3 ونص، العقرب الطويل على 6.",
+      "en": "At half past 3, the long hand points to 6."
+     },
+     "why": {
+      "ar": "العدد 6 يعني 30 دقيقة.",
+      "en": "The number 6 means 30 minutes."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد 6 يعني 6 دقائق.",
+      "en": "Because the number 6 means 6 minutes."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "في الساعة 3 تماما، العقرب الطويل على 12.",
+      "en": "At 3 o'clock the long hand is on 12."
+     },
+     "why": {
+      "ar": "العدد 12 يعني 0 دقيقة.",
+      "en": "The number 12 means 0 minutes."
+     },
+     "wrong_why": {
+      "ar": "لأن العقرب الطويل يشير إلى 3.",
+      "en": "Because the long hand points to 3."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "في 3 ونص، العقرب القصير بين 3 و4.",
+      "en": "At half past 3 the short hand is between 3 and 4."
+     },
+     "why": {
+      "ar": "عقرب الساعات يتحرك ببطء نحو 4.",
+      "en": "The hour hand moves slowly toward 4."
+     },
+     "wrong_why": {
+      "ar": "لأن العقرب القصير يبقى على 3.",
+      "en": "Because the short hand stays on 3."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الوقت 7:30 هو الساعة 7 ونص.",
+      "en": "7:30 is half past 7."
+     },
+     "why": {
+      "ar": "مرت 30 دقيقة بعد الساعة 7.",
+      "en": "30 minutes have passed after 7."
+     },
+     "wrong_why": {
+      "ar": "لأن العقرب الطويل ينتهي عند 7.",
+      "en": "Because the long hand ends at 7."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "1 ساعة تساوي 60 دقيقة.",
+      "en": "1 hour is 60 minutes."
+     },
+     "why": {
+      "ar": "نصف الساعة هو 30 دقيقة.",
+      "en": "Half an hour is 30 minutes."
+     },
+     "wrong_why": {
+      "ar": "لأن 1 ساعة تساوي 100 دقيقة.",
+      "en": "Because 1 hour is 100 minutes."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "في 3 ونص، العقرب القصير على 3.",
+      "en": "At half past 3 the short hand is on 3."
+     },
+     "why": {
+      "ar": "العقرب القصير تحرك نصف الطريق نحو 4.",
+      "en": "It has moved halfway to 4."
+     },
+     "wrong_why": {
+      "ar": "لأن الساعة هي 3.",
+      "en": "Because the hour is 3."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "العقرب الطويل على 6 يعني الساعة 6.",
+      "en": "The long hand on 6 means 6 o'clock."
+     },
+     "why": {
+      "ar": "العدد 6 يعني 30 دقيقة: الساعة ونص.",
+      "en": "On 6 it means 30 minutes: half past."
+     },
+     "wrong_why": {
+      "ar": "لأن العقرب الطويل يبين الساعات.",
+      "en": "Because the long hand shows hours."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "في الساعة 3 تماما، العقرب الطويل على 3.",
+      "en": "At 3 o'clock the long hand is on 3."
+     },
+     "why": {
+      "ar": "في الساعة تماما يكون على 12.",
+      "en": "At o'clock it is on 12."
+     },
+     "wrong_why": {
+      "ar": "لأن الساعة هي 3.",
+      "en": "Because the hour is 3."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نكتب 5 ونص هكذا: 5:50.",
+      "en": "Half past 5 is written 5:50."
+     },
+     "why": {
+      "ar": "هي 30 دقيقة، فنكتب 5:30.",
+      "en": "It is 30 minutes: we write 5:30."
+     },
+     "wrong_why": {
+      "ar": "لأن نصف 100 هو 50.",
+      "en": "Because half of 100 is 50."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "نصف الساعة هو 15 دقيقة.",
+      "en": "Half an hour is 15 minutes."
+     },
+     "why": {
+      "ar": "نصف الساعة هو 30 دقيقة.",
+      "en": "Half an hour is 30 minutes."
+     },
+     "wrong_why": {
+      "ar": "لأن نصف 30 هو 15.",
+      "en": "Because half of 30 is 15."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "العقرب القصير بين 7 و8 يعني أن الساعة 8.",
+      "en": "Short hand between 7 and 8 means hour 8."
+     },
+     "why": {
+      "ar": "مر على 7، فالساعة ما زالت 7.",
+      "en": "It passed 7, so the hour is still 7."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد 8 هو التالي.",
+      "en": "Because 8 comes next."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "العقرب الطويل على 6 والقصير بين 4 و5. كام الساعة؟",
+      "en": "Long hand on 6, short hand between 4 and 5. Time?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5:30",
+        "en": "5:30"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4:30",
+        "en": "4:30"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "6:30",
+        "en": "6:30"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "العدد 6 يعني 30 دقيقة والساعة 4: إذن 4:30.",
+      "en": "6 means 30 minutes, hour 4: so 4:30."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "الأتوبيس يجي 7 ونص. العقرب الطويل فين؟",
+      "en": "The bus comes at half past 7. Where is the long hand?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "على 12",
+        "en": "On 12"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "على 7",
+        "en": "On 7"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "على 6",
+        "en": "On 6"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "ونص يعني 30 دقيقة، فالطويل على 6.",
+      "en": "Half past means 30 minutes: hand on 6."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في الساعة 3 بالظبط، العقرب الطويل فين؟",
+      "en": "At 3 o'clock, where is the long hand?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "على 12",
+        "en": "On 12"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "على 3",
+        "en": "On 3"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "على 6",
+        "en": "On 6"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "في الساعة تماما يكون الطويل على 12.",
+      "en": "At o'clock the long hand is on 12."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "الكرتون يبدأ 5 ونص. أي وقت هو؟",
+      "en": "A cartoon starts at half past 5. Which time?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5:50",
+        "en": "5:50"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "5:15",
+        "en": "5:15"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5:30",
+        "en": "5:30"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "ونص تعني 30 دقيقة: 5:30.",
+      "en": "Half past means 30 minutes: 5:30."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "في الساعة 3:30، أين العقرب القصير؟",
+      "en": "At 3:30, where is the short hand?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "على 3",
+        "en": "On 3"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "في منتصف المسافة بين 3 و4",
+        "en": "Halfway between 3 and 4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "على 4",
+        "en": "On 4"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "تحرك العقرب نصف المسافة من 3 إلى 4.",
+      "en": "It moved halfway from 3 to 4."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الساعة 7:30. بعد 30 دقيقة كام الساعة؟",
+      "en": "It is 7:30. In 30 minutes, what time?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8:00",
+        "en": "8:00"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7:60",
+        "en": "7:60"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8:30",
+        "en": "8:30"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "30 دقيقة أخرى تكمل ساعة: 8:00.",
+      "en": "30 more minutes make a full hour: 8:00."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب الخطوات: الطويل على 6 والقصير بين 7 و8.",
+      "en": "Order the steps: long hand on 6, short between 7 and 8."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ننظر إلى العقرب الطويل: على 6.",
+        "en": "Look at the long hand: it is on 6."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "العدد 6 يعني 30 دقيقة بعد الساعة.",
+        "en": "6 means 30 minutes past the hour."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "العقرب القصير بين 7 و8: الساعة 7.",
+        "en": "The short hand is between 7 and 8: hour 7."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب الوقت: 7:30.",
+        "en": "Write the time: 7:30."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات ضبط الساعة على 4 ونص.",
+      "en": "Order the steps to set half past 4."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نبدأ من 4:00: القصير على 4 والطويل على 12.",
+        "en": "Start at 4:00: short hand on 4, long on 12."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "ندير الطويل إلى 6: تمر 30 دقيقة.",
+        "en": "Turn the long hand to 6: 30 minutes pass."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "القصير الآن في منتصف المسافة بين 4 و5.",
+        "en": "The short hand is now halfway between 4 and 5."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقرأ الوقت: 4:30.",
+        "en": "Read the time: 4:30."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ابدأ بعقرب واحد من العقربين.",
+     "en": "Start with one of the two hands."
+    },
+    {
+     "ar": "اسأل: كم دقيقة يبين العقرب الطويل؟",
+     "en": "Ask: how many minutes does the long hand show?"
+    },
+    {
+     "ar": "ثم انظر إلى العقرب الآخر.",
+     "en": "Then look at the other hand."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن الساعة؟",
+     "en": "What did you learn about the clock?"
+    },
+    {
+     "ar": "متى ستنظر إلى الساعة اليوم؟",
+     "en": "When will you look at the clock today?"
+    }
+   ]
+  },
+  "math.L04.s3": {
+   "intro": {
+    "ar": "يلا نعد الفلوس في نادي الكورة!",
+    "en": "Let's count money at the football club!"
+   },
+   "worked": {
+    "ar": "حبيبة اشترت كشكولا ب 17 جنيها ودفعت 20. الباقي 3 جنيهات.",
+    "en": "Habiba buys a notebook for 17 pounds and pays 20. Change: 3."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "1 جنيه يساوي 100 قرش.",
+      "en": "1 pound is 100 piasters."
+     },
+     "why": {
+      "ar": "100 قرش تصنع 1 جنيه.",
+      "en": "100 small piasters make 1 pound."
+     },
+     "wrong_why": {
+      "ar": "لأن 1 جنيه يساوي 10 قروش.",
+      "en": "Because 1 pound is 10 piasters."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "2 عملات من 50 قرشا تصنع 1 جنيه.",
+      "en": "2 coins of 50 piasters make 1 pound."
+     },
+     "why": {
+      "ar": "50 + 50 = 100 قرش.",
+      "en": "50 + 50 = 100 piasters."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 قرشا تساوي 50 جنيها.",
+      "en": "Because 50 piasters equal 50 pounds."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "4 عملات من 25 قرشا تصنع 1 جنيه.",
+      "en": "4 coins of 25 piasters make 1 pound."
+     },
+     "why": {
+      "ar": "25 + 25 + 25 + 25 = 100 قرش.",
+      "en": "25 + 25 + 25 + 25 = 100 piasters."
+     },
+     "wrong_why": {
+      "ar": "لأن العملات الأكثر تعني مالا أكثر.",
+      "en": "Because more coins always mean more money."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نطرح لنعرف الباقي.",
+      "en": "We subtract to find change."
+     },
+     "why": {
+      "ar": "الباقي هو ما يتبقى من المال الذي ندفعه.",
+      "en": "Change is what is left of the money we pay."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع الثمن مع المال.",
+      "en": "Because we add the price to the money."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "ورقة 20 جنيها لقلم ب 15 جنيها تعطي باقي 5.",
+      "en": "A 20-pound note for a 15-pound pen gives 5 change."
+     },
+     "why": {
+      "ar": "15 + 5 = 20.",
+      "en": "15 + 5 = 20."
+     },
+     "wrong_why": {
+      "ar": "لأن 20 + 15 = 35.",
+      "en": "Because 20 + 15 = 35."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "5 جنيهات أكثر من 4 عملات من فئة 1 جنيه.",
+      "en": "5 pounds is more than 4 coins of 1 pound."
+     },
+     "why": {
+      "ar": "5 جنيهات أكثر من 4 جنيهات.",
+      "en": "5 pounds is more than 4 pounds."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 عملات أكثر عددا من 1 ورقة.",
+      "en": "Because 4 coins are more pieces than 1 note."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "العملات الأكثر تعني دائما مالا أكثر.",
+      "en": "More coins always means more money."
+     },
+     "why": {
+      "ar": "نعد قيمة العملات لا عددها.",
+      "en": "Count the value, not the pieces."
+     },
+     "wrong_why": {
+      "ar": "لأن كل عملة لها القيمة نفسها.",
+      "en": "Because each coin is worth the same."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "عملة 50 قرشا قيمتها 50 جنيها.",
+      "en": "A 50-piaster coin is worth 50 pounds."
+     },
+     "why": {
+      "ar": "2 عملات من 50 قرشا تصنع 1 جنيه.",
+      "en": "2 coins of 50 piasters make 1 pound."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 عدد كبير.",
+      "en": "Because 50 is a big number."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "عملة 50 قرشا تساوي 1 جنيه.",
+      "en": "A 50-piaster coin is 1 pound."
+     },
+     "why": {
+      "ar": "هي نصف جنيه: 2 منها تصنع 1 جنيه.",
+      "en": "It is half: 2 of them make 1 pound."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 أكبر من 1.",
+      "en": "Because 50 is bigger than 1."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نجمع لنعرف الباقي.",
+      "en": "We add to find the change."
+     },
+     "why": {
+      "ar": "نطرح الثمن من المال المدفوع.",
+      "en": "We subtract the price from the money paid."
+     },
+     "wrong_why": {
+      "ar": "لأن الباقي يعني مالا أكثر.",
+      "en": "Because change means more money."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "ندفع 20 جنيها لعبة ثمنها 14 جنيها، فيكون الباقي 4.",
+      "en": "Paying 20 for a 14-pound toy gives 4 change."
+     },
+     "why": {
+      "ar": "20 - 14 = 6، فالباقي 6.",
+      "en": "20 - 14 = 6, so the change is 6."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 هو آخر رقم في 14.",
+      "en": "Because 4 is the last digit of 14."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "4 أوراق من فئة 5 جنيهات تساوي 25 جنيها.",
+      "en": "4 notes of 5 pounds make 25 pounds."
+     },
+     "why": {
+      "ar": "5 + 5 + 5 + 5 = 20 جنيها.",
+      "en": "5 + 5 + 5 + 5 = 20 pounds."
+     },
+     "wrong_why": {
+      "ar": "لأننا عددنا 5 أوراق بدل 4.",
+      "en": "Because we counted 5 notes instead of 4."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "عصير ب 10 جنيه. ندفع 20. كام الباقي؟",
+      "en": "A juice costs 10 pounds. You pay 20. Change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30 جنيها",
+        "en": "30 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "10 جنيهات",
+        "en": "10 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 جنيهات",
+        "en": "5 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "10 + 10 = 20، فالباقي 10 جنيهات.",
+      "en": "10 + 10 = 20, so the change is 10."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "كام عملة من 25 قرشا تصنع 1 جنيه؟",
+      "en": "How many 25-piaster coins make 1 pound?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2",
+        "en": "2"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "10",
+        "en": "10"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4",
+        "en": "4"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "25 + 25 + 25 + 25 = 100 قرش.",
+      "en": "25 + 25 + 25 + 25 = 100 piasters."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي مبلغ أكبر قيمة؟",
+      "en": "Which is worth the most?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1 ورقة من 5 جنيهات",
+        "en": "1 note of 5 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8 عملات من 25 قرشا",
+        "en": "8 coins of 25 piasters"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 عملات من 1 جنيه",
+        "en": "3 coins of 1 pound"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "8 عملات من 25 قرشا تصنع 2 جنيه. 5 جنيهات أكثر.",
+      "en": "8 coins of 25 piasters make 2 pounds. 5 pounds is more."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "أي أوراق تصنع 30 جنيها؟",
+      "en": "Which notes make 30 pounds?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "20 + 5",
+        "en": "20 + 5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "20 + 10",
+        "en": "20 + 10"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10 + 5 + 5",
+        "en": "10 + 5 + 5"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "20 + 10 = 30.",
+      "en": "20 + 10 = 30."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "معاك 12 جنيه واشتريت قلما ب 5. فاضل كام؟",
+      "en": "You have 12 pounds and buy a 5-pound pen. Left?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "17 جنيها",
+        "en": "17 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 جنيهات",
+        "en": "6 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "7 جنيهات",
+        "en": "7 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نطرح: 12 - 5 = 7.",
+      "en": "We subtract: 12 - 5 = 7."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "سارة اشترت قلما ب 6 جنيه ومسطرة ب 4. كام المجموع؟",
+      "en": "Sara buys a 6-pound pen and a 4-pound ruler. Total?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 جنيهات",
+        "en": "10 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 جنيهات",
+        "en": "4 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "24 جنيها",
+        "en": "24 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نجمع: 6 + 4 = 10.",
+      "en": "We add: 6 + 4 = 10."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات إيجاد الباقي من 20 لثمن 16.",
+      "en": "Order the steps for change: pay 20, price 16."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرأ الثمن والمدفوع: 16 و20.",
+        "en": "Read the price and payment: 16 and 20."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد للأمام من 16: 17 و18 و19 و20.",
+        "en": "Count up from 16: 17, 18, 19, 20."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "هذه 4 خطوات، فالباقي 4 جنيهات.",
+        "en": "That is 4 steps: the change is 4 pounds."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد: 16 + 4 = 20.",
+        "en": "Check: 16 + 4 = 20."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات تكوين 35 جنيها.",
+      "en": "Order the steps to make 35 pounds."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نأخذ أكبر ورقة: 20 جنيها.",
+        "en": "Take the biggest note: 20 pounds."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضيف ورقة 10 جنيهات: 20 + 10 = 30.",
+        "en": "Add a 10-pound note: 20 + 10 = 30."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضيف ورقة 5 جنيهات: 30 + 5 = 35.",
+        "en": "Add a 5-pound note: 30 + 5 = 35."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "اقرأ المسألة: ندفع أم نريد الباقي؟",
+     "en": "Read the problem: do we pay or find change?"
+    },
+    {
+     "ar": "فكر: كم يلزم لنصل من الثمن إلى المال المدفوع؟",
+     "en": "Think: how much more reaches the money paid?"
+    },
+    {
+     "ar": "جرب جمع إجابتك مع شيء من المسألة.",
+     "en": "Try adding your answer to a number in the problem."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن النقود؟",
+     "en": "What did you learn about money?"
+    },
+    {
+     "ar": "كيف ستتأكد من الباقي اليوم؟",
+     "en": "How will you check your change today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "رحلة بالمترو",
+   "en": "A metro trip"
+  },
+  "stem": {
+   "ar": "نخطط لرحلة مترو الساعة 7 ونص.",
+   "en": "We plan a metro trip at half past 7."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نقيس الطريق من 2 إلى 9: 1 جنيه لكل سم.",
+     "en": "Measure the route, 2 to 9: 1 pound per cm."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "9 - 2 = 7 سم: التذكرة 7 جنيهات.",
+     "en": "9 - 2 = 7 cm: ticket 7 pounds."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "ندفع 10 جنيهات: الباقي 3 جنيهات.",
+     "en": "Pay 10 pounds: the change is 3 pounds."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نتأكد: 7 + 3 = 10 جنيهات.",
+     "en": "Check: 7 + 3 = 10 pounds."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "اطرح العلامتين لتعرف الطول.",
+    "en": "Subtract the two marks to find the length."
+   },
+   {
+    "ar": "عد إلى الأمام من الثمن لتجد الباقي.",
+    "en": "Count up from the price to find change."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مكتبة المدرسة",
+    "en": "School library"
+   },
+   "stem": {
+    "ar": "حصة القياس بالمسطرة تبدأ 3 ونص وتدوم 1 ساعة. متى تنتهي؟",
+    "en": "The ruler class starts at half past 3, lasts 1 hour. Ends?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "4:30",
+      "en": "4:30"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "3:30",
+      "en": "3:30"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "4:00",
+      "en": "4:00"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "3:30 زائد 60 دقيقة يساوي 4:30.",
+    "en": "3:30 plus 60 minutes is 4:30."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "معرض العلوم",
+    "en": "Science fair"
+   },
+   "stem": {
+    "ar": "طقم ب 10 جنيهات وشريط 1 متر ب 5. ندفع 20. الباقي؟",
+    "en": "Kit 10 pounds, 1 m tape 5. We pay 20. Change?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "15 جنيها",
+      "en": "15 pounds"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "5 جنيهات",
+      "en": "5 pounds"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "10 جنيهات",
+      "en": "10 pounds"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "10 + 5 = 15، ثم 20 - 15 = 5.",
+    "en": "10 + 5 = 15, then 20 - 15 = 5."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "صنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "شريط من 4 إلى 10 طوله 6 سم.",
+     "en": "A strip from 4 to 10 is 6 cm long."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "في 6 ونص، العقرب الطويل على 12.",
+     "en": "At half past 6 the long hand is on 12."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "ندفع 20 جنيها لعبة ثمنها 12 جنيها، فيكون الباقي 8.",
+     "en": "Paying 20 for a 12-pound toy gives 8 change."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "حبل طوله 1 متر يساوي 10 سم.",
+     "en": "A rope of 1 m is 10 cm long."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نكتب 9 ونص هكذا: 9:30.",
+     "en": "Half past 9 is written 9:30."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "4 عملات من 25 قرشا تساوي 10 جنيهات.",
+     "en": "4 coins of 25 piasters make 10 pounds."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اختبر كل جملة بالطرح أو بالساعة.",
+    "en": "Test each sentence by subtracting or with a clock."
+   },
+   {
+    "ar": "صنف أولا الجمل التي أنت متأكد منها.",
+    "en": "Sort the sentences you are sure about first."
+   }
+  ]
+ }
+}

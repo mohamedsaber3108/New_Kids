@@ -1,0 +1,1733 @@
+{
+ "domain": "ent",
+ "level": 4,
+ "skills": {
+  "ent.L04.s1": {
+   "intro": {
+    "ar": "يلا نتعرف على فلوس مصر!",
+    "en": "Let's learn about Egyptian money!"
+   },
+   "worked": {
+    "ar": "ورقة 10 جنيه و3 عملات من فئة 1. المجموع 13 جنيه.",
+    "en": "A 10 note and 3 coins of 1. Total: 13 pounds."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الفلوس المصرية فيها عملات معدن وورق نقدي.",
+      "en": "Egyptian money comes as coins and paper notes."
+     },
+     "why": {
+      "ar": "لكل واحدة قيمة بالجنيه أو بالقرش.",
+      "en": "Each one has a value in pounds or piasters."
+     },
+     "wrong_why": {
+      "ar": "لأن عدد القطع يدل على القيمة.",
+      "en": "Because the number of pieces shows the value."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "100 قرش تساوي 1 جنيه.",
+      "en": "100 piasters make 1 pound."
+     },
+     "why": {
+      "ar": "الجنيه هو الوحدة الأكبر.",
+      "en": "The pound is the bigger unit."
+     },
+     "wrong_why": {
+      "ar": "لأن 10 قروش تساوي 1 جنيه.",
+      "en": "Because 10 piasters make 1 pound."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "عملة 50 قرشا قيمتها أقل من 1 جنيه.",
+      "en": "A 50-piaster coin is worth less than 1 pound."
+     },
+     "why": {
+      "ar": "50 قرشا هي نصف 1 جنيه.",
+      "en": "50 piasters is half of 1 pound."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 رقم أكبر من 1.",
+      "en": "Because 50 is a bigger number than 1."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "القيمة المكتوبة على الفلوس هي المهمة.",
+      "en": "The value printed on money is what matters."
+     },
+     "why": {
+      "ar": "نقرأ الرقم ولا ننظر إلى الحجم.",
+      "en": "We read the number, not the size."
+     },
+     "wrong_why": {
+      "ar": "لأن لون الفلوس يدل على قيمتها.",
+      "en": "Because the colour of money tells its value."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "من العملات المصرية 25 قرشا و50 قرشا.",
+      "en": "Egyptian coins include 25 piasters and 50 piasters."
+     },
+     "why": {
+      "ar": "وهناك أيضا عملة من فئة 1 جنيه.",
+      "en": "There is also a coin of 1 pound."
+     },
+     "wrong_why": {
+      "ar": "لأن كل العملات قيمتها 1 جنيه.",
+      "en": "Because all coins are worth 1 pound."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "ورقة 20 جنيه قيمتها أكبر من 5 جنيه.",
+      "en": "A 20-pound note is worth more than 5 pounds."
+     },
+     "why": {
+      "ar": "الرقم 20 أكبر من الرقم 5.",
+      "en": "20 is greater than 5."
+     },
+     "wrong_why": {
+      "ar": "لأن ورقة 20 دائما أطول.",
+      "en": "Because the 20 note is always longer."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "العملة الأكبر حجما قيمتها دائما أكبر.",
+      "en": "A bigger coin is always worth more."
+     },
+     "why": {
+      "ar": "نقارن الأرقام المكتوبة لا الحجم.",
+      "en": "Compare the printed numbers, not the size."
+     },
+     "wrong_why": {
+      "ar": "لأن الأشياء الأكبر تكلف أكثر في المحلات.",
+      "en": "Because bigger things cost more in shops."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "5 عملات دائما أكبر قيمة من ورقة.",
+      "en": "5 coins are always worth more than a note."
+     },
+     "why": {
+      "ar": "5 عملات جنيه تساوي 5 جنيه فقط",
+      "en": "5 one-pound coins make only 5 pounds"
+     },
+     "wrong_why": {
+      "ar": "لأن 5 قطع أكثر من 1.",
+      "en": "Because 5 pieces are more than 1."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "عملة 50 قرشا تساوي 1 جنيه.",
+      "en": "A 50-piaster coin makes 1 pound."
+     },
+     "why": {
+      "ar": "50 قرشا هي نصف جنيه.",
+      "en": "50 piasters is half a pound."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 قريبة من 100.",
+      "en": "Because 50 is close to 100."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نقود اللعبة التمثيلية تشتري أشياء حقيقية.",
+      "en": "Play money from our games can buy real things."
+     },
+     "why": {
+      "ar": "هي نقود للتمثيل ونتعلم بها فقط.",
+      "en": "It is play money; we only learn with it."
+     },
+     "wrong_why": {
+      "ar": "لأنها تشبه النقود الحقيقية تماما.",
+      "en": "Because it looks just like real money."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "القرش أكبر من الجنيه.",
+      "en": "A piaster is bigger than a pound."
+     },
+     "why": {
+      "ar": "القرش جزء صغير من الجنيه.",
+      "en": "A piaster is a small part of a pound."
+     },
+     "wrong_why": {
+      "ar": "لأن 100 قرش عدد كبير.",
+      "en": "Because 100 piasters is a big number."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "عملة 25 قرشا قيمتها أكبر من 50 قرشا.",
+      "en": "A 25-piaster coin is worth more than 50 piasters."
+     },
+     "why": {
+      "ar": "الرقم 50 أكبر من الرقم 25.",
+      "en": "50 is greater than 25."
+     },
+     "wrong_why": {
+      "ar": "لأن 25 تأتي أولا في العد.",
+      "en": "Because 25 comes first when counting."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "ورقة 20 جنيه وعملتين من فئة 1. المجموع كام؟",
+      "en": "A 20-pound note and two coins of 1. Total?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "202 جنيه",
+        "en": "202 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "18 جنيه",
+        "en": "18 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "22 جنيه",
+        "en": "22 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "20 + 2 = 22. بنجمع القيم.",
+      "en": "20 + 2 = 22. We add the values."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في اليوم الرياضي، أنهي حاجة قيمتها أكبر؟",
+      "en": "At sports day, which is worth the most?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "عملة كبيرة لامعة من فئة 1 جنيه",
+        "en": "One big shiny coin of 1 pound"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "5 عملات من فئة 1 جنيه لكل واحدة",
+        "en": "5 coins of 1 pound each"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ورقة واحدة من فئة 10 جنيه",
+        "en": "One note of 10 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "10 جنيه أكبر من 5 جنيه.",
+      "en": "10 pounds is more than 5 pounds."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "سؤال الراديو: كام قرش في 1 جنيه؟",
+      "en": "Radio quiz: how many piasters make 1 pound?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 قروش",
+        "en": "10 piasters"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "100 قرش",
+        "en": "100 piasters"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1000 قرش",
+        "en": "1000 piasters"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "100 قرش تساوي 1 جنيه.",
+      "en": "100 piasters make 1 pound."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في السوق، أنهي عملة قيمتها أقل؟",
+      "en": "At the market, which coin is worth the least?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "25 قرشا",
+        "en": "25 piasters"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "50 قرشا",
+        "en": "50 piasters"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1 جنيه",
+        "en": "1 pound"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "25 قرشا هي أصغر قيمة هنا.",
+      "en": "25 piasters is the smallest value here."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي جملة عن الفلوس صحيحة؟",
+      "en": "Which sentence about money is true?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "القيمة هي الرقم المكتوب عليها",
+        "en": "The value is the printed number"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الفلوس الأكبر حجما قيمتها أكبر",
+        "en": "Bigger money is worth more"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "عدد القطع الأكبر يعني نقودا أكثر دائما",
+        "en": "More pieces always mean more money"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "بنقرأ الرقم المكتوب، مش الحجم.",
+      "en": "We read the printed number, not the size."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي مجموعة قيمتها 15 جنيه؟",
+      "en": "Which group is worth 15 pounds?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ورقة 5 وعملتان من فئة 1",
+        "en": "A 5 note and two coins of 1"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ورقة 10 وورقة 5",
+        "en": "A 10 note and a 5 note"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ورقة 10 و3 عملات من فئة 1",
+        "en": "A 10 note and 3 coins of 1"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "10 + 5 = 15 جنيه.",
+      "en": "10 + 5 = 15 pounds."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب جمع ورقة 10 و3 عملات.",
+      "en": "Order adding a 10 note and 3 coins."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرأ القيم المكتوبة",
+        "en": "We read the printed values"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نبدأ بـ 10 ونضيف 1 و1 و1",
+        "en": "We start at 10 and add 1, 1, 1"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول المجموع: 13 جنيه",
+        "en": "We say the total: 13 pounds"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب كيف نعرف أي فلوس أكبر قيمة.",
+      "en": "Order how we find the bigger money."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ننظر إلى القطعتين",
+        "en": "We look at both pieces"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقرأ القيمة المكتوبة لا الحجم",
+        "en": "We read the printed value, not the size"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن بين الرقمين",
+        "en": "We compare the two numbers"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول أيهما أكبر قيمة",
+        "en": "We say which one is worth more"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا هو مكتوب على كل قطعة؟",
+     "en": "What is printed on each piece?"
+    },
+    {
+     "ar": "هل نقارن الأرقام المكتوبة أم شيئا آخر؟",
+     "en": "Are we comparing printed numbers or something else?"
+    },
+    {
+     "ar": "كم جنيها في كل مجموعة؟",
+     "en": "How many pounds are in each group?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه الفلوس اللي اتعرفت عليها النهارده؟",
+     "en": "Which money did you learn about today?"
+    },
+    {
+     "ar": "هتشوف إيه على الفلوس المرة الجاية؟",
+     "en": "What will you check on money next time?"
+    }
+   ]
+  },
+  "ent.L04.s2": {
+   "intro": {
+    "ar": "يلا نفرق بين الاحتياج والرغبة!",
+    "en": "Let's tell needs from wants!"
+   },
+   "worked": {
+    "ar": "العيش والمية والجزمة احتياج. الألبوم وعربية اللعبة رغبة.",
+    "en": "Bread, water, shoes: needs. Album, toy car: wants."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الاحتياج شيء لازم نملكه لنعيش بأمان.",
+      "en": "A need is a must for safe living"
+     },
+     "why": {
+      "ar": "لأننا لا نعيش بأمان بدونه.",
+      "en": "Because we cannot live safely without it."
+     },
+     "wrong_why": {
+      "ar": "لأن الاحتياج هو ما نطلبه أكثر شيء.",
+      "en": "Because needs are what we ask for most"
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الرغبة شيء جميل لكن نعيش بدونه.",
+      "en": "A want is nice; we live without it"
+     },
+     "why": {
+      "ar": "نعيش ونتعلم بأمان بدون لعبة عربية.",
+      "en": "We live and learn safely without a toy car."
+     },
+     "wrong_why": {
+      "ar": "لأن الرغبات غالية دائما.",
+      "en": "Because wants are always expensive."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "الطعام والماء والبيت احتياجات.",
+      "en": "Food, water and a home are needs."
+     },
+     "why": {
+      "ar": "لازم نملكها لنعيش ونبقى بأمان.",
+      "en": "We must have them to live and be safe."
+     },
+     "wrong_why": {
+      "ar": "لأنها أغلى الأشياء ثمنا.",
+      "en": "Because they cost the most."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "حذاء المدرسة احتياج للمدرسة.",
+      "en": "School shoes are a need for school."
+     },
+     "why": {
+      "ar": "نحتاجه لنتعلم ونمشي بأمان.",
+      "en": "We need them to learn and walk safely."
+     },
+     "wrong_why": {
+      "ar": "لأن كل حذاء جديد احتياج.",
+      "en": "Because every new pair of shoes is a need."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الأسرة تخطط للاحتياجات أولا.",
+      "en": "A family plans needs first."
+     },
+     "why": {
+      "ar": "الاحتياجات تحمينا، فتأتي أولا.",
+      "en": "Needs keep us safe, so they come first."
+     },
+     "wrong_why": {
+      "ar": "لأن الاحتياجات أرخص من الرغبات دائما.",
+      "en": "Because needs are always cheaper than wants."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الشيء نفسه قد يكون احتياجا أو رغبة.",
+      "en": "An item can be a need or want"
+     },
+     "why": {
+      "ar": "ذلك يعتمد على الموقف.",
+      "en": "It depends on the situation."
+     },
+     "wrong_why": {
+      "ar": "لأن الجميع يحتاج الشيء نفسه.",
+      "en": "Because everyone needs the same things."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "لو أردت شيئا كثيرا فهو احتياج.",
+      "en": "Wanting it a lot makes it a need"
+     },
+     "why": {
+      "ar": "نسأل: هل نعيش ونتعلم بأمان بدونه؟",
+      "en": "Ask: can I live and learn safely without it?"
+     },
+     "wrong_why": {
+      "ar": "لأن الرغبة القوية تغير ما نحتاجه.",
+      "en": "Because strong wanting changes what we need."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "اللعبة الجديدة احتياج.",
+      "en": "A new game is a need."
+     },
+     "why": {
+      "ar": "نعيش ونتعلم بأمان بدون لعبة.",
+      "en": "We can live and learn safely without a game."
+     },
+     "wrong_why": {
+      "ar": "لأن اللعب يجعلنا سعداء.",
+      "en": "Because games make us happy."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الرغبات شيء سيئ.",
+      "en": "Wants are bad."
+     },
+     "why": {
+      "ar": "الرغبات لا بأس بها، ونخطط لها بعد الاحتياجات.",
+      "en": "Wants are fine; we plan for them after needs."
+     },
+     "wrong_why": {
+      "ar": "لأن الرغبات تضيع النقود في كل مرة.",
+      "en": "Because wants waste money every time."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "دفتر المدرسة رغبة.",
+      "en": "A school notebook is a want."
+     },
+     "why": {
+      "ar": "نحتاج الدفتر لنتعلم.",
+      "en": "We need a notebook to learn."
+     },
+     "wrong_why": {
+      "ar": "لأننا نستعير واحدا من صديق.",
+      "en": "Because we can borrow one from a friend."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "اللعبة احتياج إذا كانت عند صديقي.",
+      "en": "If friends have a toy, I need it"
+     },
+     "why": {
+      "ar": "الاحتياج لا يعتمد على ما يملكه الأصدقاء.",
+      "en": "A need does not depend on what friends have."
+     },
+     "wrong_why": {
+      "ar": "لأن الأصدقاء يعرفون ما هو الأفضل لي.",
+      "en": "Because friends know what is best for me."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الاحتياج والرغبة شيء واحد.",
+      "en": "Needs and wants are the same thing."
+     },
+     "why": {
+      "ar": "الاحتياج يحمينا، والرغبة جميلة فقط.",
+      "en": "Needs keep us safe; wants are only nice."
+     },
+     "wrong_why": {
+      "ar": "لأننا نستعمل الاثنين كل يوم.",
+      "en": "Because we use both every day."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "لرحلة المدرسة، أنهي حاجة هي احتياج؟",
+      "en": "For the school trip, which is a need?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "روبوت لعبة",
+        "en": "A toy robot"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "زجاجة مياه",
+        "en": "A water bottle"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "قبعة جديدة لامعة",
+        "en": "A new sparkly cap"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "محتاجين مية عشان نبقى كويسين في الرحلة.",
+      "en": "We need water to stay well on a trip."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في البيت، نشتري إيه الأول؟",
+      "en": "At home, what do we buy first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أرز للعشاء",
+        "en": "Rice for dinner"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حامل كعك مزخرف",
+        "en": "A fancy cake stand"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أنابيب شرب ملونة للحفلات",
+        "en": "Colourful party straws"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الأكل احتياج، فبيجي الأول.",
+      "en": "Food is a need, so it comes first."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "على المركب في النيل، أنهي حاجة هي رغبة؟",
+      "en": "On the Nile boat, which is a want?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "سترة نجاة",
+        "en": "A life jacket"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مياه للشرب",
+        "en": "Drinking water"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "سماعة موسيقى",
+        "en": "A music speaker"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نقدر نبقى في أمان من غير موسيقى.",
+      "en": "We can stay safe without music."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في المزرعة، الخرفان محتاجة إيه؟",
+      "en": "At the village farm, what do the sheep need?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "جرس ملون",
+        "en": "A colourful bell"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "شريط لامع",
+        "en": "A bright ribbon"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "طعام طازج",
+        "en": "Fresh food"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الخرفان محتاجة أكل عشان تعيش.",
+      "en": "Sheep need food to live."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "قايمة سلمى فيها احتياجات ورغبات. إيه أحسن خطة؟",
+      "en": "Salma's list has needs and wants. Best plan?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نشتري الأشياء الممتعة أولا ثم الاحتياجات",
+        "en": "Buy the fun things first, then needs"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نخطط للاحتياجات أولا ثم للرغبات",
+        "en": "Plan the needs first, then the wants"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نشتري فقط الأشياء التي نحبها",
+        "en": "Buy only the things we love"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الاحتياجات بتحمينا، فبتيجي الأول.",
+      "en": "Needs keep us safe, so they come first."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الجو شتا. هل الجاكيت احتياج؟",
+      "en": "It is winter. Is a jacket a need?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، في الشتاء يحمينا",
+        "en": "Yes, in winter it keeps us safe"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا، الجاكيت رغبة دائما",
+        "en": "No, a jacket is always a want"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، لأنني أريده كثيرا",
+        "en": "Yes, because I want it a lot"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الجاكيت بيحمينا من البرد.",
+      "en": "A jacket keeps us safe from the cold."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب كيف نصنف شيئا واحدا.",
+      "en": "Order how we sort one item."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار شيئا من القائمة",
+        "en": "We pick one item from the list"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نسأل: هل نعيش بأمان بدونه؟",
+        "en": "We ask: can we live safely without it?"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضعه في سلة الاحتياج أو الرغبة",
+        "en": "We put it in the need or want basket"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "ننتقل إلى الشيء التالي",
+        "en": "We move on to the next item"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطة أسرة لقائمة الشراء.",
+      "en": "Order a family shopping plan."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب كل ما نريد شراءه",
+        "en": "We write everything we might buy"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نفصل الاحتياجات عن الرغبات",
+        "en": "We split the needs from the wants"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نشتري الاحتياجات أولا",
+        "en": "We buy the needs first"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نفكر في رغبة بعد ذلك",
+        "en": "We think about a want after that"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا يحدث لو لم نملك هذا الشيء؟",
+     "en": "What happens if we do not have it?"
+    },
+    {
+     "ar": "هل الموقف يغير الجواب؟",
+     "en": "Does the situation change the answer?"
+    },
+    {
+     "ar": "هل هو للأمان أم للمتعة؟",
+     "en": "Is it for safety or for fun?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه احتياج واحد عندك النهارده؟",
+     "en": "What is one need you have today?"
+    },
+    {
+     "ar": "هتفرق بين الاحتياج والرغبة إمتى؟",
+     "en": "When will you tell a need from a want?"
+    }
+   ]
+  },
+  "ent.L04.s3": {
+   "intro": {
+    "ar": "يلا نحوش فلوسنا لهدف حلو!",
+    "en": "Let's save money for a nice goal!"
+   },
+   "worked": {
+    "ar": "لجين بتحوش 5 كل أسبوع لقصة بـ 40: 8 أسابيع.",
+    "en": "Lojain saves 5 weekly for a 40-pound book: 8 weeks."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "التحويش يعني نحتفظ بنقود الآن لنستعملها بعد ذلك",
+      "en": "Saving means keeping money now to use later"
+     },
+     "why": {
+      "ar": "نحتفظ بها من أجل هدف.",
+      "en": "We keep it for a goal."
+     },
+     "wrong_why": {
+      "ar": "لأن النقود المحوشة لا تصرف أبدا.",
+      "en": "Because saved money is never spent."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "حصالة عليها صورة الهدف تساعدنا.",
+      "en": "A jar with a goal picture helps us."
+     },
+     "why": {
+      "ar": "نرى نقودنا وهي تكبر.",
+      "en": "We see our money grow."
+     },
+     "wrong_why": {
+      "ar": "لأن الصورة تعني أننا جمعنا ما يكفي.",
+      "en": "Because the picture means we have enough."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "العد بمضاعفات 5 يساعدنا على معرفة الأسابيع.",
+      "en": "Counting by 5s helps us find the weeks."
+     },
+     "why": {
+      "ar": "5 و10 و15 و20 تظهر المجموع كل أسبوع.",
+      "en": "5, 10, 15, 20 shows the total each week."
+     },
+     "wrong_why": {
+      "ar": "لأن العد بمضاعفات 5 يجعل النقود تكبر أسرع.",
+      "en": "Because counting by 5s makes money grow faster."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "عند الوصول إلى الهدف نصرف عليه.",
+      "en": "At the goal, we can spend on it"
+     },
+     "why": {
+      "ar": "حوشنا من أجله عن قصد.",
+      "en": "We saved for it on purpose."
+     },
+     "wrong_why": {
+      "ar": "لأن النقود المحوشة تبقى في الحصالة دائما.",
+      "en": "Because saved money always stays in the jar."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "لوحة الملصقات تبين تحويشنا كل أسبوع.",
+      "en": "A sticker chart can show our weekly saving."
+     },
+     "why": {
+      "ar": "كل ملصق يمثل أسبوعا من التحويش.",
+      "en": "Each sticker shows one week of saving."
+     },
+     "wrong_why": {
+      "ar": "لأن الملصقات تضيف نقودا إلى الحصالة.",
+      "en": "Because stickers add money to the jar."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "التحويش يجعلنا مستعدين للمفاجآت.",
+      "en": "Saving helps us be ready for surprises."
+     },
+     "why": {
+      "ar": "يكون معنا بعض النقود عند الحاجة.",
+      "en": "We have some money when we need it."
+     },
+     "wrong_why": {
+      "ar": "لأن المفاجآت تكلف نقودا دائما.",
+      "en": "Because surprises always cost money."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "التحويش يعني ألا نصرف أبدا.",
+      "en": "Saving means never spending."
+     },
+     "why": {
+      "ar": "نحوش لهدف ثم نصرف عليه.",
+      "en": "We save for a goal, then spend on it."
+     },
+     "wrong_why": {
+      "ar": "لأن الصرف يفسد الحصالة دائما.",
+      "en": "Because spending always ruins a jar."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "المبلغ الصغير لا يجمع شيئا.",
+      "en": "A small amount does not add up."
+     },
+     "why": {
+      "ar": "5 كل أسبوع تصبح 40 بعد 8 أسابيع",
+      "en": "5 a week is 40 after 8 weeks"
+     },
+     "wrong_why": {
+      "ar": "لأن المبلغ الصغير ينفع فقط إذا حوشنا كثيرا.",
+      "en": "Because small amounts need a lot saved"
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "العد بمضاعفات 5 حتى 40 يحتاج 4 قفزات.",
+      "en": "Counting by 5s to 40 takes 4 jumps."
+     },
+     "why": {
+      "ar": "من 0 إلى 40 بمضاعفات 5: 8 قفزات.",
+      "en": "From 0 to 40 by 5s is 8 jumps."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 هو أول رقم في 40.",
+      "en": "Because 4 is the first digit in 40."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الحصالة تمتلئ وحدها.",
+      "en": "A jar of coins grows by itself."
+     },
+     "why": {
+      "ar": "تكبر عندما نضيف عملات كل أسبوع.",
+      "en": "It grows when we add coins each week."
+     },
+     "wrong_why": {
+      "ar": "لأن العملات تتضاعف إذا انتظرنا.",
+      "en": "Because coins multiply if we wait."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "5 كل أسبوع تصبح 20 بعد 5 أسابيع",
+      "en": "5 a week makes 20 in 5 weeks"
+     },
+     "why": {
+      "ar": "5 و10 و15 و20 تحتاج 4 أسابيع.",
+      "en": "5, 10, 15, 20 takes 4 weeks."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 جنيه تناسب 5 أسابيع.",
+      "en": "Because 5 pounds and 5 weeks match."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "التحويش ينفع مع الأوراق الكبيرة فقط.",
+      "en": "Saving only works with big notes."
+     },
+     "why": {
+      "ar": "العملات والأوراق الصغيرة تجمع أيضا.",
+      "en": "Coins and small notes add up too."
+     },
+     "wrong_why": {
+      "ar": "لأن الأوراق الكبيرة توصل للهدف أسرع.",
+      "en": "Because big notes reach the goal faster."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "الكورة بـ 30 جنيه. هناء بتحوش 5 كل أسبوع. كام أسبوع؟",
+      "en": "Ball: 30 pounds. Hana saves 5 a week. How many weeks?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5 أسابيع",
+        "en": "5 weeks"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 أسابيع",
+        "en": "6 weeks"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "7 أسابيع",
+        "en": "7 weeks"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "5 و10 و15 و20 و25 و30: 6 أسابيع.",
+      "en": "5, 10, 15, 20, 25, 30: 6 weeks."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أنهي خطة حصالة أحسن لهدف؟",
+      "en": "Which jar plan is best for a goal?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "حصالة عليها صورة الهدف",
+        "en": "A jar with a goal picture"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "عملات في جيوب كثيرة",
+        "en": "Coins in many pockets"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "حصالة بلا أي صورة",
+        "en": "A jar with no picture"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الصورة بتخلينا نشوف فلوسنا بتكبر.",
+      "en": "A picture helps us see our money grow."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "علي حوش 12 جنيه. التذكرة بـ 20. ناقص كام؟",
+      "en": "Ali saved 12 pounds. A ticket costs 20. How much more?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 جنيه",
+        "en": "6 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "10 جنيه",
+        "en": "10 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8 جنيه",
+        "en": "8 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "20 - 12 = 8 جنيه.",
+      "en": "20 - 12 = 8 pounds."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في مخيم الصحرا، سارة وصلت لهدفها. تعمل إيه؟",
+      "en": "At the desert camp, Sara reaches her goal. Now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لا تصرف النقود أبدا",
+        "en": "Never spend the money"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تصرفها على هدفها عن قصد",
+        "en": "Spend it on her goal on purpose"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تعطيها لأحد دون خطة",
+        "en": "Give it away without a plan"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "حوشت له، فتصرف عليه عن قصد.",
+      "en": "She saved for it, so she spends on purpose."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "إيه بداية حلوة للتحويش؟",
+      "en": "Which is a good way to start saving?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لا شيء لأن القليل لا يكفي",
+        "en": "Nothing, because small is not enough"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نصرف كل نقودنا في يوم واحد",
+        "en": "Spend all our money in one day"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 جنيه كل أسبوع في الحصالة",
+        "en": "5 pounds each week in a jar"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "المبالغ الصغيرة بتزيد كل أسبوع.",
+      "en": "Small amounts add up each week."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي هدف تحويش حلو؟",
+      "en": "Which is a good saving goal?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "قصة نضع صورتها على الحصالة",
+        "en": "A story book shown on the jar"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "بعض النقود لشيء ما يوما ما",
+        "en": "Some money for something someday"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "بلا هدف، فقط نجمع العملات",
+        "en": "No goal, just keep coins"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الهدف الواضح بصورة بيساعدنا.",
+      "en": "A clear goal with a picture helps us."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات التحويش لهدف.",
+      "en": "Order the steps of saving for a goal."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار هدفا ونضع صورته على الحصالة",
+        "en": "We pick a goal, picture on the jar"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "كل أسبوع نضع 5 جنيه ونلصق ملصقا",
+        "en": "Each week we add 5 pounds and a sticker"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نعد القفزات حتى نصل للهدف",
+        "en": "We count the jumps up to the goal"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "عند الوصول للهدف نصرف عليه",
+        "en": "At the goal, we spend on it"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب قصة لجين وكتابها.",
+      "en": "Order Lojain's story about her book."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "لجين تريد قصة بـ 40 جنيه",
+        "en": "Lojain wants a 40-pound book"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "في الأسبوع 1 تحوش 5 جنيه",
+        "en": "In week 1 she saves 5 pounds"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "في الأسبوع 2 يصبح معها 10 جنيه",
+        "en": "In week 2 she has 10 pounds"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "بعد 8 أسابيع معها 40 جنيه",
+        "en": "After 8 weeks she has 40 pounds"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ما الذي نريد أن نصل إليه؟",
+     "en": "What do we want to reach?"
+    },
+    {
+     "ar": "كم قفزة من 5 توصلنا إلى الهدف؟",
+     "en": "How many jumps of 5 reach the goal?"
+    },
+    {
+     "ar": "هل النقود محفوظة لشيء بعد ذلك؟",
+     "en": "Is the money kept for something later?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه هدفك للتحويش؟",
+     "en": "What is your saving goal?"
+    },
+    {
+     "ar": "كام جنيه هتحوش كل أسبوع؟",
+     "en": "How much will you save each week?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة تحويش لرحلة المترو",
+   "en": "A saving plan for a metro trip"
+  },
+  "stem": {
+   "ar": "نخطط لنحوش لرحلة في مترو المدينة.",
+   "en": "We plan to save for a metro trip."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نختار هدف الرحلة",
+     "en": "Choose the goal of the trip"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نصنف أشياء الرحلة إلى احتياجات ورغبات",
+     "en": "Sort trip items into needs and wants"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نعد ما معنا وما تكلفه الاحتياجات",
+     "en": "Count what we have and what needs cost"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نخطط للتحويش كل أسبوع ونعرض خطتنا",
+     "en": "Plan weekly saving and share our plan"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا نقرر قبل أي شيء آخر؟",
+    "en": "What do we decide before anything else?"
+   },
+   {
+    "ar": "أي خطوة تحتاج الأرقام من الخطوات السابقة؟",
+    "en": "Which step needs numbers from earlier steps?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مكتبة المدرسة",
+    "en": "School library"
+   },
+   "stem": {
+    "ar": "منى معاها ورقة 10. الدفتر 7 وعلامة الكتاب 5. تشتري إيه الأول؟",
+    "en": "Mona has a 10-pound note. Notebook: 7, bookmark: 5. Buy which first?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "الدفتر لأننا نحتاجه للدراسة",
+      "en": "The notebook, we use it to study"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "علامة الكتاب لأنها جميلة",
+      "en": "The bookmark, it is pretty"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "الاثنين دون عد النقود",
+      "en": "Both, without counting the money"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "الدراسة أولا: الاثنان بـ 12 والـ 10 لا تكفي.",
+    "en": "Study first: both cost 12, 10 is not enough."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "معرض العلوم",
+    "en": "Science fair"
+   },
+   "stem": {
+    "ar": "طقم العلوم بـ 20 جنيه ومع عمر 10. إيه الخطة؟",
+    "en": "A science kit costs 20 pounds. Omar has 10. Plan?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "ينتظر ولا يفعل شيئا",
+      "en": "Wait and do nothing"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "يحوش 5 جنيه كل أسبوع حتى 20",
+      "en": "Save 5 pounds a week until 20"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "يصرف الـ 10 على الحلوى أولا",
+      "en": "Spend the 10 on sweets first"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "10 + 5 + 5 = 20، يعني بعد أسبوعين.",
+    "en": "10 + 5 + 5 = 20, so after two weeks."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "خطوات نقود جيدة",
+   "en": "Good money steps"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: خطوة جيدة أو لا.",
+   "en": "Sort the actions: good step or not."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "خطوة جيدة",
+     "en": "A good step"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "ليست خطوة جيدة",
+     "en": "Not a good step"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نقرأ القيمة المكتوبة على الورقة",
+     "en": "Reading the value printed on a note"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نختار أكبر عملة لأنها كبيرة",
+     "en": "Picking the biggest coin because it is big"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نشتري الخبز قبل عربية اللعبة",
+     "en": "Buying bread before a toy car"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نشتري لعبة قبل حذاء المدرسة",
+     "en": "Buying a game before school shoes"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نضع 5 جنيه في الحصالة كل أسبوع",
+     "en": "Putting 5 pounds in the jar each week"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نصرف كل النقود على الرغبات قبل الاحتياجات",
+     "en": "Spending all the money on wants before needs"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل هذه الخطوة تحمينا وتوصلنا لهدف؟",
+    "en": "Is this step safe and for a goal?"
+   },
+   {
+    "ar": "لنفكر ماذا يحدث بعد أسبوع.",
+    "en": "Let's think about what happens next week."
+   }
+  ]
+ }
+}

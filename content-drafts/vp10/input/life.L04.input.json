@@ -1,0 +1,786 @@
+{
+ "domain": "life",
+ "level": 4,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L04.s1",
+   "name": {
+    "ar": "روتين النوم",
+    "en": "Sleep routines"
+   },
+   "card": {
+    "skill_id": "life.L04.s1",
+    "key_idea_en": "A regular bedtime routine helps my body get the sleep it needs to grow, learn and feel good.",
+    "key_idea_ar": "روتين النوم الثابت بيساعد جسمي ياخد النوم اللي محتاجه عشان يكبر ويتعلم ويبقى كويس.",
+    "why_it_matters_en": "Sleep helps memory, mood and energy for school and play.",
+    "why_it_matters_ar": "النوم بيساعد الذاكرة والمزاج والطاقة للمدرسة واللعب.",
+    "vocabulary": [
+     {
+      "en": "sleep",
+      "ar": "نوم"
+     },
+     {
+      "en": "bedtime",
+      "ar": "ميعاد النوم"
+     },
+     {
+      "en": "routine",
+      "ar": "روتين"
+     },
+     {
+      "en": "habit",
+      "ar": "عادة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What time do you usually go to bed?",
+     "question_ar": "بتنام الساعة كام عادة؟",
+     "expected": "The child gives a time."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L04.s1.1",
+      "belief_en": "Sleeping late on school nights is fine if I sleep more at the weekend.",
+      "belief_ar": "عادي أسهر أيام المدرسة لو نمت كتير في الإجازة.",
+      "fix_en": "Regular times each day help the body clock; a steady routine works better."
+     },
+     {
+      "id": "mc.life.L04.s1.2",
+      "belief_en": "Watching videos in bed helps me fall asleep.",
+      "belief_ar": "الفيديوهات في السرير بتخليني أنام.",
+      "fix_en": "Screens keep the brain busy; try a calm routine like a story or quiet talk."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Seif keeps feeling tired at school. His family makes a bedtime routine.",
+     "steps_en": [
+      "Screens off and put outside the bedroom.",
+      "Wash, brush teeth, pyjamas.",
+      "A short story with his dad.",
+      "Lights off at the same time each school night."
+     ],
+     "answer_en": "A 4-step routine at the same time every school night.",
+     "summary_ar": "سيف وعيلته عملوا روتين: الشاشة برا، يغسل سنانه، حكاية، ونوم في نفس الميعاد."
+    },
+    "concrete_representation": "A picture chart of the bedtime steps that the child ticks each night.",
+    "transfer_contexts": [
+     "Bedtime during Ramadan or holidays when family times change.",
+     "Getting ready for the first day back at school."
+    ],
+    "mastery_evidence": [
+     "Lists their own bedtime routine in order.",
+     "Explains one reason sleep matters.",
+     "Suggests a calm activity instead of screens in bed."
+    ],
+    "accuracy_notes": [
+     "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+     "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+     "Respect family schedules (e.g. Ramadan, summer heat)."
+    ],
+    "source_refs": [
+     "American Academy of Sleep Medicine consensus statement (Paruthi et al., 2016)",
+     "CASEL: Self-management"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L04.s2",
+   "name": {
+    "ar": "اختيارات الطعام",
+    "en": "Food choices"
+   },
+   "card": {
+    "skill_id": "life.L04.s2",
+    "key_idea_en": "Eating many different foods, with plenty of fruit, vegetables and water, gives my body energy to play and learn.",
+    "key_idea_ar": "لما آكل أكلات كتير مختلفة، وفيها فاكهة وخضار ومية كتير، جسمي ياخد طاقة يلعب ويتعلم.",
+    "why_it_matters_en": "Different foods give the body different things it needs.",
+    "why_it_matters_ar": "كل أكلة بتدي الجسم حاجة مختلفة محتاجها.",
+    "vocabulary": [
+     {
+      "en": "food",
+      "ar": "أكل"
+     },
+     {
+      "en": "fruit",
+      "ar": "فاكهة"
+     },
+     {
+      "en": "vegetables",
+      "ar": "خضار"
+     },
+     {
+      "en": "water",
+      "ar": "مية"
+     },
+     {
+      "en": "energy",
+      "ar": "طاقة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name a fruit you like.",
+     "question_ar": "قول فاكهة بتحبها.",
+     "expected": "Any fruit, e.g. guava, orange, banana."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L04.s2.1",
+      "belief_en": "Foods are either good or bad.",
+      "belief_ar": "الأكل يا كويس يا وحش.",
+      "fix_en": "Use 'every day' foods and 'sometimes' foods instead; all can fit in a family diet."
+     },
+     {
+      "id": "mc.life.L04.s2.2",
+      "belief_en": "Sugary drinks are as good as water when I am thirsty.",
+      "belief_ar": "العصير المتحلي زي المية بالظبط لما أعطش.",
+      "fix_en": "Water is the best drink for thirst; sweet drinks are 'sometimes' drinks."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Salma packs a school snack with her mum.",
+     "steps_en": [
+      "Choose a main food: aish baladi with cheese.",
+      "Add a fruit or vegetable: guava or cucumber.",
+      "Add a drink: a bottle of water.",
+      "Keep a sweet treat for 'sometimes'."
+     ],
+     "answer_en": "Bread and cheese, guava, and water: a mix of different foods.",
+     "summary_ar": "سلمى خدت عيش بالجبنة وجوافة ومية: أكلات مختلفة مع بعض."
+    },
+    "concrete_representation": "A plate picture split into parts: vegetables and fruit, bread or rice, beans, eggs or cheese, with a water glass.",
+    "transfer_contexts": [
+     "Choosing from a family breakfast: ful, eggs, cheese, vegetables.",
+     "Picking a snack at the school canteen."
+    ],
+    "mastery_evidence": [
+     "Builds a varied snack or meal from pictures.",
+     "Names water as the best drink for thirst.",
+     "Sorts foods into 'every day' and 'sometimes'."
+    ],
+    "accuracy_notes": [
+     "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+     "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+     "No medical or allergy advice; signpost to parents and doctors."
+    ],
+    "source_refs": [
+     "WHO Healthy diet fact sheet",
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L04.s3",
+   "name": {
+    "ar": "الحركة اليومية",
+    "en": "Daily movement"
+   },
+   "card": {
+    "skill_id": "life.L04.s3",
+    "key_idea_en": "Moving my body every day, through play, walking, sport or dancing, keeps me strong and happy.",
+    "key_idea_ar": "لما أحرك جسمي كل يوم، بلعب أو مشي أو رياضة أو رقص، بفضل قوي ومبسوط.",
+    "why_it_matters_en": "Moving helps my heart, muscles, bones, mood and sleep.",
+    "why_it_matters_ar": "الحركة بتساعد القلب والعضلات والعضم والمزاج والنوم.",
+    "vocabulary": [
+     {
+      "en": "move",
+      "ar": "يتحرك"
+     },
+     {
+      "en": "exercise",
+      "ar": "رياضة"
+     },
+     {
+      "en": "heart",
+      "ar": "قلب"
+     },
+     {
+      "en": "strong",
+      "ar": "قوي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Show me how you jump.",
+     "question_ar": "وريني بتنط إزاي.",
+     "expected": "The child jumps."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L04.s3.1",
+      "belief_en": "Only sport at a club counts as exercise.",
+      "belief_ar": "الرياضة في النادي بس هي اللي بتتحسب.",
+      "fix_en": "Walking to school, playing chase, dancing and taking the stairs all count."
+     },
+     {
+      "id": "mc.life.L04.s3.2",
+      "belief_en": "I need to do all my moving in one go.",
+      "belief_ar": "لازم أتحرك مرة واحدة كبيرة.",
+      "fix_en": "Short bits through the day add up."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Lojain lives in a flat and has no garden. She plans her moving for the day.",
+     "steps_en": [
+      "Morning: walks to the school bus with her mum (10 minutes).",
+      "Break time: plays chase with friends (15 minutes).",
+      "After school: dances to music at home (15 minutes).",
+      "Evening: takes the stairs and plays ball in the club (20 minutes)."
+     ],
+     "answer_en": "10 + 15 + 15 + 20 = 60 minutes of moving, in small parts.",
+     "summary_ar": "لجين اتحركت 60 دقيقة في اليوم على أجزاء صغيرة."
+    },
+    "concrete_representation": "A 'move bar' chart where the child colours one block for every 10 minutes of activity.",
+    "transfer_contexts": [
+     "Playing football in the street with neighbours (with adult permission).",
+     "Helping carry shopping bags from the market."
+    ],
+    "mastery_evidence": [
+     "Names 5 ways to move that fit their home and area.",
+     "Adds up activity minutes across a day.",
+     "Plans one active game with friends."
+    ],
+    "accuracy_notes": [
+     "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+     "Respect differing abilities; include children with disabilities; no body shaming.",
+     "Safety: in hot weather drink water and avoid the strongest midday sun."
+    ],
+    "source_refs": [
+     "WHO guidelines on physical activity and sedentary behaviour (2020)",
+     "CASEL: Self-management"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L04.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L04.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L04.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L04.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L04.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L04.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+    "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+    "No medical or allergy advice; signpost to parents and doctors."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L04.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+    "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+    "No medical or allergy advice; signpost to parents and doctors."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L04.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+    "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+    "No medical or allergy advice; signpost to parents and doctors."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L04.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+    "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+    "No medical or allergy advice; signpost to parents and doctors."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L04.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+    "Respect differing abilities; include children with disabilities; no body shaming.",
+    "Safety: in hot weather drink water and avoid the strongest midday sun."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L04.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+    "Respect differing abilities; include children with disabilities; no body shaming.",
+    "Safety: in hot weather drink water and avoid the strongest midday sun."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L04.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+    "Respect differing abilities; include children with disabilities; no body shaming.",
+    "Safety: in hot weather drink water and avoid the strongest midday sun."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L04.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+    "Respect differing abilities; include children with disabilities; no body shaming.",
+    "Safety: in hot weather drink water and avoid the strongest midday sun."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L04.s1",
+    "life.L04.s2",
+    "life.L04.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat).",
+    "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+    "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+    "No medical or allergy advice; signpost to parents and doctors.",
+    "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+    "Respect differing abilities; include children with disabilities; no body shaming.",
+    "Safety: in hot weather drink water and avoid the strongest midday sun."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L04.s1",
+    "life.L04.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat).",
+    "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+    "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+    "No medical or allergy advice; signpost to parents and doctors."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L04.s3",
+    "life.L04.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+    "Respect differing abilities; include children with disabilities; no body shaming.",
+    "Safety: in hot weather drink water and avoid the strongest midday sun.",
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L04.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L04.s1",
+    "life.L04.s2",
+    "life.L04.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "American Academy of Sleep Medicine consensus (Paruthi et al., 2016): children 6 to 12 years need 9 to 12 hours per 24 hours.",
+    "No medical advice; if a child has ongoing sleep problems, signpost to parents and a doctor.",
+    "Respect family schedules (e.g. Ramadan, summer heat).",
+    "WHO healthy diet guidance: eat a variety of foods, plenty of fruit and vegetables, limit free sugars and salt.",
+    "No dieting, weight or body-shape talk; no food shaming; respect family food, religious and economic contexts.",
+    "No medical or allergy advice; signpost to parents and doctors.",
+    "WHO 2020 guidelines: children and adolescents aged 5 to 17 should do an average of 60 minutes per day of moderate-to-vigorous physical activity, mostly aerobic.",
+    "Respect differing abilities; include children with disabilities; no body shaming.",
+    "Safety: in hot weather drink water and avoid the strongest midday sun."
+   ]
+  }
+ ]
+}
