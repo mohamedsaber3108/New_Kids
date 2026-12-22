@@ -75,12 +75,51 @@ try {
   await page.goto(base + '/try/life/life.L01.s1-practice-1', {waitUntil: 'networkidle'});
   ok('a mission outside the trial says so and offers the way back', /not here/.test(await page.locator('.trial-page h1').innerText()) && await page.locator('.trial-page a[href="/try/life"]').count() >= 1);
 
-  // keyboard: the first mission can be started with Tab and Enter
+  // keyboard only: Enter on Start, Tab to the first choice, Space to pick it, Tab to Check, Enter; the heading of the next step gets the focus
+  await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto(base + '/try/math', {waitUntil: 'networkidle'});
   await page.waitForSelector('.trial-card', {timeout: 10000});
   await page.locator('.trial-card a.btn').first().focus();
   await page.keyboard.press('Enter');
   ok('keyboard: Enter on Start opens the player', await page.waitForSelector('.mv2', {timeout: 10000}).then(() => true).catch(() => false));
+  const kmission = getMission(new URL(page.url()).pathname.split('/')[3]);
+  const key1 = kmission.keys[kmission.steps[0].activity.answer_key_ref];
+  const rightText = kmission.steps[0].activity.payload.options.find(o => o.id === key1.correct_ids[0]).text.en;
+  const stem1 = await page.locator('.mv2-stem').innerText();
+  await page.locator('.mv2 h2').focus();
+  let picked = false;
+  await page.keyboard.press('Tab');   // into the group of choices
+  for (let i = 0; i < 6 && !picked; i++) {
+    const label = await page.evaluate(() => document.activeElement?.closest('label')?.innerText || '');
+    if (label.trim() === rightText) { await page.keyboard.press('Space'); picked = await page.evaluate(() => !!document.activeElement?.checked); }
+    else await page.keyboard.press('ArrowDown');   // arrows move through a group of radio buttons
+  }
+  ok('keyboard: Tab reaches the right choice and Space picks it', picked);
+  let onCheck = false;
+  for (let i = 0; i < 12 && !onCheck; i++) {
+    await page.keyboard.press('Tab');
+    onCheck = await page.evaluate(() => document.activeElement?.textContent?.trim() === 'Check');
+  }
+  ok('keyboard: Tab reaches the Check button', onCheck);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(before => document.querySelector('.mv2-stem')?.innerText !== before, stem1, {timeout: 10000}).catch(() => {});
+  ok('keyboard: after a right answer the focus is on the heading of the next step', await page.evaluate(() => document.activeElement?.tagName === 'H2' && !!document.activeElement.closest('.mv2')));
+  ok('reduced motion: the player does not animate', await page.evaluate(() => { const el = document.querySelector('.mv2'); const cs = getComputedStyle(el); return cs.animationName === 'none' && (parseFloat(cs.transitionDuration) || 0) < 0.02; }));
+  // the end of a mission: the heading "Mission complete!" has the focus
+  await page.goto(base + '/try/life', {waitUntil: 'networkidle'});
+  await page.waitForSelector('.trial-card', {timeout: 10000});
+  await page.locator('.trial-card a.btn').first().click();
+  await page.waitForSelector('.mv2', {timeout: 15000});
+  const m2 = getMission(new URL(page.url()).pathname.split('/')[3]);
+  for (const [i, step] of m2.steps.entries()) {
+    const stemBefore = await page.locator('.mv2-stem').innerText();
+    await answerStep(page, m2, step);
+    if (i < m2.steps.length - 1) await page.waitForFunction(before => document.querySelector('.mv2-stem')?.innerText !== before, stemBefore, {timeout: 10000});
+  }
+  await page.waitForSelector('.trial-done', {timeout: 10000});
+  ok('at the end of a mission the focus is on the completion heading', await page.evaluate(() => document.activeElement?.tagName === 'H2' && !!document.activeElement.closest('.trial-done')));
+  if (process.env.SHOTS_DIR) await page.screenshot({path: process.env.SHOTS_DIR + '/trial-done-en-1280.png'});
+  await page.emulateMedia({reducedMotion: 'no-preference'});
 
   // Arabic at 390 px, right to left, no overflow
   const arabic = await browser.newContext({viewport: {width: 390, height: 844}});
@@ -91,6 +130,28 @@ try {
   await ap.waitForSelector('.trial-card', {timeout: 10000});
   ok('ar 390: Arabic heading, right to left, nothing overflows', /[\u0600-\u06FF]/.test(await ap.locator('.trial-page h1').innerText()) && await ap.evaluate(() => getComputedStyle(document.querySelector('.trial-page')).direction === 'rtl' && document.documentElement.scrollWidth <= window.innerWidth + 1));
   if (process.env.SHOTS_DIR) await ap.screenshot({path: process.env.SHOTS_DIR + '/trial-world-ar-390.png'});
+  await ap.goto(base + '/try/life/life.L01.s1-learn-1', {waitUntil: 'networkidle'});
+  await ap.waitForSelector('.mv2', {timeout: 15000});
+  ok('ar 390: the player is right to left, Arabic, and fits', await ap.evaluate(() => getComputedStyle(document.querySelector('.mv2')).direction === 'rtl' && document.querySelector('.mv2').getAttribute('dir') === 'rtl' && /[\u0600-\u06FF]/.test(document.querySelector('.mv2-stem').innerText) && document.documentElement.scrollWidth <= window.innerWidth + 1));
+  if (process.env.SHOTS_DIR) await ap.screenshot({path: process.env.SHOTS_DIR + '/trial-player-ar-390.png'});
+  const en390 = await browser.newContext({viewport: {width: 390, height: 844}});
+  const ep = await en390.newPage();
+  await ep.goto(base + '/', {waitUntil: 'networkidle'});
+  await ep.evaluate(() => localStorage.setItem('usamkids-lang', 'en'));
+  await ep.goto(base + '/try/life/life.L01.s1-learn-1', {waitUntil: 'networkidle'});
+  await ep.waitForSelector('.mv2', {timeout: 15000});
+  ok('en 390: the player is left to right and fits', await ep.evaluate(() => getComputedStyle(document.querySelector('.mv2')).direction === 'ltr' && document.documentElement.scrollWidth <= window.innerWidth + 1));
+  if (process.env.SHOTS_DIR) await ep.screenshot({path: process.env.SHOTS_DIR + '/trial-player-en-390.png'});
+  await ep.goto(base + '/try/life/life.L01.s1-practice-1', {waitUntil: 'networkidle'});
+  await ep.waitForSelector('.trial-page h1', {timeout: 10000});
+  if (process.env.SHOTS_DIR) await ep.screenshot({path: process.env.SHOTS_DIR + '/trial-not-here-en-390.png'});
+  await ap.goto(base + '/worlds', {waitUntil: 'networkidle'});
+  await ap.waitForSelector('.trial-strip', {timeout: 10000});
+  ok('ar 390: the worlds page strip fits', await ap.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  if (process.env.SHOTS_DIR) await ap.locator('.trial-strip').screenshot({path: process.env.SHOTS_DIR + '/worlds-strip-ar-390.png'});
+  await ap.goto(base + '/', {waitUntil: 'networkidle'});
+  ok('landing: the mini-mission leads to the trial', await ap.locator('a[data-uq="try-real-missions"]').count() === 1);
+  if (process.env.SHOTS_DIR) await ap.locator('#mini-mission').screenshot({path: process.env.SHOTS_DIR + '/landing-mini-ar-390.png'});
   await ap.goto(base + '/try', {waitUntil: 'networkidle'});
   await ap.waitForSelector('.trial-world', {timeout: 10000});
   ok('ar 390: the world list fits', await ap.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));

@@ -4,7 +4,7 @@
 //   GET  /api/trial/missions/:id                        the public view of one trial mission
 //   POST /api/trial/missions/:id/steps/:n/answer        {response} -> {correct, feedback, next_hint_available, resume}
 //   POST /api/trial/hint                                {mission_id, step, used} -> the next hint
-import {loadedMissions, getMission, isV2, missionPublic, scoreStep, hintFor, stepOf} from '../engines/activities/runtime.mjs';
+import {getMission, isV2, missionPublic, scoreStep, hintFor, stepOf} from '../engines/activities/runtime.mjs';
 
 export const TRIAL_PER_WORLD = 3;
 const DOMAIN_ORDER = ['ai', 'code', 'eng', 'ent', 'ct', 'math', 'life'];
@@ -16,29 +16,31 @@ const FEEDBACK = {
   incomplete: {ar: 'أكمل كل الحقول ثم اضغط تحقق.', en: 'Fill in every field, then press Check.'},
 };
 
-/** The trial missions: the first three "learn" missions of level 1 of each world that the runtime can play. */
+/** The trial missions: an explicit list, never derived. A mission added to the catalog later does not become free unless it is added here (and to src/catalog.jsx, checked by tests/trial.test.mjs). */
+export const TRIAL_IDS = Object.freeze(DOMAIN_ORDER.flatMap(d => [1, 2, 3].map(n => `${d}.L01.s${n}-learn-1`)));
+const TRIAL_SET = new Set(TRIAL_IDS);
+
+/** The trial missions the runtime can play now, grouped by world (a mission that failed the catalog checks is simply not offered). */
 export function trialWorlds() {
-  const out = [];
-  for (const domain of DOMAIN_ORDER) {
-    const missions = loadedMissions()
-      .filter(m => isV2(m) && m.domain === domain && m.level === 1 && m.kind === 'learn')
-      .sort((a, b) => String(a.id).localeCompare(String(b.id)))
-      .slice(0, TRIAL_PER_WORLD);
-    if (missions.length) out.push({domain, missions});
-  }
-  return out;
+  return DOMAIN_ORDER
+    .map(domain => ({domain, missions: TRIAL_IDS.filter(id => id.startsWith(domain + '.')).map(getMission).filter(m => m && isV2(m))}))
+    .filter(w => w.missions.length);
 }
 
 export function isTrialMission(id) {
-  return trialWorlds().some(w => w.missions.some(m => m.id === id));
+  return typeof id === 'string' && TRIAL_SET.has(id);
 }
+
+const wholeNumber = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
 
 /** h: method, p, req, res, json, fail, body, limited, clientIp */
 export async function handleTrialRoutes(h) {
   const {method, p, req, res, json, fail, body, limited, clientIp} = h;
   if (!p.startsWith('/api/trial/')) return false;
-  if (limited('trial:' + clientIp(req), 240)) return fail(res, 429, 'rate_limited'), true;
+  // reads and writes have their own bucket per address, so a burst of page loads never blocks the answers of a class behind one address
+  if (limited((method === 'GET' ? 'trial-read:' : 'trial-write:') + clientIp(req), 240)) return fail(res, 429, 'rate_limited'), true;
 
+  if (method !== 'GET' && method !== 'POST') return fail(res, 405, 'method_not_allowed'), true;
   if (method === 'GET' && p === '/api/trial/worlds') {
     return json(res, 200, {
       perWorld: TRIAL_PER_WORLD,
@@ -73,8 +75,11 @@ export async function handleTrialRoutes(h) {
     const b = await body(req);
     if (!b || typeof b !== 'object' || !('response' in b)) return fail(res, 400, 'invalid_response'), true;
     let result;
-    try { result = scoreStep(mission, stepN, b.response, Math.min(4, Math.max(0, Number(b.hintsUsed) || 0))); } catch (e) {
-      return fail(res, e.message === 'missing_key' ? 422 : 400, e.message === 'missing_key' ? 'mission_key_missing' : 'invalid_step'), true;
+    const hintsUsed = wholeNumber(b.hintsUsed, 4);
+    try { result = scoreStep(mission, stepN, b.response, hintsUsed); } catch (e) {
+      if (e.message === 'missing_key') return fail(res, 422, 'mission_key_missing'), true;
+      if (e.message === 'invalid_response') return fail(res, 400, 'invalid_response'), true;
+      return fail(res, 400, 'invalid_step'), true;
     }
     const numbers = mission.steps.map(s => s.n);
     const after = numbers.filter(n => n > stepN);
@@ -82,7 +87,7 @@ export async function handleTrialRoutes(h) {
       correct: result.correct,
       feedback_state: result.feedback_state,
       feedback: FEEDBACK[result.feedback_state],
-      next_hint_available: !!hintFor(mission, stepN, Math.min(4, Math.max(0, Number(b.hintsUsed) || 0))),
+      next_hint_available: !!hintFor(mission, stepN, hintsUsed),
       resume: result.correct ? (after.length ? after[0] : null) : stepN,
     }), true;
   }
