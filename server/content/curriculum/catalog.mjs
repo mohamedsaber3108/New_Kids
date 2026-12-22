@@ -38,6 +38,26 @@ export function importCatalog(db, at, file = catalogFile()) {
   return added;
 }
 
+/**
+ * VP-10: tie the catalog rows to the missions that are built for them. A mission names its brief in `spec_id`; its review status decides the row:
+ * published -> published (playable), auto_validated -> reviewed, anything else -> draft. A row whose mission is not loaded (it failed a check, or the file is gone)
+ * goes back to planned, so a child never sees "ready" for a mission that cannot be played. Run at boot, after the import.
+ */
+export function linkCatalog(db, missions, at) {
+  const bySpec = new Map();
+  for (const m of missions || []) if (m && m.spec_id) bySpec.set(m.spec_id, m);
+  const statusOf = m => (m.review?.status === 'published' ? 'published' : m.review?.status === 'auto_validated' ? 'reviewed' : 'draft');
+  const set = db.prepare('UPDATE catalog_missions SET status=?,content_id=?,updated_at=? WHERE id=? AND (status<>? OR content_id IS NOT ?)');
+  const reset = db.prepare("UPDATE catalog_missions SET status='planned',content_id=NULL,updated_at=? WHERE id=?");
+  let linked = 0;
+  const run = fn => { if (db.isTransaction) return fn(); db.exec('BEGIN IMMEDIATE'); try { fn(); db.exec('COMMIT'); } catch (e) { try { db.exec('ROLLBACK'); } catch { /* closed */ } throw e; } };
+  run(() => {
+    for (const [spec, m] of bySpec) { const st = statusOf(m); if (set.run(st, m.id, at, spec, st, m.id).changes) linked += 1; }
+    for (const r of db.prepare("SELECT id FROM catalog_missions WHERE content_id IS NOT NULL OR status<>'planned'").all()) if (!bySpec.has(r.id)) reset.run(at, r.id);
+  });
+  return linked;
+}
+
 const zero = () => ({planned: 0, draft: 0, reviewed: 0, published: 0});
 
 /** The numbers every screen shows: how many missions exist as briefs, how many can be played, and the split by status, world and level. */

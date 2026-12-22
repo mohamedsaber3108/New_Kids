@@ -1,5 +1,5 @@
 // T014 (P-34): load authored schema_version >= 2 missions. The factory writes this file; it starts empty.
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {setMissionCatalog} from './runtime.mjs';
 import {activityType, BATCH_3} from './registry.mjs';
 
@@ -44,12 +44,12 @@ export function missionProblems(mission) {
   return found;
 }
 
-export function loadMissionCatalog(file = new URL('../../content/missions-v2.json', import.meta.url)) {
+// VP-10: the missions built from the kit briefs live in one file per domain and level, in server/content/missions-v2/. They are loaded with the main file.
+export function loadMissionCatalog(file = new URL('../../content/missions-v2.json', import.meta.url), dir = new URL('../../content/missions-v2/', import.meta.url)) {
   let items = [];
-  try {
-    const parsed = JSON.parse(readFileSync(file, 'utf8'));
-    if (Array.isArray(parsed)) items = parsed;
-  } catch { items = []; }
+  const read = f => { try { const parsed = JSON.parse(readFileSync(f, 'utf8')); return Array.isArray(parsed) ? parsed : []; } catch { return []; } };
+  items = read(file);
+  try { for (const name of readdirSync(dir).filter(n => n.endsWith('.json')).sort()) items = items.concat(read(new URL(name, dir))); } catch { /* no folder yet */ }
   const v2 = items.filter(m => m && m.id && Number(m.schema_version) >= 2 && missionProblems(m).length === 0);
   setMissionCatalog(v2);
   return v2.length;

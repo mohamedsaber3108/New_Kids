@@ -35,7 +35,8 @@ import {GENERATOR_DEFINITIONS} from './engines/generators/definitions.mjs';
 import {publishedMissions, runtimeMission, importExistingContent} from './content/content-store.mjs';
 import {loadMissionCatalog} from './engines/activities/catalog.mjs';
 import {seedLevels} from './content/curriculum/levels.mjs';
-import {importCatalog} from './content/curriculum/catalog.mjs';
+import {importCatalog, linkCatalog} from './content/curriculum/catalog.mjs';
+import {loadedMissions} from './engines/activities/runtime.mjs';
 import {seedSkills,skillsForKey,activityItemKey,hintItemKey,SKILL_IDS} from './content/skills.seed.mjs';
 import {loadModels} from './engines/evidence.mjs';
 import {recordObservations,observationsOf,calibrationReport} from './engines/evidence-store.mjs';
@@ -168,6 +169,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   seedSkills(db);
   importExistingContent(db,missions,now());
   importCatalog(db,now());
+  linkCatalog(db,loadedMissions(),now());
   // T007: every simulation must have an evidence model; a damaged models file stops the boot
   const evidenceModels=loadModels({simulations,missions,skillIds:SKILL_IDS});
   seedLevels(db);

@@ -1,0 +1,785 @@
+{
+ "domain": "life",
+ "level": 1,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L01.s1",
+   "name": {
+    "ar": "يسمي المشاعر",
+    "en": "Name emotions"
+   },
+   "card": {
+    "skill_id": "life.L01.s1",
+    "key_idea_en": "All feelings are okay to have, and naming my feeling helps me understand it.",
+    "key_idea_ar": "كل الأحاسيس عادي نحس بيها، ولما أسمي إحساسي بفهمه أكتر.",
+    "why_it_matters_en": "When I can name a feeling, I can tell others and choose what to do next.",
+    "why_it_matters_ar": "لما أعرف اسم إحساسي أقدر أقول لغيري وأختار أعمل إيه.",
+    "vocabulary": [
+     {
+      "en": "feeling",
+      "ar": "إحساس"
+     },
+     {
+      "en": "happy",
+      "ar": "فرحان"
+     },
+     {
+      "en": "sad",
+      "ar": "زعلان"
+     },
+     {
+      "en": "angry",
+      "ar": "متضايق / غضبان"
+     },
+     {
+      "en": "scared",
+      "ar": "خايف"
+     },
+     {
+      "en": "worried",
+      "ar": "قلقان"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Show me a happy face and a sad face.",
+     "question_ar": "وريني وش فرحان ووش زعلان.",
+     "expected": "The child makes both faces."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L01.s1.1",
+      "belief_en": "Some feelings are bad and I should not have them.",
+      "belief_ar": "فيه أحاسيس وحشة ومينفعش أحس بيها.",
+      "fix_en": "Say: feelings are not good or bad, they are signals. What we do with them is what we choose."
+     },
+     {
+      "id": "mc.life.L01.s1.2",
+      "belief_en": "Boys should not feel scared or cry.",
+      "belief_ar": "الولاد مينفعش يخافوا أو يعيطوا.",
+      "fix_en": "Everyone, boys and girls, children and adults, feels scared or sad sometimes. Use stories of brave characters who felt scared."
+     },
+     {
+      "id": "mc.life.L01.s1.3",
+      "belief_en": "I can only feel one feeling at a time.",
+      "belief_ar": "مينفعش أحس بأكتر من إحساس في نفس الوقت.",
+      "fix_en": "Use a two-colour heart: e.g. happy to go to grandma's and sad to leave friends."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Youssef's football match at the club is cancelled because of the weather.",
+     "steps_en": [
+      "His body: tight face, heavy shoulders.",
+      "He asks himself: 'What am I feeling?'",
+      "He finds the word: 'I feel disappointed and a little angry.'",
+      "He tells his dad: 'I feel disappointed because I was ready to play.'"
+     ],
+     "answer_en": "Youssef names two feelings: disappointed and a little angry.",
+     "summary_ar": "يوسف عرف إنه محبط ومتضايق شوية، وقال لباباه."
+    },
+    "concrete_representation": "A feelings wheel or face cards (happy, sad, angry, scared, worried, excited) the child points to.",
+    "transfer_contexts": [
+     "Feeling nervous on the first day at a new school.",
+     "Feeling excited the night before Eid."
+    ],
+    "mastery_evidence": [
+     "Names at least 5 feelings and matches them to faces.",
+     "Names own feeling in a story situation.",
+     "Uses the sentence 'I feel ... because ...'."
+    ],
+    "accuracy_notes": [
+     "Never label a feeling as bad or forbidden; separate feelings from actions.",
+     "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+     "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA)."
+    ],
+    "source_refs": [
+     "CASEL: Self-awareness",
+     "Common Sense Education Digital Citizenship: Media Balance & Well-Being"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L01.s2",
+   "name": {
+    "ar": "يستخدم طرق التهدئة",
+    "en": "Use calm-down strategies"
+   },
+   "card": {
+    "skill_id": "life.L01.s2",
+    "key_idea_en": "When a big feeling comes, I can use a calm-down strategy, like slow breathing, before I act.",
+    "key_idea_ar": "لما ييجي إحساس كبير، أقدر أهدى بطريقة زي النفس البطيء قبل ما أتصرف.",
+    "why_it_matters_en": "A calm body helps me think and choose kind actions.",
+    "why_it_matters_ar": "لما جسمي يهدى بقدر أفكر وأختار تصرف كويس.",
+    "vocabulary": [
+     {
+      "en": "calm down",
+      "ar": "يهدى"
+     },
+     {
+      "en": "breathe slowly",
+      "ar": "ياخد نفس ببطء"
+     },
+     {
+      "en": "count",
+      "ar": "يعد"
+     },
+     {
+      "en": "break",
+      "ar": "استراحة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is one feeling you had today?",
+     "question_ar": "إيه إحساس حسيت بيه النهارده؟",
+     "expected": "The child names any feeling."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L01.s2.1",
+      "belief_en": "Calming down means my feeling was wrong.",
+      "belief_ar": "لما أهدى يبقى إحساسي كان غلط.",
+      "fix_en": "Say: the feeling is okay; calming down just helps the body so I can choose what to do."
+     },
+     {
+      "id": "mc.life.L01.s2.2",
+      "belief_en": "A calm-down trick works straight away every time.",
+      "belief_ar": "طريقة التهدئة لازم تنفع من أول ثانية.",
+      "fix_en": "Practise each strategy a few times when calm; try two if the first does not help, and ask an adult."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Farida's little brother breaks her clay model. She feels very angry.",
+     "steps_en": [
+      "She stops and puts her hands on her tummy.",
+      "'Smell the flower': breathe in slowly through the nose for 4 counts.",
+      "'Blow out the candle': breathe out slowly through the mouth.",
+      "She does it 3 times, then says: 'I feel angry. Mama, can you help me?'"
+     ],
+     "answer_en": "Three slow breaths, then she uses her words and asks for help.",
+     "summary_ar": "فريدة خدت 3 أنفاس بطيئة، وبعدين قالت إحساسها وطلبت مساعدة."
+    },
+    "concrete_representation": "A calm-down card with 4 pictures: flower and candle breathing, counting to 10, drinking water, a quiet corner.",
+    "transfer_contexts": [
+     "Feeling upset after a sibling takes the remote.",
+     "Feeling nervous before speaking at the school morning line."
+    ],
+    "mastery_evidence": [
+     "Shows flower and candle breathing correctly.",
+     "Picks a strategy that fits a situation.",
+     "Says what they do after calming down."
+    ],
+    "accuracy_notes": [
+     "Breathing guidance: slow and comfortable, never holding breath for long.",
+     "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told."
+    ],
+    "source_refs": [
+     "CASEL: Self-management"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L01.s3",
+   "name": {
+    "ar": "يطلب المساعدة",
+    "en": "Ask for help"
+   },
+   "card": {
+    "skill_id": "life.L01.s3",
+    "key_idea_en": "Asking for help is a smart, brave thing to do, and I know how to ask.",
+    "key_idea_ar": "إني أطلب مساعدة حاجة شجاعة، وأنا عارف أطلبها إزاي.",
+    "why_it_matters_en": "Some problems are too big or hard to solve alone.",
+    "why_it_matters_ar": "فيه مشاكل أكبر أو أصعب من إننا نحلها لوحدنا.",
+    "vocabulary": [
+     {
+      "en": "help",
+      "ar": "مساعدة"
+     },
+     {
+      "en": "ask",
+      "ar": "يطلب"
+     },
+     {
+      "en": "trusted adult",
+      "ar": "حد كبير بثق فيه"
+     },
+     {
+      "en": "problem",
+      "ar": "مشكلة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who can help you if you get lost in the mall?",
+     "question_ar": "مين يقدر يساعدك لو تهت في المول؟",
+     "expected": "A security guard, a shop worker, or a mum with children."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L01.s3.1",
+      "belief_en": "Asking for help means I am weak.",
+      "belief_ar": "لو طلبت مساعدة يبقى أنا ضعيف.",
+      "fix_en": "Share that doctors, pilots and teachers ask for help every day; asking is a skill."
+     },
+     {
+      "id": "mc.life.L01.s3.2",
+      "belief_en": "I should wait until the problem gets very big.",
+      "belief_ar": "أستنى لحد ما المشكلة تكبر قوي.",
+      "fix_en": "Small problems are easier to fix; ask early."
+     },
+     {
+      "id": "mc.life.L01.s3.3",
+      "belief_en": "If one adult does not listen, nobody will.",
+      "belief_ar": "لو حد كبير ماسمعنيش، يبقى محدش هيسمعني.",
+      "fix_en": "Keep asking: try another trusted adult until someone helps."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ali does not understand the homework and feels stuck.",
+     "steps_en": [
+      "He notices: 'I tried twice and I am still stuck.'",
+      "He chooses who to ask: his big sister.",
+      "He says: 'Can you help me with question 3? I don't understand the first step.'",
+      "She explains the first step and he finishes the rest."
+     ],
+     "answer_en": "Ali asked early, clearly, and got just the help he needed.",
+     "summary_ar": "علي طلب مساعدة بدري وقال بالظبط محتاج إيه."
+    },
+    "concrete_representation": "A 'help hand': five fingers, each with a person the child can ask (parent, grandparent, teacher, school social worker, older sibling or relative).",
+    "transfer_contexts": [
+     "Asking the teacher to repeat an instruction.",
+     "Telling a parent when someone online makes you uncomfortable."
+    ],
+    "mastery_evidence": [
+     "Names 3 trusted adults they can ask.",
+     "Uses a clear help sentence: 'Can you help me with ...?'.",
+     "Says what to do if the first adult is busy."
+    ],
+    "accuracy_notes": [
+     "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+     "Never suggest a child keeps a worry secret from all adults."
+    ],
+    "source_refs": [
+     "CASEL: Relationship skills",
+     "CASEL: Self-management"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L01.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L01.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L01.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L01.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L01.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L01.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Breathing guidance: slow and comfortable, never holding breath for long.",
+    "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L01.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Breathing guidance: slow and comfortable, never holding breath for long.",
+    "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L01.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Breathing guidance: slow and comfortable, never holding breath for long.",
+    "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L01.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Breathing guidance: slow and comfortable, never holding breath for long.",
+    "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L01.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+    "Never suggest a child keeps a worry secret from all adults."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L01.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+    "Never suggest a child keeps a worry secret from all adults."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L01.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+    "Never suggest a child keeps a worry secret from all adults."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L01.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+    "Never suggest a child keeps a worry secret from all adults."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L01.s1",
+    "life.L01.s2",
+    "life.L01.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA).",
+    "Breathing guidance: slow and comfortable, never holding breath for long.",
+    "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told.",
+    "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+    "Never suggest a child keeps a worry secret from all adults."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L01.s1",
+    "life.L01.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA).",
+    "Breathing guidance: slow and comfortable, never holding breath for long.",
+    "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L01.s3",
+    "life.L01.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+    "Never suggest a child keeps a worry secret from all adults.",
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA)."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L01.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L01.s1",
+    "life.L01.s2",
+    "life.L01.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Never label a feeling as bad or forbidden; separate feelings from actions.",
+    "Non-clinical: do not use words like depression or anxiety disorder; if a child seems very upset often, signpost to a trusted adult.",
+    "Glossary: feeling = 'إحساس' (ar-EG) / 'شعور' (MSA).",
+    "Breathing guidance: slow and comfortable, never holding breath for long.",
+    "Strategies are not therapy; for frequent or very strong feelings, a trusted adult should be told.",
+    "Trusted adults are chosen with the family; include school staff such as the social worker (الأخصائي الاجتماعي).",
+    "Never suggest a child keeps a worry secret from all adults."
+   ]
+  }
+ ]
+}

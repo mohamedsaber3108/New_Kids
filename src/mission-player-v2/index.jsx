@@ -64,7 +64,10 @@ export function Activity({activity, lang, tr, onResponse, band}) {
     </div>;
   }
   if (type === 'sort' || type === 'categorize_table') {
-    const assignments = value?.bins || {};
+    // The answer is {bins: {targetId: [itemIds]}}; the selects need item -> target, so the answer is turned around here. (Before this, a second choice
+    // mixed the two shapes and the bins were wrong once more than one item was placed.)
+    const assignments = {};
+    for (const [targetId, itemIds] of Object.entries(value?.bins || {})) for (const itemId of Array.isArray(itemIds) ? itemIds : []) assignments[itemId] = targetId;
     const choose = (itemId, targetId) => {
       const bins = {};
       for (const t of p.targets || []) bins[t.id] = [];
