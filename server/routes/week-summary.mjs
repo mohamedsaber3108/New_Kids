@@ -3,7 +3,7 @@
 // and counts, never answers, keys or the child's own text.
 import {loadedMissions, isV2} from '../engines/activities/runtime.mjs';
 import {dueForLearner} from '../engines/review-store.mjs';
-import {today} from './today.mjs';
+import {today, completedAt} from './today.mjs';
 
 const WEEK_MS = 7 * 864e5;
 const GAP_MS = 5 * 60e3; // a pause longer than five minutes is not counted as work
@@ -21,15 +21,19 @@ export function minutesWorked(db, learnerId, since) {
 
 function finishedThisWeek(db, learnerId, since) {
   const byId = new Map(loadedMissions().filter(isV2).map(m => [m.id, m]));
-  const rows = db.prepare('SELECT mission_id, SUM(correct) AS ok, MAX(updated_at) AS last FROM mission_step_progress WHERE learner_id=? GROUP BY mission_id HAVING MAX(updated_at)>=? ORDER BY last DESC').all(learnerId, since.toISOString());
-  return rows.filter(r => byId.has(r.mission_id) && r.ok >= byId.get(r.mission_id).steps.length)
-    .map(r => ({id: r.mission_id, at: r.last, domain: byId.get(r.mission_id).domain, level: byId.get(r.mission_id).level, title: byId.get(r.mission_id).title}));
+  const ok = new Map(db.prepare('SELECT mission_id, SUM(correct) AS ok FROM mission_step_progress WHERE learner_id=? GROUP BY mission_id').all(learnerId).map(r => [r.mission_id, r.ok]));
+  const from = since.toISOString();
+  return [...completedAt(db, learnerId)]
+    .filter(([id, at]) => at >= from && byId.has(id) && (ok.get(id) || 0) >= byId.get(id).steps.length)
+    .sort((a, b) => (a[1] < b[1] ? 1 : -1))
+    .map(([id, at]) => ({id, at, domain: byId.get(id).domain, level: byId.get(id).level, title: byId.get(id).title}));
 }
 
 function reviewSkills(db, learnerId, now) {
   const due = dueForLearner(db, learnerId, now);
   const ids = due.items.filter(i => i.type === 'skill').map(i => i.id).slice(0, 3);
-  const names = ids.length ? db.prepare(`SELECT id,name_ar,name_en FROM skills WHERE id IN (${ids.map(() => '?').join(',')})`).all(...ids) : [];
+  const rows = ids.length ? db.prepare(`SELECT id,name_ar,name_en FROM skills WHERE id IN (${ids.map(() => '?').join(',')})`).all(...ids) : [];
+  const names = ids.map(id => rows.find(r => r.id === id)).filter(r => r && r.name_ar && r.name_en);
   return {due: due.total, skills: names.map(n => ({id: n.id, ar: n.name_ar, en: n.name_en}))};
 }
 

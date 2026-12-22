@@ -3,6 +3,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Character, lookForAge} from '../ui/Companion';
 import {companions} from '../data';
+import {streakWords} from '../streak-words.js';
 import {api} from '../api.js';
 import './mission-player-v2.css';
 
@@ -227,7 +228,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   const step = mission.steps.find(s => s.n === stepN);
   if ((done || !step) && trial) return <div className="mv2-done">{trial.renderDone(missionId)}</div>;
   if (done || !step) return <div className="mv2-done"><Character person={guideOf(mission)} size="lg" look={lookForAge(mission.band)} mood="happy"/><h2 ref={headingRef} tabIndex={-1}>{tr('أكملت المهمة!', 'Mission complete!')}</h2>
-    {after && <p className="mv2-reward" data-testid="reward">{tr('مهمات اليوم', 'Missions today')}: <bdi dir="ltr">{after.goal.count} / {after.goal.target}</bdi>{after.streak > 0 ? ' · ' + after.streak + ' ' + tr('يوم متتالٍ', 'days in a row') : ''}</p>}
+    {after && <p className="mv2-reward" data-testid="reward">{tr('مهمات اليوم', 'Missions today')}: <bdi dir="ltr">{after.goal.count} / {after.goal.target}</bdi>{after.streak > 0 ? <> · <bdi dir="ltr">{after.streak}</bdi> {streakWords(after.streak, tr)}</> : null}</p>}
     {after?.plan && <div className="mv2-next" data-testid="next-step"><p>{tr('الخطوة التالية', 'Next step')}: <strong>{lang === 'ar' ? after.plan.title.ar : after.plan.title.en}</strong></p><button className="btn primary" onClick={() => nav('/app/missions/v2/' + after.plan.id)}>{tr('ابدأ', 'Start')}</button></div>}
     <div className="mv2-actions"><button className="btn outline" onClick={() => nav('/app')}>{tr('بيتي', 'My home')}</button><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div></div>;
 

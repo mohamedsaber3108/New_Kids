@@ -130,7 +130,12 @@ try {
   const nextTitle = await kid.locator('[data-testid=next-step] strong').innerText();
   ok('the next step is another mission', nextTitle.length > 0 && !(await kid.locator('.mv2-done').innerText()).includes('undefined'));
   await shot(kid, 'mission-done-en-1280');
-  await kid.locator('.mv2-done').getByRole('button', {name: 'My home'}).click();
+  // the next step opens a fresh mission, not the "complete" screen of the one just played
+  await kid.locator('[data-testid=next-step] button').click();
+  await kid.waitForSelector('.mv2-stem', {timeout: 15000});
+  ok('the next step starts at step 1 of a new mission', await kid.locator('.mv2-done').count() === 0 && /^Step 1 \//.test((await kid.locator('.mv2-progress').innerText()).trim()));
+  await kid.goto(origin + '/app', {waitUntil: 'networkidle'});
+
   await kid.waitForSelector('[data-testid=child-home]', {timeout: 15000});
   await kid.waitForSelector('[data-testid=plan-card]', {timeout: 15000});
   ok('back home the plan has moved on to a different mission', decodeURIComponent((await kid.locator('.plan-start').getAttribute('href')).split('/').pop()) !== missionId);

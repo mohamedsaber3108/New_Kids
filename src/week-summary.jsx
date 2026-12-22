@@ -23,11 +23,11 @@ export function WeekSummary({tr}) {
       <h3>{c.nickname}</h3>
       <dl>
         <dt>{tr('أنهى هذا الأسبوع', 'Finished this week')}</dt>
-        <dd data-testid="week-finished">{c.finished.count}{c.finished.items.length > 0 && <ul className="week-list">{c.finished.items.map(m => <li key={m.id}>{pick(m.title)} <small>({name(m.domain)} · {tr('المستوى', 'Level')} {m.level})</small></li>)}</ul>}</dd>
+        <dd data-testid="week-finished"><bdi dir="ltr">{c.finished.count}</bdi>{c.finished.items.length > 0 && <ul className="week-list">{c.finished.items.map(m => <li key={m.id}>{pick(m.title)} <small>({name(m.domain)} · {tr('المستوى', 'Level')} {m.level})</small></li>)}</ul>}</dd>
         <dt>{tr('وقت العمل تقريبًا', 'About how long')}</dt>
-        <dd data-testid="week-minutes">{c.minutes} {tr('دقيقة', 'min')}</dd>
+        <dd data-testid="week-minutes"><bdi dir="ltr">{c.minutes}</bdi> {tr('دقيقة', 'min')}</dd>
         <dt>{tr('جاهز للمراجعة', 'Ready to look at again')}</dt>
-        <dd data-testid="week-review">{c.review.due}{c.review.skills.length > 0 && <small> ({c.review.skills.map(pick).join('، ')})</small>}</dd>
+        <dd data-testid="week-review"><bdi dir="ltr">{c.review.due}</bdi>{c.review.skills.length > 0 && <small> ({c.review.skills.map(pick).join(lang === 'ar' ? '، ' : ', ')})</small>}</dd>
         <dt>{tr('الخطوة التالية', 'Next step')}</dt>
         <dd data-testid="week-next">{c.next ? <>{pick(c.next.title)} <small>({name(c.next.domain)})</small></> : tr('لا شيء مفتوح الآن', 'Nothing open right now')}</dd>
       </dl>

@@ -8,6 +8,7 @@ import {WorldIcon} from './ui/WorldIcon.jsx';
 import {SpaLink} from './spa-link.jsx';
 import {DOMAIN_NAME} from './catalog.jsx';
 import {companions} from './data';
+import {streakWords} from './streak-words.js';
 import './child-home.css';
 
 export function ChildHome({tr, lang, nav, nickname, companionId}) {
@@ -24,7 +25,7 @@ export function ChildHome({tr, lang, nav, nickname, companionId}) {
   const heading = <h1>{tr('أهلًا', 'Hi')} {nickname || tr('يا مستكشف', 'explorer')}!</h1>;
   if (failed) return <div className="app-content child-home"><div className="child-hero">{heading}<p role="alert">{tr('تعذّر تحميل صفحتك. حاول مرة أخرى بعد قليل.', 'We could not load your page. Please try again in a moment.')}</p></div></div>;
   if (!data) return <div className="app-content child-home"><p role="status">{tr('نجهّز يومك…', 'Getting your day ready…')}</p></div>;
-  const {plan, reviews, streak, goal, worlds, totals} = data;
+  const {plan, reviews, streak, goal, worlds, totals, gated} = data;
   return <div className="app-content child-home" data-testid="child-home">
     <section className="child-hero" aria-labelledby="child-today">
       <div className="child-hero-art"><Character person={person} size="xl" live mood={goal.met ? 'happy' : 'idle'}/></div>
@@ -37,13 +38,13 @@ export function ChildHome({tr, lang, nav, nickname, companionId}) {
           <p className="plan-reason">{lang === 'ar' ? plan.reason.ar : plan.reason.en}</p>
           <SpaLink className="btn primary plan-start" href={'/app/missions/v2/' + encodeURIComponent(plan.id)} nav={nav}>{tr('ابدأ الآن', 'Start now')} <Arrow size={17} aria-hidden="true"/></SpaLink>
           {data.practice && <SpaLink className="plan-practice" href={'/app/practice/generated/' + encodeURIComponent(data.practice)} nav={nav} data-testid="plan-practice">{tr('تدرّب على هذه المهارة', 'Practice this skill')}</SpaLink>}
-        </div> : <div className="plan-card" data-testid="plan-empty"><p className="plan-title">{tr('أنهيت كل ما هو مفتوح لك الآن. اختر عالمًا لتكتشف المزيد.', 'You finished everything that is open to you. Pick a world to see more.')}</p></div>}
+        </div> : <div className="plan-card" data-testid="plan-empty"><p className="plan-title">{gated ? tr('باقي المستويات تُفتح مع باقة. اطلب من أحد والديك أن يفتحها لك.', 'The next levels open with a plan. Ask a parent to open them for you.') : tr('أنهيت كل ما هو مفتوح لك الآن. اختر عالمًا لتكتشف المزيد.', 'You finished everything that is open to you. Pick a world to see more.')}</p></div>}
       </div>
     </section>
     <ul className="child-stats" aria-label={tr('يومك', 'Your day')}>
       <li data-testid="stat-goal"><Target aria-hidden="true"/><strong><bdi dir="ltr">{goal.count} / {goal.target}</bdi></strong><small>{goal.met ? tr('هدف اليوم تحقق', 'Today’s goal is done') : tr('مهمات اليوم', 'Missions today')}</small></li>
-      <li data-testid="stat-streak"><Flame aria-hidden="true"/><strong>{streak}</strong><small>{streak === 1 ? tr('يوم متتالٍ', 'day in a row') : tr('أيام متتالية', 'days in a row')}</small></li>
-      <li data-testid="stat-reviews"><Brain aria-hidden="true"/><strong>{reviews.today}</strong><small>{reviews.today ? tr('أفكار جاهزة لنراجعها', 'ideas ready to look at again') : tr('لا مراجعة الآن', 'nothing to review now')}</small></li>
+      {streak > 0 && <li data-testid="stat-streak"><Flame aria-hidden="true"/><strong><bdi dir="ltr">{streak}</bdi></strong><small>{streakWords(streak, tr)}</small></li>}
+      <li data-testid="stat-reviews"><Brain aria-hidden="true"/><strong><bdi dir="ltr">{reviews.today}</bdi></strong><small>{reviews.today ? tr('أفكار جاهزة لنراجعها', 'ideas ready to look at again') : tr('لا مراجعة الآن', 'nothing to review now')}</small></li>
     </ul>
     {reviews.today > 0 && <p className="child-review"><SpaLink href="/app/practice" nav={nav}>{tr('راجع الآن', 'Look at them now')} <Arrow size={16} aria-hidden="true"/></SpaLink></p>}
     <section aria-labelledby="child-worlds">
@@ -57,7 +58,7 @@ export function ChildHome({tr, lang, nav, nickname, companionId}) {
           <small><bdi dir="ltr">{w.done} / {w.total}</bdi> {tr('مهمة', 'missions')}</small>
         </SpaLink>
       </li>)}</ul>
-      <p className="child-total">{tr('مهماتك المكتملة', 'Missions you finished')}: {totals.done}</p>
+      <p className="child-total">{tr('مهماتك المكتملة', 'Missions you finished')}: <bdi dir="ltr">{totals.done}</bdi></p>
     </section>
   </div>;
 }

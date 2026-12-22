@@ -36,11 +36,16 @@ function streakOf(db, learnerId, now) {
   return streak;
 }
 
-function finishedToday(db, learnerId, missions, done, now) {
+/** When each mission was finished: the time of its first "completed" event (a replayed step does not move it). */
+export function completedAt(db, learnerId) {
+  return new Map(db.prepare("SELECT object_id, MIN(at) AS at FROM learning_events WHERE learner_id=? AND verb='completed' AND object_type='mission' GROUP BY object_id").all(learnerId).map(r => [r.object_id, r.at]));
+}
+
+function finishedToday(db, learnerId, done, now) {
   const today = dayOf(now);
-  const rows = db.prepare('SELECT mission_id, MAX(updated_at) AS last FROM mission_step_progress WHERE learner_id=? GROUP BY mission_id').all(learnerId);
-  const mine = new Set(missions.map(m => m.id));
-  return rows.filter(r => mine.has(r.mission_id) && done.has(r.mission_id) && String(r.last || '').slice(0, 10) === today).length;
+  let n = 0;
+  for (const [id, at] of completedAt(db, learnerId)) if (done.has(id) && String(at).slice(0, 10) === today) n++;
+  return n;
 }
 
 const brief = m => ({id: m.id, domain: m.domain, world: DOMAIN_WORLD[m.domain], level: m.level, kind: m.kind, title: m.title, band: m.band, companion: m.companion || null});
@@ -50,7 +55,7 @@ export function planFor(db, learnerId, snap, ordered, done, canPlay, now) {
   const left = ordered.filter(m => !done.has(m.id) && canPlay(m));
   if (!left.length) return null;
   let action = null;
-  try { action = actionFor(db, learnerId, snap, now); } catch { action = null; }
+  try { action = actionFor(db, learnerId, snap, now); } catch (e) { console.error('today: next-best-action failed:', e.message); action = null; }
   const bySkill = action?.skillId && left.filter(m => (m.skill_ids || []).includes(action.skillId)).sort((a, b) => (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9))[0];
   if (bySkill) return {mission: bySkill, reason: {ar: action.reasonAr, en: action.reasonEn}, code: action.reasonCode};
   const home = LEGACY_TO_DOMAIN[snap.placement?.recommendedWorld];
@@ -62,11 +67,12 @@ export function planFor(db, learnerId, snap, ordered, done, canPlay, now) {
 export function today(db, learnerId, snap, now, planGate, practiceOn) {
   const ordered = orderedMissions();
   const done = doneIds(db, learnerId, ordered);
-  const canPlay = m => !planGate || planGate(m.level).ok;
+  const gates = new Map();
+  const canPlay = m => { if (!planGate) return true; if (!gates.has(m.level)) gates.set(m.level, planGate(m.level).ok); return gates.get(m.level); };
   const plan = planFor(db, learnerId, snap, ordered, done, canPlay, now);
   const reviews = dueForLearner(db, learnerId, now);
   const target = snap.dailyGoal?.target || snap.dailyGoal || 2;
-  const count = finishedToday(db, learnerId, ordered, done, now);
+  const count = finishedToday(db, learnerId, done, now);
   const worlds = DOMAINS.map(id => {
     const all = ordered.filter(m => m.domain === id);
     const next = all.find(m => !done.has(m.id) && canPlay(m));
@@ -74,6 +80,8 @@ export function today(db, learnerId, snap, now, planGate, practiceOn) {
   });
   return {
     plan: plan ? {...brief(plan.mission), reason: plan.reason, code: plan.code} : null,
+    // no step to offer because a plan is needed for what is left (not because the child finished everything)
+    gated: !plan && ordered.some(m => !done.has(m.id) && !canPlay(m)),
     // the skill of today's step, when generated practice is open for it (flag GENERATED_PRACTICE and a generator that is switched on)
     practice: plan && practiceOn && (plan.mission.skill_ids || []).find(id => practiceOn(id)) || null,
     reviews: {due: reviews.total, today: reviews.items.length, cap: reviews.cap, doneToday: reviews.doneToday},

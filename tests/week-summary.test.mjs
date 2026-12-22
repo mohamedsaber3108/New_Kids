@@ -62,9 +62,12 @@ test('finished missions and minutes show up; old work does not', async () => {
   for (const step of mission.steps) app.db.prepare('INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,1,0,1,?)').run(kidId, mission.id, step.n, '{}', recent);
   const older = loadedMissions().filter(isV2)[1];
   for (const step of older.steps) app.db.prepare('INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,1,0,1,?)').run(kidId, older.id, step.n, '{}', old);
+  app.db.prepare("INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,dedupe_key) VALUES('c1',?,?,'completed','mission',?,'c1')").run(kidId, recent, mission.id);
+  app.db.prepare("INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,dedupe_key) VALUES('c2',?,?,'completed','mission',?,'c2')").run(kidId, old, older.id);
   const base0 = Date.now() - 3600e3;
   [0, 60e3, 120e3, 180e3].forEach((d, i) => event('w' + i, new Date(base0 + d).toISOString()));
   event('far', new Date(base0 + 3600e3 / 2).toISOString()); // a long pause before it: not counted
+  app.db.prepare('UPDATE mission_step_progress SET updated_at=? WHERE mission_id=?').run(recent, older.id); // a replayed step of an old mission
   const c = (await call('/api/parents/week', {cookie: await login('week@example.test')})).data.children[0];
   assert.equal(c.finished.count, 1);
   assert.equal(c.finished.items[0].id, mission.id);

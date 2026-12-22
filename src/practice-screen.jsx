@@ -1,7 +1,7 @@
 // VP-7: the child's screen for generated practice (flag GENERATED_PRACTICE, answered by /api/learner/practice/*).
 // One item at a time, scored on the server. A missed answer costs nothing: the child is invited to try another one.
 // With the flag off, or no generator for the skill, the page says so calmly. A free family that used the day's items is told to come back tomorrow.
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {api} from './api.js';
 import {Activity} from './mission-player-v2/index.jsx';
 import {Character} from './ui/Companion.jsx';
@@ -36,6 +36,7 @@ export function GeneratedPractice({tr, lang, nav, skillId}) {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [round, setRound] = useState(0);
+  const sending = useRef(false);
   const load = useCallback(() => {
     if (!SKILL.test(skillId || '')) { setState({kind: 'closed', code: 'no_generator'}); return () => {}; }
     let alive = true;
@@ -49,17 +50,18 @@ export function GeneratedPractice({tr, lang, nav, skillId}) {
 
   async function check() {
     const body = answerBody(response);
-    if (!body || busy) return;
+    if (!body || busy || sending.current) return;
+    sending.current = true;
     setBusy(true);
     try { setResult(await api('/learner/practice/' + state.token + '/answer', {method: 'POST', body})); }
     catch (e) { setState({kind: 'closed', code: e.message === 'item_expired' ? 'item_expired' : e.message}); }
-    finally { setBusy(false); }
+    finally { sending.current = false; setBusy(false); }
   }
   const guide = companions[0];
   const wrap = children => <div className="app-content practice-screen" data-testid="generated-practice">{children}</div>;
   if (state.kind === 'loading') return wrap(<p role="status">{tr('نجهّز سؤالًا…', 'Getting a question ready…')}</p>);
   if (state.kind === 'closed') return wrap(<div className="practice-closed" data-testid="practice-closed" data-code={state.code}><Character person={guide} size="lg" mood="idle"/><p role="status">{state.code === 'item_expired' ? tr('انتهى وقت هذا السؤال. سنجهّز آخر.', 'This question timed out. We will get another one.') : messageFor(state.code, tr)}</p>
-    <div className="practice-actions">{state.code === 'item_expired' ? <button className="btn primary" onClick={() => setRound(r => r + 1)}>{tr('سؤال آخر', 'Another one')}</button> : null}<button className="btn outline" onClick={() => nav('/app')}>{tr('بيتي', 'My home')}</button></div></div>);
+    <div className="practice-actions">{state.code === 'item_expired' || state.code === 'rate_limited' ? <button className="btn primary" onClick={() => setRound(r => r + 1)}>{state.code === 'rate_limited' ? tr('حاول مرة أخرى', 'Try again') : tr('سؤال آخر', 'Another one')}</button> : null}<button className="btn outline" onClick={() => nav('/app')}>{tr('بيتي', 'My home')}</button></div></div>);
   const activity = {type: state.item.type, payload: state.item};
   return wrap(<>
     <div className="practice-top"><Character person={guide} size="sm" live mood={result ? (result.correct ? 'happy' : 'encouraging') : 'idle'}/><span className="kicker">{tr('تدريب', 'Practice')}</span></div>

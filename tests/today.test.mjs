@@ -76,6 +76,7 @@ test('finishing a mission moves the plan, the world count, the goal and the stre
   const at = new Date().toISOString();
   for (const step of mission.steps) app.db.prepare('INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,1,0,1,?)').run(kidId, mission.id, step.n, '{}', at);
   app.db.prepare("INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,dedupe_key) VALUES('e1',?,?,'answered','mission',?,'e1')").run(kidId, at, mission.id);
+  app.db.prepare("INSERT INTO learning_events(id,learner_id,at,verb,object_type,object_id,dedupe_key) VALUES('e2',?,?,'completed','mission',?,'e2')").run(kidId, at, mission.id);
   const after = (await call('/api/learner/today', {cookie: kid})).data;
   assert.notEqual(after.plan.id, mission.id, 'the plan moves on');
   assert.equal(after.totals.done, 1);
@@ -100,4 +101,16 @@ test('generated practice is offered only for a skill that has a generator switch
   assert.ok(on.plan && /^[a-z]+\.L\d\d\.s\d$/.test(on.practice), on.practice);
   const mission = loadedMissions().find(m => m.id === on.plan.id);
   assert.ok(mission.skill_ids.includes(on.practice));
+});
+
+test('a replayed step of a finished mission does not count again, and "gated" tells a closed plan from a finished child', async () => {
+  const before = (await call('/api/learner/today', {cookie: kid})).data;
+  const finished = loadedMissions().find(m => before.totals.done === 1 && app.db.prepare("SELECT 1 FROM learning_events WHERE verb='completed' AND object_id=?").get(m.id));
+  assert.ok(finished);
+  app.db.prepare('UPDATE mission_step_progress SET updated_at=? WHERE mission_id=?').run(new Date(Date.now() + 1000).toISOString(), finished.id);
+  assert.equal((await call('/api/learner/today', {cookie: kid})).data.goal.count, before.goal.count, 'the goal does not grow by a replay');
+  assert.equal(before.gated, false);
+  const closed = today(app.db, kidId, {placement: null}, new Date(), () => ({ok: false}));
+  assert.equal(closed.plan, null);
+  assert.equal(closed.gated, true);
 });
