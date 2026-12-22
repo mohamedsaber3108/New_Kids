@@ -65,7 +65,7 @@ try {
   ok('the world list shows 7 worlds and 3 / 3 for life', await page.locator('.trial-world').count() === 7 && /3 \/ 3/.test(await page.locator('.trial-world[data-domain=life]').innerText()));
 
   // no child route, no account, nothing stored
-  ok('only trial and public calls were made', apiCalls.every(c => /\/api\/(trial\/|config|health|auth\/me|catalog)/.test(c)) && apiCalls.some(c => c.includes('/api/trial/')), apiCalls.filter(c => !/\/api\/(trial\/|config|health|auth\/me|catalog)/.test(c)));
+  ok('only trial and public calls were made', apiCalls.every(c => /\/api\/(trial\/|config|health|auth\/me|catalog|plans$)/.test(c)) && apiCalls.some(c => c.includes('/api/trial/')), apiCalls.filter(c => !/\/api\/(trial\/|config|health|auth\/me|catalog|plans$)/.test(c)));
   ok('no cookie was set', (await context.cookies()).length === 0, await context.cookies());
   ok('the server stored nothing', JSON.stringify(['learners', 'learning_events', 'mission_step_progress', 'sessions'].map(count)) === JSON.stringify(before));
 

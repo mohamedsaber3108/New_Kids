@@ -45,7 +45,8 @@ try {
     const face = await page.evaluate(async () => { await document.fonts.ready; return {h: getComputedStyle(document.querySelector('h1')).fontFamily, loaded: document.fonts.check("700 20px 'Baloo Bhaijaan 2'", 'يوسام') && document.fonts.check("700 20px 'Baloo Bhaijaan 2'", 'USAM')}; });
     ok(`[${lang}] headings use Baloo Bhaijaan 2 and it is loaded for Arabic and Latin`, /Baloo Bhaijaan 2/.test(face.h) && face.loaded, face);
     const foot = await page.locator('.footer').innerText();
-    ok(`[${lang}] footer: the official USAM logo stays as the parent brand`, await page.locator('.footer a.by-usam img.usam-logo').count() === 1);
+    await page.locator('.footer').scrollIntoViewIfNeeded();
+    ok(`[${lang}] footer: the official USAM logo stays as the parent brand, and it loads`, await page.locator('.footer a.by-usam img.usam-logo').count() === 1 && await page.$eval('.footer a.by-usam img.usam-logo', i => new Promise(r => { if (i.complete) r(i.naturalWidth > 0); else i.onload = () => r(i.naturalWidth > 0); })));
     void foot;
 
     // every public page: eyebrows are in the page language, and no internal note is shown

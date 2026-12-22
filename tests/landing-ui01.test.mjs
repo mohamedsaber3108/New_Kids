@@ -79,7 +79,7 @@ test('landing page: no floating guide on public pages, no numbered kickers, no t
 
 test('tokens: the generated tokens file is current, and the new landing files pass token lint and copy lint', () => {
   assert.equal(readFileSync(new URL('../src/kit/tokens.css', import.meta.url), 'utf8'), buildCss(), 'run node scripts/tokens/build.mjs');
-  for (const f of ['src/landing.css', 'src/landing-hero.jsx']) {
+  for (const f of ['src/landing.css', 'src/landing-hero.jsx', 'src/landing-sections.jsx']) {
     const text = readFileSync(new URL('../' + f, import.meta.url), 'utf8');
     assert.deepEqual(lintText(text, f), [], f);
   }
@@ -89,7 +89,11 @@ test('review fixes: the header call to action is not a second primary on /, worl
   const main = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
   const page = main.slice(main.indexOf(' function landing(){'), main.indexOf(' function PublicPage(){'));
   assert.ok(main.includes("className={'btn '+(path==='/'?'outline':'primary')}"), 'header CTA is outline on the landing page');
-  assert.ok(page.includes('<SpaLink key={w.id} href={worldLink(w.id)} nav={nav} className="world-card">'), 'world cards are real links');
+  // VP-5: the world cards are the seven curriculum worlds, each a real link that starts the free trial of that world
+  const sections = readFileSync(new URL('../src/landing-sections.jsx', import.meta.url), 'utf8');
+  assert.ok(page.includes('<LandingWorlds ') && page.includes('<LandingPlans '), 'the landing uses the new sections');
+  assert.ok(sections.includes("<SpaLink href={'/try/' + d} nav={nav} className=\"world-card-link\""), 'world cards are real links');
+  assert.ok(sections.includes("const WORLD_ORDER = ['ai', 'code', 'eng', 'ent', 'ct', 'math', 'life']"), 'all seven worlds');
   assert.ok(page.includes('href="/safety"') && page.includes('href="/privacy"'));
   assert.ok(!page.includes('family-circles') && !page.includes('<span>✦</span>'));
 });
