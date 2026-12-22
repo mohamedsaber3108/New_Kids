@@ -1,0 +1,793 @@
+{
+ "domain": "eng",
+ "level": 4,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "eng.L04.s1",
+   "name": {
+    "ar": "أفعال شائعة",
+    "en": "Common verbs"
+   },
+   "card": {
+    "skill_id": "eng.L04.s1",
+    "key_idea_en": "Verbs are action words: eat, drink, run, jump, read, write, play, sleep. \"I play football.\" No \"am\" before the verb.",
+    "key_idea_ar": "الفعل كلمة حركة: eat, run, play. بنقول I play football من غير am.",
+    "why_it_matters_en": "Action words let children say what they do every day.",
+    "why_it_matters_ar": "الأفعال بتخليك تقول بتعمل إيه طول اليوم.",
+    "vocabulary": [
+     {
+      "en": "eat",
+      "ar": "ياكل"
+     },
+     {
+      "en": "drink",
+      "ar": "يشرب"
+     },
+     {
+      "en": "run",
+      "ar": "يجري"
+     },
+     {
+      "en": "jump",
+      "ar": "ينط"
+     },
+     {
+      "en": "read",
+      "ar": "يقرا"
+     },
+     {
+      "en": "sleep",
+      "ar": "ينام"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How do you feel when you need food?",
+     "question_ar": "لما تكون محتاج أكل تبقى حاسس بإيه؟",
+     "expected": "hungry"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L04.s1.1",
+      "belief_en": "\"I am play football\" is right.",
+      "belief_ar": "I am play football صح.",
+      "fix_en": "With an action, drop am: I play football. (I am playing is a different form, taught later.)"
+     },
+     {
+      "id": "mc.eng.L04.s1.2",
+      "belief_en": "A verb is any word in the sentence.",
+      "belief_ar": "أي كلمة في الجملة فعل.",
+      "fix_en": "A verb is something you can act out. Test: can you do it? run - yes; book - no."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Shahd tells what she does after school.",
+     "steps_en": [
+      "Think of the action: reading.",
+      "Base verb: read.",
+      "Put I in front: I read.",
+      "Add what: I read stories."
+     ],
+     "answer_en": "I read stories after school.",
+     "summary_ar": "الفعل هو الحركة، وبنحطه بعد I على طول."
+    },
+    "concrete_representation": "Act-it-out cards (TPR): the child taps a verb, watches the character do it, then copies the action; a \"can you do it?\" test sorts verbs from nouns.",
+    "transfer_contexts": [
+     "Saying what you do at the club",
+     "Telling what your cat does",
+     "Playing Simon says with action words"
+    ],
+    "mastery_evidence": [
+     "Names and mimes 8 common verbs",
+     "Says \"I + verb\" sentences without adding am",
+     "Sorts verbs and nouns correctly"
+    ],
+    "accuracy_notes": [
+     "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+     "Avoid -ing forms here; the factory must not model \"I am play\"."
+    ],
+    "source_refs": [
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Vocabulary range (Pre-A1)",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L04.s2",
+   "name": {
+    "ar": "يستخدم can/can't",
+    "en": "Use can / can't"
+   },
+   "card": {
+    "skill_id": "eng.L04.s2",
+    "key_idea_en": "\"Can\" shows ability. Use can + base verb: \"I can swim.\" \"Can't\" is the negative. Question: \"Can you swim?\" No \"to\" and no -s.",
+    "key_idea_ar": "can يعني أقدر. بعدها بنحط الفعل على طول: I can swim. والنفي can't، والسؤال Can you swim?",
+    "why_it_matters_en": "Children talk about their abilities and ask friends what they can do.",
+    "why_it_matters_ar": "بتقدر تقول بتعرف تعمل إيه وتسأل صحابك يقدروا يعملوا إيه.",
+    "vocabulary": [
+     {
+      "en": "can",
+      "ar": "يقدر"
+     },
+     {
+      "en": "can't",
+      "ar": "مايقدرش"
+     },
+     {
+      "en": "swim",
+      "ar": "يعوم"
+     },
+     {
+      "en": "ride a bike",
+      "ar": "يركب عجلة"
+     },
+     {
+      "en": "draw",
+      "ar": "يرسم"
+     },
+     {
+      "en": "Can you...?",
+      "ar": "تقدر...؟"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Say one action word: ___ (run, eat ...)",
+     "question_ar": "قول فعل واحد بالإنجليزي.",
+     "expected": "any base verb, e.g. run"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L04.s2.1",
+      "belief_en": "\"I can to swim\" is correct.",
+      "belief_ar": "I can to swim صح.",
+      "fix_en": "No \"to\" after can: I can swim."
+     },
+     {
+      "id": "mc.eng.L04.s2.2",
+      "belief_en": "\"She can swims\" because she needs -s.",
+      "belief_ar": "She can swims عشان she.",
+      "fix_en": "After can the verb never changes: She can swim."
+     },
+     {
+      "id": "mc.eng.L04.s2.3",
+      "belief_en": "A question is \"You can swim?\" with my voice going up.",
+      "belief_ar": "السؤال يبقى You can swim? بنبرة سؤال.",
+      "fix_en": "Move can to the front: Can you swim?"
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Adham and Nour talk at the swimming club.",
+     "steps_en": [
+      "Adham asks: put Can first -> \"Can you swim?\"",
+      "Nour can: \"Yes, I can.\"",
+      "Nour can't dive: \"I can't dive.\""
+     ],
+     "answer_en": "Can you swim? Yes, I can. I can't dive.",
+     "summary_ar": "بعد can الفعل بييجي زي ما هو، والسؤال بيبدأ بـ Can."
+    },
+    "concrete_representation": "Ability badges: tick or cross stickers on action pictures; a word builder where the \"to\" and \"-s\" tiles bounce off after can.",
+    "transfer_contexts": [
+     "Talking about sports at the club",
+     "Asking a friend if they can come and play",
+     "Describing what a baby brother can and can't do"
+    ],
+    "mastery_evidence": [
+     "Makes 3 can and 3 can't sentences correctly",
+     "Asks \"Can you ...?\" and gives short answers",
+     "Never adds to or -s after can"
+    ],
+    "accuracy_notes": [
+     "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+     "Short answers: Yes, I can. / No, I can't."
+    ],
+    "source_refs": [
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Grammatical accuracy (Pre-A1)",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Information exchange",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L04.s3",
+   "name": {
+    "ar": "ينفذ أوامر بسيطة",
+    "en": "Follow simple commands"
+   },
+   "card": {
+    "skill_id": "eng.L04.s3",
+    "key_idea_en": "A command (imperative) starts with the verb: \"Open your book.\" \"Sit down.\" \"Don't run.\" Adding \"please\" makes it polite.",
+    "key_idea_ar": "الأمر بيبدأ بالفعل على طول: Open your book. وDon't للنهي، وplease بتخليه مؤدب.",
+    "why_it_matters_en": "Teachers give many instructions in English; following them helps children join every lesson.",
+    "why_it_matters_ar": "المدرّس بيدّي أوامر كتير بالإنجليزي، ولو فهمتها هتعرف تشارك في الحصة.",
+    "vocabulary": [
+     {
+      "en": "Stand up",
+      "ar": "قوم اقف"
+     },
+     {
+      "en": "Sit down",
+      "ar": "اقعد"
+     },
+     {
+      "en": "Open",
+      "ar": "افتح"
+     },
+     {
+      "en": "Close",
+      "ar": "اقفل"
+     },
+     {
+      "en": "Listen",
+      "ar": "اسمع"
+     },
+     {
+      "en": "Don't",
+      "ar": "متعملش"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Finish: \"I ___ swim.\" (I am able to)",
+     "question_ar": "كمّل: I ___ swim.",
+     "expected": "can"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L04.s3.1",
+      "belief_en": "A command needs \"you\" at the start: \"You open the book.\"",
+      "belief_ar": "لازم أقول You في الأول.",
+      "fix_en": "Commands start with the verb: Open the book."
+     },
+     {
+      "id": "mc.eng.L04.s3.2",
+      "belief_en": "\"Please\" makes it a question.",
+      "belief_ar": "please بتخليه سؤال.",
+      "fix_en": "Please makes it polite, but it is still an instruction with a full stop."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The teacher, Ms Salma, starts the lesson.",
+     "steps_en": [
+      "Listen for the verb first: \"Stand up.\"",
+      "Do the action.",
+      "Next: \"Open your books, please.\"",
+      "Open the book."
+     ],
+     "answer_en": "Stand up. Open your books, please.",
+     "summary_ar": "في الأمر الفعل بييجي الأول، واعمل الحركة على طول."
+    },
+    "concrete_representation": "Simon-says game with animated characters (Total Physical Response); the child taps the correct action picture after hearing each command.",
+    "transfer_contexts": [
+     "Following the teacher in class",
+     "Playing a game with rules",
+     "Following safety commands: \"Stop! Look left and right.\""
+    ],
+    "mastery_evidence": [
+     "Responds correctly to 8 of 10 spoken classroom commands",
+     "Gives 3 polite commands with please",
+     "Uses Don't + verb for a rule"
+    ],
+    "accuracy_notes": [
+     "Negative imperative: Don't + base verb (Don't run).",
+     "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Understanding announcements and instructions",
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.eng.L04.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L04.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\"."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L04.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\"."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L04.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\"."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L04.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\"."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L04.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+    "Short answers: Yes, I can. / No, I can't."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L04.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+    "Short answers: Yes, I can. / No, I can't."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L04.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+    "Short answers: Yes, I can. / No, I can't."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L04.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+    "Short answers: Yes, I can. / No, I can't."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L04.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Negative imperative: Don't + base verb (Don't run).",
+    "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L04.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Negative imperative: Don't + base verb (Don't run).",
+    "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L04.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Negative imperative: Don't + base verb (Don't run).",
+    "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L04.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Negative imperative: Don't + base verb (Don't run).",
+    "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "eng.L04.s1",
+    "eng.L04.s2",
+    "eng.L04.s3"
+   ],
+   "goal": "illustrated story / dialogue performance",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\".",
+    "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+    "Short answers: Yes, I can. / No, I can't.",
+    "Negative imperative: Don't + base verb (Don't run).",
+    "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L04.s1",
+    "eng.L04.s2"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\".",
+    "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+    "Short answers: Yes, I can. / No, I can't."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L04.s3",
+    "eng.L04.s1"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "Negative imperative: Don't + base verb (Don't run).",
+    "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately.",
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\"."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L04.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "eng.L04.s1",
+    "eng.L04.s2",
+    "eng.L04.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "\"read\" here is present (/riːd/). The past \"read\" (/red/) is taught later.",
+    "Avoid -ing forms here; the factory must not model \"I am play\".",
+    "can't is /kɑːnt/ in British English and /kænt/ in American; both are correct.",
+    "Short answers: Yes, I can. / No, I can't.",
+    "Negative imperative: Don't + base verb (Don't run).",
+    "Imperatives have no subject; \"Let's ...\" is a suggestion form, taught separately."
+   ]
+  }
+ ]
+}

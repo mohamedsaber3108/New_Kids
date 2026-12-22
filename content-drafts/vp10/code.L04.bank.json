@@ -1,0 +1,1740 @@
+{
+  "domain": "code",
+  "level": 4,
+  "skills": {
+    "code.L04.s1": {
+      "intro": {
+        "ar": "الحدث يقول للبرنامج يبدأ امتى.",
+        "en": "An event tells a script when to start."
+      },
+      "worked": {
+        "ar": "نور تدوس مسافة. القطة تنط. من غير ضغط، مفيش نط.",
+        "en": "Nour presses space. The cat jumps. No press, no jump."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الحدث يخبر البرنامج متى يبدأ.",
+            "en": "An event tells a script when to start."
+          },
+          "why": {
+            "ar": "البرنامج ينتظر حتى يحدث الحدث.",
+            "en": "The script waits until its event happens."
+          },
+          "wrong_why": {
+            "ar": "لأن البرنامج يبدأ وحده أولا.",
+            "en": "Because the script starts by itself first."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "ضغط زر في لوحة المفاتيح قد يكون حدثا.",
+            "en": "A key press can be an event."
+          },
+          "why": {
+            "ar": "ضغط الزر يمكن أن يبدأ برنامجا.",
+            "en": "Pressing a key can start a script."
+          },
+          "wrong_why": {
+            "ar": "لأن الحدث هو نقرة الفأرة فقط.",
+            "en": "Because only a mouse click is an event."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "البرنامج يعمل كلما حدث حدثه.",
+            "en": "A script runs each time its event happens."
+          },
+          "why": {
+            "ar": "إذا ضغطت الزر 3 مرات يعمل 3 مرات.",
+            "en": "Press the key 3 times. It runs 3 times."
+          },
+          "wrong_why": {
+            "ar": "لأنه يتوقف بعد أول تشغيل.",
+            "en": "Because it stops after its first run."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "من دون ضغط، قطة نور لا تفعل شيئا.",
+            "en": "Without a press, Nour's cat does nothing."
+          },
+          "why": {
+            "ar": "برنامج النط ينتظر زر المسافة.",
+            "en": "The jump script waits for the space key."
+          },
+          "wrong_why": {
+            "ar": "لأن القطة تحتاج حدثا ثانيا أولا.",
+            "en": "Because the cat needs a second event first."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قطعة الحدث في الأعلى تبدأ البرنامج وحده.",
+            "en": "An event block on top starts a script."
+          },
+          "why": {
+            "ar": "القطعة العليا تنتظر حدثها.",
+            "en": "The block on top waits for its event."
+          },
+          "wrong_why": {
+            "ar": "لأن كل قطعة تبدأ نفسها.",
+            "en": "Because every block starts itself."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "جرس الباب يشبه الحدث.",
+            "en": "A doorbell works like an event."
+          },
+          "why": {
+            "ar": "لا يحدث شيء حتى يضغط أحد عليه.",
+            "en": "Nothing happens until it is pressed."
+          },
+          "wrong_why": {
+            "ar": "لأن الجرس يعمل من غير ضغط.",
+            "en": "Because a doorbell works without a press."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "البرنامج الذي ليس فيه قطعة حدث يعمل وحده.",
+            "en": "Without an event block, a script runs alone."
+          },
+          "why": {
+            "ar": "من دون قطعة حدث لا يبدأ البرنامج.",
+            "en": "Without an event block, it does not start."
+          },
+          "wrong_why": {
+            "ar": "لأن العلم الأخضر يشغل كل البرامج.",
+            "en": "Because the green flag starts every script."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "بعد حدوث الحدث مرة، لا يعمل البرنامج ثانية.",
+            "en": "After one event, the script cannot run again."
+          },
+          "why": {
+            "ar": "البرنامج يعمل من جديد في كل مرة.",
+            "en": "The script runs again each time."
+          },
+          "wrong_why": {
+            "ar": "لأن الأحداث تعمل مرة واحدة فقط.",
+            "en": "Because events work only one time."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "من دون حدث، ضغط العلم مرتين يبدأ البرنامج.",
+            "en": "No event block? Two flag clicks start it."
+          },
+          "why": {
+            "ar": "من دون قطعة حدث، العلم لا يبدأ البرنامج.",
+            "en": "Without an event block, the flag does nothing."
+          },
+          "wrong_why": {
+            "ar": "لأن النقرة الثانية تضيف حدثا.",
+            "en": "Because the second click adds an event."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "ضغط الزر 3 مرات يشغل البرنامج مرة واحدة.",
+            "en": "3 key presses run the script once."
+          },
+          "why": {
+            "ar": "يعمل 3 مرات، مرة لكل ضغطة.",
+            "en": "It runs 3 times, one for each press."
+          },
+          "wrong_why": {
+            "ar": "لأن البرنامج يتجاهل الضغطة الثانية.",
+            "en": "Because the script ignores the second press."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "قطعة الحدث توضع في أسفل البرنامج.",
+            "en": "The event block goes at the bottom."
+          },
+          "why": {
+            "ar": "قطعة الحدث توضع في الأعلى.",
+            "en": "The event block goes on top."
+          },
+          "wrong_why": {
+            "ar": "لأنها يجب أن تعمل في النهاية.",
+            "en": "Because it should run last."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "المصعد يتحرك من غير أن يضغط أحد زرا.",
+            "en": "A lift moves with nobody pressing a button."
+          },
+          "why": {
+            "ar": "المصعد يتحرك عندما يضغط أحد الزر.",
+            "en": "The lift moves when someone presses the button."
+          },
+          "wrong_why": {
+            "ar": "لأن المصعد يعرف من يريد الصعود.",
+            "en": "Because lifts know who wants to go up."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "الشخصية لازم تنط لما نضغط مسافة. أي قطعة تبدأ البرنامج؟",
+            "en": "The character should jump when space is pressed. Which block starts it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تحرك 10 خطوات",
+                "en": "Move 10 steps"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "انتظر 1 ثانية",
+                "en": "Wait 1 second"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "عند ضغط زر المسافة",
+                "en": "When space key pressed"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "قطعة الحدث هي اللي بتبدأ البرنامج.",
+            "en": "The event block is what starts the script."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "البرنامج ما فيهوش قطعة حدث. ضغطنا العلم. إيه اللي بيحصل؟",
+            "en": "The script has no event block. We click the flag. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "البرنامج لا يبدأ",
+                "en": "The script does not start"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "البرنامج يعمل وحده",
+                "en": "The script runs by itself"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "البرنامج يعمل مرتين",
+                "en": "The script runs twice"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "مفيش قطعة حدث، فالعلم ما يبدأش حاجة.",
+            "en": "No event block, so the flag does nothing."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "برنامج الجرس: عند النقر. ننقر 3 مرات. كام رنة؟",
+            "en": "Bell script: when clicked. We click 3 times. How many rings?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "6 رنات",
+                "en": "6 rings"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "3 رنات",
+                "en": "3 rings"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "رنة 1",
+                "en": "1 ring"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كل نقرة تشغل البرنامج مرة، فهي 3 رنات.",
+            "en": "Each click runs it once, so 3 rings."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "نط عند المسافة. صوت عند النقر. كام قطعة حدث؟",
+            "en": "Jump on space. Sound on click. How many event blocks?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قطعة حدث 1",
+                "en": "1 event block"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "0 قطع حدث",
+                "en": "0 event blocks"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قطعتا حدث 2",
+                "en": "2 event blocks"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "لكل برنامج حدث بتاعه، يعني 2 حدث.",
+            "en": "Each script has its own event: 2 events."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "فين بنحط قطعة الحدث في البرنامج؟",
+            "en": "Where does the event block go?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "في أعلى البرنامج تماما",
+                "en": "At the very top"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "في أسفل البرنامج تماما",
+                "en": "At the very bottom"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "بين قطعتي تحرك",
+                "en": "Between two moves"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "قطعة الحدث فوق، وتبدأ كل القطع اللي تحتها.",
+            "en": "The event block is on top. It starts the rest."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "نور تضغط مسافة 2 مرات. إيه اللي تعمله القطة؟",
+            "en": "Nour presses space 2 times. What does the cat do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تنط 1 مرة فقط",
+                "en": "Jumps 1 time only"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تنط 2 مرات",
+                "en": "Jumps 2 times"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تنط 4 مرات",
+                "en": "Jumps 4 times"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كل ضغطة تشغل النط مرة، يعني 2 مرات.",
+            "en": "Each press runs the jump once: 2 times."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب القطع لتجعل القطة تنط عند المسافة.",
+            "en": "Order blocks so the cat jumps on space."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ضع قطعة: عند ضغط المسافة.",
+                "en": "Add the block: when space key pressed."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "حرك القطة إلى الأعلى.",
+                "en": "Move the cat up."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "انتظر قليلا.",
+                "en": "Wait a little."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "حرك القطة إلى الأسفل.",
+                "en": "Move the cat back down."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث عندما تضغط نور المسافة مرتين.",
+            "en": "Order what happens when Nour presses space twice."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نور تضغط المسافة.",
+                "en": "Nour presses space."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "القطة تنط إلى الأعلى وتعود.",
+                "en": "The cat jumps up and down."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نور تضغط المسافة مرة أخرى.",
+                "en": "Nour presses space again."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "القطة تنط مرة أخرى.",
+                "en": "The cat jumps again."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يجعل البرنامج يبدأ.",
+          "en": "Think about what starts a script."
+        },
+        {
+          "ar": "فكر: ما الذي ينتظره البرنامج ليبدأ؟",
+          "en": "Think: what does a script wait for?"
+        },
+        {
+          "ar": "اسأل نفسك: ما الذي يجب أن يحدث أولا؟",
+          "en": "Ask: what must happen first?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي حدث استخدمته اليوم؟",
+          "en": "Which event did you use today?"
+        },
+        {
+          "ar": "أي لعبة تستطيع صنعها بضغط زر؟",
+          "en": "Which game could a key press start?"
+        }
+      ]
+    },
+    "code.L04.s2": {
+      "intro": {
+        "ar": "قطعة لو تسأل الحساس سؤالا.",
+        "en": "An if-block asks a sensor a question."
+      },
+      "worked": {
+        "ar": "روبوت حبيبة يلف عند الحيطة بس. مفيش حيطة، يكمل مشي.",
+        "en": "Habiba's robot turns only at the wall. No wall, it keeps moving."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "قطعة لو تنفذ ما بداخلها عند الإجابة نعم فقط.",
+            "en": "An if-block runs its blocks only on yes."
+          },
+          "why": {
+            "ar": "إذا كانت الإجابة لا فهي تتخطاها.",
+            "en": "If the answer is no, it skips them."
+          },
+          "wrong_why": {
+            "ar": "لأنها تنفذها دائما مرة واحدة.",
+            "en": "Because it always runs them once."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الحساس يخبر قطعة لو عن العالم حولها.",
+            "en": "A sensor tells the if-block about the world."
+          },
+          "why": {
+            "ar": "هو يفحص الأشياء حول الروبوت.",
+            "en": "It checks things around the robot."
+          },
+          "wrong_why": {
+            "ar": "لأن الحساس يعد القطع فقط.",
+            "en": "Because a sensor only counts blocks."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "إذا كانت الإجابة لا، يكمل البرنامج.",
+            "en": "If no, the script keeps going."
+          },
+          "why": {
+            "ar": "يتخطى ما بداخلها وينفذ القطعة التالية.",
+            "en": "It skips the inside. The next block runs."
+          },
+          "wrong_why": {
+            "ar": "لأن قطعة لو تكرر نفسها حتى تصبح نعم.",
+            "en": "Because the if-block repeats itself until yes."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "لو داخل كرر دائما تفحص مرة بعد مرة.",
+            "en": "An if-block inside forever checks again and again."
+          },
+          "why": {
+            "ar": "كرر دائما يعيد الفحص في كل لفة.",
+            "en": "Forever repeats the check in each round."
+          },
+          "wrong_why": {
+            "ar": "لأن قطعة لو لها مؤقت خاص.",
+            "en": "Because the if-block has its own timer."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "روبوت حبيبة يعكس اتجاهه عند الحائط فقط.",
+            "en": "Habiba's robot turns around only at the wall."
+          },
+          "why": {
+            "ar": "الحساس يقول نعم عند الحائط فقط.",
+            "en": "The sensor says yes only at the wall."
+          },
+          "wrong_why": {
+            "ar": "لأنه يلف كل 5 لفات.",
+            "en": "Because it turns every 5 rounds."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "الباب الأوتوماتيكي يفتح فقط عندما يقترب شخص.",
+            "en": "An automatic door opens only for someone near."
+          },
+          "why": {
+            "ar": "حساسه يقول نعم في تلك الحالة فقط.",
+            "en": "Its sensor says yes only then."
+          },
+          "wrong_why": {
+            "ar": "لأن الباب يفتح في وقت ثابت.",
+            "en": "Because the door opens at a set time."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "قطعة لو تفحص وحدها طوال الوقت.",
+            "en": "An if-block keeps checking all the time."
+          },
+          "why": {
+            "ar": "هي تفحص مرة في كل مرة تصل إليها.",
+            "en": "It checks once each time it is reached."
+          },
+          "wrong_why": {
+            "ar": "لأن الحساس لا يتوقف عن النظر.",
+            "en": "Because the sensor never stops looking."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "إذا كانت الإجابة لا، يتوقف البرنامج.",
+            "en": "If the answer is no, the program stops."
+          },
+          "why": {
+            "ar": "يتخطى ما بداخلها ويكمل.",
+            "en": "It skips the inside and goes on."
+          },
+          "wrong_why": {
+            "ar": "لأنه لم يبق شيء ليعمل.",
+            "en": "Because there is nothing left to run."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "الروبوت يلف عندما لا يجد حائطا.",
+            "en": "The robot turns when no wall is found."
+          },
+          "why": {
+            "ar": "يلف فقط عندما يقول الحساس نعم.",
+            "en": "It turns only when the sensor says yes."
+          },
+          "wrong_why": {
+            "ar": "لأن اللف هو طريقة البحث عن الحوائط.",
+            "en": "Because turning is how it looks for walls."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "في اللفة 1 لا يوجد حائط. الروبوت يعكس اتجاهه.",
+            "en": "Round 1: there is no wall. The robot turns around."
+          },
+          "why": {
+            "ar": "الحساس يقول لا، فلا يعكس اتجاهه.",
+            "en": "The sensor says no, so no turn."
+          },
+          "wrong_why": {
+            "ar": "لأن اللف هو أول خطوة.",
+            "en": "Because turning is the first step."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الحساس يلف الروبوت وحده من دون قطعة لو.",
+            "en": "A sensor turns the robot without any if-block."
+          },
+          "why": {
+            "ar": "قطعة لو تستخدم إجابة الحساس لتفعل شيئا.",
+            "en": "The if-block uses the sensor's answer to act."
+          },
+          "wrong_why": {
+            "ar": "لأن الحساسات تحرك الروبوتات بنفسها.",
+            "en": "Because sensors move robots by themselves."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "ضوء الليل يضيء عندما تكون الغرفة مضاءة.",
+            "en": "A night light glows in a bright room."
+          },
+          "why": {
+            "ar": "يضيء فقط عندما تكون الغرفة مظلمة.",
+            "en": "It glows only in a dark room."
+          },
+          "wrong_why": {
+            "ar": "لأن الأضواء تضيء عندما يكثر الضوء.",
+            "en": "Because lights turn on with more light."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "الروبوت يمشي. لو لمس الحائط، لف. مفيش حائط دلوقتي. إيه اللي بيحصل؟",
+            "en": "Robot is moving. If touching wall, turn. No wall now. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يعكس اتجاهه",
+                "en": "It turns around"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يكمل التحرك",
+                "en": "It keeps moving"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يتوقف إلى الأبد",
+                "en": "It stops forever"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الإجابة لأ، فيتخطى اللف ويكمل مشي.",
+            "en": "The answer is no. It skips the turn and moves on."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "أي قطعة تسأل الحساس سؤالا؟",
+            "en": "Which block asks the sensor a question?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تحرك خطوة 1",
+                "en": "Move 1 step"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "كرر دائما",
+                "en": "Forever"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لو لمس الحائط",
+                "en": "If touching wall"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "قطعة لو هي اللي بتسأل الحساس.",
+            "en": "The if-block is what asks the sensor."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "لو التربة جافة، اسقها. التربة مبللة. إيه اللي بيحصل؟",
+            "en": "If soil is dry, water it. Soil is wet. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا يسقى شيء",
+                "en": "Nothing is watered"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النبتة تأخذ ماء",
+                "en": "The plant gets water"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "البرنامج يتوقف",
+                "en": "The program stops"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الإجابة لأ، فالسقي بيتخطى.",
+            "en": "The answer is no, so watering is skipped."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "عشان نفحص كل لفة، إيه اللي نضيفه؟",
+            "en": "To check every round, what do we add?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قطعة انتظر",
+                "en": "A wait block"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قطعة كرر دائما حول لو",
+                "en": "A forever block around the if"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قطعة قل",
+                "en": "A say block"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كرر دائما بيعيد الفحص في كل لفة.",
+            "en": "Forever repeats the check in each round."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "التحرك بعد قطعة لو، مش جواها. الإجابة لأ. هل يعمل؟",
+            "en": "Move is after the if. The answer is no. Does it run?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا، البرنامج توقف",
+                "en": "No, the program stopped"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "فقط بعد فحص ثان",
+                "en": "Only after a second check"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نعم، ما زال يعمل",
+                "en": "Yes, it still runs"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "لو الإجابة لأ، البرنامج بيكمل للقطعة اللي بعدها.",
+            "en": "On no, the next block still runs."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "اللفة 5: الروبوت لمس الحائط. إيه اللي يقوله الحساس؟",
+            "en": "Round 5: the robot touches the wall. What does the sensor say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نعم، يعكس اتجاهه",
+                "en": "Yes, turn around"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لا، يكمل التحرك",
+                "en": "No, keep moving"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نعم، يكمل التحرك",
+                "en": "Yes, keep moving"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "لمس الحائط يعني نعم، فيعكس اتجاهه.",
+            "en": "Touching the wall means yes: it turns around."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب القطع لروبوت يلف عند الحائط.",
+            "en": "Order the blocks for a wall-turning robot."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ضع قطعة كرر دائما تحت قطعة العلم الأخضر.",
+                "en": "Put forever under the green flag block."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "داخل كرر دائما، ضع تحرك 1.",
+                "en": "Inside forever, put move 1."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تحت تحرك، أضف لو لمس الحائط.",
+                "en": "Below move, add if touching wall."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "داخل لو، ضع قطعة اعكس الاتجاه.",
+                "en": "Inside the if, put turn around."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب لفة واحدة عندما يلمس الروبوت الحائط.",
+            "en": "Order one round: the robot touches the wall."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "الروبوت يتحرك خطوة 1.",
+                "en": "The robot moves 1 step."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الحساس يفحص الحائط.",
+                "en": "The sensor checks for a wall."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "الإجابة نعم.",
+                "en": "The answer is yes."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "الروبوت يعكس اتجاهه.",
+                "en": "The robot turns around."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يوجد داخل قطعة لو.",
+          "en": "Think about what is inside the if."
+        },
+        {
+          "ar": "فكر متى يطرح السؤال.",
+          "en": "Think about when the question is asked."
+        },
+        {
+          "ar": "فكر في القطع التي تأتي بعد الفحص.",
+          "en": "Think about what the script does next."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا تسأل قطعة لو؟",
+          "en": "What does an if-block ask?"
+        },
+        {
+          "ar": "أي حساس يساعد روبوتا في البيت؟",
+          "en": "Which sensor would help a robot at home?"
+        }
+      ]
+    },
+    "code.L04.s3": {
+      "intro": {
+        "ar": "لو وإلا بتختار طريق من اتنين.",
+        "en": "If-else picks one of two paths."
+      },
+      "worked": {
+        "ar": "المفترق 1: مفتوح، يروح شمال. المفترق 2: حيطة، يروح يمين.",
+        "en": "Fork 1: open, so left. Fork 2: wall, so right."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "قطعة لو وإلا تختار طريقا من اثنين.",
+            "en": "An if-else block chooses one of two paths."
+          },
+          "why": {
+            "ar": "طريق للإجابة نعم وطريق للإجابة لا.",
+            "en": "One path for yes, one for no."
+          },
+          "wrong_why": {
+            "ar": "لأنها تنفذ الطريقين واحدا بعد الآخر.",
+            "en": "Because it runs both paths in turn."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "في لو وإلا يعمل طريق واحد كل مرة.",
+            "en": "An if-else runs only one path each time."
+          },
+          "why": {
+            "ar": "الإجابة تحدد الطريق الذي يعمل.",
+            "en": "The answer decides which path runs."
+          },
+          "wrong_why": {
+            "ar": "لأن الطريقين يعملان ثم يختار البرنامج واحدا.",
+            "en": "Because both run, then one is picked."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "كلمة وإلا تعني كل الحالات الأخرى.",
+            "en": "Else means every other case."
+          },
+          "why": {
+            "ar": "تعمل عندما يكون جواب السؤال لا.",
+            "en": "It runs when the if-question is no."
+          },
+          "wrong_why": {
+            "ar": "لأن وإلا تسأل سؤالها الخاص.",
+            "en": "Because else asks its own question."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "عند المفترق 1، روبوت علي يذهب إلى اليسار.",
+            "en": "At fork 1, Ali's robot goes left."
+          },
+          "why": {
+            "ar": "الطريق الأيسر مفتوح، فالإجابة نعم.",
+            "en": "Left is open, so the answer is yes."
+          },
+          "wrong_why": {
+            "ar": "لأن اليسار هو الطريق المفضل دائما.",
+            "en": "Because left is always the favorite path."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "عند المفترق 2، روبوت علي يذهب إلى اليمين.",
+            "en": "At fork 2, Ali's robot goes right."
+          },
+          "why": {
+            "ar": "الطريق الأيسر حائط، فيعمل وإلا.",
+            "en": "Left is a wall, so else runs."
+          },
+          "wrong_why": {
+            "ar": "لأن الطريق الأيمن مفتوح دائما.",
+            "en": "Because the right path is always open."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "لو الجو حار: قبعة، وإلا: سترة. اليوم بارد: سترة.",
+            "en": "If hot, cap; else, jacket. It is cold: jacket."
+          },
+          "why": {
+            "ar": "البارد ليس حارا، فيعمل وإلا.",
+            "en": "Cold is not hot, so else runs."
+          },
+          "wrong_why": {
+            "ar": "لأن اليوم البارد يحتاج الاثنين.",
+            "en": "Because a cold day needs both."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "الطريقان في لو وإلا يعملان، واحد بعد الآخر.",
+            "en": "Both if-else paths run, one after another."
+          },
+          "why": {
+            "ar": "يعمل طريق واحد فقط كل مرة.",
+            "en": "Only one path runs each time."
+          },
+          "wrong_why": {
+            "ar": "لأن كل طريق يحتاج دوره.",
+            "en": "Because each path needs its turn."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "طريق وإلا يحتاج سؤالا خاصا به.",
+            "en": "The else path needs its own question."
+          },
+          "why": {
+            "ar": "وإلا يعمل كلما كان جواب لو لا.",
+            "en": "Else runs whenever the if-question is no."
+          },
+          "wrong_why": {
+            "ar": "لأن وإلا طريق جديد يحتاج شرطا.",
+            "en": "Because a new path needs a rule."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "في المفترق 1 يذهب الروبوت يسارا ثم يمينا.",
+            "en": "At fork 1, it goes left, then right."
+          },
+          "why": {
+            "ar": "الإجابة نعم، فيعمل اليسار فقط.",
+            "en": "The answer is yes, so only left runs."
+          },
+          "wrong_why": {
+            "ar": "لأن للمفترق طريقين للذهاب.",
+            "en": "Because a fork has two ways to go."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "عند الإجابة لا، لو وإلا لا ينفذ شيئا.",
+            "en": "On a no answer, an if-else runs nothing."
+          },
+          "why": {
+            "ar": "عندما تكون الإجابة لا يعمل وإلا.",
+            "en": "When the answer is no, else runs."
+          },
+          "wrong_why": {
+            "ar": "لأن لا تعني التوقف.",
+            "en": "Because no means stop."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "عند المفترق 2، الطريق الأيسر مفتوح.",
+            "en": "At fork 2, the left path is open."
+          },
+          "why": {
+            "ar": "عند المفترق 2 الطريق الأيسر حائط.",
+            "en": "At fork 2, left is a wall."
+          },
+          "wrong_why": {
+            "ar": "لأن المفترق 2 مثل المفترق 1.",
+            "en": "Because fork 2 is just like fork 1."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "لو وإلا ينفذ طريق وإلا أولا دائما.",
+            "en": "An if-else always runs the else path first."
+          },
+          "why": {
+            "ar": "هو يفحص سؤال لو أولا.",
+            "en": "It checks the if-question first."
+          },
+          "wrong_why": {
+            "ar": "لأن وإلا مكتوبة أولا في القطعة.",
+            "en": "Because else is written first."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "لو الكرة قريبة، اركل. وإلا، اجري. الكرة بعيدة. نعمل إيه؟",
+            "en": "If ball near, kick. Else, run. Ball is far. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يركل الكرة ثم يجري",
+                "en": "Kick and then run"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يجري نحو الكرة",
+                "en": "Run to the ball"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يركل الكرة",
+                "en": "Kick the ball"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الكرة بعيدة يعني لأ، فبيشتغل طريق وإلا.",
+            "en": "Far means no, so the else path runs."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "لو الفرن ساخن، اخبز. وإلا، انتظر. الفرن بارد. نعمل إيه؟",
+            "en": "If oven hot, bake. Else, wait. Oven is cold. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يخبز ثم ينتظر",
+                "en": "Bake, then wait"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يخبز",
+                "en": "Bake"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ينتظر",
+                "en": "Wait"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الفرن بارد يعني لأ، فنعمل وإلا: انتظر.",
+            "en": "Cold oven means no, so else runs: wait."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "كام طريق بيشتغل في لو وإلا كل مرة؟",
+            "en": "How many paths does an if-else run?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "1 طريق",
+                "en": "1 path"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "2 طرق",
+                "en": "2 paths"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "0 طرق",
+                "en": "0 paths"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "في كل مرة بيشتغل طريق واحد بس.",
+            "en": "Exactly one path runs every time."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "امتى بيشتغل طريق وإلا؟",
+            "en": "When does the else path run?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "في كل مرة",
+                "en": "Every time"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "عندما تكون الإجابة لا",
+                "en": "When the answer is no"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "عندما تكون الإجابة نعم",
+                "en": "When the answer is yes"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "وإلا بتشتغل لما الإجابة لأ.",
+            "en": "Else runs when the answer is no."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "لو اليسار مفتوح: يسارا. وإلا: يمينا. اليسار حائط. أي اتجاه؟",
+            "en": "Open left: go left. Else: right. Left is a wall. Which way?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "اليمين",
+                "en": "Right"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "اليسار",
+                "en": "Left"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الاتجاهان معا",
+                "en": "Both ways"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "اليسار حائط يعني لأ، فبنمشي يمين.",
+            "en": "A wall on the left means no. We go right."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "لو نعم، جرس. وإلا، طبل. الإجابة لأ. إيه اللي يشتغل؟",
+            "en": "If yes, bell. Else, drum. The answer is no. What plays?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الجرس",
+                "en": "The bell"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الطبل",
+                "en": "The drum"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الجرس ثم الطبل",
+                "en": "The bell, then the drum"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الإجابة لأ، فبيشتغل وإلا: الطبل.",
+            "en": "No means else, so the drum plays."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب طريقة عمل لو وإلا.",
+            "en": "Order how an if-else runs."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "البرنامج يطرح سؤال لو.",
+                "en": "The program asks the if-question."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "تظهر الإجابة: نعم أو لا.",
+                "en": "The answer shows: yes or no."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "يختار البرنامج طريقا واحدا.",
+                "en": "The program picks one path."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "ينفذ البرنامج هذا الطريق فقط.",
+                "en": "It runs only that path."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث لروبوت علي عند المفترق 2.",
+            "en": "Order what Ali's robot does at fork 2."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "يصل روبوت علي إلى المفترق 2.",
+                "en": "Ali's robot reaches fork 2."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "يسأل: هل الطريق الأيسر مفتوح؟",
+                "en": "It asks: is the left path open?"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "الطريق الأيسر حائط، فالإجابة لا.",
+                "en": "Left is a wall: the answer is no."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "يذهب الروبوت إلى اليمين.",
+                "en": "The robot goes right."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يقرره سؤال لو.",
+          "en": "Think about what the if-question decides."
+        },
+        {
+          "ar": "فكر في الإجابة عن السؤال أولا.",
+          "en": "Think about the answer to the question first."
+        },
+        {
+          "ar": "فكر في سبب وجود الطريق الآخر.",
+          "en": "Think about what the other path is for."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "متى اخترت بين طريقين اليوم؟",
+          "en": "When did you choose between two paths today?"
+        },
+        {
+          "ar": "أي لو وإلا ستجرب في البيت؟",
+          "en": "Which if-else will you try at home?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "روبوت المترو",
+      "en": "Metro robot"
+    },
+    "stem": {
+      "ar": "اصنع روبوت مترو يقف عند المحطة.",
+      "en": "Make a metro robot. It stops at the station."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "ضع قطعة الحدث: عند ضغط العلم.",
+          "en": "Add the event block: when flag clicked."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "أسفلها ضع قطعة كرر دائما.",
+          "en": "Below it, add a forever block."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "داخلها ضع لو وإلا. عند المحطة قف، وإلا تحرك.",
+          "en": "Inside, add if-else: at station stop, else move."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "اضغط العلم وجرب الروبوت.",
+          "en": "Click the flag and test the robot."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر في القطعة التي تنتظر اللاعب.",
+        "en": "Which block waits for the player?"
+      },
+      {
+        "ar": "فكر في القطعة التي تعيد الفحص.",
+        "en": "Think about the block that repeats the check."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "مكتبة المدرسة",
+        "en": "School library"
+      },
+      "stem": {
+        "ar": "باب المكتبة يفتح طول الوقت. إيه اللي ناقص؟",
+        "en": "The library door opens all the time. What is missing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "محرك أسرع للباب",
+            "en": "A faster door motor"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "قطعة انتظر أطول",
+            "en": "A longer wait block"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "قطعة لو مع حساس",
+            "en": "An if-block with a sensor"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "لو مع حساس تفتح الباب عند الحاجة فقط.",
+        "en": "A sensor if-block opens it only when needed."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "معرض العلوم",
+        "en": "Science fair"
+      },
+      "stem": {
+        "ar": "الروبوت يقول مرحبا لو الزائر قريب، وإلا وداعا. الزائر بعيد. نعمل إيه؟",
+        "en": "Robot says Hi if near, else Bye. Visitor is far. What now?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "يقول وداعا",
+            "en": "It says Bye"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "يقول الاثنين",
+            "en": "It says both"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "يقول مرحبا",
+            "en": "It says Hi"
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "بعيد يعني لأ، فيشتغل وإلا: وداعا.",
+        "en": "Far means no, so else runs: Bye."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "هل ينفذ الفعل؟",
+      "en": "Does the action run?"
+    },
+    "stem": {
+      "ar": "صنف كل حالة: هل ينفذ الفعل؟",
+      "en": "Sort each case: does the action run?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "نعم، ينفذ",
+          "en": "Yes, it runs"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "لا، لا ينفذ",
+          "en": "No, it does not run"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "ضغط المسافة: برنامج النط",
+          "en": "Space pressed: jump script"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "لا ضغط على أي زر: برنامج النط",
+          "en": "No key pressed: jump script"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "لمس الحائط: اللف داخل لو",
+          "en": "Wall touched: turn inside if"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "لا حائط: اللف داخل لو",
+          "en": "No wall touched: turn inside if"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "اليسار حائط: الذهاب يسارا في لو",
+          "en": "Left is a wall: go left in if"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "اليسار حائط: الذهاب يمينا في وإلا",
+          "en": "Left is a wall: go right in else"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m6"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m5"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "اسأل: هل حدث الحدث؟",
+        "en": "Ask: did the event happen?"
+      },
+      {
+        "ar": "اسأل: هل الإجابة نعم أم لا؟",
+        "en": "Ask: is the answer yes or no?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,766 @@
+{
+ "domain": "ent",
+ "level": 4,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L04.s1",
+   "name": {
+    "ar": "يعرف العملات",
+    "en": "Recognize coins and notes"
+   },
+   "card": {
+    "skill_id": "ent.L04.s1",
+    "key_idea_en": "Egyptian money comes as coins and paper notes. Each has a value in pounds or piasters; 100 piasters = 1 pound. Value matters, not size or number of pieces.",
+    "key_idea_ar": "الفلوس المصري فيه عملات معدن وورق. كل واحدة ليها قيمة بالجنيه أو القرش، والجنيه = 100 قرش. المهم القيمة مش الحجم ولا العدد.",
+    "why_it_matters_en": "Knowing money is the first step to buying, saving and being safe with money.",
+    "why_it_matters_ar": "معرفة الفلوس أول خطوة للشرا والتحويش والأمان.",
+    "vocabulary": [
+     {
+      "en": "coin",
+      "ar": "عملة معدن"
+     },
+     {
+      "en": "note",
+      "ar": "ورقة نقدية"
+     },
+     {
+      "en": "pound",
+      "ar": "جنيه"
+     },
+     {
+      "en": "piaster",
+      "ar": "قرش"
+     },
+     {
+      "en": "value",
+      "ar": "قيمة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is more: 5 or 10?",
+     "question_ar": "أنهي أكتر: 5 ولا 10؟",
+     "expected": "10"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L04.s1.1",
+      "belief_en": "A bigger coin is worth more.",
+      "belief_ar": "العملة الأكبر قيمتها أكبر.",
+      "fix_en": "Compare the printed numbers; read the value, not the size."
+     },
+     {
+      "id": "mc.ent.L04.s1.2",
+      "belief_en": "Five coins are worth more than one note.",
+      "belief_ar": "5 عملات أكتر من ورقة واحدة.",
+      "fix_en": "Five 1-pound coins = 5 pounds; one 10-pound note is more."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mostafa has a 10-pound note and three 1-pound coins. How much in total?",
+     "steps_en": [
+      "Note = 10 pounds.",
+      "Coins = 1 + 1 + 1 = 3 pounds.",
+      "10 + 3 = 13."
+     ],
+     "answer_en": "13 pounds.",
+     "summary_ar": "مصطفى معاه ورقة 10 و3 جنيه معدن: المجموع 13 جنيه."
+    },
+    "concrete_representation": "Play money that looks like Egyptian coins and notes (marked 'sim'), then pictures, then written amounts.",
+    "transfer_contexts": [
+     "Paying at the school kiosk with sim money.",
+     "Sorting Eid money (sim) by value."
+    ],
+    "mastery_evidence": [
+     "Names Egyptian coins and notes and their values.",
+     "Finds totals of mixed coins and notes up to 100 pounds.",
+     "Explains that value is not size."
+    ],
+    "accuracy_notes": [
+     "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Money and transactions",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L04.s2",
+   "name": {
+    "ar": "الاحتياج والرغبة",
+    "en": "Needs vs wants"
+   },
+   "card": {
+    "skill_id": "ent.L04.s2",
+    "key_idea_en": "A need is something we must have to live and be safe (food, water, home, school things). A want is nice to have but we can live without it.",
+    "key_idea_ar": "الاحتياج حاجة لازم تكون عندنا عشان نعيش ونبقى في أمان (أكل، مية، بيت، أدوات مدرسة). الرغبة حاجة حلوة بس نقدر نعيش من غيرها.",
+    "why_it_matters_en": "Knowing needs from wants helps families spend money wisely.",
+    "why_it_matters_ar": "التفرقة بين الاحتياج والرغبة بتساعد العيلة تصرف الفلوس صح.",
+    "vocabulary": [
+     {
+      "en": "need",
+      "ar": "احتياج"
+     },
+     {
+      "en": "want",
+      "ar": "رغبة"
+     },
+     {
+      "en": "choose",
+      "ar": "يختار"
+     },
+     {
+      "en": "spend",
+      "ar": "يصرف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can we live without water?",
+     "question_ar": "نقدر نعيش من غير مية؟",
+     "expected": "no"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L04.s2.1",
+      "belief_en": "If I want it a lot, it is a need.",
+      "belief_ar": "لو عايزها أوي تبقى احتياج.",
+      "fix_en": "Ask 'Can I live and learn safely without it?' A new game: yes, so it is a want."
+     },
+     {
+      "id": "mc.ent.L04.s2.2",
+      "belief_en": "Wants are bad.",
+      "belief_ar": "الرغبات وحشة.",
+      "fix_en": "Wants are fine; we plan for them after needs are covered."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Sort: bread, school shoes, sticker album, water, toy car.",
+     "steps_en": [
+      "Ask for each: can we live and learn safely without it?",
+      "Needs: bread, water, school shoes.",
+      "Wants: sticker album, toy car."
+     ],
+     "answer_en": "3 needs, 2 wants.",
+     "summary_ar": "العيش والمية وجزمة المدرسة احتياج، والألبوم والعربية اللعبة رغبة."
+    },
+    "concrete_representation": "Picture cards sorted into two baskets, then a two-column chart.",
+    "transfer_contexts": [
+     "Making a family shopping list before going to the market.",
+     "Choosing between a snack and a school notebook with 15 sim pounds."
+    ],
+    "mastery_evidence": [
+     "Sorts items into needs and wants with a reason.",
+     "Explains that the same item can depend on the situation (a coat in winter).",
+     "Plans needs first."
+    ],
+    "accuracy_notes": [
+     "Some items depend on context (e.g. a jacket in winter is a need).",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Planning and managing finances",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L04.s3",
+   "name": {
+    "ar": "يدخر في حصالة",
+    "en": "Save in a jar"
+   },
+   "card": {
+    "skill_id": "ent.L04.s3",
+    "key_idea_en": "Saving (تحويش) means keeping some money now to use later for a goal. A jar with a goal picture helps us see our money grow.",
+    "key_idea_ar": "التحويش يعني نحتفظ بشوية فلوس دلوقتي عشان نستخدمها بعدين لهدف. الحصالة اللي عليها صورة الهدف بتخلينا نشوف فلوسنا بتكبر.",
+    "why_it_matters_en": "Saving lets us reach goals and be ready for surprises.",
+    "why_it_matters_ar": "التحويش بيخلينا نوصل لأهدافنا ونبقى مستعدين للمفاجآت.",
+    "vocabulary": [
+     {
+      "en": "save",
+      "ar": "يحوّش"
+     },
+     {
+      "en": "piggy bank",
+      "ar": "حصالة"
+     },
+     {
+      "en": "goal",
+      "ar": "هدف"
+     },
+     {
+      "en": "later",
+      "ar": "بعدين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "If you have 10 pounds and spend 3, how many are left?",
+     "question_ar": "معاك 10 جنيه وصرفت 3، فاضل كام؟",
+     "expected": "7"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L04.s3.1",
+      "belief_en": "Saving means never spending.",
+      "belief_ar": "التحويش يعني مصرفش خالص.",
+      "fix_en": "Saving is for a goal; when we reach it, we spend on it on purpose."
+     },
+     {
+      "id": "mc.ent.L04.s3.2",
+      "belief_en": "Small amounts do not add up.",
+      "belief_ar": "المبلغ الصغير ملوش لازمة.",
+      "fix_en": "Put 5 pounds a week in a jar: after 8 weeks it is 40 pounds."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Lojain wants a 40-pound story book. She saves 5 pounds each week.",
+     "steps_en": [
+      "Week 1: 5; week 2: 10; week 3: 15 ...",
+      "Skip-count by 5 to 40: 5, 10, 15, 20, 25, 30, 35, 40.",
+      "That is 8 jumps."
+     ],
+     "answer_en": "8 weeks.",
+     "summary_ar": "لجين بتحوّش 5 جنيه كل أسبوع عشان قصة بـ 40: هتحتاج 8 أسابيع."
+    },
+    "concrete_representation": "A clear jar with sim coins and a goal picture, then a sticker chart for each week, then counting by 5s.",
+    "transfer_contexts": [
+     "Saving Eid money (sim) for a family gift.",
+     "Saving for a school trip."
+    ],
+    "mastery_evidence": [
+     "Sets a simple saving goal with a picture.",
+     "Tracks savings over weeks.",
+     "Says how many weeks to reach a goal."
+    ],
+    "accuracy_notes": [
+     "8 × 5 = 40.",
+     "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Planning and managing finances",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L04.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L04.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L04.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L04.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L04.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L04.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Some items depend on context (e.g. a jacket in winter is a need).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L04.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Some items depend on context (e.g. a jacket in winter is a need).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L04.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Some items depend on context (e.g. a jacket in winter is a need).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L04.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Some items depend on context (e.g. a jacket in winter is a need).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L04.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8 × 5 = 40.",
+    "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L04.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8 × 5 = 40.",
+    "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L04.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8 × 5 = 40.",
+    "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L04.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "8 × 5 = 40.",
+    "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L04.s1",
+    "ent.L04.s2",
+    "ent.L04.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "Some items depend on context (e.g. a jacket in winter is a need).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "8 × 5 = 40.",
+    "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L04.s1",
+    "ent.L04.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "Some items depend on context (e.g. a jacket in winter is a need).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L04.s3",
+    "ent.L04.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "8 × 5 = 40.",
+    "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L04.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L04.s1",
+    "ent.L04.s2",
+    "ent.L04.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Coins: 25 piasters, 50 piasters, 1 pound. Notes: 5, 10, 20, 50, 100, 200 pounds (10 and 20 also in polymer).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "Some items depend on context (e.g. a jacket in winter is a need).",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "8 × 5 = 40.",
+    "Glossary: in Egyptian Arabic fields use تحويش for saving; do not use توفير.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  }
+ ]
+}

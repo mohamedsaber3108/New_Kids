@@ -1,0 +1,245 @@
+{
+ "domain": "ai",
+ "level": 4,
+ "skills": {
+  "ai.L04.s1": {
+   "intro": {"ar": "أهلا! الآلة بتتعلم من أمثلة كتير.", "en": "Hi! Machines learn from many examples."},
+   "worked": {"ar": "يوسف ورى اللعبة 20 صورة عليها تصنيف. فاتعلمت النمط.", "en": "Youssef showed 20 labelled pictures. The game learned the pattern."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الآلة تتعلم النمط من أمثلة كثيرة عليها تصنيف.", "en": "A machine learns a pattern from many labelled examples."}, "why": {"ar": "هي ترى ما تشترك فيه الأمثلة.", "en": "It sees what the examples have in common."}, "wrong_why": {"ar": "لأن التصنيفات وحدها تعلمها المعنى.", "en": "Because labels alone teach it the meaning."}},
+    {"id": "t2", "text": {"ar": "التصنيف هو الاسم الصحيح للمثال.", "en": "A label is the right name for an example."}, "why": {"ar": "صورة التفاحة تأخذ التصنيف تفاحة.", "en": "A picture of an apple gets the label apple."}, "wrong_why": {"ar": "لأن الآلة تكتب التصنيفات بنفسها.", "en": "Because the machine writes labels itself."}},
+    {"id": "t3", "text": {"ar": "التدريب: نعرض على الآلة أمثلة لتتعلم.", "en": "Training means showing a machine examples."}, "why": {"ar": "بعد ذلك تستخدم النمط على صور جديدة.", "en": "It then uses the pattern on new pictures."}, "wrong_why": {"ar": "لأن التدريب هو تشغيل الآلة فقط.", "en": "Because training just means switching it on."}},
+    {"id": "t4", "text": {"ar": "بعد التدريب تستطيع اللعبة تسمية صورة جديدة.", "en": "After training, a game can name a new picture."}, "why": {"ar": "هي تطابق الصورة الجديدة مع النمط.", "en": "It matches the new picture to the pattern."}, "wrong_why": {"ar": "لأنها تسأل شخصا في كل مرة.", "en": "Because it asks a person each time."}},
+    {"id": "t5", "text": {"ar": "الأمثلة التي تعطيها للآلة تحدد ما تتعلمه.", "en": "The examples you give decide what a machine learns."}, "why": {"ar": "الأمثلة الجيدة تصنع مساعدا أفضل.", "en": "Good examples make a better helper."}, "wrong_why": {"ar": "لأن الآلة تختار ما تريد تعلمه.", "en": "Because the machine chooses what to learn."}},
+    {"id": "t6", "text": {"ar": "إضافة أمثلة أخرى قد تصلح أخطاء المصنف.", "en": "Adding more examples can fix a sorter's mistakes."}, "why": {"ar": "يصبح لدى المصنف ما يقارن به أكثر.", "en": "Then the sorter has more to compare."}, "wrong_why": {"ar": "لأن الأمثلة الكثيرة تجعله أسرع.", "en": "Because more examples make it faster."}},
+    {"id": "f1", "text": {"ar": "مثال واحد يكفي لتتعلم الآلة.", "en": "One example is enough for a machine to learn."}, "why": {"ar": "مع مثال واحد قد تسمي الكلب قطة.", "en": "With one example, it may call a dog a cat."}, "wrong_why": {"ar": "لأن الآلات تتعلم بسرعة كبيرة.", "en": "Because machines learn very fast."}},
+    {"id": "f2", "text": {"ar": "الآلة تفهم معنى الكلمة مثل الإنسان.", "en": "A machine learns the meaning of a word like a person."}, "why": {"ar": "هي تجد أنماطا في الأمثلة فقط.", "en": "It only finds patterns in the examples."}, "wrong_why": {"ar": "لأن الآلات تقرأ القواميس.", "en": "Because machines read dictionaries."}},
+    {"id": "f3", "text": {"ar": "الآلة لا تستطيع تسمية صورة جديدة.", "en": "A machine cannot name a new picture."}, "why": {"ar": "هي تستخدم النمط لتسمي صورا جديدة.", "en": "It uses the pattern to name new pictures."}, "wrong_why": {"ar": "لأنها لا تعرف إلا الصور القديمة.", "en": "Because it only knows old pictures."}},
+    {"id": "f4", "text": {"ar": "الآلة تحتاج إجابة تقال مرة، لا أمثلة.", "en": "A machine needs one told answer, not examples."}, "why": {"ar": "هي تتعلم من أمثلة كثيرة عليها تصنيف.", "en": "It learns from many labelled examples."}, "wrong_why": {"ar": "لأن الأمثلة تربك الآلات.", "en": "Because examples confuse machines."}},
+    {"id": "f5", "text": {"ar": "التصنيف كلمة تخترعها الآلة.", "en": "A label is a word the machine invents."}, "why": {"ar": "الناس يضعون الاسم الصحيح لكل مثال.", "en": "People attach the right name to each example."}, "wrong_why": {"ar": "لأن الآلات تسمي الأشياء أفضل من الناس.", "en": "Because machines name things better than people."}},
+    {"id": "f6", "text": {"ar": "لتعليم اللعبة بالأمثلة، الصور لا تحتاج تصنيفا.", "en": "To teach by examples, pictures need no labels."}, "why": {"ar": "التصنيف يخبر الآلة بالاسم الصحيح.", "en": "A label tells the machine the right name."}, "wrong_why": {"ar": "لأن الاسم موجود داخل الصورة.", "en": "Because the name is inside the picture."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "روبوت الفضاء بيتعلم من صور أدوات عليها تصنيف. بيلاقي إيه؟", "en": "A space robot learns from labelled tool photos. What does it find?"}, "options": [
+      {"id": "a", "text": {"ar": "أسماء الأدوات السرية", "en": "The tools' secret names"}},
+      {"id": "b", "text": {"ar": "نمطا مشتركا في الأمثلة", "en": "A pattern in the examples"}},
+      {"id": "c", "text": {"ar": "المعنى الحقيقي للكلمة", "en": "A word's real meaning"}}], "answer": "b", "explain": {"ar": "الآلة بتلاقي النمط المشترك بين الأمثلة.", "en": "The machine finds what the examples share."}},
+    {"id": "c2", "stem": {"ar": "المصنف اتعلم من صورة كورة واحدة بس. إيه اللي يساعد؟", "en": "A sorter learned from one football photo. What helps?"}, "options": [
+      {"id": "a", "text": {"ar": "نعرض الصورة نفسها مرة أخرى", "en": "Show the same photo again"}},
+      {"id": "b", "text": {"ar": "نقول له الإجابة مرة أخرى", "en": "Tell it the answer once more"}},
+      {"id": "c", "text": {"ar": "نضيف صورا كثيرة عليها تصنيف", "en": "Add many more labelled photos"}}], "answer": "c", "explain": {"ar": "أمثلة أكتر بتدي المصنف حاجات يقارن بيها.", "en": "More examples give it more to compare."}},
+    {"id": "c3", "stem": {"ar": "لعبة الإذاعة اتعلمت من أصوات عليها تصنيف. بتخمن إزاي؟", "en": "A radio game learned from labelled sounds. How does it guess?"}, "options": [
+      {"id": "a", "text": {"ar": "تطابق النمط الذي تعلمته", "en": "It matches the pattern it learned"}},
+      {"id": "b", "text": {"ar": "تفهم معنى كل صوت", "en": "It knows what each sound means"}},
+      {"id": "c", "text": {"ar": "تحفظ كل صوت بالضبط", "en": "It remembers every sound exactly"}}], "answer": "a", "explain": {"ar": "هي بتطابق الصوت الجديد بالنمط.", "en": "It matches the new sound to the pattern."}},
+    {"id": "c4", "stem": {"ar": "تطبيق السوق شاف صورة تفاحة جديدة. بيستخدم إيه؟", "en": "A market app saw a new apple photo. What does it use?"}, "options": [
+      {"id": "a", "text": {"ar": "معنى التفاحة كما يعرفه الإنسان", "en": "The apple's meaning, as a person knows it"}},
+      {"id": "b", "text": {"ar": "النمط من أمثلة عليها تصنيف", "en": "The pattern from labelled examples"}},
+      {"id": "c", "text": {"ar": "صورة واحدة تذكرها بالضبط", "en": "One exact photo it remembers"}}], "answer": "b", "explain": {"ar": "التطبيق بيستخدم النمط اللي اتعلمه.", "en": "The app uses the pattern it learned."}},
+    {"id": "c5", "stem": {"ar": "اللعبة قالت برتقالة. أنهي سبب يناسب النمط؟", "en": "A game says orange. Which reason fits the pattern?"}, "options": [
+      {"id": "a", "text": {"ar": "حمراء وملساء", "en": "It is red and smooth"}},
+      {"id": "b", "text": {"ar": "تحب اسم البرتقالة", "en": "It likes the name orange"}},
+      {"id": "c", "text": {"ar": "برتقالية وخشنة القشرة", "en": "It is orange and bumpy"}}], "answer": "c", "explain": {"ar": "اللون والقشرة الخشنة هما النمط المشترك.", "en": "Orange colour and bumpy skin are the pattern."}},
+    {"id": "c6", "stem": {"ar": "كل صور القطط فيها عشب. فاتتها قطة على كنبة. ليه؟", "en": "All cat photos show grass. It misses a sofa cat. Why?"}, "options": [
+      {"id": "a", "text": {"ar": "ربطت العشب بكلمة قطة", "en": "It linked grass with cat"}},
+      {"id": "b", "text": {"ar": "الأريكة ليست مكانا حقيقيا", "en": "Sofas are not real places"}},
+      {"id": "c", "text": {"ar": "كلمة قطة كانت قصيرة", "en": "The word cat was too short"}}], "answer": "a", "explain": {"ar": "هي ربطت العشب بالقطة لأنه في كل الصور.", "en": "It linked grass with cat, as grass was in every photo."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات تعليم اللعبة التفاح والبرتقال.", "en": "Order the steps to teach a game apples and oranges."}, "items": [
+      {"id": "i1", "text": {"ar": "نجمع صور التفاح والبرتقال", "en": "Collect pictures of apples and oranges"}},
+      {"id": "i2", "text": {"ar": "نعطي كل صورة تصنيفها", "en": "Give each picture its label"}},
+      {"id": "i3", "text": {"ar": "نترك اللعبة تجد النمط", "en": "Let the game find the pattern"}},
+      {"id": "i4", "text": {"ar": "نعرض صورة جديدة ونختبر", "en": "Show a new picture and test"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب كيف تسمي اللعبة المدربة صورة.", "en": "Order how a trained game names a picture."}, "items": [
+      {"id": "i1", "text": {"ar": "تصل صورة جديدة", "en": "A new picture arrives"}},
+      {"id": "i2", "text": {"ar": "اللعبة تقارنها بالنمط", "en": "The game compares it with the pattern"}},
+      {"id": "i3", "text": {"ar": "اللعبة تعطيها اسما", "en": "The game gives it a name"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى ما تشترك فيه الأمثلة.", "en": "Look at what the examples share."},
+    {"ar": "هل ترى الآلة أمثلة كثيرة أم واحدا؟", "en": "Does the machine see many examples or one?"},
+    {"ar": "هيا نتذكر التصنيف المكتوب على كل مثال.", "en": "Remember the label on each example."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الأمثلة؟", "en": "What did you learn about examples?"},
+    {"ar": "هتعلم صاحبك أنهي نمط؟", "en": "Which pattern will you teach a friend?"}
+   ]
+  },
+  "ai.L04.s2": {
+   "intro": {"ar": "أهلا! الأمثلة الكويسة بتبقى مختلفة عن بعض.", "en": "Hi! Good examples look different from each other."},
+   "worked": {"ar": "نور اختارت 4 صور قطط مختلفة، مش نسخ.", "en": "Nour picked 4 different cat pictures, not copies."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "أمثلة التدريب الجيدة تكون متنوعة.", "en": "Good training examples are varied."}, "why": {"ar": "الألوان والأحجام والزوايا والأماكن قد تختلف.", "en": "Colours, sizes, angles and places can all differ."}, "wrong_why": {"ar": "لأن المجموعات المتنوعة فيها صور أقل.", "en": "Because varied sets have fewer pictures."}},
+    {"id": "t2", "text": {"ar": "الأمثلة المتنوعة تعلم الآلة ما يهم فعلا.", "en": "Varied examples teach the machine what really matters."}, "why": {"ar": "ترى ما يبقى ثابتا حين يتغير الباقي.", "en": "It sees what stays the same when the rest changes."}, "wrong_why": {"ar": "لأنها تتذكر كل صورة بالضبط.", "en": "Because it remembers every picture exactly."}},
+    {"id": "t3", "text": {"ar": "رأت الآلة قططا بيضاء فقط. قد تخطئ بقطة سوداء.", "en": "A machine saw only white cats. It may miss a black cat."}, "why": {"ar": "كل أمثلتها كانت متشابهة.", "en": "All its examples looked the same."}, "wrong_why": {"ar": "لأن القطط السوداء تشبه الكلاب.", "en": "Because black cats look like dogs."}},
+    {"id": "t4", "text": {"ar": "الزوايا المختلفة جزء من مجموعة متنوعة.", "en": "Different angles are part of a varied set."}, "why": {"ar": "القطة تبدو مختلفة من الأعلى ومن الجانب.", "en": "A cat looks different from above and from the side."}, "wrong_why": {"ar": "لأن الزوايا تجعل الصور أوضح.", "en": "Because angles make pictures sharper."}},
+    {"id": "t5", "text": {"ar": "طيور أمام خلفيات مختلفة تصنع مصنفا أفضل.", "en": "Birds with varied backgrounds make a better sorter."}, "why": {"ar": "يتعلم الطائر وليس السماء.", "en": "It learns the bird, not the sky."}, "wrong_why": {"ar": "لأن الطيور تحتاج صورا أكثر من الطائرات.", "en": "Because birds need more pictures than planes."}},
+    {"id": "t6", "text": {"ar": "الأمثلة المتنوعة تساعد عادة على حالات جديدة.", "en": "Varied examples usually help on new cases."}, "why": {"ar": "لأنها تريها طرقا كثيرة يظهر بها الشيء.", "en": "They show it many ways a thing can look."}, "wrong_why": {"ar": "لأن الآلة تحفظ كل صورة.", "en": "Because the machine keeps every picture."}},
+    {"id": "f1", "text": {"ar": "نسخ كثيرة من صورة واحدة تجعل الآلة أذكى.", "en": "More copies of one picture make a machine smarter."}, "why": {"ar": "النسخ لا تضيف شيئا جديدا لتتعلمه.", "en": "Copies add nothing new to learn from."}, "wrong_why": {"ar": "لأن الصور الأكثر تعني تعلما أكثر دائما.", "en": "Because more pictures always mean more learning."}},
+    {"id": "f2", "text": {"ar": "الشيء نفسه هو المهم، وليست الخلفية.", "en": "Only the object matters, never the background."}, "why": {"ar": "قد تربط الآلة الخلفية بالتصنيف.", "en": "A machine may link the background with the label."}, "wrong_why": {"ar": "لأن الخلفيات أصغر من أن تظهر.", "en": "Because backgrounds are too small to see."}},
+    {"id": "f3", "text": {"ar": "الأمثلة المتنوعة تربك الآلة أكثر.", "en": "Varied examples confuse a machine more."}, "why": {"ar": "هي تريها ما يهم فعلا.", "en": "They show it what really matters."}, "wrong_why": {"ar": "لأن الآلة تفضل الصور المتطابقة.", "en": "Because the machine prefers matching pictures."}},
+    {"id": "f4", "text": {"ar": "المجموعة المتنوعة تضمن إجابات صحيحة.", "en": "A varied set guarantees correct answers."}, "why": {"ar": "هي تساعد في حالات جديدة، لكن الخطأ ممكن.", "en": "It helps on new cases, but mistakes can happen."}, "wrong_why": {"ar": "لأن المجموعات المتنوعة تكون كبيرة دائما.", "en": "Because varied sets are always big enough."}},
+    {"id": "f5", "text": {"ar": "صور من المكان نفسه جيدة مثل المتنوعة.", "en": "Pictures of one place are as good as varied ones."}, "why": {"ar": "المجموعة الضيقة تخطئ في مكان مختلف.", "en": "A narrow set fails in a different place."}, "wrong_why": {"ar": "لأن المكان لا يغير ما تظهره الصورة.", "en": "Because place does not change what a picture shows."}},
+    {"id": "f6", "text": {"ar": "اختر أمثلة متشابهة قدر الإمكان.", "en": "Choose examples that look as similar as possible."}, "why": {"ar": "الاختلاف يريها ما يهم فعلا.", "en": "Differences show it what really matters."}, "wrong_why": {"ar": "لأن الصور المتشابهة أسهل تصنيفا.", "en": "Because similar pictures are easier to label."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في الرحلة بنعلم الآلة كلمة كلب. أنهي مجموعة أحسن؟", "en": "Teach a machine 'dog' on the trip. Which set?"}, "options": [
+      {"id": "a", "text": {"ar": "4 كلاب بنية على العشب", "en": "4 brown dogs on grass"}},
+      {"id": "b", "text": {"ar": "4 كلاب بألوان وأماكن مختلفة", "en": "4 dogs of different colours and places"}},
+      {"id": "c", "text": {"ar": "4 نسخ من صورة كلب واحدة", "en": "4 copies of one dog photo"}}], "answer": "b", "explain": {"ar": "المختلفة بتعلم الآلة الكلب نفسه مش المكان.", "en": "Varied pictures teach the dog, not the place."}},
+    {"id": "c2", "stem": {"ar": "المجموعة فيها أكواب بيضاء بس. نضيف إيه؟", "en": "The set has only white cups. What should we add?"}, "options": [
+      {"id": "a", "text": {"ar": "كوب أبيض آخر على الطاولة نفسها", "en": "Another white cup on the same table"}},
+      {"id": "b", "text": {"ar": "الكوب الأبيض نفسه من الجهة نفسها", "en": "The same white cup from the same side"}},
+      {"id": "c", "text": {"ar": "كوبا أحمر في مكان مختلف", "en": "A red cup in a different place"}}], "answer": "c", "explain": {"ar": "اللون والمكان المختلفين بيفيدوا الآلة أكتر.", "en": "A new colour and place help the machine more."}},
+    {"id": "c3", "stem": {"ar": "مصنف المراكب اتعلم من صور أيام مشمسة بس. إيه اللي ممكن يفشل؟", "en": "A boat sorter learned only from sunny photos. What may fail?"}, "options": [
+      {"id": "a", "text": {"ar": "صورة مركب في يوم غائم", "en": "A boat photo on a cloudy day"}},
+      {"id": "b", "text": {"ar": "صورة مركب في يوم مشمس", "en": "A photo of a boat in the sun"}},
+      {"id": "c", "text": {"ar": "صورة مركب رآها من قبل", "en": "A boat photo it already saw"}}], "answer": "a", "explain": {"ar": "هو ماشافش جو غائم، فممكن يغلط.", "en": "It never saw cloudy weather, so it may fail."}},
+    {"id": "c4", "stem": {"ar": "ليلى أضافت 10 نسخ من صورة واحدة. ده بيفيد؟", "en": "Layla adds 10 copies of one photo. Does it help?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، النسخ تجعله أذكى", "en": "Yes, copies make it smarter"}},
+      {"id": "b", "text": {"ar": "لا، النسخ لا تضيف شيئا جديدا", "en": "No, copies add nothing new"}},
+      {"id": "c", "text": {"ar": "نعم، لأن النسخ أوضح", "en": "Yes, because copies are clearer"}}], "answer": "b", "explain": {"ar": "النسخ مبتعلمش الآلة حاجة جديدة.", "en": "Copies teach the machine nothing new."}},
+    {"id": "c5", "stem": {"ar": "أنهي صورة تخلي مجموعة البقر أكثر تنوعا؟", "en": "Which picture makes the cow set more varied?"}, "options": [
+      {"id": "a", "text": {"ar": "بقرة سوداء وقت الغروب", "en": "A black cow at sunset"}},
+      {"id": "b", "text": {"ar": "البقرة البنية نفسها مرة أخرى", "en": "The same brown cow again"}},
+      {"id": "c", "text": {"ar": "بقرة بنية أخرى في الحقل نفسه", "en": "Another brown cow in the same field"}}], "answer": "a", "explain": {"ar": "لون ووقت جديدين، يعني تنوع أكتر.", "en": "A new colour and time add more variety."}},
+    {"id": "c6", "stem": {"ar": "مصنف الطيور سمى الطيارة عصفورا. إيه اللي كان ناقص؟", "en": "A bird sorter calls a plane a bird. What was missing?"}, "options": [
+      {"id": "a", "text": {"ar": "صور طيور أقل عددا", "en": "Fewer bird photos"}},
+      {"id": "b", "text": {"ar": "صور طيور أكثر أمام السماء فقط", "en": "More bird photos in front of sky only"}},
+      {"id": "c", "text": {"ar": "صور طيور على خلفيات مختلفة", "en": "Bird photos on different backgrounds"}}], "answer": "c", "explain": {"ar": "من غير خلفيات مختلفة ربط السماء بالطائر.", "en": "Without varied backgrounds it linked sky with bird."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات بناء مجموعة قطط متنوعة.", "en": "Order the steps to build a varied cat set."}, "items": [
+      {"id": "i1", "text": {"ar": "نجمع صور قطط كثيرة", "en": "Collect many cat photos"}},
+      {"id": "i2", "text": {"ar": "نحذف الصور المتكررة", "en": "Remove the repeated pictures"}},
+      {"id": "i3", "text": {"ar": "نضيف لونا أو مكانا ينقص المجموعة", "en": "Add a colour or place the set is missing"}},
+      {"id": "i4", "text": {"ar": "ندرب المصنف", "en": "Train the sorter"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب إصلاح مصنف يخطئ في التفاح الأخضر.", "en": "Order how to fix a sorter missing green apples."}, "items": [
+      {"id": "i1", "text": {"ar": "نختبره بتفاحة خضراء", "en": "Test it with a green apple"}},
+      {"id": "i2", "text": {"ar": "نلاحظ أنه أخطأ", "en": "See that it made a mistake"}},
+      {"id": "i3", "text": {"ar": "نستبدل النسخ بتفاحات مختلفة", "en": "Swap copies for different apples"}},
+      {"id": "i4", "text": {"ar": "نختبره من جديد", "en": "Test it again"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى مقدار اختلاف الصور عن بعضها.", "en": "Look at how much the pictures differ."},
+    {"ar": "هل تتغير في اللون أو الحجم أو المكان؟", "en": "Do they change in colour, size or place?"},
+    {"ar": "هيا نتخيل صورة لم ترها الآلة من قبل.", "en": "Imagine a picture the machine has never seen."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الأمثلة المتنوعة؟", "en": "What did you learn about varied examples?"},
+    {"ar": "هتختار صور إيه لتعليم آلة؟", "en": "Which pictures will you pick to teach a machine?"}
+   ]
+  },
+  "ai.L04.s3": {
+   "intro": {"ar": "أهلا! تصنيف غلط واحد ممكن يلخبط الآلة.", "en": "Hi! One wrong label can confuse a machine."},
+   "worked": {"ar": "عمرو راجع 6 صور. البرتقالة مكتوب عليها كورة.", "en": "Amr checked 6 pictures. The orange was labelled ball."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "تصنيف خاطئ واحد قد يربك الآلة.", "en": "One wrong label can confuse a machine."}, "why": {"ar": "هي تتعلمه كأنه صحيح.", "en": "It learns the wrong label as if true."}, "wrong_why": {"ar": "لأن الآلات تنسى التصنيفات.", "en": "Because machines forget labels."}},
+    {"id": "t2", "text": {"ar": "نراجع التصنيفات قبل التدريب.", "en": "We check labels before training."}, "why": {"ar": "الآلة لا تعرف أن التصنيف خاطئ.", "en": "A machine cannot tell a label is wrong."}, "wrong_why": {"ar": "لأن التصنيفات تتغير أثناء التدريب.", "en": "Because labels change during training."}},
+    {"id": "t3", "text": {"ar": "الصورة الواضحة قد يكون تصنيفها خاطئا.", "en": "A clear picture can still have a wrong label."}, "why": {"ar": "كرة عليها تصنيف «ليس كرة» خطأ واضح.", "en": "A ball labelled 'not ball' is clearly wrong."}, "wrong_why": {"ar": "لأن الصور الواضحة دائما صحيحة.", "en": "Because clear pictures are always right."}},
+    {"id": "t4", "text": {"ar": "برتقالة عليها تصنيف كرة مثال مربك.", "en": "An orange labelled 'ball' is a confusing example."}, "why": {"ar": "هي مستديرة لكنها ليست كرة.", "en": "It is round, but it is not a ball."}, "wrong_why": {"ar": "لأن البرتقالة لا تشبه الكرة إطلاقا.", "en": "Because an orange looks nothing like a ball."}},
+    {"id": "t5", "text": {"ar": "يمكننا إصلاح التصنيف ثم التدريب من جديد.", "en": "We can fix a label and train again."}, "why": {"ar": "عندها يتعلم المصنف من أمثلة صحيحة.", "en": "Then the sorter learns from correct examples."}, "wrong_why": {"ar": "لأن المصنف المدرب لا يتغير أبدا.", "en": "Because a trained sorter never changes."}},
+    {"id": "t6", "text": {"ar": "مقارنة كل صورة بتصنيفها تكشف الأخطاء.", "en": "Comparing each picture with its label finds mistakes."}, "why": {"ar": "لأن أي اسم لا يطابق صورته يظهر.", "en": "Because a name that does not match its picture stands out."}, "wrong_why": {"ar": "لأن الأخطاء تكون صورا غريبة دائما.", "en": "Because mistakes are always strange pictures."}},
+    {"id": "f1", "text": {"ar": "الآلة تلاحظ التصنيف الخاطئ وتتجاهله.", "en": "A machine notices a wrong label and ignores it."}, "why": {"ar": "هي تتعلمه كأنه صحيح.", "en": "It learns the label as if it were true."}, "wrong_why": {"ar": "لأن الآلات تراجع التصنيفات بنفسها.", "en": "Because machines check labels by themselves."}},
+    {"id": "f2", "text": {"ar": "الصورة الغريبة جدا فقط تكون مثالا سيئا.", "en": "Only a very strange picture can be a bad example."}, "why": {"ar": "الصورة العادية بتصنيف خاطئ أكثر شيوعا.", "en": "A normal picture with a wrong label is more common."}, "wrong_why": {"ar": "لأن الصور الغريبة تربك الآلات أكثر.", "en": "Because strange pictures confuse machines most."}},
+    {"id": "f3", "text": {"ar": "حذاء عليه تصنيف «ليس كرة» هو تصنيف خاطئ.", "en": "A shoe labelled 'not ball' is a wrong label."}, "why": {"ar": "الحذاء ليس كرة، فالتصنيف صحيح.", "en": "A shoe is not a ball, so it is correct."}, "wrong_why": {"ar": "لأن الحذاء يمكن ركله.", "en": "Because a shoe can be kicked."}},
+    {"id": "f4", "text": {"ar": "الآلة تعرف وحدها أن التصنيف خاطئ.", "en": "A machine can tell on its own that a label is wrong."}, "why": {"ar": "لا طريق لها لتعرف دون شخص.", "en": "It has no way to know without a person."}, "wrong_why": {"ar": "لأن الآلات ترى أكثر من الناس.", "en": "Because machines see more than people."}},
+    {"id": "f5", "text": {"ar": "نراجع الصور فقط، لا التصنيفات.", "en": "We check only the pictures, not the labels."}, "why": {"ar": "نراجع التصنيف وليس الصورة وحدها.", "en": "We check the label, not just the picture."}, "wrong_why": {"ar": "لأن التصنيفات لا تحتوي أخطاء.", "en": "Because labels never have mistakes."}},
+    {"id": "f6", "text": {"ar": "التصنيف الخاطئ لا يغير ما تتعلمه الآلة.", "en": "A wrong label does not change what a machine learns."}, "why": {"ar": "التصنيفات الخاطئة تقلل جودة ما تتعلمه.", "en": "Wrong labels lower the quality of what it learns."}, "wrong_why": {"ar": "لأن تصنيفا واحدا أصغر من أن يؤثر.", "en": "Because one label is too small to matter."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "صورة حارس مرمى عليها تصنيف حكم. نعمل إيه؟", "en": "A goalkeeper photo is labelled 'referee'. What should we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نتركها فالآلة ستلاحظ", "en": "Keep it; the machine will notice"}},
+      {"id": "b", "text": {"ar": "نصلح التصنيف ثم ندرب", "en": "Fix the label, then train"}},
+      {"id": "c", "text": {"ar": "نضيف صور حكام أكثر", "en": "Add more referee photos"}}], "answer": "b", "explain": {"ar": "لازم نصلح الاسم الأول، وبعدين ندرب.", "en": "We fix the label first, then train."}},
+    {"id": "c2", "stem": {"ar": "صورة عيش عليها تصنيف كيكة. المصنف هيعمل إيه؟", "en": "A bread photo is labelled 'cake'. What will the sorter do?"}, "options": [
+      {"id": "a", "text": {"ar": "يتعلم أن بعض الخبز كيكة", "en": "Learn that some bread is cake"}},
+      {"id": "b", "text": {"ar": "يتجاهل التصنيف الخاطئ", "en": "Ignore the wrong label"}},
+      {"id": "c", "text": {"ar": "يرفض أن يتدرب", "en": "Refuse to train"}}], "answer": "a", "explain": {"ar": "الآلة بتتعلم الاسم الغلط كأنه صح.", "en": "The machine learns the wrong label as true."}},
+    {"id": "c3", "stem": {"ar": "أنهي بطاقة في المتحف صورتها واضحة وتصنيفها خاطئ؟", "en": "Which card is clear but wrongly labelled?"}, "options": [
+      {"id": "a", "text": {"ar": "مومياء عليها تصنيف مومياء", "en": "A mummy labelled mummy"}},
+      {"id": "b", "text": {"ar": "تمثال مهزوز عليه تصنيف تمثال", "en": "A blurry statue labelled statue"}},
+      {"id": "c", "text": {"ar": "مزهرية واضحة عليها تصنيف عملة", "en": "A clear vase labelled coin"}}], "answer": "c", "explain": {"ar": "المزهرية واضحة بس اسمها غلط.", "en": "The vase is clear, but its label is wrong."}},
+    {"id": "c4", "stem": {"ar": "عندنا 8 صور عليها تصنيف. نراجع إيه الأول؟", "en": "We have 8 labelled pictures. What do we check first?"}, "options": [
+      {"id": "a", "text": {"ar": "أغرب صورة فقط", "en": "Only the strangest picture"}},
+      {"id": "b", "text": {"ar": "كل صورة مع تصنيفها", "en": "Each picture against its label"}},
+      {"id": "c", "text": {"ar": "أكبر الصور حجما", "en": "Which pictures are the biggest"}}], "answer": "b", "explain": {"ar": "بنراجع كل صورة مع اسمها.", "en": "We check every picture against its name."}},
+    {"id": "c5", "stem": {"ar": "صورة جمل كان عليها تصنيف كلب. صلحناه. بعد كده؟", "en": "A camel photo was labelled 'dog'. We fixed it. What next?"}, "options": [
+      {"id": "a", "text": {"ar": "ندرب من جديد بالتصنيف الصحيح", "en": "Train again with the fixed label"}},
+      {"id": "b", "text": {"ar": "نبقي المصنف القديم كما هو", "en": "Keep the old trained sorter"}},
+      {"id": "c", "text": {"ar": "نحذف كل صور الكلاب", "en": "Remove every dog photo"}}], "answer": "a", "explain": {"ar": "بعد التصليح بندرب من جديد.", "en": "After fixing, we train again."}},
+    {"id": "c6", "stem": {"ar": "ليه الآلة مش بتلاقي التصنيف الغلط لوحدها؟", "en": "Why can't a machine find a wrong label itself?"}, "options": [
+      {"id": "a", "text": {"ar": "تراجع الصور الواضحة فقط", "en": "It checks only clear pictures"}},
+      {"id": "b", "text": {"ar": "هي تثق بأول تصنيف تراه", "en": "It trusts the first label it sees"}},
+      {"id": "c", "text": {"ar": "لا تعرف أن التصنيف خاطئ", "en": "It cannot know a label is wrong"}}], "answer": "c", "explain": {"ar": "الآلة مش عارفة إن الاسم غلط. لازم حد يراجع.", "en": "It cannot know, so a person must check."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات فحص مجموعة التدريب.", "en": "Order the steps to check a training set."}, "items": [
+      {"id": "i1", "text": {"ar": "نفتح مجموعة التدريب", "en": "Open the training set"}},
+      {"id": "i2", "text": {"ar": "نقارن كل صورة بتصنيفها", "en": "Compare each picture with its label"}},
+      {"id": "i3", "text": {"ar": "نصلح أي تصنيف خاطئ", "en": "Fix any wrong label"}},
+      {"id": "i4", "text": {"ar": "نضغط زر التدريب", "en": "Press the train button"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب كيف يضر تصنيف خاطئ بالمصنف.", "en": "Order how a wrong label hurts a sorter."}, "items": [
+      {"id": "i1", "text": {"ar": "صورة قطة تأخذ تصنيف كلب", "en": "A cat picture gets the label dog"}},
+      {"id": "i2", "text": {"ar": "المصنف يتدرب عليها", "en": "The sorter trains on it"}},
+      {"id": "i3", "text": {"ar": "يسمي قطة مشابهة كلبا", "en": "It calls a similar cat a dog"}},
+      {"id": "i4", "text": {"ar": "الناس يصلحون التصنيف ويعيدون التدريب", "en": "People fix the label and retrain"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى كل صورة ونقرأ اسمها.", "en": "Look at each picture and read its name."},
+    {"ar": "هل يطابق الاسم ما تراه؟", "en": "Does the name match what you see?"},
+    {"ar": "هيا نفكر من يستطيع أن يقارن الاسم بالصورة.", "en": "Think who can compare a name with a picture."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن التصنيف؟", "en": "What did you learn about labels?"},
+    {"ar": "هتراجع إيه قبل التدريب؟", "en": "What will you check before training?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "مصنف مترو المدينة", "en": "A city metro sorter"},
+  "stem": {"ar": "هيا ندرب مصنفا صغيرا ونشرح أمثلته.", "en": "Train a small sorter and explain its examples."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختار ما سيتعلمه المصنف", "en": "Choose what the sorter will learn"}},
+   {"id": "p2", "text": {"ar": "نجمع صورا متنوعة ونعطي كل صورة تصنيفها", "en": "Collect varied pictures and label each one"}},
+   {"id": "p3", "text": {"ar": "نراجع كل تصنيف قبل التدريب", "en": "Check every label before training"}},
+   {"id": "p4", "text": {"ar": "ندرب المصنف ونختبره بصورة جديدة، ثم نشرح أمثلتنا", "en": "Train it, test a new picture, then explain your examples"}}
+  ],
+  "hints": [
+   {"ar": "هيا نختار شيئا مثل المقعد أو اللافتة.", "en": "Pick a thing like a seat or a sign."},
+   {"ar": "ماذا نريد أن نعرف من الاختبار؟", "en": "What do you want the test to tell you?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "أغلفة مكتبة المدرسة", "en": "Library book covers"}, "stem": {"ar": "تطبيق المكتبة اتعلم من أغلفة حمرا بس. نعمل إيه؟", "en": "A library app learned from red covers only. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نضيف أغلفة حمراء أكثر", "en": "Add more red covers"}},
+    {"id": "b", "text": {"ar": "نضيف أغلفة بألوان كثيرة", "en": "Add covers of many colours"}},
+    {"id": "c", "text": {"ar": "نقول له الإجابة مرة واحدة", "en": "Tell it the answer once"}}], "answer": "b", "explain": {"ar": "الأغلفة المتنوعة بتعلمه الكتاب مش اللون الأحمر.", "en": "Varied covers teach the book, not the red colour."}},
+  {"id": "x2", "title": {"ar": "معرض العلوم", "en": "The science fair"}, "stem": {"ar": "أحد الزوار قال إن المصنف فاهم التفاح. إيه الصح؟", "en": "A visitor says the sorter understands apples. What is true?"}, "options": [
+    {"id": "a", "text": {"ar": "وجد نمطا في أمثلة تمت مراجعتها", "en": "It found a pattern in checked examples"}},
+    {"id": "b", "text": {"ar": "يعرف طعم التفاح الحقيقي", "en": "It knows what apples really taste like"}},
+    {"id": "c", "text": {"ar": "يفهم التفاح مثل الإنسان", "en": "It understands apples like a person"}}], "answer": "a", "explain": {"ar": "المصنف لقى نمط بس، ومش فاهم زي الإنسان.", "en": "It found a pattern only, not like a person."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل يساعد الآلة؟", "en": "Does it help the machine?"},
+  "stem": {"ar": "هيا نصنف ما يساعد الآلة وما لا يفيدها.", "en": "Sort what helps the machine and what does not."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "يساعد الآلة", "en": "Helps the machine"}},
+   {"id": "no", "text": {"ar": "لا يفيد الآلة أو يربكها", "en": "Does not help, or confuses it"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أمثلة كثيرة عليها تصنيف", "en": "Many labelled examples"}},
+   {"id": "m2", "text": {"ar": "صور بألوان وأماكن مختلفة", "en": "Pictures in different colours and places"}},
+   {"id": "m3", "text": {"ar": "تصنيفات روجعت قبل التدريب", "en": "Labels checked before training"}},
+   {"id": "m4", "text": {"ar": "صورة واحدة فقط", "en": "One picture only"}},
+   {"id": "m5", "text": {"ar": "10 نسخ من الصورة نفسها", "en": "10 copies of the same picture"}},
+   {"id": "m6", "text": {"ar": "صورة كرة قدم عليها تصنيف كيكة", "en": "A football picture labelled 'cake'"}}
+  ],
+  "bins": {"yes": ["m1", "m2", "m3"], "no": ["m4", "m5", "m6"]},
+  "hints": [
+   {"ar": "هيا نفكر فيما تستطيع الآلة أن تتعلمه منه.", "en": "Think about what the machine can learn from it."},
+   {"ar": "هل قد يعلمها نمطا ضيقا أو خاطئا؟", "en": "Could it teach a narrow or wrong pattern?"}
+  ]
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "domain": "life",
+ "level": 4,
+ "skills": {
+  "life.L04.s1": {
+   "intro": {"ar": "يلا نتعلم إزاي روتين النوم بيساعدنا.", "en": "Let's learn how a bedtime routine helps us."},
+   "worked": {"ar": "عيلة سيف عملت روتين من أربع خطوات.", "en": "Seif's family made a four-step routine."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "روتين النوم بيساعد جسمي يرتاح.", "en": "A bedtime routine helps my body rest."}, "why": {"ar": "الروتين الثابت بيقول لجسمي إن النوم قرب.", "en": "A steady routine tells my body sleep is near."}, "wrong_why": {"ar": "لأن الروتين يجعل الليل أقصر.", "en": "Because a routine makes the night shorter."}},
+    {"id": "t2", "text": {"ar": "النوم بيساعدني أتعلم في المدرسة.", "en": "Sleep helps me learn at school."}, "why": {"ar": "بيساعد الذاكرة والمزاج والطاقة.", "en": "It helps memory, mood and energy."}, "wrong_why": {"ar": "لأن النوم يمنع التعب نهائيا.", "en": "Because sleep stops tiredness for good."}},
+    {"id": "t3", "text": {"ar": "جدول بالصور بيساعدني أتابع روتيني.", "en": "A picture chart helps me follow my routine."}, "why": {"ar": "كل علامة بتبني عادة جديدة.", "en": "Each tick helps build a new habit."}, "wrong_why": {"ar": "لأن العلامات تجعل النوم يأتي أسرع.", "en": "Because ticks make sleep come faster."}},
+    {"id": "t4", "text": {"ar": "حكاية هادية بتجهزني للنوم.", "en": "A calm story helps me get ready for sleep."}, "why": {"ar": "النشاط الهادي بيخلي مخي يهدى.", "en": "A quiet activity lets my brain slow down."}, "wrong_why": {"ar": "لأن الحكايات تتعب عيني فورا.", "en": "Because stories tire my eyes at once."}},
+    {"id": "t5", "text": {"ar": "روتيني ممكن يشمل غسل الوش وتنضيف السنان ولبس البيجامة.", "en": "My routine can include washing, brushing and pyjamas."}, "why": {"ar": "كل خطوة بتساعدني أهدى شوية.", "en": "Each step helps me wind down."}, "wrong_why": {"ar": "لأن الأسنان تنظف في الليل فقط.", "en": "Because teeth are cleaned only at night."}},
+    {"id": "t6", "text": {"ar": "سيف نام في نفس الميعاد كل ليلة في أيام المدرسة.", "en": "Seif went to bed at the same time each school night."}, "why": {"ar": "الميعاد الثابت بيساعد جسمه يتعود.", "en": "A fixed time helps his body get used to it."}, "wrong_why": {"ar": "لأن الوقت الثابت أسهل في التذكر فقط.", "en": "Because a fixed time is just easier to remember."}},
+    {"id": "f1", "text": {"ar": "أقدر أسهر أيام المدرسة وأعوض في الإجازة.", "en": "I can stay up on school nights and catch up at weekends."}, "why": {"ar": "المواعيد المنتظمة كل يوم أحسن لجسمي.", "en": "Regular times every day work better for my body."}, "wrong_why": {"ar": "لأن نوم الإجازة يعوض كل ما فات.", "en": "Because weekend sleep makes up for everything."}},
+    {"id": "f2", "text": {"ar": "الفيديوهات في السرير بتخليني أنام.", "en": "Videos in bed help me fall asleep."}, "why": {"ar": "الشاشة بتشغل مخي. الحكاية الهادية أحسن.", "en": "Screens keep my brain busy. A calm story is better."}, "wrong_why": {"ar": "لأن الفيديوهات هادئة ومريحة دائما.", "en": "Because videos are always calm and relaxing."}},
+    {"id": "f3", "text": {"ar": "روتين النوم للأطفال الصغار بس.", "en": "A bedtime routine is only for little children."}, "why": {"ar": "كل طفل محتاج النوم عشان يكبر ويتعلم.", "en": "Every child needs sleep to grow and learn."}, "wrong_why": {"ar": "لأن الأطفال الكبار لا يتعبون.", "en": "Because older children never get tired."}},
+    {"id": "f4", "text": {"ar": "التعب في المدرسة مالوش علاقة بالنوم.", "en": "Feeling tired at school has nothing to do with sleep."}, "why": {"ar": "النوم بيدي طاقة للمدرسة واللعب.", "en": "Sleep gives energy for school and play."}, "wrong_why": {"ar": "لأن التعب يأتي من الواجبات فقط.", "en": "Because tiredness only comes from homework."}},
+    {"id": "f5", "text": {"ar": "كل العيلات لازم تنام في نفس ميعاد العيلات التانية.", "en": "Every family must go to bed at the same time as others."}, "why": {"ar": "كل عيلة بتعمل روتينها، حتى في رمضان.", "en": "Each family makes its own routine, even in Ramadan."}, "wrong_why": {"ar": "لأن هناك موعدا رسميا واحدا للجميع.", "en": "Because there is one official time for all."}},
+    {"id": "f6", "text": {"ar": "لو النوم صعب عليا كذا ليلة، أحلها لوحدي.", "en": "If sleep is hard for many nights, I solve it alone."}, "why": {"ar": "أقول لأهلي، وهما يسألوا الدكتور لو لزم.", "en": "I tell my parents, and they can ask a doctor."}, "wrong_why": {"ar": "لأن مشاكل النوم تختفي وحدها دائما.", "en": "Because sleep problems always vanish alone."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الليلة ليلة مدرسة ونفسي في فيديو كمان.", "en": "It is a school night. I want one more video."}, "options": [
+      {"id": "a", "text": {"ar": "أشاهده في السرير لأنه يريحني", "en": "Watch it in bed because it relaxes me"}},
+      {"id": "b", "text": {"ar": "أتركه وأبدأ روتيني", "en": "Skip it and start my routine"}},
+      {"id": "c", "text": {"ar": "أشاهده في السرير والصوت منخفض", "en": "Watch it in bed with the sound low"}}], "answer": "b", "explain": {"ar": "الشاشة بتشغل مخي. الروتين بيجهزني للنوم.", "en": "Screens keep my brain busy. A routine gets me ready."}},
+    {"id": "c2", "stem": {"ar": "رمضان غير مواعيد العيلة الشهر ده.", "en": "Ramadan changes our family times this month."}, "options": [
+      {"id": "a", "text": {"ar": "نعمل روتينا جديدا مع العائلة", "en": "Make a new routine with my family"}},
+      {"id": "b", "text": {"ar": "أترك الروتين تماما", "en": "Stop having any routine at all"}},
+      {"id": "c", "text": {"ar": "أنام في أي وقت كل ليلة", "en": "Go to bed at any time"}}], "answer": "a", "explain": {"ar": "مواعيد العيلة اتغيرت، فنعدل الروتين.", "en": "Family times changed, so we adjust the routine."}},
+    {"id": "c3", "stem": {"ar": "إيه اللي أعمله بدل الفيديو في السرير؟", "en": "What can I do instead of videos in bed?"}, "options": [
+      {"id": "a", "text": {"ar": "ألعب لعبة سريعة على الجهاز", "en": "Play a fast game on the tablet"}},
+      {"id": "b", "text": {"ar": "أشاهد مقطعا قصيرا فقط", "en": "Watch just one short clip"}},
+      {"id": "c", "text": {"ar": "أسمع حكاية قصيرة من أحد أسرتي", "en": "Hear a short story from my family"}}], "answer": "c", "explain": {"ar": "الحكاية الهادية بتخلي مخي يهدى.", "en": "A calm story helps my brain slow down."}},
+    {"id": "c4", "stem": {"ar": "المدرسة هتبدأ تاني بعد الإجازة.", "en": "School starts again after the holiday."}, "options": [
+      {"id": "a", "text": {"ar": "أسهر الليلة التي قبلها", "en": "Stay up late the night before"}},
+      {"id": "b", "text": {"ar": "أرجع لروتين النوم الثابت قبل المدرسة", "en": "Go back to my steady routine before school"}},
+      {"id": "c", "text": {"ar": "أنتظر وأرى كيف أشعر", "en": "Wait and see how I feel"}}], "answer": "b", "explain": {"ar": "الروتين الثابت بيساعد جسمي.", "en": "A steady routine helps my body."}},
+    {"id": "c5", "stem": {"ar": "بحس بتعب في المدرسة كل يوم.", "en": "I feel tired at school every day."}, "options": [
+      {"id": "a", "text": {"ar": "أتمنى أن يزول وحده", "en": "Hope it goes away by itself"}},
+      {"id": "b", "text": {"ar": "آكل حلويات أكثر لآخذ طاقة", "en": "Eat more sweets for extra energy"}},
+      {"id": "c", "text": {"ar": "أعمل روتين نوم مع أسرتي", "en": "Make a sleep routine with my family"}}], "answer": "c", "explain": {"ar": "أهلي يقدروا يساعدوني في الروتين.", "en": "My family can help me with a routine."}},
+    {"id": "c6", "stem": {"ar": "جات قريبتي الصغيرة وعايزة تلعب لحد متأخر.", "en": "My girl cousin wants to play late."}, "options": [
+      {"id": "a", "text": {"ar": "أقول تصبحين على خير وألتزم بروتيني", "en": "Say goodnight and keep my routine"}},
+      {"id": "b", "text": {"ar": "أسهر حتى تنام هي", "en": "Stay up until she falls asleep"}},
+      {"id": "c", "text": {"ar": "أتجاهل الروتين هذا الأسبوع", "en": "Skip my routine just this week"}}], "answer": "a", "explain": {"ar": "قول تصبحين على خير حركة لطيفة، وروتيني يفضل ثابت.", "en": "Saying goodnight is kind, and my routine stays steady."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب روتين النوم حسب خطة سيف.", "en": "Put Seif's bedtime routine in order, following his plan."}, "items": [
+      {"id": "i1", "text": {"ar": "الشاشات تخرج من غرفة النوم.", "en": "Screens go outside the bedroom."}},
+      {"id": "i2", "text": {"ar": "يغسل وجهه وينظف أسنانه ويلبس البيجامة.", "en": "He washes, brushes his teeth, puts on pyjamas."}},
+      {"id": "i3", "text": {"ar": "يسمع حكاية قصيرة مع أبيه.", "en": "He hears a short story with dad."}},
+      {"id": "i4", "text": {"ar": "تطفأ الأنوار في نفس الموعد.", "en": "Lights go off at the same time."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات عمل روتين جديد مع أسرتي.", "en": "Order the steps to make a new routine."}, "items": [
+      {"id": "i1", "text": {"ar": "أقول لأسرتي إني أشعر بالتعب.", "en": "I tell my family I feel tired."}},
+      {"id": "i2", "text": {"ar": "نتفق على موعد النوم وخطوات الروتين معا.", "en": "We agree on a bedtime and steps together."}},
+      {"id": "i3", "text": {"ar": "نجرب الروتين في أول ليلة.", "en": "We try the routine on the first night."}},
+      {"id": "i4", "text": {"ar": "أضع علامة على كل خطوة في الجدول.", "en": "I tick each step on my chart."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر فيما يشغل مخك قبل النوم.", "en": "Think about what keeps your brain busy."},
+    {"ar": "أي شيء في الليل يجعل جسمي يهدأ؟", "en": "What at night helps my body calm down?"},
+    {"ar": "فكر في الخطوات نفسها كل ليلة.", "en": "Think of the same steps each night."}
+   ],
+   "reflect": [
+    {"ar": "إيه الخطوة الهادية اللي هتضيفها الليلة؟", "en": "Which calm step will you add tonight?"},
+    {"ar": "مين هيساعدك في روتينك؟", "en": "Who will help you with your routine?"}
+   ]
+  },
+  "life.L04.s2": {
+   "intro": {"ar": "يلا نتعرف على أكلات بتدينا طاقة.", "en": "Let's find foods that give us energy."},
+   "worked": {"ar": "سلمى حطت عيش وجبنة وجوافة ومية في شنطتها.", "en": "Salma packed bread, cheese, guava and water."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "أكلات كتير مختلفة بتفيد جسمي.", "en": "Many different foods help my body."}, "why": {"ar": "كل أكلة بتدي جسمي حاجة مختلفة.", "en": "Each food gives my body something different."}, "wrong_why": {"ar": "لأن أكلة واحدة فيها كل شيء.", "en": "Because one food has everything in it."}},
+    {"id": "t2", "text": {"ar": "المية أحسن مشروب لما أعطش.", "en": "Water is the best drink when I am thirsty."}, "why": {"ar": "هي بتروي العطش من غير سكر زيادة.", "en": "It quenches thirst with no extra sugar."}, "wrong_why": {"ar": "لأن المشروبات الأخرى ممنوعة دائما.", "en": "Because other drinks are always forbidden."}},
+    {"id": "t3", "text": {"ar": "الفاكهة والخضار بتدي جسمي طاقة.", "en": "Fruit and vegetables give my body energy."}, "why": {"ar": "بتساعدني ألعب وأتعلم.", "en": "They help me play and learn."}, "wrong_why": {"ar": "لأنها الأكلات الوحيدة التي فيها طاقة.", "en": "Because they are the only foods with energy."}},
+    {"id": "t4", "text": {"ar": "الحلويات ممكن تبقى أكلة أحيانا.", "en": "A sweet treat can be a sometimes food."}, "why": {"ar": "كل الأكلات ممكن تدخل في أكل العيلة.", "en": "All foods can fit in a family's meals."}, "wrong_why": {"ar": "لأن الحلويات هي الأكل الأساسي.", "en": "Because sweets are the main food."}},
+    {"id": "t5", "text": {"ar": "سناك سلمى كان فيه أكلات مختلفة.", "en": "Salma's snack had different kinds of food."}, "why": {"ar": "عيش وجوافة ومية، وكل واحد بيفيد بطريقة.", "en": "Bread, guava and water each help in a way."}, "wrong_why": {"ar": "لأن المدرسة طلبت هذه الأكلات بالاسم.", "en": "Because school asked for these exact foods."}},
+    {"id": "t6", "text": {"ar": "الفول والبيض والجبنة ممكن يبقوا فطار.", "en": "Ful, eggs and cheese can make a breakfast."}, "why": {"ar": "أكل العيلة العادي ممكن يكون متنوع.", "en": "Everyday family food can be varied."}, "wrong_why": {"ar": "لأن الفطار لازم يكون من نوع واحد.", "en": "Because breakfast must be only one kind."}},
+    {"id": "f1", "text": {"ar": "الأكل يا كويس يا وحش.", "en": "Foods are either good or bad."}, "why": {"ar": "فيه أكل كل يوم وأكل أحيانا.", "en": "Some are every day foods, some are sometimes foods."}, "wrong_why": {"ar": "لأن الحلويات ممنوعة دائما.", "en": "Because sweet foods are always forbidden."}},
+    {"id": "f2", "text": {"ar": "العصير المتحلي زي المية لما أعطش.", "en": "Sugary drinks are as good as water for thirst."}, "why": {"ar": "المية أحسن للعطش، والمتحلي أحيانا.", "en": "Water is best for thirst; sweet drinks are sometimes."}, "wrong_why": {"ar": "لأن العصير فيه ماء أيضا.", "en": "Because juice has water in it too."}},
+    {"id": "f3", "text": {"ar": "كفاية عليا نوع واحد من الأكل.", "en": "One kind of food is enough for me."}, "why": {"ar": "الأكل المختلف بيدي الجسم حاجات مختلفة.", "en": "Different foods give the body different things."}, "wrong_why": {"ar": "لأن الأكل المشبع فيه كل شيء.", "en": "Because filling food has everything I need."}},
+    {"id": "f4", "text": {"ar": "الفاكهة والخضار بس لو بحبها.", "en": "Fruit and vegetables are only for when I like them."}, "why": {"ar": "جسمي محتاجها عشان ألعب وأتعلم.", "en": "My body needs them to play and learn."}, "wrong_why": {"ar": "لأن الأكل الذي لا أحبه لا يفيد.", "en": "Because food I do not like does not help."}},
+    {"id": "f5", "text": {"ar": "المية للجو الحر بس.", "en": "Water is only for hot weather."}, "why": {"ar": "المية بتفيد جسمي طول اليوم.", "en": "Water helps my body all day."}, "wrong_why": {"ar": "لأن العطش يأتي في الحر فقط.", "en": "Because thirst only comes in the heat."}},
+    {"id": "f6", "text": {"ar": "الأكل الغالي بس هو اللي بيدي طاقة.", "en": "Only expensive food gives me energy."}, "why": {"ar": "أكل العيلة البسيط كمان بيدي طاقة.", "en": "Simple family food gives energy too."}, "wrong_why": {"ar": "لأن الأكل الغالي فيه طاقة أكثر.", "en": "Because expensive food has more energy in it."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "بجهز سناك المدرسة مع ماما.", "en": "I pack a school snack with mum."}, "options": [
+      {"id": "a", "text": {"ar": "حلوى واحدة فقط", "en": "Only one sweet treat"}},
+      {"id": "b", "text": {"ar": "خبز زيادة فقط", "en": "Just extra bread"}},
+      {"id": "c", "text": {"ar": "جبنة وفاكهة وماء", "en": "Cheese, fruit and water"}}], "answer": "c", "explain": {"ar": "أكلات مختلفة بتدي الجسم حاجات مختلفة.", "en": "Mixed foods give the body different things."}},
+    {"id": "c2", "stem": {"ar": "بعد لعب الكورة جسمي محتاج مية.", "en": "My body needs water after football."}, "options": [
+      {"id": "a", "text": {"ar": "كوب من الماء", "en": "A glass of water"}},
+      {"id": "b", "text": {"ar": "زجاجة مشروب محلى", "en": "A bottle of sweet drink"}},
+      {"id": "c", "text": {"ar": "لا شيء حتى العشاء", "en": "Nothing until dinner"}}], "answer": "a", "explain": {"ar": "المية أحسن حاجة للعطش.", "en": "Water is best for thirst."}},
+    {"id": "c3", "stem": {"ar": "على الفطار بختار آكل إيه.", "en": "At breakfast I choose what to eat."}, "options": [
+      {"id": "a", "text": {"ar": "مربى فقط كل يوم", "en": "Only jam every day"}},
+      {"id": "b", "text": {"ar": "فول وبيض وطماطم", "en": "Ful, eggs and tomato"}},
+      {"id": "c", "text": {"ar": "حلوى فقط كل يوم", "en": "Only sweets every day"}}], "answer": "b", "explain": {"ar": "أكلات كل يوم أولا، والحلوى أحيانا.", "en": "Every day foods first, sweets sometimes."}},
+    {"id": "c4", "stem": {"ar": "في المقصف بختار سناك.", "en": "At the canteen I choose a snack."}, "options": [
+      {"id": "a", "text": {"ar": "رقائق البطاطس والحلوى كل يوم", "en": "Chips and sweets every day"}},
+      {"id": "b", "text": {"ar": "مشروب سكري كبير فقط", "en": "Just a big sugary drink"}},
+      {"id": "c", "text": {"ar": "فاكهة، وحلوى أحيانا", "en": "Fruit, and a treat sometimes"}}], "answer": "c", "explain": {"ar": "فاكهة في أغلب الأيام، والحلوى أحيانا.", "en": "Fruit most days, treats sometimes."}},
+    {"id": "c5", "stem": {"ar": "فيه حد بيقول إن فيه أكل وحش.", "en": "Someone says some foods are bad."}, "options": [
+      {"id": "a", "text": {"ar": "لا، بعض الأكلات للأحيان فقط", "en": "No, some foods are just for sometimes"}},
+      {"id": "b", "text": {"ar": "نعم، الأكل السيئ ممنوع دائما", "en": "Yes, bad foods are never allowed"}},
+      {"id": "c", "text": {"ar": "نعم، الخضار فقط مسموح", "en": "Yes, only vegetables are allowed"}}], "answer": "a", "explain": {"ar": "فيه أكل كل يوم وأكل أحيانا، ومفيش وحش.", "en": "Foods are every day or sometimes, not bad."}},
+    {"id": "c6", "stem": {"ar": "على السفرة بختار مشروب.", "en": "At a family meal, I choose a drink."}, "options": [
+      {"id": "a", "text": {"ar": "مشروب محلى فقط في كل مرة", "en": "Only a sweet drink every time"}},
+      {"id": "b", "text": {"ar": "ماء، ومشروب محلى أحيانا", "en": "Water, and a sweet drink sometimes"}},
+      {"id": "c", "text": {"ar": "لا أشرب شيئا على الإطلاق", "en": "No drink at all"}}], "answer": "b", "explain": {"ar": "المية أحسن، والمشروب المحلى أحيانا.", "en": "Water is best; sweet drinks are sometimes."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب سناك سلمى حسب خطتها.", "en": "Put Salma's snack in order, following her plan."}, "items": [
+      {"id": "i1", "text": {"ar": "تختار أكلا أساسيا: الخبز مع الجبنة.", "en": "She picks a main food: bread and cheese."}},
+      {"id": "i2", "text": {"ar": "تضيف فاكهة أو خضارا: الجوافة.", "en": "She adds a fruit or vegetable: guava."}},
+      {"id": "i3", "text": {"ar": "تضيف زجاجة ماء.", "en": "She adds a bottle of water."}},
+      {"id": "i4", "text": {"ar": "تحتفظ بحلوى لوقت آخر.", "en": "She keeps a sweet treat for sometimes."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما أفعله عندما أعطش.", "en": "Order what I do when I feel thirsty."}, "items": [
+      {"id": "i1", "text": {"ar": "أشعر بالعطش وأنا ألعب.", "en": "I feel thirsty while playing."}},
+      {"id": "i2", "text": {"ar": "أتوقف وأبحث عن الماء.", "en": "I stop and find some water."}},
+      {"id": "i3", "text": {"ar": "أشرب كوبا من الماء.", "en": "I drink a glass of water."}},
+      {"id": "i4", "text": {"ar": "أعود إلى اللعب.", "en": "I go back to play."}}]}
+   ],
+   "hints": [
+    {"ar": "عد كم نوعا من الأكل عندك.", "en": "Count how many kinds of food there are."},
+    {"ar": "فكر في طبق فيه أجزاء كثيرة.", "en": "Think of a plate with many parts."},
+    {"ar": "بعض الأكل لكل يوم وبعضه للأحيان.", "en": "Some foods fit every day, some sometimes."}
+   ],
+   "reflect": [
+    {"ar": "إيه الفاكهة اللي هتضيفها الأسبوع ده؟", "en": "Which fruit will you add this week?"},
+    {"ar": "هتشرب إيه لما تعطش؟", "en": "What will you drink when thirsty?"}
+   ]
+  },
+  "life.L04.s3": {
+   "intro": {"ar": "يلا نكتشف طرق ممتعة نتحرك بيها كل يوم.", "en": "Let's find fun ways to move every day."},
+   "worked": {"ar": "لجين اتحركت 60 دقيقة على أجزاء صغيرة.", "en": "Lojain moved 60 minutes in small parts."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الحركة كل يوم بتخليني قوي.", "en": "Moving every day keeps me strong."}, "why": {"ar": "بتساعد القلب والعضلات والعضم.", "en": "It helps my heart, muscles and bones."}, "wrong_why": {"ar": "لأن القوي لا يتعب أبدا.", "en": "Because strong children never get tired."}},
+    {"id": "t2", "text": {"ar": "المشي للمدرسة بيتحسب حركة.", "en": "Walking to school counts as moving."}, "why": {"ar": "المشي والجري والرقص كلها بتتحسب.", "en": "Walking, chasing and dancing all count."}, "wrong_why": {"ar": "لأن الجري السريع فقط هو الحركة.", "en": "Because only fast running counts."}},
+    {"id": "t3", "text": {"ar": "الحركة القصيرة بتتجمع.", "en": "Short bits of moving add up."}, "why": {"ar": "10 دقايق هنا و10 هناك بتبقى أكتر.", "en": "10 minutes here and 10 there add up."}, "wrong_why": {"ar": "لأن الجسم يحسب أول 10 دقائق فقط.", "en": "Because the body counts only the first 10 minutes."}},
+    {"id": "t4", "text": {"ar": "الرقص في البيت طريقة للحركة.", "en": "Dancing at home is a way to move."}, "why": {"ar": "أقدر أتحرك في أي مكان، حتى في شقة.", "en": "I can move anywhere, even in a flat."}, "wrong_why": {"ar": "لأن الرقص للحفلات فقط.", "en": "Because dancing is only for parties."}},
+    {"id": "t5", "text": {"ar": "الحركة بتحسن مزاجي.", "en": "Moving helps my mood."}, "why": {"ar": "وبتساعدني أنام كمان.", "en": "It also helps me sleep."}, "wrong_why": {"ar": "لأن الحركة تحسن المزاج للحظة فقط.", "en": "Because moving only helps mood for a moment."}},
+    {"id": "t6", "text": {"ar": "أجزاء لجين الصغيرة جمعت 60 دقيقة.", "en": "Lojain's small parts made 60 minutes."}, "why": {"ar": "الحساب: 10 + 15 + 15 + 20 = 60.", "en": "The sum: 10 + 15 + 15 + 20 = 60."}, "wrong_why": {"ar": "لأنها تحركت 60 دقيقة مرة واحدة.", "en": "Because she moved 60 minutes in one go."}},
+    {"id": "f1", "text": {"ar": "الرياضة في النادي بس هي اللي بتتحسب.", "en": "Only sport at a club counts as exercise."}, "why": {"ar": "المشي والجري والرقص والسلالم كلها بتتحسب.", "en": "Walking, chasing, dancing and stairs all count."}, "wrong_why": {"ar": "لأن النادي فيه أدوات أفضل.", "en": "Because clubs have better equipment."}},
+    {"id": "f2", "text": {"ar": "لازم أتحرك مرة واحدة كبيرة.", "en": "I must do all my moving in one go."}, "why": {"ar": "الأجزاء الصغيرة طول اليوم بتتجمع.", "en": "Small parts through the day add up."}, "wrong_why": {"ar": "لأن الحركة القصيرة لا تحسب.", "en": "Because short moves do not count."}},
+    {"id": "f3", "text": {"ar": "من غير جنينة مش هقدر أتحرك كتير.", "en": "With no garden, I cannot move much."}, "why": {"ar": "أقدر أمشي وأرقص وأطلع السلم في الشقة.", "en": "I can walk, dance and use stairs in a flat."}, "wrong_why": {"ar": "لأن الشقق ليس فيها مكان للحركة.", "en": "Because flats have no space for moving."}},
+    {"id": "f4", "text": {"ar": "في الحر ألعب وقت الظهر بالظبط.", "en": "On a hot day I should play at midday."}, "why": {"ar": "أشرب مية وألعب لما الشمس تخف.", "en": "I drink water and play when the sun is softer."}, "wrong_why": {"ar": "لأن الظهر أحسن وقت للحركة.", "en": "Because midday is the best time to move."}},
+    {"id": "f5", "text": {"ar": "الحركة للأطفال السريعين بس.", "en": "Moving is only for fast children."}, "why": {"ar": "كل واحد يقدر يلاقي طريقة حركة تناسبه.", "en": "Everyone can find a way to move that fits."}, "wrong_why": {"ar": "لأن الحركة سباق دائما.", "en": "Because moving is always a race."}},
+    {"id": "f6", "text": {"ar": "حركتي ما تتحسبش لو محدش شافها.", "en": "My moving does not count if nobody sees it."}, "why": {"ar": "حركتي تتحسب حتى لو لوحدي.", "en": "My moving counts even when I am alone."}, "wrong_why": {"ar": "لأن المدرب لازم يعدها.", "en": "Because a coach must count it."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "بيتنا شقة من غير جنينة. أتحرك إزاي؟", "en": "I live in a flat. How can I move?"}, "options": [
+      {"id": "a", "text": {"ar": "أرقص على الموسيقى وأستخدم السلم", "en": "Dance to music and use the stairs"}},
+      {"id": "b", "text": {"ar": "أنتظر حتى يكون عندي حديقة", "en": "Wait until I have a garden"}},
+      {"id": "c", "text": {"ar": "أشاهد غيري يتحرك على الشاشة", "en": "Just watch others move on screen"}}], "answer": "a", "explain": {"ar": "الرقص والسلم بيتحسبوا حتى في شقة.", "en": "Dance and stairs count even in a flat."}},
+    {"id": "c2", "stem": {"ar": "إيه اللي بيتحسب حركة؟", "en": "Which counts as moving?"}, "options": [
+      {"id": "a", "text": {"ar": "الجلوس في سيارة", "en": "Sitting in a car"}},
+      {"id": "b", "text": {"ar": "مشاهدة مباراة", "en": "Watching a game"}},
+      {"id": "c", "text": {"ar": "لعب الجري في الاستراحة", "en": "Playing chase at break"}}], "answer": "c", "explain": {"ar": "لعب الجري في الفسحة حركة بتتحسب.", "en": "Chase at break counts as moving."}},
+    {"id": "c3", "stem": {"ar": "عندي 10 دقايق قبل العشاء.", "en": "I have 10 minutes before dinner."}, "options": [
+      {"id": "a", "text": {"ar": "أنتظر ولا أفعل شيئا", "en": "Wait and do nothing at all"}},
+      {"id": "b", "text": {"ar": "ألعب لعبة كرة قصيرة", "en": "Play a short ball game"}},
+      {"id": "c", "text": {"ar": "أشاهد فيديو على الجهاز", "en": "Watch a video on the tablet"}}], "answer": "b", "explain": {"ar": "الحركة القصيرة بتتجمع طول اليوم.", "en": "Short bits of moving add up."}},
+    {"id": "c4", "stem": {"ar": "الجو حر وقت الظهر ونفسي ألعب.", "en": "It is hot at noon and I want to play."}, "options": [
+      {"id": "a", "text": {"ar": "ألعب لاحقا وأحمل ماء", "en": "Play later and bring water"}},
+      {"id": "b", "text": {"ar": "ألعب بقوة في شمس الظهر", "en": "Play hard in the midday sun"}},
+      {"id": "c", "text": {"ar": "لا ألعب خارجا في الصيف", "en": "Never play outside in summer"}}], "answer": "a", "explain": {"ar": "شمس أخف ومية بيريحوني.", "en": "Softer sun and water keep me comfortable."}},
+    {"id": "c5", "stem": {"ar": "فيه حد بيقول الرياضة محتاجة نادي.", "en": "Someone says exercise needs a club."}, "options": [
+      {"id": "a", "text": {"ar": "نعم، النادي فقط يحسب", "en": "Yes, only a club counts"}},
+      {"id": "b", "text": {"ar": "نعم، يجب أن أجري بسرعة", "en": "Yes, I must run fast"}},
+      {"id": "c", "text": {"ar": "لا، المشي والرقص يحسبان أيضا", "en": "No, walking and dancing count too"}}], "answer": "c", "explain": {"ar": "المشي والرقص بيتحسبوا كرياضة.", "en": "Walking and dancing count as exercise."}},
+    {"id": "c6", "stem": {"ar": "معانا طفل أو طفلة على كرسي متحرك. هنختار لعبة.", "en": "A child in a wheelchair joins us. We pick a game."}, "options": [
+      {"id": "a", "text": {"ar": "نختار لعبة للعدائين فقط", "en": "Choose a game only for runners"}},
+      {"id": "b", "text": {"ar": "نختار لعبة يشارك فيها الجميع", "en": "Choose a game everyone can join"}},
+      {"id": "c", "text": {"ar": "نترك من معنا يشاهد وحده", "en": "Let the child watch alone"}}], "answer": "b", "explain": {"ar": "لما اللعبة تناسب الكل، الكل بيلعب مع بعض.", "en": "When a game fits everyone, everyone plays together."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب يوم حركة لجين.", "en": "Put Lojain's day of moving in order."}, "items": [
+      {"id": "i1", "text": {"ar": "صباحا: تمشي مع أمها إلى حافلة المدرسة.", "en": "Morning: she walks to the school bus with mum."}},
+      {"id": "i2", "text": {"ar": "في الاستراحة: تلعب الجري مع أصدقائها.", "en": "Break time: she plays chase with friends."}},
+      {"id": "i3", "text": {"ar": "بعد المدرسة: ترقص على الموسيقى في البيت.", "en": "After school: she dances to music at home."}},
+      {"id": "i4", "text": {"ar": "مساء: تستخدم السلم وتلعب بالكرة.", "en": "Evening: she takes the stairs and plays ball."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات جمع دقائق حركتي.", "en": "Order the steps to add up my moving."}, "items": [
+      {"id": "i1", "text": {"ar": "أتحرك اليوم على أجزاء صغيرة.", "en": "I move in small parts today."}},
+      {"id": "i2", "text": {"ar": "أكتب دقائق كل جزء.", "en": "I write the minutes of each part."}},
+      {"id": "i3", "text": {"ar": "ألون مربعا لكل 10 دقائق.", "en": "I colour one block for every 10 minutes."}},
+      {"id": "i4", "text": {"ar": "أعد المربعات وأعرف المجموع.", "en": "I count the blocks to find the total."}}]}
+   ],
+   "hints": [
+    {"ar": "أين أستطيع أن أتحرك؟", "en": "Where can I move?"},
+    {"ar": "أي طرق للحركة تناسب مكانك؟", "en": "Which ways to move fit your area?"},
+    {"ar": "اجمع الأجزاء الصغيرة معا.", "en": "Add the small parts together."}
+   ],
+   "reflect": [
+    {"ar": "إيه طريقة الحركة اللي هتجربها؟", "en": "Which way of moving will you try?"},
+    {"ar": "مين هيتحرك معاك الأسبوع ده؟", "en": "Who will move with you this week?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "خطة يومي الصحي", "en": "My healthy day plan"},
+  "stem": {"ar": "نعمل خطة يومي بترتيب اليوم.", "en": "Make a day plan in the order of a day."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "صباحا: أجهز سناكا فيه فاكهة وماء.", "en": "Morning: pack a snack with fruit and water."}},
+   {"id": "p2", "text": {"ar": "في النهار: أضيف أجزاء حركة قصيرة.", "en": "Daytime: add short parts of moving."}},
+   {"id": "p3", "text": {"ar": "مساء: أبدأ روتين النوم الهادئ.", "en": "Evening: start my calm bedtime routine."}},
+   {"id": "p4", "text": {"ar": "بعد الروتين: أضع علامة في جدول الصور.", "en": "After the routine: tick my picture chart."}}
+  ],
+  "hints": [
+   {"ar": "فكر في ترتيب الأحداث في يوم عادي.", "en": "Think about the order of a normal day."},
+   {"ar": "ما الذي أفعله بعد روتين النوم؟", "en": "What do I do after the bedtime routine?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مكتبة المدرسة", "en": "School library"}, "stem": {"ar": "في المكتبة فيه تعب وجوع عندي.", "en": "In the library I feel tired and hungry."}, "options": [
+    {"id": "a", "text": {"ar": "أقرأ وأنتظر أن يزول التعب", "en": "Keep reading and hope tiredness goes"}},
+    {"id": "b", "text": {"ar": "آكل فاكهة وأشرب ماء وأنام في موعدي", "en": "Eat fruit, drink water, sleep on time"}},
+    {"id": "c", "text": {"ar": "أشرب مشروبا سكريا وأسهر", "en": "Drink sugar drinks and stay up"}}], "answer": "b", "explain": {"ar": "الأكل المتنوع والنوم الثابت بيدوني طاقة.", "en": "Varied food and steady sleep give me energy."}},
+  {"id": "x2", "title": {"ar": "معرض العلوم", "en": "Science fair"}, "stem": {"ar": "اتحركت كتير النهارده. ميعاد النوم قرب.", "en": "I moved a lot today. Bedtime is near."}, "options": [
+    {"id": "a", "text": {"ar": "ألعب بقوة حتى وقت متأخر", "en": "Play hard until very late"}},
+    {"id": "b", "text": {"ar": "أشاهد فيديوهات في السرير لأهدأ", "en": "Watch videos in bed to calm down"}},
+    {"id": "c", "text": {"ar": "أبدأ روتيني الهادئ في موعده", "en": "Start my calm routine at its usual time"}}], "answer": "c", "explain": {"ar": "الحركة بتساعدني أنام، والروتين بيجهزني.", "en": "Moving helps me sleep, and the routine gets me ready."}}
+ ],
+ "simulation": {
+  "title": {"ar": "ما الذي يفيد جسمي؟", "en": "What helps my body?"},
+  "stem": {"ar": "صنف الاختيارات الستة في الصندوق المناسب.", "en": "Sort the six choices into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "يفيد جسمي", "en": "Helps my body"}},
+   {"id": "no", "text": {"ar": "يحتاج إلى تغيير", "en": "Needs a change"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "موعد نوم ثابت كل ليلة في أيام المدرسة", "en": "Same bedtime every school night"}},
+   {"id": "m2", "text": {"ar": "فيديوهات في السرير لأنام", "en": "Videos in bed to fall asleep"}},
+   {"id": "m3", "text": {"ar": "خبز وجبنة وفاكهة وماء", "en": "Bread, cheese, fruit and water"}},
+   {"id": "m4", "text": {"ar": "مشروب سكري فقط عندما أعطش", "en": "Only sugary drinks when thirsty"}},
+   {"id": "m5", "text": {"ar": "مشي وجري ورقص كل يوم", "en": "Walking, chasing and dancing each day"}},
+   {"id": "m6", "text": {"ar": "الجلوس طوال اليوم دون حركة", "en": "Sitting all day with no moving"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل هذا يعطي جسمي ما يحتاجه؟", "en": "Ask: does this give my body what it needs?"},
+   {"ar": "فكر في النوم والأكل والحركة معا.", "en": "Think about sleep, food and moving."}
+  ]
+ }
+}

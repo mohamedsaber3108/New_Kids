@@ -1,0 +1,757 @@
+{
+ "domain": "code",
+ "level": 4,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L04.s1",
+   "name": {
+    "ar": "يستخدم الأحداث",
+    "en": "Use events to trigger actions"
+   },
+   "card": {
+    "skill_id": "code.L04.s1",
+    "key_idea_en": "An event, like a click or a key press, tells a script when to start.",
+    "key_idea_ar": "الحدث، زي الضغطة أو زرار الكيبورد، بيقول للبرنامج يبدأ امتى.",
+    "why_it_matters_en": "Events let games and apps answer what the player does.",
+    "why_it_matters_ar": "الأحداث بتخلي اللعبة ترد على اللي اللاعب بيعمله.",
+    "vocabulary": [
+     {
+      "en": "event",
+      "ar": "حدث"
+     },
+     {
+      "en": "when clicked",
+      "ar": "لما يتضغط"
+     },
+     {
+      "en": "key press",
+      "ar": "ضغط زرار"
+     },
+     {
+      "en": "start",
+      "ar": "يبدأ"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What happens when you press the doorbell?",
+     "question_ar": "إيه اللي بيحصل لما تدوس على الجرس؟",
+     "expected": "It rings."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L04.s1.1",
+      "belief_en": "A script with no event block on top will still run by itself.",
+      "belief_ar": "البرنامج اللي مالوش حدث فوق هيشتغل لوحده برضه.",
+      "fix_en": "Build two scripts, one with [when green flag clicked] and one without; click the flag and see only one runs."
+     },
+     {
+      "id": "mc.code.L04.s1.2",
+      "belief_en": "After an event happens once, the script can never run again.",
+      "belief_ar": "الحدث لما يحصل مرة خلاص مش هيشتغل تاني.",
+      "fix_en": "Press the key 3 times and count: the script runs 3 times."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Nour wants her cat to jump when she presses the space key.",
+     "steps_en": [
+      "Script: [when space key pressed] → [change y by 40] → [wait 0.3] → [change y by -40].",
+      "Nour presses space once: the cat goes up 40 and back down.",
+      "She presses space again: the cat jumps again.",
+      "Without pressing, nothing happens."
+     ],
+     "answer_en": "The jump runs each time space is pressed, and only then.",
+     "summary_ar": "كل ما نور تدوس مسافة القطة بتنط، ولو مادستش مش بتعمل حاجة."
+    },
+    "concrete_representation": "A doorbell or light switch: nothing happens until it is pressed, and it works every time it is pressed.",
+    "transfer_contexts": [
+     "A street light that turns on when it gets dark.",
+     "The lift in a building that comes when you press its button."
+    ],
+    "mastery_evidence": [
+     "Attaches the right event block to start a script.",
+     "Explains that the script waits for its event.",
+     "Uses two different events in one project."
+    ],
+    "accuracy_notes": [
+     "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+     "An event script runs every time its event happens."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-10",
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concept 'events'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L04.s2",
+   "name": {
+    "ar": "يستخدم شرطًا مع حساس",
+    "en": "Use an if-block with a sensor"
+   },
+   "card": {
+    "skill_id": "code.L04.s2",
+    "key_idea_en": "An if-block checks a sensor and runs its blocks only when the answer is yes.",
+    "key_idea_ar": "قطعة 'لو' بتسأل الحساس، ولو الإجابة آه بتنفذ اللي جواها.",
+    "why_it_matters_en": "With sensors, robots can react to the world around them.",
+    "why_it_matters_ar": "بالحساس الروبوت يقدر يتصرف حسب اللي حواليه.",
+    "vocabulary": [
+     {
+      "en": "if",
+      "ar": "لو"
+     },
+     {
+      "en": "condition",
+      "ar": "شرط"
+     },
+     {
+      "en": "sensor",
+      "ar": "حساس"
+     },
+     {
+      "en": "true / false",
+      "ar": "آه / لأ"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Do you open an umbrella if it is sunny and dry?",
+     "question_ar": "بتفتح شمسية لو الجو ناشف ومفيش مطر؟",
+     "expected": "No, only if it rains."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L04.s2.1",
+      "belief_en": "An if-block keeps checking on its own all the time.",
+      "belief_ar": "قطعة 'لو' بتفضل تسأل لوحدها على طول.",
+      "fix_en": "Run [if touching wall then turn] once without a forever loop: the check happens once at the start. Then wrap it in [forever] and compare."
+     },
+     {
+      "id": "mc.code.L04.s2.2",
+      "belief_en": "If the condition is false, the program stops.",
+      "belief_ar": "لو الشرط طلع لأ، البرنامج بيقف.",
+      "fix_en": "Add a [move] block after the if-block and show it still runs when the answer is no."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Habiba's robot vacuum moves forward and must turn when it touches the wall.",
+     "steps_en": [
+      "Script: [forever] [move 1] [if touching wall then [turn around]].",
+      "Round 1: no wall. The if-check says no, so it skips the turn and keeps moving.",
+      "Round 5: it touches the wall. The check says yes, so it turns around.",
+      "Next rounds: no wall again, so it moves."
+     ],
+     "answer_en": "It turns only when the sensor finds the wall, because the if is checked every round.",
+     "summary_ar": "الروبوت بيلف بس لما يلمس الحيطة، عشان 'لو' جوه 'على طول'."
+    },
+    "concrete_representation": "A 'yes/no door' card: the child is the robot and walks; a friend holds up 'yes' only when the child reaches a tape line, and only then the child turns.",
+    "transfer_contexts": [
+     "An automatic door at a mall that opens only when someone is near.",
+     "A night light that turns on only when the room is dark."
+    ],
+    "mastery_evidence": [
+     "Puts an if-block inside a forever loop to check again and again.",
+     "Says what happens when the condition is yes and when it is no.",
+     "Chooses the right sensor block for a task."
+    ],
+    "accuracy_notes": [
+     "An if-block checks once each time it is reached; continuous checking needs a loop.",
+     "When false, the inside is skipped and the script continues with the next block."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concept 'conditionals'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L04.s3",
+   "name": {
+    "ar": "يختار بين مسارين",
+    "en": "Choose between two paths"
+   },
+   "card": {
+    "skill_id": "code.L04.s3",
+    "key_idea_en": "An if-else block chooses one of two paths: one when the answer is yes, the other when it is no.",
+    "key_idea_ar": "قطعة 'لو وإلا' بتختار طريق من اتنين: واحد للآه وواحد للأ.",
+    "why_it_matters_en": "Choosing between two paths lets a program do the right thing in each case.",
+    "why_it_matters_ar": "لما البرنامج يختار بين طريقين بيعمل الصح في كل حالة.",
+    "vocabulary": [
+     {
+      "en": "if",
+      "ar": "لو"
+     },
+     {
+      "en": "else",
+      "ar": "وإلا"
+     },
+     {
+      "en": "path",
+      "ar": "طريق"
+     },
+     {
+      "en": "choose",
+      "ar": "يختار"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "If you are thirsty you drink water. What do you do if you are not thirsty?",
+     "question_ar": "لو عطشان بتشرب مية. ولو مش عطشان؟",
+     "expected": "Do not drink now; do something else."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L04.s3.1",
+      "belief_en": "Both paths run, one after the other.",
+      "belief_ar": "الطريقين بيشتغلوا ورا بعض.",
+      "fix_en": "Put a different sound in each path and run; only one sound plays each time."
+     },
+     {
+      "id": "mc.code.L04.s3.2",
+      "belief_en": "The else path needs its own question.",
+      "belief_ar": "طريق 'وإلا' محتاج سؤال لوحده.",
+      "fix_en": "Show that 'else' means 'every other case': it runs whenever the if-question is no."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "In a maze, Ali's robot reaches a fork. [if path on the left is open then [go left] else [go right]].",
+     "steps_en": [
+      "At fork 1 the left path is open: the answer is yes, so it goes left only.",
+      "At fork 2 the left path is a wall: the answer is no, so it goes right only.",
+      "Each time, exactly one path runs."
+     ],
+     "answer_en": "Fork 1: left. Fork 2: right.",
+     "summary_ar": "في كل مفترق بيمشي في طريق واحد بس حسب الإجابة."
+    },
+    "concrete_representation": "A fork drawn in chalk with a 'yes' card on one side and 'no' card on the other; the child walks only one branch per question.",
+    "transfer_contexts": [
+     "If the shop is open, buy bread; else, go to the next bakery.",
+     "If it is hot, wear a cap; else, wear a light jacket."
+    ],
+    "mastery_evidence": [
+     "Predicts which path runs for a given sensor value.",
+     "Builds an if-else that handles both cases.",
+     "Explains that else runs when the condition is no."
+    ],
+    "accuracy_notes": [
+     "Exactly one branch of an if-else runs each time it is reached.",
+     "Keep conditions single (no and/or) at band A."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concept 'conditionals'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L04.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L04.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L04.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L04.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L04.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L04.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "An if-block checks once each time it is reached; continuous checking needs a loop.",
+    "When false, the inside is skipped and the script continues with the next block."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L04.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "An if-block checks once each time it is reached; continuous checking needs a loop.",
+    "When false, the inside is skipped and the script continues with the next block."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L04.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "An if-block checks once each time it is reached; continuous checking needs a loop.",
+    "When false, the inside is skipped and the script continues with the next block."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L04.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "An if-block checks once each time it is reached; continuous checking needs a loop.",
+    "When false, the inside is skipped and the script continues with the next block."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L04.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Exactly one branch of an if-else runs each time it is reached.",
+    "Keep conditions single (no and/or) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L04.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Exactly one branch of an if-else runs each time it is reached.",
+    "Keep conditions single (no and/or) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L04.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Exactly one branch of an if-else runs each time it is reached.",
+    "Keep conditions single (no and/or) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L04.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Exactly one branch of an if-else runs each time it is reached.",
+    "Keep conditions single (no and/or) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L04.s1",
+    "code.L04.s2",
+    "code.L04.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens.",
+    "An if-block checks once each time it is reached; continuous checking needs a loop.",
+    "When false, the inside is skipped and the script continues with the next block.",
+    "Exactly one branch of an if-else runs each time it is reached.",
+    "Keep conditions single (no and/or) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L04.s1",
+    "code.L04.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens.",
+    "An if-block checks once each time it is reached; continuous checking needs a loop.",
+    "When false, the inside is skipped and the script continues with the next block."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L04.s3",
+    "code.L04.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Exactly one branch of an if-else runs each time it is reached.",
+    "Keep conditions single (no and/or) at band A.",
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L04.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L04.s1",
+    "code.L04.s2",
+    "code.L04.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks, a script without a hat block does not run on its own when the flag is clicked.",
+    "An event script runs every time its event happens.",
+    "An if-block checks once each time it is reached; continuous checking needs a loop.",
+    "When false, the inside is skipped and the script continues with the next block.",
+    "Exactly one branch of an if-else runs each time it is reached.",
+    "Keep conditions single (no and/or) at band A."
+   ]
+  }
+ ]
+}
