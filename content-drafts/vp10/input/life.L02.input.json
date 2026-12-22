@@ -1,0 +1,772 @@
+{
+ "domain": "life",
+ "level": 2,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L02.s1",
+   "name": {
+    "ar": "يحفظ معلوماته",
+    "en": "Keep private info private"
+   },
+   "card": {
+    "skill_id": "life.L02.s1",
+    "key_idea_en": "My private information, like my full name, address, school, phone number and passwords, stays private online.",
+    "key_idea_ar": "معلوماتي الخاصة زي اسمي كامل وعنواني ومدرستي ورقمي والباسورد متتقالش لحد على النت.",
+    "why_it_matters_en": "Private information can help strangers find or trick me.",
+    "why_it_matters_ar": "المعلومات دي ممكن تخلي حد غريب يوصلي أو يضحك عليا.",
+    "vocabulary": [
+     {
+      "en": "private",
+      "ar": "خاص"
+     },
+     {
+      "en": "information",
+      "ar": "معلومات"
+     },
+     {
+      "en": "online",
+      "ar": "على النت"
+     },
+     {
+      "en": "stranger",
+      "ar": "حد غريب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is your favourite colour private information?",
+     "question_ar": "لونك المفضل معلومة خاصة؟",
+     "expected": "No, it is safe to share; private information is things like address and phone."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L02.s1.1",
+      "belief_en": "It is okay to tell my address to someone nice in a game.",
+      "belief_ar": "عادي أقول عنواني لحد لطيف في لعبة.",
+      "fix_en": "Explain that people online can pretend; being nice does not mean they are safe. Always ask a trusted adult first."
+     },
+     {
+      "id": "mc.life.L02.s1.2",
+      "belief_en": "A photo cannot share private information.",
+      "belief_ar": "الصورة مش ممكن تقول معلومات خاصة.",
+      "fix_en": "Look at a photo with a school logo or street sign and spot the private clues."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "In a game chat, a player asks Mariam: 'Which school do you go to?'",
+     "steps_en": [
+      "Mariam thinks: 'School name is private information.'",
+      "She does not answer the question.",
+      "She tells her mum and shows her the chat.",
+      "Mum helps her block the player and report the message."
+     ],
+     "answer_en": "Mariam does not share, and she tells a trusted adult.",
+     "summary_ar": "مريم ماقالتش اسم مدرستها، وقالت لمامتها على طول."
+    },
+    "concrete_representation": "Two boxes: 'OK to share' (favourite food, favourite cartoon) and 'Keep private' (address, phone, school, password, photos showing where I am).",
+    "transfer_contexts": [
+     "A form in a game app asking for a phone number.",
+     "A new 'friend' on a tablet game asking for a photo."
+    ],
+    "mastery_evidence": [
+     "Sorts 8 items into share / keep private correctly.",
+     "Says what to do when asked for private information online.",
+     "Spots private clues in a photo."
+    ],
+    "accuracy_notes": [
+     "Message for bands A and B: never share private information online; always tell a trusted adult.",
+     "Do not describe frightening crimes; keep tone calm and practical."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Privacy & Security",
+     "CSTA 1A-NI-04",
+     "CSTA 1B-NI-05"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L02.s2",
+   "name": {
+    "ar": "يعرف الكبار الموثوقين",
+    "en": "Know trusted adults"
+   },
+   "card": {
+    "skill_id": "life.L02.s2",
+    "key_idea_en": "A trusted adult is a grown-up who keeps me safe and listens; I can tell them anything that worries me.",
+    "key_idea_ar": "الحد الكبير اللي بثق فيه هو اللي بيحميني وبيسمعني، وأقدر أحكيله أي حاجة مضايقاني.",
+    "why_it_matters_en": "Knowing who to tell means I never have to handle a worry alone.",
+    "why_it_matters_ar": "لما أعرف أقول لمين، مش هشيل الهم لوحدي.",
+    "vocabulary": [
+     {
+      "en": "trusted adult",
+      "ar": "حد كبير بثق فيه"
+     },
+     {
+      "en": "safe",
+      "ar": "أمان"
+     },
+     {
+      "en": "secret",
+      "ar": "سر"
+     },
+     {
+      "en": "surprise",
+      "ar": "مفاجأة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who do you live with at home?",
+     "question_ar": "ساكن مع مين في البيت؟",
+     "expected": "The child names family members."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L02.s2.1",
+      "belief_en": "Anyone who is nice to me online is a trusted adult.",
+      "belief_ar": "أي حد لطيف معايا على النت يبقى حد بثق فيه.",
+      "fix_en": "Trusted adults are people your family knows in real life, like parents, grandparents, teachers."
+     },
+     {
+      "id": "mc.life.L02.s2.2",
+      "belief_en": "Telling an adult about a problem is tattling.",
+      "belief_ar": "لو قلت لحد كبير على مشكلة يبقى بفتن.",
+      "fix_en": "Telling to keep someone safe is not tattling; it is the right thing to do."
+     },
+     {
+      "id": "mc.life.L02.s2.3",
+      "belief_en": "I must keep every secret an adult asks me to keep.",
+      "belief_ar": "لازم أشيل أي سر حد كبير يقولي عليه.",
+      "fix_en": "Surprises (like a birthday gift) are shared soon. A secret that feels bad or unsafe should be told to a trusted adult."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Someone in an online game tells Omar: 'Don't tell your parents about our chats.'",
+     "steps_en": [
+      "Omar notices a funny feeling in his tummy.",
+      "He remembers: secrets that feel bad must be told.",
+      "He tells his grandfather, who is on his trusted-adult list.",
+      "His grandfather thanks him and helps him block the player."
+     ],
+     "answer_en": "Omar tells a trusted adult; the adult helps.",
+     "summary_ar": "عمر حكى لجده عشان السر ده كان مضايقه، وجده ساعده."
+    },
+    "concrete_representation": "A 'safety circle' drawing with the child in the middle and trusted adults around them.",
+    "transfer_contexts": [
+     "A child at the club feels unsafe with an older child's game.",
+     "A message on a tablet asks for a photo."
+    ],
+    "mastery_evidence": [
+     "Names at least 3 trusted adults at home and school.",
+     "Explains the difference between a surprise and a bad secret.",
+     "Says what to do if a trusted adult does not listen (tell another)."
+    ],
+    "accuracy_notes": [
+     "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+     "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+     "Never ask children to reveal private family matters in the app."
+    ],
+    "source_refs": [
+     "CASEL: Relationship skills",
+     "Common Sense Education Digital Citizenship: Relationships & Communication"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L02.s3",
+   "name": {
+    "ar": "يوازن وقت الشاشة",
+    "en": "Balance screen time"
+   },
+   "card": {
+    "skill_id": "life.L02.s3",
+    "key_idea_en": "Screen time is best when it is balanced with play, moving, reading, family and sleep, following my family's plan.",
+    "key_idea_ar": "وقت الشاشة بيبقى أحسن لما يكون متوازن مع اللعب والحركة والقراية والعيلة والنوم، حسب خطة عيلتي.",
+    "why_it_matters_en": "A balanced day helps me feel good, sleep well and learn.",
+    "why_it_matters_ar": "اليوم المتوازن بيخليني مبسوط وبنام كويس وبتعلم.",
+    "vocabulary": [
+     {
+      "en": "screen time",
+      "ar": "وقت الشاشة"
+     },
+     {
+      "en": "balance",
+      "ar": "توازن"
+     },
+     {
+      "en": "family plan",
+      "ar": "خطة العيلة"
+     },
+     {
+      "en": "break",
+      "ar": "استراحة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one thing you like to do without a screen.",
+     "question_ar": "قول حاجة بتحب تعملها من غير شاشة.",
+     "expected": "Any off-screen activity."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L02.s3.1",
+      "belief_en": "All screen time is the same.",
+      "belief_ar": "كل وقت الشاشة زي بعضه.",
+      "fix_en": "Compare: a video call with grandma, drawing in an app, and watching video after video. Some are more active or social."
+     },
+     {
+      "id": "mc.life.L02.s3.2",
+      "belief_en": "If the game is fun, it is okay to keep playing past bedtime.",
+      "belief_ar": "لو اللعبة حلوة عادي أكمل بعد ميعاد النوم.",
+      "fix_en": "Sleep helps your body grow and your brain learn; screens off before bed is part of the family plan."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hana's family makes a weekday plan together.",
+     "steps_en": [
+      "After school: snack and homework.",
+      "Then: 1 screen session the family agreed on.",
+      "Then: play outside or with toys, help set the table.",
+      "Before bed: screens go in the living room."
+     ],
+     "answer_en": "A day with screen time, play, family time and sleep in balance.",
+     "summary_ar": "عيلة هنا عملت خطة: شاشة شوية، ولعب، ووقت مع العيلة، والشاشة برا الأوضة قبل النوم."
+    },
+    "concrete_representation": "A day-plate picture divided into slices: school, play, family, screen, sleep.",
+    "transfer_contexts": [
+     "Deciding between a cartoon and playing with cousins at a family visit.",
+     "Turning off the tablet when dinner is ready."
+    ],
+    "mastery_evidence": [
+     "Builds a balanced day plan with an adult.",
+     "Stops screen time at the agreed time with a reminder.",
+     "Names 3 off-screen activities they enjoy."
+    ],
+    "accuracy_notes": [
+     "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+     "No shaming of families' screen choices."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Media Balance & Well-Being",
+     "CASEL: Self-management"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L02.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L02.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L02.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L02.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L02.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L02.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+    "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+    "Never ask children to reveal private family matters in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L02.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+    "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+    "Never ask children to reveal private family matters in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L02.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+    "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+    "Never ask children to reveal private family matters in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L02.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+    "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+    "Never ask children to reveal private family matters in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L02.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+    "No shaming of families' screen choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L02.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+    "No shaming of families' screen choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L02.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+    "No shaming of families' screen choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L02.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+    "No shaming of families' screen choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L02.s1",
+    "life.L02.s2",
+    "life.L02.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical.",
+    "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+    "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+    "Never ask children to reveal private family matters in the app.",
+    "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+    "No shaming of families' screen choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L02.s1",
+    "life.L02.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical.",
+    "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+    "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+    "Never ask children to reveal private family matters in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L02.s3",
+    "life.L02.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+    "No shaming of families' screen choices.",
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L02.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L02.s1",
+    "life.L02.s2",
+    "life.L02.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Message for bands A and B: never share private information online; always tell a trusted adult.",
+    "Do not describe frightening crimes; keep tone calm and practical.",
+    "Trusted-adult lists are made with the family; respect Egyptian extended-family roles (grandparents, aunts, uncles).",
+    "Do not suggest that any specific adult cannot be trusted; keep it general and safe.",
+    "Never ask children to reveal private family matters in the app.",
+    "Do not state a fixed daily hour limit as an official rule for ages 7+; follow the family plan.",
+    "No shaming of families' screen choices."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "domain": "life",
+ "level": 2,
+ "skills": {
+  "life.L02.s1": {
+   "intro": {"ar": "يلا نتعلم نحافظ على معلوماتنا الخاصة على النت.", "en": "Let's learn to keep private things private online."},
+   "worked": {"ar": "مريم ماجاوبتش على سؤال المدرسة. وحكت لمامتها على طول.", "en": "Mariam did not answer about school. She told her mum."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "عنواني معلومة خاصة.", "en": "My address is private information."}, "why": {"ar": "حد غريب على النت ممكن يوصلي بيه.", "en": "A stranger online could use it to find me."}, "wrong_why": {"ar": "لأن كل اللاعبين يحتاجون إليه ليلعبوا معي.", "en": "Because every player needs it to play with me."}},
+    {"id": "t2", "text": {"ar": "الباسورد بتاعي يفضل سر على النت.", "en": "My password stays private online."}, "why": {"ar": "الباسورد ليا ولعيلتي بس.", "en": "A password is only for me and my family."}, "wrong_why": {"ar": "لأن صديق اللعبة يحتاج إليه ليلعب.", "en": "Because a game friend needs it to play."}},
+    {"id": "t3", "text": {"ar": "لو حد طلب معلومة خاصة، أقول لحد كبير بثق فيه.", "en": "If someone asks for private info, I tell a trusted adult."}, "why": {"ar": "الحد الكبير يقدر يساعدني أفضل في أمان.", "en": "A grown-up can help me stay safe."}, "wrong_why": {"ar": "لأن الكبير سيرد بدلا مني على الطلب.", "en": "Because the adult will answer for me."}},
+    {"id": "t4", "text": {"ar": "لوني المفضل ممكن أقوله لأي حد.", "en": "My favourite colour is safe to share."}, "why": {"ar": "اللون مش بيساعد حد غريب يوصلي.", "en": "A colour does not help a stranger find me."}, "wrong_why": {"ar": "لأن الألوان كلها أسرار دائما.", "en": "Because colours are always secrets."}},
+    {"id": "t5", "text": {"ar": "اسم مدرستي معلومة خاصة.", "en": "My school name is private information."}, "why": {"ar": "هو بيقول للغريب أنا فين كل يوم.", "en": "It tells a stranger where I am every day."}, "wrong_why": {"ar": "لأن كل الأطفال لهم نفس المدرسة.", "en": "Because every child has the same school."}},
+    {"id": "t6", "text": {"ar": "الصورة ممكن تقول معلومات خاصة.", "en": "A photo can show private clues."}, "why": {"ar": "شعار المدرسة أو لافتة الشارع بيقولوا أنا فين.", "en": "A school logo or street sign shows where I am."}, "wrong_why": {"ar": "لأن الصورة لا تحتوي على أي شيء.", "en": "Because a photo can never show anything."}},
+    {"id": "f1", "text": {"ar": "عادي أقول عنواني للاعب لطيف.", "en": "It is okay to tell my address to a nice player."}, "why": {"ar": "الناس على النت ممكن يمثلوا. اللطف مش معناه الأمان.", "en": "People online can pretend. Nice does not mean safe."}, "wrong_why": {"ar": "لأن اللاعبين اللطفاء لا يمثلون أبدا.", "en": "Because nice players never pretend."}},
+    {"id": "f2", "text": {"ar": "الصورة مش ممكن تقول معلومات خاصة.", "en": "A photo cannot share private information."}, "why": {"ar": "حتى من غير كلام، الصورة ممكن تبين مكاني.", "en": "Even with no words, a photo can show where I am."}, "wrong_why": {"ar": "لأن الصورة ليس فيها كلام مكتوب.", "en": "Because a photo has no words in it."}},
+    {"id": "f3", "text": {"ar": "عادي أكتب رقم تليفوني في الشات.", "en": "It is okay to post my phone number in a chat."}, "why": {"ar": "ناس كتير تقرأه وممكن تتصل بيا.", "en": "Many people can read it and call me."}, "wrong_why": {"ar": "لأن الشات للأصدقاء فقط دائما.", "en": "Because a chat is only for friends."}},
+    {"id": "f4", "text": {"ar": "أي لعبة لازم أكتب لها عنواني الحقيقي.", "en": "A game always needs my real address."}, "why": {"ar": "الألعاب مش محتاجة عنواني الحقيقي. أسأل حد كبير بثق فيه.", "en": "A game does not need my real address. I ask a trusted adult."}, "wrong_why": {"ar": "لأن الألعاب يجب أن تعرف مكان سكني.", "en": "Because games must know where I live."}},
+    {"id": "f5", "text": {"ar": "لازم أرد على سؤال الغريب عن مدرستي.", "en": "I should answer a stranger's question about school."}, "why": {"ar": "المدرسة خاصة. أقول لماما أو بابا بدل الرد.", "en": "School is private. I tell mum or dad instead."}, "wrong_why": {"ar": "لأن عدم الرد قلة أدب مع الناس.", "en": "Because not answering is rude to people."}},
+    {"id": "f6", "text": {"ar": "صاحبي في اللعبة يقدر يحتفظ بالباسورد بتاعي.", "en": "A game friend can keep my password for me."}, "why": {"ar": "حد من برا عيلتي مايحتفظش بيه، حتى لو عشان يساعدني.", "en": "Nobody outside my family should keep it, even to help."}, "wrong_why": {"ar": "لأن الصديق الطيب يحافظ عليه دائما.", "en": "Because a good friend will always keep it safe."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "لاعب سألني: ساكن فين؟ أعمل إيه؟", "en": "A player asks, 'Where do you live?' What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أقول له اسم شارعي فقط", "en": "Tell the player only my street name"}},
+      {"id": "b", "text": {"ar": "لا أجيب وأخبر أمي", "en": "Do not answer and tell my mum"}},
+      {"id": "c", "text": {"ar": "أقول له رقم العمارة فقط", "en": "Tell the player only my building number"}}], "answer": "b", "explain": {"ar": "العنوان معلومة خاصة. وقول ماما بيخليني في أمان.", "en": "An address is private. Telling mum keeps me safe."}},
+    {"id": "c2", "stem": {"ar": "استمارة في لعبة بتطلب رقم تليفوني.", "en": "A game form asks for my phone number."}, "options": [
+      {"id": "a", "text": {"ar": "أسأل كبيرا أثق به أولا", "en": "Ask a trusted adult first"}},
+      {"id": "b", "text": {"ar": "أكتب رقمي لأنها لعبة فقط", "en": "Type my number because it is a game"}},
+      {"id": "c", "text": {"ar": "أكتب نصف رقمي فقط", "en": "Type only half of my number"}}], "answer": "a", "explain": {"ar": "الرقم معلومة خاصة. الكبير بيقرر معايا.", "en": "A phone number is private. A grown-up decides with me."}},
+    {"id": "c3", "stem": {"ar": "إيه اللي آمن أشاركه على النت؟", "en": "Which one is safe to share online?"}, "options": [
+      {"id": "a", "text": {"ar": "اسم مدرستي", "en": "My school name"}},
+      {"id": "b", "text": {"ar": "شارع بيتي", "en": "My home street"}},
+      {"id": "c", "text": {"ar": "كرتوني المفضل", "en": "My favourite cartoon"}}], "answer": "c", "explain": {"ar": "الكرتون المفضل مش بيدل حد على مكاني.", "en": "A favourite cartoon does not show where I am."}},
+    {"id": "c4", "stem": {"ar": "صاحب جديد في لعبة عاوز صورتي.", "en": "A new friend in a game wants my photo."}, "options": [
+      {"id": "a", "text": {"ar": "أرسل صورة لأنه يبدو لطيفا", "en": "Send one because they seem nice"}},
+      {"id": "b", "text": {"ar": "لا أرسل وأخبر كبيرا أثق به", "en": "Do not send, and tell a trusted adult"}},
+      {"id": "c", "text": {"ar": "أرسل صورة بزي المدرسة", "en": "Send a photo in my school uniform"}}], "answer": "b", "explain": {"ar": "اللطف مش معناه الأمان. أقول لحد كبير.", "en": "Nice does not mean safe. I tell a grown-up."}},
+    {"id": "c5", "stem": {"ar": "صورتي فيها شعار مدرستي. أنشرها؟", "en": "My photo shows my school logo. Should I post it?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، الشعار مجرد رسمة", "en": "Yes, a logo is only a picture"}},
+      {"id": "b", "text": {"ar": "نعم، إذا رآها الأصدقاء فقط", "en": "Yes, if only friends can see it"}},
+      {"id": "c", "text": {"ar": "لا، الشعار يدل على مكاني", "en": "No, the logo shows where I am"}}], "answer": "c", "explain": {"ar": "الشعار دليل على مدرستي، فمش بنشر الصورة.", "en": "The logo hints at my school, so I do not post."}},
+    {"id": "c6", "stem": {"ar": "لاعب طلب الباسورد بتاع لعبتي. أعمل إيه؟", "en": "A player asks for my game password. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "لا أعطيه وأري أمي المحادثة", "en": "Do not share and show mum the chat"}},
+      {"id": "b", "text": {"ar": "أعطيه ليساعدني على الفوز", "en": "Share it so they can help me win"}},
+      {"id": "c", "text": {"ar": "أعطيه مرة واحدة فقط", "en": "Share it just one time only"}}], "answer": "a", "explain": {"ar": "الباسورد سر. وماما بتساعدني أبلغ عن اللاعب.", "en": "A password is secret. Mum helps me report the player."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات مريم.", "en": "Put Mariam's steps in order."}, "items": [
+      {"id": "i1", "text": {"ar": "تفكر: اسم المدرسة معلومة خاصة.", "en": "She thinks: school name is private."}},
+      {"id": "i2", "text": {"ar": "لا تجيب على السؤال.", "en": "She does not answer the question."}},
+      {"id": "i3", "text": {"ar": "تري أمها المحادثة.", "en": "She shows mum the chat."}},
+      {"id": "i4", "text": {"ar": "الأم تساعدها على حظر اللاعب.", "en": "Mum helps block the player."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما أفعله عندما يسألني أحد عن عنواني.", "en": "Order what I do when asked for my address."}, "items": [
+      {"id": "i1", "text": {"ar": "ألاحظ أن السؤال عن عنواني.", "en": "I notice the question is about my address."}},
+      {"id": "i2", "text": {"ar": "لا أجيب على السؤال.", "en": "I do not answer the question."}},
+      {"id": "i3", "text": {"ar": "ثم أخبر كبيرا أثق به.", "en": "Then I tell a trusted adult."}}]}
+   ],
+   "hints": [
+    {"ar": "هل يمكن أن يساعد هذا غريبا على الوصول إلي؟", "en": "Could a stranger use this to find me?"},
+    {"ar": "العنوان والمدرسة والرقم وكلمة السر معلومات خاصة.", "en": "Address, school, phone and password are private."},
+    {"ar": "فكر من يستطيع مساعدتك على البقاء آمنا.", "en": "Think about who can help you stay safe."}
+   ],
+   "reflect": [
+    {"ar": "إيه المعلومات اللي هتحافظ عليها؟", "en": "Which private things will you keep safe?"},
+    {"ar": "هتعمل إيه لو حد طلب منك معلومة خاصة؟", "en": "What will you do if someone asks for them?"}
+   ]
+  },
+  "life.L02.s2": {
+   "intro": {"ar": "يلا نتعرف على الكبار اللي بيحمونا ويسمعونا.", "en": "Let's meet the grown-ups who keep us safe."},
+   "worked": {"ar": "عمر حكى لجده عن السر المضايق. وجده ساعده.", "en": "Omar told his grandfather about the bad secret."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الحد الكبير اللي بثق فيه بيحميني.", "en": "A trusted adult keeps me safe."}, "why": {"ar": "هو بيسمعني وبيساعدني.", "en": "They listen to me and help me."}, "wrong_why": {"ar": "لأنه يسمح لي بفعل أي شيء.", "en": "Because they let me do anything I like."}},
+    {"id": "t2", "text": {"ar": "الأب والأم والجد والجدة ممكن يكونوا كبار بثق فيهم.", "en": "Parents and grandparents can be trusted adults."}, "why": {"ar": "عيلتي بتعرفهم في الحياة الحقيقية.", "en": "My family knows them in real life."}, "wrong_why": {"ar": "لأنهم أكبر مني في السن فقط.", "en": "Because they are just older than me."}},
+    {"id": "t3", "text": {"ar": "أقدر أحكي لحد كبير بثق فيه عن أي قلق.", "en": "I can tell a trusted adult about any worry."}, "why": {"ar": "مش لازم أشيل القلق لوحدي.", "en": "I never have to carry a worry alone."}, "wrong_why": {"ar": "لأن الكبار ليس عندهم أي هموم.", "en": "Because adults have no worries at all."}},
+    {"id": "t4", "text": {"ar": "مفاجأة عيد الميلاد ممكن أخبيها شوية.", "en": "A birthday surprise is okay to keep for a while."}, "why": {"ar": "الكل هيعرفها قريب وهي سعيدة.", "en": "Everyone will know it soon, and it is happy."}, "wrong_why": {"ar": "لأن كل الأسرار هي مفاجآت.", "en": "Because every secret is a surprise."}},
+    {"id": "t5", "text": {"ar": "السر اللي بيضايقني لازم أقوله لحد كبير بثق فيه.", "en": "A secret that feels bad should be told to a trusted adult."}, "why": {"ar": "الإحساس الغريب في بطني علامة.", "en": "A funny feeling in my tummy is a sign."}, "wrong_why": {"ar": "لأن جميع الأسرار سيئة دائما.", "en": "Because all secrets are always bad."}},
+    {"id": "t6", "text": {"ar": "لما أقول لكبير إن حد مش آمن، ده تصرف صح.", "en": "Telling a grown-up someone is unsafe is the right thing."}, "why": {"ar": "ده التصرف الصح عشان الكل يبقى آمن.", "en": "It is the right thing to do for everyone's safety."}, "wrong_why": {"ar": "لأن الكبار يحبون سماع كل شيء.", "en": "Because adults like hearing everything."}},
+    {"id": "f1", "text": {"ar": "أي حد لطيف معايا على النت بثق فيه.", "en": "Anyone nice to me online is a trusted adult."}, "why": {"ar": "الكبار اللي بثق فيهم عيلتي بتعرفهم حقيقي.", "en": "Trusted adults are people my family knows for real."}, "wrong_why": {"ar": "لأن اللطفاء يقولون الحقيقة دائما.", "en": "Because nice people always tell the truth."}},
+    {"id": "f2", "text": {"ar": "لو قلت لحد كبير على مشكلة، يبقى وشاية.", "en": "Telling an adult about a problem is tattling."}, "why": {"ar": "أقول عشان حد يبقى آمن، وده الصح.", "en": "Telling to keep someone safe is the right thing."}, "wrong_why": {"ar": "لأن المشاكل تبقى بين الأطفال فقط.", "en": "Because problems stay between children only."}},
+    {"id": "f3", "text": {"ar": "لازم أحتفظ بأي سر يطلبه مني كبير.", "en": "I must keep every secret an adult asks me to keep."}, "why": {"ar": "السر اللي بيضايقني أقوله لحد كبير بثق فيه.", "en": "A secret that feels bad should be told."}, "wrong_why": {"ar": "لأن الكبار دائما على صواب.", "en": "Because adults are always right."}},
+    {"id": "f4", "text": {"ar": "لو كبير ماسمعنيش، أسكت خالص.", "en": "If one adult does not listen, I stop telling."}, "why": {"ar": "أقول لكبير تاني أثق فيه.", "en": "I tell another trusted adult."}, "wrong_why": {"ar": "لأن هذا يعني أن لا أحد يهتم.", "en": "Because it means nobody cares."}},
+    {"id": "f5", "text": {"ar": "لاعب قال لي: ماتقولش لأهلك. ده آمن.", "en": "A player who says 'do not tell your parents' is safe."}, "why": {"ar": "الصديق الطيب مش بيخبي المحادثات عن أهلي.", "en": "A good friend never hides chats from my family."}, "wrong_why": {"ar": "لأن اللاعب يمزح معي فقط ولا يقصد شيئا.", "en": "Because they are only joking with me."}},
+    {"id": "f6", "text": {"ar": "السر المضايق يستنى لما أكبر.", "en": "A bad secret can wait until I am older."}, "why": {"ar": "أقوله لحد كبير بثق فيه في أقرب وقت.", "en": "I tell a trusted adult soon."}, "wrong_why": {"ar": "لأن الأسرار تصغر مع الوقت.", "en": "Because secrets get smaller with time."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "لاعب قال: ماتقولش لأهلك. أعمل إيه؟", "en": "A player says, 'Do not tell your parents.' What now?"}, "options": [
+      {"id": "a", "text": {"ar": "أبقي الأمر سرا ليبقى صديقي", "en": "Keep it secret so they stay my friend"}},
+      {"id": "b", "text": {"ar": "أقول إني سأفكر في الأمر", "en": "Say that I will think about it"}},
+      {"id": "c", "text": {"ar": "أخبر كبيرا أثق به عن المحادثة", "en": "Tell a trusted adult about the chat"}}], "answer": "c", "explain": {"ar": "السر ده مش حلو. أقول لحد كبير بثق فيه.", "en": "That secret is not good. I tell a trusted adult."}},
+    {"id": "c2", "stem": {"ar": "مين فيهم كبير أثق فيه؟", "en": "Which one is a trusted adult?"}, "options": [
+      {"id": "a", "text": {"ar": "لاعب لطيف في لعبتي", "en": "A nice player in my game"}},
+      {"id": "b", "text": {"ar": "عمتي التي تعرفها عائلتي", "en": "My aunt, who my family knows"}},
+      {"id": "c", "text": {"ar": "شخص كتب لي رسالة وقال إنه صديقي", "en": "A person who wrote and said they are my friend"}}], "answer": "b", "explain": {"ar": "عمتي عيلتي بتعرفها في الحياة الحقيقية.", "en": "My family knows my aunt in real life."}},
+    {"id": "c3", "stem": {"ar": "ولاد عمي طلبوا مني أخبي هدية بابا شوية. عادي؟", "en": "I keep dad's gift secret for a while. Is that okay?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، هي مفاجأة سعيدة", "en": "Yes, it is a happy surprise"}},
+      {"id": "b", "text": {"ar": "لا، يجب أن أخبر أبي الآن", "en": "No, I must tell dad right now"}},
+      {"id": "c", "text": {"ar": "لا، كل الأسرار سيئة", "en": "No, every secret is bad"}}], "answer": "a", "explain": {"ar": "المفاجأة السعيدة بتتعرف قريب. مش سر وحش.", "en": "A happy surprise is shared soon. It is not a bad secret."}},
+    {"id": "c4", "stem": {"ar": "صاحبي قال: الحكي للمدرس وشاية.", "en": "A friend says telling a teacher is tattling."}, "options": [
+      {"id": "a", "text": {"ar": "صديقي محق، فأبقى صامتا", "en": "My friend is right, so I stay quiet"}},
+      {"id": "b", "text": {"ar": "الإخبار للأمان تصرف صحيح", "en": "Telling to stay safe is right"}},
+      {"id": "c", "text": {"ar": "لا أخبر أحدا بعد اليوم", "en": "I never tell anyone again"}}], "answer": "b", "explain": {"ar": "أقول عشان الأمان، وده مش وشاية.", "en": "I tell to stay safe, and that is not tattling."}},
+    {"id": "c5", "stem": {"ar": "قلت لكبير بس كان مشغول عن سماعي.", "en": "I told an adult, but they were too busy."}, "options": [
+      {"id": "a", "text": {"ar": "أترك الأمر وأحتفظ بالقلق", "en": "Give up and keep the worry"}},
+      {"id": "b", "text": {"ar": "أخبر صديق اللعبة فقط", "en": "Tell only my game friend"}},
+      {"id": "c", "text": {"ar": "أخبر كبيرا آخر أثق به", "en": "Tell another trusted adult"}}], "answer": "c", "explain": {"ar": "لو واحد مشغول، أقول لكبير تاني أثق فيه.", "en": "If one is busy, I tell another trusted adult."}},
+    {"id": "c6", "stem": {"ar": "حاسس بحاجة غريبة في بطني بسبب سر. أعمل إيه؟", "en": "My tummy feels funny about a secret. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أخبر كبيرا أثق به", "en": "Tell a trusted adult"}},
+      {"id": "b", "text": {"ar": "أنتظر وأتمنى أن يزول", "en": "Wait and hope it goes away"}},
+      {"id": "c", "text": {"ar": "أسأل اللاعب إن كان هذا مقبولا", "en": "Ask the player if it is okay"}}], "answer": "a", "explain": {"ar": "الإحساس الغريب علامة. أقول لحد كبير بثق فيه.", "en": "A funny feeling is a sign. I tell a trusted adult."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات عمر.", "en": "Put Omar's steps in order."}, "items": [
+      {"id": "i1", "text": {"ar": "يشعر بإحساس غريب في بطنه.", "en": "He feels funny in his tummy."}},
+      {"id": "i2", "text": {"ar": "يتذكر أن السر السيئ يجب أن يقال.", "en": "He remembers bad secrets must be told."}},
+      {"id": "i3", "text": {"ar": "يخبر جده بما حدث.", "en": "He tells his grandfather."}},
+      {"id": "i4", "text": {"ar": "جده يساعده على حظر اللاعب.", "en": "His grandfather helps him block the player."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما أفعله مع سر يضايقني.", "en": "Order what I do with a secret that bothers me."}, "items": [
+      {"id": "i1", "text": {"ar": "ألاحظ إحساسا غريبا.", "en": "I notice a funny feeling."}},
+      {"id": "i2", "text": {"ar": "لا أعد بالاحتفاظ بالسر.", "en": "I do not promise to keep it."}},
+      {"id": "i3", "text": {"ar": "أخبر كبيرا أثق به.", "en": "I tell a trusted adult."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر: من الذي يحميني ويسمعني؟", "en": "Who keeps me safe and listens to me?"},
+    {"ar": "أي الأسرار تنتهي بفرحة قريبة؟ وأيها يضايقك؟", "en": "Which secrets end happily soon? Which ones bother you?"},
+    {"ar": "وشاية أم طلب للأمان؟ ومن غيره قد يسمعني؟", "en": "Tattling or staying safe? Who else could listen?"}
+   ],
+   "reflect": [
+    {"ar": "مين الكبار اللي بتثق فيهم؟", "en": "Who are your trusted adults?"},
+    {"ar": "هتعمل إيه لو حد قالك سر وحش؟", "en": "What will you do if you hear a bad secret?"}
+   ]
+  },
+  "life.L02.s3": {
+   "intro": {"ar": "يلا نعمل يوم متوازن وحلو مع العيلة.", "en": "Let's make a happy, balanced day together."},
+   "worked": {"ar": "يوم الطفلة هنا فيه شاشة شوية، ولعب، وعيلة، ونوم.", "en": "Hana's day has screen, play, family and sleep."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "اليوم المتوازن فيه لعب وعيلة ونوم.", "en": "A balanced day has play, family and sleep."}, "why": {"ar": "ده بيخليني مبسوط وبتعلم أحسن.", "en": "It helps me feel good and learn."}, "wrong_why": {"ar": "لأن اللعب يكون في الإجازة فقط.", "en": "Because play is only for holidays."}},
+    {"id": "t2", "text": {"ar": "خطة عيلتي بتساعدني في وقت الشاشة.", "en": "My family plan helps with screen time."}, "why": {"ar": "إحنا بنعملها مع بعض وبتناسبنا.", "en": "We make it together and it fits us."}, "wrong_why": {"ar": "لأن الخطط للكبار فقط.", "en": "Because plans are only for grown-ups."}},
+    {"id": "t3", "text": {"ar": "مكالمة فيديو مع تيتا شاشة اجتماعية.", "en": "A video call with grandma is a social screen."}, "why": {"ar": "باتكلم مع حد بحبه وبشوفه قدامي.", "en": "I talk with someone I love."}, "wrong_why": {"ar": "لأن كل الشاشات متشابهة تماما.", "en": "Because every screen is exactly the same."}},
+    {"id": "t4", "text": {"ar": "الشاشات بتتقفل قبل النوم.", "en": "Screens go off before bed."}, "why": {"ar": "النوم بيساعد جسمي يكبر ومخي يتعلم.", "en": "Sleep helps my body grow and my brain learn."}, "wrong_why": {"ar": "لأن الشاشة تتعب في الليل.", "en": "Because the screen gets tired at night."}},
+    {"id": "t5", "text": {"ar": "استراحة من الشاشة بتفيدني.", "en": "A break from the screen helps me."}, "why": {"ar": "أقدر أتحرك وأشرب ماية وألعب.", "en": "I can move, drink water and play."}, "wrong_why": {"ar": "لأن الشاشة تحتاج إلى راحة.", "en": "Because the screen needs a rest."}},
+    {"id": "t6", "text": {"ar": "اليوم المتوازن بيساعدني أنام كويس.", "en": "A balanced day helps me sleep well."}, "why": {"ar": "بحس إني مبسوط وجسمي جاهز يرتاح.", "en": "I feel good and my body is ready to rest."}, "wrong_why": {"ar": "لأن اليوم المتوازن أقصر من غيره.", "en": "Because a balanced day is shorter than others."}},
+    {"id": "f1", "text": {"ar": "كل وقت الشاشة زي بعضه.", "en": "All screen time is the same."}, "why": {"ar": "مكالمة تيتا غير فيديو ورا فيديو.", "en": "A call with grandma differs from video after video."}, "wrong_why": {"ar": "لأن حجم الشاشة واحد دائما.", "en": "Because the screen is always the same size."}},
+    {"id": "f2", "text": {"ar": "لو اللعبة حلوة، أكمل بعد ميعاد النوم.", "en": "If a game is fun, I can play past bedtime."}, "why": {"ar": "الشاشة بتتقفل قبل النوم حسب خطة عيلتي.", "en": "Screens go off before bed in my family plan."}, "wrong_why": {"ar": "لأن الألعاب الممتعة تعطيني طاقة.", "en": "Because fun games give me energy."}},
+    {"id": "f3", "text": {"ar": "أقدر أسيب وقت العيلة لو اللعبة حلوة.", "en": "I can skip family time when my game is fun."}, "why": {"ar": "وقت العيلة مهم، واللعبة تستنى لبعدين.", "en": "Family time matters, and the game can wait."}, "wrong_why": {"ar": "لأن اللعبة لا يمكن إيقافها.", "en": "Because a game cannot be paused."}},
+    {"id": "f4", "text": {"ar": "كل اللي بشوفه على الشاشة بيفيدني زي بعضه.", "en": "Everything I watch on a screen helps me the same way."}, "why": {"ar": "بعض الشاشات فيها حركة أو ناس بحبهم، وبعضها فيديو ورا فيديو.", "en": "Some screens are more active or social. Others are video after video."}, "wrong_why": {"ar": "لأن كل الشاشات لها الشكل نفسه.", "en": "Because all screens look the same."}},
+    {"id": "f5", "text": {"ar": "لو عملت اللي أحبه بس على الشاشة، يومي متوازن.", "en": "If I only do screen things I love, my day is balanced."}, "why": {"ar": "التوازن محتاج لعب وحركة وعيلة ونوم كمان.", "en": "Balance needs play, moving, family and sleep too."}, "wrong_why": {"ar": "لأن ما أحبه دائما هو الأفضل لي.", "en": "Because what I love is always best for me."}},
+    {"id": "f6", "text": {"ar": "لازم كل العيلات تمشي على خطة واحدة.", "en": "Every family must follow one same plan."}, "why": {"ar": "كل عيلة بتعمل خطتها الخاصة.", "en": "Each family makes its own plan."}, "wrong_why": {"ar": "لأن هناك قاعدة واحدة للجميع.", "en": "Because there is one rule for everyone."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "العشاء جاهز والكرتون شغال على التابلت. أعمل إيه؟", "en": "Dinner is ready and my cartoon is on the tablet."}, "options": [
+      {"id": "a", "text": {"ar": "أكمل المشاهدة حتى النهاية", "en": "Keep watching until the end"}},
+      {"id": "b", "text": {"ar": "أطلب العشاء في غرفتي", "en": "Ask for dinner in my room"}},
+      {"id": "c", "text": {"ar": "أغلق التابلت وأجلس مع العائلة", "en": "Turn off the tablet and join my family"}}], "answer": "c", "explain": {"ar": "وقت العيلة مهم. أقفل التابلت وأروح السفرة.", "en": "Family time matters. I turn off the tablet and go to the table."}},
+    {"id": "c2", "stem": {"ar": "ولاد عمي زاروا. الكرتون شغال. أعمل إيه؟", "en": "My cousins visit and a cartoon is on. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "أشاهد الكرتون وحدي", "en": "Watch the cartoon alone"}},
+      {"id": "b", "text": {"ar": "ألعب مع أولاد عمي", "en": "Play with my cousins"}},
+      {"id": "c", "text": {"ar": "أطلب منهم الانتظار حتى ينتهي الكرتون", "en": "Ask them to wait until the cartoon ends"}}], "answer": "b", "explain": {"ar": "اللعب مع ولاد عمي جزء حلو من اليوم.", "en": "Playing with cousins is a nice part of my day."}},
+    {"id": "c3", "stem": {"ar": "جه ميعاد النوم واللعبة حماسية. أعمل إيه؟", "en": "It is bedtime and my game is exciting. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أغلق الشاشة وأذهب إلى النوم", "en": "Turn off the screen and go to sleep"}},
+      {"id": "b", "text": {"ar": "ألعب مرحلة واحدة أخرى", "en": "Play one more level of the game"}},
+      {"id": "c", "text": {"ar": "ألعب بهدوء تحت البطانية", "en": "Play quietly under my blanket"}}], "answer": "a", "explain": {"ar": "النوم بيخلي جسمي يكبر ومخي يتعلم.", "en": "Sleep helps my body grow and my brain learn."}},
+    {"id": "c4", "stem": {"ar": "إيه اللي مش على الشاشة وممتع؟", "en": "Which one is off-screen fun?"}, "options": [
+      {"id": "a", "text": {"ar": "فيديو آخر", "en": "Another video"}},
+      {"id": "b", "text": {"ar": "مرحلة جديدة في اللعبة", "en": "A new game level"}},
+      {"id": "c", "text": {"ar": "لعب الكرة في الخارج", "en": "Playing football outside"}}], "answer": "c", "explain": {"ar": "لعب الكورة بره حركة ومتعة من غير شاشة.", "en": "Football outside is fun and moving, with no screen."}},
+    {"id": "c5", "stem": {"ar": "فين بنحط الشاشات قبل النوم في خطة الطفلة هنا؟", "en": "Where do screens go before bed in Hana's plan?"}, "options": [
+      {"id": "a", "text": {"ar": "تحت وسادتي", "en": "Under my pillow"}},
+      {"id": "b", "text": {"ar": "في غرفة المعيشة", "en": "In the living room"}},
+      {"id": "c", "text": {"ar": "بجانب سريري", "en": "Next to my bed"}}], "answer": "b", "explain": {"ar": "الشاشات برا الأوضة قبل النوم زي خطة الطفلة هنا.", "en": "Screens stay out of my room, like Hana's plan."}},
+    {"id": "c6", "stem": {"ar": "خلص وقت الشاشة المتفق عليه. أعمل إيه؟", "en": "My agreed screen session is done. What next?"}, "options": [
+      {"id": "a", "text": {"ar": "ألعب بالخارج أو أساعد في البيت", "en": "Play outside or help at home"}},
+      {"id": "b", "text": {"ar": "أطلب وقتا أطول للشاشة", "en": "Ask for a longer screen session"}},
+      {"id": "c", "text": {"ar": "أبدأ شاشة أخرى", "en": "Start on another screen"}}], "answer": "a", "explain": {"ar": "بعد الشاشة أتحرك أو أساعد. ده يوم متوازن.", "en": "After screens I move or help. That is a balanced day."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب يوم الطفلة هنا حسب خطتها.", "en": "Put Hana's day in order, following her plan."}, "items": [
+      {"id": "i1", "text": {"ar": "وجبة خفيفة وواجب.", "en": "Snack and homework."}},
+      {"id": "i2", "text": {"ar": "وقت شاشة متفق عليه.", "en": "One agreed screen session."}},
+      {"id": "i3", "text": {"ar": "لعب في الخارج ومساعدة في السفرة.", "en": "Play outside and help set the table."}},
+      {"id": "i4", "text": {"ar": "قبل النوم: الشاشات في غرفة المعيشة.", "en": "Before bed: screens go in the living room."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما تفعله عندما يجهز العشاء.", "en": "Order what to do when dinner is ready."}, "items": [
+      {"id": "i1", "text": {"ar": "أسمع أن العشاء جاهز.", "en": "I hear dinner is ready."}},
+      {"id": "i2", "text": {"ar": "أغلق التابلت.", "en": "I turn off the tablet."}},
+      {"id": "i3", "text": {"ar": "أجلس مع عائلتي.", "en": "I join my family."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر في كل أجزاء يومك، وليس الشاشة فقط.", "en": "Think about every slice of your day, not only screens."},
+    {"ar": "اللعب والعائلة والنوم والشاشة لكل منها مكان.", "en": "Play, family, sleep and screen each need a place."},
+    {"ar": "تذكر ما اتفقت عليه عائلتك في الخطة.", "en": "Remember what your family agreed in the plan."}
+   ],
+   "reflect": [
+    {"ar": "إيه الحاجات اللي بتحبها من غير شاشة؟", "en": "What do you enjoy without a screen?"},
+    {"ar": "هتعمل إيه لما وقت الشاشة يخلص؟", "en": "What will you do when screen time ends?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "دليل الأمان الخاص بي", "en": "My safety guide"},
+  "stem": {"ar": "نعمل دليل أمان بنفس ترتيب الدروس.", "en": "Make a safety guide, following the lessons' order."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "أكتب المعلومات اللي تفضل خاصة على النت.", "en": "Write what stays private online."}},
+   {"id": "p2", "text": {"ar": "أختار كبارا أثق فيهم لأحكي لهم لو حد طلب معلومة.", "en": "Choose trusted adults to tell if someone asks."}},
+   {"id": "p3", "text": {"ar": "أخطط يوما متوازنا حسب خطة عيلتي.", "en": "Plan a balanced day around my family plan."}},
+   {"id": "p4", "text": {"ar": "أعرض الدليل على عيلتي.", "en": "Show the guide to my family."}}
+  ],
+  "hints": [
+   {"ar": "فكر في ما يحميك ويحمي أسرتك.", "en": "Think about what keeps you and your family safe."},
+   {"ar": "اطلب مساعدة عائلتك في الخطوتين الثانية والثالثة.", "en": "Ask your family to help with the middle steps."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "عزومة العيلة", "en": "Family celebration"}, "stem": {"ar": "في العزومة، صاحب جديد على النت طلب عنواني.", "en": "At the party, an online friend asks for my address."}, "options": [
+    {"id": "a", "text": {"ar": "أعطيه عنواني لأنه لطيف", "en": "Tell them my address because they are nice"}},
+    {"id": "b", "text": {"ar": "لا أعطيه وأخبر عمتي", "en": "Do not tell them, and tell my aunt"}},
+    {"id": "c", "text": {"ar": "أعطيه اسم شارعي فقط", "en": "Tell them only my street name"}}], "answer": "b", "explain": {"ar": "العنوان خاص. وأقول لعمتي اللي بثق فيها.", "en": "An address is private. I tell my trusted aunt."}},
+  {"id": "x2", "title": {"ar": "برنامج إذاعي", "en": "Radio show"}, "stem": {"ar": "مسابقة إذاعية على النت عاوزة اسم مدرستي، والوقت متأخر.", "en": "A radio quiz online wants my school name. It is late."}, "options": [
+    {"id": "a", "text": {"ar": "أتوقف وأخبر أمي", "en": "Stop and tell mum"}},
+    {"id": "b", "text": {"ar": "أكتبه وأكمل المسابقة", "en": "Type it and finish the quiz"}},
+    {"id": "c", "text": {"ar": "أكتب اسم منطقة مدرستي فقط", "en": "Type only my school's area name"}}], "answer": "a", "explain": {"ar": "المدرسة معلومة خاصة. أقول لماما، وبعدين أنام.", "en": "School is private. I tell mum, then I go to sleep."}}
+ ],
+ "simulation": {
+  "title": {"ar": "أشارك أو أحتفظ به", "en": "Share or keep private"},
+  "stem": {"ar": "صنف الأشياء الستة في الصندوق المناسب.", "en": "Sort the six things into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "آمن أن أشاركه", "en": "Safe to share"}},
+   {"id": "no", "text": {"ar": "أحتفظ به خاصا", "en": "Keep private"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "كرتوني المفضل", "en": "My favourite cartoon"}},
+   {"id": "m2", "text": {"ar": "عنوان بيتي", "en": "My home address"}},
+   {"id": "m3", "text": {"ar": "أكلتي المفضلة", "en": "My favourite food"}},
+   {"id": "m4", "text": {"ar": "رقم تليفوني", "en": "My phone number"}},
+   {"id": "m5", "text": {"ar": "باسورد لعبتي", "en": "My game password"}},
+   {"id": "m6", "text": {"ar": "صورة فيها شعار مدرستي", "en": "A photo with my school logo"}}
+  ],
+  "bins": {"yes": ["m1", "m3"], "no": ["m2", "m4", "m5", "m6"]},
+  "hints": [
+   {"ar": "هل يمكن أن يساعد هذا غريبا على الوصول إلي؟", "en": "Could a stranger use this to find me?"},
+   {"ar": "اسأل عن كل شيء: هل قد يفيد غريبا؟", "en": "Ask of each: could it help a stranger?"}
+  ]
+ }
+}

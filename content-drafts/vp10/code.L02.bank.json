@@ -1,0 +1,1719 @@
+{
+ "domain": "code",
+ "level": 2,
+ "skills": {
+  "code.L02.s1": {
+   "intro": {
+    "ar": "يلا نلاقي الجزء اللي بيرجع تاني وتاني.",
+    "en": "Let's find the part that comes back again and again."
+   },
+   "worked": {
+    "ar": "روبوت زياد بيكرر يمين وفوق 3 مرات.",
+    "en": "Ziad's robot repeats right, up 3 times."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "النمط هو مجموعة من الخطوات التي تتكرر.",
+      "en": "A pattern is a group of steps that repeats."
+     },
+     "why": {
+      "ar": "نفس المجموعة تعود مرة بعد مرة.",
+      "en": "The same group comes back again and again."
+     },
+     "wrong_why": {
+      "ar": "لأن كل خطوة يجب أن تكون مختلفة.",
+      "en": "Because every step must be different."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "في يمين، فوق، يمين، فوق، المجموعة هي يمين، فوق.",
+      "en": "In right, up, right, up, the group is right, up."
+     },
+     "why": {
+      "ar": "هذا الزوج يتكرر ويناسب كل مرة.",
+      "en": "This pair fits again and again."
+     },
+     "wrong_why": {
+      "ar": "لأن المجموعة هي يمين فقط.",
+      "en": "Because the group is only right."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "المجموعة التي تتكرر يمكن أن تكون 2 خطوات.",
+      "en": "A repeating group can have 2 steps."
+     },
+     "why": {
+      "ar": "يمين، فوق هي 1 مجموعة من 2 خطوات.",
+      "en": "Right, up is 1 group made of 2 steps."
+     },
+     "wrong_why": {
+      "ar": "لأن المجموعة تكون 1 خطوة دائما.",
+      "en": "Because a group always has 1 step."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "يمين، فوق، يمين، فوق، يمين، فوق فيها 3 مجموعات.",
+      "en": "Right, up, right, up, right, up has 3 groups."
+     },
+     "why": {
+      "ar": "كل زوج يمين، فوق هو 1 مجموعة.",
+      "en": "Each right, up pair is 1 group."
+     },
+     "wrong_why": {
+      "ar": "لأن فيها 6 قطع، فهي 6 مجموعات.",
+      "en": "Because there are 6 blocks, so 6 groups."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "لأعرف عدد المرات، أعد المجموعات.",
+      "en": "To count repeats, I count the groups."
+     },
+     "why": {
+      "ar": "أرسم دائرة حول كل مجموعة، ثم أعد الدوائر.",
+      "en": "I circle each group, then count the circles."
+     },
+     "wrong_why": {
+      "ar": "لأن عد كل القطع يعطي عدد المرات.",
+      "en": "Because counting every block gives the repeats."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "التكرار يعني نفس الخطوات مرة أخرى.",
+      "en": "A loop means the same steps again."
+     },
+     "why": {
+      "ar": "نفس الخطوات تعود بنفس الترتيب.",
+      "en": "The same steps come back, in the same order."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطوات تتغير في كل مرة.",
+      "en": "Because the steps change each time."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الجزء الذي يتكرر هو 1 خطوة دائما.",
+      "en": "The repeating part is always just 1 step."
+     },
+     "why": {
+      "ar": "قد يكون 2 خطوات مثل يمين، فوق.",
+      "en": "It can be 2 steps, like right, up."
+     },
+     "wrong_why": {
+      "ar": "لأن أول قطعة هي الوحيدة التي تتكرر.",
+      "en": "Because the first block is the only one repeated."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "يمين، فوق، يمين، يمين هو تكرار كامل.",
+      "en": "Right, up, right, right is a full repeat."
+     },
+     "why": {
+      "ar": "المجموعة 2 هي يمين، يمين وليست يمين، فوق.",
+      "en": "The 2nd group is right, right, not right, up."
+     },
+     "wrong_why": {
+      "ar": "لأنه يبدأ بنفس الطريقة.",
+      "en": "Because it starts the same way."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "لأعرف عدد المرات، أعد كل القطع.",
+      "en": "To count repeats, count all the blocks."
+     },
+     "why": {
+      "ar": "أعد المجموعات وليس القطع.",
+      "en": "Count the groups, not the blocks."
+     },
+     "wrong_why": {
+      "ar": "لأن القطع الأكثر تعني تكرارا أكثر.",
+      "en": "Because more blocks mean more repeats."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "6 قطع من يمين، فوق تتكرر 6 مرات.",
+      "en": "6 blocks of right, up repeat 6 times."
+     },
+     "why": {
+      "ar": "هي 3 مجموعات، إذن 3 مرات.",
+      "en": "They make 3 groups, so 3 times."
+     },
+     "wrong_why": {
+      "ar": "لأن كل قطعة تعد مرة تكرار.",
+      "en": "Because each block is one repeat."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "المجموعة التي تتكرر قد تتغير قليلا كل مرة.",
+      "en": "A repeating group can change a bit each time."
+     },
+     "why": {
+      "ar": "يجب أن تتطابق تماما في كل مرة.",
+      "en": "It must match exactly every time."
+     },
+     "wrong_why": {
+      "ar": "لأن التغيير الصغير لا يهم.",
+      "en": "Because small changes are still the same."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "التكرار يعني أن الخطوات تحدث مرة واحدة فقط.",
+      "en": "A loop means the steps happen only once."
+     },
+     "why": {
+      "ar": "التكرار يعيد نفس الخطوات مرات كثيرة.",
+      "en": "A loop runs the same steps again and again."
+     },
+     "wrong_why": {
+      "ar": "لأن مرة واحدة تكفي للتكرار.",
+      "en": "Because one time is enough for a loop."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "روبوت زياد: يمين، فوق، يمين، فوق، يمين، فوق. أي جزء يتكرر؟",
+      "en": "Ziad's robot: right, up, right, up, right, up. Which part repeats?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الخطوة يمين وحدها",
+        "en": "The single step right"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "المجموعة فوق، يمين، فوق",
+        "en": "The group up, right, up"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "المجموعة يمين، فوق",
+        "en": "The group right, up"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "يمين، فوق تظهر 3 مرات بنفس الترتيب.",
+      "en": "Right, up shows 3 times in the same order."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أنوار المترو: أحمر، أزرق، أحمر، أزرق، أحمر، أزرق. كم مجموعة؟",
+      "en": "Metro lights: red, blue, red, blue, red, blue. How many groups?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 مجموعات",
+        "en": "6 groups"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3 مجموعات",
+        "en": "3 groups"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2 مجموعات",
+        "en": "2 groups"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "أحمر، أزرق مجموعة. ارسم دائرة حول كل مجموعة وعدها، هتلاقيها 3.",
+      "en": "Red, blue is a group. Circle them and count 3."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أرضية المتحف: نجمة، نقطة، نجمة، نقطة، نجمة، نجمة. إيه الصح؟",
+      "en": "Museum floor: star, dot, star, dot, star, star. What is true?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نجمة، نقطة تتكرر 3 مرات كاملة",
+        "en": "Star, dot repeats exactly 3 times in total"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "النجمة هي المجموعة الوحيدة التي تتكرر",
+        "en": "Star is the only group that repeats"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نجمة، نقطة تتكرر 2 مرات ثم ينكسر",
+        "en": "Star, dot repeats 2 times, then it breaks"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "المجموعة 3 هي نجمة، نجمة، فالتكرار مش كامل.",
+      "en": "Group 3 is star, star: not a full repeat."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "كتب المكتبة: أحمر، أحمر، أزرق، أحمر، أحمر، أزرق. إيه المجموعة؟",
+      "en": "Books: red, red, blue, red, red, blue. What is the group?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المجموعة هي أحمر، أحمر، أزرق",
+        "en": "The group is red, red, blue"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "المجموعة هي أحمر، أزرق",
+        "en": "The group is red, blue"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "المجموعة هي أحمر فقط",
+        "en": "The group is just red"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "أحمر، أحمر، أزرق بتظهر مرتين بنفس الشكل.",
+      "en": "Red, red, blue comes twice in the same shape."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "رقصة الأغنية: سقفة، دبدبة، سقفة، دبدبة، سقفة. إيه اللي بعد كده؟",
+      "en": "Song moves: clap, stomp, clap, stomp, clap. What comes next?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "دبدبة لتكمل المجموعة",
+        "en": "Stomp, to finish the group"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "سقفة لتبدأ مجموعة جديدة",
+        "en": "Clap, to start a new group"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "دبدبة ثم دبدبة مرة ثانية",
+        "en": "Stomp and then stomp again"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المجموعة سقفة، دبدبة. نكملها بدبدبة.",
+      "en": "The group is clap, stomp. We finish it with stomp."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "خطوط الجلابية: أخضر، ذهبي، أبيض، أخضر، ذهبي، أبيض. كام مرة بتتكرر؟",
+      "en": "Galabeya stripes: green, gold, white, green, gold, white. How many repeats?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 مرات",
+        "en": "6 times"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2 مرات",
+        "en": "2 times"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 مرات",
+        "en": "3 times"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "أخضر، ذهبي، أبيض 2 مرات. نعد المجموعات مش القطع.",
+      "en": "Green, gold, white shows 2 times. We count groups, not blocks."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب الخطوات لتجد الجزء الذي يتكرر.",
+      "en": "Order the steps to find the repeating part."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ابحث عن أول مجموعة تعود.",
+        "en": "Look for the first group that comes back."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "تأكد أن المجموعة تناسب كل مرة.",
+        "en": "Check that the group fits every time."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "عد المجموعات.",
+        "en": "Count the groups."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب الخطوات لتعد مرات التكرار.",
+      "en": "Order the steps to count the repeats."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ارسم دائرة ملونة حول كل مجموعة.",
+        "en": "Circle each group with a colour."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "عد الدوائر.",
+        "en": "Count the circles."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "قل كم مرة يتكرر النمط.",
+        "en": "Say how many times it repeats."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى الخطوات التي تعود مرة أخرى.",
+     "en": "Look at the steps that come back."
+    },
+    {
+     "ar": "تأكد هل نفس المجموعة تناسب كل مرة.",
+     "en": "Check if the same group fits each time."
+    },
+    {
+     "ar": "ارسم دائرة حول كل مجموعة ثم عد الدوائر.",
+     "en": "Circle each group, then count the circles."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "أي نمط وجدته اليوم؟",
+     "en": "What pattern did you find today?"
+    },
+    {
+     "ar": "أين ستبحث عن أنماط في البيت؟",
+     "en": "Where will you look for patterns at home?"
+    }
+   ]
+  },
+  "code.L02.s2": {
+   "intro": {
+    "ar": "قطعة التكرار بتعيد القطع اللي جواها.",
+    "en": "A repeat block runs its inside blocks again."
+   },
+   "worked": {
+    "ar": "عربية هناء: تكرار 4 تتحرك، وبعدها تزمر مرة.",
+    "en": "Hana's car: repeat 4 move, then honk once."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "قطعة التكرار تعيد القطع التي بداخلها.",
+      "en": "A repeat block runs the blocks inside it."
+     },
+     "why": {
+      "ar": "القطع داخل فم التكرار هي التي تتكرر.",
+      "en": "Only the blocks inside its mouth repeat."
+     },
+     "wrong_why": {
+      "ar": "لأنها تعيد الشاشة كلها.",
+      "en": "Because it repeats the whole screen."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "تكرار 4 يجعل الداخل يعمل 4 مرات.",
+      "en": "Repeat 4 makes the inside run 4 times."
+     },
+     "why": {
+      "ar": "الرقم يقول كم لفة تحدث.",
+      "en": "The number tells how many rounds."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم يعد القطع الموجودة بالداخل.",
+      "en": "Because the number counts the blocks inside."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "القطعة التي بعد التكرار تعمل مرة واحدة.",
+      "en": "A block after the loop runs once."
+     },
+     "why": {
+      "ar": "تبدأ فقط بعد انتهاء التكرار.",
+      "en": "It starts only after the loop ends."
+     },
+     "wrong_why": {
+      "ar": "لأن كل القطع تتكرر مع التكرار.",
+      "en": "Because every block repeats with the loop."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "تكرار 4 مع تحرك يساوي 4 قطع تحرك.",
+      "en": "Repeat 4 of move equals 4 move blocks."
+     },
+     "why": {
+      "ar": "كلاهما يحرك العربية 4 مربعات.",
+      "en": "Both make the car move 4 squares."
+     },
+     "wrong_why": {
+      "ar": "لأن التكرار يضيف 1 حركة زائدة.",
+      "en": "Because the loop adds 1 extra move."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "عربية هناء تزمر مرة واحدة بعد التكرار.",
+      "en": "Hana's car honks once after the loop."
+     },
+     "why": {
+      "ar": "التزمير خارج التكرار، فيعمل مرة واحدة.",
+      "en": "Honk is outside the loop, so it runs once."
+     },
+     "wrong_why": {
+      "ar": "لأن التزمير ينتظر كل لفة.",
+      "en": "Because honk waits for each round."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "التكرار يجعل البرنامج أقصر.",
+      "en": "Loops make a program shorter."
+     },
+     "why": {
+      "ar": "قطعة تكرار واحدة تحل محل قطع كثيرة متشابهة.",
+      "en": "One repeat block replaces many same blocks."
+     },
+     "wrong_why": {
+      "ar": "لأن التكرار يحذف القطع من البرنامج.",
+      "en": "Because loops delete blocks from the program."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "القطع التي بعد قطعة التكرار تتكرر أيضا.",
+      "en": "Blocks after the repeat block also repeat."
+     },
+     "why": {
+      "ar": "تتكرر فقط القطع داخل فم التكرار.",
+      "en": "Only blocks inside the loop's mouth repeat."
+     },
+     "wrong_why": {
+      "ar": "لأنها تأتي بعدها مباشرة.",
+      "en": "Because they come right after it."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "الرقم على التكرار يعد القطع التي بداخله.",
+      "en": "The number on repeat counts the blocks inside."
+     },
+     "why": {
+      "ar": "الرقم يعد اللفات وليس القطع.",
+      "en": "It counts the rounds, not the blocks."
+     },
+     "wrong_why": {
+      "ar": "لأن الأرقام تعد القطع دائما.",
+      "en": "Because numbers always count blocks."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "تكرار 3 يشغل الداخل 4 مرات.",
+      "en": "Repeat 3 runs the inside 4 times."
+     },
+     "why": {
+      "ar": "تكرار 3 يشغله 3 مرات بالضبط.",
+      "en": "Repeat 3 runs it exactly 3 times."
+     },
+     "wrong_why": {
+      "ar": "لأن المرة الأولى تحسب زيادة.",
+      "en": "Because the first run is extra."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "تغيير الرقم يغير القطع الموجودة بالداخل.",
+      "en": "Changing the number changes the blocks inside."
+     },
+     "why": {
+      "ar": "الداخل يبقى كما هو وتتغير اللفات فقط.",
+      "en": "The inside stays the same; only the rounds change."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم نفسه قطعة.",
+      "en": "Because the number is a block."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "في تكرار هناء: تحرك بالداخل، وتحته زمر. العربية تزمر 4 مرات.",
+      "en": "Hana's loop has move inside, honk below. The car honks 4 times."
+     },
+     "why": {
+      "ar": "التزمير تحت التكرار، فلذلك لا يتكرر مع اللفات.",
+      "en": "Honk is below the loop, so it does not repeat."
+     },
+     "wrong_why": {
+      "ar": "لأن التزمير يعمل في كل لفة.",
+      "en": "Because honk runs in each round."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "البرنامج الذي فيه قطعة تكرار أصعب في الإصلاح.",
+      "en": "A program with a repeat block is harder to fix."
+     },
+     "why": {
+      "ar": "التكرار يجعله أقصر وأسهل في الإصلاح.",
+      "en": "A repeat block makes it shorter and easier to fix."
+     },
+     "wrong_why": {
+      "ar": "لأن التكرار يضيف قطعا أكثر على الشاشة.",
+      "en": "Because repeating adds more blocks to the screen."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "تكرار 3 تحرك. كام مربع بتتحرك العربية؟",
+      "en": "Repeat 3 move. How many squares does the car move?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 مربعات",
+        "en": "3 squares"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1 مربع",
+        "en": "1 square"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4 مربعات",
+        "en": "4 squares"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "التكرار 3 يعمل تحرك 3 مرات، يعني 3 مربعات.",
+      "en": "Repeat 3 runs move 3 times, so 3 squares."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "تكرار 2 خطوة. قل مرحبا تحت التكرار. كام مرحبا؟",
+      "en": "Repeat 2 step. Say hello below the loop. How many hellos?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2 مرحبا",
+        "en": "2 hellos"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1 مرحبا",
+        "en": "1 hello"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 مرحبا",
+        "en": "3 hellos"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "مرحبا تحت التكرار، فتتقال مرة واحدة بس.",
+      "en": "Hello is below the loop, so it runs once."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "سارة تقفز 3 مرات ثم تهتف مرة. فين الهتاف؟",
+      "en": "Sara jumps 3 times, then cheers once. Where does cheer go?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "داخل التكرار وتحته أيضا",
+        "en": "Inside the loop, and also below it"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "داخل قطعة التكرار",
+        "en": "Inside the repeat block"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تحت قطعة التكرار",
+        "en": "Below the repeat block"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الهتاف تحت التكرار، فيشتغل مرة بعد القفز.",
+      "en": "Cheer goes below the loop, so it runs once after jumping."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "بطل اللعبة يمشي 5 خطوات. أي رقم تكرار يناسب؟",
+      "en": "A hero walks 5 steps. Which loop number fits?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "تكرار 4 وبداخله تحرك",
+        "en": "Repeat 4 with move inside"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تكرار 5 وبداخله تحرك",
+        "en": "Repeat 5 with move inside"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تكرار 3 وبداخله تحرك",
+        "en": "Repeat 3 with move inside"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "5 خطوات تحتاج 5 لفات، لا أقل ولا أكثر.",
+      "en": "5 steps need exactly 5 rounds, no more, no less."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "تكرار 3 بداخله تحرك وزمر. إيه معنى الرقم 3؟",
+      "en": "Repeat 3 has move and honk inside. What does 3 mean?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "تحرك وحده يعمل 3 مرات",
+        "en": "Only move runs 3 times"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "بداخله 3 قطع",
+        "en": "The inside has 3 blocks"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الداخل يعمل 3 لفات",
+        "en": "The inside runs for 3 rounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الرقم 3 يعد اللفات، والقطعتان تعملان في كل لفة.",
+      "en": "The 3 counts rounds, and both blocks run in each round."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "تكرار 4 تحرك. تحت التكرار: زمر. إيه آخر حاجة؟",
+      "en": "Repeat 4 move. Below the loop: honk. What is last?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "تزمر مرة واحدة",
+        "en": "Honk once"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تتحرك إلى المربع 5 أيضا",
+        "en": "Move to square 5 too"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تزمر 4 مرات",
+        "en": "Honk 4 times"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "بعد انتهاء التكرار، التزمير يعمل مرة واحدة.",
+      "en": "After the loop ends, honk runs once."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب الخطوات لتبني برنامج تكرار.",
+      "en": "Order the steps to build a repeat program."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "اعثر على القطع التي تتكرر.",
+        "en": "Find the blocks that repeat."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "عد كم مرة تتكرر هذه القطع.",
+        "en": "Count how many times they repeat."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "ضعها داخل قطعة التكرار واكتب هذا الرقم.",
+        "en": "Put them in a repeat block. Type that number."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "شغل البرنامج وشاهد النتيجة.",
+        "en": "Run it and watch the result."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب ما يحدث: تكرار 3 تحرك. تحت التكرار: زمر.",
+      "en": "Order what happens: repeat 3 move. Below the loop: honk."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "اللفة 1: تحرك.",
+        "en": "Round 1: move."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "اللفة 2: تحرك.",
+        "en": "Round 2: move."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "اللفة 3: تحرك.",
+        "en": "Round 3: move."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "التزمير يعمل مرة واحدة.",
+        "en": "Honk runs once."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى ما يوجد داخل فم التكرار.",
+     "en": "Look at what sits inside the loop's mouth."
+    },
+    {
+     "ar": "أين تقع القطعة: داخل التكرار أم تحته؟",
+     "en": "Where does the block sit: inside or below?"
+    },
+    {
+     "ar": "اسأل نفسك: ماذا يعد هذا الرقم؟",
+     "en": "Ask yourself: what does this number count?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تفعل قطعة التكرار؟",
+     "en": "What does a repeat block do?"
+    },
+    {
+     "ar": "أي برنامج ستجعله أقصر؟",
+     "en": "Which program will you make shorter?"
+    }
+   ]
+  },
+  "code.L02.s3": {
+   "intro": {
+    "ar": "نعد اللفات، وبعدين نعد القطع اللي جواها.",
+    "en": "Count the rounds, then the blocks inside."
+   },
+   "worked": {
+    "ar": "ضفدع ياسين: 3 لفات من 2 حركات، يبقى 6.",
+    "en": "Yassin's frog: 3 rounds of 2 moves makes 6."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "تكرار 3 يشغل الداخل 3 مرات بالضبط.",
+      "en": "Repeat 3 runs the inside exactly 3 times."
+     },
+     "why": {
+      "ar": "الرقم هو عدد اللفات.",
+      "en": "The number is the number of rounds."
+     },
+     "wrong_why": {
+      "ar": "لأن اللفة الأولى لا تحسب.",
+      "en": "Because the first round does not count."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "تكرار 3 وبداخله 2 حركات يعطي 6 حركات.",
+      "en": "Repeat 3 with 2 moves inside gives 6 moves."
+     },
+     "why": {
+      "ar": "3 لفات في 2 حركات يساوي 6.",
+      "en": "3 rounds times 2 moves is 6."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 مع 2 يساوي 5 ثم نزيد 1.",
+      "en": "Because 3 plus 2 is 5, and add 1."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "كل لفة تشغل كل القطع الموجودة بالداخل.",
+      "en": "Each round runs all the blocks inside."
+     },
+     "why": {
+      "ar": "في كل لفة تعمل كل قطعة مرة واحدة.",
+      "en": "In every round, each inside block runs once."
+     },
+     "wrong_why": {
+      "ar": "لأن كل لفة تشغل القطعة الأولى فقط.",
+      "en": "Because each round runs only the first block."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "تكرار 2 وبداخله 1 حركة يعطي 2 حركات.",
+      "en": "Repeat 2 with 1 move inside gives 2 moves."
+     },
+     "why": {
+      "ar": "2 لفات في 1 حركة يساوي 2.",
+      "en": "2 rounds times 1 move is 2."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم هو عدد القطع بالداخل.",
+      "en": "Because the number is the blocks inside."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "في ورقة العد، 1 صف لكل لفة.",
+      "en": "A tally sheet has 1 row for each round."
+     },
+     "why": {
+      "ar": "أضع علامة لكل قطعة تعمل في تلك اللفة.",
+      "en": "I tick each block that runs in that round."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفوف تعد القطع وليس اللفات.",
+      "en": "Because rows count the blocks, not rounds."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "المجموع هو كل الحركات بعد جمعها.",
+      "en": "A total is all the moves added up."
+     },
+     "why": {
+      "ar": "أجمع حركات كل لفة لأعرف المجموع.",
+      "en": "I add the moves of each round to get the total."
+     },
+     "wrong_why": {
+      "ar": "لأن المجموع هو آخر لفة فقط.",
+      "en": "Because the total is the last round only."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "تكرار 2 يشغل الداخل 3 مرات في المجموع.",
+      "en": "Repeat 2 runs the inside 3 times in all."
+     },
+     "why": {
+      "ar": "يشغله 2 مرات بالضبط وليس 3.",
+      "en": "It runs exactly 2 times, not 3."
+     },
+     "wrong_why": {
+      "ar": "لأن اللفة الأخيرة تحسب مرتين.",
+      "en": "Because the last round counts twice."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "تكرار 3 وبداخله 2 حركات يعطي 3 حركات.",
+      "en": "Repeat 3 with 2 moves inside gives 3 moves."
+     },
+     "why": {
+      "ar": "3 لفات من 2 حركات تعطي 6 حركات.",
+      "en": "3 rounds of 2 moves make 6 moves."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم 3 هو المجموع.",
+      "en": "Because the number 3 is the total."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "تكرار 4 وبداخله 1 حركة يعطي 5 حركات.",
+      "en": "Repeat 4 with 1 move inside gives 5 moves."
+     },
+     "why": {
+      "ar": "4 لفات من 1 حركة تعطي 4 حركات.",
+      "en": "4 rounds of 1 move make 4 moves."
+     },
+     "wrong_why": {
+      "ar": "لأننا نزيد 1 لقطعة التكرار.",
+      "en": "Because we add 1 for the loop block."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "تكرار 5 وبداخله 2 حركات يعطي 7 حركات.",
+      "en": "Repeat 5 with 2 moves inside gives 7 moves."
+     },
+     "why": {
+      "ar": "5 لفات في 2 حركات يساوي 10.",
+      "en": "5 rounds times 2 moves is 10."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 مع 2 هو المجموع.",
+      "en": "Because 5 plus 2 is the total."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "كل لفة تشغل القطعة الأولى بالداخل فقط.",
+      "en": "Each round uses only the first block inside."
+     },
+     "why": {
+      "ar": "كل لفة تشغل كل القطع بالداخل.",
+      "en": "Each round runs all blocks inside."
+     },
+     "wrong_why": {
+      "ar": "لأن بقية القطع تنتظر النهاية.",
+      "en": "Because the other blocks wait for the end."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "عدد القطع بالداخل وحده يعطي مجموع الحركات.",
+      "en": "Counting the blocks inside tells the total moves."
+     },
+     "why": {
+      "ar": "نحتاج أيضا إلى عدد اللفات.",
+      "en": "I also need the number of rounds."
+     },
+     "wrong_why": {
+      "ar": "لأن اللفات لا تغير المجموع.",
+      "en": "Because rounds do not change the total."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "تكرار 2 تحرك، تحرك. كام حركة في المجموع؟",
+      "en": "Repeat 2 move, move. How many moves in all?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2 حركات",
+        "en": "2 moves"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 حركات",
+        "en": "4 moves"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 حركات",
+        "en": "3 moves"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "2 لفات في 2 حركات يبقى 4 حركات.",
+      "en": "2 rounds of 2 moves is 4 moves."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "تكرار 4 ازرع، ازرع. كام نبتة في المجموع؟",
+      "en": "Repeat 4 plant, plant. How many plants in all?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8 نبتات",
+        "en": "8 plants"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 نبتات",
+        "en": "4 plants"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "6 نبتات",
+        "en": "6 plants"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "4 لفات في 2 نبتات يبقى 8 نبتات.",
+      "en": "4 rounds of 2 plants is 8 plants."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "محتاجين 6 حركات. بداخل التكرار 2 حركات. أي تكرار؟",
+      "en": "We need 6 moves. Inside has 2 moves. Which repeat number?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "تكرار 4",
+        "en": "Repeat 4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تكرار 2",
+        "en": "Repeat 2"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تكرار 3",
+        "en": "Repeat 3"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "3 لفات في 2 حركات يساوي 6.",
+      "en": "3 rounds times 2 moves is 6."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "متطوع يعبئ 1 علبة في كل لفة. تكرار 5. كام علبة؟",
+      "en": "A volunteer packs 1 box per round. Repeat 5. How many boxes?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 علب",
+        "en": "6 boxes"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "5 علب",
+        "en": "5 boxes"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4 علب",
+        "en": "4 boxes"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "5 لفات في 1 علبة يبقى 5 علب.",
+      "en": "5 rounds of 1 box is 5 boxes."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "تكرار 3 فيه تحرك، تحرك. عمر قال 3 حركات. هل هذا صحيح؟",
+      "en": "Repeat 3 move, move. Omar says 3 moves. Is that right?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ليس بعد: 3 لفات من 2 حركات تساوي 6",
+        "en": "Not yet: 3 rounds of 2 moves is 6"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نعم: الرقم هو المجموع",
+        "en": "Yes: the number is the total"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ليس بعد: 3 مع 2 يساوي 5",
+        "en": "Not yet: 3 plus 2 makes 5"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الرقم 3 يعد اللفات، ولازم نضربه في عدد القطع.",
+      "en": "The 3 counts rounds, and we multiply by the blocks."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الضفدع يبدأ من 0. كل لفة تحركه 1. أي تكرار يوصل 4؟",
+      "en": "Frog starts at 0. Each round moves 1. Which loop reaches 4?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "تكرار 4",
+        "en": "Repeat 4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تكرار 5",
+        "en": "Repeat 5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "تكرار 3",
+        "en": "Repeat 3"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "4 لفات في 1 حركة توصل الضفدع إلى 4.",
+      "en": "4 rounds of 1 move reach 4."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب الخطوات لتعد ما يفعله التكرار.",
+      "en": "Order the steps to count what a loop does."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "اقرأ رقم التكرار، فهو عدد اللفات.",
+        "en": "Read the repeat number. It counts rounds."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "اكتب صفا لكل لفة.",
+        "en": "Write one row for each round."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "ضع علامة لكل قطعة في كل صف.",
+        "en": "Tick each block in every row."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "اجمع العلامات وقل المجموع.",
+        "en": "Add the ticks and say the total."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب ورقة العد: تكرار 2 تحرك، تحرك.",
+      "en": "Order the tally: repeat 2 move, move."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "اللفة 1: 2 حركات، المجموع 2.",
+        "en": "Round 1: 2 moves, total 2."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "اللفة 2: 2 حركات، المجموع 4.",
+        "en": "Round 2: 2 moves, total 4."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "التكرار انتهى والمجموع 4.",
+        "en": "The loop is done, total 4."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى الرقم الموجود على قطعة التكرار.",
+     "en": "Look at the number on the repeat block."
+    },
+    {
+     "ar": "عد القطع داخل لفة واحدة.",
+     "en": "Count the blocks inside one round."
+    },
+    {
+     "ar": "اكتب سطرا لكل لفة، ثم اجمع.",
+     "en": "Write one line for each round, then add."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "كيف عددت اللفات اليوم؟",
+     "en": "How did you count the rounds today?"
+    },
+    {
+     "ar": "أين تكرر أشياء في البيت؟",
+     "en": "Where do you repeat things at home?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "مركب في النيل",
+   "en": "Nile boat"
+  },
+  "stem": {
+   "ar": "المركب: يمين، فوق، 3 مرات، ثم الجرس.",
+   "en": "Boat: right, up, 3 times, then the bell."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "اعثر على الخطوات التي تعود في رحلة النهر.",
+     "en": "Find the steps that come back on the river."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "عد كم لفة يحتاجها المركب.",
+     "en": "Count how many rounds the boat needs."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "ضع الخطوات داخل التكرار ثم اكتب عدد اللفات.",
+     "en": "Put the steps inside, then type the rounds."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "أضف الجرس تحت التكرار وشغل البرنامج.",
+     "en": "Add the bell below the loop and run it."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ابحث أولا عن الخطوات التي تعود.",
+    "en": "First look for the steps that come back."
+   },
+   {
+    "ar": "أين يجب أن يقع الجرس بعد الرحلة؟",
+    "en": "Where must the bell go after the trip?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "عزومة العيلة",
+    "en": "Family celebration"
+   },
+   "stem": {
+    "ar": "الروبوت يقدم 4 أطباق ثم يدعو الجميع. كيف نقصره؟",
+    "en": "Robot serves 4 plates, then invites everyone. How to shorten it?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "تكرار 4 وبداخله قدم وادع الجميع",
+      "en": "Repeat 4 with serve, invite everyone inside"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "تكرار 4 وبداخله قدم، وادع الجميع تحته",
+      "en": "Repeat 4 with serve inside, invite everyone below"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "تكرار 5 وبداخله قدم، وادع الجميع تحته",
+      "en": "Repeat 5 with serve inside, invite everyone below"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "التقديم 4 مرات، والدعوة مرة واحدة تحت التكرار.",
+    "en": "Serve runs 4 times; invite runs once below the loop."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "برنامج إذاعي",
+    "en": "Radio show"
+   },
+   "stem": {
+    "ar": "لحن الراديو: سقفة، طقطقة، طقطقة، سقفة، طقطقة، طقطقة. كام طقطقة؟",
+    "en": "Radio tune: clap, snap, snap, clap, snap, snap. How many snaps?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "2 طقطقات",
+      "en": "2 snaps"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "6 طقطقات",
+      "en": "6 snaps"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "4 طقطقات",
+      "en": "4 snaps"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "فيه 2 مجموعات، وفي كل مجموعة 2 طقطقات.",
+    "en": "There are 2 groups, and each group has 2 snaps."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "هل يتحرك الضفدع 6 مربعات؟",
+   "en": "Does the frog move 6 squares?"
+  },
+  "stem": {
+   "ar": "صنف كل برنامج: هل يتحرك الضفدع 6 مربعات؟",
+   "en": "Sort each program: moves 6 squares?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "يتحرك 6 مربعات",
+     "en": "Moves 6 squares"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "لا يتحرك 6 مربعات",
+     "en": "Does not move 6 squares"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "تكرار 3 تحرك، تحرك",
+     "en": "Repeat 3 move, move"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "تكرار 2 تحرك، تحرك",
+     "en": "Repeat 2 move, move"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "تكرار 5 تحرك. تحت التكرار: تحرك",
+     "en": "Repeat 5 move. Below the loop: move"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "تكرار 5 تحرك",
+     "en": "Repeat 5 move"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "6 قطع تحرك متتالية",
+     "en": "6 move blocks in a row"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "تكرار 3 تحرك، وتحته قل: هيا",
+     "en": "Repeat 3 move, below it say: hop"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اضرب عدد اللفات في عدد القطع بالداخل.",
+    "en": "Multiply the rounds by the blocks inside."
+   },
+   {
+    "ar": "أي البرامج فيه قطعة خارج التكرار؟",
+    "en": "Which programs have a block outside the loop?"
+   }
+  ]
+ }
+}

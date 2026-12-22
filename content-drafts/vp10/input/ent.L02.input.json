@@ -1,0 +1,752 @@
+{
+ "domain": "ent",
+ "level": 2,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L02.s1",
+   "name": {
+    "ar": "يولد أفكارًا كثيرة",
+    "en": "Generate many ideas fast"
+   },
+   "card": {
+    "skill_id": "ent.L02.s1",
+    "key_idea_en": "To find good ideas, first make many ideas quickly without judging them. Wild ideas are welcome; choosing comes later.",
+    "key_idea_ar": "عشان نلاقي فكرة حلوة، نطلع أفكار كتير بسرعة من غير ما نحكم عليها. الأفكار الغريبة مرحب بيها، والاختيار بعدين.",
+    "why_it_matters_en": "More ideas give more chances to find a great one.",
+    "why_it_matters_ar": "أفكار أكتر يعني فرص أكتر نلاقي فكرة ممتازة.",
+    "vocabulary": [
+     {
+      "en": "idea",
+      "ar": "فكرة"
+     },
+     {
+      "en": "many",
+      "ar": "كتير"
+     },
+     {
+      "en": "no judging",
+      "ar": "من غير حكم"
+     },
+     {
+      "en": "brainstorm",
+      "ar": "عصف ذهني"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Say the problem sentence about the keys.",
+     "question_ar": "قول جملة مشكلة المفاتيح.",
+     "expected": "Our family cannot find the keys every morning"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L02.s1.1",
+      "belief_en": "The first idea is the best idea.",
+      "belief_ar": "أول فكرة هي أحسن فكرة.",
+      "fix_en": "Count ideas: the 6th or 7th idea is often more creative."
+     },
+     {
+      "id": "mc.ent.L02.s1.2",
+      "belief_en": "Silly ideas are a waste of time.",
+      "belief_ar": "الأفكار الهبلة تضييع وقت.",
+      "fix_en": "A silly idea (keys that sing) can lead to a useful one (a whistle key ring)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Jana makes ideas for the lost-keys problem in a short time.",
+     "steps_en": [
+      "Hook by the door.",
+      "Bright key ring; key ring that beeps; a bowl on the table.",
+      "A picture chart 'keys home?' on the door."
+     ],
+     "answer_en": "5 ideas, none judged yet.",
+     "summary_ar": "جنى طلعت 5 أفكار: شماعة، ميدالية لونها فاقع، ميدالية بتصفر، طبق، ولوحة على الباب."
+    },
+    "concrete_representation": "Sticky notes or drawing cards, one idea each, then sorting the pile later.",
+    "transfer_contexts": [
+     "Ideas to keep the class tidy.",
+     "Ideas for a family picnic game."
+    ],
+    "mastery_evidence": [
+     "Produces at least 5 different ideas for a problem.",
+     "Does not criticise others' ideas during brainstorming.",
+     "Builds on someone else's idea."
+    ],
+    "accuracy_notes": [
+     "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+     "EntreComp: Creativity."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Creativity"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L02.s2",
+   "name": {
+    "ar": "يدمج الأفكار",
+    "en": "Combine ideas"
+   },
+   "card": {
+    "skill_id": "ent.L02.s2",
+    "key_idea_en": "New ideas often come from combining two ideas into one, such as a hook plus a light, or a bag plus a seat.",
+    "key_idea_ar": "أفكار جديدة كتير بتيجي لما ندمج فكرتين في فكرة واحدة، زي شماعة ونور، أو شنطة وكرسي.",
+    "why_it_matters_en": "Combining is a simple tool for being creative on purpose.",
+    "why_it_matters_ar": "الدمج أداة سهلة عشان نبقى مبدعين بقصد.",
+    "vocabulary": [
+     {
+      "en": "combine",
+      "ar": "يدمج"
+     },
+     {
+      "en": "mix",
+      "ar": "يخلط"
+     },
+     {
+      "en": "new",
+      "ar": "جديد"
+     },
+     {
+      "en": "two ideas",
+      "ar": "فكرتين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name two ideas from the keys list.",
+     "question_ar": "قول فكرتين من أفكار المفاتيح.",
+     "expected": "e.g. hook and picture chart"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L02.s2.1",
+      "belief_en": "Combining means just putting two things side by side.",
+      "belief_ar": "الدمج يعني أحط حاجتين جنب بعض.",
+      "fix_en": "The new idea should do both jobs together: a hook with a picture of each family member."
+     },
+     {
+      "id": "mc.ent.L02.s2.2",
+      "belief_en": "Every combination is good.",
+      "belief_ar": "أي دمج يبقى حلو.",
+      "fix_en": "Check: does the combined idea still solve the problem?"
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ali combines two key ideas.",
+     "steps_en": [
+      "Idea A: a hook by the door.",
+      "Idea B: a picture chart.",
+      "Combined: a hook board with each person's photo on their hook."
+     ],
+     "answer_en": "A photo hook board: everyone sees whose keys are missing.",
+     "summary_ar": "علي دمج الشماعة مع لوحة الصور: لوحة شماعات عليها صورة كل واحد."
+    },
+    "concrete_representation": "Two picture cards clipped together, then a drawing of the new idea.",
+    "transfer_contexts": [
+     "Combining a water bottle and a name label for the class.",
+     "Combining a lunchbox and a small tray."
+    ],
+    "mastery_evidence": [
+     "Makes a new idea from two given ideas.",
+     "Explains what the combined idea does.",
+     "Checks it still fits the problem."
+    ],
+    "accuracy_notes": [
+     "EntreComp: Creativity.",
+     "Keep combinations safe (no electricity or sharp tools for band A)."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Creativity"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L02.s3",
+   "name": {
+    "ar": "يختار بسبب",
+    "en": "Pick one with a reason"
+   },
+   "card": {
+    "skill_id": "ent.L02.s3",
+    "key_idea_en": "Choose one idea using a reason: does it solve the problem, can we make it, and is it safe and fair? Say 'I pick ... because ...'.",
+    "key_idea_ar": "اختار فكرة واحدة بسبب: بتحل المشكلة؟ نقدر نعملها؟ آمنة وعادلة؟ قول: 'أنا اخترت ... عشان ...'.",
+    "why_it_matters_en": "Good choices need reasons, not just liking.",
+    "why_it_matters_ar": "الاختيار الكويس محتاج سبب، مش بس إني حابب.",
+    "vocabulary": [
+     {
+      "en": "choose",
+      "ar": "يختار"
+     },
+     {
+      "en": "reason",
+      "ar": "سبب"
+     },
+     {
+      "en": "because",
+      "ar": "عشان"
+     },
+     {
+      "en": "safe",
+      "ar": "آمن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which idea solves the keys problem: a song or a hook?",
+     "question_ar": "أنهي فكرة بتحل مشكلة المفاتيح: أغنية ولا شماعة؟",
+     "expected": "a hook"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L02.s3.1",
+      "belief_en": "Pick the coolest idea.",
+      "belief_ar": "أختار أشيك فكرة.",
+      "fix_en": "Score each idea on 'solves it?', 'can we make it?', 'safe?'; cool can come second."
+     },
+     {
+      "id": "mc.ent.L02.s3.2",
+      "belief_en": "Pick the idea my friend likes so he is happy.",
+      "belief_ar": "أختار فكرة صاحبي عشان يفرح.",
+      "fix_en": "Use the same checks for every idea, including your own and your friend's."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Choose between the beeping key ring and the photo hook board.",
+     "steps_en": [
+      "Solves it? Both help.",
+      "Can we make it? The hook board uses cardboard and hooks; the beeper needs electronics.",
+      "Safe? The board is safe for us."
+     ],
+     "answer_en": "'I pick the photo hook board because we can make it safely.'",
+     "summary_ar": "أنا اخترت لوحة الشماعات بالصور عشان نقدر نعملها بأمان."
+    },
+    "concrete_representation": "Thumbs or smiley stickers on three criteria cards, then a picture choice with 'because'.",
+    "transfer_contexts": [
+     "Choosing a class trip game with a reason.",
+     "Choosing a gift idea for a grandparent with a reason."
+    ],
+    "mastery_evidence": [
+     "Chooses an idea and gives a matching reason.",
+     "Uses at least 2 criteria.",
+     "Explains why another idea was not chosen."
+    ],
+    "accuracy_notes": [
+     "Band A: choice by picture, reason by spoken or picture card.",
+     "EntreComp: Valuing ideas."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Valuing ideas",
+     "EntreComp 2016: Creativity"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L02.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L02.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L02.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L02.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L02.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L02.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity.",
+    "Keep combinations safe (no electricity or sharp tools for band A)."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L02.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity.",
+    "Keep combinations safe (no electricity or sharp tools for band A)."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L02.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity.",
+    "Keep combinations safe (no electricity or sharp tools for band A)."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L02.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity.",
+    "Keep combinations safe (no electricity or sharp tools for band A)."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L02.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: choice by picture, reason by spoken or picture card.",
+    "EntreComp: Valuing ideas."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L02.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: choice by picture, reason by spoken or picture card.",
+    "EntreComp: Valuing ideas."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L02.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Band A: choice by picture, reason by spoken or picture card.",
+    "EntreComp: Valuing ideas."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L02.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Band A: choice by picture, reason by spoken or picture card.",
+    "EntreComp: Valuing ideas."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L02.s1",
+    "ent.L02.s2",
+    "ent.L02.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity.",
+    "EntreComp: Creativity.",
+    "Keep combinations safe (no electricity or sharp tools for band A).",
+    "Band A: choice by picture, reason by spoken or picture card.",
+    "EntreComp: Valuing ideas."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L02.s1",
+    "ent.L02.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity.",
+    "EntreComp: Creativity.",
+    "Keep combinations safe (no electricity or sharp tools for band A)."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L02.s3",
+    "ent.L02.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Band A: choice by picture, reason by spoken or picture card.",
+    "EntreComp: Valuing ideas.",
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L02.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L02.s1",
+    "ent.L02.s2",
+    "ent.L02.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "No timers in band A missions (constitution); 'quickly' means without stopping to judge.",
+    "EntreComp: Creativity.",
+    "EntreComp: Creativity.",
+    "Keep combinations safe (no electricity or sharp tools for band A).",
+    "Band A: choice by picture, reason by spoken or picture card.",
+    "EntreComp: Valuing ideas."
+   ]
+  }
+ ]
+}

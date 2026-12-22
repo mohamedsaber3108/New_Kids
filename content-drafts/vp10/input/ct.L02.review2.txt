@@ -1,0 +1,19 @@
+REVIEW 2 of ct.L02.bank.json -- verdict: NEEDS WORK (6 SERIOUS left)
+Format: path -- SERIOUS|MINOR -- problem -- exact fix
+Round-1 SERIOUS items checked: s1.f2 (only partly fixed, see first line), s1.q1, s1.c5, s2 dual "رجلين", s2.hints[1], s2.q1, s3.c6, project.hints, simulation.hints[1]: all fixed except the ones listed below.
+
+ct.L02.s1.statements[7] (f2) -- SERIOUS -- English "Compare one thing's colour with the other's size." is an instruction, not a sentence a child can mark true or false; it also differs from the Arabic "ممكن أقارن...". -- en text "You can compare one thing's colour with the other's size."
+ct.L02.s2.scenarios[1] (c2) -- SERIOUS -- Option a "Books on one shelf" has a clear feature (all are books), so a and c are both defensible; the new option replaced one problem with another. -- option a ar "أشياء على رف واحد" / en "Things on one shelf" (place only, no feature).
+ct.L02.s2.sequences[1] (q2) -- SERIOUS -- "Look at the first groups" and "Pick a new feature" can be done in either order; the listed order is not the only sensible one. -- items ar "نفتكر الخاصية الأولى" / "نختار خاصية مختلفة عنها" / "نعمل مجموعات جديدة"; en "Remember the first feature." / "Pick a different feature." / "Make new groups."
+ct.L02.s3.sequences[1] (q2) -- SERIOUS -- "The others are all balls" and "The sandwich is not a ball" can be swapped; only the last item is fixed. -- i1 ar "ثلاثة من الأربعة كرات." en "Three of the four are balls."; i2 ar "لكن الساندوتش ليس كرة." en "But the sandwich is not a ball."; keep i3.
+ct.L02.s3.scenarios[2] (c3) -- SERIOUS -- Option b "It is wet" is a defensible reason why a fish is odd (the others are dry), so b and c both work. -- option b ar "لأن لها ذيلا" en "It has a tail." (all four have tails, so it cannot make the fish odd).
+ct.L02.project.steps[1], steps[2], steps[3] (p2, p3, p4) -- SERIOUS -- Finding the odd one in a group can come before comparing the groups, so p3/p4 are swappable. Also p2 says "one feature" but p3 says "the two groups". -- p2 ar "جمعها في مجموعتين بخاصية واحدة." en "Sort them into 2 groups by one feature."; p4 ar "في الآخر، اختر مجموعة ودور على المختلف فيها. وقل ليه." en "Last, pick one group and find the odd one in it. Say why."
+
+ct.L02.s1.scenarios[4] (c5) -- MINOR -- English stem "Which is a same?" is ungrammatical. -- en "Which says they are the same?"
+ct.L02.s1.scenarios[3] (c4) -- MINOR -- Asks "What first?" and answers "look for a same", but sequence q1 puts "Choose features" first. -- ar "علي بيقارن سندوتشين. يعمل إيه قبل الفروق؟" en "Ali compares two sandwiches. What comes before the differences?"
+ct.L02.s3.statements[3] (t4) -- MINOR -- English "Always say why you picked it." is an instruction, not true/false (Arabic is a statement). -- en "We always say why we picked it."
+ct.L02.s3.scenarios[0] (c1) -- MINOR -- Arabic "طاقية" means cap/skullcap, English says "sun hat". -- ar stem "حذاء وشراب وقبعة وتفاحة." option c ar "القبعة"; en "Hat" (stem "Shoe, sock, hat, apple. Odd one?"; explain unchanged).
+ct.L02.s3.sequences[0] (q1) -- MINOR -- i3 English "Pick the one that does not." is unfinished. -- en "Pick the one that is not like them."
+ct.L02.situations[0] (x1) -- MINOR -- Title "عزومة العيلة" is Egyptian; titles must be MSA. -- ar title "غداء العائلة".
+ct.L02.s2.statements[3] (t4) -- MINOR -- wrong_why Arabic says "two wings" (جناحين), English says "wings": number in one language only. -- en "Because they only have 2 wings."
+ct.L02.s2.hints[0] -- MINOR -- Dual "الشيئان" for any group size. -- ar "انظر إلى ما تشترك فيه الأشياء في المجموعة."

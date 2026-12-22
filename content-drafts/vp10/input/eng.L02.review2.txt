@@ -1,0 +1,26 @@
+REVIEW 2 of content-drafts/vp10/eng.L02.bank.json -- verdict: NEEDS WORK (1 SERIOUS group, 1 SERIOUS sequence). All SERIOUS items of review 1 are fixed (Latin x/s gone from s3 why/explain/hints; s3.scenarios[1] option b now "2 بوكس"; s2.scenarios[5] and s1.scenarios[1] now match; Hana/هناء and the two plural stems and sequence stems read well).
+Format: path -- SERIOUS|MINOR -- problem -- exact fix
+
+1. eng.L02.s3.scenarios[0..5].stem and eng.L02.situations[1].stem (x2) -- SERIOUS -- the English stem already contains the correct plural word ("3 cats", "2 boxes", "5 children", "2 teeth", "4 buses", "2 feet", "2 pens"), so the child copies it into the right option: a hint that gives the answer away. (The Arabic stems use Arabic words, so the two languages also differ in how much they reveal.) Keep every stem at most 12 words. -- Use the singular plus "more", with the same meaning in Arabic (no transliterated plural):
+ s3.c1 en "In the workshop: 1 cat and 2 more. Which is right?" ar "في الورشة: قطة و2 قطط أخرى. أي جملة صحيحة؟"
+ s3.c2 en "At the nursery: 1 box and 1 more. Which is right?" ar "في المشتل: علبة وعلبة أخرى. أي جملة صحيحة؟"
+ s3.c3 en "At the zoo, you see 5 kids. Which is right?" (ar unchanged: ترى 5 أطفال)
+ s3.c4 en "You lost 1 tooth, then 1 more. Which is right?" ar "سقطت سنّة، ثم سنّة أخرى. أي جملة صحيحة؟"
+ s3.c5 en "At the stop: 1 bus and 3 more. Which is right?" ar "في الموقف: أتوبيس و3 أتوبيسات أخرى. أي جملة صحيحة؟"
+ s3.c6 en "In a picture: 1 foot and 1 more. Which is right?" ar "في صورة: قدم وقدم أخرى. أي جملة صحيحة؟"
+ x2 en "On the radio: 1 pen plus 1 pen. What do you say?" ar "في الإذاعة: قلم وقلم آخر. ماذا تقول؟"
+ (the options and answers stay as they are; the explain lines stay true).
+
+2. eng.L02.s3.sequences[0] -- SERIOUS -- "Count the things" and "Ask: is it more than one?" can swap (ask first, then count), so the listed order is not the only sensible one. Also "Check the word ending" does not fit irregular words. -- items: i1 en "Look at the things." ar "انظر إلى الأشياء." ; i2 en "Count them: is it more than one?" ar "عدها: هل هي أكثر من واحد؟" ; i3 en "Check the word ending." ar "انظر إلى نهاية الكلمة." ; i4 unchanged.
+
+3. eng.L02.s1.sequences[1].items[2] and eng.L02.s2.sequences[1].items[2] -- MINOR -- (open from review 1 item 16) the item "the word a" / "كلمة إي" is not the sentence word. -- en "a", ar "إي".
+
+4. eng.L02.s3.scenarios[0].stem -- MINOR -- covered by item 1 (the old English had no question while the Arabic had "ماذا تقول؟"); no extra change needed once item 1 is applied.
+
+5. eng.L02.s2.statements[0].wrong_why, statements[1].wrong_why, statements[8].wrong_why; eng.L02.s1.statements[0], [6], [9]; eng.L02.s3.statements[0] -- MINOR -- (open from review 1 item 12) still silly, not tempting ("this means big", "that means small", "my hand is small", "pen is a short word", "orange is a colour", "plural means very big"). -- Use card-based reasons, e.g. s2.t1 "Because this is for things that are far", s2.f3 "Because that is the pointing word for everything", s1.f1 "Because a is only for names of people", s3.t1 "Because plural means exactly 2".
+
+6. eng.L02.s2.statements[1].wrong_why, s2.statements[0].wrong_why -- MINOR -- reversed-distance reasons would be more tempting than size words. -- see item 5 fix text.
+
+7. eng.L02.project.hints[1] -- MINOR -- "End by telling the whole story" repeats step p4 almost word for word. -- en "Use one a/an word, one this/that word and one plural word." ar "استخدم كلمة إي أو آن، وكلمة ذيس أو ذات، وكلمة جمع."
+
+8. eng.L02.s3.statements[0].why -- MINOR -- "2 or more" is fine, but the Arabic "2 أو أكثر" next to the text "أكثر من واحد" is slightly different in meaning for a reader who counts 1 as plural-free; harmless. -- optional: en "Plural talks about more than 1 thing." ar "الجمع يتحدث عن أكثر من شيء واحد."

@@ -1,0 +1,240 @@
+{
+ "domain": "ai",
+ "level": 2,
+ "skills": {
+  "ai.L02.s1": {
+   "intro": {"ar": "أهلا! الحساسات بتخلي الآلة تلاحظ اللي حواليها.", "en": "Hi! Sensors let machines notice the world."},
+   "worked": {"ar": "هناء وصلت الكاميرا بالعين والميكروفون بالودن.", "en": "Hana matched camera to eyes and microphone to ears."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الحساس يجعل الآلة تلتقط ما حولها.", "en": "A sensor lets a machine take in the world."}, "why": {"ar": "الآلة تتفاعل فقط مع ما تلتقطه.", "en": "A machine reacts only to what it picks up."}, "wrong_why": {"ar": "لأن للآلات شاشات كبيرة.", "en": "Because machines have big screens."}},
+    {"id": "t2", "text": {"ar": "الكاميرا مثل العين بالنسبة للآلة.", "en": "A camera is like eyes for a machine."}, "why": {"ar": "هي تلتقط الضوء.", "en": "It takes in light."}, "wrong_why": {"ar": "لأنها تصدر صوت نقرة.", "en": "Because it makes a clicking sound."}},
+    {"id": "t3", "text": {"ar": "الميكروفون مثل الأذن بالنسبة للآلة.", "en": "A microphone is like ears for a machine."}, "why": {"ar": "هو يلتقط الصوت.", "en": "It takes in sound."}, "wrong_why": {"ar": "لأنه قريب من الفم.", "en": "Because it is near the mouth."}},
+    {"id": "t4", "text": {"ar": "حساس اللمس مثل الجلد.", "en": "A touch sensor is like skin."}, "why": {"ar": "هو يحس بمكان ضغط الإصبع.", "en": "It feels where a finger presses."}, "wrong_why": {"ar": "لأنه يصدر صوت صفير.", "en": "Because it makes a beep."}},
+    {"id": "t5", "text": {"ar": "ميزان الحرارة يقيس مدى سخونة الشيء.", "en": "A thermometer measures how hot something is."}, "why": {"ar": "يشبه إحساس الجلد بالحرارة.", "en": "It is like skin feeling heat."}, "wrong_why": {"ar": "لأنه يقيس الألوان.", "en": "Because it measures colours."}},
+    {"id": "t6", "text": {"ar": "كل حساس يلتقط نوعا واحدا من الأشياء.", "en": "Each sensor picks up one kind of thing."}, "why": {"ar": "الميكروفون يلتقط الصوت لا الضوء.", "en": "A microphone picks up sound, not light."}, "wrong_why": {"ar": "لأن كل الحساسات صغيرة جدا.", "en": "Because all sensors are tiny."}},
+    {"id": "f1", "text": {"ar": "الحساس يفهم ما يحسه مثل الإنسان.", "en": "A sensor understands what it senses, like a person."}, "why": {"ar": "هو يحول الضوء أو الصوت إلى أرقام فقط.", "en": "It only turns light or sound into numbers."}, "wrong_why": {"ar": "لأن الحساسات مصنوعة من الزجاج.", "en": "Because sensors are made of glass."}},
+    {"id": "f2", "text": {"ar": "الآلة تحس بكل شيء حولها.", "en": "Machines can sense everything around them."}, "why": {"ar": "لا يلتقط الحساس إلا ما صنع له.", "en": "A sensor picks up only what it was made for."}, "wrong_why": {"ar": "لأن الآلات ليس لها حساسات.", "en": "Because machines have no sensors."}},
+    {"id": "f3", "text": {"ar": "كاميرا الهاتف ترى جيدا في غرفة مظلمة.", "en": "A phone camera sees well in a dark room."}, "why": {"ar": "مع ضوء قليل تلتقط الكاميرا أقل.", "en": "With little light, it picks up less."}, "wrong_why": {"ar": "لأن الغرف المظلمة هادئة.", "en": "Because dark rooms are quiet."}},
+    {"id": "f4", "text": {"ar": "الكاميرا تسمع الموسيقى.", "en": "A camera hears the music."}, "why": {"ar": "هي تلتقط الضوء وليس الصوت.", "en": "It picks up light, not sound."}, "wrong_why": {"ar": "لأن الكاميرات قرب السماعات.", "en": "Because cameras sit near speakers."}},
+    {"id": "f5", "text": {"ar": "ميزان الحرارة يلتقط الصوت مثل الأذن.", "en": "A thermometer takes in sound like ears."}, "why": {"ar": "هو يقيس مدى سخونة الشيء.", "en": "It measures how hot something is."}, "wrong_why": {"ar": "لأنه أصغر من أن يسمع.", "en": "Because it is too small to hear."}},
+    {"id": "f6", "text": {"ar": "كاشف الدخان يشم كل الروائح مثل الأنف.", "en": "A smoke detector smells everything like a nose."}, "why": {"ar": "هو يكشف جزيئات الدخان فقط.", "en": "It detects only smoke particles."}, "wrong_why": {"ar": "لأنه معلق عاليا على الجدار.", "en": "Because it hangs high on the wall."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في المخبز، أنهي حساس بيشتغل زي العين؟", "en": "At the bakery, which sensor works like eyes?"}, "options": [
+      {"id": "a", "text": {"ar": "ميكروفون بجانب الصندوق", "en": "A microphone by the till"}},
+      {"id": "b", "text": {"ar": "كاميرا فوق الباب", "en": "A camera above the door"}},
+      {"id": "c", "text": {"ar": "حساس لمس على الفرن", "en": "A touch sensor on the oven"}}], "answer": "b", "explain": {"ar": "الكاميرا بتلتقط الضوء زي العين.", "en": "A camera takes in light, like eyes."}},
+    {"id": "c2", "stem": {"ar": "في المخبز، أنهي حساس يقيس سخونة الفرن؟", "en": "At the bakery, which sensor measures the oven heat?"}, "options": [
+      {"id": "a", "text": {"ar": "ميزان حرارة داخل الفرن", "en": "A thermometer inside the oven"}},
+      {"id": "b", "text": {"ar": "كاميرا فوق الطاولة", "en": "A camera over the counter"}},
+      {"id": "c", "text": {"ar": "ميكروفون بجانب الباب", "en": "A microphone by the door"}}], "answer": "a", "explain": {"ar": "ميزان الحرارة بيقيس السخونة.", "en": "A thermometer measures how hot it is."}},
+    {"id": "c3", "stem": {"ar": "في المترو، أنهي حساس بيسمع إعلان المحطة؟", "en": "At the metro, which sensor hears the station message?"}, "options": [
+      {"id": "a", "text": {"ar": "حساس لمس على البوابة", "en": "A touch sensor on the gate"}},
+      {"id": "b", "text": {"ar": "كاميرا فوق الرصيف", "en": "A camera over the platform"}},
+      {"id": "c", "text": {"ar": "ميكروفون في القطار", "en": "A microphone in the train"}}], "answer": "c", "explain": {"ar": "الميكروفون بيلتقط الصوت زي الودن.", "en": "A microphone takes in sound, like ears."}},
+    {"id": "c4", "stem": {"ar": "شاشة التذاكر بتحس بإصبعك. زي أنهي حاسة؟", "en": "A ticket screen feels your finger. Like which sense?"}, "options": [
+      {"id": "a", "text": {"ar": "السمع، مثل الأذن", "en": "Hearing, like ears"}},
+      {"id": "b", "text": {"ar": "البصر، مثل العين", "en": "Sight, like eyes"}},
+      {"id": "c", "text": {"ar": "اللمس، مثل الجلد", "en": "Touch, like skin"}}], "answer": "c", "explain": {"ar": "اللمس زي الجلد.", "en": "Touch works like skin."}},
+    {"id": "c5", "stem": {"ar": "روبوت المتحف معاه ميكروفون بس. إيه اللي مش هيلاحظه؟", "en": "A museum robot has only a microphone. What will it miss?"}, "options": [
+      {"id": "a", "text": {"ar": "لون لوحة على الجدار", "en": "The colour of a painting"}},
+      {"id": "b", "text": {"ar": "ضحكة طفل عالية", "en": "A child's loud laugh"}},
+      {"id": "c", "text": {"ar": "صوت المرشد وهو يتكلم", "en": "The guide's speaking voice"}}], "answer": "a", "explain": {"ar": "الميكروفون بياخد الصوت بس، فمش هيلاحظ اللون.", "en": "A microphone takes in sound only, so it misses colour."}},
+    {"id": "c6", "stem": {"ar": "باب المكتبة بيفتح لما تقرب. إزاي عرف إنك قريب؟", "en": "The library door opens as you come close. How does it know?"}, "options": [
+      {"id": "a", "text": {"ar": "يفهم أنك تريد كتبا", "en": "It understands you want books"}},
+      {"id": "b", "text": {"ar": "حساس يلاحظ اقترابك", "en": "A sensor that notices you"}},
+      {"id": "c", "text": {"ar": "يقرأ أفكارك الخاصة", "en": "It reads your private thoughts"}}], "answer": "b", "explain": {"ar": "حساس بيلاحظ اقترابك. هو مش فاهم رغبتك.", "en": "A sensor notices you. It does not understand your wish."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات حساس الفرن.", "en": "Order the steps of an oven sensor."}, "items": [
+      {"id": "i1", "text": {"ar": "الفرن يصبح ساخنا", "en": "The oven gets hot"}},
+      {"id": "i2", "text": {"ar": "الحساس يقيس السخونة", "en": "The sensor measures the heat"}},
+      {"id": "i3", "text": {"ar": "برنامج يستخدم الرقم", "en": "A program uses the number"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات فحص حساس.", "en": "Order the steps to check a sensor."}, "items": [
+      {"id": "i1", "text": {"ar": "انظر إلى الجهاز", "en": "Look at the device"}},
+      {"id": "i2", "text": {"ar": "اعثر على الحساس", "en": "Find its sensor"}},
+      {"id": "i3", "text": {"ar": "قل ماذا يلتقط", "en": "Say what it picks up"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى ما يلتقطه الحساس.", "en": "Look at what the sensor takes in."},
+    {"ar": "هل هو ضوء أم صوت أم لمس؟", "en": "Is it light, sound or touch?"},
+    {"ar": "تذكر العين والأذن والجلد.", "en": "Remember eyes, ears and skin."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الحساسات؟", "en": "What did you learn about sensors?"},
+    {"ar": "هتلاقي أنهي حساس في البيت؟", "en": "Which sensor will you find at home?"}
+   ]
+  },
+  "ai.L02.s2": {
+   "intro": {"ar": "أهلا! الصورة مصنوعة من نقط صغيرة ملونة.", "en": "Hi! Pictures are made of tiny coloured dots."},
+   "worked": {"ar": "ملك رسمت فانوس من 9 بكسلات: 3 صفرا و6 سودا.", "en": "Malak drew a lantern with 9 pixels: 3 yellow, 6 black."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الكاميرا تحول الصورة إلى نقاط صغيرة ملونة.", "en": "A camera turns a picture into tiny coloured dots."}, "why": {"ar": "هذه النقاط اسمها بكسلات.", "en": "These dots are called pixels."}, "wrong_why": {"ar": "لأن الكاميرا تطبع على الورق.", "en": "Because cameras print on paper."}},
+    {"id": "t2", "text": {"ar": "كل بكسل يحفظ كأرقام للونه.", "en": "Each pixel is stored as numbers for its colour."}, "why": {"ar": "الآلة تحتفظ بالأرقام لا بالصورة.", "en": "The machine keeps numbers, not a picture."}, "wrong_why": {"ar": "لأن البكسلات كلمات.", "en": "Because pixels are words."}},
+    {"id": "t3", "text": {"ar": "صورة 3 في 3 فيها 9 بكسلات.", "en": "A 3 by 3 picture has 9 pixels."}, "why": {"ar": "3 صفوف في 3 أعمدة تساوي 9.", "en": "3 rows times 3 columns makes 9."}, "wrong_why": {"ar": "لأنها تحتوي على 3 ألوان.", "en": "Because it has 3 colours."}},
+    {"id": "t4", "text": {"ar": "التكبير الشديد يظهر البكسلات كمربعات.", "en": "Zooming in a lot shows the pixels as squares."}, "why": {"ar": "من قريب لا تبقى إلا مربعات ملونة.", "en": "Close up, only coloured squares remain."}, "wrong_why": {"ar": "لأن التكبير يزيد سطوع الألوان.", "en": "Because zoom makes colours brighter."}},
+    {"id": "t5", "text": {"ar": "الصورة المظلمة تعطي الآلة أرقاما أسوأ.", "en": "A dark photo gives a machine worse numbers."}, "why": {"ar": "الضوء القليل يعطي أرقام لون ضعيفة.", "en": "Little light gives weak colour numbers."}, "wrong_why": {"ar": "لأن الصور المظلمة ثقيلة.", "en": "Because dark photos are heavy."}},
+    {"id": "t6", "text": {"ar": "الصورة المهزوزة قد تسبب أخطاء أكثر.", "en": "A blurry photo can cause more mistakes."}, "why": {"ar": "الأرقام لا تطابق الشيء الحقيقي جيدا.", "en": "The numbers match the real thing less well."}, "wrong_why": {"ar": "لأن الصور المهزوزة سوداء دائما.", "en": "Because blurry photos are always black."}},
+    {"id": "f1", "text": {"ar": "الكاميرا ترى القطة كما أراها أنا.", "en": "The camera sees a cat the way I do."}, "why": {"ar": "هي تبدأ بمربعات ملونة لا بقطة.", "en": "It starts with coloured squares, not a cat."}, "wrong_why": {"ar": "لأن القطط سريعة الحركة.", "en": "Because cats move too fast."}},
+    {"id": "f2", "text": {"ar": "التلفزيون الكبير يضيف تفاصيل ليست في صورة الهاتف.", "en": "A big TV adds detail that a phone photo does not have."}, "why": {"ar": "نفس النقاط تظهر أكبر فقط.", "en": "The same dots are only shown bigger."}, "wrong_why": {"ar": "لأن الشاشات واضحة دائما.", "en": "Because screens are always sharp."}},
+    {"id": "f3", "text": {"ar": "التكبير يضيف تفاصيل فاتت الكاميرا.", "en": "Zooming in adds detail the camera missed."}, "why": {"ar": "لم تلتقط الكاميرا نقاطا جديدة.", "en": "No new dots were captured."}, "wrong_why": {"ar": "لأن التكبير يحتاج بطارية.", "en": "Because zoom needs a battery."}},
+    {"id": "f4", "text": {"ar": "البكسل صورة صغيرة للقطة.", "en": "A pixel is a small picture of the cat."}, "why": {"ar": "البكسل نقطة صغيرة واحدة من اللون.", "en": "A pixel is one tiny dot of colour."}, "wrong_why": {"ar": "لأن البكسلات كبيرة جدا.", "en": "Because pixels are very large."}},
+    {"id": "f5", "text": {"ar": "الكمبيوتر يحفظ الصورة كرسمة.", "en": "A computer stores the picture as a drawing."}, "why": {"ar": "هو يحفظ أرقاما، رقما لكل بكسل.", "en": "It stores numbers, one for each pixel."}, "wrong_why": {"ar": "لأن الكمبيوتر لا يعرف الرسم.", "en": "Because computers cannot draw."}},
+    {"id": "f6", "text": {"ar": "الصورة المظلمة سهلة للآلة مثل المضيئة.", "en": "A dark photo is as easy as a bright one."}, "why": {"ar": "الصورة المظلمة تعطي أخطاء أكثر.", "en": "A dark photo gives more mistakes."}, "wrong_why": {"ar": "لأن الآلات تحب الظلام.", "en": "Because machines like the dark."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "كبرت صورة كتير. إيه اللي هتشوفه في الآخر؟", "en": "You zoom into a photo a lot. What will you see?"}, "options": [
+      {"id": "a", "text": {"ar": "قطة أصغر وأوضح", "en": "A smaller, clearer cat"}},
+      {"id": "b", "text": {"ar": "مربعات صغيرة ملونة", "en": "Tiny coloured squares"}},
+      {"id": "c", "text": {"ar": "تفاصيل جديدة مخفية", "en": "New hidden details"}}], "answer": "b", "explain": {"ar": "في الآخر مفيش غير مربعات ملونة.", "en": "In the end, only coloured squares remain."}},
+    {"id": "c2", "stem": {"ar": "شبكة 2 × 3. كام بكسل؟", "en": "A 2 × 3 grid. How many pixels?"}, "options": [
+      {"id": "a", "text": {"ar": "6 بكسلات", "en": "6 pixels"}},
+      {"id": "b", "text": {"ar": "5 بكسلات", "en": "5 pixels"}},
+      {"id": "c", "text": {"ar": "8 بكسلات", "en": "8 pixels"}}], "answer": "a", "explain": {"ar": "2 في 3 يساوي 6 بكسلات.", "en": "2 times 3 makes 6 pixels."}},
+    {"id": "c3", "stem": {"ar": "صورة الشاطئ بقت مربعات لما كبرتها. ليه؟", "en": "A beach photo looks blocky when zoomed. Why?"}, "options": [
+      {"id": "a", "text": {"ar": "الكاميرا رأت البحر بوضوح أكبر", "en": "The camera saw the sea better"}},
+      {"id": "b", "text": {"ar": "الكاميرا رسمت المربعات لتجمل الصورة", "en": "The camera drew squares to look nice"}},
+      {"id": "c", "text": {"ar": "الصورة مصنوعة من مربعات والتكبير يكبرها", "en": "The picture is made of squares and zoom enlarges them"}}], "answer": "c", "explain": {"ar": "الصورة أصلا مربعات، والتكبير بيكبرها بس.", "en": "The picture is squares, and zoom just enlarges them."}},
+    {"id": "c4", "stem": {"ar": "صورة الشاطئ بالليل مظلمة جدا. إيه اللي بيحصل؟", "en": "A night beach photo is very dark. What happens?"}, "options": [
+      {"id": "a", "text": {"ar": "الآلة تأخذ أرقاما أسوأ", "en": "The machine gets worse numbers"}},
+      {"id": "b", "text": {"ar": "الآلة تقرؤها أسهل", "en": "The machine reads it more easily"}},
+      {"id": "c", "text": {"ar": "البكسلات تتحول إلى نجوم", "en": "The pixels turn into stars"}}], "answer": "a", "explain": {"ar": "الضوء القليل بيدي أرقام أضعف.", "en": "Little light gives weaker numbers."}},
+    {"id": "c5", "stem": {"ar": "لعبة بتحفظ بكسل. بتحفظ إيه عنه؟", "en": "A game stores a pixel. What does it keep?"}, "options": [
+      {"id": "a", "text": {"ar": "حكاية صغيرة عنه", "en": "A tiny story about it"}},
+      {"id": "b", "text": {"ar": "صوتا لهذه النقطة", "en": "A sound for the dot"}},
+      {"id": "c", "text": {"ar": "أرقاما تصف لونه", "en": "Numbers for its colour"}}], "answer": "c", "explain": {"ar": "بتحفظ أرقام للونه.", "en": "It keeps numbers for its colour."}},
+    {"id": "c6", "stem": {"ar": "حد من أصحابك بيقول التكبير يضيف تفاصيل. تقول إيه؟", "en": "A friend says zooming adds detail. What do you say?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، التكبير يصنع نقاطا جديدة", "en": "Yes, zoom makes new dots"}},
+      {"id": "b", "text": {"ar": "لا، التكبير يكبر المربعات فقط", "en": "No, zoom only enlarges the squares"}},
+      {"id": "c", "text": {"ar": "نعم، الكاميرا تصلحها لاحقا", "en": "Yes, the camera fixes it later"}}], "answer": "b", "explain": {"ar": "التكبير بيكبر المربعات بس.", "en": "Zoom only makes squares bigger."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات صنع صورة بالكاميرا.", "en": "Order how a camera makes a picture."}, "items": [
+      {"id": "i1", "text": {"ar": "الضوء يصل إلى الكاميرا", "en": "Light reaches the camera"}},
+      {"id": "i2", "text": {"ar": "الكاميرا تحول الصورة إلى بكسلات", "en": "The camera turns the picture into pixels"}},
+      {"id": "i3", "text": {"ar": "كل بكسل يحفظ كأرقام", "en": "Each pixel is stored as numbers"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات تكبير صورة.", "en": "Order the steps to zoom a photo."}, "items": [
+      {"id": "i1", "text": {"ar": "افتح الصورة", "en": "Open the photo"}},
+      {"id": "i2", "text": {"ar": "كبرها كثيرا", "en": "Zoom in a lot"}},
+      {"id": "i3", "text": {"ar": "شاهد مربعات ملونة فقط", "en": "See only coloured squares"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الأجزاء الصغيرة جدا في الصورة.", "en": "Look at the tiny parts of the picture."},
+    {"ar": "تخيل أنك تقرب الصورة أكثر وأكثر.", "en": "Imagine moving closer to the picture more and more."},
+    {"ar": "تذكر ماذا يفعل التكبير بالنقاط.", "en": "Remember what zoom does to the dots."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن البكسلات؟", "en": "What did you learn about pixels?"},
+    {"ar": "هتكبر أنهي صورة في البيت؟", "en": "Which photo will you zoom into at home?"}
+   ]
+  },
+  "ai.L02.s3": {
+   "intro": {"ar": "أهلا! الميكروفون بيلقط الصوت كهزات صغيرة في الهوا.", "en": "Hi! A microphone catches sound as tiny shakes."},
+   "worked": {"ar": "سيف قال كشري مرتين. الأوضة الهادية كانت أوضح.", "en": "Seif said koshary twice. The quiet room was clearer."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الميكروفون يلتقط الصوت كهزات صغيرة في الهواء.", "en": "A microphone catches sound as tiny shakes in the air."}, "why": {"ar": "الصوت اهتزاز يسير في الهواء.", "en": "Sound is a shake that travels through the air."}, "wrong_why": {"ar": "لأنه يلتقط الضوء.", "en": "Because it catches light."}},
+    {"id": "t2", "text": {"ar": "الميكروفون يحول الصوت إلى أرقام.", "en": "A microphone turns sound into numbers."}, "why": {"ar": "الآلة تستطيع استخدام الأرقام.", "en": "A machine can use numbers."}, "wrong_why": {"ar": "لأن الأرقام أعلى صوتا.", "en": "Because numbers are louder."}},
+    {"id": "t3", "text": {"ar": "الطبلة أعلى صوتا من الوشوشة.", "en": "A drum is louder than a whisper."}, "why": {"ar": "هزاتها في الهواء أكبر.", "en": "Its shakes in the air are bigger."}, "wrong_why": {"ar": "لأن الطبلة مستديرة.", "en": "Because a drum is round."}},
+    {"id": "t4", "text": {"ar": "الدوشة تغير الصوت الذي يلتقطه الميكروفون.", "en": "Noise changes the sound a microphone gets."}, "why": {"ar": "الميكروفون يسجل كل الأصوات معا.", "en": "It records all the sounds together."}, "wrong_why": {"ar": "لأن الدوشة توقف الميكروفون.", "en": "Because noise switches it off."}},
+    {"id": "t5", "text": {"ar": "التسجيل في غرفة هادئة يكون أوضح.", "en": "A recording is clearer in a quiet room."}, "why": {"ar": "أصوات أخرى أقل تختلط به.", "en": "Less other sound mixes in."}, "wrong_why": {"ar": "لأن الغرف الهادئة أكبر.", "en": "Because quiet rooms are bigger."}},
+    {"id": "t6", "text": {"ar": "الاقتراب من الميكروفون قد يوضح التسجيل.", "en": "Moving closer can make a recording clearer."}, "why": {"ar": "صوتك يصل إليه أقوى.", "en": "Your voice reaches it stronger."}, "wrong_why": {"ar": "لأن القرب يعني ضوءا أكثر.", "en": "Because closer means more light."}},
+    {"id": "f1", "text": {"ar": "الميكروفون يفهم الكلمات التي يسمعها.", "en": "A microphone understands the words it hears."}, "why": {"ar": "هو يسجل الصوت وبرنامج آخر يجد الكلمات.", "en": "It records sound; another program finds words."}, "wrong_why": {"ar": "لأن شكله مثل الفم.", "en": "Because it is shaped like a mouth."}},
+    {"id": "f2", "text": {"ar": "الميكروفون يسمع الصوت الذي يريده فقط.", "en": "A microphone hears only the voice it wants."}, "why": {"ar": "هو يلتقط كل صوت حوله.", "en": "It catches every sound around it."}, "wrong_why": {"ar": "لأن الأصوات أعلى من التلفاز.", "en": "Because voices are louder than TVs."}},
+    {"id": "f3", "text": {"ar": "الميكروفون يسجل أعلى صوت فقط.", "en": "A microphone records only the loudest voice."}, "why": {"ar": "هو يسجل كل الأصوات حوله معا.", "en": "It records all the sounds around it."}, "wrong_why": {"ar": "لأن الأصوات الهادئة لا تصل إليه.", "en": "Because quiet sounds never reach it."}},
+    {"id": "f4", "text": {"ar": "البعد لا يغير أبدا ما يلتقطه الميكروفون.", "en": "Distance never changes what a microphone gets."}, "why": {"ar": "الصوت البعيد يصل أضعف.", "en": "Far sounds arrive weaker."}, "wrong_why": {"ar": "لأن الميكروفون يسمع كل شيء بنفس القوة.", "en": "Because a microphone hears everything equally strongly."}},
+    {"id": "f5", "text": {"ar": "الميكروفون يلتقط الصوت كصور صغيرة.", "en": "A microphone catches sound as tiny pictures."}, "why": {"ar": "الصوت اهتزاز في الهواء.", "en": "Sound is shaking in the air."}, "wrong_why": {"ar": "لأن الميكروفون يشبه الكاميرا.", "en": "Because a microphone is like a camera."}},
+    {"id": "f6", "text": {"ar": "المساعد الصوتي لا يخطئ في السمع أبدا.", "en": "A voice helper never mishears."}, "why": {"ar": "الدوشة والبعد قد يربكانه.", "en": "Noise and distance can confuse it."}, "wrong_why": {"ar": "لأن أذنيه كبيرتان.", "en": "Because it has big ears."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "ميكروفون الروبوت جنب مروحة. إيه اللي بيحصل؟", "en": "A robot's microphone is near a fan. What happens?"}, "options": [
+      {"id": "a", "text": {"ar": "يسجل الصوت المطلوب فقط", "en": "It records only the voice"}},
+      {"id": "b", "text": {"ar": "يسجل صوت المروحة أيضا", "en": "It records the fan too"}},
+      {"id": "c", "text": {"ar": "يتوقف عن العمل", "en": "It switches off"}}], "answer": "b", "explain": {"ar": "الميكروفون بيلقط كل الأصوات.", "en": "A microphone catches every sound."}},
+    {"id": "c2", "stem": {"ar": "أنهي تسجيل هيكون أوضح للمساعد الصوتي؟", "en": "Which recording is clearer for a voice helper?"}, "options": [
+      {"id": "a", "text": {"ar": "همس عبر المشتل كله", "en": "Whispering across the nursery"}},
+      {"id": "b", "text": {"ar": "كلام بجانب خرطوم الماء", "en": "Speaking next to a water hose"}},
+      {"id": "c", "text": {"ar": "كلام قريب في ركن هادئ", "en": "Speaking close in a quiet corner"}}], "answer": "c", "explain": {"ar": "القرب والهدوء بيوضحوا التسجيل.", "en": "Being close and quiet makes it clearer."}},
+    {"id": "c3", "stem": {"ar": "ميكروفون الحديقة جنب القرود. بيسجل إيه؟", "en": "A zoo microphone sits near the monkeys. What does it record?"}, "options": [
+      {"id": "a", "text": {"ar": "كل صوت قريب منه", "en": "Every sound nearby"}},
+      {"id": "b", "text": {"ar": "الصوت الذي تريده فقط", "en": "Only the sound you want"}},
+      {"id": "c", "text": {"ar": "ألوان القرود التي أمام الميكروفون", "en": "The colours of the monkeys"}}], "answer": "a", "explain": {"ar": "بيسجل كل صوت قريب.", "en": "It records every sound nearby."}},
+    {"id": "c4", "stem": {"ar": "المساعد الصوتي سمع غلط في الحديقة. ليه؟", "en": "A voice helper mishears at the zoo. Why?"}, "options": [
+      {"id": "a", "text": {"ar": "تعب من الاستماع", "en": "It got tired of listening"}},
+      {"id": "b", "text": {"ar": "لا يحب القرود", "en": "It dislikes the monkeys"}},
+      {"id": "c", "text": {"ar": "اختلط به صوت الحيوانات", "en": "Animal noise mixed into the sound"}}], "answer": "c", "explain": {"ar": "صوت الحيوانات اختلط بالكلام.", "en": "Animal noise mixed in with the voice."}},
+    {"id": "c5", "stem": {"ar": "سيف بيسجل نداء للحملة. إزاي يبقى أوضح؟", "en": "Seif records a charity appeal. How can it be clearer?"}, "options": [
+      {"id": "a", "text": {"ar": "يقترب ويقلل الضجيج", "en": "Move closer and reduce noise"}},
+      {"id": "b", "text": {"ar": "يصرخ من الركن البعيد", "en": "Shout from the far corner"}},
+      {"id": "c", "text": {"ar": "يشغل راديو عاليا", "en": "Turn on a loud radio"}}], "answer": "a", "explain": {"ar": "القرب وقلة الدوشة بيوضحوا الصوت.", "en": "Closeness and less noise clear the sound."}},
+    {"id": "c6", "stem": {"ar": "الميكروفون سجل كحة. إيه اللي يعرفه؟", "en": "The microphone recorded a cough. What does it know?"}, "options": [
+      {"id": "a", "text": {"ar": "أن الكحة كلمة", "en": "That the cough is a word"}},
+      {"id": "b", "text": {"ar": "لا شيء عن الكلمات", "en": "Nothing about words"}},
+      {"id": "c", "text": {"ar": "أن الكحة جملة كاملة", "en": "That the cough is a whole sentence"}}], "answer": "b", "explain": {"ar": "الميكروفون بيسجل بس. برنامج تاني بيدور على الكلمات.", "en": "It only records. Another program looks for words."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب كيف يسمعك المساعد الصوتي.", "en": "Order how a voice helper hears you."}, "items": [
+      {"id": "i1", "text": {"ar": "أنت تتكلم", "en": "You speak"}},
+      {"id": "i2", "text": {"ar": "الميكروفون يلتقط الهزات", "en": "The microphone catches the shakes"}},
+      {"id": "i3", "text": {"ar": "البرنامج يبحث عن الكلمات", "en": "Software looks for words"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات تسجيل رسالة صوتية واضحة.", "en": "Order the steps for a clear voice note."}, "items": [
+      {"id": "i1", "text": {"ar": "اضغط تسجيل", "en": "Press record"}},
+      {"id": "i2", "text": {"ar": "قل رسالتك قرب الميكروفون", "en": "Say your message close to the microphone"}},
+      {"id": "i3", "text": {"ar": "أوقف ثم استمع", "en": "Stop and listen back"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الصوت الذي يصل إلى الميكروفون.", "en": "Look at the sound that reaches the microphone."},
+    {"ar": "ماذا يحدث للأصوات الأخرى حوله؟", "en": "What happens to the other sounds around it?"},
+    {"ar": "تذكر ماذا يفعل البرنامج بعد التسجيل.", "en": "Remember what software does after recording."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الميكروفون؟", "en": "What did you learn about microphones?"},
+    {"ar": "هتسجل صوتك فين عشان يبقى واضح؟", "en": "Where will you record to be clear?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "بطاقة حساس لمركب النيل", "en": "A sensor card for a Nile boat"},
+  "stem": {"ar": "اعمل بطاقة تشرح حساسا في مركب النيل.", "en": "Make a card about a sensor on a Nile boat."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اختر حساسا واحدا في المركب", "en": "Pick one sensor on the boat"}},
+   {"id": "p2", "text": {"ar": "اكتب ماذا يلتقط هذا الحساس", "en": "Write what the sensor takes in"}},
+   {"id": "p3", "text": {"ar": "ارسم أرقاما أو نقاطا تصف ما كتبته", "en": "Draw numbers or dots for what you wrote"}},
+   {"id": "p4", "text": {"ar": "اكتب ما لا يستطيع أن يلاحظه", "en": "Write what it cannot notice"}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بشيء تراه فعلا على المركب.", "en": "Start with something you really see on the boat."},
+   {"ar": "كل بطاقة تنتهي بما لا يلتقطه الحساس.", "en": "Each card ends with what the sensor misses."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "صورة العزومة", "en": "The party photo"}, "stem": {"ar": "صورة الهاتف في العزومة مظلمة. نعمل إيه؟", "en": "A phone photo at the party is dark. What do we do?"}, "options": [
+    {"id": "a", "text": {"ar": "نضيف ضوءا ثم نصور من جديد", "en": "Add light, then take it again"}},
+    {"id": "b", "text": {"ar": "نكبر الصورة لنضيف تفاصيل", "en": "Zoom in to add more detail"}},
+    {"id": "c", "text": {"ar": "نكمل بالصورة المظلمة كما هي", "en": "Keep the dark photo as it is"}}], "answer": "a", "explain": {"ar": "الضوء بيدي الكاميرا أرقام أحسن. التكبير مبيضيفش تفاصيل.", "en": "Light gives the camera better numbers. Zoom adds no detail."}},
+  {"id": "x2", "title": {"ar": "البرنامج الإذاعي", "en": "The radio show"}, "stem": {"ar": "برنامج إذاعي بيسجل في غرفة فيها دوشة. إيه اللي يساعد؟", "en": "A radio show records in a noisy room. What helps?"}, "options": [
+    {"id": "a", "text": {"ar": "التسجيل قرب مكبرات صوت عالية", "en": "Record near loud speakers"}},
+    {"id": "b", "text": {"ar": "غرفة هادئة والجلوس قرب الميكروفون", "en": "A quiet room, sitting close"}},
+    {"id": "c", "text": {"ar": "الطلب من الميكروفون تجاهل الدوشة", "en": "Ask the microphone to ignore noise"}}], "answer": "b", "explain": {"ar": "الميكروفون بيلقط كل حاجة، فالهدوء والقرب بيوضحوا الصوت.", "en": "A microphone catches everything, so quiet and closeness help."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل تلتقطه الكاميرا أو الميكروفون؟", "en": "Can a camera or microphone pick it up?"},
+  "stem": {"ar": "صنف ما تلتقطه كاميرا الهاتف أو الميكروفون.", "en": "Sort what a phone camera or microphone picks up."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "تلتقطه", "en": "Picks it up"}},
+   {"id": "no", "text": {"ar": "لا تستطيع التقاطه", "en": "Cannot pick it up"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "ضوء الفانوس", "en": "The light of a lantern"}},
+   {"id": "m2", "text": {"ar": "دقات الطبلة", "en": "The beat of a drum"}},
+   {"id": "m3", "text": {"ar": "اللون الأحمر للكرة", "en": "The red colour of a ball"}},
+   {"id": "m4", "text": {"ar": "أفكارك السرية", "en": "Your secret thoughts"}},
+   {"id": "m5", "text": {"ar": "رائحة الكشري", "en": "The smell of koshary"}},
+   {"id": "m6", "text": {"ar": "حرارة كوب الشاي", "en": "The heat of a tea cup"}}
+  ],
+  "bins": {"yes": ["m1", "m2", "m3"], "no": ["m4", "m5", "m6"]},
+  "hints": [
+   {"ar": "فكر في ما يمكن لكاميرا أو ميكروفون أن يلتقط.", "en": "Think about what a camera or microphone can take in."},
+   {"ar": "هل كل شيء حولك يصلح لهما؟", "en": "Can they take in everything around you?"}
+  ]
+ }
+}

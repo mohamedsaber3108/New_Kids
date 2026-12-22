@@ -1,0 +1,756 @@
+{
+ "domain": "code",
+ "level": 2,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L02.s1",
+   "name": {
+    "ar": "يلاحظ التكرار",
+    "en": "Spot repeating patterns"
+   },
+   "card": {
+    "skill_id": "code.L02.s1",
+    "key_idea_en": "A pattern is a group of steps that repeats; I can find the part that repeats.",
+    "key_idea_ar": "النمط هو مجموعة خطوات بتتكرر، وأنا أقدر ألاقي الجزء اللي بيتكرر.",
+    "why_it_matters_en": "Finding the repeating part lets us write shorter programs.",
+    "why_it_matters_ar": "لما نلاقي الجزء اللي بيتكرر، نكتب برنامج أقصر.",
+    "vocabulary": [
+     {
+      "en": "pattern",
+      "ar": "نمط"
+     },
+     {
+      "en": "repeat",
+      "ar": "يكرر"
+     },
+     {
+      "en": "loop",
+      "ar": "تكرار"
+     },
+     {
+      "en": "same",
+      "ar": "زي بعض"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What comes next: clap, stomp, clap, stomp, ...?",
+     "question_ar": "إيه اللي بعد كده: سقفة، دبدبة، سقفة، دبدبة، ...؟",
+     "expected": "clap"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L02.s1.1",
+      "belief_en": "The repeating part is always just one step.",
+      "belief_ar": "الجزء اللي بيتكرر دايمًا خطوة واحدة بس.",
+      "fix_en": "Use a 2-step pattern like → ↑ → ↑ → ↑ and circle each repeating group with a colour."
+     },
+     {
+      "id": "mc.code.L02.s1.2",
+      "belief_en": "Count the blocks, not the groups, to know how many times it repeats.",
+      "belief_ar": "بنعد القطع مش المجموعات عشان نعرف اتكرر كام مرة.",
+      "fix_en": "Circle groups first, then count circles: 6 blocks of → ↑ is 3 groups, so it repeats 3 times."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ziad's robot path to the bakery is: → ↑ → ↑ → ↑.",
+     "steps_en": [
+      "Look for the first group that comes back: → ↑.",
+      "Check: → ↑ | → ↑ | → ↑. The group fits all the way.",
+      "Count the groups: 3."
+     ],
+     "answer_en": "The repeating part is '→ ↑' and it repeats 3 times.",
+     "summary_ar": "الجزء اللي بيتكرر هو 'يمين وفوق'، واتكرر 3 مرات."
+    },
+    "concrete_representation": "Coloured beads on a string (red, blue, red, blue...) where the child slides apart each repeating group.",
+    "transfer_contexts": [
+     "Patterns on a galabeya or a tile floor at home.",
+     "A song chorus that comes back again and again."
+    ],
+    "mastery_evidence": [
+     "Circles the repeating unit in a step list.",
+     "Says how many times the unit repeats.",
+     "Spots when a list has no exact repeating unit."
+    ],
+    "accuracy_notes": [
+     "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+     "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-10",
+     "Brennan & Resnick 2012: concept 'loops'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L02.s2",
+   "name": {
+    "ar": "يستخدم قطعة التكرار",
+    "en": "Use a repeat block"
+   },
+   "card": {
+    "skill_id": "code.L02.s2",
+    "key_idea_en": "A repeat block runs the blocks inside it again and again, as many times as its number.",
+    "key_idea_ar": "قطعة التكرار بتعيد القطع اللي جواها على قد الرقم المكتوب.",
+    "why_it_matters_en": "Repeat blocks make programs shorter and easier to fix.",
+    "why_it_matters_ar": "التكرار بيخلي البرنامج أقصر وأسهل نصلحه.",
+    "vocabulary": [
+     {
+      "en": "repeat block",
+      "ar": "قطعة التكرار"
+     },
+     {
+      "en": "inside",
+      "ar": "جوه"
+     },
+     {
+      "en": "times",
+      "ar": "مرات"
+     },
+     {
+      "en": "loop",
+      "ar": "تكرار"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How many arrows are in → → → →?",
+     "question_ar": "فيه كام سهم في → → → →؟",
+     "expected": "4"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L02.s2.1",
+      "belief_en": "Blocks placed after the repeat block also repeat.",
+      "belief_ar": "القطع اللي بعد التكرار برضه بتتكرر.",
+      "fix_en": "Put a [say 'done'] block after the loop and run it: it says 'done' once. Highlight what is inside the loop's mouth."
+     },
+     {
+      "id": "mc.code.L02.s2.2",
+      "belief_en": "The number on the repeat block is how many blocks are inside.",
+      "belief_ar": "الرقم اللي على التكرار هو عدد القطع اللي جواه.",
+      "fix_en": "Change only the number and run again: the inside stays the same, the number of rounds changes."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hana's car must move 4 squares to reach the school gate, then honk once.",
+     "steps_en": [
+      "Long way: [move] [move] [move] [move] [honk].",
+      "Short way: [repeat 4: [move]] then [honk] below the loop.",
+      "Trace: round 1 square 1, round 2 square 2, round 3 square 3, round 4 square 4. Loop ends.",
+      "[honk] is outside the loop, so it runs once at square 4."
+     ],
+     "answer_en": "repeat 4 [move], then honk: the car moves 4 squares and honks once.",
+     "summary_ar": "العربية بتتحرك 4 مربعات وبعدين تزمّر مرة واحدة بس."
+    },
+    "concrete_representation": "A cardboard 'repeat mouth' that holds block cards inside; the child moves a token once per round.",
+    "transfer_contexts": [
+     "Brushing teeth: brush each of 4 sides of the mouth.",
+     "Stirring the molokhia 5 times."
+    ],
+    "mastery_evidence": [
+     "Replaces a list of the same block with a repeat block that gives the same result.",
+     "Places a block inside or outside the loop on purpose.",
+     "Predicts the end square of a program with one loop."
+    ],
+    "accuracy_notes": [
+     "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+     "Glossary: 'تكرار' only."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-10",
+     "Brennan & Resnick 2012: concept 'loops'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L02.s3",
+   "name": {
+    "ar": "يعد مرات التكرار",
+    "en": "Count loop iterations"
+   },
+   "card": {
+    "skill_id": "code.L02.s3",
+    "key_idea_en": "To count what a loop does, multiply the number of rounds by the blocks inside each round.",
+    "key_idea_ar": "عشان أعرف التكرار عمل إيه: عدد المرات في عدد القطع اللي جواه.",
+    "why_it_matters_en": "Counting rounds helps us pick the right number the first time.",
+    "why_it_matters_ar": "لما نعد المرات صح بنختار الرقم الصح من أول مرة.",
+    "vocabulary": [
+     {
+      "en": "round",
+      "ar": "لفة"
+     },
+     {
+      "en": "count",
+      "ar": "يعد"
+     },
+     {
+      "en": "total",
+      "ar": "المجموع"
+     },
+     {
+      "en": "times",
+      "ar": "مرات"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 2 + 2 + 2?",
+     "question_ar": "2 + 2 + 2 بكام؟",
+     "expected": "6"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L02.s3.1",
+      "belief_en": "repeat 3 means the inside runs 2 times after the first one, 4 times in all.",
+      "belief_ar": "تكرار 3 يعني يعمل مرة وبعدين 3 كمان.",
+      "fix_en": "Put a counter bead in a cup each round while tracing; there are exactly 3 beads at the end."
+     },
+     {
+      "id": "mc.code.L02.s3.2",
+      "belief_en": "If there are 2 blocks inside repeat 3, there are 3 moves in total.",
+      "belief_ar": "لو جوه تكرار 3 فيه قطعتين، يبقى المجموع 3 حركات.",
+      "fix_en": "Write each round on its own line: round 1: move, move; round 2: move, move; round 3: move, move. Count all moves: 6."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Yassin's frog program is: repeat 3 [move, move]. How many squares does the frog move?",
+     "steps_en": [
+      "Round 1: move, move = 2 squares.",
+      "Round 2: move, move = 4 squares in all.",
+      "Round 3: move, move = 6 squares in all.",
+      "3 rounds times 2 moves = 6."
+     ],
+     "answer_en": "6 squares.",
+     "summary_ar": "3 لفات وفي كل لفة حركتين، يبقى 6 حركات."
+    },
+    "concrete_representation": "A tally sheet with one row per round and a tick for each block run in that round.",
+    "transfer_contexts": [
+     "Climbing 5 stairs means 'step up' 5 times.",
+     "Setting 4 plates with 2 spoons each needs 8 spoons."
+    ],
+    "mastery_evidence": [
+     "Says the total moves for repeat N with 1 or 2 blocks inside.",
+     "Chooses the loop number that reaches a target exactly.",
+     "Traces rounds on a tally sheet without skipping or adding a round."
+    ],
+    "accuracy_notes": [
+     "repeat N runs the inside exactly N times (not N+1, not N-1).",
+     "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-10",
+     "CSTA 1A-AP-14"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L02.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L02.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L02.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L02.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L02.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L02.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+    "Glossary: 'تكرار' only."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L02.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+    "Glossary: 'تكرار' only."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L02.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+    "Glossary: 'تكرار' only."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L02.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+    "Glossary: 'تكرار' only."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L02.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "repeat N runs the inside exactly N times (not N+1, not N-1).",
+    "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L02.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "repeat N runs the inside exactly N times (not N+1, not N-1).",
+    "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L02.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "repeat N runs the inside exactly N times (not N+1, not N-1).",
+    "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L02.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "repeat N runs the inside exactly N times (not N+1, not N-1).",
+    "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L02.s1",
+    "code.L02.s2",
+    "code.L02.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'.",
+    "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+    "Glossary: 'تكرار' only.",
+    "repeat N runs the inside exactly N times (not N+1, not N-1).",
+    "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L02.s1",
+    "code.L02.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'.",
+    "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+    "Glossary: 'تكرار' only."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L02.s3",
+    "code.L02.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "repeat N runs the inside exactly N times (not N+1, not N-1).",
+    "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A.",
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L02.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L02.s1",
+    "code.L02.s2",
+    "code.L02.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "A repeating unit must match exactly every time; a list like → ↑ → → is not a full repeat.",
+    "Glossary: loop is 'تكرار' only; never 'لوب' or 'حلقة'.",
+    "Only blocks inside the repeat's mouth repeat; blocks after it run once after the loop ends.",
+    "Glossary: 'تكرار' only.",
+    "repeat N runs the inside exactly N times (not N+1, not N-1).",
+    "Keep numbers small (up to 5 rounds, 2 inside blocks) at band A."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+REVIEW 2 of content-drafts/vp10/ent.L02.bank.json -- VERDICT: NEEDS WORK (review1 items 1-7 are fixed; 4 new SERIOUS items)
+Format: path -- SERIOUS|MINOR -- problem -- exact fix
+
+Review1 SERIOUS items 1-7 checked: s2.scenarios[1], [2], [4] stems, s3.scenarios[0] stem, project.stem, project.hints and s2.hints[1] are all fixed (within 8 words, no longer give the order or the criterion away).
+
+1. ent.L02.s1.sequences[0] -- SERIOUS -- Since review1 #25, i2 "make many ideas" and i3 "write each idea on a sticky note" can be swapped, because children write the notes while they make the ideas. The order is not unique. -- Use 3 items: i1 "ننظر إلى المشكلة" / "We look at the problem"; i2 "نطلع أفكارا كثيرة، كل فكرة على ورقة لاصقة، بلا حكم" / "We make many ideas, one per sticky note, no judging"; i3 "نختار بعد ذلك" / "We choose after that".
+
+2. ent.L02.s3.sequences[1] -- SERIOUS -- i2 "The board needs only cardboard and hooks" and i3 "The board is safe for us" can be swapped (the card checks "make it" and "safe", but a child may check safety first). The order is not unique. -- Merge i2 and i3 into one item: "اللوحة سهلة الصنع وآمنة لنا" / "The board is easy to make and safe for us". Keep i1 and i4 as they are.
+
+3. ent.L02.s1.hints[1] -- SERIOUS -- "We want many ideas, and we do not judge now." is the key idea itself. It states the right answer of c0, c1, c2, c3 and c4 (the same kind of problem as review1 #7). -- Replace with "اسأل: كم فكرة عندنا حتى الآن؟" / "Ask: how many ideas do we have so far?"
+
+4. ent.L02.s1.statements[f3].text and .why (en and ar), ent.L02.s3.statements[f2].text (en), ent.L02.s3.scenarios[2].options[0].text.en -- SERIOUS -- The friend gets an assumed gender: "his wild idea", "so he is happy", "to make him happy". The Arabic "فكرته" in s1.f3 has the same problem. -- s1.f3: "We tell a friend their wild idea is bad" / "نقول لصديقنا إن فكرة صديقنا الغريبة سيئة"; s3.f2 en: "I pick my friend's idea so my friend is happy"; s3.c2 option a en: "We pick idea 2 to make Sam happy".
+
+5. ent.L02.s2.scenarios[1].stem.en -- MINOR -- It lost "book": "a rack and box" is not the Arabic "رف كتب". -- "Clinic: mix a book rack and toy box. Which fits?"
+
+6. ent.L02.s3.scenarios[4].options[2].text -- MINOR -- A class sign is not "powered", so the option is incoherent. -- "ربطها بسلك كهرباء" / "Joining it with an electric wire".
+
+7. ent.L02.s2.sequences[1].items[2] -- MINOR -- Saying what the idea does could come before the drawing. -- "نقول ماذا تفعل الفكرة التي رسمناها" / "We say what the idea we drew does".
+
+8. ent.L02.s3.hints[0] -- MINOR -- "Look for an answer with a reason about the problem" is almost the right option of c3 and c5. -- "ابحث عن السبب في كل جواب" / "Look at the reason in each answer".
+
+9. ent.L02.simulation.items[m4].text.en -- MINOR -- "Clipping" is not the Arabic "ندمج". -- "Combining two ideas into one new idea".
+
+10. ent.L02.s1.scenarios[2].options[2].text.ar -- MINOR -- "أفضل الأفكار" asks for the best ideas (judging), but it can also read as asking friends for more ideas, so it is a weak distractor. -- "يطلب من أصحابه أن يختاروا فكرة" / "He asks friends to pick one idea".
+
+11. ent.L02.s3.statements[t3].why.ar -- MINOR -- "الخطافات" while the rest of the file says "شماعات". -- "اللوحة من الكرتون والشماعات سهلة علينا."
+
+12. ent.L02.s3.sequences[1].stem.ar -- MINOR -- "ميدالية تصفر" means whistling, but the English says "beeping". -- "ميدالية تصدر صوتا" / keep "beeping key ring".

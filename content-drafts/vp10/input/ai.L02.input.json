@@ -1,0 +1,772 @@
+{
+ "domain": "ai",
+ "level": 2,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L02.s1",
+   "name": {
+    "ar": "يطابق الحسّاسات مع حواس الإنسان",
+    "en": "Match sensors to human senses"
+   },
+   "card": {
+    "skill_id": "ai.L02.s1",
+    "key_idea_en": "Sensors are a machine's way to take in the world: a camera is like eyes, a microphone like ears, a touch sensor like skin.",
+    "key_idea_ar": "الحساسات هي الطريقة اللي الآلة بتاخد بيها اللي حواليها: الكاميرا زي العين، والميكروفون زي الودن، وحساس اللمس زي الجلد.",
+    "why_it_matters_en": "A machine can only respond to what its sensors pick up, so knowing its sensors tells you what it can and cannot notice.",
+    "why_it_matters_ar": "الآلة بترد بس على اللي حساساتها التقطته، فلو عرفت حساساتها هتعرف تقدر تلاحظ إيه.",
+    "vocabulary": [
+     {
+      "en": "sensor",
+      "ar": "حساس"
+     },
+     {
+      "en": "camera",
+      "ar": "كاميرا"
+     },
+     {
+      "en": "microphone",
+      "ar": "ميكروفون"
+     },
+     {
+      "en": "sense",
+      "ar": "حاسة"
+     },
+     {
+      "en": "temperature",
+      "ar": "حرارة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which part of your body do you use to hear?",
+     "question_ar": "بتسمع بأنهي جزء في جسمك؟",
+     "expected": "Ears."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L02.s1.1",
+      "belief_en": "A sensor understands what it senses, like a person does.",
+      "belief_ar": "الحساس فاهم اللي بيحسه زي الإنسان.",
+      "fix_en": "Show that a sensor only turns light, sound or heat into numbers; a program must then use those numbers."
+     },
+     {
+      "id": "mc.ai.L02.s1.2",
+      "belief_en": "Machines can sense everything around them.",
+      "belief_ar": "الآلة بتحس بكل حاجة حواليها.",
+      "fix_en": "Ask what a phone camera can sense in a dark room or what a microphone knows about colour; each sensor picks up one kind of thing."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hana matches machine parts to human senses: a phone camera, a phone microphone, a touch screen and a thermometer.",
+     "steps_en": [
+      "Camera takes in light, like eyes.",
+      "Microphone takes in sound, like ears.",
+      "Touch screen feels where a finger presses, like skin.",
+      "Thermometer measures how hot something is, like feeling heat with your skin."
+     ],
+     "answer_en": "Camera-eyes, microphone-ears, touch screen-skin (touch), thermometer-skin (heat).",
+     "summary_ar": "هنا وصلت: الكاميرا للعين، والميكروفون للودن، والشاشة اللمس وميزان الحرارة للجلد."
+    },
+    "concrete_representation": "A matching board: a child's face and hand on the left, machine sensor pictures on the right; the child draws lines between them and hears the sense sound when correct.",
+    "transfer_contexts": [
+     "The automatic tap in a mall bathroom that turns on when it senses a hand.",
+     "The car's parking beeps that get faster near a wall."
+    ],
+    "mastery_evidence": [
+     "Matches 4 of 4 common sensors to a human sense.",
+     "Names what one sensor cannot pick up (e.g. a microphone cannot see colour).",
+     "Points to a sensor on a real device at home or school."
+    ],
+    "accuracy_notes": [
+     "Sensors measure; they do not understand.",
+     "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 1 (Perception)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L02.s2",
+   "name": {
+    "ar": "يعرف أن الكاميرا ترى نقاطًا ملونة",
+    "en": "Explain a camera sees pixels"
+   },
+   "card": {
+    "skill_id": "ai.L02.s2",
+    "key_idea_en": "A camera turns a picture into many tiny coloured dots called pixels, and each dot is stored as numbers.",
+    "key_idea_ar": "الكاميرا بتحول الصورة لنقط صغيرة ملونة كتير اسمها بكسلات، وكل نقطة بتتحفظ كأرقام.",
+    "why_it_matters_en": "A machine 'sees' only numbers for dots, so a blurry or dark photo gives it worse numbers and more mistakes.",
+    "why_it_matters_ar": "الآلة بتشوف أرقام بس، فالصورة الضلمة أو المهزوزة بتخليها تغلط أكتر.",
+    "vocabulary": [
+     {
+      "en": "pixel",
+      "ar": "بكسل"
+     },
+     {
+      "en": "dot",
+      "ar": "نقطة"
+     },
+     {
+      "en": "colour",
+      "ar": "لون"
+     },
+     {
+      "en": "number",
+      "ar": "رقم"
+     },
+     {
+      "en": "zoom",
+      "ar": "تكبير"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can you name the colour of the Egyptian flag's top stripe?",
+     "question_ar": "إيه لون الخط اللي فوق في علم مصر؟",
+     "expected": "Red."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L02.s2.1",
+      "belief_en": "The camera sees a cat the way I see a cat.",
+      "belief_ar": "الكاميرا شايفة القطة زي ما أنا شايفها.",
+      "fix_en": "Zoom into a photo until only coloured squares remain; the machine starts from those squares, not from 'a cat'."
+     },
+     {
+      "id": "mc.ai.L02.s2.2",
+      "belief_en": "A bigger picture on the screen means the camera saw more.",
+      "belief_ar": "لما الصورة تكبر على الشاشة يبقى الكاميرا شافت أكتر.",
+      "fix_en": "Zoom a small photo very big: the squares get bigger but no new detail appears, because no new dots were captured."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Malak draws a tiny 3x3 picture of a lantern using squares: the middle column is yellow, the other squares are black.",
+     "steps_en": [
+      "Count the squares: 3 rows x 3 columns = 9 pixels.",
+      "Middle column: 3 yellow pixels.",
+      "Other squares: 6 black pixels.",
+      "A computer would store 9 colour values, one per pixel."
+     ],
+     "answer_en": "The picture has 9 pixels: 3 yellow and 6 black.",
+     "summary_ar": "ملك رسمت فانوس صغير من 9 بكسلات: 3 صفرا و6 سودا. الكمبيوتر بيحفظ لون كل نقطة."
+    },
+    "concrete_representation": "A zoom slider on a photo of a Ramadan lantern that goes from the full picture down to a grid of coloured squares, plus a blank pixel grid the child colours in.",
+    "transfer_contexts": [
+     "A football TV broadcast that looks blocky when the internet is slow.",
+     "A family WhatsApp photo that gets blurry after being forwarded many times."
+    ],
+    "mastery_evidence": [
+     "Says a photo is made of many tiny coloured dots.",
+     "Counts pixels in a small grid picture correctly.",
+     "Explains why a dark photo is harder for a machine."
+    ],
+    "accuracy_notes": [
+     "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+     "Zooming in does not add detail that the camera did not capture."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 1 (Perception)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L02.s3",
+   "name": {
+    "ar": "يعرف أن الميكروفون يلتقط الصوت",
+    "en": "Explain a microphone hears sound"
+   },
+   "card": {
+    "skill_id": "ai.L02.s3",
+    "key_idea_en": "A microphone catches sound as tiny shakes in the air and turns them into numbers a machine can use.",
+    "key_idea_ar": "الميكروفون بيلقط الصوت كهزات صغيرة في الهوا وبيحولها لأرقام الآلة تقدر تستخدمها.",
+    "why_it_matters_en": "Noise and distance change the sound a microphone gets, which is why voice helpers sometimes mishear.",
+    "why_it_matters_ar": "الدوشة والبعد بيغيروا الصوت اللي الميكروفون بيلقطه، وده سبب إن المساعد الصوتي ساعات يسمع غلط.",
+    "vocabulary": [
+     {
+      "en": "microphone",
+      "ar": "ميكروفون"
+     },
+     {
+      "en": "sound",
+      "ar": "صوت"
+     },
+     {
+      "en": "loud",
+      "ar": "عالي"
+     },
+     {
+      "en": "quiet",
+      "ar": "واطي"
+     },
+     {
+      "en": "noise",
+      "ar": "دوشة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is louder: a whisper or a drum?",
+     "question_ar": "إيه الأعلى: الوشوشة ولا الطبلة؟",
+     "expected": "A drum."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L02.s3.1",
+      "belief_en": "The microphone understands the words it hears.",
+      "belief_ar": "الميكروفون فاهم الكلام اللي بيسمعه.",
+      "fix_en": "Show a sound wave picture of a word and of a cough: the microphone records both the same way; another program tries to find words."
+     },
+     {
+      "id": "mc.ai.L02.s3.2",
+      "belief_en": "A microphone only hears the voice it wants.",
+      "belief_ar": "الميكروفون بيسمع الصوت اللي هو عايزه بس.",
+      "fix_en": "Record speech next to a fan or a street with car horns and play it back; the microphone catches every sound."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Seif records himself saying 'koshary' twice: once in a quiet room and once next to a loud TV.",
+     "steps_en": [
+      "Look at the two sound pictures (waves).",
+      "Quiet room: the wave of his voice stands out clearly.",
+      "Next to the TV: the TV sound is mixed into the wave too.",
+      "A voice helper would find the word more easily in the quiet recording."
+     ],
+     "answer_en": "The quiet recording is clearer because the microphone records all sounds, including the TV.",
+     "summary_ar": "سيف سجل كلمة كشري مرتين. التسجيل في الأوضة الهادية أوضح، لأن الميكروفون بيلقط كل الأصوات."
+    },
+    "concrete_representation": "A live sound-wave meter: the child speaks softly, loudly and near a noise clip and watches the wave grow, shrink and get messy.",
+    "transfer_contexts": [
+     "Sending a voice note on the family WhatsApp from a noisy metro.",
+     "The school microphone at the morning assembly squealing when held near the speaker."
+    ],
+    "mastery_evidence": [
+     "Says a microphone catches sound and turns it into numbers.",
+     "Predicts which of two recordings will be clearer and says why.",
+     "Names one way to make a recording clearer (move closer, reduce noise)."
+    ],
+    "accuracy_notes": [
+     "Sound is vibration travelling through air; keep explanations simple but true.",
+     "The microphone does not know which sound is speech; software decides that later."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 1 (Perception)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L02.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L02.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L02.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L02.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L02.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L02.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+    "Zooming in does not add detail that the camera did not capture."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L02.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+    "Zooming in does not add detail that the camera did not capture."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L02.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+    "Zooming in does not add detail that the camera did not capture."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L02.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+    "Zooming in does not add detail that the camera did not capture."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L02.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sound is vibration travelling through air; keep explanations simple but true.",
+    "The microphone does not know which sound is speech; software decides that later."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L02.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sound is vibration travelling through air; keep explanations simple but true.",
+    "The microphone does not know which sound is speech; software decides that later."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L02.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Sound is vibration travelling through air; keep explanations simple but true.",
+    "The microphone does not know which sound is speech; software decides that later."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L02.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Sound is vibration travelling through air; keep explanations simple but true.",
+    "The microphone does not know which sound is speech; software decides that later."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L02.s1",
+    "ai.L02.s2",
+    "ai.L02.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general.",
+    "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+    "Zooming in does not add detail that the camera did not capture.",
+    "Sound is vibration travelling through air; keep explanations simple but true.",
+    "The microphone does not know which sound is speech; software decides that later."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L02.s1",
+    "ai.L02.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general.",
+    "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+    "Zooming in does not add detail that the camera did not capture."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L02.s3",
+    "ai.L02.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Sound is vibration travelling through air; keep explanations simple but true.",
+    "The microphone does not know which sound is speech; software decides that later.",
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L02.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L02.s1",
+    "ai.L02.s2",
+    "ai.L02.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Sensors measure; they do not understand.",
+    "A smoke detector can be compared to a nose only loosely; it detects smoke particles, not smells in general.",
+    "Each pixel is usually stored as numbers for red, green and blue light; at band A just say 'numbers for its colour'.",
+    "Zooming in does not add detail that the camera did not capture.",
+    "Sound is vibration travelling through air; keep explanations simple but true.",
+    "The microphone does not know which sound is speech; software decides that later."
+   ]
+  }
+ ]
+}
