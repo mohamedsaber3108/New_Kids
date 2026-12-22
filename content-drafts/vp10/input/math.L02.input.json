@@ -1,0 +1,763 @@
+{
+ "domain": "math",
+ "level": 2,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L02.s1",
+   "name": {
+    "ar": "يجمع ويطرح بالنماذج",
+    "en": "Add/subtract within 100 with models"
+   },
+   "card": {
+    "skill_id": "math.L02.s1",
+    "key_idea_en": "Add or subtract 2-digit numbers by working with tens and ones: add tens to tens and ones to ones, and regroup 10 ones as 1 ten when needed.",
+    "key_idea_ar": "نجمع أو نطرح بالعشرات والآحاد: العشرات مع العشرات والآحاد مع الآحاد، ولو الآحاد بقت 10 أو أكتر نحولها لعشرة.",
+    "why_it_matters_en": "Everyday shopping and sharing need quick, correct adding and subtracting.",
+    "why_it_matters_ar": "الشرا والقسمة كل يوم محتاجين جمع وطرح صح.",
+    "vocabulary": [
+     {
+      "en": "add",
+      "ar": "يجمع"
+     },
+     {
+      "en": "subtract",
+      "ar": "يطرح"
+     },
+     {
+      "en": "regroup",
+      "ar": "يحوّل"
+     },
+     {
+      "en": "sum",
+      "ar": "مجموع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 6 + 7?",
+     "question_ar": "6 + 7 = كام؟",
+     "expected": "13"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L02.s1.1",
+      "belief_en": "52 - 18: take the smaller digit from the bigger, so 8 - 2 = 6 and the answer is 46.",
+      "belief_ar": "52 - 18: أطرح الصغير من الكبير، 8 - 2 = 6، يبقى 46.",
+      "fix_en": "Model 52 with bundles: you cannot take 8 from 2 ones, so open one ten (4 tens, 12 ones); 12 - 8 = 4, 4 tens - 1 ten = 3 tens; 34."
+     },
+     {
+      "id": "mc.math.L02.s1.2",
+      "belief_en": "When ones add up to 13 you write 13 in the ones place.",
+      "belief_ar": "لو الآحاد طلعت 13 أكتبها كلها في خانة الآحاد.",
+      "fix_en": "Trade 10 loose sticks for a bundle: 13 ones = 1 ten and 3 ones."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Youssef has 36 marbles and wins 27 more. How many now?",
+     "steps_en": [
+      "Tens: 30 + 20 = 50.",
+      "Ones: 6 + 7 = 13 = 1 ten and 3 ones.",
+      "50 + 13 = 63."
+     ],
+     "answer_en": "63 marbles. Check: 63 - 27 = 36.",
+     "summary_ar": "يوسف معاه 36 بلية وكسب 27: 30 + 20 = 50، و6 + 7 = 13، والمجموع 63."
+    },
+    "concrete_representation": "Base-10 sticks and bundles, then a drawn tens/ones mat, then the column method with a regrouping mark.",
+    "transfer_contexts": [
+     "Adding the prices of a 25-pound sandwich and a 15-pound juice.",
+     "Finding how many pages are left in a 60-page story after reading 24."
+    ],
+    "mastery_evidence": [
+     "Adds and subtracts within 100 with and without regrouping, at least 4 of 5 correct.",
+     "Shows the regrouping step with objects or a drawing.",
+     "Checks subtraction by adding back."
+    ],
+    "accuracy_notes": [
+     "36 + 27 = 63; 52 - 18 = 34 (verified).",
+     "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back."
+    ],
+    "source_refs": [
+     "CCSS 2.NBT.B.5",
+     "CCSS 2.NBT.B.9",
+     "England NC Year 2 Addition and subtraction",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L02.s2",
+   "name": {
+    "ar": "روابط الأعداد",
+    "en": "Number bonds"
+   },
+   "card": {
+    "skill_id": "math.L02.s2",
+    "key_idea_en": "A number bond shows a whole split into two parts, like 10 = 7 + 3. If you know the whole and one part, you can find the missing part.",
+    "key_idea_ar": "رابط العدد بيوري الكل متقسم لجزئين، زي 10 = 7 + 3. لو عارف الكل وجزء، تقدر تعرف الجزء الناقص.",
+    "why_it_matters_en": "Number bonds to 10 and 100 make mental maths and giving change fast.",
+    "why_it_matters_ar": "روابط 10 و100 بتخلي الحساب في الدماغ وحساب الباقي سريع.",
+    "vocabulary": [
+     {
+      "en": "whole",
+      "ar": "الكل"
+     },
+     {
+      "en": "part",
+      "ar": "جزء"
+     },
+     {
+      "en": "number bond",
+      "ar": "رابط العدد"
+     },
+     {
+      "en": "missing",
+      "ar": "ناقص"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What do you add to 8 to make 10?",
+     "question_ar": "نزود كام على 8 عشان تبقى 10؟",
+     "expected": "2"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L02.s2.1",
+      "belief_en": "The whole is always the first number you see.",
+      "belief_ar": "الكل دايمًا أول رقم بشوفه.",
+      "fix_en": "Use a part-part-whole diagram: the whole sits in the top circle; parts go below and add to the whole."
+     },
+     {
+      "id": "mc.math.L02.s2.2",
+      "belief_en": "10 = 7 + 3 is wrong because the answer must come after the equals sign.",
+      "belief_ar": "10 = 7 + 3 غلط عشان الناتج لازم يبقى بعد يساوي.",
+      "fix_en": "Use a balance: both sides weigh the same, so 10 = 7 + 3 and 7 + 3 = 10 are both true."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mariam needs 10 dates for a plate. She has 7. How many more?",
+     "steps_en": [
+      "The whole is 10; one part is 7.",
+      "7 + ? = 10.",
+      "Count on: 8, 9, 10 is 3 more."
+     ],
+     "answer_en": "3 more dates. 10 = 7 + 3.",
+     "summary_ar": "مريم محتاجة 10 بلحات ومعاها 7: 7 + 3 = 10، يبقى محتاجة 3 كمان."
+    },
+    "concrete_representation": "Ten-frame with counters in two colours, then a part-part-whole circle diagram, then the equation 7 + 3 = 10.",
+    "transfer_contexts": [
+     "Working out change from 10 pounds for a 7-pound item.",
+     "Splitting 100 piasters into 65 and 35."
+    ],
+    "mastery_evidence": [
+     "Gives all bonds to 10 quickly and bonds to 100 for multiples of 5.",
+     "Finds a missing part with the whole in either position of the equation.",
+     "Explains '=' as 'is the same as'."
+    ],
+    "accuracy_notes": [
+     "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+     "1 pound = 100 piasters."
+    ],
+    "source_refs": [
+     "CCSS 1.OA.C.6",
+     "CCSS 1.OA.D.7",
+     "CCSS 2.OA.B.2",
+     "England NC Year 2 Addition and subtraction",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L02.s3",
+   "name": {
+    "ar": "مسائل لفظية",
+    "en": "Word problems"
+   },
+   "card": {
+    "skill_id": "math.L02.s3",
+    "key_idea_en": "To solve a word problem, picture the story, decide whether a part or the whole is missing, then add or subtract. Key words alone can mislead.",
+    "key_idea_ar": "عشان تحل مسألة لفظية: تخيل الحكاية، اعرف الناقص جزء ولا الكل، وبعدين اجمع أو اطرح. الكلمات لوحدها ممكن تضحك عليك.",
+    "why_it_matters_en": "Real life gives problems as stories, not as sums.",
+    "why_it_matters_ar": "الحياة بتدينا مسائل على شكل حكايات، مش أرقام جاهزة.",
+    "vocabulary": [
+     {
+      "en": "story",
+      "ar": "حكاية"
+     },
+     {
+      "en": "more than",
+      "ar": "أكتر من"
+     },
+     {
+      "en": "fewer",
+      "ar": "أقل"
+     },
+     {
+      "en": "left",
+      "ar": "فاضل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Salma has 12 stickers and gives away 5. How many are left?",
+     "question_ar": "سلمى معاها 12 ستيكر وادت 5. فاضل كام؟",
+     "expected": "7"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L02.s3.1",
+      "belief_en": "'More' always means add.",
+      "belief_ar": "كلمة 'أكتر' معناها نجمع على طول.",
+      "fix_en": "Read: 'Salma has 12, that is 5 more than Hana.' Hana has fewer, so subtract: 12 - 5 = 7. Draw two bars to see it."
+     },
+     {
+      "id": "mc.math.L02.s3.2",
+      "belief_en": "Use every number in the story.",
+      "belief_ar": "لازم أستخدم كل الأرقام اللي في المسألة.",
+      "fix_en": "Ask what the question wants; some numbers (like the day or age) are not needed."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Salma has 12 stickers. That is 5 more than Hana. How many does Hana have?",
+     "steps_en": [
+      "Draw Salma's bar (12) and a shorter bar for Hana.",
+      "The difference is 5.",
+      "Hana = 12 - 5 = 7."
+     ],
+     "answer_en": "Hana has 7 stickers.",
+     "summary_ar": "سلمى معاها 12 وده أكتر من هنا بـ 5، يبقى هنا معاها 12 - 5 = 7."
+    },
+    "concrete_representation": "Act the story with real objects, then draw comparison bars, then write the number sentence.",
+    "transfer_contexts": [
+     "Pocket money problems: had 45 pounds, bought juice for 15, how much is left (30)?",
+     "Counting chairs needed for guests at a family gathering."
+    ],
+    "mastery_evidence": [
+     "Chooses the correct operation in mixed add/subtract stories, at least 4 of 5.",
+     "Draws a bar or picture that matches the story.",
+     "Ignores numbers not needed for the question."
+    ],
+    "accuracy_notes": [
+     "45 - 15 = 30; 12 - 5 = 7.",
+     "Keep all story numbers within 100 at this level."
+    ],
+    "source_refs": [
+     "CCSS 2.OA.A.1",
+     "England NC Year 2 Addition and subtraction",
+     "Egyptian MoE Mathematics, primary grades 2-3 (number strand)",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L02.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L02.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L02.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L02.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L02.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L02.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+    "1 pound = 100 piasters."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L02.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+    "1 pound = 100 piasters."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L02.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+    "1 pound = 100 piasters."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L02.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+    "1 pound = 100 piasters."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L02.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "45 - 15 = 30; 12 - 5 = 7.",
+    "Keep all story numbers within 100 at this level."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L02.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "45 - 15 = 30; 12 - 5 = 7.",
+    "Keep all story numbers within 100 at this level."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L02.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "45 - 15 = 30; 12 - 5 = 7.",
+    "Keep all story numbers within 100 at this level."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L02.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "45 - 15 = 30; 12 - 5 = 7.",
+    "Keep all story numbers within 100 at this level."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L02.s1",
+    "math.L02.s2",
+    "math.L02.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back.",
+    "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+    "1 pound = 100 piasters.",
+    "45 - 15 = 30; 12 - 5 = 7.",
+    "Keep all story numbers within 100 at this level."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L02.s1",
+    "math.L02.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back.",
+    "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+    "1 pound = 100 piasters."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L02.s3",
+    "math.L02.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "45 - 15 = 30; 12 - 5 = 7.",
+    "Keep all story numbers within 100 at this level.",
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L02.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L02.s1",
+    "math.L02.s2",
+    "math.L02.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "36 + 27 = 63; 52 - 18 = 34 (verified).",
+    "Regrouping is exchanging 10 ones for 1 ten, never 'borrowing' that is paid back.",
+    "Equals means 'the same amount as' on both sides; 10 = 7 + 3 is correct.",
+    "1 pound = 100 piasters.",
+    "45 - 15 = 30; 12 - 5 = 7.",
+    "Keep all story numbers within 100 at this level."
+   ]
+  }
+ ]
+}

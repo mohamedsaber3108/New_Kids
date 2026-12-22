@@ -61,7 +61,15 @@ async function answerStep(page, mission, step) {
     const target = Object.fromEntries(payload.targets.map(t => [t.id, text(t)]));
     for (const [bin, ids] of Object.entries(key.solution.bins)) for (const id of ids) {
       const item = payload.items.find(i => i.id === id);
-      await page.locator('label').filter({hasText: text(item)}).locator('select').first().selectOption({label: target[bin]});
+      // some item texts are the start of another item's text ("Repeat 5 move"), so pick the label whose own text is exactly the item
+      const labels = page.locator('label').filter({has: page.locator('select')});
+      const n = await labels.count();
+      let hit = -1;
+      for (let i = 0; i < n && hit < 0; i++) {
+        const own = await labels.nth(i).evaluate(el => [...el.childNodes].filter(c => c.nodeType === 3 || (c.nodeType === 1 && c.tagName !== 'SELECT')).map(c => c.textContent).join('').trim());
+        if (own === text(item)) hit = i;
+      }
+      await (hit >= 0 ? labels.nth(hit) : page.locator('label').filter({hasText: text(item)})).locator('select').first().selectOption({label: target[bin]});
     }
   } else if (type === 'reflect') {
     await page.getByRole('button', {name: 'Skip for now'}).click();

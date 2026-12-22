@@ -1,0 +1,732 @@
+{
+ "domain": "ct",
+ "level": 2,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L02.s1",
+   "name": {
+    "ar": "يقارن شيئين",
+    "en": "Compare two things"
+   },
+   "card": {
+    "skill_id": "ct.L02.s1",
+    "key_idea_en": "To compare two things, say how they are the same and how they are different, using the same features for both.",
+    "key_idea_ar": "عشان تقارن بين حاجتين، قول بيتشابهوا في إيه ويختلفوا في إيه، وبص على نفس الخصائص في الاتنين.",
+    "why_it_matters_en": "Comparing helps you choose well and understand new things using things you know.",
+    "why_it_matters_ar": "المقارنة بتساعدك تختار صح وتفهم الحاجات الجديدة.",
+    "vocabulary": [
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     },
+     {
+      "en": "same",
+      "ar": "زي بعض"
+     },
+     {
+      "en": "different",
+      "ar": "مختلف"
+     },
+     {
+      "en": "both",
+      "ar": "الاتنين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name a detail you notice about an orange.",
+     "question_ar": "قول تفصيلة بتلاحظها في البرتقانة.",
+     "expected": "E.g. it is orange, round, has bumpy skin."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L02.s1.1",
+      "belief_en": "Comparing means only finding differences.",
+      "belief_ar": "المقارنة يعني ألاقي الفروق بس.",
+      "fix_en": "Use a two-circle picture: the middle is for 'both'; ask for at least one 'same' before differences."
+     },
+     {
+      "id": "mc.ct.L02.s1.2",
+      "belief_en": "You can compare colour for one thing and size for the other.",
+      "belief_ar": "ممكن أقارن لون الأولى بحجم التانية.",
+      "fix_en": "Use a table with one row per feature; fill both columns in each row."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Compare a metro and a bus.",
+     "steps_en": [
+      "Choose features: wheels or rails, where it goes, who drives, cost.",
+      "Same: both carry many people; both have a driver; both need a ticket.",
+      "Different: the metro runs on rails, the bus on roads; the metro can go underground.",
+      "Write it in a table, one row per feature."
+     ],
+     "answer_en": "Same: carry many people, driver, ticket. Different: rails vs road, underground vs street.",
+     "summary_ar": "المترو والأتوبيس الاتنين بيشيلوا ناس كتير وليهم سواق وتذكرة، بس المترو على قضبان وممكن تحت الأرض."
+    },
+    "concrete_representation": "A two-circle overlap diagram with draggable feature cards; 'both' cards go in the middle.",
+    "transfer_contexts": [
+     "Comparing ful and taameya sandwiches.",
+     "Comparing two football teams' shirts."
+    ],
+    "mastery_evidence": [
+     "Names at least one same and two differences.",
+     "Compares on the same features for both things.",
+     "Fills a two-circle diagram correctly."
+    ],
+    "accuracy_notes": [
+     "Facts in examples must be true (e.g. Cairo Metro has underground sections)."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L02.s2",
+   "name": {
+    "ar": "يجمّع بالخصائص",
+    "en": "Group by attributes"
+   },
+   "card": {
+    "skill_id": "ct.L02.s2",
+    "key_idea_en": "Grouping by attributes means putting things together because they share a feature, and you can say which feature.",
+    "key_idea_ar": "التجميع بالخصائص يعني نحط الحاجات مع بعض عشان فيها نفس الخاصية، ونقدر نقول أنهي خاصية.",
+    "why_it_matters_en": "Grouping makes lots of things easier to understand and remember.",
+    "why_it_matters_ar": "التجميع بيخلي الحاجات الكتير أسهل في الفهم والحفظ.",
+    "vocabulary": [
+     {
+      "en": "group",
+      "ar": "مجموعة"
+     },
+     {
+      "en": "attribute",
+      "ar": "خاصية"
+     },
+     {
+      "en": "share",
+      "ar": "يشترك"
+     },
+     {
+      "en": "sort",
+      "ar": "يفرز"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Say one way a metro and a bus are the same.",
+     "question_ar": "قول حاجة واحدة المترو والأتوبيس شبه بعض فيها.",
+     "expected": "E.g. both carry many people."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L02.s2.1",
+      "belief_en": "Things go together if they are found together.",
+      "belief_ar": "الحاجات تبقى مجموعة لو موجودة جنب بعض.",
+      "fix_en": "A pencil and a sandwich are in the same bag but do not share a feature; ask 'what feature do they share?'"
+     },
+     {
+      "id": "mc.ct.L02.s2.2",
+      "belief_en": "There is only one correct grouping.",
+      "belief_ar": "فيه تجميع واحد بس صح.",
+      "fix_en": "Group animals by legs, then by where they live; both are right with a stated attribute."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Group these: camel, fish, duck, cat, frog, chicken.",
+     "steps_en": [
+      "Pick an attribute: number of legs.",
+      "4 legs: camel, cat, frog.",
+      "2 legs: duck, chicken.",
+      "0 legs: fish."
+     ],
+     "answer_en": "4 legs: camel, cat, frog; 2 legs: duck, chicken; no legs: fish.",
+     "summary_ar": "جمعنا الحيوانات بعدد الرجلين: 4 للجمل والقطة والضفدع، و2 للبطة والفرخة، ومفيش للسمكة."
+    },
+    "concrete_representation": "Sorting hoops on screen with an attribute label that the child writes or picks before dropping animal cards.",
+    "transfer_contexts": [
+     "Grouping school bag items by subject.",
+     "Grouping Ramadan foods into sweet and salty."
+    ],
+    "mastery_evidence": [
+     "Groups 6 items correctly by a named attribute.",
+     "Regroups by a second attribute.",
+     "Explains why an item belongs in its group."
+    ],
+    "accuracy_notes": [
+     "Frogs have 4 legs as adults; keep animal facts correct."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L02.s3",
+   "name": {
+    "ar": "يجد المختلف",
+    "en": "Find the odd one out"
+   },
+   "card": {
+    "skill_id": "ct.L02.s3",
+    "key_idea_en": "To find the odd one out, find what most items share, then pick the one that does not share it, and be ready to say why.",
+    "key_idea_ar": "عشان تلاقي المختلف، دور على الحاجة اللي معظمهم شبه بعض فيها، واختار اللي مش زيهم، وقول ليه.",
+    "why_it_matters_en": "Spotting what does not fit trains you to notice patterns and mistakes.",
+    "why_it_matters_ar": "لما تلاقي اللي مش راكب بتتعلم تلاحظ الأنماط والغلطات.",
+    "vocabulary": [
+     {
+      "en": "odd one out",
+      "ar": "المختلف"
+     },
+     {
+      "en": "fit",
+      "ar": "يناسب"
+     },
+     {
+      "en": "why",
+      "ar": "ليه"
+     },
+     {
+      "en": "pattern",
+      "ar": "نمط"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Group: apple, banana, carrot by 'fruit or not'.",
+     "question_ar": "جمع: تفاحة، موزة، جزرة حسب فاكهة ولا لأ.",
+     "expected": "Fruit: apple, banana. Not fruit: carrot."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L02.s3.1",
+      "belief_en": "There is only one right odd one out.",
+      "belief_ar": "فيه إجابة واحدة بس للمختلف.",
+      "fix_en": "Show a set where two answers can be defended; accept any answer with a correct reason."
+     },
+     {
+      "id": "mc.ct.L02.s3.2",
+      "belief_en": "I can pick by feeling without a reason.",
+      "belief_ar": "ممكن أختار من غير سبب.",
+      "fix_en": "Require 'it is different because ...' every time."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Which is the odd one out: football, basketball, tennis ball, sandwich?",
+     "steps_en": [
+      "Find what most share: football, basketball and tennis ball are balls for sports.",
+      "Check the sandwich: it is food, not a ball.",
+      "Pick: sandwich.",
+      "Say why: it is the only one that is not a ball."
+     ],
+     "answer_en": "The sandwich, because it is the only one that is not a ball.",
+     "summary_ar": "الساندوتش هو المختلف، عشان هو الوحيد اللي مش كورة."
+    },
+    "concrete_representation": "A row of 4 picture cards; the child taps the odd one and chooses or records a 'because' reason card.",
+    "transfer_contexts": [
+     "Spotting the wrong-coloured shirt in a team photo.",
+     "Spotting a number that breaks a pattern on a bus timetable."
+    ],
+    "mastery_evidence": [
+     "Picks a defensible odd one out.",
+     "Gives a reason based on a shared feature.",
+     "Accepts a different answer from a friend if the reason is correct."
+    ],
+    "accuracy_notes": [
+     "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons."
+    ],
+    "source_refs": [
+     "Harvard Project Zero thinking routines",
+     "Ennis 1987"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L02.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L02.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L02.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L02.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L02.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L02.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Frogs have 4 legs as adults; keep animal facts correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L02.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Frogs have 4 legs as adults; keep animal facts correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L02.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Frogs have 4 legs as adults; keep animal facts correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L02.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Frogs have 4 legs as adults; keep animal facts correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L02.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L02.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L02.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L02.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L02.s1",
+    "ct.L02.s2",
+    "ct.L02.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections).",
+    "Frogs have 4 legs as adults; keep animal facts correct.",
+    "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L02.s1",
+    "ct.L02.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections).",
+    "Frogs have 4 legs as adults; keep animal facts correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L02.s3",
+    "ct.L02.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons.",
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L02.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L02.s1",
+    "ct.L02.s2",
+    "ct.L02.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Facts in examples must be true (e.g. Cairo Metro has underground sections).",
+    "Frogs have 4 legs as adults; keep animal facts correct.",
+    "When generating items, check that the intended answer is defensible; allow alternate answers with valid reasons."
+   ]
+  }
+ ]
+}

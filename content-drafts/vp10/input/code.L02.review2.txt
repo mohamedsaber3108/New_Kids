@@ -1,0 +1,18 @@
+REVIEW 2 of content-drafts/vp10/code.L02.bank.json -- verdict: NEEDS WORK (2 SERIOUS, 5 MINOR)
+Review-1 SERIOUS items 1-5: all fixed (Hana is now "هناء" in s2.worked, statements[4], statements[10]; s2.sequences[0] and s3.sequences[0] now have one possible order; m3 uses 5 rounds; grep finds no tashkeel in the file). Every loop count was re-traced and is correct: s1 6 blocks = 3 groups, c6 2 repeats; s2 3, 1 hello, 5, 4 squares then honk once; s3 4, 8, repeat 3, 5, 6 (not 3), repeat 4; x1 repeat 4 with serve inside; x2 4 snaps; sim m1/m3/m5 = 6, m2/m4/m6 not 6. Rounds never exceed 5. Answer keys, true/false statements, hints and tone are fine.
+
+code.L02.simulation.items[2] -- SERIOUS -- "تكرار 5 تحرك، ثم تحرك" / "Repeat 5 move, then move" is ambiguous. A child can read "move, then move" as the two blocks inside the loop (5 x 2 = 10), so m3 would belong in "no". The other items use the comma for blocks inside the loop. -- ar "تكرار 5 تحرك. تحت التكرار: تحرك" / en "Repeat 5 move. Below the loop: move". The bins stay the same (m3 = 6 squares, yes).
+
+code.L02.project.steps[0], code.L02.project.steps[2], code.L02.project.hints[0] -- SERIOUS -- The boat's repeating part is 2 steps (right, up), but these three texts say "the step" (singular). This reinforces card misconception mc.code.L02.s1.1 ("the repeating part is always one step"). -- p1 ar "اعثر على الخطوات التي تعود في رحلة النهر" / en "Find the steps that come back on the river". p3 ar "ضع الخطوات داخل التكرار ثم اكتب عدد اللفات" / en "Put the steps inside, then type the rounds". hints[0] ar "ابحث أولا عن الخطوات التي تعود" / en "First look for the steps that come back".
+
+code.L02.s2.scenarios[5].options[1] -- MINOR -- Arabic "تتحرك المربع 5 أيضا" is ungrammatical, and the English "Move a 5th square" does not say the same thing. -- ar "تتحرك إلى المربع 5 أيضا" / en "Move to square 5 too".
+
+code.L02.s3.scenarios[5].stem -- MINOR -- Arabic "كل لفة تتحرك 1" makes the round the thing that moves, and "1" has no unit. -- ar "الضفدع يبدأ من 0. في كل لفة يتحرك 1 مربع. أي تكرار يوصل 4؟" / en unchanged ("Frog starts at 0. Each round moves 1. Which loop reaches 4?").
+
+code.L02.situations[0].stem, options[0], options[1], options[2] -- MINOR -- Without tashkeel, "ونادي" also reads as "and a club" (نادي). -- Stem ar "الروبوت يقدم 4 أطباق ثم يدعو الجميع. كيف نقصره؟" / en "Robot serves 4 plates, then invites everyone. How to shorten it?". Option a ar "تكرار 4 وبداخله قدم وادع الجميع"; b ar "تكرار 4 وبداخله قدم، وادع الجميع تحته"; c ar "تكرار 5 وبداخله قدم، وادع الجميع تحته". English options: "call" becomes "invite everyone".
+
+code.L02.s3.scenarios[4].stem -- MINOR -- The stem states Omar's claim but asks no question, so the options have nothing to answer. -- ar "تكرار 3 تحرك، تحرك. عمر قال 3 حركات. هل هذا صحيح؟" / en "Repeat 3 move, move. Omar says 3 moves. Is that right?" Keep the options.
+
+code.L02.s2.statements[10].text -- MINOR -- "في تكرار هناء تحرك بالداخل وزمر تحته." can be read as past-tense verbs (moved, honked). -- ar "في تكرار هناء: تحرك بالداخل، وتحته زمر. العربية تزمر 4 مرات." / en unchanged.
+
+code.L02.s2.statements[4], code.L02.s2.statements[10], code.L02.s2.scenarios[1], code.L02.s2.scenarios[5], code.L02.s2.sequences[1] -- MINOR -- Five items test the same fact (a block below the loop runs once), so the s2 skill gives it more weight than "the number counts rounds, not blocks". -- Change scenarios[1] to a "which number in the loop" question, for example "Repeat 4 step, inside 2 blocks: how many rounds?", if a second revision is made. No other action is needed for acceptance.

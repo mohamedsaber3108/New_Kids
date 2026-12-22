@@ -1,0 +1,22 @@
+REVIEW 2 -- ai.L02.bank.json -- VERDICT: NEEDS WORK (1 SERIOUS)
+First-review SERIOUS items: all three are fixed (s3.sequences[1] now press record / say it close / stop and listen back; s1.scenarios[5] stem now asks how the door knows you are close; simulation title now names camera or microphone). Hana is now written هناء. I recomputed every marked answer, all true/false marks, both sequences per skill, 2x3=6, 3x3=9, 3+6=9, and the 3/3 simulation bins. They hold.
+
+ai.L02.s2.statements[7] (f2) -- SERIOUS -- "A big TV shows more detail than a phone" is not plainly false. A big 4K TV does show more detail than a low-resolution phone, so a child can defend "true". The why ("the same dots are only shown bigger") only works for one and the same photo. -- text: ar "التلفزيون الكبير يضيف تفاصيل ليست في صورة الهاتف." / en "A big TV adds detail that a phone photo does not have." Keep why and wrong_why.
+
+ai.L02.s3.hints[0] -- MINOR -- "Think of every sound near the microphone" states the answer to s3 c1, c3, f2 and f3 ("it catches every sound"). Hint 1 should only say where to look. -- ar "انظر إلى الصوت الذي يصل إلى الميكروفون." / en "Look at the sound that reaches the microphone."
+
+ai.L02.s3.scenarios[5] (c6) option c -- MINOR -- "That the sound is very loud": the stem never says how loud the cough was, and a microphone does capture loudness, so a child can defend it. -- ar "أن الكحة جملة كاملة" / en "That the cough is a whole sentence".
+
+ai.L02.s3.statements[5] (t6) -- MINOR -- English says "can make", Arabic states it as always true. Very close to a microphone a voice can distort. -- ar "الاقتراب من الميكروفون قد يوضح التسجيل."
+
+ai.L02.s2.hints[1] -- MINOR -- It repeats hints[0] ("tiny parts of the picture" twice) and gives away the "tiny squares" answer of c1. -- ar "تخيل أنك تقرب الصورة أكثر وأكثر." / en "Imagine moving closer to the picture more and more."
+
+ai.L02.s2.scenarios[5] (c6) stem -- MINOR -- "صاحبك" assumes the friend is a boy. -- ar "حد من أصحابك بيقول التكبير يضيف تفاصيل. تقول إيه؟"
+
+ai.L02.situations[0] (x1) options[2] -- MINOR -- "Trust the machine anyway" is unclear: the stem names no machine. Arabic "نصدق الآلة كما هي" is also stiff. -- ar "نكمل بالصورة المظلمة كما هي" / en "Keep the dark photo as it is".
+
+ai.L02.s3.scenarios[4] (c5) options[0] -- MINOR -- Arabic "الدوشة" is Egyptian, but options must be simple MSA. -- ar "يقترب ويقلل الضجيج" (English unchanged).
+
+ai.L02.project.steps[2] (p3) -- MINOR -- p2 and p3 can be swapped (draw first, then write). -- ar "ارسم أرقاما أو نقاطا تصف ما كتبته" / en "Draw numbers or dots for what you wrote".
+
+Limits: read by eye; no code run, so word counts, digit parity and Latin/Arabic letter rules were not machine-checked.

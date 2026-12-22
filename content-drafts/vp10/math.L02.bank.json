@@ -1,0 +1,1726 @@
+{
+ "domain": "math",
+ "level": 2,
+ "skills": {
+  "math.L02.s1": {
+   "intro": {
+    "ar": "يلا نجمع ونطرح بالعشرات والآحاد في المخبز!",
+    "en": "Let's add and subtract with tens and ones at the bakery!"
+   },
+   "worked": {
+    "ar": "يوسف معاه 36 بلية وكسب 27، يبقى معاه 63.",
+    "en": "Youssef's 36 marbles plus 27 more make 63 marbles."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نجمع العشرات مع العشرات والآحاد مع الآحاد.",
+      "en": "We add tens to tens and ones to ones."
+     },
+     "why": {
+      "ar": "كل خانة تجمع مع خانتها.",
+      "en": "Each place adds with its own place."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع أي رقمين معا.",
+      "en": "Because we add any two digits together."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "6 + 7 = 13 يعني 1 عشرة و3 آحاد.",
+      "en": "6 + 7 = 13 means 1 ten and 3 ones."
+     },
+     "why": {
+      "ar": "العدد 13 هو 1 عشرة و3 آحاد.",
+      "en": "The number 13 is 1 ten and 3 ones."
+     },
+     "wrong_why": {
+      "ar": "لأن 13 تكتب كلها في خانة الآحاد.",
+      "en": "Because 13 is written all in the ones place."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "36 + 27 = 63.",
+      "en": "36 + 27 = 63."
+     },
+     "why": {
+      "ar": "30 + 20 = 50 و6 + 7 = 13، المجموع 63.",
+      "en": "30 + 20 = 50, 6 + 7 = 13, total 63."
+     },
+     "wrong_why": {
+      "ar": "لأننا لا نحول الآحاد إلى عشرة.",
+      "en": "Because we never trade ones for a ten."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "52 - 18 = 34.",
+      "en": "52 - 18 = 34."
+     },
+     "why": {
+      "ar": "نفتح عشرة فتصبح 4 عشرات و12 من الآحاد.",
+      "en": "We open a ten: 4 tens and 12 ones."
+     },
+     "wrong_why": {
+      "ar": "لأن 8 - 2 = 6 فقط.",
+      "en": "Because 8 - 2 = 6 only."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "التحويل يبدل 10 آحاد ب 1 عشرة.",
+      "en": "Regrouping trades 10 ones for 1 ten."
+     },
+     "why": {
+      "ar": "العدد نفسه يبقى والشكل فقط يتغير.",
+      "en": "The amount stays the same, only the form changes."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد يصبح أكبر بعد التحويل.",
+      "en": "Because the number gets bigger after regrouping."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نتحقق من الطرح بالجمع مرة أخرى.",
+      "en": "Adding back checks a subtraction answer."
+     },
+     "why": {
+      "ar": "63 - 27 = 36 لأن 36 + 27 = 63.",
+      "en": "63 - 27 = 36 because 36 + 27 = 63."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع والطرح لا علاقة بينهما.",
+      "en": "Because adding and subtracting are not related."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "52 - 18 = 46 لأن 8 - 2 = 6.",
+      "en": "52 - 18 = 46 because 8 - 2 = 6."
+     },
+     "why": {
+      "ar": "لا نأخذ 8 من 2، فنفتح عشرة ونحصل على 34.",
+      "en": "We cannot take 8 from 2, so we open a ten: 34."
+     },
+     "wrong_why": {
+      "ar": "لأننا نطرح الرقم الأصغر من الأكبر دائما.",
+      "en": "Because we always take the smaller digit from the bigger."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "لو الآحاد 13 نكتب 13 كلها في خانة الآحاد.",
+      "en": "If ones make 13, write all 13 in the ones place."
+     },
+     "why": {
+      "ar": "نكتب 3 في الآحاد ونضيف 1 عشرة للعشرات.",
+      "en": "We write 3 in ones and add 1 ten to the tens."
+     },
+     "wrong_why": {
+      "ar": "لأن خانة الآحاد تقبل أي عدد.",
+      "en": "Because the ones place holds any number."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "في 52 - 18 نقدر نأخذ 8 من 2 آحاد.",
+      "en": "In 52 - 18 we can take 8 from 2 ones."
+     },
+     "why": {
+      "ar": "2 أقل من 8، فنحتاج فتح عشرة.",
+      "en": "2 is less than 8, so we need to open a ten."
+     },
+     "wrong_why": {
+      "ar": "لأن الطرح يعمل بأي أرقام.",
+      "en": "Because subtracting works with any digits."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "48 + 25 = 63.",
+      "en": "48 + 25 = 63."
+     },
+     "why": {
+      "ar": "8 + 5 = 13، فنضيف 1 عشرة والناتج 73.",
+      "en": "8 + 5 = 13, so we add 1 ten: 73."
+     },
+     "wrong_why": {
+      "ar": "لأن الآحاد لا تغير العشرات.",
+      "en": "Because the ones never change the tens."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "التحويل يغير قيمة العدد.",
+      "en": "Regrouping changes the value of the number."
+     },
+     "why": {
+      "ar": "التحويل يغير شكل العدد فقط، لا قيمته.",
+      "en": "Regrouping changes the form, not the value."
+     },
+     "wrong_why": {
+      "ar": "لأن العشرة أكبر من 10 آحاد.",
+      "en": "Because a ten is bigger than 10 ones."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "25 + 15 = 30.",
+      "en": "25 + 15 = 30."
+     },
+     "why": {
+      "ar": "5 + 5 = 10، فيصبح المجموع 40.",
+      "en": "5 + 5 = 10, so the sum is 40."
+     },
+     "wrong_why": {
+      "ar": "لأننا نهمل عشرة الآحاد.",
+      "en": "Because we drop the ten from the ones."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "يوسف معاه 38 بلية وكسب 25. معاه كام دلوقتي؟",
+      "en": "Youssef has 38 marbles and wins 25. How many now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "53 بلية",
+        "en": "53 marbles"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "63 بلية",
+        "en": "63 marbles"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "73 بلية",
+        "en": "73 marbles"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "8 + 5 = 13، فنحول ونحصل على 63.",
+      "en": "8 + 5 = 13, so regroup: 63."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في المخبز 52 رغيف وبعنا 18. فاضل كام؟",
+      "en": "A baker has 52 rolls and sells 18. How many are left?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "34 رغيفا",
+        "en": "34 rolls"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "46 رغيفا",
+        "en": "46 rolls"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "44 رغيفا",
+        "en": "44 rolls"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "12 - 8 = 4 آحاد. 4 - 1 = 3 عشرات: 34.",
+      "en": "12 - 8 = 4 ones. 4 - 1 = 3 tens: 34."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "إزاي نكتب 6 + 7 بالعشرات والآحاد؟",
+      "en": "How do we show 6 + 7 in tens and ones?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "13 عشرة",
+        "en": "13 tens"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 عشرات و7 آحاد",
+        "en": "6 tens and 7 ones"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1 عشرة و3 آحاد",
+        "en": "1 ten and 3 ones"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "13 من الآحاد تساوي 1 عشرة و3 آحاد.",
+      "en": "13 ones equal 1 ten and 3 ones."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "إزاي نتأكد إن 63 - 27 = 36؟",
+      "en": "How can we check that 63 - 27 = 36?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نجمع 63 مع 36",
+        "en": "Add 63 and 36 together"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نجمع 36 مع 27",
+        "en": "Add 36 and 27 together"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نجمع 63 مع 27",
+        "en": "Add 63 and 27 together"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "36 + 27 = 63، يعني الطرح صح.",
+      "en": "36 + 27 = 63, so the subtraction is right."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "45 طفل في المترو ثم ركب 38. كام طفل الآن؟",
+      "en": "45 children ride, then 38 more join. How many ride?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "83 طفلا",
+        "en": "83 children"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "73 طفلا",
+        "en": "73 children"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "93 طفلا",
+        "en": "93 children"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "40 + 30 = 70، و5 + 8 = 13، يبقى 83.",
+      "en": "40 + 30 = 70, 5 + 8 = 13, so 83."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "لو عندنا 14 من الآحاد، نحولها لإيه؟",
+      "en": "We have 14 ones. What do we regroup to?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "14 عشرة",
+        "en": "14 tens"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 عشرات و1 واحد",
+        "en": "4 tens and 1 one"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1 عشرة و4 آحاد",
+        "en": "1 ten and 4 ones"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نبدل 10 آحاد بعشرة، فيبقى 4 آحاد.",
+      "en": "We trade 10 ones for a ten, leaving 4 ones."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات 36 + 27 بادئا بالعشرات.",
+      "en": "Put the steps of 36 + 27 in order, tens first."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجمع العشرات: 30 + 20 = 50.",
+        "en": "Add the tens: 30 + 20 = 50."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع الآحاد: 6 + 7 = 13.",
+        "en": "Add the ones: 6 + 7 = 13."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نحول 13 إلى 1 عشرة و3 آحاد.",
+        "en": "Regroup 13 into 1 ten and 3 ones."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نجمع الناتجين: 50 + 13 = 63.",
+        "en": "Add both parts: 50 + 13 = 63."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات 52 - 18 بادئا بالآحاد.",
+      "en": "Put the steps of 52 - 18 in order, ones first."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرى أن 2 آحاد لا تكفي لطرح 8.",
+        "en": "See that 2 ones cannot lose 8."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نفتح 1 عشرة: 4 عشرات و12 من الآحاد.",
+        "en": "Open 1 ten: 4 tens and 12 ones."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نطرح الآحاد: 12 - 8 = 4.",
+        "en": "Subtract the ones: 12 - 8 = 4."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نطرح العشرات: 4 - 1 = 3، فالناتج 34.",
+        "en": "Subtract the tens: 4 - 1 = 3, so 34."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى العشرات والآحاد كل على حدة.",
+     "en": "Look at the tens and the ones separately."
+    },
+    {
+     "ar": "هل نستطيع طرح الآحاد كما هي؟",
+     "en": "Can we subtract the ones as they are?"
+    },
+    {
+     "ar": "الآحاد لا تكفي؟ بدل عشرة بآحاد.",
+     "en": "Short of ones? Trade a ten for ones."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن العشرات والآحاد؟",
+     "en": "What did you learn about tens and ones?"
+    },
+    {
+     "ar": "أي مسألة ستجربها بالعيدان اليوم؟",
+     "en": "Which sum will you try with sticks today?"
+    }
+   ]
+  },
+  "math.L02.s2": {
+   "intro": {
+    "ar": "يلا نكتشف روابط الأعداد في معرض العلوم!",
+    "en": "Let's find number bonds at the science fair!"
+   },
+   "worked": {
+    "ar": "مريم معاها 7 بلحات وتحتاج 3 كمان لتصل 10.",
+    "en": "Mariam has 7 dates and needs 3 more for 10."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "10 = 7 + 3 هو رابط عدد.",
+      "en": "10 = 7 + 3 is a number bond."
+     },
+     "why": {
+      "ar": "الكل 10 مقسوم إلى جزأين.",
+      "en": "The whole 10 is split into two parts."
+     },
+     "wrong_why": {
+      "ar": "لأن الرابط يبدأ دائما بالجزء الأكبر.",
+      "en": "Because a bond always starts with the bigger part."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الكل هو ما يصنعه الجزءان معا.",
+      "en": "The whole is what the two parts make together."
+     },
+     "why": {
+      "ar": "الجزآن يكملان الكل.",
+      "en": "The two parts complete the whole."
+     },
+     "wrong_why": {
+      "ar": "لأن الكل هو أول رقم نراه.",
+      "en": "Because the whole is the first number we see."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "الكل 10 وأحد الجزأين 7، فالآخر 3.",
+      "en": "Whole 10, one part 7: the other part is 3."
+     },
+     "why": {
+      "ar": "7 + 3 = 10.",
+      "en": "7 + 3 = 10."
+     },
+     "wrong_why": {
+      "ar": "لأن 10 + 7 = 17.",
+      "en": "Because 10 + 7 = 17."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "10 = 7 + 3 صحيح. و7 + 3 = 10 صحيح.",
+      "en": "10 = 7 + 3 is true. 7 + 3 = 10 is true."
+     },
+     "why": {
+      "ar": "علامة يساوي تعني أن الطرفين متساويان.",
+      "en": "Equals means both sides are the same amount."
+     },
+     "wrong_why": {
+      "ar": "لأن الناتج يأتي دائما بعد يساوي.",
+      "en": "Because the answer always comes after equals."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الكل ناقص جزء يعطينا الجزء الناقص.",
+      "en": "Whole minus one part gives the missing part."
+     },
+     "why": {
+      "ar": "10 - 7 = 3.",
+      "en": "10 - 7 = 3."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع الجزء مع الكل.",
+      "en": "Because we add the part to the whole."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "100 = 65 + 35 هو رابط عدد أيضا.",
+      "en": "100 = 65 + 35 is a number bond too."
+     },
+     "why": {
+      "ar": "65 و35 جزآن يصنعان 100.",
+      "en": "65 and 35 are parts that make 100."
+     },
+     "wrong_why": {
+      "ar": "لأن الروابط تكون إلى 10 فقط.",
+      "en": "Because bonds only go up to 10."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الكل دايما أول رقم نشوفه.",
+      "en": "The whole is always the first number we see."
+     },
+     "why": {
+      "ar": "الكل هو العدد الذي ينقسم إلى جزأين.",
+      "en": "The whole is the number split into parts."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم الأول أكبر دائما.",
+      "en": "Because the first number is always the biggest."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "10 = 7 + 3 ليست صحيحة لأن الناتج بعد يساوي.",
+      "en": "10 = 7 + 3 is not right: answers follow equals."
+     },
+     "why": {
+      "ar": "الميزان متوازن، فالطرفان متساويان.",
+      "en": "A balance is level, so both sides match."
+     },
+     "wrong_why": {
+      "ar": "لأن يساوي تعني اكتب الناتج هنا.",
+      "en": "Because equals means write the answer here."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الكل 10 وأحد الجزأين 6، فالآخر 5.",
+      "en": "Whole 10, one part 6: the other part is 5."
+     },
+     "why": {
+      "ar": "6 + 4 = 10، فالجزء الآخر 4.",
+      "en": "6 + 4 = 10, so the other part is 4."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 رقم قريب من 6.",
+      "en": "Because 5 is a number close to 6."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الجزآن معا أكثر من الكل.",
+      "en": "The two parts together are more than the whole."
+     },
+     "why": {
+      "ar": "الجزآن معا يساويان الكل تماما.",
+      "en": "The two parts together equal the whole exactly."
+     },
+     "wrong_why": {
+      "ar": "لأن كل جزء أكبر من الكل.",
+      "en": "Because each part is bigger than the whole."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "8 و3 رابط عدد للعدد 10.",
+      "en": "8 and 3 are a number bond for 10."
+     },
+     "why": {
+      "ar": "8 + 3 = 11، أما 8 + 2 = 10.",
+      "en": "8 + 3 = 11, but 8 + 2 = 10."
+     },
+     "wrong_why": {
+      "ar": "لأن 8 و3 قريبان من 10.",
+      "en": "Because 8 and 3 are close to 10."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "100 = 60 + 30.",
+      "en": "100 = 60 + 30."
+     },
+     "why": {
+      "ar": "60 + 30 = 90، أما 60 + 40 = 100.",
+      "en": "60 + 30 = 90, but 60 + 40 = 100."
+     },
+     "wrong_why": {
+      "ar": "لأن الأصفار تجعل المجموع 100.",
+      "en": "Because zeros make the sum 100."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "مريم تحتاج 10 بلحات ومعاها 7. تحتاج كام كمان؟",
+      "en": "Mariam needs 10 dates and has 7. How many more?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4 بلحات أخرى",
+        "en": "4 more dates"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3 بلحات أخرى",
+        "en": "3 more dates"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "17 بلحة أخرى",
+        "en": "17 more dates"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الكل 10 والجزء 7، و7 + 3 = 10.",
+      "en": "Whole 10, part 7, and 7 + 3 = 10."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي زوج هو رابط للعدد 10؟",
+      "en": "Which pair is a number bond for 10?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 و5",
+        "en": "6 and 5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7 و2",
+        "en": "7 and 2"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4 و6",
+        "en": "4 and 6"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "4 + 6 = 10، أما الباقي فلا.",
+      "en": "4 + 6 = 10, but the others do not."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "الكل 100 والجزء 65. ما الجزء الآخر؟",
+      "en": "The whole is 100 and one part is 65. The other?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "35",
+        "en": "35"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "45",
+        "en": "45"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "165",
+        "en": "165"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "65 + 35 = 100، فالجزء الآخر 35.",
+      "en": "65 + 35 = 100, so the other part is 35."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في 9 = 4 + 5، أي عدد هو الكل؟",
+      "en": "In 9 = 4 + 5, which number is the whole?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "العدد 4",
+        "en": "The number 4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "العدد 9",
+        "en": "The number 9"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "العدد 5",
+        "en": "The number 5"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "9 هو الكل، و4 و5 جزآن منه.",
+      "en": "9 is the whole, and 4 and 5 are its parts."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "دفعت 10 جنيه ثمن لعبة ب 7 جنيه. الباقي كام؟",
+      "en": "I paid 10 pounds for a 7-pound toy. My change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "17 جنيها",
+        "en": "17 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2 جنيه",
+        "en": "2 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 جنيه",
+        "en": "3 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "7 + 3 = 10، يبقى الباقي 3 جنيه.",
+      "en": "7 + 3 = 10, so the change is 3 pounds."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "ما العدد الناقص: 10 = ؟ + 4",
+      "en": "Which number is missing: 10 = ? + 4"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5",
+        "en": "5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6",
+        "en": "6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "14",
+        "en": "14"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "6 + 4 = 10، فالعدد الناقص 6.",
+      "en": "6 + 4 = 10, so the missing number is 6."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات إيجاد الجزء الناقص.",
+      "en": "Order the steps to find the missing part."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد الكل 10 والجزء المعروف 7.",
+        "en": "Find the whole, 10, and the known part, 7."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد للأمام من 7 حتى 10.",
+        "en": "Count on from 7 up to 10."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول الجزء الناقص: 3.",
+        "en": "Say the missing part: 3."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات التأكد من 10 = 7 + 3.",
+      "en": "Order the steps to check 10 = 7 + 3."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ننظر إلى الكل 10 والجزأين 7 و3.",
+        "en": "See whole 10 and parts 7 and 3."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع الجزأين: 7 + 3 = 10.",
+        "en": "Add the parts: 7 + 3 = 10."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول إن الطرفين متساويان.",
+        "en": "Say both sides are the same."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "حدد الكل أولا ثم الجزء المعطى.",
+     "en": "Find the whole first, then the given part."
+    },
+    {
+     "ar": "فكر في العدد الذي يكمل الجزء إلى الكل.",
+     "en": "Think of what completes the part up to the whole."
+    },
+    {
+     "ar": "عد إلى الأمام من الجزء حتى تصل إلى الكل.",
+     "en": "Count on from the part until you reach the whole."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن الكل والأجزاء؟",
+     "en": "What did you learn about wholes and parts?"
+    },
+    {
+     "ar": "أي رابط عدد ستجربه اليوم؟",
+     "en": "Which number bond will you try today?"
+    }
+   ]
+  },
+  "math.L02.s3": {
+   "intro": {
+    "ar": "يلا نحل الحكايات الحسابية في ورشة الروبوت!",
+    "en": "Let's solve number stories in the robot workshop!"
+   },
+   "worked": {
+    "ar": "سلمى معاها 12 وهناء أقل ب 5: 12 - 5 = 7.",
+    "en": "Salma has 12. Hana has 5 fewer: 12 - 5 = 7."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نتخيل الحكاية قبل أن نجمع أو نطرح.",
+      "en": "We picture the story before we add or subtract."
+     },
+     "why": {
+      "ar": "الصورة تكشف ما الذي ينقص.",
+      "en": "The picture shows what is missing."
+     },
+     "wrong_why": {
+      "ar": "لأن الصورة تعطينا الناتج مباشرة.",
+      "en": "Because the picture gives the answer right away."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نقرر أولا هل الناقص جزء أم الكل.",
+      "en": "First we decide if a part or the whole is missing."
+     },
+     "why": {
+      "ar": "هذا يحدد الجمع أو الطرح.",
+      "en": "This tells us to add or to subtract."
+     },
+     "wrong_why": {
+      "ar": "لأن الناقص دائما هو الكل.",
+      "en": "Because the missing one is always the whole."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "سلمى معاها 12، أكثر من هناء ب 5، فهناء معاها 7.",
+      "en": "Salma has 12, 5 more than Hana, so Hana has 7."
+     },
+     "why": {
+      "ar": "هناء معاها أقل، فنطرح: 12 - 5 = 7.",
+      "en": "Hana has fewer, so we subtract: 12 - 5 = 7."
+     },
+     "wrong_why": {
+      "ar": "لأن كلمة أكثر تعني الجمع.",
+      "en": "Because the word more means add."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "بعض الأرقام في الحكاية لا نحتاجها.",
+      "en": "Some numbers in a story are not needed."
+     },
+     "why": {
+      "ar": "نستخدم ما يطلبه السؤال فقط.",
+      "en": "We use only what the question asks for."
+     },
+     "wrong_why": {
+      "ar": "لأن الأرقام الزائدة خطأ في الكتابة.",
+      "en": "Because extra numbers are typing mistakes."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "رسم الأعمدة يساعدنا على المقارنة بين كميتين.",
+      "en": "A bar drawing helps us compare two amounts."
+     },
+     "why": {
+      "ar": "الفرق بين العمودين يظهر بوضوح.",
+      "en": "The gap between the bars is easy to see."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعمدة تغير الأرقام.",
+      "en": "Because bars change the numbers."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "كان معي 45 جنيها وصرفت 15، فبقي 30.",
+      "en": "Had 45 pounds, spent 15: 30 pounds are left."
+     },
+     "why": {
+      "ar": "45 - 15 = 30.",
+      "en": "45 - 15 = 30."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع المبلغين.",
+      "en": "Because we add the two amounts."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "كلمة أكتر معناها نجمع على طول.",
+      "en": "The word more always means add."
+     },
+     "why": {
+      "ar": "أحيانا تعني أكثر أن الآخر عنده أقل، فنطرح.",
+      "en": "Sometimes more means the other has fewer, so subtract."
+     },
+     "wrong_why": {
+      "ar": "لأن كل مسألة فيها أكثر هي جمع.",
+      "en": "Because every more problem is addition."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "لازم نستخدم كل الأرقام في الحكاية.",
+      "en": "We must use every number in the story."
+     },
+     "why": {
+      "ar": "قد يوجد رقم لا يحتاجه السؤال.",
+      "en": "A number may not be needed by the question."
+     },
+     "wrong_why": {
+      "ar": "لأن كل رقم مكتوب له عمل.",
+      "en": "Because every written number has a job."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "سارة معاها 40، أقل من دينا ب 10، فدينا معاها 30.",
+      "en": "Sara has 40, 10 fewer than Dina, so Dina has 30."
+     },
+     "why": {
+      "ar": "دينا معها أكثر: 40 + 10 = 50.",
+      "en": "Dina has more: 40 + 10 = 50."
+     },
+     "wrong_why": {
+      "ar": "لأن 40 - 10 = 30.",
+      "en": "Because 40 - 10 = 30."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الكلمات المفتاحية وحدها تخبرنا دائما بما نفعل.",
+      "en": "Key words alone always tell us what to do."
+     },
+     "why": {
+      "ar": "الحكاية كلها تحدد ما نفعل.",
+      "en": "The whole story tells us what to do."
+     },
+     "wrong_why": {
+      "ar": "لأن الكلمة الأولى تكفي.",
+      "en": "Because the first word is enough."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "كان معي 50 جنيها وصرفت 20، فبقي 70.",
+      "en": "Had 50 pounds, spent 20: 70 pounds are left."
+     },
+     "why": {
+      "ar": "الصرف ينقص المال، فنطرح: 30.",
+      "en": "Spending lowers money, so subtract: 30."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 + 20 = 70.",
+      "en": "Because 50 + 20 = 70."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "كلمة أقل معناها نطرح على طول.",
+      "en": "The word fewer always means subtract."
+     },
+     "why": {
+      "ar": "أحيانا يكون الآخر عنده أكثر: 20 + 6 = 26.",
+      "en": "Sometimes the other has more: 20 + 6 = 26."
+     },
+     "wrong_why": {
+      "ar": "لأن أقل تعني نأخذ شيئا.",
+      "en": "Because fewer means we take something away."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "سلمى معاها 12 ستيكر. هناء أقل منها ب 5. هناء معاها كام؟",
+      "en": "Salma has 12 stickers, 5 more than Hana. Hana has?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "17 ستيكرا",
+        "en": "17 stickers"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7 ستيكرات",
+        "en": "7 stickers"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 ستيكرات",
+        "en": "5 stickers"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "هناء معاها أقل، فنطرح: 12 - 5 = 7.",
+      "en": "Hana has fewer, so we subtract: 12 - 5 = 7."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "علي معاه 60 جنيه وصرف 25. فاضل كام؟",
+      "en": "Ali had 60 pounds and spent 25. How much is left?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "85 جنيها",
+        "en": "85 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "45 جنيها",
+        "en": "45 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "35 جنيها",
+        "en": "35 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الصرف ينقص المال: 60 - 25 = 35.",
+      "en": "Spending lowers money: 60 - 25 = 35."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "ندى معاها أقل من كريم ب 8. كريم معاه 30. ندى كام؟",
+      "en": "Nada has 8 fewer pens than Karim. Karim has 30. Nada has?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "22 قلما",
+        "en": "22 pens"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "38 قلما",
+        "en": "38 pens"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8 أقلام",
+        "en": "8 pens"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "ندى عندها أقل، فنطرح: 30 - 8 = 22.",
+      "en": "Nada has fewer, so we subtract: 30 - 8 = 22."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "منى عمرها 8. معاها 20 طابع وجاءها 15 كمان. المجموع كام؟",
+      "en": "Mona is 8. She has 20 stamps, gets 15 more. Total?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "43 طابعا",
+        "en": "43 stamps"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "35 طابعا",
+        "en": "35 stamps"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "28 طابعا",
+        "en": "28 stamps"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "العمر لا نحتاجه. 20 + 15 = 35.",
+      "en": "We do not need her age. 20 + 15 = 35."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "هناء معاها 7 ستيكر وسلمى ادتها 5. معاها كام الآن؟",
+      "en": "Hana has 7 stickers. Salma gives her 5. How many now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2 ستيكر",
+        "en": "2 stickers"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "13 ستيكرا",
+        "en": "13 stickers"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "12 ستيكرا",
+        "en": "12 stickers"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "هناء أخدت ستيكرات، فنجمع: 7 + 5 = 12.",
+      "en": "Hana gets more, so we add: 7 + 5 = 12."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "علي معاه 20 ستيكر، أقل من سامي ب 6. سامي معاه كام؟",
+      "en": "Ali has 20 stickers, 6 fewer than Sami. Sami has?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 ستيكرات",
+        "en": "6 stickers"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "14 ستيكرا",
+        "en": "14 stickers"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "26 ستيكرا",
+        "en": "26 stickers"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "علي معاه أقل، يبقى سامي معاه أكتر: 20 + 6 = 26.",
+      "en": "Ali has fewer, so Sami has more: 20 + 6 = 26."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات حل مسألة لفظية.",
+      "en": "Order the steps of a word problem."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نتخيل الحكاية.",
+        "en": "Picture the story."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نحدد: الناقص جزء أم الكل؟",
+        "en": "Decide: is a part or the whole missing?"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نختار الجمع أو الطرح.",
+        "en": "Choose add or subtract."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب الإجابة ونتأكد منها.",
+        "en": "Write the answer and check it."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات حل مسألة ستيكرات سلمى.",
+      "en": "Order the steps for Salma's stickers."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرسم عمود سلمى: 12.",
+        "en": "Draw Salma's bar: 12."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نرسم عمودا أقصر لهناء.",
+        "en": "Draw a shorter bar for Hana."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نرى أن الفرق 5.",
+        "en": "See that the difference is 5."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نطرح: 12 - 5 = 7.",
+        "en": "Subtract: 12 - 5 = 7."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ارسم الحكاية وانتبه لما يسأل عنه السؤال.",
+     "en": "Draw the story and see what the question asks."
+    },
+    {
+     "ar": "هل الناقص جزء أم الكل؟",
+     "en": "Is a part missing, or the whole?"
+    },
+    {
+     "ar": "اختر العملية من الحكاية وليس من كلمة واحدة.",
+     "en": "Pick the operation from the story, not one word."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن الحكايات الحسابية؟",
+     "en": "What did you learn about number stories?"
+    },
+    {
+     "ar": "كيف سترسم المسألة القادمة؟",
+     "en": "How will you draw your next problem?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة رحلة المركب في النيل",
+   "en": "Plan the Nile boat trip"
+  },
+  "stem": {
+   "ar": "نخطط لرحلة مركب ونحسب المقاعد بالجمع والطرح.",
+   "en": "We plan a boat trip and count seats."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نعد المقاعد: 36 فوق و27 تحت.",
+     "en": "Count seats: 36 on top, 27 below."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نجمع المقاعد: 36 + 27 = 63.",
+     "en": "Add the seats: 36 + 27 = 63."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "حضر 52 طفلا: 63 - 52 = 11 مقعدا فاضلا.",
+     "en": "52 children come: 63 - 52 = 11 left."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "52 + 11 = 63: الجزآن يصنعان الكل.",
+     "en": "52 + 11 = 63: parts make the whole."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ابدأ بعد المقاعد في المكانين.",
+    "en": "Start by counting the seats in both places."
+   },
+   {
+    "ar": "بعد الطرح، اجمع مرة أخرى للتأكد.",
+    "en": "After subtracting, add back to check."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "عزومة العيلة",
+    "en": "Family celebration"
+   },
+   "stem": {
+    "ar": "في العزومة ساندوتش ب 25 جنيه وعصير ب 15. الإجمالي كام؟",
+    "en": "At the party, a sandwich is 25 pounds, a juice 15. Total?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "30 جنيها",
+      "en": "30 pounds"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "40 جنيها",
+      "en": "40 pounds"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "10 جنيهات",
+      "en": "10 pounds"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "العشرات 30 والآحاد 10، فالمجموع 40.",
+    "en": "Tens make 30, ones make 10, so 40."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "برنامج إذاعي",
+    "en": "Radio show"
+   },
+   "stem": {
+    "ar": "قصة الراديو 60 صفحة. قرأنا منها 24. فاضل كام صفحة؟",
+    "en": "A radio story has 60 pages. We read 24. Left?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "84 صفحة",
+      "en": "84 pages"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "44 صفحة",
+      "en": "44 pages"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "36 صفحة",
+      "en": "36 pages"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "نأخذ 24 من 60: 60 - 24 = 36.",
+    "en": "Take 24 from 60: 60 - 24 = 36."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "هل نحتاج تحويلا؟",
+   "en": "Regroup or not?"
+  },
+  "stem": {
+   "ar": "صنف كل مسألة: هل تحتاج تحويلا؟",
+   "en": "Sort each sum: does it need regrouping?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "يحتاج تحويلا",
+     "en": "Needs regrouping"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "لا يحتاج تحويلا",
+     "en": "No regrouping"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "36 + 27",
+     "en": "36 + 27"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "21 + 34",
+     "en": "21 + 34"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "48 + 15",
+     "en": "48 + 15"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "52 + 6",
+     "en": "52 + 6"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "40 + 30",
+     "en": "40 + 30"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "29 + 14",
+     "en": "29 + 14"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m6"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m5"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "انظر إلى رقمي الآحاد فقط.",
+    "en": "Look only at the ones digits."
+   },
+   {
+    "ar": "إذا كان مجموع الآحاد 10 أو أكثر، فنحول.",
+    "en": "If the ones add to 10 or more, regroup."
+   }
+  ]
+ }
+}

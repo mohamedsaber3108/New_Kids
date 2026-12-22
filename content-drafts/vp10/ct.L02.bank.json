@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 2,
+ "skills": {
+  "ct.L02.s1": {
+   "intro": {"ar": "يلا نقارن حاجتين في المخبز ونشوف إزاي بيتشابهوا.", "en": "Let's compare two things from the bakery."},
+   "worked": {"ar": "المترو والأتوبيس بيشيلوا ناس كتير. المترو على قضبان.", "en": "Metro and bus carry many people. Metro uses rails."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المقارنة يعني نلاقي اللي زي بعض واللي مختلف.", "en": "Comparing finds what is same and different."}, "why": {"ar": "بنبص على الحاجتين من الناحيتين.", "en": "We look at both kinds of facts."}, "wrong_why": {"ar": "لأن المقارنة تبحث عن الفروق فقط.", "en": "Because comparing only looks for differences."}},
+    {"id": "t2", "text": {"ar": "المترو والأتوبيس الاتنين فيهم كراسي.", "en": "Metro and bus both have seats."}, "why": {"ar": "الاتنين فيهم أماكن للقعاد.", "en": "Both have places to sit."}, "wrong_why": {"ar": "لأن المترو لا يحتاج إلى كراسي.", "en": "Because a metro needs no seats."}},
+    {"id": "t3", "text": {"ar": "لازم نقارن الاتنين بنفس الخاصية.", "en": "We must compare both things on the same feature."}, "why": {"ar": "كده المقارنة تبقى عادلة.", "en": "This makes the comparison fair."}, "wrong_why": {"ar": "لأن لكل شيء خاصية مختلفة.", "en": "Because each thing needs a different feature."}},
+    {"id": "t4", "text": {"ar": "المترو والأتوبيس الاتنين بيشيلوا ناس كتير.", "en": "Metro and bus both carry many people."}, "why": {"ar": "ده شيء مشترك بينهم.", "en": "This is a thing they share."}, "wrong_why": {"ar": "لأن الأتوبيس يسير على قضبان.", "en": "Because the bus runs on rails."}},
+    {"id": "t5", "text": {"ar": "مترو القاهرة فيه أجزاء تحت الأرض.", "en": "The Cairo Metro has underground parts."}, "why": {"ar": "ده فرق بينه وبين الأتوبيس.", "en": "This is a difference from the bus."}, "wrong_why": {"ar": "لأن المترو لا يسير إلا تحت الأرض.", "en": "Because the metro only runs underground."}},
+    {"id": "t6", "text": {"ar": "النص بين الدايرتين معناه الاتنين.", "en": "The middle of two circles means both."}, "why": {"ar": "هناك نحط اللي زي بعض.", "en": "We put the same things there."}, "wrong_why": {"ar": "لأن الوسط مكان الفروق فقط.", "en": "Because the middle is only for differences."}},
+    {"id": "f1", "text": {"ar": "المقارنة يعني ألاقي الفروق بس.", "en": "Comparing means finding only differences."}, "why": {"ar": "لازم نلاقي كمان حاجة زي بعض.", "en": "We also need one thing that is same."}, "wrong_why": {"ar": "لأن الفروق أهم من التشابه.", "en": "Because differences matter more than same."}},
+    {"id": "f2", "text": {"ar": "ممكن أقارن لون الأولى بحجم التانية.", "en": "You can compare one thing's colour with the other's size."}, "why": {"ar": "لازم نقارن نفس الخاصية في الاتنين.", "en": "Both need the same feature."}, "wrong_why": {"ar": "لأن اللون والحجم شيء واحد.", "en": "Because colour and size are one thing."}},
+    {"id": "f3", "text": {"ar": "الأتوبيس بيمشي على قضبان.", "en": "A bus runs on rails."}, "why": {"ar": "الأتوبيس بيمشي على الطريق.", "en": "A bus runs on the road."}, "wrong_why": {"ar": "لأن الأتوبيس والمترو متشابهان تماما.", "en": "Because bus and metro are exactly alike."}},
+    {"id": "f4", "text": {"ar": "العيش والكيك زي بعض في كل حاجة.", "en": "Bread and cake are the same in everything."}, "why": {"ar": "الكيك حلو والعيش غالبا مش حلو.", "en": "Cake is sweet and bread often is not."}, "wrong_why": {"ar": "لأن كل الطعام الحلو متشابه.", "en": "Because all sweet food is the same."}},
+    {"id": "f5", "text": {"ar": "المترو والأتوبيس مالهمش سواق.", "en": "A metro and a bus have no driver."}, "why": {"ar": "الاتنين ليهم سواق.", "en": "Both have a driver."}, "wrong_why": {"ar": "لأنك لا ترى السائق في الصورة.", "en": "Because you cannot see the driver in the picture."}},
+    {"id": "f6", "text": {"ar": "الحاجتين المختلفتين مفيش بينهم تشابه.", "en": "Different things share nothing at all."}, "why": {"ar": "حتى المختلفين ممكن يتشابهوا في حاجة.", "en": "Different things can still share something."}, "wrong_why": {"ar": "لأن الاختلاف يلغي التشابه.", "en": "Because difference cancels out same."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "العيش والكيك. أنهي جملة بتقول إنهم زي بعض؟", "en": "Bread and cake. Which says they are the same?"}, "options": [{"id": "a", "text": {"ar": "كلاهما يخبز في الفرن.", "en": "Both are baked in an oven."}}, {"id": "b", "text": {"ar": "الشكل مختلف فقط.", "en": "Only the shapes are different."}}, {"id": "c", "text": {"ar": "الكيك حلو والخبز ليس حلوا.", "en": "Cake is sweet and bread is not."}}], "answer": "a", "explain": {"ar": "الاتنين بيتخبزوا، فده تشابه.", "en": "Both are baked, so that is a same."}},
+    {"id": "c2", "stem": {"ar": "قارن المترو والأتوبيس. ما الفرق؟", "en": "Compare metro and bus. What is a difference?"}, "options": [{"id": "a", "text": {"ar": "كلاهما يحمل ناسا كثيرين.", "en": "Both carry many people."}}, {"id": "b", "text": {"ar": "المترو يسير على قضبان.", "en": "The metro runs on rails."}}, {"id": "c", "text": {"ar": "كلاهما له سائق.", "en": "Both have a driver."}}], "answer": "b", "explain": {"ar": "المترو على قضبان والأتوبيس على الطريق.", "en": "Metro uses rails and bus uses roads."}},
+    {"id": "c3", "stem": {"ar": "قلمين رصاص. أنهي مقارنة بنفس الخاصية؟", "en": "Two pencils. Which uses the same feature?"}, "options": [{"id": "a", "text": {"ar": "لون القلم الأول وطول الثاني.", "en": "Colour of one, length of the other."}}, {"id": "b", "text": {"ar": "لون القلم الأول فقط.", "en": "Only the colour of the first."}}, {"id": "c", "text": {"ar": "طول القلمين معا.", "en": "The length of both pencils."}}], "answer": "c", "explain": {"ar": "قارنا الطول في القلمين الاتنين.", "en": "We compared length in both pencils."}},
+    {"id": "c4", "stem": {"ar": "علي بيقارن سندوتشين. يعمل إيه قبل الفروق؟", "en": "Ali compares two sandwiches. What comes before differences?"}, "options": [{"id": "a", "text": {"ar": "يبحث عن الفروق فقط.", "en": "Look only for differences."}}, {"id": "b", "text": {"ar": "يختار الأكبر حجما.", "en": "Pick the bigger one."}}, {"id": "c", "text": {"ar": "يبحث عن شيء واحد مشترك.", "en": "Look for one thing that is same."}}], "answer": "c", "explain": {"ar": "نبدأ بحاجة زي بعض، وبعدين الفروق.", "en": "Start with a same, then find differences."}},
+    {"id": "c5", "stem": {"ar": "تمثالين من الحجر، أحدهما أطول. أنهي جملة بتقول إنهم زي بعض؟", "en": "Two stone statues, one taller. Which says they are the same?"}, "options": [{"id": "a", "text": {"ar": "الأول قديم والثاني رمادي.", "en": "The first is old, the second grey."}}, {"id": "b", "text": {"ar": "كلاهما من الحجر.", "en": "Both are stone."}}, {"id": "c", "text": {"ar": "أحدهما أطول من الآخر.", "en": "One is taller than the other."}}], "answer": "b", "explain": {"ar": "الاتنين من الحجر، فده تشابه.", "en": "Both are stone, so that is a same."}},
+    {"id": "c6", "stem": {"ar": "فول وطعمية. أنهي جملة بتقول إنهم زي بعض؟", "en": "Ful and taameya. Which says they are the same?"}, "options": [{"id": "a", "text": {"ar": "الطعمية مستديرة الشكل.", "en": "Taameya has a round shape."}}, {"id": "b", "text": {"ar": "يقدم كلاهما في الخبز.", "en": "Both are served in bread."}}, {"id": "c", "text": {"ar": "الفول طري جدا.", "en": "Ful is very soft."}}], "answer": "b", "explain": {"ar": "الاتنين بيتحطوا في العيش.", "en": "Both go inside bread."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات المقارنة.", "en": "Put the steps of comparing in order."}, "items": [{"id": "i1", "text": {"ar": "نختار الخصائص.", "en": "Choose features."}}, {"id": "i2", "text": {"ar": "نلاقي الأول اللي زي بعض.", "en": "First find what is the same."}}, {"id": "i3", "text": {"ar": "وبعدين نلاقي الفروق.", "en": "Then find the differences."}}, {"id": "i4", "text": {"ar": "نكتبها في جدول.", "en": "Write it in a table."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات مقارنة سندوتشين.", "en": "Order the steps to compare two sandwiches."}, "items": [{"id": "i1", "text": {"ar": "نختار خاصية زي الحجم.", "en": "Choose a feature, like size."}}, {"id": "i2", "text": {"ar": "نبص عليها في الاتنين.", "en": "Check it in both."}}, {"id": "i3", "text": {"ar": "نقول زي بعض ولا مختلف.", "en": "Say same or different."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الشيئين معا، وليس إلى واحد فقط.", "en": "Look at both things, not just one."},
+    {"ar": "ابحث عن خاصية موجودة في الاثنين.", "en": "Find a feature that both things have."},
+    {"ar": "اسأل: ما الشبه، وما الاختلاف في هذه الخاصية؟", "en": "Ask: what is same and different in this feature?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن المقارنة؟", "en": "What did you learn about comparing?"},
+    {"ar": "هتقارن إيه النهارده؟", "en": "What will you compare today?"}
+   ]
+  },
+  "ct.L02.s2": {
+   "intro": {"ar": "يلا نجمع الحاجات اللي فيها نفس الخاصية.", "en": "Let's group things that share a feature."},
+   "worked": {"ar": "جمعنا الحيوانات بعدد الأرجل: 4 و2 ومفيش.", "en": "We grouped animals by legs: 4, 2 and none."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "التجميع يحط الحاجات مع بعض لخاصية مشتركة.", "en": "Grouping puts things together by a shared feature."}, "why": {"ar": "الخاصية هي سبب المجموعة.", "en": "The feature is the reason for the group."}, "wrong_why": {"ar": "لأن المجموعة تتكون من الأشياء القريبة فقط.", "en": "Because a group is only things that are close."}},
+    {"id": "t2", "text": {"ar": "الأكل الحلو والمالح بيعملوا 2 مجموعة.", "en": "Sweet and salty foods make 2 groups."}, "why": {"ar": "كل مجموعة ليها خاصية مشتركة.", "en": "Each group shares one feature."}, "wrong_why": {"ar": "لأن كل الطعام مجموعة واحدة.", "en": "Because all food is one group."}},
+    {"id": "t3", "text": {"ar": "الجمل والقطة والضفدع ليهم 4 أرجل.", "en": "Camel, cat and frog have 4 legs."}, "why": {"ar": "الضفدع الكبير له 4 أرجل.", "en": "An adult frog has 4 legs."}, "wrong_why": {"ar": "لأن الضفدع يعيش في الماء فقط.", "en": "Because a frog only lives in water."}},
+    {"id": "t4", "text": {"ar": "البطة والفرخة ليهم رجلين (2).", "en": "Duck and chicken have 2 legs."}, "why": {"ar": "كل واحدة ليها رجلين (2).", "en": "Each one has 2 legs."}, "wrong_why": {"ar": "لأن لهما 2 جناح فقط.", "en": "Because they only have 2 wings."}},
+    {"id": "t5", "text": {"ar": "السمكة ملهاش أرجل.", "en": "A fish has no legs."}, "why": {"ar": "السمكة بتسبح بالزعانف.", "en": "A fish swims with fins."}, "wrong_why": {"ar": "لأن السمكة لا تتحرك أبدا.", "en": "Because a fish never moves."}},
+    {"id": "t6", "text": {"ar": "نفس الحيوانات ممكن تتجمع بطريقة تانية.", "en": "One set of animals can be grouped differently."}, "why": {"ar": "ممكن نجمعها بمكان العيش.", "en": "We can group by where they live."}, "wrong_why": {"ar": "لأن التجميع الأول يتغير وحده.", "en": "Because the first grouping changes by itself."}},
+    {"id": "f1", "text": {"ar": "الحاجات تبقى مجموعة لو جنب بعض.", "en": "Things are a group if they sit together."}, "why": {"ar": "لازم يكون فيهم خاصية مشتركة.", "en": "They must share a feature."}, "wrong_why": {"ar": "لأن المكان هو الخاصية الوحيدة.", "en": "Because place is the only feature."}},
+    {"id": "f2", "text": {"ar": "فيه تجميع واحد بس صح.", "en": "Only one grouping is ever right."}, "why": {"ar": "أي تجميع بخاصية واضحة صح.", "en": "Any grouping with a clear feature is right."}, "wrong_why": {"ar": "لأن المعلم يحدد التجميع الصحيح.", "en": "Because the teacher picks the right grouping."}},
+    {"id": "f3", "text": {"ar": "الضفدع الكبير ليه رجلين (2).", "en": "An adult frog has 2 legs."}, "why": {"ar": "الضفدع الكبير ليه 4 أرجل.", "en": "An adult frog has 4 legs."}, "wrong_why": {"ar": "لأن الضفدع يقفز على رجلين (2).", "en": "Because a frog jumps on 2 legs."}},
+    {"id": "f4", "text": {"ar": "البطة ليها 4 أرجل.", "en": "A duck has 4 legs."}, "why": {"ar": "البطة ليها رجلين (2) بس.", "en": "A duck has only 2 legs."}, "wrong_why": {"ar": "لأن البطة تسبح فتحتاج 4 أرجل.", "en": "Because a duck swims, so it needs 4."}},
+    {"id": "f5", "text": {"ar": "نقدر نجمع من غير أي خاصية.", "en": "You can group with no feature."}, "why": {"ar": "بدون خاصية مفيش سبب للمجموعة.", "en": "With no feature, there is no reason."}, "wrong_why": {"ar": "لأن الاختيار العشوائي يكفي.", "en": "Because a random pick is enough."}},
+    {"id": "f6", "text": {"ar": "الكورة والحذاء مجموعة: نفس الدولاب.", "en": "Ball and shoes are a group: same cupboard."}, "why": {"ar": "الدولاب مكان، مش خاصية فيهم.", "en": "A cupboard is a place, not their feature."}, "wrong_why": {"ar": "لأن كل ما في الدولاب مجموعة واحدة.", "en": "Because all cupboard things are one group."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "جمل وقطة وضفدع. إيه الخاصية اللي بتجمعهم؟", "en": "Camel, cat, frog. Which feature groups them?"}, "options": [{"id": "a", "text": {"ar": "كلها لها 4 أرجل.", "en": "They all have 4 legs."}}, {"id": "b", "text": {"ar": "كلها تعيش في الماء.", "en": "They all live in water."}}, {"id": "c", "text": {"ar": "كلها لها أجنحة.", "en": "They all have wings."}}], "answer": "a", "explain": {"ar": "التلاتة ليهم 4 أرجل.", "en": "All three have 4 legs."}},
+    {"id": "c2", "stem": {"ar": "أنهي مجموعة فيها خاصية واضحة؟", "en": "Which group has a clear feature?"}, "options": [{"id": "a", "text": {"ar": "أشياء على رف واحد.", "en": "Things on one shelf."}}, {"id": "b", "text": {"ar": "أشياء على طاولة واحدة.", "en": "Things that sit on one table."}}, {"id": "c", "text": {"ar": "بطة ودجاجة لهما رجلان (2).", "en": "Duck and chicken, both 2 legs."}}], "answer": "c", "explain": {"ar": "الخاصية هي رجلين (2)، ونقدر نقولها.", "en": "The feature is 2 legs, and we can say it."}},
+    {"id": "c3", "stem": {"ar": "سمكة وبطة وضفدع. أنهي حيوان ملوش أرجل؟", "en": "Fish, duck, frog. Which has no legs?"}, "options": [{"id": "a", "text": {"ar": "البطة", "en": "Duck"}}, {"id": "b", "text": {"ar": "السمكة", "en": "Fish"}}, {"id": "c", "text": {"ar": "الضفدع", "en": "Frog"}}], "answer": "b", "explain": {"ar": "السمكة ملهاش أرجل.", "en": "The fish has no legs."}},
+    {"id": "c4", "stem": {"ar": "جمعنا الحيوانات بعدد الأرجل. نقدر نجمعهم تاني؟", "en": "We grouped by legs. Can we regroup?"}, "options": [{"id": "a", "text": {"ar": "نعم، بمكان العيش.", "en": "Yes, by where they live."}}, {"id": "b", "text": {"ar": "لا، تجميع واحد فقط صحيح.", "en": "No, only one grouping is right."}}, {"id": "c", "text": {"ar": "نعم، دون أي خاصية.", "en": "Yes, without any feature."}}], "answer": "a", "explain": {"ar": "تجميع تاني بخاصية جديدة كمان صح.", "en": "A new feature gives another right grouping."}},
+    {"id": "c5", "stem": {"ar": "كنافة وبسبوسة وجبنة ومخلل. إيه بيعمل 2 مجموعة؟", "en": "Kunafa, basbousa, cheese, pickles. What makes 2 groups?"}, "options": [{"id": "a", "text": {"ar": "من اشتراها.", "en": "Who bought them."}}, {"id": "b", "text": {"ar": "أيها على الطاولة.", "en": "Which is on the table."}}, {"id": "c", "text": {"ar": "حلو أو مالح.", "en": "Sweet or salty."}}], "answer": "c", "explain": {"ar": "حلو: كنافة وبسبوسة. مالح: جبنة ومخلل.", "en": "Sweet: kunafa, basbousa. Salty: cheese, pickles."}},
+    {"id": "c6", "stem": {"ar": "قلم وساندوتش في شنطة. مجموعة واحدة؟", "en": "Pencil and sandwich in one bag. One group?"}, "options": [{"id": "a", "text": {"ar": "نعم، لأنهما معا.", "en": "Yes, because they are together."}}, {"id": "b", "text": {"ar": "لا، لا يشتركان في خاصية.", "en": "No, they share no feature."}}, {"id": "c", "text": {"ar": "نعم، كلاهما طعام.", "en": "Yes, both are food."}}], "answer": "b", "explain": {"ar": "الشنطة مكان، مش خاصية مشتركة.", "en": "A bag is a place, not a shared feature."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات تجميع الحيوانات.", "en": "Order the steps of grouping animals."}, "items": [{"id": "i1", "text": {"ar": "نختار خاصية.", "en": "Pick a feature."}}, {"id": "i2", "text": {"ar": "نبص على كل حيوان.", "en": "Check each animal."}}, {"id": "i3", "text": {"ar": "نحطهم في مجموعات.", "en": "Put them in groups."}}, {"id": "i4", "text": {"ar": "نقول ليه كل حيوان في مجموعته.", "en": "Say why each animal is in its group."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات إعادة التجميع.", "en": "Order the steps to regroup."}, "items": [{"id": "i1", "text": {"ar": "نفتكر الخاصية الأولى.", "en": "Remember the first feature."}}, {"id": "i2", "text": {"ar": "نختار خاصية مختلفة عنها.", "en": "Pick a different feature."}}, {"id": "i3", "text": {"ar": "نعمل مجموعات جديدة.", "en": "Make new groups."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى ما تشترك فيه الأشياء في المجموعة.", "en": "Look at what the things in a group share."},
+    {"ar": "فكر في شيء تعده في كل حيوان.", "en": "Think of something to count on each animal."},
+    {"ar": "يجب أن تستطيع تسمية الخاصية المشتركة.", "en": "You must be able to name the shared feature."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن التجميع؟", "en": "What did you learn about grouping?"},
+    {"ar": "هتجمع إيه في شنطتك؟", "en": "What will you group in your bag?"}
+   ]
+  },
+  "ct.L02.s3": {
+   "intro": {"ar": "يلا نلاقي المختلف ونقول ليه هو مختلف.", "en": "Let's find the odd one and say why."},
+   "worked": {"ar": "الساندوتش هو المختلف، لأنه الوحيد اللي مش كورة.", "en": "The sandwich is odd, because it is not a ball."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المختلف هو اللي مش راكب مع الباقي.", "en": "The odd one out does not fit."}, "why": {"ar": "ملوش نفس خاصية الباقي.", "en": "It lacks what the others share."}, "wrong_why": {"ar": "لأن المختلف هو الأغرب شكلا.", "en": "Because the odd one has the strangest shape."}},
+    {"id": "t2", "text": {"ar": "الأول نلاقي اللي معظمهم زي بعض فيه.", "en": "First find what most items share."}, "why": {"ar": "كده نعرف مين اللي مش زيهم.", "en": "Then we see who does not match."}, "wrong_why": {"ar": "لأن البداية تكون بالاختيار السريع.", "en": "Because we begin with a quick pick."}},
+    {"id": "t3", "text": {"ar": "الساندوتش مختلف وسط 3 كور.", "en": "A sandwich is odd among 3 balls."}, "why": {"ar": "هو الوحيد اللي مش كورة.", "en": "It is the only one not a ball."}, "wrong_why": {"ar": "لأن الساندوتش على الطاولة.", "en": "Because the sandwich is on the table."}},
+    {"id": "t4", "text": {"ar": "دايما نقول ليه اخترناه.", "en": "We always say why we picked it."}, "why": {"ar": "السبب بيثبت إن اختيارنا منطقي.", "en": "A reason shows our pick makes sense."}, "wrong_why": {"ar": "لأن السبب يكتب للمعلم فقط.", "en": "Because the reason is only for the teacher."}},
+    {"id": "t5", "text": {"ar": "أحيانا إجابتين ممكن يبقوا صح.", "en": "Sometimes two answers can be right."}, "why": {"ar": "لو كل إجابة ليها سبب صح.", "en": "If each answer has a good reason."}, "wrong_why": {"ar": "لأن المعلم يقبل أي إجابة.", "en": "Because the teacher accepts any answer."}},
+    {"id": "t6", "text": {"ar": "السبب الكويس ممكن يبدأ بكلمة لأن.", "en": "A good reason can start with because."}, "why": {"ar": "كلمة لأن بتوصل الاختيار بالسبب.", "en": "Because links your pick to your reason."}, "wrong_why": {"ar": "لأن السبب لا يحتاج إلى كلمات.", "en": "Because a reason needs no words."}},
+    {"id": "f1", "text": {"ar": "ممكن أختار من غير سبب.", "en": "You can pick without any reason."}, "why": {"ar": "لازم نقول هو مختلف لأن...", "en": "We must say it is different because..."}, "wrong_why": {"ar": "لأن الإحساس يكفي دائما.", "en": "Because a feeling is always enough."}},
+    {"id": "f2", "text": {"ar": "إجابة واحدة بس ممكنة دايما.", "en": "Only one answer is ever possible."}, "why": {"ar": "أحيانا نقدر ندافع عن إجابتين.", "en": "Sometimes we can defend two answers."}, "wrong_why": {"ar": "لأن الكتاب فيه إجابة واحدة.", "en": "Because the book has one answer."}},
+    {"id": "f3", "text": {"ar": "المختلف هو دايما الأكبر.", "en": "The odd one out is always the biggest."}, "why": {"ar": "المختلف في الخاصية، مش في الحجم.", "en": "Odd is about a feature, not size."}, "wrong_why": {"ar": "لأن الأكبر يلفت النظر أولا.", "en": "Because the biggest is seen first."}},
+    {"id": "f4", "text": {"ar": "الساندوتش بيناسب 3 كور.", "en": "Sandwich fits with the 3 balls."}, "why": {"ar": "الساندوتش أكل، مش كورة.", "en": "A sandwich is food, not a ball."}, "wrong_why": {"ar": "لأن الأكل والكور في المكان نفسه.", "en": "Because food and balls share a place."}},
+    {"id": "f5", "text": {"ar": "مش لازم نبص على الباقي.", "en": "You do not need to look at the others."}, "why": {"ar": "لازم نبص على الباقي الأول.", "en": "We must look at the others first."}, "wrong_why": {"ar": "لأن المختلف يعرف بالنظر وحده.", "en": "Because odd is known at a glance."}},
+    {"id": "f6", "text": {"ar": "المختلف هو اللي مش بتحبه.", "en": "The odd one is the one you dislike."}, "why": {"ar": "المختلف بيتحدد بخاصية، مش بالحب.", "en": "Odd comes from a feature, not liking."}, "wrong_why": {"ar": "لأن الذي نحبه هو المختلف دائما.", "en": "Because the one we like is always the odd one."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "حذاء وشراب وقبعة الشمس وتفاحة. أنهي واحد مختلف؟", "en": "Shoe, sock, sun hat, apple. Odd one?"}, "options": [{"id": "a", "text": {"ar": "الحذاء", "en": "Shoe"}}, {"id": "b", "text": {"ar": "التفاحة", "en": "Apple"}}, {"id": "c", "text": {"ar": "قبعة الشمس", "en": "Sun hat"}}], "answer": "b", "explain": {"ar": "التفاحة هي الوحيدة اللي مش لبس.", "en": "The apple is the only one not clothes."}},
+    {"id": "c2", "stem": {"ar": "تفاحة وموزة وبرتقالة وجزرة. إيه اللي معظمهم زي بعض فيه؟", "en": "Apple, banana, orange, carrot. What do most share?"}, "options": [{"id": "a", "text": {"ar": "كلها حمراء.", "en": "They are all red."}}, {"id": "b", "text": {"ar": "كلها طويلة.", "en": "They are all long."}}, {"id": "c", "text": {"ar": "معظمها فاكهة.", "en": "Most of them are fruit."}}], "answer": "c", "explain": {"ar": "التفاح والموز والبرتقال فاكهة، والجزرة لا.", "en": "Apple, banana, orange are fruit. Carrot is not."}},
+    {"id": "c3", "stem": {"ar": "قطة وكلب وجمل وسمكة. السمكة مختلفة ليه؟", "en": "Cat, dog, camel, fish. Why is fish odd?"}, "options": [{"id": "a", "text": {"ar": "لأنها صغيرة.", "en": "It is small."}}, {"id": "b", "text": {"ar": "لأن لها ذيلا.", "en": "It has a tail."}}, {"id": "c", "text": {"ar": "لأنها بلا أرجل.", "en": "It has no legs."}}], "answer": "c", "explain": {"ar": "التلاتة التانيين ليهم 4 أرجل.", "en": "The other three have 4 legs."}},
+    {"id": "c4", "stem": {"ar": "صورة الفريق: 3 قمصان حمرا و1 قميص أزرق. المختلف؟", "en": "Team photo: 3 red shirts, 1 blue. Odd one?"}, "options": [{"id": "a", "text": {"ar": "أي قميص أحمر.", "en": "Any red shirt."}}, {"id": "b", "text": {"ar": "اللاعب الأطول.", "en": "The tallest player."}}, {"id": "c", "text": {"ar": "القميص الأزرق.", "en": "The blue shirt."}}], "answer": "c", "explain": {"ar": "هو الوحيد اللي لونه مش أحمر.", "en": "It is the only one not red."}},
+    {"id": "c5", "stem": {"ar": "حد اختار المختلف. يضيف إيه؟", "en": "Someone picked the odd one. What to add?"}, "options": [{"id": "a", "text": {"ar": "سببا يبدأ بكلمة لأن.", "en": "A reason with because."}}, {"id": "b", "text": {"ar": "صوتا أعلى.", "en": "A louder voice."}}, {"id": "c", "text": {"ar": "لا شيء، الإحساس يكفي.", "en": "Nothing, a feeling is enough."}}], "answer": "a", "explain": {"ar": "السبب بيوضح ليه اتختار.", "en": "A reason shows why it was chosen."}},
+    {"id": "c6", "stem": {"ar": "حد اختار مختلف تاني، وسببه كويس. إيه رأيك؟", "en": "Someone picked another. The reason is good. Your view?"}, "options": [{"id": "a", "text": {"ar": "الإجابة خاطئة دائما.", "en": "The answer is always wrong."}}, {"id": "b", "text": {"ar": "الإجابة قد تكون صحيحة أيضا.", "en": "The answer can be right too."}}, {"id": "c", "text": {"ar": "الإجابة الأولى فقط تحسب.", "en": "Only the first answer counts."}}], "answer": "b", "explain": {"ar": "أي إجابة بسبب صح تبقى مقبولة.", "en": "Any answer with a correct reason is fine."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات إيجاد المختلف.", "en": "Order the steps to find the odd one."}, "items": [{"id": "i1", "text": {"ar": "ننظر إلى كل الأشياء.", "en": "Look at all the items."}}, {"id": "i2", "text": {"ar": "نجد ما يشترك فيه معظمها.", "en": "Find what most share."}}, {"id": "i3", "text": {"ar": "نختار الذي ليس مثلها.", "en": "Pick the one that is not like them."}}, {"id": "i4", "text": {"ar": "نذكر السبب.", "en": "Say why."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الجمل عن الساندوتش.", "en": "Order the sentences about the sandwich."}, "items": [{"id": "i1", "text": {"ar": "ثلاثة من الأربعة كرات.", "en": "Three of the four are balls."}}, {"id": "i2", "text": {"ar": "لكن الساندوتش ليس كرة.", "en": "But the sandwich is not a ball."}}, {"id": "i3", "text": {"ar": "إذن الساندوتش هو المختلف.", "en": "So the sandwich is the odd one."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى جميع الأشياء قبل أن تختار.", "en": "Look at all the items before you pick."},
+    {"ar": "ابحث عما تشترك فيه معظم الأشياء.", "en": "Find what most of the items share."},
+    {"ar": "اختر الشيء الذي لا يملك هذه الخاصية.", "en": "Choose the item without that feature."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن المختلف؟", "en": "What did you learn about the odd one?"},
+    {"ar": "هتدور على إيه المختلف النهارده؟", "en": "What odd one will you look for today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "تحقيق على مركب في النيل", "en": "Nile Boat Investigation"},
+  "stem": {"ar": "على المركب حاجات كتير. رتب خطوات التحقيق.", "en": "The boat has many things. Order the steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "بص على الحاجات اللي على المركب.", "en": "Look at the things on the boat."}},
+   {"id": "p2", "text": {"ar": "جمعها في 2 مجموعة بخاصية واحدة.", "en": "Sort them into 2 groups by one feature."}},
+   {"id": "p3", "text": {"ar": "قارن المجموعتين: زي بعض ومختلف.", "en": "Compare the two groups: same and different."}},
+   {"id": "p4", "text": {"ar": "في الآخر، دور على المختلف في مجموعة. وقول ليه.", "en": "Last, find the odd one in one group. Say why."}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بما تراه على المركب.", "en": "Start with what you see on the boat."},
+   {"ar": "اسأل نفسك: ماذا أحتاج قبل أن أقارن؟", "en": "Ask: what do I need before I compare?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "غداء العائلة", "en": "Family lunch"}, "stem": {"ar": "رز ومكرونة على السفرة. تقارنهم إزاي؟", "en": "Rice and pasta are on the table. How to compare?"}, "options": [{"id": "a", "text": {"ar": "نجد شيئا مشتركا وفرقا واحدا.", "en": "Find one same and one difference."}}, {"id": "b", "text": {"ar": "نقول الفروق فقط.", "en": "Say only the differences."}}, {"id": "c", "text": {"ar": "لون الرز وحجم المكرونة.", "en": "Colour of rice, size of pasta."}}], "answer": "a", "explain": {"ar": "الاتنين أكل، والشكل مختلف.", "en": "Both are food, and the shapes differ."}},
+  {"id": "x2", "title": {"ar": "برنامج إذاعي", "en": "Radio show"}, "stem": {"ar": "مسابقة: أتوبيس ومترو وقطار وموزة. المختلف؟", "en": "Quiz: bus, metro, train, banana. Odd one?"}, "options": [{"id": "a", "text": {"ar": "الأتوبيس، لأنه أكبر واحد.", "en": "Bus, because it is the biggest."}}, {"id": "b", "text": {"ar": "الموزة، لأنها ليست وسيلة نقل.", "en": "Banana, because it is not transport."}}, {"id": "c", "text": {"ar": "المترو، لأنه يعجبني.", "en": "Metro, because I like it."}}], "answer": "b", "explain": {"ar": "التلاتة وسايل نقل والموزة فاكهة.", "en": "Three carry people and a banana is fruit."}}
+ ],
+ "simulation": {
+  "title": {"ar": "افرز الحيوانات", "en": "Sort the animals"},
+  "stem": {"ar": "حط كل حيوان في مجموعة الأرجل.", "en": "Put each animal in its legs group."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "له 4 أرجل", "en": "Has 4 legs"}},
+   {"id": "no", "text": {"ar": "ليس له 4 أرجل", "en": "Does not have 4 legs"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "الجمل", "en": "Camel"}},
+   {"id": "m2", "text": {"ar": "البطة", "en": "Duck"}},
+   {"id": "m3", "text": {"ar": "القطة", "en": "Cat"}},
+   {"id": "m4", "text": {"ar": "الفرخة", "en": "Chicken"}},
+   {"id": "m5", "text": {"ar": "السمكة", "en": "Fish"}},
+   {"id": "m6", "text": {"ar": "الضفدع", "en": "Frog"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m6"], "no": ["m2", "m4", "m5"]},
+  "hints": [
+   {"ar": "عد أرجل كل حيوان.", "en": "Count the legs of each animal."},
+   {"ar": "تخيل كل حيوان واقفا وعد أرجله.", "en": "Picture each animal standing and count its legs."}
+  ]
+ }
+}
