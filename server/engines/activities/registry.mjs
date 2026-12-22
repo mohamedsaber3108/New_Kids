@@ -49,6 +49,8 @@ function pick(key) {
   return [];
 }
 
+// A value looked up by an id that came from a request: only the key's own entries count (an id like "constructor" or "__proto__" finds nothing).
+const own = (obj, id) => (obj && typeof obj === 'object' && typeof id === 'string' && Object.hasOwn(obj, id) ? obj[id] : undefined);
 function scorePick(key, response) {
   const correctIds = pick(key);
   const chosen = typeof response?.optionId === 'string' ? [response.optionId] : Array.isArray(response?.optionIds) ? response.optionIds : [];
@@ -58,7 +60,7 @@ function scorePick(key, response) {
     correct,
     partial: correct ? 1 : 0,
     evidence_weight: correct ? 1 : 0,
-    ...(wrong && key?.distractor_misconceptions?.[wrong] ? {misconception_id: key.distractor_misconceptions[wrong]} : {}),
+    ...(wrong && own(key?.distractor_misconceptions, wrong) ? {misconception_id: own(key.distractor_misconceptions, wrong)} : {}),
   };
 }
 
@@ -75,7 +77,7 @@ function scoreMany(key, response) {
     correct,
     partial,
     evidence_weight: correct ? 1 : partial * 0.5,
-    ...(firstWrong && key?.distractor_misconceptions?.[firstWrong] ? {misconception_id: key.distractor_misconceptions[firstWrong]} : {}),
+    ...(firstWrong && own(key?.distractor_misconceptions, firstWrong) ? {misconception_id: own(key.distractor_misconceptions, firstWrong)} : {}),
   };
 }
 
@@ -97,7 +99,7 @@ function scoreTrueWhy(key, response) {
 function scoreReason(key, response) {
   const correctId = key?.correct_id ?? key?.answer;
   if (!correctId || !response?.reasonId) return {correct: false, partial: 0, evidence_weight: 0};
-  const quality = key?.reason_quality?.[response.reasonId];
+  const quality = own(key?.reason_quality, response.reasonId);
   const optionRight = response?.optionId === correctId;
   const correct = optionRight && quality === 'strong';
   return {

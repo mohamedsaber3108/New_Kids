@@ -6,8 +6,8 @@ import {createApp} from '../server/app.mjs';
 import {isKnownPage} from '../server/spa-routes.mjs';
 
 test('isKnownPage: the public pages, the aliases and the signed-in areas are known; anything else is not', () => {
-  for (const p of ['/', '/worlds', '/worlds/', '/how-it-works', '/login', '/signup', '/forgot-password', '/reset-password', '/forgot', '/recover', '/verify', '/who', '/pricing', '/app', '/app/worlds/math', '/guardian', '/guardian/children/x', '/admin/control', '/moderator/queue']) assert.equal(isKnownPage(p), true, p);
-  for (const p of ['/nope', '/worlds/math', '/apple', '/administrator', '/guardianship', '/signup/x', '/login.php', '/wp-admin', '/.env', '/assets/missing.js']) assert.equal(isKnownPage(p), false, p);
+  for (const p of ['/', '/worlds', '/worlds/', '/how-it-works', '/login', '/signup', '/forgot-password', '/reset-password', '/forgot', '/recover', '/verify', '/who', '/pricing', '/app', '/app/worlds/math', '/guardian', '/guardian/children/x', '/admin/control', '/moderator/queue', '/try', '/try/life', '/try/math/math.L01.s1-learn-1']) assert.equal(isKnownPage(p), true, p);
+  for (const p of ['/nope', '/worlds/math', '/apple', '/administrator', '/guardianship', '/signup/x', '/login.php', '/wp-admin', '/.env', '/assets/missing.js', '/try/nope', '/try/life/a/b']) assert.equal(isKnownPage(p), false, p);
 });
 
 test('the public pages of the router are all known to the server (a page added to the app must be added to server/spa-routes.mjs)', () => {

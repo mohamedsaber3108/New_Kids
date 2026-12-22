@@ -16,6 +16,7 @@ import {handleSkillRoutes} from './routes/skills.mjs';
 import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
+import {handleTrialRoutes} from './routes/trial.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
 import {handleFamilyRoutes} from './routes/family.mjs';
 import {isKnownPage} from './spa-routes.mjs';
@@ -378,6 +379,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handlePracticeRoutes({db,s,method,p,url,req,res,json,fail,body,limited,flagOn,generators,now,timeAllowed:learnerId=>timeLimitStatus(learnerId).allowed,record:evt=>recordEvent(db,{band:db.prepare('SELECT experience_band FROM learners WHERE id=?').get(evt.learnerId)?.experience_band||null,...evt},{id,now})}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
+        if(await handleTrialRoutes({method,p,req,res,json,fail,body,limited,clientIp}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
         if(await handleFamilyRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,now,hash,parseCookies,newSession,passwordHashAsync,passwordMatchesAsync,clientIp,secureCookies,randomBytes,requireRole}))return;
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions,flagOn}))return;

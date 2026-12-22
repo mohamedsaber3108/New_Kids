@@ -37,3 +37,6 @@
 .catalog-status.is-ready{border-color:var(--usam-feedback-correct)}
 .catalog-world-head:focus-visible,.catalog-level-head:focus-visible{outline:2px solid var(--usam-focus);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.catalog-world-head svg{transition:none}}
+
+/* VP-2: a trial mission can be played without an account */
+.catalog-try{font-weight:700;text-decoration:underline}

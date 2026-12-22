@@ -106,7 +106,7 @@ These come BEFORE T021. VP-10 runs in parallel from the start. One branch and on
 
 - [~] VP-10 all 2,688 missions on the platform. Step 1 done (every brief is a visible row). Levels 1 and 2 of all seven worlds done: 224 missions built from banks, reviewed twice and published. Missions playable: 224 / 2688 (8.3%). Next: levels 3 to 24 world by world
 - [x] VP-1 sign-up and sign-in that work: a verified email approves the parent (flag GUARDIAN_MANUAL_APPROVAL), consent step (flag CHILD_CONSENT_STEP, OFF), family device with child codes, real 404, `/forgot` and `/recover`. Needs an email service on the server (EMAIL_SETUP.md)
-- [ ] VP-2 free trial without an account (3 missions per world)
+- [x] VP-2 free trial without an account: 3 real missions per world at `/try`, progress in the browser only, save-progress screen after the third, nothing stored on the server (no flag, no migration)
 - [ ] VP-3 plans and payment (MPGS through Bank of Alexandria, flag OFF, `PAYMENTS_SETUP.md`)
 - [ ] VP-4 brand: one final logo, fonts, icons, no English eyebrows or internal notes on public pages
 - [ ] VP-5 landing and motion
