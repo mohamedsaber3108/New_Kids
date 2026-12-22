@@ -17,6 +17,7 @@ import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleContentRoutes} from './routes/content.mjs';
+import {handleFamilyRoutes} from './routes/family.mjs';
 import {handleAdminSecurityRoutes,stepUpActive,clearStepUp} from './routes/admin-security.mjs';
 import {routeAllowed,permissionFor,STEP_UP_PERMISSIONS,TOP_ROLES} from './engines/admin/permissions.mjs';
 import {createVault,masterKey} from './engines/admin/vault.mjs';
@@ -154,7 +155,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
   // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
   const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
-  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES'];
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES','GUARDIAN_MANUAL_APPROVAL','CHILD_CONSENT_STEP'];
   for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
   const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
   // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
@@ -373,6 +374,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
+        if(await handleFamilyRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,now,hash,parseCookies,newSession,passwordHashAsync,passwordMatchesAsync,clientIp,secureCookies,randomBytes,requireRole}))return;
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions,flagOn}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
@@ -412,7 +414,9 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         }
         if(method==='GET'&&p==='/api/auth/verify-email/validate'){const token=url.searchParams.get('token')||'';const valid=token.length>=32&&!!db.prepare('SELECT 1 FROM email_verifications WHERE token_hash=? AND expires_at>?').get(hash(token),Date.now());return json(res,200,{valid})}
         if(method==='POST'&&p==='/api/auth/verify-email'){
-          if(limited('verify:'+clientIp(req),10))return fail(res,429,'rate_limited');const b=await body(req);if(typeof b.token!=='string'||b.token.length<32)return fail(res,400,'invalid_token');const row=db.prepare('SELECT user_id FROM email_verifications WHERE token_hash=? AND expires_at>?').get(hash(b.token),Date.now());if(!row)return fail(res,400,'invalid_or_expired_token');db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET email_verified_at=? WHERE id=? AND role=?').run(now(),row.user_id,'GUARDIAN');db.prepare('DELETE FROM email_verifications WHERE user_id=?').run(row.user_id);audit(row.user_id,'EMAIL_VERIFIED','user',row.user_id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}return json(res,200,{verified:true})
+          if(limited('verify:'+clientIp(req),10))return fail(res,429,'rate_limited');const b=await body(req);if(typeof b.token!=='string'||b.token.length<32)return fail(res,400,'invalid_token');const row=db.prepare('SELECT user_id FROM email_verifications WHERE token_hash=? AND expires_at>?').get(hash(b.token),Date.now());if(!row)return fail(res,400,'invalid_or_expired_token');db.exec('BEGIN IMMEDIATE');try{db.prepare('UPDATE users SET email_verified_at=? WHERE id=? AND role=?').run(now(),row.user_id,'GUARDIAN');db.prepare('DELETE FROM email_verifications WHERE user_id=?').run(row.user_id);audit(row.user_id,'EMAIL_VERIFIED','user',row.user_id);
+          // VP-1: a verified email is the approval. With the flag GUARDIAN_MANUAL_APPROVAL ON a staff member still approves by hand, as before.
+          if(!flagOn('GUARDIAN_MANUAL_APPROVAL')&&db.prepare('UPDATE users SET guardian_approved_at=? WHERE id=? AND role=? AND guardian_approved_at IS NULL').run(now(),row.user_id,'GUARDIAN').changes===1)audit(row.user_id,'GUARDIAN_APPROVED_BY_EMAIL','user',row.user_id);db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}return json(res,200,{verified:true})
         }
         if(method==='POST'&&p==='/api/auth/verify-email/resend'){
           if(!requireRole(res,s,['GUARDIAN']))return;if(!requireEmailVerification)return fail(res,503,'verification_unavailable');if(s.email_verified_at)return json(res,200,{verified:true});if(limited('verify-resend:'+s.user_id,3))return fail(res,429,'rate_limited');try{await sendVerification({id:s.user_id,email:s.email})}catch{return fail(res,503,'verification_delivery_unavailable')}return json(res,200,{sent:true})
@@ -462,8 +466,12 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method==='GET'&&p==='/api/parents/family-summary'){if(!requireRole(res,s,['GUARDIAN']))return;const children=db.prepare('SELECT id,nickname FROM learners WHERE guardian_id=?').all(s.user_id);return json(res,200,{children:children.map(child=>{const shot=snapshot(child.id);return {id:child.id,nickname:child.nickname,missions:Object.keys(shot.completed).length,projects:shot.projects.length,evidence:shot.evidence.length,dailyGoal:shot.dailyGoalProgress,timeLimits:timeLimitStatus(child.id)}})})}
         if(method==='POST'&&p==='/api/guardians/learners'){
           if(!requireRole(res,s,['GUARDIAN']))return;if(requireEmailVerification&&!s.email_verified_at)return fail(res,403,'email_verification_required');if(!s.guardian_approved_at)return fail(res,403,'guardian_approval_required');if(guardianConsentRequired&&!db.prepare('SELECT 1 FROM guardian_consents WHERE guardian_id=? AND policy_version=? AND withdrawn_at IS NULL').get(s.user_id,'2026-10-child-service-v1'))return fail(res,403,'guardian_consent_required');
-          const b=await body(req),ageYear=b.ageYear===undefined?null:b.ageYear,ageBand=ageYear===null?b.ageBand:ageYear<=9?'7-9':ageYear<=12?'10-12':'13-15';if(!validNickname(b.nickname)||!['7-9','10-12','13-15'].includes(ageBand)||ageYear!==null&&(!Number.isInteger(ageYear)||ageYear<7||ageYear>15||b.ageBand!==undefined&&b.ageBand!==ageBand))return fail(res,400,'invalid_learner');
-          const grade=b.grade===undefined?null:b.grade;if(grade!==null&&!(Number.isInteger(grade)&&grade>=1&&grade<=10))return fail(res,400,'invalid_learner');const learnerId=id();db.prepare('INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,grade,created_at) VALUES(?,?,?,?,?,?,?)').run(learnerId,s.user_id,b.nickname.trim(),ageBand,ageYear,grade,now());syncBand(db,learnerId);audit(s.user_id,'LEARNER_CREATED','learner',learnerId);return json(res,201,{id:learnerId,nickname:b.nickname.trim(),ageBand,ageYear,grade});
+          const b=await body(req);
+          // VP-1 (flag CHILD_CONSENT_STEP): a tick box and the parent's password again. The proof is an audit line; the password is never stored or logged.
+          const consentStep=flagOn('CHILD_CONSENT_STEP');
+          if(consentStep){if(limited('consent:'+s.user_id,8))return fail(res,429,'rate_limited');if(b.consent!==true)return fail(res,400,'consent_required');const owner=db.prepare('SELECT password_hash FROM users WHERE id=?').get(s.user_id);if(typeof b.password!=='string'||!owner||!(await passwordMatchesAsync(b.password,owner.password_hash)))return fail(res,403,'invalid_password')}
+          const ageYear=b.ageYear===undefined?null:b.ageYear,ageBand=ageYear===null?b.ageBand:ageYear<=9?'7-9':ageYear<=12?'10-12':'13-15';if(!validNickname(b.nickname)||!['7-9','10-12','13-15'].includes(ageBand)||ageYear!==null&&(!Number.isInteger(ageYear)||ageYear<7||ageYear>15||b.ageBand!==undefined&&b.ageBand!==ageBand))return fail(res,400,'invalid_learner');
+          const grade=b.grade===undefined?null:b.grade;if(grade!==null&&!(Number.isInteger(grade)&&grade>=1&&grade<=10))return fail(res,400,'invalid_learner');const learnerId=id();db.prepare('INSERT INTO learners(id,guardian_id,nickname,age_band,age_year,grade,created_at) VALUES(?,?,?,?,?,?,?)').run(learnerId,s.user_id,b.nickname.trim(),ageBand,ageYear,grade,now());syncBand(db,learnerId);audit(s.user_id,'LEARNER_CREATED','learner',learnerId);if(consentStep)audit(s.user_id,'CHILD_CONSENT_GIVEN','learner',learnerId);return json(res,201,{id:learnerId,nickname:b.nickname.trim(),ageBand,ageYear,grade});
         }
         const enter=p.match(/^\/api\/guardians\/learners\/([^/]+)\/enter$/);
         if(method==='POST'&&enter){if(!requireRole(res,s,['GUARDIAN']))return;const child=db.prepare('SELECT id FROM learners WHERE id=? AND guardian_id=?').get(enter[1],s.user_id);if(!child)return fail(res,404,'learner_not_found');const token=parseCookies(req.headers.cookie).kids_session;db.prepare('DELETE FROM sessions WHERE token_hash=?').run(hash(token));newSession(res,s.user_id,child.id);return json(res,200,{role:'LEARNER',learnerId:child.id})}

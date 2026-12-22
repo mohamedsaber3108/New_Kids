@@ -147,6 +147,8 @@ const FLAGS = {
   ADMIN_ALERT_EMAILS: ['إرسال التنبيهات بالبريد للطاقم', 'Send alerts by email to staff'],
   GENERATED_PRACTICE: ['تمارين مولّدة للأطفال', 'Generated practice for children'],
   DISTRESS_SCREEN: ['قراءة كلمات الضيق في كتابة الطفل', 'Read a child\u2019s writing for words of distress'],
+  GUARDIAN_MANUAL_APPROVAL: ['موافقة يدوية على كل ولي أمر جديد (بدل التحقق بالبريد)', 'A staff member approves every new parent by hand (instead of the email link)'],
+  CHILD_CONSENT_STEP: ['إقرار ولي الأمر وكلمة السر عند إضافة طفل', 'The parent ticks a box and types the password again to add a child'],
   CMS_FOUR_EYES: ['مراجع ثانٍ إلزامي قبل نشر المحتوى', 'A second person must review content before it is published'],
 };
 

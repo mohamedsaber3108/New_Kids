@@ -872,6 +872,36 @@ export const migrations = [
         BEGIN SELECT RAISE(ABORT, 'content_frozen'); END;`);
     },
   },
+  {
+    version: 29,
+    name: 'family_device',
+    // VP-1: sign-in for a child on the family device. `family_devices` holds one row per phone or tablet a parent set up (a random token in a cookie; only its hash is
+    // stored). `learner_codes` holds the code a parent set for one child (a salted hash, never the code) with a wrong-try counter and a lock. A device can list the
+    // children of its family and let a child in only with the right code; it never gives the parent area.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS family_devices(
+        token_hash TEXT PRIMARY KEY,
+        guardian_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        created_at TEXT NOT NULL,
+        expires_at INTEGER NOT NULL,
+        revoked_at TEXT
+      );
+      CREATE INDEX IF NOT EXISTS family_devices_guardian ON family_devices(guardian_id);
+      CREATE TABLE IF NOT EXISTS learner_codes(
+        learner_id TEXT PRIMARY KEY REFERENCES learners(id) ON DELETE CASCADE,
+        code_hash TEXT NOT NULL,
+        kind TEXT NOT NULL CHECK(kind IN ('digits','pictures')),
+        failed INTEGER NOT NULL DEFAULT 0 CHECK(failed >= 0),
+        locked_until INTEGER NOT NULL DEFAULT 0,
+        set_at TEXT NOT NULL
+      );`);
+    },
+    // Down: every family device and every child code is lost; parents set them again.
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS learner_codes');
+      db.exec('DROP TABLE IF EXISTS family_devices');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
