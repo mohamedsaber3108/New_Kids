@@ -13,11 +13,11 @@ const phrases = [...lex.banned_ar, ...lex.banned_en].map(p => p.toLowerCase().re
 const patterns = lex.banned_patterns_regex.map(p => new RegExp(p, 'i'));
 
 // VP-4: words that only the team should read. A parent or a child never sees "operational approval", "rule-based", "this demo" or "in this release".
-const INTERNAL_NOTES = ['operational approval', 'rule-based', 'rule-guided', 'this demo', 'this preview', 'in this release', 'production service', 'live ai model', 'في هذا الإصدار', 'النسخة التجريبية', 'الموافقة التشغيلية', 'موافقة تشغيلية'];
+export const INTERNAL_NOTES = ['operational approval', 'operational verification', 'rule-based', 'rule-guided', 'this demo', 'this preview', 'in this release', 'production service', 'live ai model', 'owner approval', 'owner review', 'local preview', 'demo state', 'local demo', 'في هذا الإصدار', 'النسخة التجريبية', 'الموافقة التشغيلية', 'موافقة تشغيلية', 'التحقق التشغيلي', 'الجهة المالكة', 'مالك المنصة', 'بيانات المعاينة', 'المعاينة المحلية', 'نسخة المعاينة'];
 // Staff-only screens may talk about the release; every other screen may not.
 const STAFF_FILE = /(^|\/)(admin[^/]*|agent-ops|operations|moderation)\.jsx$|(^|\/)admin-control\//;
 // An eyebrow (the small line over a heading) that is English only: <span className="kicker">WORD HARBOR</span>, or eyebrow:'WORD HARBOR' in a page spec.
-const ENGLISH_EYEBROW = [/className="(kicker|eyebrow)[^"]*">\s*[A-Z][A-Z0-9 ,&'/-]{3,}\s*(\/|<)/, /eyebrow:\s*'[A-Z][A-Z0-9 ,&'/-]{3,}'/];
+const ENGLISH_EYEBROW = [/className="(kicker|eyebrow)[^"]*">\s*[A-Z][A-Z0-9 ,&'/-]{2,}\s*(\/|<|\{)/, /eyebrow:\s*'[A-Z][A-Z0-9 ,&'/-]{3,}'/];
 
 /** Lines of source, not string literals: an English-only eyebrow. Returns hits. */
 export function lintEyebrow(line) {
@@ -33,7 +33,7 @@ export function lintCopy(text, {file = ''} = {}) {
   }
   for (const r of patterns) if (r.test(text)) hits.push({rule: 'banned-pattern', text: String(r)});
   if (/[\u0660-\u0669]/.test(text)) hits.push({rule: 'arabic-indic-digits', text: 'use Western digits 0-9'});
-  if (!STAFF_FILE.test(file)) for (const n of INTERNAL_NOTES) if (lower.includes(n)) hits.push({rule: 'internal-note', text: n});
+  if (!STAFF_FILE.test(file)) for (const n of INTERNAL_NOTES) if (/^[ -~]+$/.test(n) ? new RegExp('(^|[^a-z])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)').test(lower) : lower.includes(n)) hits.push({rule: 'internal-note', text: n});
   return hits;
 }
 

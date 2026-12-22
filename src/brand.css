@@ -17,7 +17,7 @@
 /* Below 850px the scroll hint is hidden (styles.css) and the hero is one column: the skip button sits under the scene, in the flow, so it never covers the scene, the facts or the hint. Doubled class: motion.css loads after this file. */
 @media (max-width:850px){.hero .hero-skip.hero-skip{position:static;display:block;margin:12px auto 0}}
 
-:root{--usam-brand-green:#105e43;--usam-brand-white:#ffffff;--usam-brand-spark:#f6c453;--usam-brand-orange:#b0662b} /* ui-gate-ignore: the only place the logo colours are written; everything else uses these tokens */
+:root{--usam-brand-green:#105e43;--usam-brand-white:#ffffff;--usam-brand-spark:#f6c453;--usam-brand-orange:#a45f27;--usam-brand-orange-light:#f1b36b;--usam-brand-ink-light:#ffffff} /* ui-gate-ignore: the only place the logo colours are written; everything else uses these tokens */
 .world-icon{--wi-fg:#ffffff;--wi-accent:#f6c453;--wi-pink:#e0527a} /* ui-gate-ignore: world icon drawing colours, defined once */
 /* VP-4: the one logo (symbol + live-text wordmark) and the heading face. Headings use Baloo Bhaijaan 2 (rounded, Arabic and Latin); body stays Tajawal. */
 .mark-word{display:inline-flex;align-items:baseline;gap:var(--usam-space-4);font-family:'Baloo Bhaijaan 2','Tajawal','DM Sans',sans-serif;font-weight:700;font-size:1.375rem;line-height:1;color:var(--usam-ink)}
@@ -53,3 +53,15 @@ h1,h2,h3,.kicker{font-family:'Baloo Bhaijaan 2','Tajawal','DM Sans',sans-serif}
 .site-header .header-actions .btn,.site-header .header-actions button{white-space:nowrap}
 .site-header .header-actions .login-link{white-space:nowrap;flex:none}
 @media (min-width:1181px){.site-header{gap:12px}.site-header .desktop-nav{gap:12px}}
+
+/* VP-4 review: the wordmark on the dark theme, darker world colours behind the white drawing (contrast 4.5:1 and more), and no letter-spacing on Arabic text */
+html[data-theme=dark] .mark-word{color:var(--usam-brand-ink-light)}
+html[data-theme=dark] .mark .mark-kids{color:var(--usam-brand-orange-light)}
+.world-icon[data-world=ai]{--wi-bg:color-mix(in srgb,var(--usam-world-ai) 70%,black)}
+.world-icon[data-world=code]{--wi-bg:color-mix(in srgb,var(--usam-world-code) 66%,black)}
+.world-icon[data-world=eng]{--wi-bg:color-mix(in srgb,var(--usam-world-eng) 72%,black)}
+.world-icon[data-world=ent],.world-icon[data-world=art]{--wi-bg:color-mix(in srgb,var(--usam-world-ent) 62%,black)}
+.world-icon[data-world=ct]{--wi-bg:color-mix(in srgb,var(--usam-world-ct) 74%,black)}
+.world-icon[data-world=math]{--wi-bg:color-mix(in srgb,var(--usam-world-math) 62%,black)}
+.world-icon[data-world=life]{--wi-bg:color-mix(in srgb,var(--usam-world-life) 74%,black)}
+html[dir=rtl] :is(h1,h2,h3,.kicker,.eyebrow,.side-label,.story-card span,.hub-lesson-art span,.puzzle-route){letter-spacing:0;text-transform:none}
