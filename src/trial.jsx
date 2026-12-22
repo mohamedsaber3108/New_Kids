@@ -79,7 +79,7 @@ export function TrialPage({tr, lang, nav, path}) {
       <SpaLink href="/try" nav={nav} className="back-link">{tr('كل العوالم', 'All worlds')}</SpaLink>
       <h1>{tr(`جرّب ${world.missions.length} مهمات في عالم ${domainName(domain, 'ar')}`, `Try ${world.missions.length} missions in ${domainName(domain, 'en')}`)}</h1>
       <p className="trial-note">{tr('بدون حساب. تبقى إنجازاتك في هذا المتصفح فقط.', 'No account. What you finish stays in this browser only.')}</p>
-      <ol className="trial-missions" role="list">
+      <ol className="trial-missions">
         {world.missions.map((m, i) => <li key={m.id} className="trial-card" data-done={done.includes(m.id)}>
           <span className="trial-num" aria-hidden="true">{i + 1}</span>
           <div><h2>{title(m.title)}</h2>{m.minutes && <small>{tr(`${m.minutes} دقائق`, `${m.minutes} minutes`)}</small>}</div>
@@ -94,7 +94,7 @@ export function TrialPage({tr, lang, nav, path}) {
   return <div className="trial-page" dir={dir}>
     <h1>{tr('جرّب قبل أن تسجّل', 'Try it before you sign up')}</h1>
     <p className="trial-note">{tr('ثلاث مهمات حقيقية في كل عالم. بدون حساب وبدون بيانات شخصية.', 'Three real missions in every world. No account and no personal details.')}</p>
-    <ul className="trial-worlds" role="list">
+    <ul className="trial-worlds">
       {data.worlds.map(w => <li key={w.domain} className="trial-world" data-domain={w.domain}>
         <h2>{domainName(w.domain, lang)}</h2>
         <p>{count(w)} / {w.missions.length} {tr('مهمات منجزة', 'missions done')}</p>
