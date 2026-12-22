@@ -100,6 +100,21 @@ Blocked tasks are written as `blocked: D-x`.
 - [ ] T075 P-29 الشهادات القائمة على الأدلة (requires P-27)
 - [ ] T076 P-70 بوابة الإطلاق النهائية: اختبار الرحلة كاملة لكل فئة (requires P-29, ALL)
 
+## Visible product plan (owner order of 2026-12-22, `docs/execution/VISIBLE_PRODUCT_PLAN.md`)
+
+These come BEFORE T021. VP-10 runs in parallel from the start. One branch and one PR each; screenshots in `docs/execution/evidence/VP-0X/`.
+
+- [~] VP-10 all 2,688 missions on the platform. Step 1 done: every brief is a visible row (planned). Missions playable: 0 / 2688. Next: level 1 of every world, then levels 2 to 24
+- [ ] VP-1 sign-up and sign-in that work (email verification, child sign-in on the family device, forgot and reset password, real 404)
+- [ ] VP-2 free trial without an account (3 missions per world)
+- [ ] VP-3 plans and payment (MPGS through Bank of Alexandria, flag OFF, `PAYMENTS_SETUP.md`)
+- [ ] VP-4 brand: one final logo, fonts, icons, no English eyebrows or internal notes on public pages
+- [ ] VP-5 landing and motion
+- [ ] VP-6 companions you want to look at
+- [ ] VP-7 the learner journey from first visit to learning
+- [ ] VP-8 content showcase (public `/curriculum` with samples, admin preview as child, admin content dashboard)
+- [ ] VP-9 turn it on safely (demo family, `FLAGS_TO_TURN_ON.md`)
+
 ## Gap PRs of phase 4 (owner order of 2026-12-21)
 
 One gap PR per partial task closes everything of that task that does not depend on a later task. Each is named in OPEN_GAPS.md as the closer of its rows. Not counted in the 76.

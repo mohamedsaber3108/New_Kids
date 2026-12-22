@@ -33,6 +33,7 @@ import {GENERATOR_DEFINITIONS} from './engines/generators/definitions.mjs';
 import {publishedMissions, runtimeMission, importExistingContent} from './content/content-store.mjs';
 import {loadMissionCatalog} from './engines/activities/catalog.mjs';
 import {seedLevels} from './content/curriculum/levels.mjs';
+import {importCatalog} from './content/curriculum/catalog.mjs';
 import {seedSkills,skillsForKey,activityItemKey,hintItemKey,SKILL_IDS} from './content/skills.seed.mjs';
 import {loadModels} from './engines/evidence.mjs';
 import {recordObservations,observationsOf,calibrationReport} from './engines/evidence-store.mjs';
@@ -164,6 +165,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const worldLookup=()=>{const map=new Map(liveMissions().map(m=>[m.id,m.world]));return missionId=>map.get(missionId)};
   seedSkills(db);
   importExistingContent(db,missions,now());
+  importCatalog(db,now());
   // T007: every simulation must have an evidence model; a damaged models file stops the boot
   const evidenceModels=loadModels({simulations,missions,skillIds:SKILL_IDS});
   seedLevels(db);
@@ -374,7 +376,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
         if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited}))return;
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions,flagOn}))return;
-        if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited}))return;
+        if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited,clientIp}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
         if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions,cmsMode());return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};
         if(method==='GET'&&p==='/api/auth/me')return json(res,200,s?{authenticated:true,role:s.learner_id?'LEARNER':s.role,name:s.display_name,email:s.learner_id?undefined:s.email,learnerId:s.learner_id,guardianApproved:!!s.guardian_approved_at,emailVerified:!!s.email_verified_at,emailVerificationRequired:requireEmailVerification,staffRole:staffRole(s)}:{authenticated:false});

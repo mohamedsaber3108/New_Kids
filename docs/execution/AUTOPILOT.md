@@ -66,3 +66,9 @@ After every 5 merged tasks or at a phase end, max 10 lines: done / partial / not
 
 ### Shell
 - Never chain commands that end in `rm -rf`: they wait for the owner's approval. Use separate steps and the scratch folder.
+
+## Owner orders of 2026-12-22 (the visible product; they win over the work order above)
+- `docs/execution/VISIBLE_PRODUCT_PLAN.md` (section "Owner decisions" first) comes BEFORE T021. Order: finish open PRs, then VP-10 step 1 and VP-1 in parallel on separate branches, then VP-2 to VP-9 in order, with VP-10 batches between them (level 1 of every world first). Do not stop between VPs.
+- Payments are MPGS through Bank of Alexandria. Never ask the owner to paste credentials in chat: `docs/execution/PAYMENTS_SETUP.md` tells him to type them on the server himself.
+- Rebuild of public pages, sign-in and the child shell is allowed; replaced screens are deleted in the same PR.
+- Every report: what a child or parent can now do, screenshots, `missions playable N / 2688`, and `DEPLOY NOW` or `NO DEPLOY NEEDED`.
