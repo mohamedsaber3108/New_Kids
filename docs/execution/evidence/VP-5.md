@@ -13,7 +13,7 @@ missions playable 336 / 2688 (12.5%). No data, no flag, no migration.
 
 ## Tests
 - `npm test`: see the PR description for the numbers of this run.
-- `node tests/landing-browser.e2e.mjs`: LANDING 26 passed, 0 failed (one primary action, blocks wait and appear, seven world cards with drawn icons and links, plans with Western digits, no overflow, nothing loops, a card opens its trial, reduced motion shows everything).
+- `node tests/landing-browser.e2e.mjs`: LANDING 27 passed, 0 failed (one primary action, blocks wait and appear, seven world cards with drawn icons and links, plans with Western digits, no overflow, nothing loops, a card opens its trial, reduced motion shows everything).
 - Lighthouse (mobile, simulated throttling, 3 runs): performance 89, 93, 93 (median 93); LCP 2.5 s; CLS 0.036; TBT 0 to 11 ms.
 
 ## Reviewers
