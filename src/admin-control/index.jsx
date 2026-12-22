@@ -7,10 +7,11 @@ import {Live} from './live.jsx';
 import {Engines} from './engines.jsx';
 import {Automation} from './automation.jsx';
 import {Generators} from './generators.jsx';
+import {Plans} from './plans.jsx';
 import './admin-control.css';
 
 const ERRORS = {
-  step_up_required: ['أكّد هويتك أولًا (كلمة السر والرمز).', 'Confirm your identity first (password and code).'],
+  step_up_required: ['أكّد هويتك أولًا (كلمة السر والرمز) من الصفحة الرئيسية للوحة التحكم.', 'Confirm your identity first (password and code) on the Home page of the control center.'],
   vault_not_configured: ['الخزنة غير مفعّلة: لم يُضبط مفتاح الخادم.', 'The vault is off: the server key is not set.'],
   two_factor_not_configured: ['المصادقة الثنائية غير مفعّلة: لم يُضبط مفتاح الخادم.', 'Two-factor is off: the server key is not set.'],
   invalid_code: ['الرمز غير صحيح أو استُخدم من قبل. انتظر الرمز التالي.', 'The code is wrong or was already used. Wait for the next code.'],
@@ -18,6 +19,15 @@ const ERRORS = {
   two_factor_setup_required: ['فعّل المصادقة الثنائية أولًا.', 'Set up two-factor first.'],
   staff_not_found: ['لم نجد هذا الحساب.', 'We could not find this account.'],
   sign_in_required: ['انتهت الجلسة. سجّل الدخول مرة أخرى.', 'Your session ended. Please sign in again.'],
+  invalid_plan: ['القيم غير صحيحة. اكتب الأسعار بأرقام 0-9 وعدد الأطفال بين 1 و10.', 'These values are not right. Type prices with the digits 0-9 and children from 1 to 10.'],
+  free_plan_stays_free: ['الباقة المجانية تبقى مجانية ومعروضة.', 'The Free plan stays free and on sale.'],
+  paid_plan_needs_a_price: ['الباقة المدفوعة تحتاج سعرًا أكبر من صفر.', 'A paid plan needs a price above zero.'],
+  plan_not_found: ['لم نجد هذه الباقة.', 'We could not find this plan.'],
+  order_not_refundable: ['لا يمكن استرداد هذا الطلب.', 'This order cannot be refunded.'],
+  reason_required: ['اكتب سببًا من 3 أحرف على الأقل.', 'Write a reason of at least 3 characters.'],
+  refund_in_progress: ['استرداد هذا الطلب قيد التنفيذ. انتظر دقيقة ثم حاول.', 'A refund for this order is already in progress. Wait a minute, then try again.'],
+  gateway_refused: ['رفض البنك الاسترداد. لم يتغير شيء.', 'The bank refused the refund. Nothing changed.'],
+  gateway_unavailable: ['تعذّر الوصول إلى البنك. حاول بعد قليل.', 'We could not reach the bank. Try again in a moment.'],
   invalid_provider: ['اختر مزودًا من القائمة.', 'Choose a provider from the list.'],
   not_found: ['لم نجد هذا العنصر.', 'We could not find this item.'],
   confirm_required: ['يلزم تأكيد هذا الإجراء.', 'This action needs your confirmation.'],
@@ -55,7 +65,7 @@ const ERRORS = {
 const PROVIDERS = ['ai', 'email', 'payments', 'voice', 'storage', 'other'];
 
 export function AdminControl({tr, lang, nav, path}) {
-  const view = {'/admin/control/secrets': 'secrets', '/admin/control/security': 'security', '/admin/control/live': 'live', '/admin/control/engines': 'engines', '/admin/control/automation': 'automation', '/admin/control/generators': 'generators'}[path.replace(/\/$/, '')] || 'home';
+  const view = {'/admin/control/secrets': 'secrets', '/admin/control/security': 'security', '/admin/control/live': 'live', '/admin/control/engines': 'engines', '/admin/control/automation': 'automation', '/admin/control/generators': 'generators', '/admin/control/plans': 'plans'}[path.replace(/\/$/, '')] || 'home';
   const [status, setStatus] = useState(null);
   const [error, setError] = useState('');
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -121,6 +131,7 @@ export function AdminControl({tr, lang, nav, path}) {
           : view === 'engines' ? <Engines tr={tr} say={say}/>
           : view === 'automation' ? <Automation tr={tr} say={say}/>
           : view === 'generators' ? <Generators tr={tr} say={say}/>
+          : view === 'plans' ? <Plans tr={tr} lang={lang} say={say}/>
           : <Home tr={tr} say={say} status={status} refresh={refresh} nav={nav} label={label}/>}
       </section>
     </div>
@@ -148,6 +159,7 @@ const FLAGS = {
   GENERATED_PRACTICE: ['تمارين مولّدة للأطفال', 'Generated practice for children'],
   DISTRESS_SCREEN: ['قراءة كلمات الضيق في كتابة الطفل', 'Read a child\u2019s writing for words of distress'],
   GUARDIAN_MANUAL_APPROVAL: ['موافقة يدوية على كل ولي أمر جديد (بدل التحقق بالبريد)', 'A staff member approves every new parent by hand (instead of the email link)'],
+  PAYMENTS_ENABLED: ['فتح الدفع والباقات (الأسرة المجانية تلعب المستوى 1 فقط)', 'Open payments and plans (a free family plays level 1 only)'],
   CHILD_CONSENT_STEP: ['إقرار ولي الأمر وكلمة السر عند إضافة طفل', 'The parent ticks a box and types the password again to add a child'],
   CMS_FOUR_EYES: ['مراجع ثانٍ إلزامي قبل نشر المحتوى', 'A second person must review content before it is published'],
 };

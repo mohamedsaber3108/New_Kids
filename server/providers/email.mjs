@@ -28,11 +28,20 @@ export const ALERT_TEXT = Object.freeze({
   urgent_report: ['بلاغ عاجل ينتظر مكتب المراجعة.', 'An urgent report is waiting at the review desk.'],
 });
 
+// VP-3: fixed text for the notices about a paid plan. No amount, no name, no card detail: the parent opens the payments page to read the details.
+export const PLAN_NOTICE = Object.freeze({
+  payment_receipt: {subject: 'USAM Kids — إيصال الدفع | Payment receipt', lines: ['وصلنا دفعك لخطة USAM Kids. افتح صفحة المدفوعات لترى الإيصال.', 'We received your payment for a USAM Kids plan. Open the payments page to see the receipt.', 'هذه رسالة تلقائية. | This is an automatic message.']},
+  plan_ending_7: {subject: 'USAM Kids — خطتك تنتهي بعد 7 أيام | Your plan ends in 7 days', lines: ['تنتهي خطتك في USAM Kids بعد 7 أيام. لن نجدد الاشتراك تلقائيًا.', 'Your USAM Kids plan ends in 7 days. We do not renew it automatically.', 'افتح صفحة المدفوعات إذا أردت تمديدها. | Open the payments page if you want to extend it.']},
+  plan_ending_1: {subject: 'USAM Kids — خطتك تنتهي غدًا | Your plan ends tomorrow', lines: ['تنتهي خطتك في USAM Kids غدًا. لن نجدد الاشتراك تلقائيًا.', 'Your USAM Kids plan ends tomorrow. We do not renew it automatically.', 'افتح صفحة المدفوعات إذا أردت تمديدها. | Open the payments page if you want to extend it.']},
+});
+
 /** Bilingual (Arabic first) plain-text + HTML bodies. Links are escaped for HTML. */
 export function renderEmail(template, url, kind = null) {
   const escaped = String(url).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const alertLines = ALERT_TEXT[kind] || ['حدث تنبيه جديد في لوحة التحكم.', 'There is a new alert in the control center.'];
-  const lines = template === 'guardian-notice'
+  const lines = template === 'guardian-notice' && PLAN_NOTICE[kind]
+    ? PLAN_NOTICE[kind].lines
+    : template === 'guardian-notice'
     // GAP-T014: fixed text. It names no child, quotes nothing the child wrote, and says nothing about what was found.
     ? ['قد يحتاج طفلك إلى حديث هادئ معك اليوم. افتح لوحة ولي الأمر لمزيد من التفاصيل.',
        'Your child may need a calm talk with you today. Open the guardian dashboard to read more.',
@@ -47,7 +56,7 @@ export function renderEmail(template, url, kind = null) {
        'Thanks for joining USAM Kids. Confirm your email to create your children\u2019s profiles. The link works once and expires in 24 hours.',
        'إذا لم تُنشئ هذا الحساب، تجاهل هذه الرسالة. | If you did not create this account, ignore this email.'];
   return {
-    subject: subject[template],
+    subject: (template === 'guardian-notice' && PLAN_NOTICE[kind]?.subject) || subject[template],
     text: [lines[0], lines[1], '', url, '', lines[2]].join('\n'),
     html: `<div dir="rtl" lang="ar"><p>${lines[0]}</p></div><div dir="ltr" lang="en"><p>${lines[1]}</p></div><p><a href="${escaped}">${escaped}</a></p><p style="color:#666">${lines[2]}</p>`,
   };

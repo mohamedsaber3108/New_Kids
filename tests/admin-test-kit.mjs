@@ -9,6 +9,7 @@ export async function startAdminApp(options = {}) {
   const app = createApp({
     database: ':memory:', secureCookies: false, publicOrigin: options.publicOrigin ?? '', adminEmail: 'admin@example.test', adminPassword: ADMIN_PW,
     vaultKey: 'vaultKey' in options ? options.vaultKey : randomBytes(32), emailSender: options.emailSender ?? null, aiGuide: options.aiGuide ?? null, ...(options.generatorDefinitions ? {generatorDefinitions: options.generatorDefinitions} : {}),
+    ...(options.fetchImpl ? {fetchImpl: options.fetchImpl} : {}), ...(options.paymentsEnv ? {paymentsEnv: options.paymentsEnv} : {}),
   });
   await new Promise(r => app.server.listen(0, '127.0.0.1', r));
   const base = 'http://127.0.0.1:' + app.server.address().port;

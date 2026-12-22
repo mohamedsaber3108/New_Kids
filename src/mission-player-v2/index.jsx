@@ -177,6 +177,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
   const [loadError, setLoadError] = useState('');
+  const [locked, setLocked] = useState(false);
   const headingRef = useRef(null);
   const seenStep = useRef(null);
   // Keyboard and screen reader: when the step changes or the mission ends, focus moves to the new heading so it is read out (not on the first load).
@@ -185,9 +186,11 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
     if (seenStep.current !== null && seenStep.current !== stepN + (done ? 'x' : '')) headingRef.current?.focus();
     seenStep.current = stepN + (done ? 'x' : '');
   }, [stepN, done, mission]);
+  useEffect(() => { if (locked) headingRef.current?.focus(); }, [locked]);
 
   useEffect(() => {
     let live = true;
+    setLocked(false);
     if (trial) {
       api('/trial/missions/' + missionId).then(m => { if (live) { setMission(m.mission); setStepN(m.mission.steps[0].n); } })
         .catch(() => { if (live) setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
@@ -201,10 +204,12 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
       const stepInfo = m.mission.steps.find(x => x.n === p.resume);
       if (current?.hint?.text) setHint(current.hint);
       if (current && stepInfo && current.hintsUsed >= stepInfo.activity.hints_count) setHintDone(true);
-    }).catch(() => { if (live) setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
+    }).catch(e => { if (!live) return; if (e.message === 'plan_required') setLocked(true); else setLoadError(tr('تعذّر تحميل المهمة. حاول مرة أخرى.', 'We could not load the mission. Please try again.')); });
     return () => { live = false; };
   }, [missionId]);
 
+  // VP-3: with payments open, a mission beyond the free level shows a calm lock. The child is told to ask a parent; only a parent can pay.
+  if (locked) return <div className="mv2-lock" role="status"><h2 ref={headingRef} tabIndex={-1}>{tr('هذه المهمة تفتح مع باقة', 'This mission opens with a plan')}</h2><p>{tr('اطلب من أحد والديك أن يفتح لك كل المستويات.', 'Ask a parent to open all the levels for you.')}</p><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div>;
   if (loadError) return <p role="alert">{loadError}</p>;
   if (!mission) return <p role="status">{tr('نحمّل المهمة…', 'Loading the mission…')}</p>;
   const step = mission.steps.find(s => s.n === stepN);
@@ -220,7 +225,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
       if (result.correct) {
         if (result.resume === null) setDone(true); else { setStepN(result.resume); setResponse(null); setFeedback(null); setHint(null); setHintDone(false); setHintsTaken(0); }
       }
-    } catch (e) { setError(e.message); }
+    } catch (e) { if (e.message === 'plan_required') setLocked(true); else setError(e.message); }
   }
 
   async function nextHint() {
@@ -231,7 +236,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
         setHint(next); setHintsTaken(next.rung);
         if (next.rung >= step.activity.hints_count) setHintDone(true);
       } else setHintDone(true);
-    } catch (e) { setError(e.message); }
+    } catch (e) { if (e.message === 'plan_required') setLocked(true); else setError(e.message); }
   }
 
   return <div className="mv2" dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>

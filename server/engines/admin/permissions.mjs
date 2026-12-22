@@ -35,6 +35,9 @@ export const ROUTES = Object.freeze([
   ['PUT', /^\/api\/admin\/staff\/[^/]+\/role$/, 'roles.write'],
   ['*', /^\/api\/admin\/staff(\/|$)/, 'roles.manage'],
   ['*', /^\/api\/admin\/(prices|plans|coupons)(\/|$)/, 'prices.write'],
+  // VP-3: a refund gives money back, so it is a top role action with a fresh step-up, like a price change. Reading the orders is finance work.
+  ['*', /^\/api\/admin\/orders(\/|$)/, 'prices.write'],
+  ['GET', /^\/api\/admin\/finance\/orders$/, 'finance.read'],
   // Finance staff read only; a write falls through to 'admin.all' (not theirs).
   ['GET', /^\/api\/admin\/finance(\/|$)/, 'finance.read'],
   ['*', /^\/api\/admin\/content(\/|$)/, 'content.cms'],
@@ -94,7 +97,7 @@ export const SECTIONS = Object.freeze([
   {id: 'overview', permission: 'overview.read', path: '/admin/control/live', ready: true, ar: 'النظرة العامة', en: 'Overview'},
   {id: 'users', permission: 'guardians.read', path: '/admin/guardians', ready: true, ar: 'المستخدمون', en: 'Users'},
   {id: 'invites', permission: 'admin.all', path: null, ready: false, soon: 'P-64', ar: 'الدعوات والإيميلات', en: 'Invites and emails'},
-  {id: 'plans', permission: 'prices.write', path: null, ready: false, soon: 'P-65', ar: 'الباقات والأسعار', en: 'Plans and prices'},
+  {id: 'plans', permission: 'prices.write', path: '/admin/control/plans', ready: true, ar: 'الباقات والأسعار', en: 'Plans and prices'},
   {id: 'providers', permission: 'secrets.manage', path: '/admin/control/secrets', ready: true, ar: 'المزودون والمفاتيح', en: 'Providers and keys'},
   {id: 'studio', permission: 'content.cms', path: null, ready: false, soon: 'P-66', ar: 'استوديو التوليد', en: 'Generation studio'},
   {id: 'generators', permission: 'generators.read', path: '/admin/control/generators', ready: true, ar: 'سجل المولّدات', en: 'Generator registry'},

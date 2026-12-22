@@ -66,12 +66,15 @@ function stepRow(db, learnerId, missionId, step) {
 
 /** h: db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited */
 export async function handleMissionV2Routes(h) {
-  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited} = h;
+  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited, planGate} = h;
+  // VP-3: with payments open, a free family plays level 1 only. The answer names the plan that opens the mission; nothing else changes.
+  const locked = (res, mission) => { const g = planGate ? planGate(mission.level) : {ok: true}; if (g.ok) return false; json(res, 403, {error: 'plan_required', needs: g.needs}); return true; };
   if (method === 'POST' && p === '/api/hints') {
     if (!requireRole(res, s, ['LEARNER'])) return true;
     const b = await body(req);
     const mission = getMission(b?.mission_id);
     if (!mission || !isV2(mission)) return false; // the legacy hint route keeps its own shape
+    if (locked(res, mission)) return true;
     if (limited('mv2-hint:' + s.learner_id, 30)) return fail(res, 429, 'rate_limited'), true;
     const stepN = Number(b.step);
     if (!Number.isInteger(stepN) || stepN < 1 || !mission.steps.some(x => x.n === stepN)) return fail(res, 400, 'invalid_step'), true;
@@ -97,6 +100,7 @@ export async function handleMissionV2Routes(h) {
     if (!requireRole(res, s, ['LEARNER'])) return true;
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
+    if (locked(res, mission)) return true;
     let pub;
     try { pub = missionPublic(mission); } catch { return fail(res, 422, 'mission_not_supported'), true; }
     return json(res, 200, {mission: pub, pedagogy: {order: pedagogyFor(db, s.learner_id, mission).order}}), true;
@@ -106,6 +110,7 @@ export async function handleMissionV2Routes(h) {
     if (!requireRole(res, s, ['LEARNER'])) return true;
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
+    if (locked(res, mission)) return true;
     const rows = progressRows(db, s.learner_id, missionId);
     return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: (() => { const ped = pedagogyFor(db, s.learner_id, mission); return resumeStep(mission, navigationRows(mission, rows, ped.mode), ped.order); })()}), true;
   }
@@ -115,6 +120,7 @@ export async function handleMissionV2Routes(h) {
     if (limited('mv2-answer:' + s.learner_id, 60)) return fail(res, 429, 'rate_limited'), true;
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
+    if (locked(res, mission)) return true;
     const stepN = Number(match[3]);
     const step = mission.steps.find(x => x.n === stepN);
     if (!step) return fail(res, 400, 'invalid_step'), true;

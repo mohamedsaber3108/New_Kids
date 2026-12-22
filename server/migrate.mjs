@@ -941,6 +941,71 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS family_devices');
     },
   },
+  {
+    version: 30,
+    name: 'plans_orders_grants',
+    // VP-3: plans and prepaid periods. `plans` holds the prices (in piasters, VAT included) and limits; they are edited by the owner in the admin plans table, never in code.
+    // `orders` is one payment attempt of one parent (idempotent by its id; no card data is ever stored, only the gateway's own references). `plan_grants` is the period a paid
+    // order opens. Nothing here changes what a family can do until the flag PAYMENTS_ENABLED is turned on.
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS plans(
+        id TEXT PRIMARY KEY CHECK(id IN ('FREE','CHILD','FAMILY')),
+        name_ar TEXT NOT NULL, name_en TEXT NOT NULL,
+        price_month_minor INTEGER NOT NULL CHECK(price_month_minor >= 0),
+        price_year_minor INTEGER NOT NULL CHECK(price_year_minor >= 0),
+        max_children INTEGER NOT NULL CHECK(max_children >= 1),
+        levels_open INTEGER CHECK(levels_open IS NULL OR levels_open >= 1),
+        practice_per_day INTEGER CHECK(practice_per_day IS NULL OR practice_per_day >= 0),
+        active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)),
+        sort INTEGER NOT NULL,
+        updated_at TEXT NOT NULL, updated_by TEXT
+      );
+      CREATE TABLE IF NOT EXISTS orders(
+        id TEXT PRIMARY KEY,
+        guardian_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        plan_id TEXT NOT NULL REFERENCES plans(id),
+        period TEXT NOT NULL CHECK(period IN ('MONTH','YEAR')),
+        amount_minor INTEGER NOT NULL CHECK(amount_minor > 0),
+        currency TEXT NOT NULL CHECK(currency = 'EGP'),
+        status TEXT NOT NULL CHECK(status IN ('CREATED','PAID','FAILED','CANCELED','REVIEW','REFUND_PENDING','REFUNDED')),
+        provider TEXT NOT NULL,
+        gateway_session_id TEXT,
+        gateway_txn_id TEXT,
+        captured_minor INTEGER CHECK(captured_minor IS NULL OR captured_minor >= 0),
+        refund_txn_id TEXT,
+        receipt_sent INTEGER NOT NULL DEFAULT 0 CHECK(receipt_sent IN (0,1)),
+        refund_reason TEXT,
+        created_at TEXT NOT NULL, updated_at TEXT NOT NULL, paid_at TEXT, refunded_at TEXT
+      );
+      CREATE INDEX IF NOT EXISTS orders_guardian ON orders(guardian_id, created_at);
+      CREATE TABLE IF NOT EXISTS plan_grants(
+        id TEXT PRIMARY KEY,
+        guardian_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        plan_id TEXT NOT NULL REFERENCES plans(id),
+        order_id TEXT NOT NULL UNIQUE REFERENCES orders(id),
+        starts_at TEXT NOT NULL, ends_at TEXT NOT NULL,
+        status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE','REFUNDED')),
+        reminded_7 INTEGER NOT NULL DEFAULT 0 CHECK(reminded_7 IN (0,1)),
+        reminded_1 INTEGER NOT NULL DEFAULT 0 CHECK(reminded_1 IN (0,1)),
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS plan_grants_guardian ON plan_grants(guardian_id, ends_at);`);
+      // Prices decided by the owner on 2026-12-22 (EGP, VAT included). They are rows, so the admin changes them without a release.
+      const at = new Date().toISOString();
+      const put = db.prepare('INSERT OR IGNORE INTO plans(id,name_ar,name_en,price_month_minor,price_year_minor,max_children,levels_open,practice_per_day,active,sort,updated_at,updated_by) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)');
+      put.run('FREE', 'مجاني', 'Free', 0, 0, 4, 1, 10, 1, 1, at, 'migration');   // the owner set no child limit for the free level, so it is the widest one
+      put.run('CHILD', 'طفل', 'Child', 19900, 199000, 1, null, null, 1, 2, at, 'migration');
+      put.run('FAMILY', 'عائلة', 'Family', 29900, 299000, 4, null, null, 1, 3, at, 'migration');
+    },
+    // Down: every plan, order and paid period is lost. Back up first. Families keep full access while PAYMENTS_ENABLED is off.
+    down(db) {
+      // Money records are never dropped by a rollback: with a single order in the table the step refuses (export the orders and clear them by hand first).
+      if (db.prepare('SELECT COUNT(*) AS n FROM orders').get().n > 0) throw new Error('orders_exist_rollback_refused');
+      db.exec('DROP TABLE IF EXISTS plan_grants');
+      db.exec('DROP TABLE IF EXISTS orders');
+      db.exec('DROP TABLE IF EXISTS plans');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

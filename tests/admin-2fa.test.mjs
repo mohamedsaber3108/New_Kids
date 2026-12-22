@@ -335,7 +335,7 @@ test('control center flags: only a top role changes them, with a fresh step-up, 
   const t = await start();
   try {
     const owner = await t.staff('OWNER'), admin = await t.staff('ADMIN'), support = await t.staff('SUPPORT');
-    const KEYS = ['STAFF_2FA_REQUIRED', 'ADMIN_STEP_UP_REQUIRED', 'ADMIN_SHORT_SESSIONS', 'AUTOMATION_ENABLED', 'ADMIN_ALERTS_ENABLED', 'ADMIN_ALERT_EMAILS', 'GENERATED_PRACTICE', 'DISTRESS_SCREEN', 'CMS_FOUR_EYES', 'GUARDIAN_MANUAL_APPROVAL', 'CHILD_CONSENT_STEP'];
+    const KEYS = ['STAFF_2FA_REQUIRED', 'ADMIN_STEP_UP_REQUIRED', 'ADMIN_SHORT_SESSIONS', 'AUTOMATION_ENABLED', 'ADMIN_ALERTS_ENABLED', 'ADMIN_ALERT_EMAILS', 'GENERATED_PRACTICE', 'DISTRESS_SCREEN', 'CMS_FOUR_EYES', 'GUARDIAN_MANUAL_APPROVAL', 'CHILD_CONSENT_STEP', 'PAYMENTS_ENABLED'];
     const list = await t.call('/api/admin/control-flags', {cookie: owner});
     assert.deepEqual(list.data.flags.map(x => x.key), KEYS); assert.ok(list.data.flags.every(x => x.enabled === false));
     const patch = (cookie, key, body) => t.call('/api/admin/control-flags/' + key, {method: 'PATCH', cookie, body});
