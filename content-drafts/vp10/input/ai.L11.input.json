@@ -1,0 +1,783 @@
+{
+ "domain": "ai",
+ "level": 11,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L11.s1",
+   "name": {
+    "ar": "يشرح أن النموذج يتوقع الكلمة التالية",
+    "en": "Explain AI predicts the next word"
+   },
+   "card": {
+    "skill_id": "ai.L11.s1",
+    "key_idea_en": "A chatbot writes by predicting a likely next word again and again, based on patterns in the text it was trained on.",
+    "key_idea_ar": "الشات بوت بيكتب عن طريق إنه يتوقع الكلمة الجاية الأقرب مرة ورا مرة، من أنماط في النصوص اللي اتدرب عليها.",
+    "why_it_matters_en": "Knowing it predicts words, not facts, explains why it can sound good and still be wrong.",
+    "why_it_matters_ar": "لما تعرف إنه بيتوقع كلمات مش حقائق، هتفهم ليه كلامه ممكن يبان حلو ويطلع غلط.",
+    "vocabulary": [
+     {
+      "en": "predict",
+      "ar": "يتوقع"
+     },
+     {
+      "en": "next word",
+      "ar": "الكلمة الجاية"
+     },
+     {
+      "en": "chatbot",
+      "ar": "شات بوت"
+     },
+     {
+      "en": "pattern",
+      "ar": "نمط"
+     },
+     {
+      "en": "text",
+      "ar": "نص"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Finish the sentence: 'In Ramadan we hang a ...'",
+     "question_ar": "كمل الجملة: في رمضان بنعلق ...",
+     "expected": "Lantern (fanous)."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L11.s1.1",
+      "belief_en": "The chatbot looks up the answer in a big book of facts.",
+      "belief_ar": "الشات بوت بيدور على الإجابة في كتاب حقائق كبير.",
+      "fix_en": "Play the next-word game: the class guesses likely next words; a fluent sentence can be built without checking any fact."
+     },
+     {
+      "id": "mc.ai.L11.s1.2",
+      "belief_en": "The chatbot understands and thinks like a person.",
+      "belief_ar": "الشات بوت فاهم وبيفكر زي البني آدم.",
+      "fix_en": "Explain it is a computer program that picks likely words from patterns; it can produce text about feelings without having them."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ali types: 'The pyramids of Giza are in ...'. A chatbot is choosing the next word.",
+     "steps_en": [
+      "The model has seen many texts where 'pyramids of Giza are in' is followed by 'Egypt'.",
+      "So 'Egypt' gets a high chance; words like 'banana' get a very low chance.",
+      "It picks a likely word: 'Egypt'.",
+      "Then it predicts the next word after that, and so on."
+     ],
+     "answer_en": "It continues with 'Egypt' because that word most often followed those words in its training text.",
+     "summary_ar": "علي كتب: أهرامات الجيزة في ... والشات بوت توقع كلمة مصر لأنها الأكتر بعد الكلام ده."
+    },
+    "concrete_representation": "A 'next word' card game: a sentence start and 3 word cards with bars showing how likely each is; the child picks and the sentence grows.",
+    "transfer_contexts": [
+     "Phone keyboard suggestions while typing on family WhatsApp.",
+     "Guessing the next line of a well-known Ramadan song."
+    ],
+    "mastery_evidence": [
+     "Explains a chatbot predicts a likely next word.",
+     "Plays 3 rounds of next-word prediction correctly.",
+     "Says why a fluent sentence can still be false."
+    ],
+    "accuracy_notes": [
+     "Large language models predict tokens (pieces of words); at band B say 'words'.",
+     "Do not say the chatbot knows, thinks or understands; it predicts.",
+     "Never teach that chatbots are always right."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 4 (Natural Interaction)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L11.s2",
+   "name": {
+    "ar": "يكتشف الإجابة الواثقة الخاطئة",
+    "en": "Spot confident but wrong answers"
+   },
+   "card": {
+    "skill_id": "ai.L11.s2",
+    "key_idea_en": "A chatbot can say something wrong in a very sure, smooth way, so a confident tone is not proof.",
+    "key_idea_ar": "الشات بوت ممكن يقول حاجة غلط بثقة وبكلام حلو، فالثقة مش دليل إنه صح.",
+    "why_it_matters_en": "Spotting confident mistakes keeps you from copying wrong facts into homework or sharing them.",
+    "why_it_matters_ar": "لما تكتشف الغلط الواثق، مش هتنقل حاجة غلط في الواجب أو تبعتها لحد.",
+    "vocabulary": [
+     {
+      "en": "confident",
+      "ar": "واثق"
+     },
+     {
+      "en": "wrong",
+      "ar": "غلط"
+     },
+     {
+      "en": "check",
+      "ar": "يتأكد"
+     },
+     {
+      "en": "claim",
+      "ar": "ادعاء"
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Does a chatbot look up facts or predict words?",
+     "question_ar": "الشات بوت بيدور على حقايق ولا بيتوقع كلمات؟",
+     "expected": "It predicts words."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L11.s2.1",
+      "belief_en": "If the answer has numbers and details, it must be true.",
+      "belief_ar": "لو الإجابة فيها أرقام وتفاصيل يبقى صح.",
+      "fix_en": "Show a chatbot answer giving an exact but false date; details can be made up. Check one detail against a trusted source."
+     },
+     {
+      "id": "mc.ai.L11.s2.2",
+      "belief_en": "If I ask again and get the same answer, it is correct.",
+      "belief_ar": "لو سألت تاني وجاب نفس الإجابة يبقى صح.",
+      "fix_en": "Repeating a mistake does not make it true; check outside the chatbot."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Menna asks a chatbot 'How many players does a football team have on the field?' It answers confidently: 'Each team has 12 players on the field.'",
+     "steps_en": [
+      "Notice the tone: sure and clear.",
+      "Check with a trusted source: the football rules book or a PE teacher.",
+      "The rule says 11 players per team on the field.",
+      "So the answer was confident but wrong."
+     ],
+     "answer_en": "The chatbot was wrong: a team has 11 players on the field, not 12.",
+     "summary_ar": "منة سألت الشات بوت وقال 12 لاعب بثقة، وهي اتأكدت إن العدد الصح 11."
+    },
+    "concrete_representation": "'Sure but true?' cards: each shows a chatbot answer with a confidence meter; the child picks 'check it' and flips the card to a trusted source.",
+    "transfer_contexts": [
+     "A chatbot giving the wrong opening time for the Egyptian Museum.",
+     "A homework answer with a made-up name of a scientist."
+    ],
+    "mastery_evidence": [
+     "Says confident tone is not evidence.",
+     "Picks out the checkable detail in a chatbot answer.",
+     "Checks it with a trusted source and corrects it."
+    ],
+    "accuracy_notes": [
+     "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+     "Football fact: 11 players per team on the field, including the goalkeeper."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 4 (Natural Interaction)",
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Stanford SHEG Civic Online Reasoning"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L11.s3",
+   "name": {
+    "ar": "يتحقق من المصادر",
+    "en": "Check facts with sources"
+   },
+   "card": {
+    "skill_id": "ai.L11.s3",
+    "key_idea_en": "To check an AI answer, find the same fact in at least one trusted source, like a textbook, an official website or an expert.",
+    "key_idea_ar": "عشان تتأكد من إجابة الذكاء الاصطناعي، دور على نفس المعلومة في مصدر موثوق زي كتاب المدرسة أو موقع رسمي أو متخصص.",
+    "why_it_matters_en": "Sources let you prove a fact and show others where it came from.",
+    "why_it_matters_ar": "المصادر بتخليك تثبت الحقيقة وتوري الناس جت منين.",
+    "vocabulary": [
+     {
+      "en": "source",
+      "ar": "مصدر"
+     },
+     {
+      "en": "trusted",
+      "ar": "موثوق"
+     },
+     {
+      "en": "official",
+      "ar": "رسمي"
+     },
+     {
+      "en": "check",
+      "ar": "يتأكد"
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Give one sign that an answer might be confidently wrong.",
+     "question_ar": "قول علامة إن الإجابة ممكن تكون غلط رغم إنها واثقة.",
+     "expected": "It has exact details I have not checked; sure tone is not proof."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L11.s3.1",
+      "belief_en": "Any website is a good source.",
+      "belief_ar": "أي موقع مصدر كويس.",
+      "fix_en": "Compare an official ministry page and an anonymous post; ask who wrote it and how they know."
+     },
+     {
+      "id": "mc.ai.L11.s3.2",
+      "belief_en": "If the chatbot gives a link, the fact is checked.",
+      "belief_ar": "لو الشات بوت حط لينك يبقى المعلومة متأكد منها.",
+      "fix_en": "Open the link: sometimes it does not exist or says something else. Read the source yourself."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A chatbot tells Tasneem: 'The Cairo Metro Line 1 opened in 1987.' She checks.",
+     "steps_en": [
+      "Find the checkable fact: the year Line 1 opened.",
+      "Choose a trusted source: the official metro authority website or a school book.",
+      "Compare: the source says Line 1 opened in 1987.",
+      "The fact matches, so she can use it and write the source."
+     ],
+     "answer_en": "The fact is confirmed by a trusted source; she notes the source with it.",
+     "summary_ar": "تسنيم اتأكدت من سنة افتتاح الخط الأول للمترو من مصدر رسمي، ولقيتها مطابقة فكتبت المصدر."
+    },
+    "concrete_representation": "A 'fact check' clipboard: AI claim at the top, three source cards (official site, school book, random post) to choose from, and a match / no-match stamp.",
+    "transfer_contexts": [
+     "Checking a match result a friend posted.",
+     "Checking a health tip sent in the family WhatsApp with a doctor or official health page."
+    ],
+    "mastery_evidence": [
+     "Finds the checkable claim in an AI answer.",
+     "Picks a trusted source over an anonymous one and says why.",
+     "Reports whether the claim matched and names the source."
+    ],
+    "accuracy_notes": [
+     "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+     "AI-provided links can be wrong or not exist; always open and read the source."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Stanford SHEG Civic Online Reasoning"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L11.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L11.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L11.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L11.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L11.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L11.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+    "Football fact: 11 players per team on the field, including the goalkeeper."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L11.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+    "Football fact: 11 players per team on the field, including the goalkeeper."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L11.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+    "Football fact: 11 players per team on the field, including the goalkeeper."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L11.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+    "Football fact: 11 players per team on the field, including the goalkeeper."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L11.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+    "AI-provided links can be wrong or not exist; always open and read the source."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L11.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+    "AI-provided links can be wrong or not exist; always open and read the source."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L11.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+    "AI-provided links can be wrong or not exist; always open and read the source."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L11.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+    "AI-provided links can be wrong or not exist; always open and read the source."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L11.s1",
+    "ai.L11.s2",
+    "ai.L11.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right.",
+    "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+    "Football fact: 11 players per team on the field, including the goalkeeper.",
+    "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+    "AI-provided links can be wrong or not exist; always open and read the source."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L11.s1",
+    "ai.L11.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right.",
+    "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+    "Football fact: 11 players per team on the field, including the goalkeeper."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L11.s3",
+    "ai.L11.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+    "AI-provided links can be wrong or not exist; always open and read the source.",
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L11.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L11.s1",
+    "ai.L11.s2",
+    "ai.L11.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Large language models predict tokens (pieces of words); at band B say 'words'.",
+    "Do not say the chatbot knows, thinks or understands; it predicts.",
+    "Never teach that chatbots are always right.",
+    "Language models can produce false statements fluently; this is often called hallucination (introduced fully at level 15).",
+    "Football fact: 11 players per team on the field, including the goalkeeper.",
+    "Cairo Metro Line 1 opened in 1987; if a generated variant uses a different fact, the factory must verify it first.",
+    "AI-provided links can be wrong or not exist; always open and read the source."
+   ]
+  }
+ ]
+}

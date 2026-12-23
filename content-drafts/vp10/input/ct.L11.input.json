@@ -1,0 +1,733 @@
+{
+ "domain": "ct",
+ "level": 11,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L11.s1",
+   "name": {
+    "ar": "يعمل بالعكس",
+    "en": "Work backwards"
+   },
+   "card": {
+    "skill_id": "ct.L11.s1",
+    "key_idea_en": "Working backwards means starting from the end you know and undoing each step in reverse order to find the start.",
+    "key_idea_ar": "إنك تشتغل بالعكس يعني تبدأ من النهاية اللي عارفها وتلغي كل خطوة بالعكس لحد ما توصل للبداية.",
+    "why_it_matters_en": "Some problems are easy from the end and hard from the start.",
+    "why_it_matters_ar": "فيه مسائل سهلة من الآخر وصعبة من الأول.",
+    "vocabulary": [
+     {
+      "en": "work backwards",
+      "ar": "يشتغل بالعكس"
+     },
+     {
+      "en": "undo",
+      "ar": "يلغي"
+     },
+     {
+      "en": "reverse",
+      "ar": "عكس"
+     },
+     {
+      "en": "start",
+      "ar": "البداية"
+     },
+     {
+      "en": "end",
+      "ar": "النهاية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is the opposite of adding 10?",
+     "question_ar": "إيه عكس إنك تزود 10؟",
+     "expected": "Subtracting 10."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L11.s1.1",
+      "belief_en": "I can undo the steps in the same order they happened.",
+      "belief_ar": "ممكن ألغي الخطوات بنفس ترتيبها.",
+      "fix_en": "Use the shoes-and-socks example: you put socks then shoes on, but take off shoes first."
+     },
+     {
+      "id": "mc.ct.L11.s1.2",
+      "belief_en": "To undo 'spent', I subtract again.",
+      "belief_ar": "عشان ألغي \"صرف\" أطرح تاني.",
+      "fix_en": "Undoing spending means adding the money back."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Youssef had some money. He spent 15 pounds on koshary, then his grandma gave him 10 pounds. Now he has 40 pounds. How much did he start with?",
+     "steps_en": [
+      "End: 40 pounds.",
+      "Undo the last step (grandma gave 10): 40 - 10 = 30.",
+      "Undo the step before (spent 15): 30 + 15 = 45.",
+      "Check forwards: 45 - 15 = 30, 30 + 10 = 40."
+     ],
+     "answer_en": "He started with 45 pounds.",
+     "summary_ar": "بدأنا من الآخر: 40 ناقص 10 يبقى 30، وبعدين 30 زائد 15 يبقى 45 جنيه."
+    },
+    "concrete_representation": "A step track with arrows forwards; a 'rewind' button reverses each arrow and flips its operation (+ becomes -, - becomes +).",
+    "transfer_contexts": [
+     "Working out what time to leave home to reach the match by 5 o'clock.",
+     "Working out the start of a recipe timeline for iftar at sunset."
+    ],
+    "mastery_evidence": [
+     "Undoes steps in reverse order with opposite operations.",
+     "Checks the answer forwards.",
+     "Chooses working backwards when the end is known."
+    ],
+    "accuracy_notes": [
+     "Keep arithmetic within band B (whole numbers, small amounts)."
+    ],
+    "source_refs": [
+     "Polya 1945 (How to Solve It)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L11.s2",
+   "name": {
+    "ar": "يرسم المسألة",
+    "en": "Draw it"
+   },
+   "card": {
+    "skill_id": "ct.L11.s2",
+    "key_idea_en": "Drawing the problem turns words into a picture you can count and check, which often shows the answer.",
+    "key_idea_ar": "لما ترسم المسألة بتحول الكلام لصورة تقدر تعدها وتراجعها، وده غالبا بيوريك الإجابة.",
+    "why_it_matters_en": "A drawing catches mistakes that are easy to make in your head.",
+    "why_it_matters_ar": "الرسمة بتمسك غلطات سهل تحصل في دماغك.",
+    "vocabulary": [
+     {
+      "en": "draw",
+      "ar": "يرسم"
+     },
+     {
+      "en": "diagram",
+      "ar": "رسم توضيحي"
+     },
+     {
+      "en": "count",
+      "ar": "يعد"
+     },
+     {
+      "en": "check",
+      "ar": "يراجع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Work backwards: after adding 5 you have 12. What did you start with?",
+     "question_ar": "اشتغل بالعكس: بعد ما زودت 5 بقى معاك 12. بدأت بكام؟",
+     "expected": "7."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L11.s2.1",
+      "belief_en": "Drawings are only for art, not for maths or logic.",
+      "belief_ar": "الرسم للفن بس، مش للحساب والمنطق.",
+      "fix_en": "Solve the fence problem in the head first and then by drawing; compare answers."
+     },
+     {
+      "id": "mc.ct.L11.s2.2",
+      "belief_en": "The drawing must be beautiful.",
+      "belief_ar": "الرسمة لازم تبقى حلوة.",
+      "fix_en": "Use dots and lines only; a quick sketch works."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A fence is 10 metres long. There is a post every 2 metres, including at both ends. How many posts?",
+     "steps_en": [
+      "Draw a line and mark 0, 2, 4, 6, 8, 10 metres.",
+      "Put a post at each mark.",
+      "Count the posts: 0, 2, 4, 6, 8, 10 -> 6 posts.",
+      "Note: 10 / 2 = 5 gaps, but posts = gaps + 1."
+     ],
+     "answer_en": "6 posts (5 gaps plus 1).",
+     "summary_ar": "رسمنا خط وحطينا عامود كل 2 متر من 0 لـ 10، فطلعوا 6 عواميد."
+    },
+    "concrete_representation": "A sketch pad with a number line, dot and line tools, and a counter that tallies dots the child places.",
+    "transfer_contexts": [
+     "Planting trees along the school wall.",
+     "Seats in a row at a wedding with gaps between them."
+    ],
+    "mastery_evidence": [
+     "Draws a simple diagram for a word problem.",
+     "Uses the drawing to count and answer.",
+     "Explains the gaps-vs-posts idea."
+    ],
+    "accuracy_notes": [
+     "The fencepost error (answering 5) is a common misconception; the drawing should reveal it."
+    ],
+    "source_refs": [
+     "Polya 1945 (How to Solve It)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L11.s3",
+   "name": {
+    "ar": "يجرب حالة أبسط",
+    "en": "Try a simpler case"
+   },
+   "card": {
+    "skill_id": "ct.L11.s3",
+    "key_idea_en": "When a problem is too big, try a smaller version, look for a pattern, then use the pattern on the big problem.",
+    "key_idea_ar": "لما المسألة تبقى كبيرة، جرب نسخة أصغر، ودور على نمط، وبعدين استخدم النمط في المسألة الكبيرة.",
+    "why_it_matters_en": "Small cases are easy to check and often reveal the rule.",
+    "why_it_matters_ar": "الحالات الصغيرة سهل تراجعها وغالبا بتكشف القاعدة.",
+    "vocabulary": [
+     {
+      "en": "simpler case",
+      "ar": "حالة أبسط"
+     },
+     {
+      "en": "pattern",
+      "ar": "نمط"
+     },
+     {
+      "en": "table",
+      "ar": "جدول"
+     },
+     {
+      "en": "rule",
+      "ar": "قاعدة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Draw: how many posts for a 6-metre fence, one every 2 metres, both ends?",
+     "question_ar": "ارسم: كام عامود لسور 6 متر، عامود كل 2 متر من الطرفين؟",
+     "expected": "4."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L11.s3.1",
+      "belief_en": "Small cases are a waste of time.",
+      "belief_ar": "الحالات الصغيرة تضييع وقت.",
+      "fix_en": "Try the big case directly and get lost; then build a table of small cases and see the rule."
+     },
+     {
+      "id": "mc.ct.L11.s3.2",
+      "belief_en": "One small case is enough to find the rule.",
+      "belief_ar": "حالة صغيرة واحدة كفاية ألاقي القاعدة.",
+      "fix_en": "Check at least 3 small cases before trusting a pattern."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "6 friends shake hands once with each other. How many handshakes?",
+     "steps_en": [
+      "2 friends: 1 handshake.",
+      "3 friends: 3. 4 friends: 6.",
+      "Pattern: each new friend shakes hands with everyone already there: +2, +3, +4 ...",
+      "5 friends: 6 + 4 = 10. 6 friends: 10 + 5 = 15."
+     ],
+     "answer_en": "15 handshakes.",
+     "summary_ar": "جربنا 2 و3 و4 أصحاب ولقينا النمط، وبعدين وصلنا لـ 15 سلام لـ 6 أصحاب."
+    },
+    "concrete_representation": "A handshake builder: dots for friends and lines for handshakes, with a table that fills as the child adds friends.",
+    "transfer_contexts": [
+     "How many matches in a mini-league where every team plays every other once.",
+     "How many tiles for bigger and bigger square patterns."
+    ],
+    "mastery_evidence": [
+     "Builds a table of at least 3 small cases.",
+     "States the pattern in words.",
+     "Uses it to solve the big case and checks."
+    ],
+    "accuracy_notes": [
+     "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15."
+    ],
+    "source_refs": [
+     "Polya 1945 (How to Solve It)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L11.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L11.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep arithmetic within band B (whole numbers, small amounts)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L11.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep arithmetic within band B (whole numbers, small amounts)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L11.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep arithmetic within band B (whole numbers, small amounts)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L11.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Keep arithmetic within band B (whole numbers, small amounts)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L11.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The fencepost error (answering 5) is a common misconception; the drawing should reveal it."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L11.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The fencepost error (answering 5) is a common misconception; the drawing should reveal it."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L11.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The fencepost error (answering 5) is a common misconception; the drawing should reveal it."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L11.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The fencepost error (answering 5) is a common misconception; the drawing should reveal it."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L11.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L11.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L11.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L11.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L11.s1",
+    "ct.L11.s2",
+    "ct.L11.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Keep arithmetic within band B (whole numbers, small amounts).",
+    "The fencepost error (answering 5) is a common misconception; the drawing should reveal it.",
+    "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L11.s1",
+    "ct.L11.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Keep arithmetic within band B (whole numbers, small amounts).",
+    "The fencepost error (answering 5) is a common misconception; the drawing should reveal it."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L11.s3",
+    "ct.L11.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15.",
+    "Keep arithmetic within band B (whole numbers, small amounts)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L11.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L11.s1",
+    "ct.L11.s2",
+    "ct.L11.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Keep arithmetic within band B (whole numbers, small amounts).",
+    "The fencepost error (answering 5) is a common misconception; the drawing should reveal it.",
+    "Handshakes for n people = n x (n - 1) / 2; for 6 people = 15."
+   ]
+  }
+ ]
+}

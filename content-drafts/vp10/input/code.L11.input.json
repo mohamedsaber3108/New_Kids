@@ -1,0 +1,760 @@
+{
+ "domain": "code",
+ "level": 11,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L11.s1",
+   "name": {
+    "ar": "يكتشف التصادم",
+    "en": "Detect collisions"
+   },
+   "card": {
+    "skill_id": "code.L11.s1",
+    "key_idea_en": "A collision check asks 'am I touching it?' again and again inside a forever loop.",
+    "key_idea_ar": "فحص التصادم بيسأل 'أنا لامسه؟' تاني وتاني جوه 'على طول'.",
+    "why_it_matters_en": "Collisions are how games know when you catch, hit or reach something.",
+    "why_it_matters_ar": "التصادم هو اللي بيعرّف اللعبة إنك مسكت أو خبطت أو وصلت.",
+    "vocabulary": [
+     {
+      "en": "collision",
+      "ar": "تصادم"
+     },
+     {
+      "en": "touching",
+      "ar": "لامس"
+     },
+     {
+      "en": "forever",
+      "ar": "على طول"
+     },
+     {
+      "en": "sprite",
+      "ar": "شخصية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Why do we put an if-block inside a forever loop?",
+     "question_ar": "ليه بنحط 'لو' جوه 'على طول'؟",
+     "expected": "So it keeps checking."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L11.s1.1",
+      "belief_en": "Checking once at the start is enough.",
+      "belief_ar": "يكفي أسأل مرة واحدة في الأول.",
+      "fix_en": "Run the check without forever: the catch never counts. Add forever and it works."
+     },
+     {
+      "id": "mc.code.L11.s1.2",
+      "belief_en": "Two sprites touch only if their centres meet.",
+      "belief_ar": "الشخصيتين بيتلمسوا بس لو نصهم في نص بعض.",
+      "fix_en": "Show that 'touching' works on the visible edges of the costumes."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Basmala's basket must catch falling guavas. Basket script: [forever] {[if touching Guava then [play pop] [broadcast caught]]}.",
+     "steps_en": [
+      "The guava falls; each loop round, the basket checks 'touching Guava?'.",
+      "Rounds 1 to 20: not touching, nothing happens.",
+      "Round 21: edges touch: true, so the pop plays and 'caught' is sent.",
+      "The guava script answers 'caught' by moving to the top again."
+     ],
+     "answer_en": "The catch is detected the moment the edges touch, because the check repeats.",
+     "summary_ar": "السلة بتسأل كل لفة، وأول ما تلمس الجوافة الصوت بيشتغل."
+    },
+    "concrete_representation": "Two paper shapes on a table: slide them together and say 'touch' the moment any edge meets.",
+    "transfer_contexts": [
+     "A car parking sensor that beeps when it gets close.",
+     "Tag game in the street: you are 'it' when touched."
+    ],
+    "mastery_evidence": [
+     "Uses 'touching' inside a forever loop.",
+     "Makes something happen once per collision.",
+     "Explains why the check must repeat."
+    ],
+    "accuracy_notes": [
+     "'touching' uses costume pixels/edges, not centres.",
+     "A sprite touching for several frames triggers the if every frame unless moved or flagged."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "CSTA 2-AP-12",
+     "Brennan & Resnick 2012: concepts 'conditionals' and 'events'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L11.s2",
+   "name": {
+    "ar": "يتتبع النقاط والأرواح",
+    "en": "Track score and lives"
+   },
+   "card": {
+    "skill_id": "code.L11.s2",
+    "key_idea_en": "A game can track score and lives with two variables: reset them at the start, then change them when events happen.",
+    "key_idea_ar": "اللعبة تقدر تتابع النقط والأرواح بمتغيرين: نرجّعهم في الأول ونغيرهم مع الأحداث.",
+    "why_it_matters_en": "Score and lives give the player goals and a fair challenge.",
+    "why_it_matters_ar": "النقط والأرواح بيدوا اللاعب هدف وتحدي عادل.",
+    "vocabulary": [
+     {
+      "en": "score",
+      "ar": "نقط"
+     },
+     {
+      "en": "lives",
+      "ar": "أرواح"
+     },
+     {
+      "en": "reset",
+      "ar": "يرجّع للبداية"
+     },
+     {
+      "en": "variable",
+      "ar": "متغير"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does 'change lives by -1' do if lives is 3?",
+     "question_ar": "'غيّر الأرواح بمقدار -1' تعمل إيه لو الأرواح 3؟",
+     "expected": "Lives becomes 2."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L11.s2.1",
+      "belief_en": "While the player keeps touching the coin, the score should go up only once by itself.",
+      "belief_ar": "طول ما اللاعب لامس العملة النقط هتزيد مرة واحدة لوحدها.",
+      "fix_en": "Watch the score jump by many points during one long touch; fix by moving the coin away right after scoring."
+     },
+     {
+      "id": "mc.code.L11.s2.2",
+      "belief_en": "Variables reset by themselves when a new game starts.",
+      "belief_ar": "المتغيرات بترجع لوحدها لما اللعبة تبدأ تاني.",
+      "fix_en": "Play twice without reset blocks and see lives start at 0. Add [set lives to 3] under the flag."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Moaz's game starts: [set score to 0] [set lives to 3]. Coin: +1 score then the coin jumps away. Rock: -1 life then the rock jumps away.",
+     "steps_en": [
+      "Start: score 0, lives 3.",
+      "Coin: score 1. Coin: score 2.",
+      "Rock: lives 2.",
+      "Coin: score 3. Rock: lives 1."
+     ],
+     "answer_en": "score = 3, lives = 1",
+     "summary_ar": "بدأ بـ 0 نقط و3 أرواح، وفي الآخر بقى 3 نقط وروح واحدة."
+    },
+    "concrete_representation": "Two jars, one for score beads and one for 3 heart tokens, refilled at each new game.",
+    "transfer_contexts": [
+     "Counting goals and remaining time in a football match.",
+     "A class quiz where each team has 3 chances."
+    ],
+    "mastery_evidence": [
+     "Resets score and lives under the start event.",
+     "Changes each variable once per event.",
+     "Traces a short game and gives both final values."
+    ],
+    "accuracy_notes": [
+     "Move the touched object or use a flag so one touch counts once.",
+     "Never show lives as a pressure tactic; avoid 'last chance' copy (banned)."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-09",
+     "CSTA 2-AP-11",
+     "Brennan & Resnick 2012: concept 'data'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L11.s3",
+   "name": {
+    "ar": "يبرمج الفوز والخسارة",
+    "en": "Program win/lose states"
+   },
+   "card": {
+    "skill_id": "code.L11.s3",
+    "key_idea_en": "A game ends with a win or game-over state when a variable reaches a target, checked again and again.",
+    "key_idea_ar": "اللعبة بتخلص بفوز أو بنهاية اللعب لما المتغير يوصل لهدف، وبنفضل نسأل.",
+    "why_it_matters_en": "Clear win and end rules make a game feel complete and fair.",
+    "why_it_matters_ar": "قواعد الفوز والنهاية الواضحة بتخلي اللعبة كاملة وعادلة.",
+    "vocabulary": [
+     {
+      "en": "win",
+      "ar": "فوز"
+     },
+     {
+      "en": "game over",
+      "ar": "انتهت اللعبة"
+     },
+     {
+      "en": "target",
+      "ar": "هدف"
+     },
+     {
+      "en": "greater than or equal",
+      "ar": "أكبر من أو يساوي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How do you show the score on screen?",
+     "question_ar": "بتعرض النقط على الشاشة إزاي؟",
+     "expected": "Show the variable or use say with join."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L11.s3.1",
+      "belief_en": "Checking 'score = 10' always works.",
+      "belief_ar": "السؤال 'النقط = 10' دايمًا ينفع.",
+      "fix_en": "If coins give +2 from 9, the score jumps to 11 and never equals 10. Use 'score > 9' or a ≥ check."
+     },
+     {
+      "id": "mc.code.L11.s3.2",
+      "belief_en": "After the win message the game stops by itself.",
+      "belief_ar": "بعد رسالة الفوز اللعبة بتقف لوحدها.",
+      "fix_en": "Show the sprites still moving after the message; add [stop all] or switch to a win backdrop."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Marwan's game: big coins give +2. Score starts at 9. Win check: [forever] {[if score = 10 then win]}.",
+     "steps_en": [
+      "Big coin: score 9 + 2 = 11.",
+      "Is 11 = 10? No. The win never happens: bug.",
+      "Fix: [if score > 9 then [switch backdrop to Win] [stop all]].",
+      "Is 11 > 9? Yes. Win shows, and the game stops."
+     ],
+     "answer_en": "Use 'score > 9' (at least 10) plus stop all.",
+     "summary_ar": "النقط نطت من 9 لـ 11، فلازم نسأل 'أكبر من 9' مش 'يساوي 10'."
+    },
+    "concrete_representation": "A finish line drawn as a wide band, not a thin line, so a big jump still lands past it.",
+    "transfer_contexts": [
+     "A school race ends when a runner crosses the line, even if they run past it.",
+     "Saving pocket money: the goal is reached at 50 pounds or more."
+    ],
+    "mastery_evidence": [
+     "Writes a win check that cannot be skipped.",
+     "Stops or changes the game state after win or game over.",
+     "Tests the end states on purpose."
+    ],
+    "accuracy_notes": [
+     "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+     "A forever loop must contain the end check."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-12",
+     "CSTA 1B-AP-15",
+     "Brennan & Resnick 2012: concepts 'conditionals' and 'operators'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L11.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L11.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L11.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L11.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L11.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L11.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Move the touched object or use a flag so one touch counts once.",
+    "Never show lives as a pressure tactic; avoid 'last chance' copy (banned)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L11.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Move the touched object or use a flag so one touch counts once.",
+    "Never show lives as a pressure tactic; avoid 'last chance' copy (banned)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L11.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Move the touched object or use a flag so one touch counts once.",
+    "Never show lives as a pressure tactic; avoid 'last chance' copy (banned)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L11.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Move the touched object or use a flag so one touch counts once.",
+    "Never show lives as a pressure tactic; avoid 'last chance' copy (banned)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L11.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+    "A forever loop must contain the end check."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L11.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+    "A forever loop must contain the end check."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L11.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+    "A forever loop must contain the end check."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L11.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+    "A forever loop must contain the end check."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L11.s1",
+    "code.L11.s2",
+    "code.L11.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged.",
+    "Move the touched object or use a flag so one touch counts once.",
+    "Never show lives as a pressure tactic; avoid 'last chance' copy (banned).",
+    "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+    "A forever loop must contain the end check."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L11.s1",
+    "code.L11.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged.",
+    "Move the touched object or use a flag so one touch counts once.",
+    "Never show lives as a pressure tactic; avoid 'last chance' copy (banned)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L11.s3",
+    "code.L11.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+    "A forever loop must contain the end check.",
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L11.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L11.s1",
+    "code.L11.s2",
+    "code.L11.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "'touching' uses costume pixels/edges, not centres.",
+    "A sprite touching for several frames triggers the if every frame unless moved or flagged.",
+    "Move the touched object or use a flag so one touch counts once.",
+    "Never show lives as a pressure tactic; avoid 'last chance' copy (banned).",
+    "Avoid banned copy: never 'you will lose' / 'هتخسر'; use 'Game over' / 'انتهت اللعبة' and an encouraging retry.",
+    "A forever loop must contain the end check."
+   ]
+  }
+ ]
+}

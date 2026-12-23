@@ -1,0 +1,159 @@
+{
+ "domain": "eng",
+ "level": 11,
+ "skills": {
+  "eng.L11.s1": {
+   "intro": {"ar": "يلا نعرف النص بيتكلم عن إيه في الأساس!", "en": "Let's find what a text is mostly about!"},
+   "worked": {"ar": "الجمال حيوانات صحراء ممتازة. تقدر تمشي أياما من غير ماء.", "en": "Camels are good desert animals. They can walk for days without water."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الفكرة الرئيسية هي موضوع النص كله.", "en": "The main idea is what the whole text is about."}, "why": {"ar": "هي تغطي كل الجمل.", "en": "It covers all the sentences."}, "wrong_why": {"ar": "لأنها أكثر جملة مثيرة.", "en": "Because it is the most exciting sentence."}},
+    {"id": "t2", "text": {"ar": "التفاصيل تدعم الفكرة الرئيسية.", "en": "Details support the main idea."}, "why": {"ar": "هي تعطي حقائق عن الفكرة الرئيسية.", "en": "They give facts about the main idea."}, "wrong_why": {"ar": "لأن التفاصيل تحل محل الفكرة الرئيسية.", "en": "Because details replace the main idea."}},
+    {"id": "t3", "text": {"ar": "العنوان يساعدنا على إيجاد الفكرة الرئيسية.", "en": "The title helps us find the main idea."}, "why": {"ar": "هو يقول عن ماذا يتحدث النص.", "en": "It tells what the text is about."}, "wrong_why": {"ar": "لأن العنوان للزينة فقط.", "en": "Because the title is only decoration."}},
+    {"id": "t4", "text": {"ar": "الجملة الأولى تقول الفكرة الرئيسية في كثير من الأحيان.", "en": "The first sentence often tells the main idea."}, "why": {"ar": "الكاتبون يبدأون كثيرا بفكرتهم الكبيرة.", "en": "Writers often start with their big idea."}, "wrong_why": {"ar": "لأن أول كلمة هي الفكرة الرئيسية دائما.", "en": "Because the first word is always the main idea."}},
+    {"id": "t5", "text": {"ar": "نختبر الفكرة: هل كل الجمل تناسبها؟", "en": "We test an idea: do all sentences fit under it?"}, "why": {"ar": "الفكرة الرئيسية تغطي النص كله.", "en": "A main idea covers the whole text."}, "wrong_why": {"ar": "لأن جملة واحدة تناسبها تكفي.", "en": "Because one sentence fitting is enough."}},
+    {"id": "t6", "text": {"ar": "“تقدر الجمال أن تمشي أياما” تفصيلة.", "en": "“Camels can walk for days” is a detail."}, "why": {"ar": "هي تغطي جزءا واحدا من النص.", "en": "It covers only one part of the text."}, "wrong_why": {"ar": "لأنها النص كله.", "en": "Because it is the whole text."}},
+    {"id": "f1", "text": {"ar": "الفكرة الرئيسية هي أكثر تفصيلة مثيرة.", "en": "The main idea is the most interesting detail."}, "why": {"ar": "الفكرة الرئيسية تغطي النص كله.", "en": "The main idea covers the whole text."}, "wrong_why": {"ar": "لأن الحقائق المثيرة هي الأهم.", "en": "Because exciting facts are the most important."}},
+    {"id": "f2", "text": {"ar": "الفكرة الرئيسية هي أول كلمة دائما.", "en": "The main idea is always the first word."}, "why": {"ar": "ننظر إلى العنوان والجملة الأولى ثم نختبر.", "en": "We check the title and first sentence, then test."}, "wrong_why": {"ar": "لأن الكاتبين يضعون الفكرة الرئيسية أولا دائما.", "en": "Because writers always put the main idea first."}},
+    {"id": "f3", "text": {"ar": "التفصيلة تغطي النص كله.", "en": "A detail covers the whole text."}, "why": {"ar": "التفصيلة تغطي جزءا واحدا فقط.", "en": "A detail covers only one part."}, "wrong_why": {"ar": "لأن كل تفصيلة موجودة في كل جملة.", "en": "Because every detail is in every sentence."}},
+    {"id": "f4", "text": {"ar": "نتجاهل العنوان.", "en": "We should skip the title."}, "why": {"ar": "العنوان يساعدنا على إيجاد الفكرة الرئيسية.", "en": "The title helps us find the main idea."}, "wrong_why": {"ar": "لأن العنوان تفصيلة.", "en": "Because the title is a detail."}},
+    {"id": "f5", "text": {"ar": "“أقدامها العريضة لا تغوص” هي الفكرة الرئيسية لنص الجمال.", "en": "“Their feet do not sink” is the main idea of the camel text."}, "why": {"ar": "هي تفصيلة واحدة عن أقدام الجمال.", "en": "It is one detail about camel feet."}, "wrong_why": {"ar": "لأنها أكثر حقيقة مفاجئة في النص.", "en": "Because it is the most surprising fact."}},
+    {"id": "f6", "text": {"ar": "الفكرة الرئيسية والتفاصيل لهما المعنى نفسه.", "en": "The main idea and details mean the same thing."}, "why": {"ar": "الفكرة الرئيسية كبيرة، والتفاصيل حقائق صغيرة.", "en": "The main idea is big, details are small facts."}, "wrong_why": {"ar": "لأن الاثنتين موجودتان في النص.", "en": "Because both are in the text."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الجمال تعيش في الصحراء. تمشي لمسافات طويلة. أقدامها لا تغوص. إيه الفكرة الرئيسية؟", "en": "Camels live in the desert. They walk far. Their feet do not sink. What is the main idea?"}, "options": [{"id": "a", "text": {"ar": "مدى عرض أقدام الجمال", "en": "How wide camel feet are"}}, {"id": "b", "text": {"ar": "الجمال حيوانات صحراء ممتازة", "en": "Camels are good desert animals"}}, {"id": "c", "text": {"ar": "المدة التي تستطيع الجمال أن تمشيها", "en": "How long camels can walk"}}], "answer": "b", "explain": {"ar": "الفكرة دي بتغطي كل الجمل.", "en": "This idea covers all the sentences."}},
+    {"id": "c2", "stem": {"ar": "العنوان: حديقة مدرستنا. الطلاب يزرعون البذور ويسقون الزهور كل يوم. إيه الفكرة الرئيسية؟", "en": "Title: Our School Garden. Students plant seeds and water the flowers every day. What is the main idea?"}, "options": [{"id": "a", "text": {"ar": "البذور أشياء صغيرة جدا", "en": "Seeds are very small things"}}, {"id": "b", "text": {"ar": "الزهور قد تكون حمراء أو صفراء", "en": "Flowers can be red or yellow"}}, {"id": "c", "text": {"ar": "الطلاب يعتنون بالحديقة", "en": "Students look after the garden"}}], "answer": "c", "explain": {"ar": "العنوان والجملة بيقولوا الطلاب بيعتنوا بالحديقة.", "en": "The title and sentence say students look after the garden."}},
+    {"id": "c3", "stem": {"ar": "العنوان: سوق مزدحم. ناس كتير بتتسوق هناك. بيشتروا فاكهة وعيش. أنهي جملة هي تفصيلة؟", "en": "Title: A Busy Market. Many people shop there. They buy fruit and bread. Which sentence is a detail?"}, "options": [{"id": "a", "text": {"ar": "هم يشترون الفاكهة والخبز.", "en": "They buy fruit and bread."}}, {"id": "b", "text": {"ar": "السوق مكان مزدحم.", "en": "The market is a busy place."}}, {"id": "c", "text": {"ar": "الأسواق أماكن ممتعة.", "en": "Markets are fun places."}}], "answer": "a", "explain": {"ar": "الجملة دي بتغطي جزء واحد بس.", "en": "This sentence covers only one part."}},
+    {"id": "c4", "stem": {"ar": "في يوم إعادة التدوير، أنهي اختبار بيفحص الفكرة الرئيسية؟", "en": "On recycling day, which test checks a main idea?"}, "options": [{"id": "a", "text": {"ar": "هل هي أول كلمة؟", "en": "Is it the first word?"}}, {"id": "b", "text": {"ar": "هل كل الجمل تناسبها؟", "en": "Do all sentences fit under it?"}}, {"id": "c", "text": {"ar": "هل هي أطول جملة؟", "en": "Is it the longest sentence?"}}], "answer": "b", "explain": {"ar": "الفكرة الرئيسية لازم تغطي النص كله.", "en": "A main idea must cover the whole text."}},
+    {"id": "c5", "stem": {"ar": "الأتوبيس بيتحرك الساعة 8. بنشتري التذاكر. بنزور المتحف. أنهي عنوان يناسب أكتر؟", "en": "The bus leaves at 8. We buy tickets. We visit the museum. Which title fits best?"}, "options": [{"id": "a", "text": {"ar": "شراء التذاكر", "en": "Buying Tickets"}}, {"id": "b", "text": {"ar": "الأتوبيس", "en": "The Bus"}}, {"id": "c", "text": {"ar": "رحلتنا إلى المتحف", "en": "Our Museum Trip"}}], "answer": "c", "explain": {"ar": "العنوان ده بيغطي كل الجمل.", "en": "This title covers all the sentences."}},
+    {"id": "c6", "stem": {"ar": "النحل يصنع العسل. النحل يعيش في خلايا. النحل يساعد الزهور. إيه الفكرة الرئيسية؟", "en": "Bees make honey. Bees live in hives. Bees help flowers. What is the main idea?"}, "options": [{"id": "a", "text": {"ar": "حقائق عن النحل", "en": "Facts about bees"}}, {"id": "b", "text": {"ar": "النحل يعيش في خلايا", "en": "Bees live in hives"}}, {"id": "c", "text": {"ar": "العسل حلو المذاق", "en": "Honey is sweet to eat"}}], "answer": "a", "explain": {"ar": "الفكرة دي بتغطي الجمل التلاتة.", "en": "This idea covers all three sentences."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتجد الفكرة الرئيسية.", "en": "Order the steps to find the main idea."}, "items": [{"id": "i1", "text": {"ar": "اقرأ العنوان والجملة الأولى.", "en": "Read the title and the first sentence."}}, {"id": "i2", "text": {"ar": "خمن الفكرة الرئيسية.", "en": "Guess the main idea."}}, {"id": "i3", "text": {"ar": "اقرأ بقية النص واختبر: هل كل الجمل تناسبها؟", "en": "Read the rest and test: do all sentences fit under it?"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات إيجاد الفكرة الرئيسية لنص الجمال.", "en": "Order the steps to find the main idea of the camel text."}, "items": [{"id": "i1", "text": {"ar": "اقرأ العنوان والجملة الأولى: الجمال حيوانات صحراء ممتازة.", "en": "Read the title and first sentence: Camels are good desert animals."}}, {"id": "i2", "text": {"ar": "افحص كل جملة: الماء والأقدام والحمل.", "en": "Check each sentence: water, feet, carrying."}}, {"id": "i3", "text": {"ar": "اختر الجملة التي تغطي الكل.", "en": "Choose the sentence that covers all."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى العنوان وإلى أول جملة.", "en": "Look at the title and the opening line."},
+    {"ar": "فكر: ما مقدار النص الذي يجب أن تغطيه الفكرة؟", "en": "Think about how much of the text the idea should cover."},
+    {"ar": "اختبر الفكرة مع كل جملة، واحدة بعد الأخرى.", "en": "Test the idea against each sentence, one by one."}
+   ],
+   "reflect": [
+    {"ar": "ما الفكرة الرئيسية لآخر نص قرأته؟", "en": "What is the main idea of the last text you read?"},
+    {"ar": "أي نص ستبحث فيه عن الفكرة الرئيسية؟", "en": "Which text will you search for a main idea?"}
+   ]
+  },
+  "eng.L11.s2": {
+   "intro": {"ar": "يلا نلاقي الحقائق في النص!", "en": "Let's find facts in a text!"},
+   "worked": {"ar": "رحلة هناء المدرسية يوم الثلاثاء. الأتوبيس بيتحرك الساعة 8.", "en": "Hana's school trip is on Tuesday. The bus leaves at 8 o'clock."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "التفاصيل حقائق في النص.", "en": "Details are facts in the text."}, "why": {"ar": "هي تجيب عن من وماذا وأين ومتى وكم.", "en": "They answer who, what, where, when and how many."}, "wrong_why": {"ar": "لأنها آراء في النص.", "en": "Because they are opinions in the text."}},
+    {"id": "t2", "text": {"ar": "الكلمة المهمة في السؤال تساعدنا على البحث السريع.", "en": "A key word from the question helps us scan."}, "why": {"ar": "نبحث عنها بسرعة في النص.", "en": "We look for it quickly in the text."}, "wrong_why": {"ar": "لأننا نقرأ كل كلمة ببطء.", "en": "Because we read every word slowly."}},
+    {"id": "t3", "text": {"ar": "سؤال أين يحتاج إلى مكان.", "en": "A where question needs a place."}, "why": {"ar": "المتحف مكان نذهب إليه.", "en": "The museum is a place."}, "wrong_why": {"ar": "لأن سؤال أين يحتاج إلى وقت.", "en": "Because a where question needs a time."}},
+    {"id": "t4", "text": {"ar": "سؤال متى يحتاج إلى وقت.", "en": "A when question needs a time."}, "why": {"ar": "الساعة 8 هي وقت.", "en": "At 8 o'clock is a time."}, "wrong_why": {"ar": "لأن سؤال متى يحتاج إلى شخص.", "en": "Because a when question needs a person."}},
+    {"id": "t5", "text": {"ar": "البحث السريع يعني النظر بسرعة إلى الكلمة المهمة.", "en": "Scanning means looking quickly for the key word."}, "why": {"ar": "ثم نقرأ ذلك الجزء بعناية.", "en": "Then we read that part carefully."}, "wrong_why": {"ar": "لأن المسح يعني قراءة كل كلمة.", "en": "Because scanning means reading every word."}},
+    {"id": "t6", "text": {"ar": "الإجابة الجيدة تناسب نوع السؤال.", "en": "A good answer fits the question type."}, "why": {"ar": "سؤال أين يطلب مكانا، فالإجابة مكان.", "en": "Where asks for a place, so the answer is a place."}, "wrong_why": {"ar": "لأن أي كلمة قرب الكلمة المهمة تصلح.", "en": "Because any word near the key word is fine."}},
+    {"id": "f1", "text": {"ar": "نقرأ كل كلمة ببطء لنجد تفصيلة واحدة.", "en": "We must read every word slowly to find one detail."}, "why": {"ar": "نبحث بسرعة عن الكلمة المهمة أولا.", "en": "We scan for the key word first."}, "wrong_why": {"ar": "لأن التفاصيل مخبأة في كل كلمة.", "en": "Because details hide in every word."}},
+    {"id": "f2", "text": {"ar": "الإجابة هي أي شيء قرب الكلمة المهمة.", "en": "The answer is anything near the key word."}, "why": {"ar": "لازم تناسب نوع السؤال.", "en": "It must fit the question type."}, "wrong_why": {"ar": "لأن الكلمة المهمة بجوار الإجابة دائما.", "en": "Because the key word is always next to the answer."}},
+    {"id": "f3", "text": {"ar": "الإجابة عن سؤال أين هي الكلمة التي بعد الكلمة المهمة مباشرة.", "en": "The answer to a where question is the word right after the key word."}, "why": {"ar": "الإجابة مكان، أينما كان في النص.", "en": "The answer is a place, wherever it is in the text."}, "wrong_why": {"ar": "لأن الإجابة تأتي دائما بعد الكلمة المهمة مباشرة.", "en": "Because the answer always comes right after the key word."}},
+    {"id": "f4", "text": {"ar": "نتوقف عن القراءة عندما نرى الكلمة المهمة.", "en": "We should stop reading when we see the key word."}, "why": {"ar": "نقرأ ذلك الجزء بعناية لنجد الإجابة.", "en": "Read that part carefully to find the answer."}, "wrong_why": {"ar": "لأن الكلمة المهمة هي الإجابة.", "en": "Because the key word is the answer."}},
+    {"id": "f5", "text": {"ar": "الكلمة المهمة هي أول كلمة في السؤال دائما.", "en": "The key word is always the first word of the question."}, "why": {"ar": "نختار الكلمة المهمة مثل الأتوبيس.", "en": "We pick the important word, like bus."}, "wrong_why": {"ar": "لأن الكلمة الأولى هي الأهم.", "en": "Because the first word is the most important."}},
+    {"id": "f6", "text": {"ar": "نضع خطا تحت الجملة كلها.", "en": "We should underline the whole sentence."}, "why": {"ar": "نضع خطا تحت الجزء الذي يجيب فقط.", "en": "We underline only the part that answers."}, "wrong_why": {"ar": "لأن الجملة كلها أضمن.", "en": "Because the whole sentence is safer."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الفصل يروح المتحف. الأتوبيس بيتحرك الساعة 8. الأتوبيس بيتحرك امتى؟", "en": "The class goes to the museum. The bus leaves at 8 o'clock. When does the bus leave?"}, "options": [{"id": "a", "text": {"ar": "المتحف", "en": "The museum"}}, {"id": "b", "text": {"ar": "الأتوبيس", "en": "The bus"}}, {"id": "c", "text": {"ar": "الساعة 8", "en": "At 8 o'clock"}}], "answer": "c", "explain": {"ar": "امتى بتطلب وقتا، والساعة 8 وقت.", "en": "When asks for a time, and 8 o'clock is a time."}},
+    {"id": "c2", "stem": {"ar": "منى بتخبز 12 كوكيز. بتحطها في علبة. منى بتخبز كام كوكيز؟", "en": "Mona bakes 12 cookies. She puts them in a box. How many cookies does Mona bake?"}, "options": [{"id": "a", "text": {"ar": "علبة", "en": "A box"}}, {"id": "b", "text": {"ar": "12 كوكيز", "en": "12 cookies"}}, {"id": "c", "text": {"ar": "منى", "en": "Mona"}}], "answer": "b", "explain": {"ar": "كام بتطلب رقما، والرقم 12.", "en": "How many asks for a number, and the number is 12."}},
+    {"id": "c3", "stem": {"ar": "مركب النيل بيتحرك من الرصيف الساعة 5. المركب بيتحرك من فين؟", "en": "The Nile boat leaves from the dock at 5 o'clock. Where does the boat leave from?"}, "options": [{"id": "a", "text": {"ar": "من الرصيف", "en": "From the dock"}}, {"id": "b", "text": {"ar": "الساعة 5", "en": "At 5 o'clock"}}, {"id": "c", "text": {"ar": "مركب النيل", "en": "The Nile boat"}}], "answer": "a", "explain": {"ar": "فين بتطلب مكانا، والرصيف مكان.", "en": "Where asks for a place, and the dock is a place."}},
+    {"id": "c4", "stem": {"ar": "علي عنده 3 ماعز و4 دجاجات. علي عنده كام دجاجة؟", "en": "Ali has 3 goats and 4 hens. How many hens does Ali have?"}, "options": [{"id": "a", "text": {"ar": "3", "en": "3"}}, {"id": "b", "text": {"ar": "علي", "en": "Ali"}}, {"id": "c", "text": {"ar": "4", "en": "4"}}], "answer": "c", "explain": {"ar": "الدجاج مكتوب جنب الرقم 4.", "en": "Hens is written next to the number 4."}},
+    {"id": "c5", "stem": {"ar": "الفريق يتدرب يوم الاثنين. المدربة سلمى. مين المدربة؟", "en": "The team trains on Monday. The coach is Salma. Who is the coach?"}, "options": [{"id": "a", "text": {"ar": "سلمى", "en": "Salma"}}, {"id": "b", "text": {"ar": "يوم الاثنين", "en": "Monday"}}, {"id": "c", "text": {"ar": "الفريق", "en": "The team"}}], "answer": "a", "explain": {"ar": "مين بتطلب شخصا، وسلمى شخص.", "en": "Who asks for a person, and Salma is a person."}},
+    {"id": "c6", "stem": {"ar": "السؤال: أين المتحف (وير إز ذا ميوزيم)؟ أنهي كلمة مهمة أكتر؟", "en": "Which is the best key word in: Where is the museum?"}, "options": [{"id": "a", "text": {"ar": "إز", "en": "is"}}, {"id": "b", "text": {"ar": "ميوزيم", "en": "museum"}}, {"id": "c", "text": {"ar": "ذا", "en": "the"}}], "answer": "b", "explain": {"ar": "ميوزيم هي الكلمة اللي نبحث عنها.", "en": "Museum is the word we search for."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتجد تفصيلة.", "en": "Order the steps to find a detail."}, "items": [{"id": "i1", "text": {"ar": "اقرأ السؤال.", "en": "Read the question."}}, {"id": "i2", "text": {"ar": "اختر الكلمة المهمة.", "en": "Pick the key word."}}, {"id": "i3", "text": {"ar": "ابحث بسرعة في النص عنها.", "en": "Scan the text for it."}}, {"id": "i4", "text": {"ar": "اقرأ ذلك الجزء وأجب.", "en": "Read that part and answer."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات سؤال: كم دجاجة؟", "en": "Order the steps for the question: How many hens?"}, "items": [{"id": "i1", "text": {"ar": "ضع خطا تحت دجاجات في السؤال.", "en": "Underline hens in the question."}}, {"id": "i2", "text": {"ar": "ابحث بسرعة في النص عن دجاجات.", "en": "Scan the text for hens."}}, {"id": "i3", "text": {"ar": "اقرأ الرقم بجانب دجاجات.", "en": "Read the number next to hens."}}, {"id": "i4", "text": {"ar": "اكتب الرقم كإجابتك.", "en": "Write the number as your answer."}}]}
+   ],
+   "hints": [
+    {"ar": "ابحث عن الكلمة المهمة في السؤال.", "en": "Find the important word in the question."},
+    {"ar": "ابحث عن هذه الكلمة في النص.", "en": "Look for that word in the text."},
+    {"ar": "تأكد أن الإجابة تناسب نوع السؤال.", "en": "Check that the answer fits the question type."}
+   ],
+   "reflect": [
+    {"ar": "أي سؤال تفاصيل أجبت عنه اليوم؟", "en": "Which detail question did you answer today?"},
+    {"ar": "في أي نص ستبحث عن كلمة مهمة؟", "en": "In which text will you look for a key word?"}
+   ]
+  },
+  "eng.L11.s3": {
+   "intro": {"ar": "يلا نخمن الكلمات الجديدة من الأدلة!", "en": "Let's guess new words from clues!"},
+   "worked": {"ar": "الشوربة كانت بتغلي، فانتظرت سلمى لتبرد.", "en": "The soup was boiling, so Salma waited for it to cool."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "السياق هو الكلمات والصور حول الكلمة.", "en": "Context means the words and pictures around a word."}, "why": {"ar": "هي تعطي أدلة.", "en": "They give clues."}, "wrong_why": {"ar": "لأن السياق هو الكلمة نفسها.", "en": "Because context is the word itself."}},
+    {"id": "t2", "text": {"ar": "نستطيع أن نخمن كلمة جديدة من الأدلة.", "en": "We can guess a new word from clues."}, "why": {"ar": "أدلة الجملة تبين المعنى.", "en": "Clues in the sentence show the meaning."}, "wrong_why": {"ar": "لأننا نستخدم القاموس أولا دائما.", "en": "Because we must always use a dictionary first."}},
+    {"id": "t3", "text": {"ar": "التخمين لازم يناسب الجملة.", "en": "A guess must fit the sentence."}, "why": {"ar": "نضعه في الجملة لنختبره.", "en": "We put it back in to test it."}, "wrong_why": {"ar": "لأن أي تخمين مقبول.", "en": "Because any guess is fine."}},
+    {"id": "t4", "text": {"ar": "كلمة بات الإنجليزية قد تعطي دليل عكس.", "en": "The word but can give an opposite clue."}, "why": {"ar": "بات تبين فكرة مختلفة.", "en": "But shows a different idea."}, "wrong_why": {"ar": "لأن بات تبين الفكرة نفسها.", "en": "Because but shows the same idea."}},
+    {"id": "t5", "text": {"ar": "في جملة الشوربة، بويلينج تعني ساخنة جدا.", "en": "In the soup sentence, boiling means very hot."}, "why": {"ar": "سلمى انتظرت لتبرد.", "en": "Salma waited for it to cool."}, "wrong_why": {"ar": "لأن بويلينج تعني باردة جدا.", "en": "Because boiling means very cold."}},
+    {"id": "t6", "text": {"ar": "الأمثلة يمكن أن تكون أدلة أيضا.", "en": "Examples can also be clues."}, "why": {"ar": "المثال يبين المعنى.", "en": "An example shows the meaning."}, "wrong_why": {"ar": "لأن الأمثلة تطول النص فقط.", "en": "Because examples only make the text longer."}},
+    {"id": "f1", "text": {"ar": "إذا لم نعرف كلمة فعلينا أن نتوقف ونستخدم القاموس.", "en": "If we don't know a word, we must stop and use a dictionary."}, "why": {"ar": "نجرب أدلة السياق أولا.", "en": "Try context clues first."}, "wrong_why": {"ar": "لأن التخمين ممنوع.", "en": "Because guessing is not allowed."}},
+    {"id": "f2", "text": {"ar": "أي تخمين مقبول.", "en": "Any guess is fine."}, "why": {"ar": "التخمين لازم يناسب الأدلة.", "en": "The guess must fit the clues."}, "wrong_why": {"ar": "لأن التخمين لا يكون خطأ.", "en": "Because a guess cannot be wrong."}},
+    {"id": "f3", "text": {"ar": "الأدلة هي الصور فقط.", "en": "Clues are only pictures."}, "why": {"ar": "الكلمات والأمثلة والأضداد أدلة أيضا.", "en": "Words, examples and opposites are also clues."}, "wrong_why": {"ar": "لأن الكلمات ليست أدلة أبدا.", "en": "Because words are never clues."}},
+    {"id": "f4", "text": {"ar": "كلمة بات الإنجليزية تربط فكرتين متشابهتين.", "en": "The word but joins two ideas that are the same."}, "why": {"ar": "بات تبين عادة عكس.", "en": "But often shows an opposite."}, "wrong_why": {"ar": "لأن بات تعني و.", "en": "Because but means and."}},
+    {"id": "f5", "text": {"ar": "الكلمة الأولى فقط في الجملة تصلح دليلا.", "en": "Only the first word of a sentence can be a clue."}, "why": {"ar": "أي كلمة أو مثال أو صورة قريبة يمكن أن تكون دليلا.", "en": "Any nearby word, example or picture can be a clue."}, "wrong_why": {"ar": "لأن الكلمة الأولى هي الأهم.", "en": "Because the first word is the most important."}},
+    {"id": "f6", "text": {"ar": "الدليل يجب أن يكون في جملة مختلفة.", "en": "The clue must be in a different sentence."}, "why": {"ar": "الدليل قد يكون كلمة أو مثالا أو صورة قرب الكلمة الجديدة.", "en": "A clue can be a word, an example or a picture near the new word."}, "wrong_why": {"ar": "لأن جملة واحدة أقصر من أن تعطي أدلة.", "en": "Because one sentence is too short for clues."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الفيل هيوج، فلا يدخل من الباب الصغير. هيوج يعني إيه؟", "en": "The elephant is huge, so it cannot fit through the small door. What does huge mean?"}, "options": [{"id": "a", "text": {"ar": "صغير جدا", "en": "very small"}}, {"id": "b", "text": {"ar": "كبير جدا", "en": "very big"}}, {"id": "c", "text": {"ar": "سريع جدا", "en": "very fast"}}], "answer": "b", "explain": {"ar": "مش بيدخل الباب الصغير، فهو كبير جدا.", "en": "It cannot fit the small door, so it is very big."}},
+    {"id": "c2", "stem": {"ar": "الغرفة كانت فريزينج، فلبس عمر معطفه. فريزينج يعني إيه؟", "en": "The room was freezing, so Omar put on his coat. What does freezing mean?"}, "options": [{"id": "a", "text": {"ar": "مضيئة جدا", "en": "very bright"}}, {"id": "b", "text": {"ar": "صاخبة جدا", "en": "very noisy"}}, {"id": "c", "text": {"ar": "باردة جدا", "en": "very cold"}}], "answer": "c", "explain": {"ar": "لبس المعطف، فالغرفة باردة جدا.", "en": "He put on his coat, so the room is very cold."}},
+    {"id": "c3", "stem": {"ar": "الخباز قال الخبز ديليشس، فأكل الجميع أكتر. ديليشس يعني إيه؟", "en": "The baker said the bread was delicious, so everyone ate more. What does delicious mean?"}, "options": [{"id": "a", "text": {"ar": "لذيذ جدا", "en": "very tasty"}}, {"id": "b", "text": {"ar": "قديم جدا", "en": "very old"}}, {"id": "c", "text": {"ar": "صغير جدا", "en": "very small"}}], "answer": "a", "explain": {"ar": "الكل أكل أكتر، فهو لذيذ.", "en": "Everyone ate more, so it is tasty."}},
+    {"id": "c4", "stem": {"ar": "مخيم الصحراء كان تشيلي بالليل، لكن النهار كان حارا. كلمة تشيلي الإنجليزية يعني إيه؟", "en": "The desert camp was chilly at night, but the day was hot. What does chilly mean?"}, "options": [{"id": "a", "text": {"ar": "حار قليلا", "en": "a little hot"}}, {"id": "b", "text": {"ar": "مضيء جدا", "en": "very bright"}}, {"id": "c", "text": {"ar": "بارد قليلا", "en": "a little cold"}}], "answer": "c", "explain": {"ar": "لكن بتبين عكس النهار الحار، فتشيلي بارد.", "en": "But shows the opposite of the hot day, so chilly is cold."}},
+    {"id": "c5", "stem": {"ar": "عمر حس بالإكهوستد، فجلس وأغلق عينيه. إكهوستد يعني إيه؟", "en": "Omar felt exhausted, so he sat and closed his eyes. What does exhausted mean?"}, "options": [{"id": "a", "text": {"ar": "متعب جدا", "en": "very tired"}}, {"id": "b", "text": {"ar": "سعيد جدا", "en": "very happy"}}, {"id": "c", "text": {"ar": "جائع جدا", "en": "very hungry"}}], "answer": "a", "explain": {"ar": "جلس وأغلق عينيه، فهو متعب.", "en": "He sat and closed his eyes, so he is tired."}},
+    {"id": "c6", "stem": {"ar": "بنختبر تخميننا إزاي؟", "en": "How do we test a guess?"}, "options": [{"id": "a", "text": {"ar": "ننظر إلى أول حرف", "en": "Look at the first letter"}}, {"id": "b", "text": {"ar": "نضعه في الجملة", "en": "Put it back in the sentence"}}, {"id": "c", "text": {"ar": "نعد الحروف الموجودة فيها", "en": "Count the letters in it"}}], "answer": "b", "explain": {"ar": "لازم يكون له معنى في الجملة.", "en": "It must make sense in the sentence."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتخمن كلمة جديدة.", "en": "Order the steps to guess a new word."}, "items": [{"id": "i1", "text": {"ar": "اعثر على الكلمة الجديدة.", "en": "Find the new word."}}, {"id": "i2", "text": {"ar": "ابحث عن أدلة حولها.", "en": "Look for clues around it."}}, {"id": "i3", "text": {"ar": "خمن المعنى.", "en": "Guess the meaning."}}, {"id": "i4", "text": {"ar": "ضع التخمين في الجملة.", "en": "Put the guess back in the sentence."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات جملة الشوربة.", "en": "Order the steps for the soup sentence."}, "items": [{"id": "i1", "text": {"ar": "الكلمة الجديدة: بويلينج.", "en": "New word: boiling."}}, {"id": "i2", "text": {"ar": "الدليل: انتظرت لتبرد.", "en": "Clue: she waited for it to cool."}}, {"id": "i3", "text": {"ar": "التخمين: بويلينج ساخنة جدا.", "en": "Guess: boiling means very hot."}}, {"id": "i4", "text": {"ar": "الاختبار: الشوربة ساخنة جدا فانتظرت.", "en": "Test: the soup was very hot, so she waited."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الكلمات حول الكلمة الجديدة.", "en": "Look at the words around the new word."},
+    {"ar": "أي كلمات تعطيك دليلا؟", "en": "Which words give you a clue?"},
+    {"ar": "تأكد أن تخمينك منطقي.", "en": "Check that your guess makes sense."}
+   ],
+   "reflect": [
+    {"ar": "ما الكلمة الجديدة التي خمنتها اليوم؟", "en": "Which new word did you guess today?"},
+    {"ar": "أي نص ستبحث فيه عن أدلة؟", "en": "In which text will you look for clues?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "بطاقة مساعد القراءة", "en": "A reading helper card"},
+  "stem": {"ar": "اصنع بطاقة مساعد قراءة لمكتبة المدرسة.", "en": "Make a reading helper card for the school library."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اختر نصا قصيرا من المكتبة.", "en": "Pick a short text from the library."}},
+   {"id": "p2", "text": {"ar": "اكتب فكرته الرئيسية من العنوان والجملة الأولى.", "en": "Write its main idea from the title and first sentence."}},
+   {"id": "p3", "text": {"ar": "اكتب تفصيلتين تدعمان الفكرة الرئيسية.", "en": "Write two details that support the main idea."}},
+   {"id": "p4", "text": {"ar": "اختر كلمة جديدة من التفاصيل وخمن معناها.", "en": "Pick a new word from the details and guess its meaning."}}
+  ],
+  "hints": [
+   {"ar": "اختر نصا فيه عنوان واضح.", "en": "Choose a text with a clear title."},
+   {"ar": "اختبر كل تفصيلة تحت الفكرة الرئيسية.", "en": "Test each detail under the main idea."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "معرض العلوم", "en": "Science fair"}, "stem": {"ar": "في معرض العلوم: المغناطيس يجذب بعض الأشياء المعدنية. يرفع الدبابيس والمسامير. إيه الفكرة الرئيسية؟", "en": "Magnets pull some metal things. They can pick up pins and nails. What is the main idea?"}, "options": [{"id": "a", "text": {"ar": "المغناطيس يرفع الدبابيس", "en": "Magnets can pick up pins"}}, {"id": "b", "text": {"ar": "المغناطيس يجذب بعض الأشياء المعدنية", "en": "Magnets pull some metal things"}}, {"id": "c", "text": {"ar": "المسامير حادة جدا", "en": "Nails are very sharp"}}], "answer": "b", "explain": {"ar": "الجملة دي بتغطي النص كله.", "en": "This sentence covers the whole text."}},
+  {"id": "x2", "title": {"ar": "غرفة انتظار العيادة", "en": "Clinic waiting room"}, "stem": {"ar": "لافتة العيادة: الهواء النقي فيتال. لا نعيش من غيره. فيتال يعني إيه؟", "en": "A clinic sign says: Fresh air is vital. We cannot live without it. What does vital mean?"}, "options": [{"id": "a", "text": {"ar": "مهم جدا", "en": "very important"}}, {"id": "b", "text": {"ar": "قديم جدا", "en": "very old"}}, {"id": "c", "text": {"ar": "عال جدا", "en": "very loud"}}], "answer": "a", "explain": {"ar": "لا نعيش من غيره، فهو مهم جدا.", "en": "We cannot live without it, so it is very important."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف أفكار القراءة", "en": "Sort the reading ideas"},
+  "stem": {"ar": "صنف كل جملة: صحيحة أم تحتاج إلى إصلاح؟", "en": "Sort each sentence: correct or needs a fix."},
+  "targets": [{"id": "yes", "text": {"ar": "صحيحة", "en": "Correct"}}, {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs a fix"}}],
+  "items": [
+   {"id": "m1", "text": {"ar": "الفكرة الرئيسية تغطي النص كله.", "en": "The main idea covers the whole text."}},
+   {"id": "m2", "text": {"ar": "التفصيلة تغطي النص كله.", "en": "A detail covers the whole text."}},
+   {"id": "m3", "text": {"ar": "نبحث بسرعة في النص عن الكلمة المهمة.", "en": "We scan the text for the key word."}},
+   {"id": "m4", "text": {"ar": "سؤال أين يحتاج إلى وقت.", "en": "A where question needs a time."}},
+   {"id": "m5", "text": {"ar": "نضع التخمين في الجملة لنختبره.", "en": "We put the guess in the sentence to test it."}},
+   {"id": "m6", "text": {"ar": "الصورة لا تساعدنا على تخمين كلمة.", "en": "A picture cannot help us guess a word."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "انظر إلى مقدار ما تغطيه كل فكرة من النص.", "en": "Check how much of the text each idea covers."},
+   {"ar": "تأكد من نوع السؤال ومن الأدلة.", "en": "Check the question type and the clues."}
+  ]
+ }
+}

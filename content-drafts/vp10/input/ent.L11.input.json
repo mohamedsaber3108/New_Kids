@@ -1,0 +1,771 @@
+{
+ "domain": "ent",
+ "level": 11,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L11.s1",
+   "name": {
+    "ar": "يعمل ميزانية",
+    "en": "Make a budget"
+   },
+   "card": {
+    "skill_id": "ent.L11.s1",
+    "key_idea_en": "A budget is a plan for money: list income, then plan spending on needs, savings and wants so the total spending is not more than income.",
+    "key_idea_ar": "الميزانية خطة للفلوس: نكتب الدخل، وبعدين نخطط الصرف على الاحتياجات والتحويش والرغبات بحيث مجموع الصرف ميزيدش عن الدخل.",
+    "why_it_matters_en": "Budgets prevent running out of money and help reach goals.",
+    "why_it_matters_ar": "الميزانية بتمنع إن الفلوس تخلص وبتساعدنا نوصل لأهدافنا.",
+    "vocabulary": [
+     {
+      "en": "budget",
+      "ar": "ميزانية"
+     },
+     {
+      "en": "income",
+      "ar": "دخل"
+     },
+     {
+      "en": "spending",
+      "ar": "صرف"
+     },
+     {
+      "en": "savings",
+      "ar": "تحويش"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 120 + 50 + 30?",
+     "question_ar": "120 + 50 + 30 = كام؟",
+     "expected": "200"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L11.s1.1",
+      "belief_en": "A budget is only for adults or companies.",
+      "belief_ar": "الميزانية للكبار والشركات بس.",
+      "fix_en": "A child with sim pocket money can plan it too."
+     },
+     {
+      "id": "mc.ent.L11.s1.2",
+      "belief_en": "Savings are whatever is left at the end.",
+      "belief_ar": "التحويش هو اللي يفضل في الآخر.",
+      "fix_en": "Plan savings first, like a need ('pay yourself first')."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mirna gets 200 sim pounds a month. Plan a budget.",
+     "steps_en": [
+      "Needs (school snacks and transport): 120.",
+      "Savings: 50.",
+      "Wants: 30. Total: 120 + 50 + 30 = 200."
+     ],
+     "answer_en": "Balanced budget: 120 needs, 50 savings, 30 wants.",
+     "summary_ar": "ميرنا معاها 200 جنيه محاكاة: 120 احتياجات، 50 تحويش، 30 رغبات = 200."
+    },
+    "concrete_representation": "Sim coins divided into labelled envelopes, then a budget table, then checking the total.",
+    "transfer_contexts": [
+     "Planning a class party budget.",
+     "Planning a sim juice stand budget."
+    ],
+    "mastery_evidence": [
+     "Makes a budget where spending + savings = income.",
+     "Puts needs and savings first.",
+     "Adjusts when a cost changes."
+    ],
+    "accuracy_notes": [
+     "120 + 50 + 30 = 200.",
+     "Linked prerequisite in design: fractions (math.L09) before budgets.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Planning and managing finances",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L11.s2",
+   "name": {
+    "ar": "الإيراد والتكلفة",
+    "en": "Revenue vs cost"
+   },
+   "card": {
+    "skill_id": "ent.L11.s2",
+    "key_idea_en": "Revenue is all the money from sales (price × quantity sold). Costs are all the money spent. Profit = revenue − costs; if costs are bigger, it is a loss.",
+    "key_idea_ar": "الإيراد هو كل فلوس البيع (السعر × الكمية المباعة). التكاليف هي كل الفلوس اللي اتصرفت. المكسب = الإيراد − التكاليف، ولو التكاليف أكبر تبقى خسارة.",
+    "why_it_matters_en": "Separating revenue and cost shows if a project is really working.",
+    "why_it_matters_ar": "الفصل بين الإيراد والتكلفة بيوري المشروع ماشي كويس ولا لأ.",
+    "vocabulary": [
+     {
+      "en": "revenue",
+      "ar": "إيراد"
+     },
+     {
+      "en": "cost",
+      "ar": "تكلفة"
+     },
+     {
+      "en": "profit",
+      "ar": "مكسب"
+     },
+     {
+      "en": "loss",
+      "ar": "خسارة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 30 × 5?",
+     "question_ar": "30 × 5 = كام؟",
+     "expected": "150"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L11.s2.1",
+      "belief_en": "Revenue and profit are the same.",
+      "belief_ar": "الإيراد والمكسب حاجة واحدة.",
+      "fix_en": "Revenue 150 with costs 60 gives profit 90."
+     },
+     {
+      "id": "mc.ent.L11.s2.2",
+      "belief_en": "Costs you paid earlier do not count.",
+      "belief_ar": "التكلفة اللي دفعتها قبل كده متتحسبش.",
+      "fix_en": "All costs of making the items count, even if paid last week."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A sim bookmark stand sells 30 bookmarks at 5 pounds. Card costs 40 and ribbon 20.",
+     "steps_en": [
+      "Revenue: 30 × 5 = 150.",
+      "Costs: 40 + 20 = 60.",
+      "Profit: 150 − 60 = 90."
+     ],
+     "answer_en": "Profit 90 sim pounds.",
+     "summary_ar": "بعنا 30 فاصل بـ 5: الإيراد 150، والتكاليف 60، والمكسب 90."
+    },
+    "concrete_representation": "Two-column sim-coin table (in / out), then a calculation.",
+    "transfer_contexts": [
+     "Revenue vs costs of a sim class bake sale.",
+     "Revenue vs costs of a sim car-wash day."
+    ],
+    "mastery_evidence": [
+     "Calculates revenue, costs and profit or loss.",
+     "Explains the difference between revenue and profit.",
+     "Lists all costs."
+    ],
+    "accuracy_notes": [
+     "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Money and transactions",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L11.s3",
+   "name": {
+    "ar": "نقطة التعادل",
+    "en": "Simple break-even"
+   },
+   "card": {
+    "skill_id": "ent.L11.s3",
+    "key_idea_en": "Break-even is the number of items you must sell so revenue equals costs. Break-even = fixed costs ÷ (price − cost per item). After that point, each sale adds profit.",
+    "key_idea_ar": "نقطة التعادل هي عدد الحاجات اللي لازم نبيعها عشان الإيراد يساوي التكاليف. التعادل = التكاليف الثابتة ÷ (السعر − تكلفة الحاجة). بعدها كل بيعة بتزود المكسب.",
+    "why_it_matters_en": "Break-even tells you whether a goal is realistic before starting.",
+    "why_it_matters_ar": "نقطة التعادل بتقول الهدف واقعي ولا لأ قبل ما نبدأ.",
+    "vocabulary": [
+     {
+      "en": "break-even",
+      "ar": "نقطة التعادل"
+     },
+     {
+      "en": "fixed cost",
+      "ar": "تكلفة ثابتة"
+     },
+     {
+      "en": "cost per item",
+      "ar": "تكلفة الحاجة"
+     },
+     {
+      "en": "margin",
+      "ar": "الفرق"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 120 ÷ 6?",
+     "question_ar": "120 ÷ 6 = كام؟",
+     "expected": "20"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L11.s3.1",
+      "belief_en": "Break-even means making a profit.",
+      "belief_ar": "التعادل يعني مكسب.",
+      "fix_en": "At break-even profit is 0; profit starts after it."
+     },
+     {
+      "id": "mc.ent.L11.s3.2",
+      "belief_en": "Divide fixed costs by the price.",
+      "belief_ar": "أقسم التكلفة الثابتة على السعر.",
+      "fix_en": "Each sale only covers price − cost per item, so divide by that."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A sim lemonade stand pays 120 pounds for a table and sign (fixed). Each cup costs 4 to make and sells for 10.",
+     "steps_en": [
+      "Each cup leaves 10 − 4 = 6 pounds.",
+      "Break-even = 120 ÷ 6 = 20 cups.",
+      "Check: 20 × 10 = 200 revenue; 120 + 20 × 4 = 200 costs."
+     ],
+     "answer_en": "20 cups.",
+     "summary_ar": "كل كوباية بتسيب 6 جنيه، يبقى لازم نبيع 120 ÷ 6 = 20 كوباية عشان نتعادل."
+    },
+    "concrete_representation": "Stacking sim coins until the fixed-cost tower is covered, then a table, then the formula.",
+    "transfer_contexts": [
+     "Break-even for a sim school-fair stand.",
+     "Break-even for a sim bike-repair kit."
+    ],
+    "mastery_evidence": [
+     "Calculates break-even quantity.",
+     "Checks it with revenue = costs.",
+     "Judges if the number is realistic."
+    ],
+    "accuracy_notes": [
+     "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+     "If the division is not whole, round up to the next whole item.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Planning and managing finances",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L11.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L11.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L11.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L11.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L11.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L11.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L11.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L11.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L11.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L11.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+    "If the division is not whole, round up to the next whole item.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L11.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+    "If the division is not whole, round up to the next whole item.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L11.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+    "If the division is not whole, round up to the next whole item.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L11.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+    "If the division is not whole, round up to the next whole item.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L11.s1",
+    "ent.L11.s2",
+    "ent.L11.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+    "If the division is not whole, round up to the next whole item.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L11.s1",
+    "ent.L11.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L11.s3",
+    "ent.L11.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+    "If the division is not whole, round up to the next whole item.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L11.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L11.s1",
+    "ent.L11.s2",
+    "ent.L11.s3"
+   ],
+   "goal": "S4_market",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "120 + 50 + 30 = 200.",
+    "Linked prerequisite in design: fractions (math.L09) before budgets.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "30 × 5 = 150; 40 + 20 = 60; 150 − 60 = 90.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "10 − 4 = 6; 120 ÷ 6 = 20; 200 = 200.",
+    "If the division is not whole, round up to the next whole item.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  }
+ ]
+}

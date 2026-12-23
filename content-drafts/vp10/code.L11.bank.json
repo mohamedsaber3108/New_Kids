@@ -1,0 +1,1733 @@
+{
+  "domain": "code",
+  "level": 11,
+  "skills": {
+    "code.L11.s1": {
+      "intro": {
+        "ar": "فحص التصادم بيسأل: هل أنا لامس الشيء؟ مرة بعد مرة.",
+        "en": "A collision check asks 'am I touching it?' again and again."
+      },
+      "worked": {
+        "ar": "سلة باسملة بتسأل كل لفة جوه على طول: لامسة الجوافة؟ لما الحواف تتلامس يشتغل الصوت.",
+        "en": "Basmala's basket checks 'touching Guava?' every round inside forever. When edges touch, the pop plays."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "فحص التصادم يسأل هل شخصية تلمس شخصية أخرى.",
+            "en": "A collision check asks if one sprite is touching another."
+          },
+          "why": {
+            "ar": "اللعبة تحتاج أن تعرف متى تمسك شيئا.",
+            "en": "The game needs to know when you catch something."
+          },
+          "wrong_why": {
+            "ar": "لأن الشخصيات تتلامس وحدها دون أي فحص.",
+            "en": "Because sprites touch by themselves without any check."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "يجب أن يتكرر الفحص داخل حلقة على طول.",
+            "en": "The check must repeat inside a forever loop."
+          },
+          "why": {
+            "ar": "الأشياء تتحرك، فقد يبدأ اللمس في أي لحظة.",
+            "en": "Things move, so touching can start at any moment."
+          },
+          "wrong_why": {
+            "ar": "لأن على طول تجعل الشخصيات تتلامس أسرع.",
+            "en": "Because forever makes sprites touch faster."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "في لعبة باسملة، يعمل الفحص في كل لفة.",
+            "en": "In Basmala's game, the check runs every round."
+          },
+          "why": {
+            "ar": "يفحص السلة مع الجوافة مرة بعد مرة.",
+            "en": "It checks the basket against the guava again and again."
+          },
+          "wrong_why": {
+            "ar": "لأنه يعمل فقط عندما تبدأ الجوافة بالسقوط.",
+            "en": "Because it runs only when the guava starts to fall."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "اللمس يستخدم الحواف المرئية للأزياء.",
+            "en": "Touching uses the visible edges of the costumes."
+          },
+          "why": {
+            "ar": "يكفي أن تتقابل الحواف، وليس المراكز فقط.",
+            "en": "The edges meeting counts, not only the centres."
+          },
+          "wrong_why": {
+            "ar": "لأن النقاط الوسطى فقط يمكن أن تتلامس.",
+            "en": "Because only the middle points can touch."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "في المثال، تتلامس الحواف أول مرة في اللفة 21.",
+            "en": "In the example, the edges first touch in round 21."
+          },
+          "why": {
+            "ar": "اللفات 1 إلى 20 فحصها غير صحيح، فلا يحدث شيء.",
+            "en": "Rounds 1 to 20 check false, so nothing happens."
+          },
+          "wrong_why": {
+            "ar": "لأن الجوافة تبدأ اللمس في اللفة 1.",
+            "en": "Because the guava starts touching in round 1."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "حساس ركن السيارة يشبه فحص التصادم.",
+            "en": "A parking sensor works like a collision check."
+          },
+          "why": {
+            "ar": "يظل يفحص مدى قرب السيارة.",
+            "en": "It keeps checking how close the car is."
+          },
+          "wrong_why": {
+            "ar": "لأنه يفحص مرة واحدة عند توقف السيارة.",
+            "en": "Because it checks only once when the car stops."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "يكفي أن نفحص مرة واحدة في البداية.",
+            "en": "Checking once at the start is enough."
+          },
+          "why": {
+            "ar": "الشخصيات تتحرك، فيجب أن يتكرر الفحص.",
+            "en": "Sprites move, so the check must repeat."
+          },
+          "wrong_why": {
+            "ar": "لأن الفحص الأول يتذكر كل لمسة لاحقة.",
+            "en": "Because the first check remembers every later touch."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "تتلامس شخصيتان فقط إذا التقى مركزاهما.",
+            "en": "Two sprites touch only if their centres meet."
+          },
+          "why": {
+            "ar": "اللمس يعمل على الحواف المرئية.",
+            "en": "Touching works on the visible edges."
+          },
+          "wrong_why": {
+            "ar": "لأن الحواف ليست جزءا من الزي.",
+            "en": "Because edges are not part of the costume."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "فحص لو من دون على طول يلتقط كل لمسة.",
+            "en": "The if-check without forever still catches every touch."
+          },
+          "why": {
+            "ar": "من دون على طول يعمل الفحص مرة واحدة فقط.",
+            "en": "Without forever, the check runs only once."
+          },
+          "wrong_why": {
+            "ar": "لأن قطعة لو تتكرر وحدها.",
+            "en": "Because an if-block repeats by itself."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "في اللفات 1 إلى 20، يعمل صوت الفرقعة.",
+            "en": "In rounds 1 to 20, the pop plays."
+          },
+          "why": {
+            "ar": "لا شيء يتلامس بعد، فالفحص غير صحيح.",
+            "en": "Nothing touches yet, so the check is false."
+          },
+          "wrong_why": {
+            "ar": "لأن الصوت يعمل كلما سقطت الجوافة.",
+            "en": "Because the pop plays whenever the guava falls."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "اللعبة تعرف اللمس من دون أن تسأل.",
+            "en": "The game knows about a touch without asking."
+          },
+          "why": {
+            "ar": "يجب أن تسأل هل تلامس في كل لفة.",
+            "en": "It must ask 'touching?' every round."
+          },
+          "wrong_why": {
+            "ar": "لأن الشخصيات ترسل رسالة عندما تتلامس.",
+            "en": "Because sprites send a message when they touch."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "في لعبة مطاردة على الشاشة، لا نحتاج إلى فحص اللمس.",
+            "en": "In a tag game on screen, being touched needs no check."
+          },
+          "why": {
+            "ar": "يجب أن تفحص اللعبة اللمس لتعرف من المطارد.",
+            "en": "The game must check touching to know who is it."
+          },
+          "wrong_why": {
+            "ar": "لأن اللاعبين يخبرون اللعبة بمن المطارد.",
+            "en": "Because players tell the game who is it."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "السلة لازم تمسك جوافة بتسقط. فين نحط فحص اللمس؟",
+            "en": "A basket must catch a falling guava. Where does the touching check go?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تحت العلم مرة واحدة فقط",
+                "en": "Only under the flag, once"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "داخل حلقة على طول",
+                "en": "Inside a forever loop"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "بعد انتهاء اللعبة",
+                "en": "After the game ends"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الجوافة بتتحرك، فلازم نسأل كل لفة.",
+            "en": "The guava moves, so we ask every round."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "فحص لو مش داخل على طول. الجوافة تلمس في اللفة 30. إيه اللي يحصل؟",
+            "en": "The if-check is not inside forever. The guava touches at round 30. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الجوافة تتوقف",
+                "en": "The guava stops"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "اللمسة تحسب",
+                "en": "The touch is counted"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "اللمسة تضيع",
+                "en": "The touch is missed"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الفحص اتعمل مرة واحدة وفات الوقت.",
+            "en": "The check ran once, and the moment passed."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "اللفات 1 إلى 20 مفيهاش لمس. السلة بتعمل إيه فيها؟",
+            "en": "In rounds 1 to 20 nothing is touching. What does the basket do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا يحدث شيء",
+                "en": "Nothing happens"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تعمل صوت الفرقعة",
+                "en": "Plays the pop"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ترسل رسالة التقاط",
+                "en": "Sends caught"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الفحص غير صحيح، فتتخطى لو ما بداخلها.",
+            "en": "The check is false, so the if skips its inside."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "حواف زيين تتلامس لكن مركزاهما بعيدان. هل هو لمس؟",
+            "en": "The edges of two costumes meet but their centres are far. Is it touching?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا، يجب أن يتقابل المركزان",
+                "en": "No, centres must meet"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نعم، الحواف تكفي",
+                "en": "Yes, edges count"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "فقط بعد ثانية واحدة",
+                "en": "Only after one second"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "اللمس يعتمد على الحواف المرئية.",
+            "en": "Touching depends on the visible edges."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "إيه السؤال اللي يسأله فحص التصادم؟",
+            "en": "What does a collision check ask?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "هل انتهت اللعبة؟",
+                "en": "Is the game over?"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "كم عدد النقاط التي معي الآن؟",
+                "en": "How many points do I have?"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "هل أنا ألمسه؟",
+                "en": "Am I touching it?"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "التصادم يعني لمس شخصية لأخرى.",
+            "en": "Collision means one sprite touching another."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "ليه بيتكرر الفحص؟",
+            "en": "Why does the check repeat?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لأن الشخصيات تتحرك طوال الوقت",
+                "en": "Because sprites move all the time"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لأن الحلقة تجعل الشخصيات أسرع",
+                "en": "Because the loop makes sprites faster"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لأن الفحص مرة واحدة يكفي دائما",
+                "en": "Because one check is always enough"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "اللمس ممكن يبدأ في أي لحظة.",
+            "en": "Touching can start at any moment."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب من الخارج إلى الداخل: كيف نبني فحص السلة؟",
+            "en": "Order from the outside in: how do we build the basket check?"
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ابدأ حلقة على طول.",
+                "en": "Start a forever loop."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "أضف بداخلها قطعة لو.",
+                "en": "Inside it, add an if-block."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "اسأل: هل ألمس الجوافة؟",
+                "en": "Ask: touching Guava?"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "داخل لو، شغل صوت الفرقعة.",
+                "en": "Inside the if, play pop."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث في لعبة باسملة.",
+            "en": "Order what happens in Basmala's game."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "الجوافة تبدأ بالسقوط.",
+                "en": "The guava starts to fall."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اللفات 1 إلى 20: لا يوجد لمس.",
+                "en": "Rounds 1 to 20: not touching."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "اللفة 21: الحواف تتلامس.",
+                "en": "Round 21: the edges touch."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "الصوت يعمل وترسل رسالة التقاط.",
+                "en": "The pop plays and 'caught' is sent."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في عدد مرات فحص الشيء المتحرك.",
+          "en": "Think about how often a moving thing needs checking."
+        },
+        {
+          "ar": "فكر فيما تراه على الشاشة.",
+          "en": "Think about what you can see on the screen."
+        },
+        {
+          "ar": "فكر فيما يجب أن تفعله اللعبة بينما تتحرك الشخصيات.",
+          "en": "Think about what a game must do while sprites move."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي لعبة ستحتاج إلى فحص اللمس؟",
+          "en": "Which game would need a touch check?"
+        },
+        {
+          "ar": "ماذا ستمسك في لعبتك؟",
+          "en": "What would you catch in your game?"
+        }
+      ]
+    },
+    "code.L11.s2": {
+      "intro": {
+        "ar": "متغيران يتابعان النقاط والأرواح.",
+        "en": "Two variables track score and lives."
+      },
+      "worked": {
+        "ar": "لعبة معاذ تبدأ بنقاط 0 وأرواح 3. العملة تزود 1، والحجر ينقص 1 روح.",
+        "en": "Moaz's game starts with score 0 and lives 3. A coin adds 1; a rock takes 1 life."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "نعيد ضبط النقاط والأرواح في بداية اللعبة.",
+            "en": "Reset score and lives at the start of the game."
+          },
+          "why": {
+            "ar": "هكذا تبدأ كل لعبة بالقيم نفسها.",
+            "en": "Then every game begins with the same values."
+          },
+          "wrong_why": {
+            "ar": "لأن المتغيرات تعيد ضبط نفسها على أي حال.",
+            "en": "Because variables reset by themselves anyway."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "لمس العملة يغير النقاط بمقدار 1.",
+            "en": "A coin touch changes score by 1."
+          },
+          "why": {
+            "ar": "بعدها تقفز العملة بعيدا.",
+            "en": "Then the coin jumps away."
+          },
+          "wrong_why": {
+            "ar": "لأن العملة تغير الأرواح بمقدار 1.",
+            "en": "Because the coin changes lives by 1."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "لمس الحجر يغير الأرواح بمقدار -1.",
+            "en": "A rock touch changes lives by -1."
+          },
+          "why": {
+            "ar": "تنقص الأرواح 1 في كل مرة.",
+            "en": "Lives go down by 1 each time."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجر يزود النقاط.",
+            "en": "Because a rock adds to the score."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "في نهاية مثال معاذ، النقاط 3.",
+            "en": "At the end of Moaz's example, score is 3."
+          },
+          "why": {
+            "ar": "التقطت 3 عملات، واحدة بعد واحدة.",
+            "en": "3 coins were caught, one at a time."
+          },
+          "wrong_why": {
+            "ar": "لأن كل حجر يزود 1 نقطة.",
+            "en": "Because each rock adds 1 point."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "في نهاية مثال معاذ، الأرواح 1.",
+            "en": "At the end of Moaz's example, lives are 1."
+          },
+          "why": {
+            "ar": "من 3 يأخذ حجران 2 روح.",
+            "en": "Starting at 3, two rocks take 2 lives."
+          },
+          "wrong_why": {
+            "ar": "لأن الأرواح تنقص عند كل عملة.",
+            "en": "Because lives go down at each coin."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "إبعاد العملة يجعل اللمسة الواحدة تحسب مرة.",
+            "en": "Moving the coin away makes one touch count once."
+          },
+          "why": {
+            "ar": "لو بقيت العملة في مكانها تتكرر اللمسة في كل لفة.",
+            "en": "Otherwise the touch repeats every round."
+          },
+          "wrong_why": {
+            "ar": "لأن إبعاد العملة يخفي النقاط.",
+            "en": "Because moving the coin hides the score."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "المتغيرات تعيد ضبط نفسها عند بدء لعبة جديدة.",
+            "en": "Variables reset by themselves when a new game starts."
+          },
+          "why": {
+            "ar": "يجب أن أضبطها تحت العلم.",
+            "en": "I must set them under the flag."
+          },
+          "wrong_why": {
+            "ar": "لأن اللعبة تتذكر بداية جديدة.",
+            "en": "Because the game remembers a fresh start."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "اللمسة الطويلة للعملة تزود 1 فقط وحدها.",
+            "en": "A long coin touch adds only 1 by itself."
+          },
+          "why": {
+            "ar": "تزود في كل لفة ما لم تبعد العملة.",
+            "en": "It adds again every round unless the coin moves."
+          },
+          "wrong_why": {
+            "ar": "لأن قطعة لو تعمل مرة واحدة لكل لمسة.",
+            "en": "Because an if-block runs only once per touch."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "في نهاية مثال معاذ، الأرواح 2.",
+            "en": "At the end of Moaz's example, lives are 2."
+          },
+          "why": {
+            "ar": "أخذ حجران 2 من 3 أرواح، فبقيت 1.",
+            "en": "Two rocks took 2 of the 3 lives, leaving 1."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجر الأول فقط يحسب.",
+            "en": "Because only the first rock counts."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "في نهاية مثال معاذ، النقاط 5.",
+            "en": "At the end of Moaz's example, score is 5."
+          },
+          "why": {
+            "ar": "التقطت 3 عملات فقط.",
+            "en": "Only 3 coins were caught."
+          },
+          "wrong_why": {
+            "ar": "لأن الأحجار تزود نقاطا أيضا.",
+            "en": "Because rocks also add points."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "في لعبة معاذ، لمس الحجر يغير النقاط.",
+            "en": "In Moaz's game, a rock touch changes the score."
+          },
+          "why": {
+            "ar": "الحجر يغير الأرواح، والعملة تغير النقاط.",
+            "en": "A rock changes lives; a coin changes score."
+          },
+          "wrong_why": {
+            "ar": "لأن الشيئين يستخدمان المتغير نفسه.",
+            "en": "Because both objects use the same variable."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "من دون إعادة ضبط، تبدأ اللعبة الجديدة بنقاط 0 وأرواح 3.",
+            "en": "Without a reset, a new game still starts with score 0 and lives 3."
+          },
+          "why": {
+            "ar": "تبدأ بالقيم القديمة من اللعبة السابقة.",
+            "en": "It starts with the old values from the last game."
+          },
+          "wrong_why": {
+            "ar": "لأن المتغيرات تبدأ من 3 في كل لعبة.",
+            "en": "Because variables start at 3 each game."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "النقاط 4 والأرواح 3. حجر لمس. كام القيم دلوقتي؟",
+            "en": "Score is 4 and lives are 3. A rock touches. What are the values now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 3، الأرواح 3",
+                "en": "Score 3, lives 3"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 4، الأرواح 2",
+                "en": "Score 4, lives 2"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 5، الأرواح 3",
+                "en": "Score 5, lives 3"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الحجر ينقص الأرواح فقط.",
+            "en": "A rock lowers only the lives."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "نقاط 0 وأرواح 3. عملة، عملة، حجر. كام النقاط والأرواح؟",
+            "en": "Start: score 0, lives 3. Coin, coin, rock. What are score and lives?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 2، الأرواح 2",
+                "en": "Score 2, lives 2"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 3، الأرواح 2",
+                "en": "Score 3, lives 2"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 2، الأرواح 3",
+                "en": "Score 2, lives 3"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "عملتان تعطيان 2، وحجر ينقص روحا.",
+            "en": "Two coins give 2, and a rock takes a life."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "نقاط 0 وأرواح 3. عملة، حجر، حجر، عملة. إيه النهاية؟",
+            "en": "Score 0, lives 3. Coin, rock, rock, coin. What is the end?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 4، الأرواح 1",
+                "en": "Score 4, lives 1"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 2، الأرواح 2",
+                "en": "Score 2, lives 2"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 2، الأرواح 1",
+                "en": "Score 2, lives 1"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "عملتان تعطيان 2، وحجران ينقصان 2 من 3.",
+            "en": "Two coins give 2; two rocks take 2 of 3."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "فين نضبط النقاط والأرواح؟",
+            "en": "Where do we set score and lives?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "بعد انتهاء اللعبة",
+                "en": "After the game ends"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تحت العلم في البداية",
+                "en": "Under the flag at the start"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "داخل كل لمسة حجر",
+                "en": "Inside each rock touch"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "البداية تضبط القيم قبل اللعب.",
+            "en": "The start sets the values before play."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "العملة ما زالت تلمس والنقاط بتقفز كتير. إيه اللي يصلحها؟",
+            "en": "A coin stays touching and the score jumps many times. What fixes it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نضبط النقاط على 0 كل لفة",
+                "en": "Set the score to 0 each round"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نضيف أرواحا أكثر",
+                "en": "Add more lives"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نبعد العملة بعد التسجيل",
+                "en": "Move the coin away after scoring"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "إبعاد العملة يوقف التكرار.",
+            "en": "Moving the coin stops the repeat."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "أي قطعة تنقص الأرواح بمقدار 1؟",
+            "en": "Which block lowers lives by 1?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "غير الأرواح بمقدار -1",
+                "en": "Change lives by -1"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "غير الأرواح بمقدار 1",
+                "en": "Change lives by 1"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "اجعل النقاط -1",
+                "en": "Set score to -1"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الرقم السالب ينقص من القيمة.",
+            "en": "A negative number lowers the value."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب تجهيز لعبة معاذ.",
+            "en": "Order the setup of Moaz's game."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اضغط العلم.",
+                "en": "Click the flag."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اجعل النقاط 0 والأرواح 3.",
+                "en": "Set score to 0 and lives to 3."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "العب والمس الأشياء.",
+                "en": "Play and touch objects."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث عند لمس حجر.",
+            "en": "Order what happens at a rock touch."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "الحجر يلمس اللاعب.",
+                "en": "The rock touches the player."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الأرواح تتغير بمقدار -1.",
+                "en": "Lives change by -1."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "بعد تغيير الأرواح، يقفز الحجر بعيدا.",
+                "en": "After lives change, the rock jumps away."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "في اللفة التالية لا يوجد لمس.",
+                "en": "Next round: no more touching."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في أول ما تفعله اللعبة عند العلم.",
+          "en": "Think about the first thing the game does at the flag."
+        },
+        {
+          "ar": "فكر في أي شيء يغير كل متغير.",
+          "en": "Think about which object matters for each variable."
+        },
+        {
+          "ar": "فكر فيما يحدث للنقاط أثناء لمسة طويلة.",
+          "en": "Think about what happens to the score during a long touch."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا ستحسب كنقاط في لعبتك؟",
+          "en": "What would you count as points in your game?"
+        },
+        {
+          "ar": "كم روحا تراه عادلا للاعب؟",
+          "en": "How many lives would be fair for a player?"
+        }
+      ]
+    },
+    "code.L11.s3": {
+      "intro": {
+        "ar": "اللعبة تنتهي لما المتغير يوصل للهدف.",
+        "en": "A game ends when a variable reaches its target."
+      },
+      "worked": {
+        "ar": "نقاط مروان 9 وعملة كبيرة تزود 2. دلوقتي النقاط 11.",
+        "en": "Marwan's score is 9 and a big coin adds 2. Now the score is 11."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "فحص الفوز يجب أن يكون داخل حلقة على طول.",
+            "en": "A win check must be inside a forever loop."
+          },
+          "why": {
+            "ar": "هو يظل يسأل عن الهدف.",
+            "en": "It keeps asking about the target."
+          },
+          "wrong_why": {
+            "ar": "لأن الفوز يحدث مرة واحدة في البداية.",
+            "en": "Because the win happens once at the start."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "النقاط تساوي 10 قد تفوت الفوز عندما تزود العملة 2.",
+            "en": "Score equals 10 can miss a win when coins add 2."
+          },
+          "why": {
+            "ar": "من 9 تقفز النقاط إلى 11.",
+            "en": "From 9 the score jumps to 11."
+          },
+          "wrong_why": {
+            "ar": "لأن العملات لا تزود 2 أبدا.",
+            "en": "Because coins never add 2."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "النقاط أكبر من 9 تلتقط الفوز عند 10 أو أكثر.",
+            "en": "Score greater than 9 catches a win at 10 or more."
+          },
+          "why": {
+            "ar": "11 أكبر من 9.",
+            "en": "11 is greater than 9."
+          },
+          "wrong_why": {
+            "ar": "لأن أكبر من 9 تعني 10 بالضبط.",
+            "en": "Because greater than 9 means exactly 10."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "بعد رسالة الفوز تحتاج اللعبة إلى إيقاف الكل.",
+            "en": "After the win message, the game needs stop all."
+          },
+          "why": {
+            "ar": "لو لم نوقف اللعبة تستمر الشخصيات في الحركة.",
+            "en": "Otherwise the sprites keep moving."
+          },
+          "wrong_why": {
+            "ar": "لأن اللعبة تتوقف وحدها.",
+            "en": "Because the game stops by itself."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "رسالة انتهت اللعبة يمكن أن تعرض فرصة للمحاولة من جديد.",
+            "en": "A game over message can offer a new try."
+          },
+          "why": {
+            "ar": "اللعبة العادلة تعطي اللاعب فرصة ليحاول من جديد.",
+            "en": "A fair game lets the player try again."
+          },
+          "wrong_why": {
+            "ar": "لأن انتهت اللعبة تعني حذف اللعبة.",
+            "en": "Because game over means the game is deleted."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "خط نهاية عريض يلتقط القفزة الكبيرة.",
+            "en": "A wide finish band catches a big jump."
+          },
+          "why": {
+            "ar": "القفزة الكبيرة تنتهي بعده.",
+            "en": "A big jump still lands past it."
+          },
+          "wrong_why": {
+            "ar": "لأن الخط الرفيع صعب الرسم.",
+            "en": "Because a thin line is hard to draw."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "فحص النقاط تساوي 10 ينفع دائما.",
+            "en": "Checking score equals 10 always works."
+          },
+          "why": {
+            "ar": "قفزة من 9 بمقدار 2 تتخطى 10.",
+            "en": "A jump from 9 by 2 skips 10."
+          },
+          "wrong_why": {
+            "ar": "لأن النقاط تتحرك نقطة واحدة في كل مرة.",
+            "en": "Because scores move one point at a time."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "بعد رسالة الفوز تتوقف اللعبة وحدها.",
+            "en": "After the win message, the game stops by itself."
+          },
+          "why": {
+            "ar": "الشخصيات تتحرك حتى إيقاف الكل.",
+            "en": "Sprites keep moving until stop all."
+          },
+          "wrong_why": {
+            "ar": "لأن أي رسالة تنهي اللعبة دائما.",
+            "en": "Because a message always ends the game."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "من 9، عملة كبيرة تزود 2 تجعل النقاط 10.",
+            "en": "From 9, a big coin that adds 2 makes the score 10."
+          },
+          "why": {
+            "ar": "9 زائد 2 يساوي 11.",
+            "en": "9 plus 2 is 11."
+          },
+          "wrong_why": {
+            "ar": "لأن العملة الكبيرة تزود 1.",
+            "en": "Because a big coin adds 1."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "النقاط تساوي 10 تعطي الفوز عندما تكون النقاط 11.",
+            "en": "Score equals 10 wins when the score is 11."
+          },
+          "why": {
+            "ar": "11 لا يساوي 10.",
+            "en": "11 is not equal to 10."
+          },
+          "wrong_why": {
+            "ar": "لأن 11 قريب بما يكفي.",
+            "en": "Because 11 is close enough."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "فحص النهاية يمكن أن يكون خارج حلقة على طول.",
+            "en": "The end check can sit outside the forever loop."
+          },
+          "why": {
+            "ar": "يجب أن تحتوي على طول فحص النهاية.",
+            "en": "A forever loop must contain the end check."
+          },
+          "wrong_why": {
+            "ar": "لأن فحص النهاية يحتاج أن يعمل مرة واحدة.",
+            "en": "Because the end check needs to run once."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "انتهت اللعبة يجب أن تنتهي من دون إعادة المحاولة.",
+            "en": "Game over should end with no way to retry."
+          },
+          "why": {
+            "ar": "المحاولة المشجعة تجعل اللعبة عادلة.",
+            "en": "An encouraging retry makes the game fair."
+          },
+          "wrong_why": {
+            "ar": "لأن إعادة المحاولة تجعل اللعبة سهلة جدا.",
+            "en": "Because a retry makes the game too easy."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "النقاط 9. عملة كبيرة تزود 2. كام النقاط؟",
+            "en": "Score is 9. A big coin adds 2. What is the score?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 10",
+                "en": "Score 10"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 12",
+                "en": "Score 12"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 11",
+                "en": "Score 11"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "9 زائد 2 يساوي 11.",
+            "en": "9 plus 2 is 11."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "فحص الفوز: النقاط تساوي 10. النقاط 11. هل يظهر الفوز؟",
+            "en": "The win check is: score equals 10. The score is 11. Does the win show?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نعم، 11 قريب بما يكفي",
+                "en": "Yes, 11 is close enough"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لا، 11 ليس 10",
+                "en": "No, 11 is not 10"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نعم، بعد لفة أخرى",
+                "en": "Yes, after one more round"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "11 لا يساوي 10 أبدا.",
+            "en": "11 never equals 10."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "أي فحص يعطي الفوز عند 10 أو أكثر؟",
+            "en": "Which check gives a win at 10 or more?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط أكبر من 9",
+                "en": "Score greater than 9"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط تساوي 10",
+                "en": "Score equals 10"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط أصغر من 10",
+                "en": "Score less than 10"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "أي عدد 10 أو أكثر أكبر من 9، فيظهر الفوز.",
+            "en": "Any number from 10 up is greater than 9, so the win shows."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "بعد رسالة الفوز الشخصيات ما زالت تتحرك. إيه اللي نضيفه؟",
+            "en": "After the win message, sprites still move. What do we add?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "عملة أخرى",
+                "en": "Another coin"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نقاط أكبر",
+                "en": "A bigger score"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "إيقاف الكل",
+                "en": "Stop all"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "إيقاف الكل ينهي اللعبة فعلا.",
+            "en": "Stop all really ends the game."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي رسالة نهاية تعرض إعادة المحاولة؟",
+            "en": "Which end message offers a retry?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "انتهت اللعبة. اضغط العلم لتجرب.",
+                "en": "Game over. Press the flag to try."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "انتهت اللعبة. شكرا لك على اللعب.",
+                "en": "Game over. Thank you for playing."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا مزيد من اللعب.",
+                "en": "No more play."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "ضغط العلم يمنح فرصة جديدة للعب.",
+            "en": "Pressing the flag gives a new chance to play."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "فين لازم يكون فحص النهاية؟",
+            "en": "Where must the end check be?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قبل العلم",
+                "en": "Before the flag"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "داخل حلقة على طول",
+                "en": "Inside the forever loop"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "خارجها، يعمل مرة",
+                "en": "Outside, run once"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الفحص المتكرر يلتقط النهاية.",
+            "en": "A repeating check catches the end."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب إصلاح فوز لا يظهر أبدا.",
+            "en": "Order the fix for a win that never shows."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "العب: لا يظهر الفوز عندما تقفز النقاط من 9 إلى 11.",
+                "en": "Play: the win does not show when the score jumps from 9 to 11."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اعثر على الفحص الذي يجب أن يظهره: النقاط تساوي 10.",
+                "en": "Find the check that should show it: score equals 10."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "غيره إلى أكبر من 9 مع إيقاف الكل.",
+                "en": "Change it to greater than 9, with stop all."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "جرب بعملة كبيرة: يظهر الفوز.",
+                "en": "Test with a big coin: the win shows."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب نهاية اللعبة.",
+            "en": "Order the end of a game."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "النقاط تتجاوز الهدف.",
+                "en": "The score passes the target."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الفحص في حلقة على طول يلاحظ ذلك.",
+                "en": "The check inside forever sees it."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تظهر خلفية الفوز.",
+                "en": "The win backdrop shows."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "إيقاف الكل ينهي اللعبة.",
+                "en": "Stop all ends the game."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر إلى النقاط قبل العملة الكبيرة وبعدها.",
+          "en": "Look at the score before and after a big coin."
+        },
+        {
+          "ar": "فكر فيما يبقى يتحرك بعد رسالة.",
+          "en": "Think about what keeps moving after a message."
+        },
+        {
+          "ar": "انظر إلى مكان فحص النهاية في البرنامج.",
+          "en": "Look at where the end check sits in the script."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "كيف تنتهي اللعبة بلطف؟",
+          "en": "How should a game end kindly?"
+        },
+        {
+          "ar": "أي هدف مناسب ستختاره لنقاط لعبتك؟",
+          "en": "Which target would you choose for your game?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "لعبة مكتبة المدرسة",
+      "en": "School library game"
+    },
+    "stem": {
+      "ar": "رتب خطوات لعبة التقاط الكتب من الأعلى إلى الأسفل كما تعمل.",
+      "en": "Order the book-catch game steps, top to bottom, as it runs."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اجعل النقاط 0 تحت العلم.",
+          "en": "Set score to 0 under the flag."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "داخل على طول افحص: هل ألمس كتابا؟",
+          "en": "In a forever loop, check: touching a book?"
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "غير النقاط بمقدار 1 وابعد الكتاب.",
+          "en": "Change score by 1 and move the book away."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "أضف فحص الفوز داخل على طول. النقاط أكبر من 9، ثم إيقاف الكل.",
+          "en": "Add a win check inside forever: score greater than 9, stop all."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "انظر إلى أول شيء تفعله اللعبة عند العلم.",
+        "en": "Look at the first thing the game does at the flag."
+      },
+      {
+        "ar": "فكر في مكان فحص الفوز بالنسبة إلى حلقة على طول.",
+        "en": "Think about where the win check sits next to the forever loop."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "معرض العلوم",
+        "en": "Science fair"
+      },
+      "stem": {
+        "ar": "في لعبة المعرض، تبدأ اللعبة الثانية بالأرواح القديمة. إيه اللي ناقص؟",
+        "en": "In the science fair game, the second game starts with the old lives. What is missing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "عملة أكبر",
+            "en": "A bigger coin"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "اجعل الأرواح 3 تحت العلم",
+            "en": "Set lives to 3 under the flag"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "حجر ثان",
+            "en": "A second rock"
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "إعادة الضبط ترجع القيم إلى بدايتها.",
+        "en": "A reset puts the values back to the start."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "قاعة انتظار العيادة",
+        "en": "Clinic waiting room"
+      },
+      "stem": {
+        "ar": "النقاط 18 والعملات تزود 5. فحص الفوز: النقاط تساوي 20. هل يفوز؟",
+        "en": "Score is 18. Coins add 5. The win check is score equals 20. Does it win?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نعم، 23 فوق 20",
+            "en": "Yes, 23 is above 20"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نعم، بعد انتظار",
+            "en": "Yes, after waiting"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "لا، تقفز من 18 إلى 23",
+            "en": "No, it jumps from 18 to 23"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "23 تتخطى 20، فلا تساويه.",
+        "en": "23 skips 20, so it never equals it."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "رامي يختبر اللعبة. صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Rami tests the game. Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "فحص اللمس يجب أن يتكرر داخل على طول",
+          "en": "A touch check must repeat inside forever"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "فحص اللمس مرة واحدة في البداية يكفي",
+          "en": "One touch check at the start is enough"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "نضبط النقاط والأرواح تحت العلم",
+          "en": "Set score and lives under the flag"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "المتغيرات تعيد ضبط نفسها في لعبة جديدة",
+          "en": "Variables reset themselves in a new game"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "النقاط أكبر من 9 تلتقط القفزة إلى 11",
+          "en": "Score greater than 9 catches a jump to 11"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "النقاط تساوي 10 تلتقط الفوز دائما",
+          "en": "Score equals 10 always catches a win"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "جرب كل فكرة في لعبة صغيرة.",
+        "en": "Try each idea in a small game."
+      },
+      {
+        "ar": "جرب كل فكرة بعدد حقيقي من اللعبة.",
+        "en": "Test each idea with a real number from the game."
+      }
+    ]
+  }
+}

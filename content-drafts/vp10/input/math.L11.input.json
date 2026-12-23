@@ -1,0 +1,775 @@
+{
+ "domain": "math",
+ "level": 11,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L11.s1",
+   "name": {
+    "ar": "الزوايا",
+    "en": "Angles"
+   },
+   "card": {
+    "skill_id": "math.L11.s1",
+    "key_idea_en": "An angle measures an amount of turn, in degrees. A right angle is 90°, acute is less than 90°, obtuse is between 90° and 180°, and a straight angle is 180°.",
+    "key_idea_ar": "الزاوية بتقيس مقدار الدوران بالدرجات. القايمة 90°، والحادة أقل من 90°، والمنفرجة بين 90° و180°، والمستقيمة 180°.",
+    "why_it_matters_en": "Angles matter in building, sport, maps and design.",
+    "why_it_matters_ar": "الزوايا مهمة في البنا والرياضة والخرايط والتصميم.",
+    "vocabulary": [
+     {
+      "en": "angle",
+      "ar": "زاوية"
+     },
+     {
+      "en": "degree",
+      "ar": "درجة"
+     },
+     {
+      "en": "right angle",
+      "ar": "زاوية قايمة"
+     },
+     {
+      "en": "acute",
+      "ar": "حادة"
+     },
+     {
+      "en": "obtuse",
+      "ar": "منفرجة"
+     },
+     {
+      "en": "protractor",
+      "ar": "منقلة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Show a quarter turn with your arm.",
+     "question_ar": "لف دراعك ربع لفة.",
+     "expected": "a right angle"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L11.s1.1",
+      "belief_en": "Longer arms make a bigger angle.",
+      "belief_ar": "الأضلاع الأطول تعمل زاوية أكبر.",
+      "fix_en": "Use two paper strips joined with a pin: lengthen the arms without opening them; the turn stays the same."
+     },
+     {
+      "id": "mc.math.L11.s1.2",
+      "belief_en": "Read the protractor on whichever scale you see first.",
+      "belief_ar": "أقرا المنقلة من أي تدريج.",
+      "fix_en": "Start from the 0 on the arm lying on the base line and count along that same scale."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "What angle do the hands of a clock make at 2:00?",
+     "steps_en": [
+      "A full turn is 360° and the clock has 12 hour-spaces.",
+      "Each space = 360 ÷ 12 = 30°.",
+      "At 2:00 the hands are 2 spaces apart: 2 × 30 = 60°."
+     ],
+     "answer_en": "60°, an acute angle.",
+     "summary_ar": "الساعة 2: بين العقربين مسافتين، كل مسافة 30 درجة، يبقى 60 درجة (حادة)."
+    },
+    "concrete_representation": "Turning your body and opening paper fans, then angle drawings compared to a paper right-angle tester, then a protractor.",
+    "transfer_contexts": [
+     "Angles of a door opening to fit furniture.",
+     "Shooting angle in football or a ramp angle for a bike."
+    ],
+    "mastery_evidence": [
+     "Classifies angles by type.",
+     "Measures and draws angles to within 2° using a protractor.",
+     "Uses 360° turns to find clock angles."
+    ],
+    "accuracy_notes": [
+     "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+     "Full turn = 360°."
+    ],
+    "source_refs": [
+     "CCSS 4.MD.C.5",
+     "CCSS 4.MD.C.6",
+     "England NC Year 5 Geometry: properties of shapes",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L11.s2",
+   "name": {
+    "ar": "المحيط والمساحة",
+    "en": "Perimeter and area"
+   },
+   "card": {
+    "skill_id": "math.L11.s2",
+    "key_idea_en": "Perimeter is the distance around a shape (units: m, cm). Area is the space inside, counted in squares (m², cm²). For a rectangle: perimeter = 2 × (length + width), area = length × width.",
+    "key_idea_ar": "المحيط هو طول الحدود حوالين الشكل (م، سم)، والمساحة هي اللي جوه بالمربعات (م²، سم²). المستطيل: المحيط = 2 × (الطول + العرض)، والمساحة = الطول × العرض.",
+    "why_it_matters_en": "Families measure rooms for tiles, carpets and fences; mixing area and perimeter wastes money.",
+    "why_it_matters_ar": "الأسر بتقيس الأوض للسيراميك والسجاد والسور، والخلط بين المساحة والمحيط بيضيع فلوس.",
+    "vocabulary": [
+     {
+      "en": "perimeter",
+      "ar": "محيط"
+     },
+     {
+      "en": "area",
+      "ar": "مساحة"
+     },
+     {
+      "en": "square metre",
+      "ar": "متر مربع"
+     },
+     {
+      "en": "length",
+      "ar": "طول"
+     },
+     {
+      "en": "width",
+      "ar": "عرض"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 4 × 3?",
+     "question_ar": "4 × 3 = كام؟",
+     "expected": "12"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L11.s2.1",
+      "belief_en": "Shapes with the same area always have the same perimeter.",
+      "belief_ar": "الأشكال اللي مساحتها واحدة محيطها واحد.",
+      "fix_en": "Build 12 squares as 4 × 3 (perimeter 14) and 6 × 2 (perimeter 16)."
+     },
+     {
+      "id": "mc.math.L11.s2.2",
+      "belief_en": "Area and perimeter use the same units.",
+      "belief_ar": "المساحة والمحيط بنفس الوحدة.",
+      "fix_en": "Perimeter counts edge lengths (m); area counts squares (m²)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A room is 4 m long and 3 m wide. Find the length of skirting around it and the floor tiles needed.",
+     "steps_en": [
+      "Perimeter = 2 × (4 + 3) = 2 × 7 = 14 m.",
+      "Area = 4 × 3 = 12 m².",
+      "Skirting uses perimeter; tiles use area."
+     ],
+     "answer_en": "14 m skirting; 12 m² of tiles.",
+     "summary_ar": "أوضة 4 × 3 متر: المحيط 14 متر والمساحة 12 متر مربع."
+    },
+    "concrete_representation": "Square tiles and string around a shape, then shapes on squared paper, then the formulas.",
+    "transfer_contexts": [
+     "Buying a carpet for a 5 m × 4 m living room (20 m²).",
+     "Fencing a 6 m × 2 m rooftop garden (16 m)."
+    ],
+    "mastery_evidence": [
+     "Finds perimeter and area of rectangles and composite rectilinear shapes.",
+     "Chooses area or perimeter for a real task.",
+     "Uses correct units (m vs m²)."
+    ],
+    "accuracy_notes": [
+     "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+     "Units: m² for area."
+    ],
+    "source_refs": [
+     "CCSS 3.MD.D.8",
+     "CCSS 4.MD.A.3",
+     "England NC Year 4 Measurement (perimeter and area)",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L11.s3",
+   "name": {
+    "ar": "الحجم",
+    "en": "Volume"
+   },
+   "card": {
+    "skill_id": "math.L11.s3",
+    "key_idea_en": "Volume is the space a solid takes up, counted in unit cubes. For a cuboid, volume = length × width × height. 1,000 cm³ = 1 litre.",
+    "key_idea_ar": "الحجم هو المكان اللي المجسم واخده، بنعده بمكعبات. حجم متوازي المستطيلات = الطول × العرض × الارتفاع. 1,000 سم³ = 1 لتر.",
+    "why_it_matters_en": "Volume tells how much a box, tank or bottle holds.",
+    "why_it_matters_ar": "الحجم بيقولنا العلبة أو الخزان أو الزجاجة تشيل قد إيه.",
+    "vocabulary": [
+     {
+      "en": "volume",
+      "ar": "حجم"
+     },
+     {
+      "en": "cubic centimetre",
+      "ar": "سنتيمتر مكعب"
+     },
+     {
+      "en": "litre",
+      "ar": "لتر"
+     },
+     {
+      "en": "height",
+      "ar": "ارتفاع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 5 × 4?",
+     "question_ar": "5 × 4 = كام؟",
+     "expected": "20"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L11.s3.1",
+      "belief_en": "Volume = length + width + height.",
+      "belief_ar": "الحجم = الطول + العرض + الارتفاع.",
+      "fix_en": "Fill a 5 × 4 × 3 box with cubes: one layer has 20 cubes, 3 layers make 60, not 12."
+     },
+     {
+      "id": "mc.math.L11.s3.2",
+      "belief_en": "A taller box always holds more.",
+      "belief_ar": "العلبة الأطول دايمًا تشيل أكتر.",
+      "fix_en": "Compare 10 × 10 × 10 (1,000 cm³) with 5 × 5 × 20 (500 cm³)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A box is 5 cm long, 4 cm wide and 3 cm high. How many 1 cm cubes fit?",
+     "steps_en": [
+      "Bottom layer: 5 × 4 = 20 cubes.",
+      "Layers: 3.",
+      "20 × 3 = 60."
+     ],
+     "answer_en": "60 cm³.",
+     "summary_ar": "علبة 5 × 4 × 3: الطبقة 20 مكعب و3 طبقات، يبقى الحجم 60 سم مكعب."
+    },
+    "concrete_representation": "Building with 1 cm cubes in layers, then layer drawings, then the formula l × w × h.",
+    "transfer_contexts": [
+     "How many litres a 50 cm × 40 cm × 30 cm fish tank holds (60,000 cm³ = 60 L).",
+     "Packing juice boxes into a carton."
+    ],
+    "mastery_evidence": [
+     "Finds volume by counting layers and by formula.",
+     "Converts cm³ to litres.",
+     "Explains why volume uses cubic units."
+    ],
+    "accuracy_notes": [
+     "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+     "1 L = 1,000 cm³ = 1,000 mL."
+    ],
+    "source_refs": [
+     "CCSS 5.MD.C.3",
+     "CCSS 5.MD.C.5",
+     "England NC Year 6 Measurement (volume)",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L11.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L11.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L11.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L11.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L11.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L11.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+    "Units: m² for area."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L11.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+    "Units: m² for area."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L11.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+    "Units: m² for area."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L11.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+    "Units: m² for area."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L11.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+    "1 L = 1,000 cm³ = 1,000 mL."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L11.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+    "1 L = 1,000 cm³ = 1,000 mL."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L11.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+    "1 L = 1,000 cm³ = 1,000 mL."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L11.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+    "1 L = 1,000 cm³ = 1,000 mL."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L11.s1",
+    "math.L11.s2",
+    "math.L11.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°.",
+    "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+    "Units: m² for area.",
+    "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+    "1 L = 1,000 cm³ = 1,000 mL."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L11.s1",
+    "math.L11.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°.",
+    "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+    "Units: m² for area."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L11.s3",
+    "math.L11.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+    "1 L = 1,000 cm³ = 1,000 mL.",
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L11.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L11.s1",
+    "math.L11.s2",
+    "math.L11.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "360 ÷ 12 = 30; 3:00 gives 90°; 2:00 gives 60°.",
+    "Full turn = 360°.",
+    "4×3: P = 14 m, A = 12 m²; 6×2: P = 16 m, A = 12 m²; 5×4: A = 20 m².",
+    "Units: m² for area.",
+    "5 × 4 × 3 = 60; 10 × 10 × 10 = 1,000 cm³ = 1 L; 50 × 40 × 30 = 60,000 cm³ = 60 L; 5 × 5 × 20 = 500.",
+    "1 L = 1,000 cm³ = 1,000 mL."
+   ]
+  }
+ ]
+}
