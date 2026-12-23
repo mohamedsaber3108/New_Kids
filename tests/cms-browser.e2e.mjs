@@ -41,7 +41,7 @@ try {
   ok('status names are words, not raw codes', !(await page.locator('.admin-cms').innerText()).includes('PEDAGOGY_REVIEW'));
   ok('the workflow moves to pedagogy review', app.db.prepare("SELECT status FROM content_items WHERE id='browser-draft'").get().status === 'PEDAGOGY_REVIEW');
   ok('a reviewed item can no longer be saved as a draft', await page.getByRole('button', {name: 'Save draft'}).isDisabled());
-  await page.getByRole('button', {name: 'Preview'}).click();
+  await page.getByRole('button', {name: 'Preview', exact: true}).click();
   await page.waitForSelector('.cms-preview pre');
   const previewText = await page.locator('.cms-preview pre').innerText();
   ok('the learner preview has no answer key', previewText.includes('"questions"') && !previewText.includes('"answer"'), previewText);
