@@ -1,0 +1,244 @@
+{
+ "domain": "ai",
+ "level": 11,
+ "skills": {
+  "ai.L11.s1": {
+   "intro": {"ar": "أهلا! الشات بوت بيكتب بتوقع الكلمة الجاية.", "en": "Hi! A chatbot writes by predicting the next word."},
+   "worked": {"ar": "الولد علي كتب: أهرامات الجيزة في. الشات بوت اختار كلمة مصر لأنها الأقرب.", "en": "Ali typed: 'The pyramids of Giza are in'. It picked 'Egypt' as the likely word."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الشات بوت يكتب بتوقع كلمة تالية محتملة.", "en": "A chatbot writes by predicting a likely next word."}, "why": {"ar": "هو يفعل ذلك مرة بعد مرة.", "en": "It does this again and again."}, "wrong_why": {"ar": "لأنه ينسخ صفحة كاملة كل مرة.", "en": "Because it copies a whole page each time."}},
+    {"id": "t2", "text": {"ar": "هو يتعلم أنماطا من النصوص التي تدرب عليها.", "en": "It learns patterns from the text it was trained on."}, "why": {"ar": "الكلمات التي تتبع بعضها كثيرا تأخذ فرصة عالية.", "en": "Words that often follow each other get a high chance."}, "wrong_why": {"ar": "لأنه يخزن كل نص كلمة بكلمة.", "en": "Because it stores every text word for word."}},
+    {"id": "t3", "text": {"ar": "بعد أهرامات الجيزة في، كلمة مصر محتملة جدا.", "en": "After 'pyramids of Giza are in', 'Egypt' is very likely."}, "why": {"ar": "هذه الكلمة تبعت هذا الكلام كثيرا في نصوص التدريب.", "en": "That word often followed those words in training text."}, "wrong_why": {"ar": "لأن اسم مصر كلمة قصيرة.", "en": "Because 'Egypt' is a short word."}},
+    {"id": "t4", "text": {"ar": "كلمة مثل موز تأخذ فرصة منخفضة جدا هناك.", "en": "A word like 'banana' gets a very low chance there."}, "why": {"ar": "هي لا تتبع هذا الكلام تقريبا أبدا.", "en": "It almost never followed those words."}, "wrong_why": {"ar": "لأن الموز كلمة طويلة.", "en": "Because 'banana' is a long word."}},
+    {"id": "t5", "text": {"ar": "الشات بوت يتوقع كلمات لا حقائق.", "en": "A chatbot predicts words, not facts."}, "why": {"ar": "لذلك قد يبدو كلامه جيدا ويكون خاطئا.", "en": "So it can sound good and still be wrong."}, "wrong_why": {"ar": "لأن الكلمات المتوقعة تراجع دائما.", "en": "Because predicted words are always checked."}},
+    {"id": "t6", "text": {"ar": "اقتراح لوحة مفاتيح الهاتف يعمل بطريقة مشابهة.", "en": "A phone keyboard suggestion works in a similar way."}, "why": {"ar": "هو أيضا يخمن كلمة تالية محتملة.", "en": "It also guesses a likely next word."}, "wrong_why": {"ar": "لأن لوحة المفاتيح تبحث في قاموس.", "en": "Because the keyboard looks the word up in a dictionary."}},
+    {"id": "f1", "text": {"ar": "الشات بوت يبحث عن الإجابة في كتاب حقائق كبير.", "en": "A chatbot looks up the answer in a big book of facts."}, "why": {"ar": "هو يتوقع كلمات محتملة من الأنماط.", "en": "It predicts likely words from patterns."}, "wrong_why": {"ar": "لأن الكتب مخزنة بداخله.", "en": "Because books are stored inside it."}},
+    {"id": "f2", "text": {"ar": "الشات بوت يفكر ويفهم مثل الإنسان.", "en": "A chatbot thinks and understands like a person."}, "why": {"ar": "هو برنامج يختار كلمات محتملة.", "en": "It is a program that picks likely words."}, "wrong_why": {"ar": "لأنه يستطيع الكتابة عن المشاعر.", "en": "Because it can write about feelings."}},
+    {"id": "f3", "text": {"ar": "الجملة السلسة لا بد أن تكون صحيحة.", "en": "A fluent sentence must be true."}, "why": {"ar": "تبنى جملة سلسة دون فحص أي حقيقة.", "en": "A smooth sentence can be built without checking a fact."}, "wrong_why": {"ar": "لأن الجمل السلسة تحتاج جهدا أكبر.", "en": "Because smooth sentences cost more effort."}},
+    {"id": "f4", "text": {"ar": "كلمة نادرة مثل موز محتملة مثل مصر هناك.", "en": "A rare word like 'banana' is as likely as 'Egypt' there."}, "why": {"ar": "مصر أكثر احتمالا بكثير، والموز لا يتبع ذلك تقريبا.", "en": "'Egypt' is far more likely; 'banana' almost never follows."}, "wrong_why": {"ar": "لأن كل كلمة لها الفرصة نفسها.", "en": "Because every word has the same chance."}},
+    {"id": "f5", "text": {"ar": "هو يكتب الإجابة كلها دفعة واحدة لا كلمة كلمة.", "en": "It writes the whole answer at once, not word by word."}, "why": {"ar": "يختار كلمة محتملة ثم التي بعدها.", "en": "It picks one likely word, then the next."}, "wrong_why": {"ar": "لأن الحواسيب تفعل كل شيء مرة واحدة.", "en": "Because computers do everything at once."}},
+    {"id": "f6", "text": {"ar": "الكلمة المحتملة هي دائما الكلمة الصحيحة.", "en": "Every likely word is always the right word."}, "why": {"ar": "الكلمة المحتملة قد تكون خاطئة.", "en": "A likely word can still be wrong."}, "wrong_why": {"ar": "لأن المحتمل يعني الصحيح.", "en": "Because likely means correct."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "إزاي الشات بوت يختار كلمته الجاية؟", "en": "How does the chatbot choose its next word?"}, "options": [
+      {"id": "a", "text": {"ar": "يبحث عنها في كتاب حقائق", "en": "It looks it up in a fact book"}},
+      {"id": "b", "text": {"ar": "يختار كلمة محتملة من الأنماط", "en": "It picks a likely word from patterns"}},
+      {"id": "c", "text": {"ar": "يفهم السؤال ثم يفكر مثل الإنسان", "en": "It understands the question and thinks like a person"}}], "answer": "b", "explain": {"ar": "بيختار كلمة محتملة من أنماط اتعلمها.", "en": "It picks a likely word from learned patterns."}},
+    {"id": "c2", "stem": {"ar": "الشات بوت كتب جملة سلسة عن الأسعار. هل هي صحيحة لأنها سلسة؟", "en": "A chatbot writes a smooth sentence about prices. Is it true because it is smooth?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، السلس يعني الصحيح", "en": "Yes, smooth means true"}},
+      {"id": "b", "text": {"ar": "نعم، الشات بوت راجعها", "en": "Yes, the chatbot checked it"}},
+      {"id": "c", "text": {"ar": "لا، السلاسة لا تعني الصحة", "en": "No, smooth does not mean true"}}], "answer": "c", "explain": {"ar": "الجملة الحلوة ممكن تبقى غلط.", "en": "A nice sentence can still be wrong."}},
+    {"id": "c3", "stem": {"ar": "لوحة مفاتيح الهاتف بتقترح كلمات وإحنا بنكتب. بتشتغل إزاي؟", "en": "A phone keyboard suggests words while we type. How does it work?"}, "options": [
+      {"id": "a", "text": {"ar": "تخمن كلمة تالية محتملة", "en": "It guesses a likely next word"}},
+      {"id": "b", "text": {"ar": "تختار أي كلمة عشوائية", "en": "It picks any word at random"}},
+      {"id": "c", "text": {"ar": "تبحث في كتاب حقائق", "en": "It checks a fact book"}}], "answer": "a", "explain": {"ar": "هي بتخمن الكلمة الأكتر احتمالا.", "en": "It guesses the most likely word."}},
+    {"id": "c4", "stem": {"ar": "حد من صحابنا بيقول الشات بوت بيفكر زي الإنسان. نقول إيه؟", "en": "A friend says the chatbot thinks like a person. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، هو يفكر ويفهم", "en": "Yes, it thinks and understands"}},
+      {"id": "b", "text": {"ar": "لا، هو برنامج يختار كلمات محتملة", "en": "No, it is a program picking likely words"}},
+      {"id": "c", "text": {"ar": "نعم، لأنه يكتب عن المشاعر", "en": "Yes, because it writes about feelings"}}], "answer": "b", "explain": {"ar": "هو برنامج بيتوقع كلمات.", "en": "It is a program that predicts words."}},
+    {"id": "c5", "stem": {"ar": "بعد أهرامات الجيزة في، أنهي كلمة فرصتها أعلى؟", "en": "After 'The pyramids of Giza are in', which word has the highest chance?"}, "options": [
+      {"id": "a", "text": {"ar": "كندا", "en": "Canada"}},
+      {"id": "b", "text": {"ar": "البرازيل", "en": "Brazil"}},
+      {"id": "c", "text": {"ar": "مصر", "en": "Egypt"}}], "answer": "c", "explain": {"ar": "مصر هي الأكتر بعد الكلام ده.", "en": "Egypt most often follows those words."}},
+    {"id": "c6", "stem": {"ar": "ليه الشات بوت يقدر يكتب عن المشاعر؟", "en": "Why can a chatbot write about feelings?"}, "options": [
+      {"id": "a", "text": {"ar": "يختار كلمات محتملة عن المشاعر", "en": "It picks likely words about feelings"}},
+      {"id": "b", "text": {"ar": "لأنه يشعر بها", "en": "Because it feels them"}},
+      {"id": "c", "text": {"ar": "لأنه يفهم المشاعر مثلنا", "en": "Because it understands feelings like us"}}], "answer": "a", "explain": {"ar": "بيختار كلمات عن المشاعر من غير ما يحسها.", "en": "It picks feeling words without having feelings."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات كتابة الشات بوت لجملة.", "en": "Order how a chatbot writes a sentence."}, "items": [
+      {"id": "i1", "text": {"ar": "يقرأ الكلمات المكتوبة حتى الآن", "en": "It reads the words so far"}},
+      {"id": "i2", "text": {"ar": "يجد كلمات تالية محتملة من الأنماط", "en": "It finds likely next words from patterns"}},
+      {"id": "i3", "text": {"ar": "يختار كلمة محتملة واحدة", "en": "It picks one likely word"}},
+      {"id": "i4", "text": {"ar": "يكرر الأمر للكلمة التالية", "en": "It repeats for the next word"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات مثال الولد علي مع الشات بوت.", "en": "Order the steps of Ali's example with the chatbot."}, "items": [
+      {"id": "i1", "text": {"ar": "الولد علي يكتب أهرامات الجيزة في", "en": "Ali types 'The pyramids of Giza are in'"}},
+      {"id": "i2", "text": {"ar": "الكلمات المحتملة تأخذ فرصا عالية", "en": "Likely words get high chances"}},
+      {"id": "i3", "text": {"ar": "يختار الكلمة المحتملة مصر", "en": "It picks the likely word 'Egypt'"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى بداية الجملة.", "en": "Look at the start of the sentence."},
+    {"ar": "هيا نفكر في الكلمات التي تأتي عادة معا.", "en": "Think about words that often come together."},
+    {"ar": "هيا ننظر إلى الكلمات التي كتبت قبل الكلمة الناقصة.", "en": "Look at the words written before the missing one."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن توقع الكلمة؟", "en": "What did you learn about predicting words?"},
+    {"ar": "هتجرب لعبة الكلمة الجاية مع مين؟", "en": "Who will you play the next-word game with?"}
+   ]
+  },
+  "ai.L11.s2": {
+   "intro": {"ar": "أهلا! النبرة الواثقة مش دليل.", "en": "Hi! A sure tone is not proof."},
+   "worked": {"ar": "الشات بوت قال إن للفريق 12 لاعبا. منة اتأكدت: القاعدة 11.", "en": "A chatbot said a team has 12 players. Menna checked: the rule says 11."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الشات بوت قد يخطئ بطريقة واثقة جدا.", "en": "A chatbot can be wrong in a very sure way."}, "why": {"ar": "النبرة الواثقة السلسة ليست دليلا.", "en": "A smooth, sure tone is not proof."}, "wrong_why": {"ar": "لأن الإجابات الواثقة تراجع أولا.", "en": "Because sure answers are checked first."}},
+    {"id": "t2", "text": {"ar": "الأرقام الدقيقة قد تكون مختلقة.", "en": "Exact numbers can still be made up."}, "why": {"ar": "التفاصيل قد تكون خاطئة وإن بدت دقيقة.", "en": "Details can be wrong even when they look exact."}, "wrong_why": {"ar": "لأن الأرقام لا يمكن اختلاقها.", "en": "Because numbers cannot be made up."}},
+    {"id": "t3", "text": {"ar": "في الفريق 11 لاعبا في الملعب.", "en": "A team has 11 players on the field."}, "why": {"ar": "قواعد الكرة تقول 11 لا 12.", "en": "The football rules say 11, not 12."}, "wrong_why": {"ar": "لأن حارس المرمى لا يحسب.", "en": "Because the goalkeeper does not count."}},
+    {"id": "t4", "text": {"ar": "نتأكد من تفصيلة واحدة بمصدر موثوق.", "en": "We check one detail with a trusted source."}, "why": {"ar": "كتاب القواعد أو المعلم يؤكدها.", "en": "A rules book or a teacher can confirm it."}, "wrong_why": {"ar": "لأن المصادر الموثوقة تعطي إجابات أكثر.", "en": "Because trusted sources give more answers."}},
+    {"id": "t5", "text": {"ar": "اسم عالم مختلق قد يبدو حقيقيا.", "en": "A made-up scientist name can look real."}, "why": {"ar": "الشات بوت قد يخترع أسماء تبدو صحيحة.", "en": "Chatbots can invent names that sound right."}, "wrong_why": {"ar": "لأن أسماء العلماء كلها متشابهة.", "en": "Because scientist names are all alike."}},
+    {"id": "t6", "text": {"ar": "نتأكد من وقت فتح المتحف الذي يقوله الشات بوت.", "en": "We check the museum opening time a chatbot gives."}, "why": {"ar": "قد يعطي وقتا خاطئا.", "en": "A chatbot may give a wrong time."}, "wrong_why": {"ar": "لأن المتاحف تتغير كل يوم.", "en": "Because museums change every day."}},
+    {"id": "f1", "text": {"ar": "الإجابة السلسة صحيحة دائما.", "en": "A smooth answer is always right."}, "why": {"ar": "الكلام السلس قد يكون خاطئا.", "en": "Fluent text can be false."}, "wrong_why": {"ar": "لأن السلس يعني أنه روجع.", "en": "Because smooth means checked."}},
+    {"id": "f2", "text": {"ar": "الشات بوت صحيح إذا أعطى تفاصيل دقيقة.", "en": "A chatbot is right if it gives exact details."}, "why": {"ar": "التفاصيل قد تكون مخترعة.", "en": "Details can be invented."}, "wrong_why": {"ar": "لأن اختراع التفاصيل الدقيقة صعب.", "en": "Because exact details are hard to invent."}},
+    {"id": "f3", "text": {"ar": "إذا سألت مرة أخرى وجاءت الإجابة نفسها فهي صحيحة.", "en": "If I ask again and get the same answer, it is correct."}, "why": {"ar": "تكرار الخطأ لا يجعله صحيحا.", "en": "Repeating a mistake does not make it true."}, "wrong_why": {"ar": "لأن الإجابة نفسها تعني اتفاق مصدرين.", "en": "Because the same answer means two sources agree."}},
+    {"id": "f4", "text": {"ar": "في فريق الكرة 12 لاعبا في الملعب.", "en": "A football team has 12 players on the field."}, "why": {"ar": "فيه 11 لاعبا مع حارس المرمى.", "en": "It has 11 including the goalkeeper."}, "wrong_why": {"ar": "لأن البدلاء يلعبون أيضا.", "en": "Because substitutes also play."}},
+    {"id": "f5", "text": {"ar": "نبرة الشات بوت تبين هل هو صحيح.", "en": "A chatbot's tone shows whether it is correct."}, "why": {"ar": "النبرة الواثقة ليست دليلا.", "en": "A sure tone is not proof."}, "wrong_why": {"ar": "لأن الشات بوت يبدو غير واثق حين يخطئ.", "en": "Because chatbots sound unsure when wrong."}},
+    {"id": "f6", "text": {"ar": "لا نحتاج أن نتأكد من حقائق الواجب من الشات بوت.", "en": "We need not check homework facts from a chatbot."}, "why": {"ar": "قد ننقل حقائق خاطئة إلى الواجب.", "en": "We could copy wrong facts into homework."}, "wrong_why": {"ar": "لأن الشات بوت يكتب الواجب بعناية.", "en": "Because chatbots write homework carefully."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الشات بوت قال الكيكة محتاجة 500 جرام ملح. وبيبان واثق. نعمل إيه؟", "en": "A chatbot says a cake needs 500 grams of salt. It sounds sure. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "نستخدمه لأنه يبدو واثقا", "en": "Use it, since it sounds sure"}},
+      {"id": "b", "text": {"ar": "نسأل الشات بوت مرة أخرى", "en": "Ask the chatbot again"}},
+      {"id": "c", "text": {"ar": "نراجع كتاب وصفات أو شخصا بالغا", "en": "Check a recipe book or an adult"}}], "answer": "c", "explain": {"ar": "بنراجع مصدر موثوق.", "en": "We check a trusted source."}},
+    {"id": "c2", "stem": {"ar": "الشات بوت أعطى تاريخا دقيقا لأول رحلة مركب في النيل. نختبره إزاي؟", "en": "A chatbot gives an exact date for the first Nile boat trip. How do we test it?"}, "options": [
+      {"id": "a", "text": {"ar": "نراجع تفصيلة واحدة في مصدر موثوق", "en": "Check one detail in a trusted source"}},
+      {"id": "b", "text": {"ar": "نثق في التاريخ الدقيق", "en": "Trust the exact date"}},
+      {"id": "c", "text": {"ar": "نسأل صديقا ما رأيه", "en": "Ask a friend what they think"}}], "answer": "a", "explain": {"ar": "التاريخ الدقيق ممكن يبقى مخترع، فنراجعه.", "en": "An exact date can be invented, so we check it."}},
+    {"id": "c3", "stem": {"ar": "إيه العلامة اللي بتثبت إن إجابة الشات بوت صح؟", "en": "Which sign shows a chatbot answer is true?"}, "options": [
+      {"id": "a", "text": {"ar": "نبرته واثقة جدا", "en": "Its tone is very sure"}},
+      {"id": "b", "text": {"ar": "مصدر موثوق يقول الشيء نفسه", "en": "A trusted source says the same"}},
+      {"id": "c", "text": {"ar": "إجابته طويلة", "en": "It gave a long answer"}}], "answer": "b", "explain": {"ar": "مصدر موثوق هو الدليل.", "en": "A trusted source is the evidence."}},
+    {"id": "c4", "stem": {"ar": "الشات بوت قال لكل فريق كرة 12 لاعبا في الملعب. أنهي رقم صح؟", "en": "A chatbot says each football team has 12 players on the field. Which number is right?"}, "options": [
+      {"id": "a", "text": {"ar": "10 لاعبين", "en": "10 players"}},
+      {"id": "b", "text": {"ar": "12 لاعبا", "en": "12 players"}},
+      {"id": "c", "text": {"ar": "11 لاعبا", "en": "11 players"}}], "answer": "c", "explain": {"ar": "قاعدة الكرة 11 لاعبا.", "en": "The football rule says 11 players."}},
+    {"id": "c5", "stem": {"ar": "سألنا مرتين وجاءت الإجابة نفسها. هل هي صحيحة؟", "en": "We ask twice and get the same answer. Is it correct?"}, "options": [
+      {"id": "a", "text": {"ar": "ليس بالضرورة، نراجع مصدرا", "en": "Not necessarily; check a source"}},
+      {"id": "b", "text": {"ar": "نعم، نفسها تعني صحيحة", "en": "Yes, same means true"}},
+      {"id": "c", "text": {"ar": "نعم، مرتان تكفي", "en": "Yes, twice is enough"}}], "answer": "a", "explain": {"ar": "تكرار الغلط ما بيخليهوش صح.", "en": "Repeating a mistake does not make it true."}},
+    {"id": "c6", "stem": {"ar": "الشات بوت ذكر اسم عالم لواجبنا. نعمل إيه الأول؟", "en": "A chatbot names a scientist for our homework. What do we do first?"}, "options": [
+      {"id": "a", "text": {"ar": "ننسخ الاسم", "en": "Copy the name"}},
+      {"id": "b", "text": {"ar": "نتأكد أن العالم حقيقي", "en": "Check that the scientist is real"}},
+      {"id": "c", "text": {"ar": "نضيف تفاصيل أكثر", "en": "Add more details"}}], "answer": "b", "explain": {"ar": "ممكن الاسم يبقى مختلق.", "en": "The name could be made up."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات فحص إجابة واثقة.", "en": "Order the steps to check a confident answer."}, "items": [
+      {"id": "i1", "text": {"ar": "نلاحظ النبرة الواثقة", "en": "Notice the sure tone"}},
+      {"id": "i2", "text": {"ar": "نختار تفصيلة نستطيع فحصها", "en": "Pick a detail we can check"}},
+      {"id": "i3", "text": {"ar": "نبحث عنها في مصدر موثوق", "en": "Look in a trusted source"}},
+      {"id": "i4", "text": {"ar": "نصحح الإجابة إذا لم تتطابق", "en": "Correct the answer if it does not match"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب فحص منة.", "en": "Order Menna's check."}, "items": [
+      {"id": "i1", "text": {"ar": "تسأل الشات بوت عن عدد اللاعبين", "en": "Ask the chatbot about players"}},
+      {"id": "i2", "text": {"ar": "تقرأ إجابته الواثقة: 12", "en": "Read its sure answer: 12"}},
+      {"id": "i3", "text": {"ar": "تراجع قواعد الكرة", "en": "Check the football rules"}},
+      {"id": "i4", "text": {"ar": "تجد أن القاعدة تقول 11", "en": "Find that the rule says 11"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى الأرقام والأسماء في الإجابة.", "en": "Look at the numbers and names in the answer."},
+    {"ar": "هيا نفكر أين تكتب الحقيقة الأصلية.", "en": "Think about where the real fact is written."},
+    {"ar": "هيا نفكر ماذا يظهر التكرار وماذا لا يظهر.", "en": "Think about what a repeat can and cannot show."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الإجابة الواثقة الغلط؟", "en": "What did you learn about confident wrong answers?"},
+    {"ar": "هتراجع إيه قبل ما تنقل من الشات بوت؟", "en": "What will you check before copying from a chatbot?"}
+   ]
+  },
+  "ai.L11.s3": {
+   "intro": {"ar": "أهلا! بنتأكد من إجابات الذكاء الاصطناعي بمصادر موثوقة.", "en": "Hi! We check AI answers with trusted sources."},
+   "worked": {"ar": "الشات بوت قال إن الخط 1 افتتح 1987. تسنيم راجعت الموقع الرسمي.", "en": "A chatbot said Line 1 opened in 1987. Tasneem checked the official site."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نتأكد من إجابة الذكاء الاصطناعي بمعلومة في مصدر موثوق.", "en": "To check an AI answer, find the fact in a trusted source."}, "why": {"ar": "كتاب مدرسي أو موقع رسمي أو متخصص يؤكدها.", "en": "A textbook, official website or expert can confirm it."}, "wrong_why": {"ar": "لأن مصدر الذكاء الاصطناعي مذكور دائما.", "en": "Because the AI source is always listed."}},
+    {"id": "t2", "text": {"ar": "كتاب المدرسة مصدر موثوق.", "en": "A school textbook is a trusted source."}, "why": {"ar": "يكتبه ويراجعه متخصصون.", "en": "Experts write and check it."}, "wrong_why": {"ar": "لأن فيه صورا.", "en": "Because it has pictures."}},
+    {"id": "t3", "text": {"ar": "الموقع الرسمي قد يكون مصدرا موثوقا.", "en": "An official website can be a trusted source."}, "why": {"ar": "الجهة نفسها هي التي كتبته.", "en": "The authority itself wrote it."}, "wrong_why": {"ar": "لأن المواقع لا تخطئ أبدا.", "en": "Because websites are never wrong."}},
+    {"id": "t4", "text": {"ar": "نسأل من كتب الصفحة وكيف عرف.", "en": "We ask who wrote a page and how they know."}, "why": {"ar": "المنشور المجهول قد لا يعرف.", "en": "Anonymous posts may not know."}, "wrong_why": {"ar": "لأن الكاتب يوقع دائما.", "en": "Because writers always sign pages."}},
+    {"id": "t5", "text": {"ar": "نفتح الرابط الذي يعطيه الشات بوت مع شخص بالغ.", "en": "We open a link a chatbot gives us, with an adult."}, "why": {"ar": "قد لا يوجد أو يقول شيئا آخر، والشخص البالغ يساعدنا.", "en": "It may not exist or may say something else, and an adult can help."}, "wrong_why": {"ar": "لأن الروابط مزيفة دائما.", "en": "Because links are always fake."}},
+    {"id": "t6", "text": {"ar": "نكتب المصدر مع المعلومة.", "en": "We write down the source with the fact."}, "why": {"ar": "يرى الآخرون من أين جاءت.", "en": "Others can see where it came from."}, "wrong_why": {"ar": "لأن المصادر تطيل المعلومة.", "en": "Because sources make a fact longer."}},
+    {"id": "f1", "text": {"ar": "أي موقع هو مصدر جيد.", "en": "Any website is a good source."}, "why": {"ar": "المنشور المجهول قد يكون خاطئا.", "en": "Anonymous posts may be wrong."}, "wrong_why": {"ar": "لأن كل موقع يراجع.", "en": "Because every website is checked."}},
+    {"id": "f2", "text": {"ar": "رابط الشات بوت يعني أن المعلومة متأكد منها.", "en": "A chatbot's link means the fact is checked."}, "why": {"ar": "قد لا يوجد الرابط.", "en": "The link may not exist."}, "wrong_why": {"ar": "لأن الروابط تأتي من متخصصين.", "en": "Because links come from experts."}},
+    {"id": "f3", "text": {"ar": "المنشور العشوائي جيد مثل كتاب المدرسة.", "en": "A random post is as good as a school book."}, "why": {"ar": "نسأل من كتبه.", "en": "We ask who wrote it."}, "wrong_why": {"ar": "لأن المنشورات أحدث.", "en": "Because posts are newer."}},
+    {"id": "f4", "text": {"ar": "لا نحتاج أن نقرأ المصدر الذي نجده.", "en": "We need not read the source we find."}, "why": {"ar": "نقرؤه لنرى هل يطابق.", "en": "Read it to see if it matches."}, "wrong_why": {"ar": "لأن المصادر صحيحة دائما.", "en": "Because sources are always right."}},
+    {"id": "f5", "text": {"ar": "افتتح الخط 1 للمترو سنة 1990.", "en": "Cairo Metro Line 1 opened in 1990."}, "why": {"ar": "مصدر موثوق يقول 1987.", "en": "A trusted source says 1987."}, "wrong_why": {"ar": "لأن 1990 تبدو أحدث.", "en": "Because 1990 sounds more modern."}},
+    {"id": "f6", "text": {"ar": "منشور صديق وحده يثبت المعلومة.", "en": "A friend's post alone proves a fact."}, "why": {"ar": "نستخدم مصدرا موثوقا.", "en": "We use a trusted source."}, "wrong_why": {"ar": "لأن الأصدقاء يعرفون كل شيء.", "en": "Because friends know everything."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "عايزين نتأكد من معلومة عن القمح. أنهي مصدر أحسن؟", "en": "We want to check a fact about wheat. Which source is best?"}, "options": [
+      {"id": "a", "text": {"ar": "منشور مجهول", "en": "An anonymous post"}},
+      {"id": "b", "text": {"ar": "كتاب علوم مدرسي", "en": "A school science book"}},
+      {"id": "c", "text": {"ar": "رابط لم نفتحه", "en": "A link we never opened"}}], "answer": "b", "explain": {"ar": "كتاب العلوم مصدر موثوق.", "en": "A science book is a trusted source."}},
+    {"id": "c2", "stem": {"ar": "الشات بوت قال المتحف يفتح 9. نعمل إيه؟", "en": "A chatbot says the museum opens at 9. What should we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نخبر الجميع فورا", "en": "Tell everyone at once"}},
+      {"id": "b", "text": {"ar": "نثق في النبرة الواثقة", "en": "Trust the sure tone"}},
+      {"id": "c", "text": {"ar": "نراجع الموقع الرسمي للمتحف", "en": "Check the museum's official website"}}], "answer": "c", "explain": {"ar": "الموقع الرسمي هو المصدر.", "en": "The official site is the source."}},
+    {"id": "c3", "stem": {"ar": "الشات بوت أعطى رابطا لإثبات معلومة. نعمل إيه الأول؟", "en": "A chatbot gives a link to prove a fact. What do we do first?"}, "options": [
+      {"id": "a", "text": {"ar": "نفتحه ونقرأ المصدر", "en": "Open it and read the source"}},
+      {"id": "b", "text": {"ar": "نقول إن المعلومة مؤكدة", "en": "Say the fact is checked"}},
+      {"id": "c", "text": {"ar": "نشاركها", "en": "Share it"}}], "answer": "a", "explain": {"ar": "لازم نفتح الرابط ونقرا.", "en": "We open the link and read it."}},
+    {"id": "c4", "stem": {"ar": "الشات بوت قال الخط 1 افتتح 1987. الموقع الرسمي بيقول 1987. ده بيقول إيه؟", "en": "A chatbot said Line 1 opened in 1987. The official site says 1987. What does that show?"}, "options": [
+      {"id": "a", "text": {"ar": "الشات بوت مصدر موثوق", "en": "The chatbot is a trusted source"}},
+      {"id": "b", "text": {"ar": "المعلومة تطابقت فنستخدمها", "en": "The fact matches, so we can use it"}},
+      {"id": "c", "text": {"ar": "الموقع لا بد أنه أخطأ", "en": "The site must be wrong"}}], "answer": "b", "explain": {"ar": "المعلومة اتأكدت من مصدر رسمي.", "en": "The fact is confirmed by an official source."}},
+    {"id": "c5", "stem": {"ar": "أنهي مصدر أحسن لنصيحة صحية جاتلنا على واتساب؟", "en": "Which source is best for a health tip from WhatsApp?"}, "options": [
+      {"id": "a", "text": {"ar": "رسالة وصلت من العائلة", "en": "A message from the family"}},
+      {"id": "b", "text": {"ar": "منشور صديق", "en": "A friend's post"}},
+      {"id": "c", "text": {"ar": "طبيب أو صفحة صحية رسمية", "en": "A doctor or the official health page"}}], "answer": "c", "explain": {"ar": "الطبيب أو الصفحة الرسمية مصدر موثوق.", "en": "A doctor or official page is a trusted source."}},
+    {"id": "c6", "stem": {"ar": "ليه بنكتب المصدر مع المعلومة؟", "en": "Why do we write the source with the fact?"}, "options": [
+      {"id": "a", "text": {"ar": "يرى الآخرون من أين جاءت", "en": "Others can see where it came from"}},
+      {"id": "b", "text": {"ar": "يجعل المعلومة صحيحة", "en": "It makes the fact true"}},
+      {"id": "c", "text": {"ar": "يجعل الإجابة أطول", "en": "It makes the answer longer"}}], "answer": "a", "explain": {"ar": "الناس يقدرون يتأكدوا بنفسهم.", "en": "People can check it themselves."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات فحص ادعاء الذكاء الاصطناعي.", "en": "Order the steps to check an AI claim."}, "items": [
+      {"id": "i1", "text": {"ar": "نجد المعلومة التي يمكن فحصها", "en": "Find the checkable fact"}},
+      {"id": "i2", "text": {"ar": "نختار مصدرا موثوقا", "en": "Choose a trusted source"}},
+      {"id": "i3", "text": {"ar": "نقارن المصدر بالادعاء", "en": "Compare the source with the claim"}},
+      {"id": "i4", "text": {"ar": "نكتب المصدر مع المعلومة", "en": "Write the source with the fact"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات فحص رابط الشات بوت.", "en": "Order the steps to check a chatbot link."}, "items": [
+      {"id": "i1", "text": {"ar": "نفتح الرابط", "en": "Open the link"}},
+      {"id": "i2", "text": {"ar": "نقرأ الصفحة ونسأل من كتبها", "en": "Read the page and ask who wrote it"}},
+      {"id": "i3", "text": {"ar": "نقرر هل نثق بها", "en": "Decide if we can trust it"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر من كتب هذه المعلومة.", "en": "Look at who wrote this information."},
+    {"ar": "هيا نفكر أين يبحث متخصص.", "en": "Think about where an expert would look."},
+    {"ar": "هيا نفكر في مكان آخر غير الشات بوت.", "en": "Think of a place other than the chatbot."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن المصادر؟", "en": "What did you learn about sources?"},
+    {"ar": "هتتأكد من معلومة إيه بمصدر موثوق؟", "en": "What fact will you check with a trusted source?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "نموذج صغير وبطاقة شرح", "en": "A mini model and explanation card"},
+  "stem": {"ar": "هيا نصنع نموذج كلمات صغيرا وبطاقة شرح.", "en": "Make a small next-word model and an explanation card."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نكتب بداية جملة و3 كلمات تالية", "en": "Write a sentence start and 3 next-word cards"}},
+   {"id": "p2", "text": {"ar": "نعطي كل كلمة شريطا لاحتمالها ونختار الأعلى", "en": "Give each word a likelihood bar and pick the highest"}},
+   {"id": "p3", "text": {"ar": "نفحص معلومة من الجملة في مصدر موثوق", "en": "Check one fact from the sentence in a trusted source"}},
+   {"id": "p4", "text": {"ar": "نكتب بطاقة شرح: الشات بوت يتوقع كلمات وقد يخطئ، ثم نذكر المصدر", "en": "Write an explanation card: a chatbot predicts words and can be wrong; name the source"}}
+  ],
+  "hints": [
+   {"ar": "هيا نبدأ بجملة قصيرة معروفة.", "en": "Start with a short, well-known sentence."},
+   {"ar": "هيا نفكر من أين نثبت المعلومة.", "en": "Think where we can prove the fact."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مشروع معرض العلوم", "en": "The science fair project"}, "stem": {"ar": "إجابة الشات بوت لمشروعنا سلسة جدا. نعمل إيه؟", "en": "A chatbot answer for our project sounds very smooth. What do we do?"}, "options": [
+    {"id": "a", "text": {"ar": "ننسخها لأن السلس يعني الصحيح", "en": "Copy it; smooth means true"}},
+    {"id": "b", "text": {"ar": "نراجع حقائقها قبل استخدامها", "en": "Check its facts before using it"}},
+    {"id": "c", "text": {"ar": "نطلب منه أن يعيدها", "en": "Ask it to say it again"}}], "answer": "b", "explain": {"ar": "السلاسة مش دليل، فنراجع الحقائق.", "en": "Smooth is not proof, so we check the facts."}},
+  {"id": "x2", "title": {"ar": "نصيحة صحية", "en": "A health tip"}, "stem": {"ar": "في عيادة الحي، الشات بوت أعطى نصيحة صحية ورابطا. نعمل إيه؟", "en": "In the clinic waiting room, a chatbot gives a health tip and a link. What do we do?"}, "options": [
+    {"id": "a", "text": {"ar": "نشاركها مع العائلة", "en": "Share it with the family"}},
+    {"id": "b", "text": {"ar": "نستخدمها لأن الرابط يبدو حقيقيا", "en": "Use it, since the link looks real"}},
+    {"id": "c", "text": {"ar": "نقرأ الرابط ونسأل طبيبا", "en": "Read the link and ask a doctor"}}], "answer": "c", "explain": {"ar": "نقرا المصدر ونسأل طبيب.", "en": "We read the source and ask a doctor."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل هي ممارسة جيدة؟", "en": "Is it good practice?"},
+  "stem": {"ar": "صنف كل عادة: ممارسة جيدة أم تحتاج إلى إصلاح؟", "en": "Sort each habit: good practice or needs fixing?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "ممارسة جيدة", "en": "Good practice"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs fixing"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "تذكر أن الشات بوت يتوقع كلمات محتملة", "en": "Remembering a chatbot predicts likely words"}},
+   {"id": "m2", "text": {"ar": "الاعتقاد أن الشات بوت يبحث في كتاب حقائق", "en": "Believing a chatbot looks in a fact book"}},
+   {"id": "m3", "text": {"ar": "فحص تفصيلة دقيقة", "en": "Checking an exact detail"}},
+   {"id": "m4", "text": {"ar": "الثقة بنبرة واثقة جدا", "en": "Trusting a very sure tone"}},
+   {"id": "m5", "text": {"ar": "قراءة المصدر وراء الرابط", "en": "Reading the source behind a link"}},
+   {"id": "m6", "text": {"ar": "الثقة بأي موقع", "en": "Trusting any website"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل تساعدنا هذه العادة على التأكد؟", "en": "Does this habit help us check?"},
+   {"ar": "هل نصدق شيئا دون دليل؟", "en": "Would we believe something with no proof?"}
+  ]
+ }
+}

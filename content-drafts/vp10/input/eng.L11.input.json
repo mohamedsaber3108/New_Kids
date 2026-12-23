@@ -1,0 +1,788 @@
+{
+ "domain": "eng",
+ "level": 11,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "eng.L11.s1",
+   "name": {
+    "ar": "يحدد الفكرة الرئيسية",
+    "en": "Find the main idea"
+   },
+   "card": {
+    "skill_id": "eng.L11.s1",
+    "key_idea_en": "The main idea is what the whole text is mostly about. It is often in the first sentence or the title. Details support it.",
+    "key_idea_ar": "الفكرة الرئيسية هي النص بيتكلم عن إيه كله. غالبًا بتكون في العنوان أو أول جملة، والتفاصيل بتساندها.",
+    "why_it_matters_en": "Finding the main idea helps children understand and remember what they read.",
+    "why_it_matters_ar": "لما تعرف الفكرة الرئيسية بتفهم النص وتفتكره.",
+    "vocabulary": [
+     {
+      "en": "main idea",
+      "ar": "الفكرة الرئيسية"
+     },
+     {
+      "en": "title",
+      "ar": "العنوان"
+     },
+     {
+      "en": "paragraph",
+      "ar": "فقرة"
+     },
+     {
+      "en": "about",
+      "ar": "عن"
+     },
+     {
+      "en": "mostly",
+      "ar": "في الغالب"
+     },
+     {
+      "en": "detail",
+      "ar": "تفصيلة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Ask a Wh-question about a dog.",
+     "question_ar": "اسأل سؤال Wh عن كلب.",
+     "expected": "e.g. What is its name? / Where does it sleep?"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L11.s1.1",
+      "belief_en": "The main idea is the most interesting detail.",
+      "belief_ar": "الفكرة الرئيسية أحلى تفصيلة.",
+      "fix_en": "The main idea covers the WHOLE text; a detail covers one part."
+     },
+     {
+      "id": "mc.eng.L11.s1.2",
+      "belief_en": "The main idea is always the first word.",
+      "belief_ar": "الفكرة الرئيسية أول كلمة.",
+      "fix_en": "Check the title and first sentence, then test: do all sentences fit under it?"
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Text: \"Camels are good desert animals. They can walk for days without water. Their wide feet do not sink in sand. They carry people and things.\"",
+     "steps_en": [
+      "Read the title and first sentence.",
+      "Check each sentence: water, feet, carrying - all about camels in the desert.",
+      "Choose the sentence that covers all."
+     ],
+     "answer_en": "Main idea: Camels are good desert animals.",
+     "summary_ar": "الفكرة الرئيسية هي اللي بتجمع كل الجمل تحتها."
+    },
+    "concrete_representation": "An umbrella graphic: the main-idea card sits on the umbrella and detail cards must fit underneath; a wrong card drips out.",
+    "transfer_contexts": [
+     "Reading a short science text",
+     "Choosing a title for a story",
+     "Telling a parent what an article is about"
+    ],
+    "mastery_evidence": [
+     "Chooses the main idea from 3 options in 4 of 5 texts",
+     "Tells main idea from detail",
+     "Writes a title for a short paragraph"
+    ],
+    "accuracy_notes": [
+     "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+     "Use Band B readability limits (max 12 words per sentence)."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Overall reading comprehension (A1)",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Reading for information and argument",
+     "Cambridge English A2 Flyers (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L11.s2",
+   "name": {
+    "ar": "يجد التفاصيل",
+    "en": "Find details"
+   },
+   "card": {
+    "skill_id": "eng.L11.s2",
+    "key_idea_en": "Details are facts in the text that answer who, what, where, when, how many. Find the key word from the question, then scan the text for it.",
+    "key_idea_ar": "التفاصيل معلومات في النص بتجاوب مين وإيه وفين وإمتى. خد الكلمة المهمة من السؤال ودوّر عليها في النص.",
+    "why_it_matters_en": "Finding details is needed for reading tests, instructions and real-life texts.",
+    "why_it_matters_ar": "محتاجها في امتحانات القراية وفي قراية أي تعليمات.",
+    "vocabulary": [
+     {
+      "en": "detail",
+      "ar": "تفصيلة"
+     },
+     {
+      "en": "key word",
+      "ar": "كلمة مفتاحية"
+     },
+     {
+      "en": "scan",
+      "ar": "يدوّر بسرعة"
+     },
+     {
+      "en": "find",
+      "ar": "يلاقي"
+     },
+     {
+      "en": "underline",
+      "ar": "يحط خط تحت"
+     },
+     {
+      "en": "answer",
+      "ar": "إجابة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is the main idea: \"Cats sleep a lot. They sleep in the sun. They sleep on beds.\"",
+     "question_ar": "إيه الفكرة الرئيسية؟",
+     "expected": "Cats sleep a lot."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L11.s2.1",
+      "belief_en": "I must read every word slowly to find one detail.",
+      "belief_ar": "لازم أقرا كل كلمة ببطء.",
+      "fix_en": "Scan: look quickly for the key word, then read that part carefully."
+     },
+     {
+      "id": "mc.eng.L11.s2.2",
+      "belief_en": "The answer is anything near the key word.",
+      "belief_ar": "أي حاجة جنب الكلمة.",
+      "fix_en": "Check the answer fits the question type: where -> a place."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Text: \"Hana's school trip is on Tuesday. The bus leaves at 8 o'clock. They are going to the Egyptian Museum.\"",
+     "steps_en": [
+      "Question: When does the bus leave?",
+      "Key words: bus, leave, when (a time).",
+      "Scan for \"bus leaves\".",
+      "Read the time next to it."
+     ],
+     "answer_en": "The bus leaves at 8 o'clock.",
+     "summary_ar": "بناخد الكلمة المهمة من السؤال وندوّر عليها في النص."
+    },
+    "concrete_representation": "A highlighter tool: tap the key word in the question, the matching word in the text glows, and the child underlines the answer.",
+    "transfer_contexts": [
+     "Reading a school trip note",
+     "Reading a menu to find a price",
+     "Reading a cinema timetable"
+    ],
+    "mastery_evidence": [
+     "Answers 4 of 5 detail questions correctly",
+     "Underlines the evidence in the text",
+     "Matches question words to answer types"
+    ],
+    "accuracy_notes": [
+     "Times, prices and numbers must match exactly across Arabic and English versions.",
+     "Detail questions must have exactly one answer in the text."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Reading for orientation",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Reading for information and argument",
+     "Cambridge English A2 Flyers (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L11.s3",
+   "name": {
+    "ar": "يخمن من السياق",
+    "en": "Guess words from context"
+   },
+   "card": {
+    "skill_id": "eng.L11.s3",
+    "key_idea_en": "When we meet a new word we can guess its meaning from context: the words and pictures around it, examples, or opposites like \"but\".",
+    "key_idea_ar": "لما تقابل كلمة جديدة تقدر تخمّن معناها من الكلام اللي حواليها، أو الصورة أو كلمة but، مش لازم القاموس.",
+    "why_it_matters_en": "Guessing from context lets children keep reading without stopping at every new word.",
+    "why_it_matters_ar": "التخمين من السياق بيخليك تكمّل قراية من غير ما تقف عند كل كلمة.",
+    "vocabulary": [
+     {
+      "en": "context",
+      "ar": "السياق"
+     },
+     {
+      "en": "guess",
+      "ar": "يخمّن"
+     },
+     {
+      "en": "clue",
+      "ar": "دليل"
+     },
+     {
+      "en": "meaning",
+      "ar": "معنى"
+     },
+     {
+      "en": "example",
+      "ar": "مثال"
+     },
+     {
+      "en": "opposite",
+      "ar": "عكس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Find the time in: \"The film starts at 6 o'clock.\"",
+     "question_ar": "لاقي الوقت في الجملة.",
+     "expected": "6 o'clock"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L11.s3.1",
+      "belief_en": "If I don't know a word, I must stop and use a dictionary.",
+      "belief_ar": "لازم أقف وأفتح القاموس.",
+      "fix_en": "Try context clues first, then check if needed."
+     },
+     {
+      "id": "mc.eng.L11.s3.2",
+      "belief_en": "I can guess anything; any guess is fine.",
+      "belief_ar": "أي تخمين ينفع.",
+      "fix_en": "The guess must fit the sentence and the clues. Test it by putting it back in."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Sentence: \"The soup was boiling, so Salma waited for it to cool.\"",
+     "steps_en": [
+      "Find the new word: boiling.",
+      "Clue: she waited for it to cool.",
+      "So boiling means very, very hot.",
+      "Test: \"The soup was very hot, so she waited.\" It fits."
+     ],
+     "answer_en": "boiling = very hot",
+     "summary_ar": "بندوّر على دليل في الجملة، ونجرب المعنى مكان الكلمة."
+    },
+    "concrete_representation": "Detective magnifier: the new word is covered; the child taps clue words that light up, picks a meaning, and drops it back into the sentence to test.",
+    "transfer_contexts": [
+     "Reading a story with new words",
+     "Reading English signs",
+     "Reading game instructions"
+    ],
+    "mastery_evidence": [
+     "Guesses meaning correctly in 4 of 5 sentences",
+     "Names the clue used",
+     "Tests the guess by substitution"
+    ],
+    "accuracy_notes": [
+     "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+     "Clue types: definition, example, synonym, opposite (but/not), picture."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Identifying cues and inferring (spoken and written)",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Overall reading comprehension (A1)",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.eng.L11.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L11.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L11.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L11.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L11.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L11.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Times, prices and numbers must match exactly across Arabic and English versions.",
+    "Detail questions must have exactly one answer in the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L11.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Times, prices and numbers must match exactly across Arabic and English versions.",
+    "Detail questions must have exactly one answer in the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L11.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Times, prices and numbers must match exactly across Arabic and English versions.",
+    "Detail questions must have exactly one answer in the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L11.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Times, prices and numbers must match exactly across Arabic and English versions.",
+    "Detail questions must have exactly one answer in the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L11.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+    "Clue types: definition, example, synonym, opposite (but/not), picture."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L11.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+    "Clue types: definition, example, synonym, opposite (but/not), picture."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L11.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+    "Clue types: definition, example, synonym, opposite (but/not), picture."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L11.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+    "Clue types: definition, example, synonym, opposite (but/not), picture."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "eng.L11.s1",
+    "eng.L11.s2",
+    "eng.L11.s3"
+   ],
+   "goal": "illustrated story / dialogue performance",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence).",
+    "Times, prices and numbers must match exactly across Arabic and English versions.",
+    "Detail questions must have exactly one answer in the text.",
+    "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+    "Clue types: definition, example, synonym, opposite (but/not), picture."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L11.s1",
+    "eng.L11.s2"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence).",
+    "Times, prices and numbers must match exactly across Arabic and English versions.",
+    "Detail questions must have exactly one answer in the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L11.s3",
+    "eng.L11.s1"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+    "Clue types: definition, example, synonym, opposite (but/not), picture.",
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L11.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "eng.L11.s1",
+    "eng.L11.s2",
+    "eng.L11.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "luma",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Texts must be factually accurate: camels can go many days without drinking, depending on conditions; avoid exact numbers unless sourced.",
+    "Use Band B readability limits (max 12 words per sentence).",
+    "Times, prices and numbers must match exactly across Arabic and English versions.",
+    "Detail questions must have exactly one answer in the text.",
+    "Each item must contain a real, sufficient clue; no item may need outside knowledge.",
+    "Clue types: definition, example, synonym, opposite (but/not), picture."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "domain": "life",
+ "level": 11,
+ "skills": {
+  "life.L11.s1": {
+   "intro": {"ar": "يلا نتعلم نركز في مهمة واحدة.", "en": "Let's learn how to focus on one task."},
+   "worked": {"ar": "حازم شال التابلت من قدامه وذاكر 20 دقيقة.", "en": "Hazem put the tablet away and worked for 20 minutes."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "بركز أحسن لما أعمل مهمة واحدة في المرة.", "en": "I focus better on one task at a time."}, "why": {"ar": "التنقل بين المهام بيضيع وقت.", "en": "Switching between tasks costs time."}, "wrong_why": {"ar": "لأن المهمة الواحدة دائما أسهل.", "en": "Because one task is always easier."}},
+    {"id": "t2", "text": {"ar": "إبعاد الحاجات اللي بتلهيني بيساعدني أركز.", "en": "Putting distractions away helps me focus."}, "why": {"ar": "كده عيني وعقلي يفضلوا على شغلي.", "en": "Then my eyes and mind stay on my work."}, "wrong_why": {"ar": "لأن المشتتات تهم فقط عندما أتعب.", "en": "Because distractions only matter when I am tired."}},
+    {"id": "t3", "text": {"ar": "تايمر قصير ممكن يساعدني أشتغل.", "en": "A short timer can help me work."}, "why": {"ar": "أعرف إمتى بيخلص وقت الشغل.", "en": "I know when my work block ends."}, "wrong_why": {"ar": "لأن التايمر يجعل الشغل أقصر.", "en": "Because a timer makes the work shorter."}},
+    {"id": "t4", "text": {"ar": "الاستراحة القصيرة بترجع مخي نشيط.", "en": "A short break helps my brain come back fresh."}, "why": {"ar": "المية والتمدد بيدوني طاقة.", "en": "Water and a stretch give me energy."}, "wrong_why": {"ar": "لأن الاستراحة تجعل الواجب أصغر.", "en": "Because breaks make the homework smaller."}},
+    {"id": "t5", "text": {"ar": "حازم نضف مكتبه قبل ما يبدأ.", "en": "Hazem cleared his desk before he started."}, "why": {"ar": "فضل عليه كتابه وكراسته وقلمه بس.", "en": "Only his book, notebook and pencil stayed."}, "wrong_why": {"ar": "لأن المكتب الخالي يجعل الواجب سهلا.", "en": "Because a bare desk makes homework easy."}},
+    {"id": "t6", "text": {"ar": "فترات الشغل القصيرة مع استراحة ممكن تنفع.", "en": "Short blocks with breaks can work well."}, "why": {"ar": "20 دقيقة شغل و5 دقائق راحة.", "en": "20 minutes of work and 5 minutes of rest."}, "wrong_why": {"ar": "لأن الفترات الطويلة من غير راحة لا تنجح أبدا.", "en": "Because long blocks without rest never work."}},
+    {"id": "f1", "text": {"ar": "لما أعمل حاجات كتير مع بعض بخلص أسرع.", "en": "Doing many things at once makes me faster."}, "why": {"ar": "التنقل بين المهام بيضيع وقت.", "en": "Switching between tasks costs time."}, "wrong_why": {"ar": "لأن عقلي يقدر يعمل كل المهام معا.", "en": "Because my brain can do all tasks together."}},
+    {"id": "f2", "text": {"ar": "الاستراحة تضييع وقت.", "en": "Breaks are a waste of time."}, "why": {"ar": "الاستراحة القصيرة المخططة بترجع مخي نشيط.", "en": "Short planned breaks help my brain come back fresh."}, "wrong_why": {"ar": "لأن المؤقت يستمر في العد أثناء الراحة.", "en": "Because the timer keeps running during breaks."}},
+    {"id": "f3", "text": {"ar": "وجود التابلت جنبي بيساعدني أركز.", "en": "Having the tablet next to me helps me focus."}, "why": {"ar": "التابلت بيشد انتباهي بعيد.", "en": "The tablet pulls my attention away."}, "wrong_why": {"ar": "لأني أنظر إليه لثانية واحدة فقط.", "en": "Because I check it for only one second."}},
+    {"id": "f4", "text": {"ar": "كل ما أشتغل أطول من غير توقف أحسن.", "en": "The longer I work without stopping, the better."}, "why": {"ar": "الفترات القصيرة مع الاستراحة بتخليني نشيط.", "en": "Short blocks with breaks keep me fresh."}, "wrong_why": {"ar": "لأن التوقف يضيع مكاني دائما.", "en": "Because stopping always loses my place."}},
+    {"id": "f5", "text": {"ar": "مكتب مليان لعب مش مشكلة.", "en": "A desk full of toys is not a problem."}, "why": {"ar": "تنضيف المكتب بيشيل اللي بيلهيني.", "en": "Clearing the desk removes distractions."}, "wrong_why": {"ar": "لأنني أستطيع تجاهل أي شيء أراه.", "en": "Because I can ignore anything I see."}},
+    {"id": "f6", "text": {"ar": "كل الناس لازم تركز نفس عدد الدقايق بالظبط.", "en": "Everyone must focus for exactly the same minutes."}, "why": {"ar": "الفترات القصيرة تناسب الأطفال بشكل مختلف، وأجرب اللي يناسبني.", "en": "Short blocks suit children differently; I try what fits me."}, "wrong_why": {"ar": "لأن هناك وقتا رسميا واحدا للجميع.", "en": "Because there is one official time for all."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "عندي واجب حساب والتابلت بيرن. إيه اللي يساعد؟", "en": "I have maths homework and the tablet keeps buzzing. What helps?"}, "options": [
+      {"id": "a", "text": {"ar": "أنظر للتابلت بين الأسئلة", "en": "Check the tablet between questions"}},
+      {"id": "b", "text": {"ar": "أضع التابلت في غرفة أخرى", "en": "Put the tablet in another room"}},
+      {"id": "c", "text": {"ar": "أرفع صوت التابلت", "en": "Turn the volume up"}}], "answer": "b", "explain": {"ar": "التابلت بعيد بيخليني أركز.", "en": "A tablet far away helps me focus."}},
+    {"id": "c2", "stem": {"ar": "أي مكتب بيساعدني أركز؟", "en": "Which desk helps me focus?"}, "options": [
+      {"id": "a", "text": {"ar": "كتابي وكراستي وقلمي فقط", "en": "Only my book, notebook and pencil"}},
+      {"id": "b", "text": {"ar": "ألعاب وهاتف ووجبات حولي", "en": "Toys, phone and snacks all around"}},
+      {"id": "c", "text": {"ar": "جهاز ألعاب وتابلت", "en": "A game console and a tablet"}}], "answer": "a", "explain": {"ar": "المكتب الفاضي بيشيل اللي بيلهيني.", "en": "A clear desk removes what distracts me."}},
+    {"id": "c3", "stem": {"ar": "هقرأ لفترة طويلة. إيه الخطة الكويسة؟", "en": "I have to read for a long time. What is a good plan?"}, "options": [
+      {"id": "a", "text": {"ar": "أقرأ ساعات من غير توقف", "en": "Read for hours without any stop"}},
+      {"id": "b", "text": {"ar": "أتنقل لفيديو كل بضع دقائق", "en": "Switch to a video every few minutes"}},
+      {"id": "c", "text": {"ar": "أقرأ فترة قصيرة ثم أستريح", "en": "Read in a short block, then take a break"}}], "answer": "c", "explain": {"ar": "فترة قصيرة وراحة بيخلوا مخي نشيط.", "en": "A short block and a rest keep my brain fresh."}},
+    {"id": "c4", "stem": {"ar": "المؤقت خلص بعد 20 دقيقة شغل. أعمل إيه؟", "en": "My timer ends after 20 minutes of work. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أكمل وأتخطى الاستراحة", "en": "Keep going and skip the break"}},
+      {"id": "b", "text": {"ar": "آخذ استراحة قصيرة وأشرب ماء", "en": "Take a short break to drink water"}},
+      {"id": "c", "text": {"ar": "أكمل 5 دقائق إضافية بلا استراحة", "en": "Work 5 more minutes with no break"}}], "answer": "b", "explain": {"ar": "استراحة قصيرة وبعدها أكمل.", "en": "A short break, then I carry on."}},
+    {"id": "c5", "stem": {"ar": "أظن إن عمل ثلاث حاجات مع بعض أسرع. إزاي أجرب؟", "en": "I think doing three things at once is faster. How can I test it?"}, "options": [
+      {"id": "a", "text": {"ar": "أصدق دون تجربة", "en": "Believe it, no test needed"}},
+      {"id": "b", "text": {"ar": "أطلب من صديق أن يقرر", "en": "Ask a friend to decide"}},
+      {"id": "c", "text": {"ar": "أقيس وقت الواجب والتلفزيون مفتوح ثم مغلق", "en": "Time homework with the TV on and off"}}], "answer": "c", "explain": {"ar": "التجربة بتوريني الفرق بالوقت.", "en": "A test shows me the difference in time."}},
+    {"id": "c6", "stem": {"ar": "حد بيقول الاستراحة تضييع وقت. إيه الصح؟", "en": "Someone says breaks waste time. What is true?"}, "options": [
+      {"id": "a", "text": {"ar": "الاستراحة القصيرة المخططة ترجع مخي نشيط", "en": "Short planned breaks help my brain come back fresh"}},
+      {"id": "b", "text": {"ar": "الاستراحة تضيع الكثير من وقتي دائما", "en": "Breaks always waste a lot of my time"}},
+      {"id": "c", "text": {"ar": "الاستراحة للأطفال المتعبين جدا فقط", "en": "Breaks are only for very tired children"}}], "answer": "a", "explain": {"ar": "الاستراحة القصيرة بتفيد مخي.", "en": "A short break is good for my brain."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعله حازم.", "en": "Put what Hazem did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "يضع التابلت في غرفة المعيشة.", "en": "He puts the tablet in the living room."}},
+      {"id": "i2", "text": {"ar": "ثم ينظف مكتبه: كتاب وكراسة وقلم.", "en": "Then he clears his desk: only book, notebook and pencil."}},
+      {"id": "i3", "text": {"ar": "يضبط مؤقت 20 دقيقة ويذاكر مادة واحدة.", "en": "He sets a 20-minute timer and works on one subject."}},
+      {"id": "i4", "text": {"ar": "يأخذ استراحة 5 دقائق ثم يبدأ من جديد.", "en": "He takes a 5-minute break, then starts again."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات فترة التركيز.", "en": "Order the steps of a focus block."}, "items": [
+      {"id": "i1", "text": {"ar": "أختار مهمة واحدة.", "en": "I choose one task."}},
+      {"id": "i2", "text": {"ar": "ثم أبعد الحاجات التي تلهيني.", "en": "Then I put distractions away."}},
+      {"id": "i3", "text": {"ar": "أشغل مؤقتا قصيرا وأشتغل.", "en": "I start a short timer and work."}},
+      {"id": "i4", "text": {"ar": "آخذ استراحة قصيرة عند انتهائه.", "en": "I take a short break when it ends."}}]}
+   ],
+   "hints": [
+    {"ar": "ما الذي قد يشد انتباهي بعيدا عن شغلي؟", "en": "What could pull my attention away from my work?"},
+    {"ar": "هل يوجد على المكتب مهمة واحدة فقط؟", "en": "Is there only one task on the desk?"},
+    {"ar": "كم تدوم فترة شغلي وكم استراحتي؟", "en": "How long are my work block and my break?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي هبعده عني وأنا بذاكر؟", "en": "What will I put away while I study?"},
+    {"ar": "إيه مدة فترة الشغل اللي هجربها؟", "en": "How long a work block will I try?"}
+   ]
+  },
+  "life.L11.s2": {
+   "intro": {"ar": "المهمة الكبيرة زي صخرة، وبنحرك حصوة صغيرة الأول.", "en": "A big task is like a rock; I move one small pebble first."},
+   "worked": {"ar": "شهد بدأت بالعنوان بس 5 دقايق.", "en": "Shahd started with just the title, for 5 minutes."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "أقدر أبدأ بخطوة أولى صغيرة.", "en": "I can start with a tiny first step."}, "why": {"ar": "البداية الصغيرة بتخلي المهمة الكبيرة ممكنة.", "en": "A small start makes a big task feel doable."}, "wrong_why": {"ar": "لأن الخطوات الصغيرة تنهي المهمة كلها.", "en": "Because tiny steps finish the whole task."}},
+    {"id": "t2", "text": {"ar": "البداية غالبا هي الأصعب.", "en": "Starting is often the hardest part."}, "why": {"ar": "أول ما أبدأ بتبقى أسهل.", "en": "Once I begin, it gets easier."}, "wrong_why": {"ar": "لأن وسط المهمة دائما سهل.", "en": "Because the middle of a task is always easy."}},
+    {"id": "t3", "text": {"ar": "الناس بتأجل لما المهمة تبقى كبيرة أو مملة.", "en": "People put things off when a task feels big or boring."}, "why": {"ar": "وفيه طرق بتساعد.", "en": "There are strategies that help."}, "wrong_why": {"ar": "لأن بعض الأطفال فقط يؤجلون.", "en": "Because only some children ever put things off."}},
+    {"id": "t4", "text": {"ar": "مؤقت 5 دقائق ممكن يساعدني أبدأ.", "en": "A 5-minute timer can help me begin."}, "why": {"ar": "بوعد نفسي أجرب دقايق قليلة بس.", "en": "I only promise to try for a few minutes."}, "wrong_why": {"ar": "لأن خمس دقائق تكفي لإنهاء أي مهمة.", "en": "Because five minutes is enough to finish any task."}},
+    {"id": "t5", "text": {"ar": "شهد كملت بعد ما كتبت العنوان.", "en": "Shahd kept going after writing the title."}, "why": {"ar": "البداية خلت الجزء الجاي أسهل.", "en": "Starting made the next part easier."}, "wrong_why": {"ar": "لأن الملصق كان شبه منتهي.", "en": "Because the poster was nearly finished already."}},
+    {"id": "t6", "text": {"ar": "المكافأة ممكن تيجي بعد ما أخلص جزء النهارده.", "en": "A reward can come after I finish today's part."}, "why": {"ar": "بتديني حاجة أستنى لها.", "en": "It gives me something to look forward to."}, "wrong_why": {"ar": "لأن المكافأة تجعل المهمة تختفي.", "en": "Because a reward makes the task disappear."}},
+    {"id": "f1", "text": {"ar": "التأجيل يعني إني مش بهتم.", "en": "Putting things off means I do not care."}, "why": {"ar": "المهمة بتبقى كبيرة أو مملة أو بتقلق، وفيه طرق تساعد.", "en": "Tasks feel big, boring or worrying; strategies help."}, "wrong_why": {"ar": "لأن الاهتمام يعني أن أنهي كل شيء مرة واحدة.", "en": "Because caring means finishing everything at once."}},
+    {"id": "f2", "text": {"ar": "لازم أستنى لما يبقى ليا مزاج.", "en": "I should wait until I feel like doing it."}, "why": {"ar": "الإحساس غالبا بييجي بعد ما أبدأ.", "en": "Often the feeling comes after I start."}, "wrong_why": {"ar": "لأن الرغبة تأتي دائما أولا.", "en": "Because motivation always comes first."}},
+    {"id": "f3", "text": {"ar": "الخطوة الأولى لازم تكون أكبر جزء.", "en": "The first step should be the biggest part."}, "why": {"ar": "الخطوة الأولى لازم تكون صغيرة قوي.", "en": "The first step should be tiny."}, "wrong_why": {"ar": "لأن الخطوات الكبيرة تدل على الجدية.", "en": "Because big steps show I am serious."}},
+    {"id": "f4", "text": {"ar": "المهمة الكبيرة لازم تتعمل مرة واحدة.", "en": "A big task has to be done all in one go."}, "why": {"ar": "المهمة الكبيرة بتتقسم لحصى صغير.", "en": "A big task breaks into small pebbles."}, "wrong_why": {"ar": "لأن الأجزاء الصغيرة لا تجمع شيئا.", "en": "Because small parts never add up."}},
+    {"id": "f5", "text": {"ar": "المكافأة لازم تيجي قبل ما أبدأ.", "en": "A reward should come before I start."}, "why": {"ar": "المكافأة بتيجي بعد ما أخلص جزء النهارده.", "en": "A reward comes after I finish today's part."}, "wrong_why": {"ar": "لأن المكافأة تعطيني طاقة للبداية.", "en": "Because rewards give me energy to begin."}},
+    {"id": "f6", "text": {"ar": "لو أجلت مرة، هأجل دايما.", "en": "If I put something off once, I always will."}, "why": {"ar": "أقدر أبدأ صغير المرة الجاية.", "en": "I can start small the next time."}, "wrong_why": {"ar": "لأن العادات لا تتغير أبدا.", "en": "Because habits can never change."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أوضتي مبعثرة وبأجل ترتيبها. إيه الخطوة الصغيرة الأولى؟", "en": "My room is messy and I keep putting it off. What is a tiny first step?"}, "options": [
+      {"id": "a", "text": {"ar": "أرتب الغرفة كلها اليوم", "en": "Clean the whole room today"}},
+      {"id": "b", "text": {"ar": "أنتظر يوما يكون لي فيه مزاج", "en": "Wait for a day when I feel like it"}},
+      {"id": "c", "text": {"ar": "أرتب خمسة أشياء فقط", "en": "Put away five things"}}], "answer": "c", "explain": {"ar": "خمسة أشياء بس خطوة صغيرة تبدأ بيها.", "en": "Five things is a tiny step to start with."}},
+    {"id": "c2", "stem": {"ar": "عندي اختبار الأسبوع الجاي. إيه الخطوة الصغيرة الأولى؟", "en": "I have a test next week. What is a tiny first step?"}, "options": [
+      {"id": "a", "text": {"ar": "أفتح الكتاب على الصفحة الأولى", "en": "Open the book to page one"}},
+      {"id": "b", "text": {"ar": "أذاكر الليل كله", "en": "Study all night"}},
+      {"id": "c", "text": {"ar": "أنتظر لليوم السابق للاختبار", "en": "Wait until the day before the test"}}], "answer": "a", "explain": {"ar": "فتح الكتاب بداية صغيرة وسهلة.", "en": "Opening the book is a small, easy start."}},
+    {"id": "c3", "stem": {"ar": "ما عنديش مزاج أبدأ الملصق. أعمل إيه؟", "en": "I do not feel like starting my poster. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أنتظر حتى يأتي المزاج", "en": "Wait until I feel like it"}},
+      {"id": "b", "text": {"ar": "أجرب خمس دقائق ثم أقرر", "en": "Try five minutes and see"}},
+      {"id": "c", "text": {"ar": "أقرر أن الملصق كبير جدا", "en": "Decide the poster is too big"}}], "answer": "b", "explain": {"ar": "الإحساس غالبا بييجي بعد ما أبدأ.", "en": "The feeling often comes after I start."}},
+    {"id": "c4", "stem": {"ar": "إزاي أخلي المهمة الكبيرة تبان أصغر؟", "en": "How do I make a big task feel smaller?"}, "options": [
+      {"id": "a", "text": {"ar": "أنظر إليها كلها مرة واحدة", "en": "Look at all of it at once"}},
+      {"id": "b", "text": {"ar": "أتجاهلها", "en": "Ignore it"}},
+      {"id": "c", "text": {"ar": "أقسمها إلى حصى صغير", "en": "Break it into small pebbles"}}], "answer": "c", "explain": {"ar": "الحصوة الصغيرة بتتحرك واحدة واحدة.", "en": "Small pebbles move one at a time."}},
+    {"id": "c5", "stem": {"ar": "خلصت جزء النهارده من مشروعي. إيه مكافأة كويسة؟", "en": "I finished today's part of my project. What is a good reward?"}, "options": [
+      {"id": "a", "text": {"ar": "ألعب مع أحد أقاربي", "en": "Play with a relative"}},
+      {"id": "b", "text": {"ar": "أتخطى جزء الغد", "en": "Skip tomorrow's part"}},
+      {"id": "c", "text": {"ar": "أكافئ نفسي قبل أن أبدأ الجزء التالي", "en": "Give myself the reward before I start the next part"}}], "answer": "a", "explain": {"ar": "المكافأة بتيجي بعد ما أخلص الجزء.", "en": "A reward comes after I finish the part."}},
+    {"id": "c6", "stem": {"ar": "حد بيقول التأجيل يعني إن مستواي في المدرسة ضعيف. إيه الصح؟", "en": "Someone says putting things off means I am bad at school. What is true?"}, "options": [
+      {"id": "a", "text": {"ar": "التأجيل يعني أنني لا أهتم بالمدرسة", "en": "Putting things off means I do not care about school"}},
+      {"id": "b", "text": {"ar": "المهام الكبيرة أو المملة تخلي الناس تؤجل", "en": "Big or boring tasks make people put things off"}},
+      {"id": "c", "text": {"ar": "من يؤجل مرة سيؤجل دائما", "en": "If I put things off once, I always will"}}], "answer": "b", "explain": {"ar": "التأجيل بيحصل لما المهمة تبان كبيرة أو مملة.", "en": "Putting off happens when a task feels big or boring."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعلته شهد.", "en": "Put what Shahd did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "تجعل الخطوة الأولى صغيرة: كتابة العنوان.", "en": "She makes the first step tiny: write the title."}},
+      {"id": "i2", "text": {"ar": "ثم، بعد تحديد الخطوة، تضبط مؤقتا 5 دقائق.", "en": "Then, after choosing the step, she sets a 5-minute timer."}},
+      {"id": "i3", "text": {"ar": "بعد العنوان تكمل وترسم أول صورة.", "en": "After the title, she keeps going and draws a picture."}},
+      {"id": "i4", "text": {"ar": "تلعب مع أحد أقاربها بعد إنهاء جزء اليوم.", "en": "She plays with her cousin after today's part."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات التغلب على التأجيل.", "en": "Order the steps of beating putting things off."}, "items": [
+      {"id": "i1", "text": {"ar": "أختار مهمة أؤجلها.", "en": "I pick a task I keep putting off."}},
+      {"id": "i2", "text": {"ar": "أختار خطوة أولى صغيرة.", "en": "I choose a tiny first step."}},
+      {"id": "i3", "text": {"ar": "أعمل عليها خمس دقائق.", "en": "I work on it for five minutes."}},
+      {"id": "i4", "text": {"ar": "أقرر أن أكمل أو أستريح قليلا.", "en": "I choose to go on, or take a short rest."}}]}
+   ],
+   "hints": [
+    {"ar": "ما أصغر خطوة يمكن أن أبدأ بها؟", "en": "What is the smallest step I could start with?"},
+    {"ar": "ما هو أقل وقت أحتاجه حتى أستطيع أن أبدأ العمل؟", "en": "What is the least time I need to get started?"},
+    {"ar": "ماذا ألاحظ بعد أن أبدأ؟", "en": "What do I notice after I begin?"}
+   ],
+   "reflect": [
+    {"ar": "إيه المهمة اللي هبدأها بخطوة صغيرة؟", "en": "Which task will I start with a tiny step?"},
+    {"ar": "إيه المكافأة اللي هختارها؟", "en": "Which reward will I choose?"}
+   ]
+  },
+  "life.L11.s3": {
+   "intro": {"ar": "يلا نوازن بين الألعاب والمهام بخطة.", "en": "Let's balance games and tasks with a plan."},
+   "worked": {"ar": "كيرلس عمل الواجب الأول واختار هيقف امتى.", "en": "Kirollos did homework first, then chose a stopping point."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الخطة بتخليني أستمتع بالألعاب وأعمل مهامي.", "en": "A plan lets me enjoy games and still do tasks."}, "why": {"ar": "أعرف إمتى ألعب وإمتى أشتغل.", "en": "I know when to play and when to work."}, "wrong_why": {"ar": "لأن الخطط تجعل الألعاب أقصر.", "en": "Because plans make games shorter."}},
+    {"id": "t2", "text": {"ar": "بختار هقف امتى قبل ما ألعب.", "en": "I choose my stopping point before I play."}, "why": {"ar": "أسهل أوقف لما أكون قررت من الأول.", "en": "It is easier to stop when I decided earlier."}, "wrong_why": {"ar": "لأن اللعبة تتذكر قراري.", "en": "Because the game remembers my decision."}},
+    {"id": "t3", "text": {"ar": "الألعاب فيها مكافآت ومستويات ومؤقتات بتخليني أكمل.", "en": "Games have rewards, levels and timers that keep me playing."}, "why": {"ar": "المميزات دي بتصعب التوقف.", "en": "These features make it hard to stop."}, "wrong_why": {"ar": "لأن هذه المميزات مجرد زينة.", "en": "Because these features are only decoration."}},
+    {"id": "t4", "text": {"ar": "المنبه ممكن يفكرني أوقف.", "en": "An alarm can remind me to stop."}, "why": {"ar": "لما يرن، بحفظ وأوقف.", "en": "At the alarm, I save and stop."}, "wrong_why": {"ar": "لأن المنبه يغلق اللعبة وحده.", "en": "Because the alarm closes the game by itself."}},
+    {"id": "t5", "text": {"ar": "أقدر أعد الجولات اللي لعبتها بعد جيم كمان.", "en": "I can count the rounds I play after 'one more'."}, "why": {"ar": "ده بيوريني لو جيم كمان فعلا واحد.", "en": "It shows if one more is really one."}, "wrong_why": {"ar": "لأن العد يطيل اللعبة.", "en": "Because counting makes the game longer."}},
+    {"id": "t6", "text": {"ar": "الخطة ممكن تحط المهام الأول والألعاب بعدها.", "en": "A plan can put tasks first and games after."}, "why": {"ar": "هي خطة بتخليني أعمل الاتنين.", "en": "It is a plan that lets me do both."}, "wrong_why": {"ar": "لأن الألعاب ممنوعة في أيام المدرسة.", "en": "Because games are banned on school days."}},
+    {"id": "f1", "text": {"ar": "جيم كمان دايما واحد بس.", "en": "One more round is always just one."}, "why": {"ar": "غالبا بلعب أكتر؛ باتفق على وقت التوقف الأول.", "en": "I often play more; I agree a stopping point first."}, "wrong_why": {"ar": "لأن اللعبة تعطي فرصة واحدة.", "en": "Because the game only gives one chance."}},
+    {"id": "f2", "text": {"ar": "الألعاب معمولة عشان تبسطني وبس.", "en": "Games are only made to be fun, nothing else."}, "why": {"ar": "المكافآت والمستويات والمؤقتات بتصعب التوقف.", "en": "Rewards, levels and timers make it hard to stop."}, "wrong_why": {"ar": "لأن المصممين لا يخططون للمميزات.", "en": "Because designers do not plan features."}},
+    {"id": "f3", "text": {"ar": "لازم أقرر أوقف في نص اللعبة وأنا ألعب.", "en": "I should decide when to stop in the middle of the game."}, "why": {"ar": "بقرر مكان التوقف قبل ما أبدأ.", "en": "I decide the stopping point before starting."}, "wrong_why": {"ar": "لأن النصف يبين لي إحساسي.", "en": "Because the middle shows me how I feel."}},
+    {"id": "f4", "text": {"ar": "الألعاب كلها وحشة ولازم أتجنبها.", "en": "Games are all bad and I should avoid them."}, "why": {"ar": "مش كل الألعاب مضرة، والخطة بتساعدني أستمتع.", "en": "Not all games are harmful; a plan helps me enjoy them."}, "wrong_why": {"ar": "لأن الألعاب تضيع كل وقتي.", "en": "Because games waste all my time."}},
+    {"id": "f5", "text": {"ar": "لما المنبه يرن أكمل لعب.", "en": "When the alarm rings, I can play on."}, "why": {"ar": "لما يرن، بحفظ وأوقف.", "en": "At the alarm, I save and stop."}, "wrong_why": {"ar": "لأن المنبهات مجرد اقتراحات.", "en": "Because alarms are only suggestions."}},
+    {"id": "f6", "text": {"ar": "كل العيلات لازم تستخدم نفس قواعد الألعاب.", "en": "All families must use the same game rules."}, "why": {"ar": "كل عيلة بتحط قواعدها وخطتها.", "en": "Each family decides its own game rules."}, "wrong_why": {"ar": "لأن هناك قاعدة رسمية واحدة للجميع.", "en": "Because there is one official rule for everyone."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "نفسي ألعب قبل الواجب. إيه الخطة المتوازنة؟", "en": "I want to play a game before my homework. What is a balanced plan?"}, "options": [
+      {"id": "a", "text": {"ar": "الواجب أولا ثم جلسة لعب لها نقطة توقف", "en": "Homework first, then a game session with a stop"}},
+      {"id": "b", "text": {"ar": "ألعب أولا وأعد بالواجب لاحقا", "en": "Play first and promise to do homework later"}},
+      {"id": "c", "text": {"ar": "أذاكر وأنا ألعب في وسط اللعبة", "en": "Do homework while I play in the middle of the game"}}], "answer": "a", "explain": {"ar": "المهام الأول وبعدين اللعب بنقطة توقف.", "en": "Tasks first, then play with a stopping point."}},
+    {"id": "c2", "stem": {"ar": "إمتى أحدد هقف فين؟", "en": "When should I choose where to stop?"}, "options": [
+      {"id": "a", "text": {"ar": "في وسط المستوى", "en": "In the middle of the level"}},
+      {"id": "b", "text": {"ar": "بعد أن تصبح اللعبة مثيرة", "en": "After the game gets exciting"}},
+      {"id": "c", "text": {"ar": "قبل أن أبدأ اللعب", "en": "Before I start playing"}}], "answer": "c", "explain": {"ar": "أسهل أوقف لما أقرر من الأول.", "en": "It is easier to stop when I decide first."}},
+    {"id": "c3", "stem": {"ar": "المنبه رن وأنا في مستوى. أعمل إيه؟", "en": "My alarm rings during a level. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أتجاهل المنبه وألعب أكثر", "en": "Ignore the alarm and play more"}},
+      {"id": "b", "text": {"ar": "أحفظ اللعبة وأتوقف", "en": "Save the game and stop"}},
+      {"id": "c", "text": {"ar": "أطلب جولة أخرى فقط", "en": "Ask for just one more round"}}], "answer": "b", "explain": {"ar": "عند المنبه بحفظ وأوقف.", "en": "At the alarm, I save and stop."}},
+    {"id": "c4", "stem": {"ar": "قلت جيم كمان آخر مرة بس لعبت خمسة. إيه اللي يساعد؟", "en": "I said one more round last time, but played five. What helps?"}, "options": [
+      {"id": "a", "text": {"ar": "أتفق على نقطة توقف قبل البدء", "en": "Agree a stopping point before starting"}},
+      {"id": "b", "text": {"ar": "أعد بأن لا يتكرر الأمر", "en": "Promise it will not happen again"}},
+      {"id": "c", "text": {"ar": "أتوقف عن عد الجولات", "en": "Stop counting rounds"}}], "answer": "a", "explain": {"ar": "نقطة التوقف المتفق عليها بتساعدني.", "en": "An agreed stopping point helps me."}},
+    {"id": "c5", "stem": {"ar": "ليه صعب أوقف بعض الألعاب؟", "en": "Why is it hard to stop some games?"}, "options": [
+      {"id": "a", "text": {"ar": "ليس فيها أي مكافآت على الإطلاق", "en": "They have no rewards at all"}},
+      {"id": "b", "text": {"ar": "صممت للمتعة فقط ولا شيء آخر", "en": "They are made only to be fun"}},
+      {"id": "c", "text": {"ar": "المكافآت والمستويات والمؤقتات تجعلني أكمل", "en": "Rewards, levels and timers keep me playing"}}], "answer": "c", "explain": {"ar": "المميزات دي معمولة تخليني أكمل.", "en": "These features are made to keep me playing."}},
+    {"id": "c6", "stem": {"ar": "كورة في الشارع قبل العشا. إيه الخطة المتوازنة؟", "en": "Street football before dinner. What is a balanced plan?"}, "options": [
+      {"id": "a", "text": {"ar": "ألعب حتى ينادوني حتى لو متأخر", "en": "Play until someone calls me, even late"}},
+      {"id": "b", "text": {"ar": "أختار وقت التوقف قبل موعد العشاء", "en": "Choose when to stop before dinner time"}},
+      {"id": "c", "text": {"ar": "أترك العشاء من أجل المباراة", "en": "Skip dinner for the match"}}], "answer": "b", "explain": {"ar": "بختار وقت التوقف من الأول.", "en": "I choose the stopping time first."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات خطة كيرلس بالترتيب.", "en": "Put Kirollos's plan in order."}, "items": [
+      {"id": "i1", "text": {"ar": "يخطط مع أهله: الواجب أولا ثم جلسة لعب.", "en": "He plans with his parents: homework first, then one game session."}},
+      {"id": "i2", "text": {"ar": "يقرر نقطة توقفه: بعد هذا المستوى.", "en": "He decides his stopping point: after this level."}},
+      {"id": "i3", "text": {"ar": "ثم يضبط منبها للتذكير.", "en": "Then he sets an alarm as a reminder."}},
+      {"id": "i4", "text": {"ar": "عند المنبه يحفظ ويتوقف.", "en": "At the alarm, he saves and stops."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطة لعب متوازنة.", "en": "Order a balanced game plan."}, "items": [
+      {"id": "i1", "text": {"ar": "أنهي واجبي أولا.", "en": "I finish my homework first."}},
+      {"id": "i2", "text": {"ar": "بعدها، قبل أن ألعب، أحدد نقطة توقف وأضبط المنبه.", "en": "Then, before I play, I choose a stopping point and set an alarm."}},
+      {"id": "i3", "text": {"ar": "ألعب وأراقب المنبه.", "en": "I play and keep an eye on the alarm."}},
+      {"id": "i4", "text": {"ar": "أحفظ وأتوقف عندما يرن.", "en": "I save and stop when it rings."}}]}
+   ],
+   "hints": [
+    {"ar": "ماذا تقول خطة عائلتي؟", "en": "What does my family plan say?"},
+    {"ar": "ماذا أجهز قبل أن أبدأ؟", "en": "What can I prepare before I start?"},
+    {"ar": "ما الذي يجعل التوقف أسهل؟", "en": "What makes stopping easier?"}
+   ],
+   "reflect": [
+    {"ar": "إيه نقطة التوقف اللي هختارها قبل ما ألعب؟", "en": "What stopping point will I choose before I play?"},
+    {"ar": "إزاي هخلي الألعاب والمهام متوازنة؟", "en": "How will I balance games and tasks?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "خطة دراسة متوازنة في المكتبة", "en": "Our balanced library study plan"},
+  "stem": {"ar": "نخطط جلسة مذاكرة في المكتبة بالترتيب.", "en": "Plan a library study session in order."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "أختار مهمة واحدة وأبعد ما يلهيني.", "en": "Choose one task and put distractions away."}},
+   {"id": "p2", "text": {"ar": "أجعل الخطوة الأولى صغيرة وأبدأ مؤقتا قصيرا.", "en": "Make the first step tiny and start a short timer."}},
+   {"id": "p3", "text": {"ar": "آخذ استراحة قصيرة ثم أعود للشغل.", "en": "Take a short break, then work again."}},
+   {"id": "p4", "text": {"ar": "ألعب بعد المهمة في البيت وأتوقف عند نقطة التوقف المحددة.", "en": "Play after the task at home and stop at my planned point."}}
+  ],
+  "hints": [
+   {"ar": "ما الذي أجهزه قبل أن أبدأ؟", "en": "What do I prepare before I start?"},
+   {"ar": "متى تأتي اللعبة بالنسبة للمهمة؟", "en": "Where does the game come, compared with the task?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "معرض العلوم", "en": "Science fair"}, "stem": {"ar": "لازم أخلص ملصق المعرض بس بأجله. أعمل إيه؟", "en": "I must finish my fair poster, but I keep putting it off. What do I do?"}, "options": [
+    {"id": "a", "text": {"ar": "أجعل الخطوة الأولى صغيرة وأضبط مؤقتا", "en": "Make the first step tiny and set a timer"}},
+    {"id": "b", "text": {"ar": "أنتظر حتى أشعر بالرغبة في العمل عليه", "en": "Wait until I feel like working on it"}},
+    {"id": "c", "text": {"ar": "أعمل كله في الليلة السابقة", "en": "Do all of it on the night before"}}], "answer": "a", "explain": {"ar": "الخطوة الصغيرة والمؤقت بيخلوني أبدأ.", "en": "A tiny step and a timer help me start."}},
+  {"id": "x2", "title": {"ar": "عيادة الحي وغرفة الانتظار", "en": "Clinic waiting room"}, "stem": {"ar": "في الانتظار معايا واجب ولعبة على الموبايل. أعمل إيه؟", "en": "In the waiting room, I have homework and a phone game. What do I do?"}, "options": [
+    {"id": "a", "text": {"ar": "ألعب أولا ثم أترك الواجب للبيت", "en": "Play first and leave the homework for home"}},
+    {"id": "b", "text": {"ar": "أذاكر فترة قصيرة ثم ألعب حتى نقطة التوقف التي حددتها", "en": "Do a short homework block, then play to my stop"}},
+    {"id": "c", "text": {"ar": "أعمل الواجب واللعبة معا في الوقت نفسه", "en": "Do the homework and the game at the very same time"}}], "answer": "b", "explain": {"ar": "فترة مذاكرة قصيرة وبعدين لعب بنقطة توقف.", "en": "A short study block, then play with a stopping point."}}
+ ],
+ "simulation": {
+  "title": {"ar": "عادة مفيدة أم تحتاج تغيير؟", "en": "Helpful habit or needs a change?"},
+  "stem": {"ar": "صنف الاختيارات الستة في الصندوق المناسب.", "en": "Sort the six choices into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "عادة مفيدة", "en": "Helpful habit"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى تغيير", "en": "Needs a change"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أعمل أشياء كثيرة معا", "en": "Do many things at once"}},
+   {"id": "m2", "text": {"ar": "أضع التابلت في غرفة أخرى", "en": "Put the tablet in another room"}},
+   {"id": "m3", "text": {"ar": "أبدأ بخطوة أولى صغيرة", "en": "Start with a tiny first step"}},
+   {"id": "m4", "text": {"ar": "أنتظر حتى يكون لي مزاج", "en": "Wait until I feel like it"}},
+   {"id": "m5", "text": {"ar": "أقول جيم كمان مرة بعد مرة", "en": "Keep saying one more round"}},
+   {"id": "m6", "text": {"ar": "أختار نقطة توقف قبل اللعب", "en": "Choose a stopping point before playing"}}
+  ],
+  "bins": {"yes": ["m2", "m3", "m6"], "no": ["m1", "m4", "m5"]},
+  "hints": [
+   {"ar": "هل هذا يساعدني على التركيز أو البدء أو التوقف؟", "en": "Does this help me focus, start or stop?"},
+   {"ar": "هل هذا مخطط مسبقا أم مؤجل لوقت لاحق؟", "en": "Is this planned ahead, or left until later?"}
+  ]
+ }
+}

@@ -1,0 +1,1733 @@
+{
+ "domain": "ent",
+ "level": 11,
+ "skills": {
+  "ent.L11.s1": {
+   "intro": {
+    "ar": "يلا نخطط فلوسنا بميزانية صغيرة!",
+    "en": "Let's plan our money with a small budget!"
+   },
+   "worked": {
+    "ar": "ميرنا معاها 200: احتياجات 120، تحويش 50، رغبات 30. المجموع 200.",
+    "en": "Mirna has 200: needs 120, savings 50, wants 30. Total 200."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الميزانية خطة للنقود.",
+      "en": "A budget is a plan for money."
+     },
+     "why": {
+      "ar": "نخطط قبل أن نصرف.",
+      "en": "We plan before we spend."
+     },
+     "wrong_why": {
+      "ar": "لأن الميزانية قائمة بما صرفناه سابقا.",
+      "en": "Because a budget is a list of past spending."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نكتب الدخل أولا.",
+      "en": "First we write the income."
+     },
+     "why": {
+      "ar": "الدخل هو النقود التي نخطط بها.",
+      "en": "Income is the money we have to plan with."
+     },
+     "wrong_why": {
+      "ar": "لأن الدخل هو ما نصرفه في الآخر.",
+      "en": "Because income is what we spend last."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "مجموع الصرف يجب ألا يزيد عن الدخل.",
+      "en": "Total spending should not be more than income."
+     },
+     "why": {
+      "ar": "عندئذ لا تنتهي النقود.",
+      "en": "Then the money does not run out."
+     },
+     "wrong_why": {
+      "ar": "لأن الصرف الزائد يكبر التحويش.",
+      "en": "Because extra spending makes savings bigger."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الاحتياجات والتحويش قبل الرغبات.",
+      "en": "Needs and savings come before wants."
+     },
+     "why": {
+      "ar": "نخطط أولا للأشياء المهمة في حياتنا.",
+      "en": "We plan the important things first."
+     },
+     "wrong_why": {
+      "ar": "لأن الرغبات رخيصة دائما.",
+      "en": "Because wants are always cheap."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "احتياجات 120 وتحويش 50 ورغبات 30 تعادل دخلا 200.",
+      "en": "Needs 120, savings 50 and wants 30 balance an income of 200."
+     },
+     "why": {
+      "ar": "المجموع يساوي الدخل.",
+      "en": "The total equals the income."
+     },
+     "wrong_why": {
+      "ar": "لأن 120 هو الجزء الأكبر.",
+      "en": "Because 120 is the biggest part."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الطفل يستطيع أن يخطط ميزانية بنقود محاكاة.",
+      "en": "Children can plan a budget with sim pocket money."
+     },
+     "why": {
+      "ar": "الميزانية ليست للكبار فقط.",
+      "en": "Budgets are not only for adults."
+     },
+     "wrong_why": {
+      "ar": "لأن مصروف الأطفال كبير دائما.",
+      "en": "Because pocket money is always large."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الميزانية للكبار والشركات فقط.",
+      "en": "A budget is only for adults or companies."
+     },
+     "why": {
+      "ar": "الطفل بنقود محاكاة يخطط ميزانية أيضا.",
+      "en": "A child with sim pocket money can plan one too."
+     },
+     "wrong_why": {
+      "ar": "لأن الأطفال ليست لديهم تكاليف.",
+      "en": "Because children do not have costs."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "التحويش هو ما يبقى في الآخر.",
+      "en": "Savings are whatever is left at the end."
+     },
+     "why": {
+      "ar": "نخطط التحويش أولا مثل الاحتياج.",
+      "en": "We plan savings first, like a need."
+     },
+     "wrong_why": {
+      "ar": "لأن الباقي سهل العد.",
+      "en": "Because leftovers are easy to count."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "مجموع الصرف يمكن أن يزيد عن الدخل.",
+      "en": "Total spending can be more than income."
+     },
+     "why": {
+      "ar": "عندئذ تنتهي النقود.",
+      "en": "Then the money runs out."
+     },
+     "wrong_why": {
+      "ar": "لأننا نستلف من التحويش.",
+      "en": "Because we can borrow from our savings."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الرغبات أولا لأنها ممتعة.",
+      "en": "Wants come first because they are fun."
+     },
+     "why": {
+      "ar": "الاحتياجات والتحويش أولا.",
+      "en": "Needs and savings come first."
+     },
+     "wrong_why": {
+      "ar": "لأننا نستمتع بالرغبات أكثر.",
+      "en": "Because we enjoy wants more."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "لا نحتاج أن نجمع الأرقام لنتأكد.",
+      "en": "We do not need to add the numbers to check."
+     },
+     "why": {
+      "ar": "نجمعها لنرى أن المجموع يساوي الدخل.",
+      "en": "We add them to see the total equals income."
+     },
+     "wrong_why": {
+      "ar": "لأن الميزانيات صحيحة دائما.",
+      "en": "Because budgets are always right."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الميزانية لا تتغير عندما تتغير تكلفة.",
+      "en": "A budget never changes when a cost changes."
+     },
+     "why": {
+      "ar": "نعدل الميزانية عندما تتغير تكلفة.",
+      "en": "We adjust the budget when a cost changes."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطط لا يمكن تغييرها.",
+      "en": "Because plans cannot be changed."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في البرنامج الإذاعي: الدخل 100، احتياجات 60، رغبات 20. كام يتبقى للتحويش؟",
+      "en": "Income 100: needs 60, wants 20. How much is left for savings?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10",
+        "en": "10"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "40",
+        "en": "40"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "60 + 20 = 80، و100 - 80 = 20.",
+      "en": "60 + 20 = 80, and 100 - 80 = 20."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في سوق الحي: الدخل 150، احتياجات 90، تحويش 40. كام للرغبات؟",
+      "en": "Income 150: needs 90, savings 40. How much for wants?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "60",
+        "en": "60"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "110",
+        "en": "110"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "90 + 40 = 130، و150 - 130 = 20.",
+      "en": "90 + 40 = 130, and 150 - 130 = 20."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في يوم التدوير، أي ميزانية متوازنة لدخل 80؟",
+      "en": "Which budget is balanced for an income of 80?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "احتياجات 40، تحويش 20، رغبات 20",
+        "en": "Needs 40, savings 20, wants 20"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "احتياجات 50، تحويش 20، رغبات 20",
+        "en": "Needs 50, savings 20, wants 20"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "احتياجات 40، تحويش 10، رغبات 20",
+        "en": "Needs 40, savings 10, wants 20"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "40 + 20 + 20 = 80.",
+      "en": "40 + 20 + 20 = 80."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "الدخل 90: احتياجات 50 وتحويش 25. كام تبقى للرغبات؟",
+      "en": "Income 90: needs 50, savings 25. What is left for wants?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "40",
+        "en": "40"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "65",
+        "en": "65"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "50 + 25 = 75، و90 - 75 = 15.",
+      "en": "50 + 25 = 75, and 90 - 75 = 15."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "الصرف 110 والدخل 100. نعمل إيه؟",
+      "en": "Spending is 110 but income is 100. What should we do?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نترك الخطة كما هي",
+        "en": "Keep the plan as it is"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نضيف رغبة جديدة",
+        "en": "Add a new want"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نقطع 10 من الرغبات",
+        "en": "Cut 10 from the wants"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "110 - 10 = 100.",
+      "en": "110 - 10 = 100."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الدخل 70: احتياجات 30 ورغبات 10. كام للتحويش؟",
+      "en": "Income 70: needs 30, wants 10. How much for savings?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30",
+        "en": "30"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "40",
+        "en": "40"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "30 + 10 = 40، و70 - 40 = 30.",
+      "en": "30 + 10 = 40, and 70 - 40 = 30."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات عمل الميزانية.",
+      "en": "Order the steps of making a budget."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب الدخل",
+        "en": "We write the income"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نخطط الاحتياجات والتحويش",
+        "en": "We plan needs and savings"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نخطط الرغبات بما تبقى",
+        "en": "We plan wants with what is left"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نجمع الأجزاء ونتأكد أنها تساوي الدخل",
+        "en": "We add all parts and check they equal income"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب ما يحدث عندما تزيد تكلفة.",
+      "en": "Order what happens when a cost goes up."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "تكلفة الوجبات الخفيفة ارتفعت 10",
+        "en": "The snack cost goes up by 10"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "مجموع الصرف صار 210",
+        "en": "Total spending is now 210"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "هذا أكثر من الدخل 200",
+        "en": "That is more than the income 200"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقطع 10 من الرغبات",
+        "en": "We cut 10 from the wants"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ما النقود التي نخطط بها؟",
+     "en": "What money do we plan with?"
+    },
+    {
+     "ar": "هل تساوي الأجزاء الدخل عند جمعها؟",
+     "en": "Do the parts match the income when added?"
+    },
+    {
+     "ar": "أي الأجزاء يجب أن نخطط له قبل غيره؟",
+     "en": "Which part must we plan before the others?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه الميزانية اللي خططتها النهارده؟",
+     "en": "Which budget did you plan today?"
+    },
+    {
+     "ar": "إيه الجزء اللي هتبدأ به المرة الجاية؟",
+     "en": "Which part will you plan first next time?"
+    }
+   ]
+  },
+  "ent.L11.s2": {
+   "intro": {
+    "ar": "يلا نفصل بين الإيراد والتكلفة والمكسب!",
+    "en": "Let's separate revenue, cost and profit!"
+   },
+   "worked": {
+    "ar": "بعنا 30 فاصل بـ 5: إيراد 150، تكاليف 60، مكسب 90.",
+    "en": "30 bookmarks at 5: revenue 150, costs 60, profit 90."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الإيراد هو كل نقود البيع.",
+      "en": "Revenue is all the money from sales."
+     },
+     "why": {
+      "ar": "هو السعر في العدد المباع.",
+      "en": "It is price times the number sold."
+     },
+     "wrong_why": {
+      "ar": "لأن الإيراد هو النقود التي ننفقها.",
+      "en": "Because revenue is the money we spend."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "التكاليف هي كل النقود التي أنفقناها.",
+      "en": "Costs are all the money spent."
+     },
+     "why": {
+      "ar": "تشمل الورق والشريط.",
+      "en": "They include the card and the ribbon."
+     },
+     "wrong_why": {
+      "ar": "لأن التكاليف تدفع يوم البيع فقط.",
+      "en": "Because costs are only paid on sale day."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "المكسب هو الإيراد ناقص التكاليف.",
+      "en": "Profit is revenue minus costs."
+     },
+     "why": {
+      "ar": "نطرح التكاليف من الإيراد.",
+      "en": "We take costs away from revenue."
+     },
+     "wrong_why": {
+      "ar": "لأن المكسب هو الإيراد زائد التكاليف.",
+      "en": "Because profit is revenue plus costs."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "30 فاصلا بـ 5 لكل واحد تعطي إيرادا 150.",
+      "en": "30 bookmarks at 5 each give revenue 150."
+     },
+     "why": {
+      "ar": "30 في 5 يساوي 150.",
+      "en": "30 times 5 is 150."
+     },
+     "wrong_why": {
+      "ar": "لأن 30 زائد 5 يساوي 150.",
+      "en": "Because 30 plus 5 is 150."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "تكلفة 40 وتكلفة 20 تساوي 60 معا.",
+      "en": "Costs of 40 and 20 add up to 60."
+     },
+     "why": {
+      "ar": "40 زائد 20 يساوي 60.",
+      "en": "40 plus 20 is 60."
+     },
+     "wrong_why": {
+      "ar": "لأننا نستعمل التكلفة الأكبر فقط.",
+      "en": "Because we use the bigger cost only."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "لو كانت التكاليف أكبر من الإيراد فهذه خسارة.",
+      "en": "If costs are bigger than revenue, it is a loss."
+     },
+     "why": {
+      "ar": "المشروع صرف أكثر مما كسب.",
+      "en": "The project spent more than it earned."
+     },
+     "wrong_why": {
+      "ar": "لأن الخسارة تعني أنه لا يوجد بيع.",
+      "en": "Because a loss means no sales."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الإيراد والمكسب شيء واحد.",
+      "en": "Revenue and profit are the same."
+     },
+     "why": {
+      "ar": "إيراد 150 وتكاليف 60 يعطيان مكسب 90.",
+      "en": "Revenue 150 with costs 60 gives profit 90."
+     },
+     "wrong_why": {
+      "ar": "لأن كليهما يأتي من البيع.",
+      "en": "Because both come from sales."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "التكاليف التي دفعناها الأسبوع الماضي لا تحسب.",
+      "en": "Costs paid last week do not count."
+     },
+     "why": {
+      "ar": "كل تكاليف صنع الأشياء تحسب.",
+      "en": "All costs of making the items count."
+     },
+     "wrong_why": {
+      "ar": "لأن النقود الماضية ضاعت.",
+      "en": "Because past money is gone."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "المكسب هو الإيراد زائد التكاليف.",
+      "en": "Profit is revenue plus costs."
+     },
+     "why": {
+      "ar": "المكسب هو الإيراد ناقص التكاليف.",
+      "en": "Profit is revenue minus costs."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع يعطينا المجموع.",
+      "en": "Because adding shows the total."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الإيراد هو السعر زائد الكمية المباعة.",
+      "en": "Revenue is price plus quantity sold."
+     },
+     "why": {
+      "ar": "الإيراد هو السعر في الكمية.",
+      "en": "Revenue is price times quantity."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع هو أول ما نتعلمه.",
+      "en": "Because adding is the first thing we learn"
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "إيراد 150 وتكاليف 60 يعني مكسبا 150.",
+      "en": "Revenue 150 with costs 60 means profit 150."
+     },
+     "why": {
+      "ar": "يجب أن نطرح التكاليف 60.",
+      "en": "We must take away the costs of 60."
+     },
+     "wrong_why": {
+      "ar": "لأننا بعنا كل الفواصل.",
+      "en": "Because we sold all the bookmarks."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "لو كانت التكاليف أكبر من الإيراد فهناك مكسب.",
+      "en": "If costs are bigger than revenue, there is a profit."
+     },
+     "why": {
+      "ar": "عندئذ تكون خسارة.",
+      "en": "Then it is a loss."
+     },
+     "wrong_why": {
+      "ar": "لأن التكاليف تساعد الكشك.",
+      "en": "Because costs help the stand."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في مطبخ البيت بعنا 20 كيكة بـ 10 لكل واحدة. الإيراد كام؟",
+      "en": "A home stand sells 20 cakes at 10. What is the revenue?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30",
+        "en": "30"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "200",
+        "en": "200"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "100",
+        "en": "100"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "20 في 10 يساوي 200.",
+      "en": "20 times 10 is 200."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "على مركب النيل: الإيراد 180 والتكاليف 110. المكسب كام؟",
+      "en": "Revenue is 180. Costs are 110. What is the profit?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "290",
+        "en": "290"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "80",
+        "en": "80"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "70",
+        "en": "70"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "180 - 110 = 70.",
+      "en": "180 - 110 = 70."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في المزرعة التكاليف 90 والإيراد 60. إيه اللي حصل؟",
+      "en": "Costs are 90 and revenue is 60. What happened?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "خسارة 30",
+        "en": "A loss of 30"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مكسب 30",
+        "en": "A profit of 30"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "مكسب 150",
+        "en": "A profit of 150"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "60 - 90 = خسارة 30.",
+      "en": "60 - 90 is a loss of 30."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "نادي الكورة باع 15 وشاحا بـ 6. التكاليف 30 و20. المكسب كام؟",
+      "en": "A football club sold 15 scarves at 6. Costs are 30 and 20. What is the profit?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "90",
+        "en": "90"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "40",
+        "en": "40"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "50",
+        "en": "50"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الإيراد 90 والتكاليف 50، فالمكسب 40.",
+      "en": "Revenue 90, costs 50, so profit 40."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "بعنا 12 بـ 5، والتكاليف 25. المكسب كام؟",
+      "en": "Sold 12 at 5, costs 25. What is the profit?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "60",
+        "en": "60"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "85",
+        "en": "85"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "35",
+        "en": "35"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "12 في 5 يساوي 60، و60 - 25 = 35.",
+      "en": "12 times 5 is 60, and 60 - 25 = 35."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الإيراد 120 والمكسب 45. التكاليف كام؟",
+      "en": "Revenue is 120 and profit is 45. What are the costs?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "75",
+        "en": "75"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "165",
+        "en": "165"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "45",
+        "en": "45"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "120 - 45 = 75.",
+      "en": "120 - 45 = 75."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب حساب مكسب الفواصل.",
+      "en": "Order the bookmark profit steps."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد الإيراد والتكاليف: 150 و60",
+        "en": "We find revenue and costs: 150 and 60"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطرح: 150 ناقص 60",
+        "en": "We subtract: 150 minus 60"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول إن المكسب 90",
+        "en": "We say the profit is 90"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب مراحل كشك صغير.",
+      "en": "Order the stages of a small stand."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار سعرا وعددا للبيع",
+        "en": "We choose a price and a number to sell"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نبيع الأشياء",
+        "en": "We sell the items"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجمع نقود البيع: الإيراد",
+        "en": "We add the sales money: revenue"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نطرح التكاليف لنعرف المكسب",
+        "en": "We take away the costs to find profit"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "أي الأرقام نقود داخلة؟",
+     "en": "Which numbers are money coming in?"
+    },
+    {
+     "ar": "أي الأرقام نقود خارجة؟",
+     "en": "Which numbers are money going out?"
+    },
+    {
+     "ar": "ماذا نأخذ بعيدا عن ماذا؟",
+     "en": "What do we take away from what?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه الإيراد اللي حسبته النهارده؟",
+     "en": "Which revenue did you work out today?"
+    },
+    {
+     "ar": "إيه التكاليف اللي عددتها كلها النهارده؟",
+     "en": "Which costs did you count today?"
+    }
+   ]
+  },
+  "ent.L11.s3": {
+   "intro": {
+    "ar": "يلا نعرف كام بيعة تغطي تكاليفنا!",
+    "en": "Let's find how many sales cover our costs!"
+   },
+   "worked": {
+    "ar": "كل كوباية تسيب 6. 120 مقسومة على 6 تساوي 20 كوباية للتعادل.",
+    "en": "Each cup leaves 6. 120 divided by 6 is 20 cups to break even."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نقطة التعادل عدد البيعات التي يساوي عندها الإيراد التكاليف.",
+      "en": "Break-even is the number of sales where revenue equals costs."
+     },
+     "why": {
+      "ar": "عند هذه النقطة يكون المكسب 0.",
+      "en": "At that point profit is 0."
+     },
+     "wrong_why": {
+      "ar": "لأن التعادل هو أول مكسب كبير.",
+      "en": "Because break-even is the first big profit."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "التكاليف الثابتة لا تتغير مهما بعنا، مثل الطاولة واللافتة.",
+      "en": "Fixed costs stay the same however much we sell, like a table and a sign."
+     },
+     "why": {
+      "ar": "هي لا تتغير مع كل كوباية.",
+      "en": "They do not change with each cup."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن يدفعون التكاليف الثابتة.",
+      "en": "Because customers pay the fixed costs."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "كل كوباية تترك السعر ناقص تكلفتها.",
+      "en": "Each cup leaves price minus its own cost."
+     },
+     "why": {
+      "ar": "10 ناقص 4 يترك 6.",
+      "en": "10 minus 4 leaves 6."
+     },
+     "wrong_why": {
+      "ar": "لأن كل كوباية تترك السعر كاملا.",
+      "en": "Because each cup leaves the full price."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نقسم التكاليف الثابتة على ما تتركه كل كوباية.",
+      "en": "We divide fixed costs by what each cup leaves."
+     },
+     "why": {
+      "ar": "كل بيعة تغطي هذا الجزء فقط.",
+      "en": "Each sale covers only that part."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر يغطي كل شيء دفعة واحدة.",
+      "en": "Because the price pays everything at once."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "120 مقسومة على 6 تساوي 20 كوباية للتعادل.",
+      "en": "120 divided by 6 is 20 cups to break even."
+     },
+     "why": {
+      "ar": "20 كوباية تغطي التكلفة الثابتة 120.",
+      "en": "20 cups cover the fixed cost of 120."
+     },
+     "wrong_why": {
+      "ar": "لأن 20 رقم مستدير.",
+      "en": "Because 20 is a round number."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "بعد التعادل كل بيعة تزيد المكسب.",
+      "en": "After break-even, each sale adds profit."
+     },
+     "why": {
+      "ar": "التكاليف الثابتة صارت مغطاة.",
+      "en": "The fixed costs are already covered."
+     },
+     "wrong_why": {
+      "ar": "لأن البيعات بعد ذلك مجانية.",
+      "en": "Because sales after that are free."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "التعادل يعني أننا نكسب.",
+      "en": "Break-even means making a profit."
+     },
+     "why": {
+      "ar": "عند التعادل المكسب 0.",
+      "en": "At break-even profit is 0."
+     },
+     "wrong_why": {
+      "ar": "لأن التعادل علامة جيدة.",
+      "en": "Because break-even is a good sign."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نقسم التكاليف الثابتة على السعر.",
+      "en": "We divide fixed costs by the price."
+     },
+     "why": {
+      "ar": "كل بيعة تغطي السعر ناقص تكلفة الكوباية فقط.",
+      "en": "Each sale covers only price minus cost per cup."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر هو ما يدفعه الزبون.",
+      "en": "Because the price is what customers pay."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "كل كوباية تترك 14 جنيها.",
+      "en": "Each cup leaves 14 pounds."
+     },
+     "why": {
+      "ar": "10 ناقص 4 يترك 6.",
+      "en": "10 minus 4 leaves 6."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع السعر والتكلفة.",
+      "en": "Because we add price and cost."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نقطة التعادل 12 كوباية.",
+      "en": "Break-even is 12 cups."
+     },
+     "why": {
+      "ar": "120 مقسومة على 6 تساوي 20.",
+      "en": "120 divided by 6 is 20."
+     },
+     "wrong_why": {
+      "ar": "لأن 120 مقسومة على 10 تساوي 12.",
+      "en": "Because 120 divided by 10 is 12."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "التكاليف الثابتة تتغير مع كل كوباية.",
+      "en": "Fixed costs change with every cup sold."
+     },
+     "why": {
+      "ar": "هي لا تتغير مع كل كوباية.",
+      "en": "They do not change with each cup."
+     },
+     "wrong_why": {
+      "ar": "لأن كل كوباية تحتاج طاولة.",
+      "en": "Because every cup needs a table."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "عند التعادل يكون الكشك في خسارة.",
+      "en": "At break-even the stand makes a loss."
+     },
+     "why": {
+      "ar": "عند التعادل الإيراد يساوي التكاليف.",
+      "en": "At break-even revenue equals costs."
+     },
+     "wrong_why": {
+      "ar": "لأننا لم نحصل على مكسب حتى الآن.",
+      "en": "Because we have not earned a profit yet."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في المخبز: التكلفة الثابتة 100 وكل رغيف يترك 5. نقطة التعادل كام؟",
+      "en": "Fixed cost 100. Each loaf leaves 5. Break-even?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5",
+        "en": "5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "105",
+        "en": "105"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "100 مقسومة على 5 تساوي 20.",
+      "en": "100 divided by 5 is 20."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في المتحف: التكلفة الثابتة 90، السعر 8، تكلفة الحاجة 2. التعادل كام؟",
+      "en": "Fixed cost 90. Price 8, cost per item 2. Break-even?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "11",
+        "en": "11"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "45",
+        "en": "45"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "8 - 2 = 6، و90 ÷ 6 = 15.",
+      "en": "8 - 2 = 6, and 90 ÷ 6 = 15."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في مخيم الصحراء، التعادل 20 كوباية وبعنا 25. إيه الصح؟",
+      "en": "Break-even is 20 cups. We sell 25 cups. What is true?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "عندنا خسارة",
+        "en": "We have a loss"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "عندنا مكسب",
+        "en": "We have a profit"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نحن عند التعادل بالضبط",
+        "en": "We are exactly at break-even"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "بعد 20 كل بيعة بتزود المكسب.",
+      "en": "After 20, each sale adds profit."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في المترو: التكلفة الثابتة 150 وكل حاجة تترك 6. التعادل كام؟",
+      "en": "Fixed cost 150. Each item leaves 6. Break-even?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "144",
+        "en": "144"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "25",
+        "en": "25"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "900",
+        "en": "900"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "150 مقسومة على 6 تساوي 25.",
+      "en": "150 divided by 6 is 25."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "التكلفة الثابتة 60 وكل حاجة تترك 3. التعادل كام؟",
+      "en": "Fixed cost 60. Each item leaves 3. Break-even?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "63",
+        "en": "63"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "180",
+        "en": "180"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "60 مقسومة على 3 تساوي 20.",
+      "en": "60 divided by 3 is 20."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "القسمة أعطت 7.5 حاجة. كام حاجة لازم نبيع؟",
+      "en": "The division gives 7.5 items. How many must we sell?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8",
+        "en": "8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7",
+        "en": "7"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نقرب لأعلى لأقرب حاجة كاملة.",
+      "en": "We round up to the next whole item."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات حساب التعادل.",
+      "en": "Order the steps for break-even."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد ما تتركه الكوباية: 10 ناقص 4 يساوي 6",
+        "en": "We find what each cup leaves: 10 minus 4 is 6"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقسم التكلفة الثابتة 120 على 6",
+        "en": "We divide the fixed cost 120 by 6"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نحصل على 20 كوباية",
+        "en": "We get 20 cups"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد: الإيراد 200 يساوي التكاليف 200",
+        "en": "We check: revenue 200 equals costs 200"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب قصة كشك العصير.",
+      "en": "Order the lemonade stand story."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "الطاولة واللافتة بـ 120، والكوباية تكلف 4 وتباع بـ 10",
+        "en": "Table and sign cost 120. A cup costs 4, sells for 10"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "إذن كل كوباية تترك 6",
+        "en": "So each cup leaves 6"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "إذن التعادل 20 كوباية",
+        "en": "So break-even is 20 cups"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "بعد 20 كوباية كل بيعة تزيد المكسب",
+        "en": "After 20 cups each sale adds profit"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "أي التكاليف لا تتغير مع كل كوباية؟",
+     "en": "Which costs do not change with each cup?"
+    },
+    {
+     "ar": "ماذا يبقى من كل بيعة بعد تكلفتها؟",
+     "en": "What is left from each sale after its own cost?"
+    },
+    {
+     "ar": "هل وصل عدد البيعات إلى نقطة التعادل؟",
+     "en": "Has the number of sales reached the break-even?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "كام بيعة محتاجة لنتعادل؟",
+     "en": "How many sales do you need to break even?"
+    },
+    {
+     "ar": "إيه التكلفة الثابتة في مشروعك؟",
+     "en": "Which fixed cost does your project have?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة كشك في مكتبة المدرسة",
+   "en": "A stand plan for the school library"
+  },
+  "stem": {
+   "ar": "رتب خطوات خطة الكشك.",
+   "en": "Order the steps of the stand plan."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نكتب الدخل ونخطط الميزانية",
+     "en": "Write the income and plan the budget"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نستخدم الميزانية لنكتب التكاليف الثابتة وتكلفة كل حاجة",
+     "en": "Use the budget to list the fixed costs and the cost per item"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نجد نقطة التعادل",
+     "en": "Find the break-even number"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نتأكد أنه بعد نقطة التعادل يصبح الإيراد ناقص التكاليف مكسبا",
+     "en": "Check that after break-even, revenue minus costs gives a profit"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا نعرف قبل أن نحسب التعادل؟",
+    "en": "What do we know before we find break-even?"
+   },
+   {
+    "ar": "أي خطوة تأتي في النهاية؟",
+    "en": "Which step comes at the very end?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "معرض العلوم",
+    "en": "Science fair"
+   },
+   "stem": {
+    "ar": "الدخل 100. الخطة: احتياجات 60، تحويش 30، رغبات 20. إيه المشكلة؟",
+    "en": "Income 100. Plan: needs 60, savings 30, wants 20. What is wrong?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "التحويش كبير جدا",
+      "en": "Savings are too high"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "المجموع 110 أكثر من الدخل 100",
+      "en": "The total is 110, more than income 100"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "الاحتياجات قليلة جدا",
+      "en": "Needs are too low"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "60 + 30 + 20 = 110.",
+    "en": "60 + 30 + 20 = 110."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "عيادة الحي",
+    "en": "Clinic waiting room"
+   },
+   "stem": {
+    "ar": "التكلفة الثابتة 80 وكل حاجة تترك 4. بعنا 15. إيه الصح؟",
+    "en": "Fixed cost 80. Each item leaves 4. We sold 15. What is true?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "لم نصل إلى التعادل بعد",
+      "en": "We have not reached break-even"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "حققنا مكسبا",
+      "en": "We made a profit"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نحن عند التعادل بالضبط",
+      "en": "We are exactly at break-even"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "80 ÷ 4 = 20، وبعنا 15 فقط.",
+    "en": "80 ÷ 4 = 20, and we sold only 15."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات النقود",
+   "en": "Money habits"
+  },
+  "stem": {
+   "ar": "صنف العادات: تفيد الخطة أو تضرها.",
+   "en": "Sort the habits: helps the plan or hurts it."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "تفيد الخطة",
+     "en": "Helps the plan"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "تضر الخطة",
+     "en": "Hurts the plan"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نخطط الاحتياجات والتحويش قبل الرغبات",
+     "en": "Planning needs and savings before wants"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نصرف أكثر من الدخل",
+     "en": "Spending more than the income"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نطرح التكاليف من الإيراد",
+     "en": "Subtracting costs from revenue"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نعتبر الإيراد هو المكسب",
+     "en": "Calling revenue the profit"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نقسم التكاليف الثابتة على ما تتركه كل بيعة",
+     "en": "Dividing fixed costs by what each sale leaves"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نقسم التكاليف الثابتة على السعر",
+     "en": "Dividing fixed costs by the price"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل هذا يعطينا رقما صحيحا للخطة؟",
+    "en": "Does this give a true number for the plan?"
+   },
+   {
+    "ar": "لنفكر ماذا يحدث إذا أخطأنا هنا.",
+    "en": "Let's think what happens if we get this wrong."
+   }
+  ]
+ }
+}
