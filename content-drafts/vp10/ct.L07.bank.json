@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 7,
+ "skills": {
+  "ct.L07.s1": {
+   "intro": {"ar": "يلا نفرق بين الحقيقة والرأي. الحقيقة نقدر نتأكد منها.", "en": "Let's tell facts from opinions. We can check a fact."},
+   "worked": {"ar": "النيل بيعدي في مصر: حقيقة. الطعمية أحسن من الفول: رأي.", "en": "The Nile flows through Egypt: a fact. Taameya is better than ful: an opinion."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الحقيقة حاجة نقدر نتأكد منها.", "en": "A fact is something we can check."}, "why": {"ar": "نقدر نبص أو نعد أو نقيس عشان نتأكد.", "en": "We can look, count or measure to check it."}, "wrong_why": {"ar": "لأن الحقيقة هي ما يقوله الكثيرون.", "en": "Because a fact is what many people say."}},
+    {"id": "t2", "text": {"ar": "الرأي هو اللي حد بيفكر فيه أو بيفضله.", "en": "An opinion is what someone thinks or prefers."}, "why": {"ar": "الناس ممكن تفكر بشكل مختلف.", "en": "Different people can think differently."}, "wrong_why": {"ar": "لأن الرأي خاطئ دائما.", "en": "Because an opinion is always wrong."}},
+    {"id": "t3", "text": {"ar": "قول إن النيل بيعدي في مصر حقيقة.", "en": "Saying the Nile flows through Egypt is a fact."}, "why": {"ar": "نقدر نتأكد منها على الخريطة.", "en": "We can check it on a map."}, "wrong_why": {"ar": "لأن الجميع في مصر يعرفها.", "en": "Because everyone in Egypt knows it."}},
+    {"id": "t4", "text": {"ar": "قول إن الطعمية أحسن من الفول رأي.", "en": "Saying taameya is better than ful is an opinion."}, "why": {"ar": "ده بيعتمد على الذوق، فمنقدرش نتأكد منه.", "en": "It depends on taste, so we cannot check it."}, "wrong_why": {"ar": "لأن الطعمية أشهر.", "en": "Because taameya is more famous."}},
+    {"id": "t5", "text": {"ar": "قول إن القاهرة في إسبانيا ادعاء حقيقي لكنه غلط.", "en": "Saying Cairo is in Spain is a false factual claim."}, "why": {"ar": "نقدر نتأكد منه وهو غلط.", "en": "We can check it, and it is false."}, "wrong_why": {"ar": "لأن الكلام الخاطئ يسمى رأيا.", "en": "Because wrong statements are called opinions."}},
+    {"id": "t6", "text": {"ar": "الرأي ممكن ناس كتير تشاركه.", "en": "An opinion can be shared by many people."}, "why": {"ar": "اتفاق ناس كتير مش بيخليه حقيقة.", "en": "Many people agreeing does not make it a fact."}, "wrong_why": {"ar": "لأن الرأي المشترك يصبح حقيقة.", "en": "Because a shared opinion becomes a fact."}},
+    {"id": "f1", "text": {"ar": "لو ناس كتير موافقين يبقى حقيقة.", "en": "If many people agree, it is a fact."}, "why": {"ar": "الذوق ممكن يتشارك بس منقدرش نتأكد منه.", "en": "A taste can be shared but not checked."}, "wrong_why": {"ar": "لأن الأغلبية على حق دائما.", "en": "Because the majority is always right."}},
+    {"id": "f2", "text": {"ar": "الكلام الغلط يبقى رأي.", "en": "A false statement is an opinion."}, "why": {"ar": "لو نقدر نتأكد منه يبقى ادعاء عن حقيقة.", "en": "If we can check it, it is a factual claim."}, "wrong_why": {"ar": "لأن الرأي هو كل ما ليس صحيحا.", "en": "Because an opinion is anything not true."}},
+    {"id": "f3", "text": {"ar": "قول إن الكورة أمتع رياضة حقيقة.", "en": "Saying football is the most fun sport is a fact."}, "why": {"ar": "المتعة بتختلف من شخص لشخص.", "en": "Fun depends on the person."}, "wrong_why": {"ar": "لأن الكورة أشهر رياضة.", "en": "Because football is the most famous sport."}},
+    {"id": "f4", "text": {"ar": "منقدرش نتأكد من حاجة بالعد.", "en": "We can never check anything by counting."}, "why": {"ar": "العد بيأكد حقايق كتير.", "en": "Counting checks many facts."}, "wrong_why": {"ar": "لأن الأرقام تتغير باستمرار.", "en": "Because numbers change all the time."}},
+    {"id": "f5", "text": {"ar": "لوني المفضل حقيقة للجميع.", "en": "My favourite colour is a fact for everyone."}, "why": {"ar": "المفضل رأي بيخص الذوق.", "en": "A favourite is an opinion about taste."}, "wrong_why": {"ar": "لأن اللون يمكن رؤيته.", "en": "Because a colour can be seen."}},
+    {"id": "f6", "text": {"ar": "الرأي مينفعش نتناقش فيه.", "en": "An opinion cannot be discussed."}, "why": {"ar": "نقدر نتناقش في الآراء ونقول أسباب.", "en": "We can discuss opinions and give reasons."}, "wrong_why": {"ar": "لأن الرأي ملك صاحبه فقط.", "en": "Because an opinion belongs only to its owner."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في حديقة الحيوان: أنهي جملة حقيقة؟", "en": "At the zoo: which sentence is a fact?"}, "options": [{"id": "a", "text": {"ar": "الزرافات أجمل الحيوانات.", "en": "Giraffes are the prettiest animals."}}, {"id": "b", "text": {"ar": "الزرافة لها رقبة طويلة.", "en": "A giraffe has a long neck."}}, {"id": "c", "text": {"ar": "الحديقة أفضل مكان.", "en": "The zoo is the best place."}}], "answer": "b", "explain": {"ar": "نقدر نتأكد من الرقبة الطويلة بالنظر.", "en": "We can check the long neck by looking."}},
+    {"id": "c2", "stem": {"ar": "في القصة الخيالية: أنهي جملة رأي؟", "en": "In the story: which sentence is an opinion?"}, "options": [{"id": "a", "text": {"ar": "المحطة فيها 12 غرفة.", "en": "The station has 12 rooms."}}, {"id": "b", "text": {"ar": "الطاقم يأكل الساعة 8.", "en": "The crew eats at 8 o'clock."}}, {"id": "c", "text": {"ar": "المحطة أروع بيت.", "en": "The station is the coolest home."}}], "answer": "c", "explain": {"ar": "أروع كلمة بتعتمد على الذوق.", "en": "Coolest depends on taste."}},
+    {"id": "c3", "stem": {"ar": "في حملة الخير: أنهي جملة حقيقة؟", "en": "At the charity drive: which sentence is a fact?"}, "options": [{"id": "a", "text": {"ar": "في مثالنا جمع الفصل 40 كتابا.", "en": "In our example, the class collected 40 books."}}, {"id": "b", "text": {"ar": "العطاء أفضل شيء نفعله.", "en": "Giving is the best thing to do."}}, {"id": "c", "text": {"ar": "حملات الخير ممتعة.", "en": "Charity drives are fun."}}], "answer": "a", "explain": {"ar": "نقدر نعد الكتب ونتأكد.", "en": "We can count the books and check."}},
+    {"id": "c4", "stem": {"ar": "مذيع قال: هذه الأغنية الأحسن. حقيقة ولا رأي؟", "en": "A host says: this song is the best. Fact or opinion?"}, "options": [{"id": "a", "text": {"ar": "حقيقة لأن المذيع قالها.", "en": "Fact, because the host said it."}}, {"id": "b", "text": {"ar": "رأي لأنها تخص الذوق.", "en": "Opinion, because it is about taste."}}, {"id": "c", "text": {"ar": "حقيقة لأن مستمعين كثيرين يوافقون.", "en": "Fact, because many listeners agree."}}], "answer": "b", "explain": {"ar": "الذوق مش حاجة نقدر نقيسها.", "en": "Taste is not something we can measure."}},
+    {"id": "c5", "stem": {"ar": "أنهي جملة نقدر نتأكد منها بالخريطة؟", "en": "Which sentence can we check with a map?"}, "options": [{"id": "a", "text": {"ar": "النيل هو أجمل نهر في العالم.", "en": "The Nile is the prettiest river in the world."}}, {"id": "b", "text": {"ar": "زيارة الأنهار ممتعة.", "en": "Rivers are fun to visit."}}, {"id": "c", "text": {"ar": "النيل يجري في مصر.", "en": "The Nile flows through Egypt."}}], "answer": "c", "explain": {"ar": "الخريطة بتوري مجرى النيل.", "en": "A map shows where the Nile flows."}},
+    {"id": "c6", "stem": {"ar": "حد قال: القاهرة في إسبانيا. إيه هي؟", "en": "Someone says: Cairo is in Spain. What is it?"}, "options": [{"id": "a", "text": {"ar": "ادعاء حقيقي خاطئ نستطيع فحصه.", "en": "A false factual claim we can check."}}, {"id": "b", "text": {"ar": "هو مجرد رأي لأنه خاطئ تماما.", "en": "An opinion, because it is false."}}, {"id": "c", "text": {"ar": "حقيقة لأن شخصا قاله.", "en": "A fact, because someone said it."}}], "answer": "a", "explain": {"ar": "نقدر نتأكد منه، فهو ادعاء حقيقي حتى لو غلط.", "en": "We can check it, so it is a factual claim even if false."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات فرز الجملة.", "en": "Order the steps to sort a statement."}, "items": [{"id": "i1", "text": {"ar": "نقرأ الجملة بتمعن.", "en": "Read the statement carefully."}}, {"id": "i2", "text": {"ar": "نسأل: هل نستطيع التأكد منها؟", "en": "Ask: can we check it?"}}, {"id": "i3", "text": {"ar": "نفكر كيف: بالعد أو القياس أو البحث.", "en": "Think how: count, measure or look it up."}}, {"id": "i4", "text": {"ar": "نقرر: حقيقة أم رأي.", "en": "Decide: fact or opinion."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات فحص ادعاء عن الفصل.", "en": "Order the steps to check a class claim."}, "items": [{"id": "i1", "text": {"ar": "في مثالنا، يقول أحدهم: في فصلنا 32 طالبا.", "en": "In our example, someone says: our class has 32 students."}}, {"id": "i2", "text": {"ar": "نسأل: هل نستطيع فحصه؟", "en": "We ask: can we check it?"}}, {"id": "i3", "text": {"ar": "نعد الأسماء في قائمة الفصل.", "en": "We count the names on the class list."}}, {"id": "i4", "text": {"ar": "العد يبين هل الادعاء صحيح.", "en": "The count shows if the claim is true."}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل: كيف نستطيع التأكد من هذه الجملة؟", "en": "Ask: how could we check this sentence?"},
+    {"ar": "ابحث عن كلمات تدل على الذوق أو الشعور.", "en": "Look for words about taste or feelings."},
+    {"ar": "فكر: هل قد يختلف الناس في هذا؟", "en": "Think: could people differ about this?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الفرق بين الحقيقة والرأي؟", "en": "What did you learn about facts and opinions?"},
+    {"ar": "إيه جملة هتفحصها النهارده؟", "en": "Which sentence will you check today?"}
+   ]
+  },
+  "ct.L07.s2": {
+   "intro": {"ar": "الكلمات الدالة بتساعدنا نكتشف الرأي والحقيقة.", "en": "Signal words help us spot opinions and facts."},
+   "worked": {"ar": "أنا شايف وأحسن كلمات رأي. وحسب بتدل على المصدر.", "en": "I think and best are opinion words. According to points to a source."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "كلمات زي أحسن وأنا شايف غالبا بتدل على رأي.", "en": "Words like best and I think often show opinions."}, "why": {"ar": "بتوري إحساس الشخص أو تفضيله.", "en": "They show what someone feels or prefers."}, "wrong_why": {"ar": "لأن هذه الكلمات تعني أن الكلام صحيح دائما.", "en": "Because these words mean the claim is always true."}},
+    {"id": "t2", "text": {"ar": "كلمة لازم غالبا بتدل على رأي.", "en": "The word should often shows an opinion."}, "why": {"ar": "بتقول اللي حد عايز يحصل.", "en": "It tells what someone wants to happen."}, "wrong_why": {"ar": "لأن كلمة لازم تعني القانون.", "en": "Because should means the law."}},
+    {"id": "t3", "text": {"ar": "كلمة حسب بتقول مين قال الكلام.", "en": "According to tells us who said something."}, "why": {"ar": "لسه لازم نتأكد من المصدر.", "en": "We still need to check that source."}, "wrong_why": {"ar": "لأن المصدر المذكور صادق دائما.", "en": "Because the named source is always honest."}},
+    {"id": "t4", "text": {"ar": "الرقم ممكن يبقى جزء من ادعاء حقيقي.", "en": "A number can be part of a fact claim."}, "why": {"ar": "نقدر نتأكد من الرقم بالعد.", "en": "We can check a number by counting."}, "wrong_why": {"ar": "لأن الأرقام لا تحتاج إلى مصدر.", "en": "Because numbers need no source."}},
+    {"id": "t5", "text": {"ar": "الكلمات الدالة أدلة مش إثبات.", "en": "Signal words are clues, not proof."}, "why": {"ar": "بنقرأ الجملة كلها كمان.", "en": "We read the whole sentence too."}, "wrong_why": {"ar": "لأن كلمة واحدة تكفي لتحديد الجواب.", "en": "Because one word is enough to decide."}},
+    {"id": "t6", "text": {"ar": "كلمة جميل ممكن تدل على رأي.", "en": "The word beautiful can show an opinion."}, "why": {"ar": "الناس بتشوف الجمال بشكل مختلف.", "en": "People find different things beautiful."}, "wrong_why": {"ar": "لأن الجمال يقاس بالمسطرة.", "en": "Because beauty is measured with a ruler."}},
+    {"id": "f1", "text": {"ar": "كلمة حسب معناها إن الكلام صح.", "en": "According to always means the claim is true."}, "why": {"ar": "هي بتقول مين قال بس.", "en": "It only tells who said it."}, "wrong_why": {"ar": "لأن كل من يذكر خبير.", "en": "Because everyone named is an expert."}},
+    {"id": "f2", "text": {"ar": "جملة هذا أحسن تليفون رقم 1 حقيقة لأن فيها رقم.", "en": "This is the number 1 best phone is a fact because it has a number."}, "why": {"ar": "كلمة أحسن رأي حتى مع الرقم.", "en": "Best is an opinion word, even with a number."}, "wrong_why": {"ar": "لأن الرقم 1 يعني الأول فعلا.", "en": "Because number 1 really means first."}},
+    {"id": "f3", "text": {"ar": "الكلمات الدالة دايما إثبات.", "en": "Signal words are always proof."}, "why": {"ar": "هي أدلة، ونبص على الجملة كلها.", "en": "They are clues; we check the whole sentence."}, "wrong_why": {"ar": "لأن الكلمات الدالة تأتي من الخبراء.", "en": "Because signal words come from experts."}},
+    {"id": "f4", "text": {"ar": "كلمة اتقاس بتدل على رأي.", "en": "The word measured shows an opinion."}, "why": {"ar": "اتقاس بتشاور على حاجة نقدر نتأكد منها.", "en": "Measured points to something we can check."}, "wrong_why": {"ar": "لأن القياس يعتمد على الشعور.", "en": "Because measuring depends on feelings."}},
+    {"id": "f5", "text": {"ar": "نقدر نتجاهل باقي الجملة.", "en": "We can ignore the rest of the sentence."}, "why": {"ar": "الجملة كلها بتدي المعنى.", "en": "The whole sentence gives the meaning."}, "wrong_why": {"ar": "لأن أول كلمة تحدد المعنى.", "en": "Because the first word decides the meaning."}},
+    {"id": "f6", "text": {"ar": "في سنة 2020 معناها إن الجملة رأي.", "en": "In 2020 means a sentence is an opinion."}, "why": {"ar": "السنة نقدر نتأكد منها، فهي بتدل على حقيقة.", "en": "A year can be checked, so it points to a fact."}, "wrong_why": {"ar": "لأن التواريخ ذكريات شخصية.", "en": "Because dates are personal memories."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "التدوير أحسن عادة. أنهي كلمة بتدل على رأي؟", "en": "Recycling is the best habit. Which word shows opinion?"}, "options": [{"id": "a", "text": {"ar": "التدوير", "en": "Recycling"}}, {"id": "b", "text": {"ar": "أحسن", "en": "best"}}, {"id": "c", "text": {"ar": "عادة", "en": "habit"}}], "answer": "b", "explain": {"ar": "كلمة أحسن بتوري تفضيل.", "en": "The word best shows a preference."}},
+    {"id": "c2", "stem": {"ar": "حسب المدرب، المباراة الساعة 4. كلمة حسب بتقولنا إيه؟", "en": "According to the coach, the match is at 4. What does it tell us?"}, "options": [{"id": "a", "text": {"ar": "المدرب على حق حتما.", "en": "The coach is surely right."}}, {"id": "b", "text": {"ar": "إنه مجرد رأي.", "en": "It is only an opinion."}}, {"id": "c", "text": {"ar": "المدرب قالها ونستطيع التأكد.", "en": "The coach said it; we can check."}}], "answer": "c", "explain": {"ar": "حسب بتقول مين قال، والموعد نقدر نفحصه.", "en": "According to says who said it, and we can check the time."}},
+    {"id": "c3", "stem": {"ar": "لافتة السوق: أحسن برتقال في السوق! إيه هي؟", "en": "A market sign: Best oranges in the market! What is it?"}, "options": [{"id": "a", "text": {"ar": "رأي لأن أحسن تدل على تفضيل.", "en": "Opinion; best shows a preference."}}, {"id": "b", "text": {"ar": "حقيقة لأنها على لافتة.", "en": "Fact; it is on a sign."}}, {"id": "c", "text": {"ar": "حقيقة لأن البرتقال حقيقي.", "en": "Fact; oranges are real."}}], "answer": "a", "explain": {"ar": "كلمة أحسن بتوري رأي البائع.", "en": "The word best shows the seller's opinion."}},
+    {"id": "c4", "stem": {"ar": "رحلة المتحف لازم تكون يوم الاثنين. أنهي كلمة دالة؟", "en": "The museum trip should be on Monday. Which is the signal word?"}, "options": [{"id": "a", "text": {"ar": "رحلة", "en": "trip"}}, {"id": "b", "text": {"ar": "لازم", "en": "should"}}, {"id": "c", "text": {"ar": "متحف", "en": "museum"}}], "answer": "b", "explain": {"ar": "كلمة لازم بتوري اللي حد عايزه.", "en": "Should shows what someone wants."}},
+    {"id": "c5", "stem": {"ar": "أنهي جملة فيها ادعاء حقيقي؟", "en": "Which sentence has a fact claim?"}, "options": [{"id": "a", "text": {"ar": "الرحلة رائعة.", "en": "The trip is wonderful."}}, {"id": "b", "text": {"ar": "أحب رحلات الأتوبيس.", "en": "I love bus trips."}}, {"id": "c", "text": {"ar": "الأتوبيس يتحرك الساعة 8.", "en": "The bus leaves at 8."}}], "answer": "c", "explain": {"ar": "نقدر نتأكد من الموعد.", "en": "We can check the time."}},
+    {"id": "c6", "stem": {"ar": "حسب قريبي، القمر مصنوع من الجبن. نعمل إيه؟", "en": "According to my cousin, the moon is cheese. What do we do?"}, "options": [{"id": "a", "text": {"ar": "نتحقق من المصدر قبل أن نصدق.", "en": "Check the source before we believe."}}, {"id": "b", "text": {"ar": "نصدق لأن هناك مصدرا مذكورا.", "en": "Believe it, a source is named."}}, {"id": "c", "text": {"ar": "نقول إنه مجرد رأي.", "en": "Say it is just an opinion."}}], "answer": "a", "explain": {"ar": "حسب بتقول مين قال، لكن لازم نتأكد.", "en": "According to says who said it, but we still check."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات القراءة مثل المحقق.", "en": "Order the steps to read like a detective."}, "items": [{"id": "i1", "text": {"ar": "نقرأ الجملة كلها.", "en": "Read the whole sentence."}}, {"id": "i2", "text": {"ar": "نظلل الكلمات الدالة.", "en": "Highlight the signal words."}}, {"id": "i3", "text": {"ar": "نحدد أيها يدل على رأي أو مصدر.", "en": "Decide which show opinion or source."}}, {"id": "i4", "text": {"ar": "نخطط لما سنفحصه.", "en": "Plan what to check."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في جملة المترو.", "en": "Order the thinking about the metro sentences."}, "items": [{"id": "i1", "text": {"ar": "في مثالنا: أنا أرى خط المترو الأفضل.", "en": "In our example: I think the metro line is the best."}}, {"id": "i2", "text": {"ar": "أرى وأفضل كلمتان تدلان على رأي.", "en": "I think and best are opinion signals."}}, {"id": "i3", "text": {"ar": "حسب الموقع، لديها 15 محطة.", "en": "According to the website, it has 15 stations."}}, {"id": "i4", "text": {"ar": "نفحص الرقم 15 على الموقع.", "en": "We check the 15 on the website."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى كل كلمة: أيها يعبر عن شعور؟", "en": "Look at each word: which show feelings?"},
+    {"ar": "ابحث عن الكلمات التي تذكر من قال الكلام.", "en": "Look for words that name who said it."},
+    {"ar": "اقرأ الجملة كلها قبل أن تقرر.", "en": "Read the whole sentence before you decide."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الكلمات الدالة؟", "en": "What did you learn about signal words?"},
+    {"ar": "هتدور على كلمات دالة فين النهارده؟", "en": "Where will you look for signal words today?"}
+   ]
+  },
+  "ct.L07.s3": {
+   "intro": {"ar": "يلا ندعم رأينا بحقايق صح ومرتبطة.", "en": "Let's support our opinion with true, linked facts."},
+   "worked": {"ar": "رأينا: نعمل ركن تدوير. في مثالنا فصلنا بيرمي حوالي 30 زجاجة في اليوم.", "en": "Opinion: start a recycling corner. In our example, our class throws away about 30 bottles a day."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الرأي القوي بيستخدم حقايق صح.", "en": "A strong opinion uses true facts."}, "why": {"ar": "الناس تقدر تتأكد من الحقايق.", "en": "Others can check the facts."}, "wrong_why": {"ar": "لأن الحقائق تجعل الجميع يوافق.", "en": "Because facts make everyone agree."}},
+    {"id": "t2", "text": {"ar": "الحقايق لازم ترتبط بالرأي.", "en": "The facts must connect to the opinion."}, "why": {"ar": "كده بتدعم الرأي فعلا.", "en": "Then they really help the opinion."}, "wrong_why": {"ar": "لأن أي حقيقة قريبة تكفي.", "en": "Because any nearby fact is enough."}},
+    {"id": "t3", "text": {"ar": "نقدر نكتب: رأي، عشان، حقيقة.", "en": "We can write: opinion, because, fact."}, "why": {"ar": "ده بيوصلهم بوضوح.", "en": "This joins them clearly."}, "wrong_why": {"ar": "لأن كلمة لأن تثبت الرأي.", "en": "Because the word because proves the opinion."}},
+    {"id": "t4", "text": {"ar": "الضل حقيقة بتدعم اختيار الجنينة.", "en": "Shade is a fact that supports choosing a park."}, "why": {"ar": "هي صح ومرتبطة بالاختيار.", "en": "It is true and linked to the choice."}, "wrong_why": {"ar": "لأن الضل جميل.", "en": "Because shade is pretty."}},
+    {"id": "t5", "text": {"ar": "الحقيقة المتأكد منها أقوى من الإحساس.", "en": "A checked fact is stronger than a feeling."}, "why": {"ar": "غيرنا يقدر يجربها كمان.", "en": "Others can test it too."}, "wrong_why": {"ar": "لأن الإحساس لا يمكن قوله.", "en": "Because a feeling cannot be said."}},
+    {"id": "t6", "text": {"ar": "حقيقتين مرتبطتين بيدعموا الرأي كويس.", "en": "Two connected facts support an opinion well."}, "why": {"ar": "حقايق مرتبطة أكتر بتقنع أكتر.", "en": "More linked facts make it more convincing."}, "wrong_why": {"ar": "لأن عدد الكلمات هو الذي يقنع.", "en": "Because the number of words convinces."}},
+    {"id": "f1", "text": {"ar": "أنا بحبه كفاية لدعم الرأي.", "en": "I love it is enough to support an opinion."}, "why": {"ar": "الإحساس مش بيساعد غيرنا يتأكد.", "en": "A feeling does not help others check."}, "wrong_why": {"ar": "لأن الحب أقوى من الحقائق.", "en": "Because love is stronger than facts."}},
+    {"id": "f2", "text": {"ar": "أي حقيقة تدعم أي رأي.", "en": "Any true fact can support any opinion."}, "why": {"ar": "لازم ترتبط بالرأي.", "en": "It must connect to the opinion."}, "wrong_why": {"ar": "لأن الحقيقة الصحيحة تناسب كل شيء.", "en": "Because a true fact fits everything."}},
+    {"id": "f3", "text": {"ar": "طول النيل بيدعم شجر أكتر في المدرسة.", "en": "The Nile being long supports more school trees."}, "why": {"ar": "صح بس مش مرتبط.", "en": "It is true but not connected."}, "wrong_why": {"ar": "لأن النيل قريب من المدارس.", "en": "Because the Nile is near schools."}},
+    {"id": "f4", "text": {"ar": "الحقيقة مش محتاجة نتأكد منها.", "en": "A fact does not need checking."}, "why": {"ar": "بنتأكد من الحقايق قبل ما نستخدمها.", "en": "We check facts before we use them."}, "wrong_why": {"ar": "لأن كل ما نسمعه حقيقة.", "en": "Because everything we hear is a fact."}},
+    {"id": "f5", "text": {"ar": "كلام أكتر بيخلي الرأي أقوى.", "en": "More words make an opinion stronger."}, "why": {"ar": "الرأي القوي بيستخدم حقايق صح ومرتبطة.", "en": "Strong opinions use true, linked facts."}, "wrong_why": {"ar": "لأن الكلام الطويل يقنع دائما.", "en": "Because long talk always convinces."}},
+    {"id": "f6", "text": {"ar": "الرأي المدعوم يبقى حقيقة.", "en": "A supported opinion becomes a fact."}, "why": {"ar": "هو لسه رأي، بس رأي قوي ومدعوم بحقايق.", "en": "It is still an opinion, but a strong one."}, "wrong_why": {"ar": "لأن الأدلة تحول الرأي إلى حقيقة.", "en": "Because evidence turns opinions into facts."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "رأي: أسرتنا لازم تدور قشر المطبخ. أنهي حقيقة بتدعمه؟", "en": "Opinion: our family should recycle kitchen peels. Which fact supports it?"}, "options": [{"id": "a", "text": {"ar": "القشر ممكن يصير سمادا للنباتات.", "en": "Peels can become compost for plants."}}, {"id": "b", "text": {"ar": "القشر يرمى في سلة المهملات كل يوم.", "en": "Peels go in the bin every day."}}, {"id": "c", "text": {"ar": "الفرن قديم جدا.", "en": "The oven is very old."}}], "answer": "a", "explain": {"ar": "السماد مرتبط بإعادة استخدام القشر.", "en": "Compost links to reusing peels."}},
+    {"id": "c2", "stem": {"ar": "رأي: رحلة المركب في النيل نزهة حلوة. أنهي حقيقة بتدعمه؟", "en": "Opinion: a Nile boat trip is a good outing. Which fact supports it?"}, "options": [{"id": "a", "text": {"ar": "بعض المراكب تصنع من الخشب.", "en": "Some boats are made of wood."}}, {"id": "b", "text": {"ar": "المركب يمر بجانب جسور وحدائق على النيل.", "en": "The boat passes bridges and parks along the Nile."}}, {"id": "c", "text": {"ar": "المراكب هي الأفضل.", "en": "Boats are the best."}}], "answer": "b", "explain": {"ar": "المناظر مرتبطة بالنزهة.", "en": "The sights link to an outing."}},
+    {"id": "c3", "stem": {"ar": "رأي: المزرعة لازم تزرع شجر أكتر. أنهي حقيقة بتدعمه؟", "en": "Opinion: the farm should plant more trees. Which fact supports it?"}, "options": [{"id": "a", "text": {"ar": "الأبقار تأكل العشب.", "en": "Cows eat grass."}}, {"id": "b", "text": {"ar": "بوابة المزرعة حمراء.", "en": "The farm has a red gate."}}, {"id": "c", "text": {"ar": "الشجر يعطي ظلا للحيوانات.", "en": "Trees give shade to the animals."}}], "answer": "c", "explain": {"ar": "الظل مرتبط بالشجر والحيوانات.", "en": "Shade links trees and animals."}},
+    {"id": "c4", "stem": {"ar": "رأي: نادينا لازم نتدرب الساعة 5 مساء. أنهي حقيقة بتدعمه؟", "en": "Opinion: our club should train at 5 pm. Which fact supports it?"}, "options": [{"id": "a", "text": {"ar": "في الصيف يكون الجو الساعة 5 مساء أبرد منه وقت الظهر.", "en": "In summer, the air at 5 pm is cooler than at noon."}}, {"id": "b", "text": {"ar": "النادي يلعب يوم الجمعة.", "en": "Our club plays on Friday."}}, {"id": "c", "text": {"ar": "المدرب معه صفارة.", "en": "Our coach has a whistle."}}], "answer": "a", "explain": {"ar": "الجو الأبرد مرتبط بوقت التدريب.", "en": "Cooler air links to training time."}},
+    {"id": "c5", "stem": {"ar": "رأي: المدرسة محتاجة كتب أكتر. أنهي حقيقة مش مرتبطة؟", "en": "Opinion: school needs more books. Which fact is not connected?"}, "options": [{"id": "a", "text": {"ar": "المكتبة فيها كتب قليلة.", "en": "The library has few books."}}, {"id": "b", "text": {"ar": "بوابة المدرسة زرقاء.", "en": "The school gate is blue."}}, {"id": "c", "text": {"ar": "التلاميذ كثيرا ما ينتظرون كتب المكتبة.", "en": "Pupils often wait for library books."}}], "answer": "b", "explain": {"ar": "لون البوابة ملوش علاقة بالكتب.", "en": "The gate colour has no link to books."}},
+    {"id": "c6", "stem": {"ar": "أنهي جملة فيها رأي مدعوم صح؟", "en": "Which sentence has a well supported opinion?"}, "options": [{"id": "a", "text": {"ar": "نحتاج ظلا، ظلا، ظلا!", "en": "We need shade, shade, shade!"}}, {"id": "b", "text": {"ar": "نحتاج ظلا لأنني أحبه.", "en": "We need shade because I love it."}}, {"id": "c", "text": {"ar": "نحتاج ظلا لأن الملعب ليس فيه أشجار.", "en": "We need shade because the playground has no trees."}}], "answer": "c", "explain": {"ar": "عدم وجود أشجار حقيقة مرتبطة بالظل.", "en": "Having no trees is a linked fact about shade."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات دعم الرأي.", "en": "Order the steps to support an opinion."}, "items": [{"id": "i1", "text": {"ar": "نقول رأينا.", "en": "State your opinion."}}, {"id": "i2", "text": {"ar": "نبحث عن حقائق عنه.", "en": "Look for facts about it."}}, {"id": "i3", "text": {"ar": "نتأكد أن كل حقيقة صحيحة ومرتبطة.", "en": "Check each fact is true and connected."}}, {"id": "i4", "text": {"ar": "نكتب: رأي، لأن، حقائق.", "en": "Write: opinion, because, facts."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات ركن إعادة التدوير.", "en": "Order the steps for the recycling corner."}, "items": [{"id": "i1", "text": {"ar": "رأينا: مدرستنا تحتاج ركن تدوير.", "en": "Opinion: our school needs a recycling corner."}}, {"id": "i2", "text": {"ar": "نعد الزجاجات لمدة أسبوع.", "en": "We count the bottles for a week."}}, {"id": "i3", "text": {"ar": "في مثالنا يظهر العد حوالي 30 زجاجة يوميا.", "en": "In our example, the count shows about 30 bottles a day."}}, {"id": "i4", "text": {"ar": "نكتب رأينا مع العد كدليل.", "en": "We write our opinion with the count as proof."}}]}
+   ],
+   "hints": [
+    {"ar": "جرب أن تقول: لأن... هل يبدو المعنى مفهوما؟", "en": "Try saying: because... Does it make sense?"},
+    {"ar": "اسأل: هل هذه الحقيقة صحيحة وتخص الرأي؟", "en": "Ask: is this fact true and about the opinion?"},
+    {"ar": "فكر في ما يستطيع الآخرون أن يتأكدوا منه.", "en": "Think what others could check for themselves."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن دعم الرأي بالحقايق؟", "en": "What did you learn about supporting opinions?"},
+    {"ar": "إيه رأي هتدعمه بحقيقة النهارده؟", "en": "Which opinion will you support with a fact today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "تحقيق عن المخبز", "en": "Bakery Investigation"},
+  "stem": {"ar": "هل مخبز الحي هو الأفضل؟ رتب الخطوات.", "en": "Is the corner bakery the best? Order the steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اكتب الرأي: مخبز الحي هو الأفضل.", "en": "Write the opinion: the corner bakery is the best."}},
+   {"id": "p2", "text": {"ar": "اذكر حقائق نستطيع فحصها، مثل مواعيد الفتح.", "en": "List facts we can check, like opening hours."}},
+   {"id": "p3", "text": {"ar": "تأكد أن كل حقيقة صحيحة ومرتبطة.", "en": "Check that each fact is true and connected."}},
+   {"id": "p4", "text": {"ar": "اكتب الرأي مع كلمة لأن والحقائق.", "en": "Write the opinion with because and the facts."}}
+  ],
+  "hints": [
+   {"ar": "كل خطوة تستخدم نتيجة الخطوة التي قبلها.", "en": "Each step uses the result of the one before."},
+   {"ar": "فكر: ماذا أحتاج قبل أن أكتب؟", "en": "Think: what do I need before I write?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "زيارة المتحف", "en": "Museum visit"}, "stem": {"ar": "لافتة في المتحف: أحسن تمثال في القاعة 3. إيه هي؟", "en": "A museum sign: The best statue is in room 3. What is it?"}, "options": [{"id": "a", "text": {"ar": "أحسن رأي، والقاعة 3 حقيقة.", "en": "Best is opinion; room 3 is a fact."}}, {"id": "b", "text": {"ar": "كلها حقيقة لأنها على لافتة.", "en": "All fact, because it is on a sign."}}, {"id": "c", "text": {"ar": "كلها رأي بسبب رقم القاعة.", "en": "All opinion, because of the room number."}}], "answer": "a", "explain": {"ar": "أحسن بتوري ذوق، والقاعة نقدر نروحلها.", "en": "Best shows taste; we can go to the room."}},
+  {"id": "x2", "title": {"ar": "مكتبة المدرسة", "en": "School library"}, "stem": {"ar": "حد قال: مكتبتنا لازم تفتح أطول، لأنها أحسن غرفة. إيه رأيك؟", "en": "Someone says: our library should open longer, because it is the best room. Your view?"}, "options": [{"id": "a", "text": {"ar": "دعم جيد، لأن أحسن غرفة حقيقة.", "en": "Good support; best room is a fact."}}, {"id": "b", "text": {"ar": "دعم ضعيف، فأحسن رأي ونحتاج حقيقة.", "en": "Weak support; best is opinion, we need a fact."}}, {"id": "c", "text": {"ar": "دعم قوي لأن كثيرين يوافقون.", "en": "Strong support, because many agree."}}], "answer": "b", "explain": {"ar": "أحسن رأي، فنحتاج حقيقة زي عدد التلاميذ اللي ينتظرون.", "en": "Best is an opinion, so we need a fact like pupils waiting."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: هل نقدر نتأكد منها؟", "en": "Sort each sentence: can we check it?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "حقيقة: نقدر نتأكد منها", "en": "Fact: we can check it"}},
+   {"id": "no", "text": {"ar": "رأي: يعتمد على الناس", "en": "Opinion: it depends on people"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "النيل يجري في مصر.", "en": "The Nile flows through Egypt."}},
+   {"id": "m2", "text": {"ar": "الطعمية أحسن من الفول.", "en": "Taameya is better than ful."}},
+   {"id": "m3", "text": {"ar": "يجب أن يكون لدينا فسحة أطول.", "en": "We should have a longer break."}},
+   {"id": "m4", "text": {"ar": "الأتوبيس يتحرك الساعة 8.", "en": "The bus leaves at 8."}},
+   {"id": "m5", "text": {"ar": "أرى الحديقة أفضل مكان.", "en": "I think the park is the best place."}},
+   {"id": "m6", "text": {"ar": "الملعب مفتوح يوم الجمعة.", "en": "The playground is open on Friday."}}
+  ],
+  "bins": {"yes": ["m1", "m4", "m6"], "no": ["m2", "m3", "m5"]},
+  "hints": [
+   {"ar": "اسأل: كيف نستطيع التأكد من هذه الجملة؟", "en": "Ask: how could we check this sentence?"},
+   {"ar": "انتبه لكلمات مثل أفضل وأرى ويجب.", "en": "Look at words like best, I think and should."}
+  ]
+ }
+}

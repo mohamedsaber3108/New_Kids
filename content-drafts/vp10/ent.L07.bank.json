@@ -1,0 +1,1740 @@
+{
+ "domain": "ent",
+ "level": 7,
+ "skills": {
+  "ent.L07.s1": {
+   "intro": {
+    "ar": "يلا نراقب حينا بعينين مفتوحتين!",
+    "en": "Let's watch our neighbourhood with open eyes!"
+   },
+   "worked": {
+    "ar": "حمزة لاحظ طابورا طويلا عند الفرن الساعة 7:30. بعض الناس مشيوا عشان هيتأخروا.",
+    "en": "Hamza saw a long queue at the bakery at 7:30. Some people left because they would be late."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الفرص قد تختبئ في أماكن نراها كل يوم.",
+      "en": "Opportunities can hide in everyday places."
+     },
+     "why": {
+      "ar": "نتعلم أن نلاحظ ما يفوت غيرنا.",
+      "en": "We learn to notice what others miss."
+     },
+     "wrong_why": {
+      "ar": "لأن الفرص توجد في المدن الكبيرة فقط.",
+      "en": "Because opportunities only exist in big cities."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نراقب ما ينتظره الناس أو يحملونه أو يشتكون منه.",
+      "en": "We watch what people wait for, carry or complain about."
+     },
+     "why": {
+      "ar": "هذه الدلائل تبين احتياجات حقيقية.",
+      "en": "These clues show real needs."
+     },
+     "wrong_why": {
+      "ar": "لأن الناس يقولون دائما ما يحتاجونه.",
+      "en": "Because people always say what they need."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نمشي لمراقبة الحي مع شخص كبير موثوق.",
+      "en": "We do observation walks with a trusted adult."
+     },
+     "why": {
+      "ar": "هذا يحفظ سلامتنا في الشارع.",
+      "en": "It keeps us safe on the street."
+     },
+     "wrong_why": {
+      "ar": "لأن الكبار يعرفون أفضل المشاكل لنجدها.",
+      "en": "Because adults know the best problems to find."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "طابور طويل الساعة 7:30 قد يكون دليلا.",
+      "en": "A long queue at 7:30 can be a clue."
+     },
+     "why": {
+      "ar": "قد يتأخر الناس عن المدرسة أو العمل.",
+      "en": "People may be late for school or work."
+     },
+     "wrong_why": {
+      "ar": "لأن الطابور يعني دائما أن العيش لذيذ.",
+      "en": "Because a queue always means the bread is good."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نكتب ما رأيناه ولا نكتفي بالتخمين.",
+      "en": "We write what we saw, not only guesses."
+     },
+     "why": {
+      "ar": "الشيء الذي رأيناه أقوى من التخمين.",
+      "en": "A thing we saw is stronger than a guess."
+     },
+     "wrong_why": {
+      "ar": "لأن التخمين يأخذ وقتا طويلا في الكتابة.",
+      "en": "Because guesses take too long to write."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نسجل تصرفات الناس لا وجوه الغرباء.",
+      "en": "We note behaviours, not the faces of strangers."
+     },
+     "why": {
+      "ar": "هذا يحترم خصوصية الناس.",
+      "en": "This respects people's privacy."
+     },
+     "wrong_why": {
+      "ar": "لأن الوجه لا يفيد ملاحظاتنا.",
+      "en": "Because a face is not useful for our notes."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "لا شيء في شارعنا يحتاج إلى تحسين.",
+      "en": "Nothing in my street needs improving."
+     },
+     "why": {
+      "ar": "جولة دقيقة بقائمة قد تجد مشاكل لم نلاحظها من قبل.",
+      "en": "A careful walk with a checklist can find problems we missed before."
+     },
+     "wrong_why": {
+      "ar": "لأنني لم أر مشكلة هناك من قبل.",
+      "en": "Because I have never seen a problem there."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "المراقبة تعني تصوير الغرباء.",
+      "en": "Observing means taking photos of strangers."
+     },
+     "why": {
+      "ar": "نسجل التصرفات ولا نصور الغرباء أبدا.",
+      "en": "We note behaviours and never photograph strangers."
+     },
+     "wrong_why": {
+      "ar": "لأن الصور تبين المشكلة بأفضل شكل.",
+      "en": "Because photos show the problem best."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "التخمين هو نفسه ما رأيناه.",
+      "en": "A guess is the same as something we saw."
+     },
+     "why": {
+      "ar": "نفصل بين ما رأيناه وما خمناه.",
+      "en": "We separate what we saw from what we guess."
+     },
+     "wrong_why": {
+      "ar": "لأن التخمين الذكي صحيح دائما.",
+      "en": "Because a clever guess is always right."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نمشي وحدنا لنراقب بشكل أفضل.",
+      "en": "We should walk alone to observe better."
+     },
+     "why": {
+      "ar": "نمشي مع شخص كبير موثوق.",
+      "en": "We walk with a trusted adult."
+     },
+     "wrong_why": {
+      "ar": "لأن الكبار يجعلوننا نلاحظ أقل.",
+      "en": "Because adults make us notice less."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "المشاكل الكبيرة فقط تستحق الملاحظة.",
+      "en": "Only big problems are worth noticing."
+     },
+     "why": {
+      "ar": "المشاكل اليومية الصغيرة قد تكون احتياجات حقيقية.",
+      "en": "Small daily problems can be real needs too."
+     },
+     "wrong_why": {
+      "ar": "لأن المشاكل الصغيرة تحل نفسها.",
+      "en": "Because small problems fix themselves."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نظرة سريعة واحدة تكفي لنجد الاحتياجات.",
+      "en": "One quick look is enough to find needs."
+     },
+     "why": {
+      "ar": "المراقبة الدقيقة مع الوقت تجد أكثر.",
+      "en": "Careful watching over time finds more."
+     },
+     "wrong_why": {
+      "ar": "لأن الاحتياجات سهلة الرؤية من أول مرة.",
+      "en": "Because needs are easy to see at once."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في حديقة الحيوان، طابور بيتكون عند كشك العصير الظهر. إيه أحسن ملاحظة؟",
+      "en": "At the zoo, a queue forms at the juice stand at noon. What is the best note?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الناس هناك لا يحبون العصير",
+        "en": "People there do not like juice"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "صاحب الكشك يعمل ببطء شديد",
+        "en": "The stand owner works too slowly"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "طابور عند كشك العصير وقت الظهر",
+        "en": "A queue at the juice stand at noon"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "ده شيء شفناه. الباقي تخمين.",
+      "en": "That is something we saw. The rest is guessing."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في محطة الفضاء، رواد بيشيلوا صناديق تقيلة في ممر طويل. ده ممكن يوري إيه؟",
+      "en": "Astronauts carry heavy boxes down a long hall. What might this show?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "حاجة إلى ممرات أكثر",
+        "en": "A need for more halls"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حاجة إلى طرق أسهل لحمل الأشياء",
+        "en": "A need for easier ways to carry things"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا شيء لأنها قصة خيال",
+        "en": "Nothing, because it is fiction"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الحمل التقيل دليل على احتياج.",
+      "en": "Heavy carrying is a clue to a need."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في حملة الخير، صناديق كتير بتترمى. نوع الدليل ده إيه؟",
+      "en": "At the charity drive, many boxes are thrown away. What kind of clue is this?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ضجيج",
+        "en": "Noise"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "انتظار",
+        "en": "Waiting"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "إهدار",
+        "en": "Waste"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الصناديق اللي بتترمى إهدار.",
+      "en": "Boxes thrown away are waste."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "متصل بالراديو قال إن موقف الأتوبيس بلا ظل. إيه الخطوة الأحسن؟",
+      "en": "A radio caller says the bus stop has no shade. What is the best next step?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نزور الموقف مع كبير ونكتب ملاحظات",
+        "en": "Visit with an adult and take notes"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نصور الناس الذين ينتظرون",
+        "en": "Take photos of the people who wait"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نقرر بناء سقف كبير فورا",
+        "en": "Decide to build a big roof at once"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نشوف بنفسنا مع كبير ونسجل.",
+      "en": "We look ourselves with an adult and record."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي جملة هي شيء شفناه مش تخمين؟",
+      "en": "Which sentence is a fact we saw, not a guess?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الناس تكره الفرن",
+        "en": "People hate the bakery"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كان في الطابور 12 شخصا الساعة 7:30",
+        "en": "The queue had 12 people at 7:30"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الخبز لا يعجب الناس",
+        "en": "People do not like the bread"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "العدد والوقت اتشافوا فعلا.",
+      "en": "The count and the time were really seen."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "إزاي نكتب المشكلة عشان تفيد؟",
+      "en": "How do we write a problem so it is useful?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "في الذاكرة فقط",
+        "en": "Only in our head"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مع رأينا في الناس",
+        "en": "With our opinion of people"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "مع المكان والوقت",
+        "en": "With the place and the time"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "المكان والوقت بيخلوا الملاحظة واضحة.",
+      "en": "Place and time make a note clear."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات جولة المراقبة.",
+      "en": "Order the steps of an observation walk."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نخطط للجولة مع شخص كبير موثوق",
+        "en": "We plan the walk with a trusted adult"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نستعمل قائمة للانتظار والحمل والإهدار",
+        "en": "We use a checklist for waiting, carrying and waste"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب ما نراه مع المكان والوقت",
+        "en": "We write what we see with place and time"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نضع ملصقا على الخريطة لكل مشكلة",
+        "en": "We put a sticker on the map for each problem"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب قصة حمزة عند الفرن.",
+      "en": "Order Hamza's story at the bakery."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "حمزة يمشي مع أمه ويمر أمام الفرن",
+        "en": "Hamza walks past the bakery with his mother"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "يرى طابورا طويلا الساعة 7:30",
+        "en": "He sees a long queue at 7:30"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "يرى ناسا يمشون لأنهم سيتأخرون",
+        "en": "He sees people leave because they will be late"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "يكتب أن الطابور يؤخر الناس",
+        "en": "He writes that the queue makes people late"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا يفعل الناس هنا: ينتظرون أم يحملون أم يهدرون؟",
+     "en": "What are people doing here: waiting, carrying or wasting?"
+    },
+    {
+     "ar": "هل هذا شيء رأيناه أم شيء خمناه؟",
+     "en": "Is this something we saw or something we guessed?"
+    },
+    {
+     "ar": "ما الذي يجعل الملاحظة واضحة لمن يقرؤها لاحقا؟",
+     "en": "What makes a note clear for someone who reads it later?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه المشكلة اللي لاحظتها النهارده؟",
+     "en": "Which problem did you notice today?"
+    },
+    {
+     "ar": "هتراقب إيه في حيك مع شخص كبير؟",
+     "en": "What will you watch in your area with an adult?"
+    }
+   ]
+  },
+  "ent.L07.s2": {
+   "intro": {
+    "ar": "يلا نبحث عن تغييرات بتستمر!",
+    "en": "Let's look for changes that keep happening!"
+   },
+   "worked": {
+    "ar": "نور عدت 10 ثم 15 ثم 20 من 50 بيدفعوا بالموبايل. العدد بيزيد كل أسبوع.",
+    "en": "Nour counted phone payments: 10, then 15, then 20 of 50 shoppers. It keeps rising."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الاتجاه تغيير يستمر مع الوقت.",
+      "en": "A trend is a change that keeps happening over time."
+     },
+     "why": {
+      "ar": "يوم واحد لا يكفي لإظهاره.",
+      "en": "One day is not enough to show it."
+     },
+     "wrong_why": {
+      "ar": "لأن الاتجاه يحتاج تغييرا كبيرا جدا.",
+      "en": "Because a trend needs a very big change."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "10 ثم 15 ثم 20 من 50 متسوقا اتجاه صاعد.",
+      "en": "10, 15 and 20 of 50 shoppers is a rising trend."
+     },
+     "why": {
+      "ar": "العدد يزيد كل أسبوع.",
+      "en": "The number goes up each week."
+     },
+     "wrong_why": {
+      "ar": "لأن 20 هو أكبر رقم فقط.",
+      "en": "Because 20 is only the biggest number."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "الاتجاهات قد تخلق احتياجات جديدة.",
+      "en": "Trends can create new needs."
+     },
+     "why": {
+      "ar": "بعض المتسوقين يحتاجون مساعدة في الدفع بالموبايل.",
+      "en": "Some shoppers need help paying by phone."
+     },
+     "wrong_why": {
+      "ar": "لأن الأشياء الجديدة سهلة على الجميع.",
+      "en": "Because new things are easy for everyone."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نبحث عن أدلة متكررة على مدى أسابيع.",
+      "en": "We look for repeated evidence over weeks."
+     },
+     "why": {
+      "ar": "العد كل أسبوع يبين التغيير.",
+      "en": "Counting each week shows the change."
+     },
+     "wrong_why": {
+      "ar": "لأن عدا واحدا يكفي دائما.",
+      "en": "Because one count is always enough."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "بعض الناس قد يجدون الاتجاه صعبا.",
+      "en": "Some people may struggle with a trend."
+     },
+     "why": {
+      "ar": "كبار السن قد يحتاجون مساعدة مع الموبايل.",
+      "en": "Older shoppers may need help with phones."
+     },
+     "wrong_why": {
+      "ar": "لأن الصغار فقط يستعملون الموبايل.",
+      "en": "Because only young people use phones."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نسأل: من يستفيد ومن يجد صعوبة؟",
+      "en": "We ask who gains and who struggles."
+     },
+     "why": {
+      "ar": "الاتجاه ليس جيدا للجميع.",
+      "en": "A trend is not good for everyone."
+     },
+     "wrong_why": {
+      "ar": "لأن الاتجاهات تفيد أصحاب النقود فقط.",
+      "en": "Because trends only help people with money."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "مثال واحد يعتبر اتجاها.",
+      "en": "One example is a trend."
+     },
+     "why": {
+      "ar": "نحتاج أدلة متكررة مع الوقت.",
+      "en": "We need repeated evidence over time."
+     },
+     "wrong_why": {
+      "ar": "لأن المثال الواحد واضح جدا.",
+      "en": "Because one example is very clear."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "كل اتجاه جيد للجميع.",
+      "en": "Every trend is good for everyone."
+     },
+     "why": {
+      "ar": "بعض الناس يجدون صعوبة، مثل كبار السن.",
+      "en": "Some people struggle, such as older shoppers."
+     },
+     "wrong_why": {
+      "ar": "لأن الأشياء الجديدة تفيد دائما.",
+      "en": "Because new things always help."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "يوم مطير واحد يعتبر اتجاها.",
+      "en": "One rainy day is a trend."
+     },
+     "why": {
+      "ar": "يوم واحد ليس تغييرا متكررا.",
+      "en": "A single day is not a repeated change."
+     },
+     "wrong_why": {
+      "ar": "لأن المطر يغير الشارع كله.",
+      "en": "Because rain changes the whole street."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الأعداد 10 و15 و20 لا تعني اتجاها.",
+      "en": "The numbers 10, 15, 20 show no trend."
+     },
+     "why": {
+      "ar": "الأعداد تزيد كل أسبوع.",
+      "en": "The numbers keep rising each week."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعداد كلها صغيرة.",
+      "en": "Because the numbers are all small."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "يمكننا أن نطلب من الناس بيانات حساباتهم البنكية الحقيقية.",
+      "en": "We can ask people for their real bank details."
+     },
+     "why": {
+      "ar": "لا نسأل أبدا عن بيانات حساب حقيقية.",
+      "en": "We never ask for real account details."
+     },
+     "wrong_why": {
+      "ar": "لأن ذلك يساعدنا على العد بدقة.",
+      "en": "Because it helps us count exactly."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الاتجاه لا يخلق احتياجا جديدا أبدا.",
+      "en": "A trend never creates a new need."
+     },
+     "why": {
+      "ar": "زيادة الدفع بالموبايل تخلق حاجة للمساعدة.",
+      "en": "More phone payments create a need for help."
+     },
+     "wrong_why": {
+      "ar": "لأن الاحتياجات تبقى ثابتة للأبد.",
+      "en": "Because needs stay the same forever."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في اليوم الرياضي، الأسبوع 1: 5 زجاجات. الأسبوع 2: 9. الأسبوع 3: 14. ده إيه؟",
+      "en": "Week 1: 5 bottles. Week 2: 9. Week 3: 14. What is this?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "اتجاه صاعد",
+        "en": "A rising trend"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حدث واحد فقط",
+        "en": "A single event"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "اتجاه هابط",
+        "en": "A falling trend"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "5 ثم 9 ثم 14. العدد بيزيد.",
+      "en": "5, then 9, then 14. The number rises."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في سوق الحي، الأسبوع 1: 30 كيس بلاستيك. الأسبوع 2: 22. الأسبوع 3: 15. إيه اللي بيحصل؟",
+      "en": "Week 1: 30 plastic bags. Week 2: 22. Week 3: 15. What is happening?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أكياس بلاستيك أكثر تستعمل",
+        "en": "More plastic bags are used"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "العدد نفسه من الأكياس",
+        "en": "The same number of bags"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أكياس بلاستيك أقل تستعمل",
+        "en": "Fewer plastic bags are used"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "30 ثم 22 ثم 15. العدد بيقل.",
+      "en": "30, then 22, then 15. The number falls."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "علي شاف طفلا واحدا معه كتاب إلكتروني النهارده. هل ده اتجاه؟",
+      "en": "Ali sees one child with an e-book today. Is it a trend?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، طفل واحد يكفي",
+        "en": "Yes, one child is enough"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نعم، لأنه شيء جديد",
+        "en": "Yes, because it is new"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ليس بعد، نحتاج عدا متكررا",
+        "en": "Not yet; we need repeated counts"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الاتجاه محتاج أدلة متكررة مع الوقت.",
+      "en": "A trend needs repeated evidence over time."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "عائلات أكتر بتفصل الزبالة كل شهر. إيه الاحتياج الجديد المحتمل؟",
+      "en": "More families sort their rubbish each month. What new need may appear?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "صناديق بملصقات واضحة",
+        "en": "Bins with clear labels"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "أكياس بلاستيك أكثر للمطبخ",
+        "en": "More plastic bags for the kitchen"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "سلة مهملات أكبر للشارع كله",
+        "en": "A bigger bin for the whole street"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الفصل بيحتاج صناديق واضحة.",
+      "en": "Sorting needs clear bins."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "الدفع بالموبايل بيزيد. مين ممكن يحتاج مساعدة؟",
+      "en": "Phone payments keep rising. Who might need help?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الأطفال الذين يعرفون الموبايل جيدا",
+        "en": "Children who know phones well"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "متسوقون كبار يتعلمون الموبايل",
+        "en": "Older shoppers learning phones"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا أحد لأن الدفع سهل",
+        "en": "Nobody, because paying is easy"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "كبار السن ممكن يلاقوا صعوبة.",
+      "en": "Older people may find it hard."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "إيه ملاحظة الاتجاه الجيدة؟",
+      "en": "What makes a good trend note?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "إحساس عن الشارع",
+        "en": "A feeling about the street"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "صورة واحدة ليوم واحد",
+        "en": "One photo of one day"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "عد كل أسبوع مع التواريخ",
+        "en": "A count each week with dates"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "العد المتكرر بيبين التغيير.",
+      "en": "Repeated counts show the change."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب عد نور للدفع بالموبايل.",
+      "en": "Order Nour's counts of phone payments."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "الأسبوع 1: 10 من 50",
+        "en": "Week 1: 10 of 50"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "الأسبوع 2: 15 من 50",
+        "en": "Week 2: 15 of 50"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الأسبوع 3: 20 من 50",
+        "en": "Week 3: 20 of 50"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نرى أن العدد يزيد كل أسبوع",
+        "en": "We see the number rises each week"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات كتابة جملة الاتجاه.",
+      "en": "Order the steps for a trend sentence."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار شيئا نعده",
+        "en": "We choose something to count"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعده كل أسبوع",
+        "en": "We count it each week"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن بين الأعداد",
+        "en": "We compare the counts"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب جملة الاتجاه والاحتياج الجديد",
+        "en": "We write the trend and the new need"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "هل حدث هذا مرات كثيرة أم مرة واحدة؟",
+     "en": "Did this happen many times or only once?"
+    },
+    {
+     "ar": "هل الأعداد تزيد أو تقل أو تبقى؟",
+     "en": "Do the numbers go up, down or stay?"
+    },
+    {
+     "ar": "ماذا يحدث للناس عندما يتغير الشيء حولهم؟",
+     "en": "What happens to people when something around them changes?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه الحاجة اللي عديتها النهارده؟",
+     "en": "What did you count today?"
+    },
+    {
+     "ar": "هتعد إيه كل أسبوع؟",
+     "en": "What will you count each week?"
+    }
+   ]
+  },
+  "ent.L07.s3": {
+   "intro": {
+    "ar": "يلا نحول المشاكل لأسئلة تبدأ بـ إزاي ممكن!",
+    "en": "Let's turn problems into 'How might we' questions!"
+   },
+   "worked": {
+    "ar": "المشكلة: طابور الفرن بيأخر الناس. السؤال: إزاي ممكن الناس تاخد العيش من غير انتظار طويل؟",
+    "en": "Problem: the bakery queue makes people late. How might we help people get bread without long waiting?"
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "سؤال كيف يمكن أن نحول المشكلة إلى فرصة.",
+      "en": "A 'How might we' question turns a problem into an opportunity."
+     },
+     "why": {
+      "ar": "هو يفتح حلولا كثيرة ممكنة.",
+      "en": "It opens many possible solutions."
+     },
+     "wrong_why": {
+      "ar": "لأنه يحدد الحل الأفضل.",
+      "en": "Because it names the best solution."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "السؤال الجيد يبقى مفتوحا.",
+      "en": "A good question stays open."
+     },
+     "why": {
+      "ar": "سؤال كيف يمكن أن نقلل الانتظار يترك مجالا لأفكار كثيرة.",
+      "en": "'How might we reduce waiting?' leaves room for many ideas."
+     },
+     "wrong_why": {
+      "ar": "لأن للأسئلة المفتوحة جوابا واحدا.",
+      "en": "Because open questions have only one answer."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "الفرصة قد تصنع قيمة للجيران.",
+      "en": "An opportunity can create value for neighbours."
+     },
+     "why": {
+      "ar": "مساعدة الناس نوع حقيقي من القيمة.",
+      "en": "Helping people is a real kind of value."
+     },
+     "wrong_why": {
+      "ar": "لأن القيمة تعني النقود دائما.",
+      "en": "Because value always means money."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "قائمة طلب مسبق ونافذة ثانية فكرتان.",
+      "en": "A pre-order list and a second window are two ideas."
+     },
+     "why": {
+      "ar": "سؤال واحد قد يفتح اتجاهات كثيرة.",
+      "en": "One question can open many directions."
+     },
+     "wrong_why": {
+      "ar": "لأن الأفكار يجب أن تكون من نوع واحد.",
+      "en": "Because ideas must be the same kind."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نكتب المشكلة أولا ثم نعيد صياغتها.",
+      "en": "We write the problem first, then reframe it."
+     },
+     "why": {
+      "ar": "نعرف المشكلة قبل أن نكتب السؤال.",
+      "en": "We know the problem before the question."
+     },
+     "wrong_why": {
+      "ar": "لأن السؤال يأتي دائما قبل المشكلة.",
+      "en": "Because the question always comes first."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "إعادة الصياغة تجعل المشكلة قابلة للحل.",
+      "en": "Reframing can make a problem feel solvable."
+     },
+     "why": {
+      "ar": "هي تدعو إلى أفكار مبدعة.",
+      "en": "It invites creative ideas."
+     },
+     "wrong_why": {
+      "ar": "لأنها تجعل المشكلة تختفي.",
+      "en": "Because it makes the problem disappear."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الفرصة يجب أن تجلب النقود.",
+      "en": "An opportunity must make money."
+     },
+     "why": {
+      "ar": "يمكن أن تساعد الجيران أيضا.",
+      "en": "It can also help neighbours."
+     },
+     "wrong_why": {
+      "ar": "لأن المشاريع تهتم بالنقود فقط.",
+      "en": "Because businesses only care about money."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "كيف يمكن أن نبني تطبيقا؟ سؤال مفتوح جيد.",
+      "en": "'How might we build an app?' is a good open question."
+     },
+     "why": {
+      "ar": "هو يذكر الحل. نبقي السؤال مفتوحا.",
+      "en": "It names the solution. Keep it open."
+     },
+     "wrong_why": {
+      "ar": "لأن التطبيقات تحل كل مشكلة.",
+      "en": "Because apps solve every problem."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "بطاقة المشكلة لا تصبح سؤالا.",
+      "en": "A problem card cannot become a question."
+     },
+     "why": {
+      "ar": "نقلبها إلى سؤال كيف يمكن أن نفعل.",
+      "en": "We flip it into a 'How might we' question."
+     },
+     "wrong_why": {
+      "ar": "لأن المشاكل والأسئلة شيئان مختلفان.",
+      "en": "Because problems and questions are different."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "فكرة واحدة تكفي لأي سؤال.",
+      "en": "One idea is all any question needs."
+     },
+     "why": {
+      "ar": "السؤال الجيد يفتح عدة اتجاهات.",
+      "en": "A good question opens several directions."
+     },
+     "wrong_why": {
+      "ar": "لأن الأفكار الكثيرة تربك الناس.",
+      "en": "Because many ideas confuse people."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "نترك المشكلة ونبدأ بالأفكار.",
+      "en": "We skip the problem and start with ideas."
+     },
+     "why": {
+      "ar": "المشكلة تقول لنا ماذا نعيد صياغته.",
+      "en": "The problem tells us what to reframe."
+     },
+     "wrong_why": {
+      "ar": "لأن الأفكار أمتع من المشاكل.",
+      "en": "Because ideas are more fun."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الكبار فقط يحولون المشاكل إلى فرص.",
+      "en": "Only grown-ups can turn problems into opportunities."
+     },
+     "why": {
+      "ar": "الأطفال يلاحظون المشاكل ويسألون.",
+      "en": "Children can notice problems and ask questions."
+     },
+     "wrong_why": {
+      "ar": "لأن الكبار يعرفون مشاكل أكثر.",
+      "en": "Because grown-ups know more problems."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "على مركب النيل: السياح بيستنوا كتير على الرصيف. أنهي سؤال إزاي ممكن مفتوح؟",
+      "en": "Problem: tourists wait long at the boat dock. Which is a good 'How might we' question?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لماذا السياح قليلو الصبر؟",
+        "en": "Why are tourists so impatient?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كيف يمكن أن نبني مركبا أكبر؟",
+        "en": "How might we build a bigger boat?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كيف يمكن أن نجعل الانتظار على الرصيف أسهل؟",
+        "en": "How might we make waiting at the dock easier?"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "السؤال المفتوح ما بيحددش الحل.",
+      "en": "An open question does not name the solution."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في المزرعة: البيض بيتكسر في الطريق للسوق. اختار السؤال المفتوح.",
+      "en": "Problem: farm eggs break on the way to the market. Pick the open question."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كيف يمكن أن نبني صناديق بيض بإسفنج؟",
+        "en": "How might we build egg boxes with foam?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كيف يمكن أن نحفظ البيض في الطريق؟",
+        "en": "How might we keep eggs safe on the way?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كيف يمكن أن نحمل البيض في سلة أقوى؟",
+        "en": "How might we carry eggs in a stronger basket?"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "ده سؤال مفتوح من غير ما يذكر الحل.",
+      "en": "It is open and does not name the solution."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في نادي الكورة: اللاعبين بيسيبوا زجاجات المياه في الملعب. أنهي سؤال يبقي الأفكار مفتوحة؟",
+      "en": "Problem: players leave water bottles on the field. Which question keeps ideas open?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كيف يمكن أن نبقي الملعب نظيفا من الزجاجات؟",
+        "en": "How might we keep the field clear of bottles?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كيف يمكن أن نضع الزجاجات في خزانة؟",
+        "en": "How might we put bottles in a locker?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كيف يمكن أن نشتري حاملا للزجاجات؟",
+        "en": "How might we buy a bottle rack?"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "ده بيفتح أفكار كتير من غير ما يحدد حل.",
+      "en": "It opens many ideas without naming one."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "السؤال: إزاي ممكن نقلل الانتظار في المخبز؟ أنهي فكرة تناسبه؟",
+      "en": "How might we shorten waiting at the bakery? Which idea fits?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "قائمة طلب مسبق",
+        "en": "A pre-order list"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لافتة أكبر باسم المخبز",
+        "en": "A bigger sign with the bakery name"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "قائمة أسعار بألوان أجمل",
+        "en": "A price list in nicer colours"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الطلب المسبق بيقلل الانتظار.",
+      "en": "Pre-ordering cuts the waiting."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي فرصة بتصنع قيمة اجتماعية مش بس نقود؟",
+      "en": "Which opportunity creates social value, not only money?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "محل جديد يبيع حلوى أكثر كل يوم",
+        "en": "A new shop that sells more sweets every day"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "خطة لمساعدة الجيران في الدفع بالموبايل",
+        "en": "A plan to help neighbours with phone payments"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لافتة أكبر وأجمل لواجهة المحل",
+        "en": "A bigger, brighter sign for the shop front"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "مساعدة الجيران قيمة اجتماعية.",
+      "en": "Helping neighbours is social value."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي واحد من الأسئلة دي سؤال مفتوح؟",
+      "en": "Which one is an open question?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل نبني تطبيقا؟",
+        "en": "Should we build an app?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كيف يمكن أن نستعمل تطبيقا لطلب العيش؟",
+        "en": "How might we use an app to order bread?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كيف يمكن أن نقلل الانتظار؟",
+        "en": "How might we reduce waiting?"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "ده مفتوح وما بيحددش الحل.",
+      "en": "It is open and names no solution."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات تحويل المشكلة إلى فرصة.",
+      "en": "Order the steps: problem to opportunity."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نلاحظ المشكلة: طابور طويل",
+        "en": "We notice the problem: a long queue"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقول من عنده المشكلة ولماذا",
+        "en": "We say who has the problem and why"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب سؤال كيف يمكن أن نفعل",
+        "en": "We write a 'How might we' question"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب ثلاثة اتجاهات للأفكار",
+        "en": "We list three idea directions"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب مشكلة ساحة المدرسة.",
+      "en": "Order the school yard problem."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "المشكلة: في الساحة قمامة",
+        "en": "Problem: the school yard has litter"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "السؤال: كيف يمكن أن نبقي الساحة أنظف؟",
+        "en": "Question: how might we keep the yard cleaner?"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الأفكار: صناديق وفريق تنظيف ولوحة",
+        "en": "Ideas: bins, a clean-up team, a chart"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نختار فكرة واحدة لنجربها",
+        "en": "We choose one idea to test"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "هل السؤال يذكر الحل بالفعل؟",
+     "en": "Does the question already name a solution?"
+    },
+    {
+     "ar": "كم اتجاها قد يفتحه هذا السؤال؟",
+     "en": "How many directions could it open?"
+    },
+    {
+     "ar": "ما أنواع القيمة التي قد تصنعها الفرصة؟",
+     "en": "What kinds of value can an opportunity create?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "أنهي مشكلة حولتها لسؤال النهارده؟",
+     "en": "Which problem did you turn into a question today?"
+    },
+    {
+     "ar": "هتكتب سؤال إزاي ممكن عن أنهي مشكلة؟",
+     "en": "What will you write a 'How might we' question for?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة فرصة جديدة لطابور الفرن في حينا",
+   "en": "An opportunity plan for our bakery queue"
+  },
+  "stem": {
+   "ar": "نخطط لفرصة صغيرة لطابور الفرن في حينا.",
+   "en": "We plan a small opportunity for the bakery queue."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نراقب الطابور مع شخص كبير",
+     "en": "Watch the queue with an adult"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نعد الناس كل صباح لمدة أسبوع",
+     "en": "Count the people each morning for a week"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نكتب سؤال كيف يمكن أن نفعل",
+     "en": "Write a 'How might we' question"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نكتب ثلاث أفكار تساعد الناس",
+     "en": "List three ideas that help people"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا نحتاج أن نعرف قبل أن نكتب السؤال؟",
+    "en": "What do we need to know before we write the question?"
+   },
+   {
+    "ar": "أي خطوة تأتي بعد أن نعرف المشكلة جيدا؟",
+    "en": "Which step comes after we know the problem well?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "زيارة المتحف",
+    "en": "Museum visit"
+   },
+   "stem": {
+    "ar": "طوابير تذاكر المتحف كل سبت: 20 ثم 30 ثم 40 شخصا. نعمل إيه؟",
+    "en": "Museum ticket queues each Saturday: 20, then 30, then 40 people. What now?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نكتب سؤال كيف يمكن أن نفعل للطابور",
+      "en": "Write a 'How might we' question about it"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نقرر أن المتحف سيئ ولا نذهب إليه",
+      "en": "Decide the museum is bad and stop going"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نتجاهل الأمر لأنها ثلاث مرات فقط",
+      "en": "Ignore it because it was only three times"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "20 ثم 30 ثم 40: اتجاه صاعد، وبنسأل سؤال مفتوح.",
+    "en": "20, 30, 40 is a rising trend, so we ask an open question."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "مكتبة المدرسة",
+    "en": "School library"
+   },
+   "stem": {
+    "ar": "نفس الرف بيبقى مبعثر كل استراحة. أنهي سؤال يفتح الأفكار؟",
+    "en": "The same shelf is messy every break. Which question opens ideas?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "كيف يمكن أن نستأجر عاملا للتنظيف؟",
+      "en": "How might we hire a cleaner?"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "كيف يمكن أن نجعل الرف أسهل في الترتيب؟",
+      "en": "How might we make the shelf easier to tidy?"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "كيف يمكن أن نمنع الطلاب من الرف؟",
+      "en": "How might we ban students from the shelf?"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "ده مفتوح ومش بيحدد الحل.",
+    "en": "It is open and names no solution."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات البحث عن فرصة",
+   "en": "Opportunity-finding habits"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: عادة مفيدة أو لا.",
+   "en": "Sort the actions: helpful habit or not."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "عادة مفيدة",
+     "en": "A helpful habit"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "ليست مفيدة",
+     "en": "Not helpful"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نكتب ما رأيناه مع المكان والوقت",
+     "en": "Writing what we saw with place and time"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نصور الغرباء في الشارع",
+     "en": "Photographing strangers in the street"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نعد شيئا واحدا كل أسبوع",
+     "en": "Counting one thing each week"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نسمي مثالا واحدا اتجاها",
+     "en": "Calling one example a trend"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نكتب سؤالا مفتوحا يبدأ بكيف يمكن",
+     "en": "Writing an open 'How might we' question"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نكتب الحل نفسه داخل السؤال",
+     "en": "Putting the fix inside the question"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل هذا يساعدنا على فهم المشكلة جيدا؟",
+    "en": "Does this help us understand the problem well?"
+   },
+   {
+    "ar": "لنفكر في الأمان وفي الأدلة المتكررة.",
+    "en": "Let's think about safety and repeated evidence."
+   }
+  ]
+ }
+}

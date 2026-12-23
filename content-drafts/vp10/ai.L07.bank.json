@@ -1,0 +1,246 @@
+{
+ "domain": "ai",
+ "level": 7,
+ "skills": {
+  "ai.L07.s1": {
+   "intro": {"ar": "أهلا! البيانات حقائق نجمعها بنفس الطريقة كل مرة.", "en": "Hi! Data is facts we collect in the same way each time."},
+   "worked": {"ar": "سلمى سألت 10 زمايل نفس السؤال. فول 4، وطعمية 3، وجبنة 3.", "en": "Salma asked 10 classmates one question. Ful got 4, taameya 3, cheese 3."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "البيانات حقائق نجمعها بالعد أو القياس أو السؤال.", "en": "Data is facts we collect by counting, measuring or asking."}, "why": {"ar": "كل إجابة حقيقة واحدة نحتفظ بها.", "en": "Each answer is one fact we can keep."}, "wrong_why": {"ar": "لأن البيانات يجب أن تأتي من آلة.", "en": "Because data must come from a machine."}},
+    {"id": "t2", "text": {"ar": "نسأل الجميع السؤال نفسه بالطريقة نفسها.", "en": "We ask everyone the same question, the same way."}, "why": {"ar": "عندها نستطيع مقارنة الإجابات.", "en": "Then the answers can be compared."}, "wrong_why": {"ar": "لأن الناس يحبون سماع الكلمات نفسها.", "en": "Because people like hearing the same words."}},
+    {"id": "t3", "text": {"ar": "علامات العد تساعدنا على عد الإجابات واحدة واحدة.", "en": "Tally marks help us count answers one by one."}, "why": {"ar": "كل إجابة تأخذ علامة واحدة بالضبط.", "en": "Each answer gets exactly one mark."}, "wrong_why": {"ar": "لأن علامات العد أسرع من الأرقام.", "en": "Because tally marks are faster than numbers."}},
+    {"id": "t4", "text": {"ar": "مجموع العلامات يجب أن يطابق عدد من سألناهم.", "en": "The total of the tallies should match the people asked."}, "why": {"ar": "في استبيان سلمى، 4 + 3 + 3 يساوي 10.", "en": "In Salma's survey, 4 + 3 + 3 makes 10."}, "wrong_why": {"ar": "لأن المجاميع دائما أرقام مستديرة.", "en": "Because totals are always round numbers."}},
+    {"id": "t5", "text": {"ar": "البيانات قد تكون كلمات أو أنواعا، لا أرقاما فقط.", "en": "Data can be words or categories, not only numbers."}, "why": {"ar": "الساندويتش المفضل بيانات مثل الفول أو الطعمية.", "en": "A favourite sandwich is data, such as ful or taameya."}, "wrong_why": {"ar": "لأن الأنواع أرقام متخفية.", "en": "Because categories are numbers in disguise."}},
+    {"id": "t6", "text": {"ar": "نطلب الإذن قبل جمع بيانات عن الناس.", "en": "We ask permission before collecting data about people."}, "why": {"ar": "ولا نجمع الأسماء إلا إذا احتجنا إليها.", "en": "We collect names only if we need them."}, "wrong_why": {"ar": "لأن الإذن يجعل الإجابات أدق.", "en": "Because permission makes the answers more accurate."}},
+    {"id": "f1", "text": {"ar": "البيانات أرقام فقط.", "en": "Data is only numbers."}, "why": {"ar": "الكلمات والأنواع، مثل الفول أو الجبنة، بيانات أيضا.", "en": "Words and categories, like ful or cheese, are data too."}, "wrong_why": {"ar": "لأن الأنواع لا يمكن عدها.", "en": "Because categories cannot be counted."}},
+    {"id": "f2", "text": {"ar": "لا بأس أن نسأل كل شخص سؤالا مختلفا.", "en": "It is fine to ask each person a different question."}, "why": {"ar": "الأسئلة المختلفة تعطي إجابات لا يمكن جمعها.", "en": "Different questions give answers we cannot combine."}, "wrong_why": {"ar": "لأن الأسئلة المختلفة تعطي بيانات أكثر.", "en": "Because different questions give more data."}},
+    {"id": "f3", "text": {"ar": "مجموع العلامات قد يكون أي رقم.", "en": "The total of the tallies can be any number."}, "why": {"ar": "يجب أن يساوي عدد من سألناهم.", "en": "It must equal the number of people asked."}, "wrong_why": {"ar": "لأن بعض الإجابات لا تعد.", "en": "Because some answers are not counted."}},
+    {"id": "f4", "text": {"ar": "نكتب اسم كل شخص في الاستبيان.", "en": "We should write everyone's name in a survey."}, "why": {"ar": "نجمع الأسماء فقط إذا احتجنا إليها فعلا.", "en": "We collect names only if we really need them."}, "wrong_why": {"ar": "لأن الأسماء تجعل البيانات أدق.", "en": "Because names make the data more exact."}},
+    {"id": "f5", "text": {"ar": "نبدأ العد قبل أن نختار السؤال.", "en": "We can start counting before we choose the question."}, "why": {"ar": "نحتاج السؤال أولا لنعرف ماذا نعد.", "en": "We need the question first to know what to count."}, "wrong_why": {"ar": "لأن العد نفسه أهم من السؤال الذي نسأله.", "en": "Because counting matters more than the question."}},
+    {"id": "f6", "text": {"ar": "العد هو الطريقة الوحيدة لجمع البيانات.", "en": "Counting is the only way to collect data."}, "why": {"ar": "نستطيع أن نقيس أو نسأل أيضا.", "en": "We can also measure or ask."}, "wrong_why": {"ar": "لأن القياس يحتاج أدوات خاصة.", "en": "Because measuring needs special tools."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في حديقة الحيوان عايزين نعرف الحيوان المفضل للفصل. نعمل إيه؟", "en": "At the zoo, we want to learn the class's favourite animal. What should we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نسأل كل زميل سؤالا مختلفا", "en": "Ask each classmate a different question"}},
+      {"id": "b", "text": {"ar": "نسأل الجميع السؤال نفسه ونعد", "en": "Ask all the same question and tally"}},
+      {"id": "c", "text": {"ar": "نخمن مما نحبه نحن", "en": "Guess from what we like ourselves"}}], "answer": "b", "explain": {"ar": "نفس السؤال للكل، وبعدين نعد الإجابات.", "en": "The same question for all, then count the answers."}},
+    {"id": "c2", "stem": {"ar": "طاقم الفضاء عد الوجبات: 5 أرز، 4 مكرونة، 3 شوربة. المجموع كام؟", "en": "A space crew tallied meals: 5 rice, 4 pasta, 3 soup. What is the total?"}, "options": [
+      {"id": "a", "text": {"ar": "10 وجبات", "en": "10 meals"}},
+      {"id": "b", "text": {"ar": "14 وجبة", "en": "14 meals"}},
+      {"id": "c", "text": {"ar": "12 وجبة", "en": "12 meals"}}], "answer": "c", "explain": {"ar": "5 + 4 + 3 يساوي 12 وجبة.", "en": "5 + 4 + 3 makes 12 meals."}},
+    {"id": "c3", "stem": {"ar": "استبيان حملة الخير عن الأكل المفضل. محتاجين أسماء الناس؟", "en": "A charity survey asks about favourite food. Do we need people's names?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، فقط إذا احتجنا إليها فعلا", "en": "No, only if we really need them"}},
+      {"id": "b", "text": {"ar": "نعم، نكتب كل اسم دائما", "en": "Yes, always write each name"}},
+      {"id": "c", "text": {"ar": "نعم، الأسماء تجعل العد صحيحا", "en": "Yes, names make tallies correct"}}], "answer": "a", "explain": {"ar": "مش بنجمع الأسماء إلا لو محتاجينها.", "en": "We collect names only if we need them."}},
+    {"id": "c4", "stem": {"ar": "10 مستمعين صوتوا، لكن العلامات مجموعها 9. نعمل إيه؟", "en": "10 listeners voted, but the tallies add to 9. What should we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نضيف علامة جديدة لأكبر عمود", "en": "Add a new tally to the biggest column"}},
+      {"id": "b", "text": {"ar": "نعيد العد لنجد الإجابة الناقصة", "en": "Recount to find the missing answer"}},
+      {"id": "c", "text": {"ar": "نتجاهل الأمر لأن 9 قريب", "en": "Ignore it; 9 is close enough"}}], "answer": "b", "explain": {"ar": "المجموع لازم يبقى 10، فنعد تاني.", "en": "The total must be 10, so we recount."}},
+    {"id": "c5", "stem": {"ar": "أنهي واحدة بيانات لكنها مش رقم؟", "en": "Which of these is data but not a number?"}, "options": [
+      {"id": "a", "text": {"ar": "زوار اليوم: 120", "en": "Visitors today: 120"}},
+      {"id": "b", "text": {"ar": "سعر التذكرة: 5 جنيهات", "en": "Ticket price: 5 pounds"}},
+      {"id": "c", "text": {"ar": "الحيوان المفضل: الزرافة", "en": "Favourite animal: giraffe"}}], "answer": "c", "explain": {"ar": "الحيوان المفضل نوع من الأنواع، وهو بيانات برضه.", "en": "A favourite animal is a category, and it is data too."}},
+    {"id": "c6", "stem": {"ar": "بنعد العربيات عند بوابة المدرسة. إيه اللي لازم يفضل ثابت؟", "en": "We count cars at the school gate. What must stay the same?"}, "options": [
+      {"id": "a", "text": {"ar": "المكان والوقت اللذان نعد فيهما", "en": "The place and the time we count"}},
+      {"id": "b", "text": {"ar": "العدد الذي نتوقع أن نجده فقط", "en": "Only the number we expect to find"}},
+      {"id": "c", "text": {"ar": "مكان العد، نغيره عند كل سيارة", "en": "The counting spot, changed for each car"}}], "answer": "a", "explain": {"ar": "نفس المكان ونفس الوقت يخلونا نقارن.", "en": "The same place and time let us compare."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات استبيان سلمى.", "en": "Order the steps of Salma's survey."}, "items": [
+      {"id": "i1", "text": {"ar": "نكتب سؤالا واحدا نسأله للجميع", "en": "Write one question to ask everyone"}},
+      {"id": "i2", "text": {"ar": "نرسم عمودا لكل إجابة", "en": "Make a column for each answer"}},
+      {"id": "i3", "text": {"ar": "نضيف علامة عد لكل إجابة", "en": "Add a tally mark for each answer"}},
+      {"id": "i4", "text": {"ar": "نتأكد أن المجموع يطابق عدد من سألناهم", "en": "Check the total matches the people asked"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات جمع بيانات عادل.", "en": "Order the steps to collect data fairly."}, "items": [
+      {"id": "i1", "text": {"ar": "نطلب الإذن", "en": "Ask permission"}},
+      {"id": "i2", "text": {"ar": "نسأل كل شخص السؤال نفسه", "en": "Ask each person the same question"}},
+      {"id": "i3", "text": {"ar": "نسجل الإجابات بالعلامات", "en": "Record answers with tallies"}},
+      {"id": "i4", "text": {"ar": "نعد العلامات لنعرف المجاميع كلها", "en": "Count the tallies to find the totals"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى طريقة سؤال كل شخص.", "en": "Look at how each person was asked."},
+    {"ar": "هل يمكن جمع الإجابات معا؟", "en": "Can the answers be combined?"},
+    {"ar": "هيا نفكر في الشيء الذي يجب أن نتأكد منه قبل أن نكتب النتيجة.", "en": "Think what we should check before we write the result."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن جمع البيانات؟", "en": "What did you learn about collecting data?"},
+    {"ar": "هتجمع بيانات عن إيه في البيت؟", "en": "What data will you collect at home?"}
+   ]
+  },
+  "ai.L07.s2": {
+   "intro": {"ar": "أهلا! الجدول فيه أعمدة عليها أسماء، وصف لكل حاجة.", "en": "Hi! A table has labelled columns and one row for each thing."},
+   "worked": {"ar": "كيرلس عمل جدول فيه 3 أعمدة. كل صاحب من 3 أصحاب له صف.", "en": "Kirollos made a table with 3 columns. Each of 3 friends got one row."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "جدول البيانات فيه أعمدة عليها عناوين.", "en": "A data table has labelled columns."}, "why": {"ar": "العناوين تقول ما الذي قسناه.", "en": "The labels say what we measured."}, "wrong_why": {"ar": "لأن العناوين تجعل الجدول أطول.", "en": "Because labels make the table longer."}},
+    {"id": "t2", "text": {"ar": "كل صف هو شيء واحد، مثل صديق واحد.", "en": "Each row is one thing, such as one friend."}, "why": {"ar": "هكذا لا يختلط أحد بغيره.", "en": "Then nobody is mixed up with someone else."}, "wrong_why": {"ar": "لأن الصفوف يجب أن تكون بلون واحد.", "en": "Because rows must be the same colour."}},
+    {"id": "t3", "text": {"ar": "كل عمود هو خاصية واحدة، مثل السن.", "en": "Each column is one feature, such as age."}, "why": {"ar": "كل الأعمار تقع في عمود واحد.", "en": "All the ages sit in one column."}, "wrong_why": {"ar": "لأن الأعمدة أرقام دائما.", "en": "Because columns are always numbers."}},
+    {"id": "t4", "text": {"ar": "العنوان السن (سنوات) يذكر الوحدة.", "en": "A heading like Age (years) tells the unit."}, "why": {"ar": "الرقم 12 قد يعني 12 سنة أو 12 سم.", "en": "12 could mean 12 years or 12 cm."}, "wrong_why": {"ar": "لأن الوحدات للعلوم فقط.", "en": "Because units are only for science."}},
+    {"id": "t5", "text": {"ar": "يستطيع أي شخص قراءة جدول بعناوين واضحة.", "en": "Anyone can read a table with clear labels."}, "why": {"ar": "لا يحتاج أحد أن يتذكر معنى كل عمود.", "en": "No one has to remember what each column means."}, "wrong_why": {"ar": "لأن العناوين الواضحة تقصر الجدول.", "en": "Because clear labels make the table shorter."}},
+    {"id": "t6", "text": {"ar": "في جدول كيرلس، سن مريم هو 9.", "en": "In Kirollos's table, Mariam's age is 9."}, "why": {"ar": "نقرأ صف مريم ثم عمود السن.", "en": "We read the Mariam row and the Age column."}, "wrong_why": {"ar": "لأن مريم أصغر اسم في القائمة.", "en": "Because Mariam is the shortest name in the list."}},
+    {"id": "f1", "text": {"ar": "لا نحتاج أسماء للأعمدة إذا تذكرناها.", "en": "Column names are not needed if we remember them."}, "why": {"ar": "شخص آخر لا يعرف ماذا يعني 12.", "en": "Someone else cannot know what 12 means."}, "wrong_why": {"ar": "لأن الذاكرة تكفي دائما.", "en": "Because memory is always enough."}},
+    {"id": "f2", "text": {"ar": "الصف الواحد قد يضم شخصين مختلفين.", "en": "One row can hold two different people."}, "why": {"ar": "الصف الواحد يعني شيئا واحدا فقط.", "en": "One row means one thing only."}, "wrong_why": {"ar": "لأن الصفوف عريضة بما يكفي.", "en": "Because rows are wide enough for two."}},
+    {"id": "f3", "text": {"ar": "أي خانة تحمل أي نوع من الحقائق.", "en": "Any box can hold any kind of fact."}, "why": {"ar": "كل عمود يحمل نوعا واحدا من الحقائق.", "en": "Each column holds one kind of fact."}, "wrong_why": {"ar": "لأن الجداول مرنة.", "en": "Because tables are flexible."}},
+    {"id": "f4", "text": {"ar": "علي ومريم وحسن يشتركون في صف واحد.", "en": "Ali, Mariam and Hassan share one row."}, "why": {"ar": "كل صديق يحتاج صفا خاصا به.", "en": "Each friend needs a row of their own."}, "wrong_why": {"ar": "لأن الأصدقاء الذين يلعبون معا شيء واحد.", "en": "Because friends who play together are one thing."}},
+    {"id": "f5", "text": {"ar": "الوحدات لا تلزم أبدا في العناوين.", "en": "Units are never needed in headings."}, "why": {"ar": "عنوان مثل الطول (سم) يزيل اللبس.", "en": "A heading like height (cm) removes confusion."}, "wrong_why": {"ar": "لأن الجميع يخمنون الوحدة صحيحة.", "en": "Because everyone guesses units correctly."}},
+    {"id": "f6", "text": {"ar": "الصفوف تقول ما قسناه، والأعمدة هي الأشياء.", "en": "Rows tell what we measured, and columns are the things."}, "why": {"ar": "الأعمدة تقول ما قسناه والصفوف هي الأشياء.", "en": "Columns tell what we measured; rows are the things."}, "wrong_why": {"ar": "لأن الصفوف تقرأ أولا.", "en": "Because rows are read first."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "جدول التدوير فيه الشيء والوزن (كجم). الزجاجات وزنها 2 كجم. نكتب 2 فين؟", "en": "A recycling table has Item and Weight (kg). The bottles weigh 2 kg. Where do we write 2?"}, "options": [
+      {"id": "a", "text": {"ar": "في عمود الشيء", "en": "In the Item column"}},
+      {"id": "b", "text": {"ar": "في عمود الوزن (كجم)", "en": "In the Weight (kg) column"}},
+      {"id": "c", "text": {"ar": "في صف جديد خاص بالرقم وحده", "en": "In a new row of its own"}}], "answer": "b", "explain": {"ar": "الرقم 2 هو الوزن، فيروح عمود الوزن.", "en": "2 is the weight, so it goes in the Weight column."}},
+    {"id": "c2", "stem": {"ar": "جدول فيه 5 عدائين، لكل عداء بياناته. نحتاج كام صف؟", "en": "A table lists 5 runners, one runner each. How many rows are needed?"}, "options": [
+      {"id": "a", "text": {"ar": "صف واحد لهم كلهم", "en": "One row for all of them"}},
+      {"id": "b", "text": {"ar": "5 أعمدة، عمود لكل عداء", "en": "5 columns, one per runner"}},
+      {"id": "c", "text": {"ar": "5 صفوف، صف لكل عداء", "en": "5 rows, one per runner"}}], "answer": "c", "explain": {"ar": "صف لكل عداء، يعني 5 صفوف.", "en": "One row per runner means 5 rows."}},
+    {"id": "c3", "stem": {"ar": "في جدول السوق، أنهي عنوان أحسن لعمود السعر؟", "en": "In a market table, which heading is best for the price column?"}, "options": [
+      {"id": "a", "text": {"ar": "السعر (جنيه)", "en": "Price (EGP)"}},
+      {"id": "b", "text": {"ar": "السعر", "en": "Price"}},
+      {"id": "c", "text": {"ar": "كم يكلف هذا الشيء", "en": "How much it is"}}], "answer": "a", "explain": {"ar": "العنوان الذي معه الوحدة أوضح.", "en": "A heading with the unit is clearest."}},
+    {"id": "c4", "stem": {"ar": "أنهي صف بيجمع شخصين في صف واحد؟", "en": "Which row mixes two people in one row?"}, "options": [
+      {"id": "a", "text": {"ar": "صف: نور، 9، كرة قدم", "en": "Row: Nour, 9, football"}},
+      {"id": "b", "text": {"ar": "صف: نور 9، عمر 10", "en": "Row: Nour 9, Omar 10"}},
+      {"id": "c", "text": {"ar": "صف: عمر، 10، رسم", "en": "Row: Omar, 10, drawing"}}], "answer": "b", "explain": {"ar": "الصف ده فيه نور وعمر مع بعض.", "en": "This row holds Nour and Omar together."}},
+    {"id": "c5", "stem": {"ar": "الأعمدة: الاسم، السن، النشاط. الصف: حسن، 10، سباحة. نشاط حسن إيه؟", "en": "Columns: Name, Age, Activity. Row: Hassan, 10, swimming. What is Hassan's activity?"}, "options": [
+      {"id": "a", "text": {"ar": "الرقم 10", "en": "The number 10"}},
+      {"id": "b", "text": {"ar": "الاسم حسن", "en": "The name Hassan"}},
+      {"id": "c", "text": {"ar": "السباحة", "en": "Swimming"}}], "answer": "c", "explain": {"ar": "نقرأ عمود النشاط في صف حسن: سباحة.", "en": "In Hassan's row, the Activity column says swimming."}},
+    {"id": "c6", "stem": {"ar": "في عمود الرقم 12 ولا يوجد له عنوان. نضيف إيه؟", "en": "A column holds the number 12 with no heading. What should we add?"}, "options": [
+      {"id": "a", "text": {"ar": "عنوانا مع الوحدة مثل السنوات", "en": "A heading with a unit, like years"}},
+      {"id": "b", "text": {"ar": "رقما ثانيا 12 للتأكد", "en": "A second 12 to be sure"}},
+      {"id": "c", "text": {"ar": "صفا جديدا فوقه للعنوان", "en": "A new row for the heading"}}], "answer": "a", "explain": {"ar": "لازم عنوان بالوحدة عشان نفهم الرقم.", "en": "We need a heading with a unit to understand it."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات جدول كيرلس.", "en": "Order the steps of Kirollos's table."}, "items": [
+      {"id": "i1", "text": {"ar": "نقرأ الملاحظات عن 3 أصدقاء", "en": "Read the notes about the 3 friends"}},
+      {"id": "i2", "text": {"ar": "نختار الأعمدة التي نحتاجها", "en": "Choose the columns we need"}},
+      {"id": "i3", "text": {"ar": "نكتب عنوانا واضحا على كل عمود", "en": "Write a clear heading on each column"}},
+      {"id": "i4", "text": {"ar": "نملأ صفا لكل صديق", "en": "Fill one row for each friend"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات إصلاح جدول بلا عناوين.", "en": "Order the steps to fix a table with no headings."}, "items": [
+      {"id": "i1", "text": {"ar": "نلاحظ رقما بلا عنوان", "en": "Notice a number with no label"}},
+      {"id": "i2", "text": {"ar": "نسأل ماذا يقيس هذا الرقم", "en": "Ask what the number measures"}},
+      {"id": "i3", "text": {"ar": "نكتب عنوانا مع وحدة", "en": "Write a heading with a unit"}},
+      {"id": "i4", "text": {"ar": "نطلب من زميل أن يقرأ الجدول", "en": "Ask a partner to read the table"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى ما يصفه كل عمود.", "en": "Look at what each column describes."},
+    {"ar": "هيا نفكر فيما يمثله الصف الواحد.", "en": "Think about what a single row stands for."},
+    {"ar": "هيا نتخيل صديقا يقرأ هذا الجدول.", "en": "Imagine a friend reading this table."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الجداول؟", "en": "What did you learn about tables?"},
+    {"ar": "هتعمل جدول لإيه في البيت أو المدرسة؟", "en": "What will you make a table for at home?"}
+   ]
+  },
+  "ai.L07.s3": {
+   "intro": {"ar": "أهلا! البيانات بتورينا بس الجزء اللي اتقاس من الدنيا.", "en": "Hi! Data shows only the part of the world that was measured."},
+   "worked": {"ar": "فصل شهد سأل راكبي الباص فقط. البيانات تقول إن 100% يركبون الباص.", "en": "Shahd's class asked only bus riders. The data says 100% use the bus."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "البيانات تظهر فقط الجزء الذي قيس من العالم.", "en": "Data shows only the part of the world that was measured."}, "why": {"ar": "الأجزاء التي لم نسأل عنها ناقصة.", "en": "Parts that were not asked are missing."}, "wrong_why": {"ar": "لأن البيانات قصيرة دائما.", "en": "Because data is always short."}},
+    {"id": "t2", "text": {"ar": "قد تنسى البيانات أشخاصا أو أماكن أو أياما.", "en": "Data can miss people, places or days."}, "why": {"ar": "يعد فقط من دخل في الجمع.", "en": "Only those that were included are counted."}, "wrong_why": {"ar": "لأن الحواسيب تنسى بعض الناس.", "en": "Because computers forget some people."}},
+    {"id": "t3", "text": {"ar": "سؤال راكبي الباص فقط يترك الماشين.", "en": "Asking only bus riders leaves out walkers."}, "why": {"ar": "الماشون لم يسألهم أحد.", "en": "Walkers were never asked."}, "wrong_why": {"ar": "لأن الماشين لا يذهبون إلى المدرسة.", "en": "Because walkers do not go to school."}},
+    {"id": "t4", "text": {"ar": "البيانات الكثيرة قد تفوت أجزاء مهمة أيضا.", "en": "A big data set can still miss important parts."}, "why": {"ar": "1000 إجابة من مدرسة واحدة تبقى جزءا واحدا.", "en": "1000 answers from one school are still one part."}, "wrong_why": {"ar": "لأن البيانات الكبيرة لا تراجع أبدا.", "en": "Because big data sets are never checked."}},
+    {"id": "t5", "text": {"ar": "نسأل من الذي ينقص البيانات.", "en": "We should ask who is missing from data."}, "why": {"ar": "هذا يبين ما لا تستطيع البيانات قوله.", "en": "That shows what the data cannot tell us."}, "wrong_why": {"ar": "لأن الناقصين يطلبون أن يضافوا.", "en": "Because missing people ask to be added."}},
+    {"id": "t6", "text": {"ar": "البيانات الأكمل تسأل أنواعا مختلفة من الناس.", "en": "A more complete data set asks different kinds of people."}, "why": {"ar": "يدخل الماشون وركاب المترو وركاب السيارات.", "en": "Walkers, metro riders and car riders get included."}, "wrong_why": {"ar": "لأن الناس المختلفين يجيبون أسرع.", "en": "Because different people answer faster."}},
+    {"id": "f1", "text": {"ar": "إذا كان في البيانات فهو الحقيقة كلها.", "en": "If it is in the data, it is the whole truth."}, "why": {"ar": "البيانات تصف فقط ما قيس.", "en": "Data describes only what was measured."}, "wrong_why": {"ar": "لأن الخبراء يراجعون البيانات.", "en": "Because experts check the data."}},
+    {"id": "f2", "text": {"ar": "البيانات الأكثر تعني دائما الصورة الكاملة.", "en": "More data always means the full picture."}, "why": {"ar": "إجابات كثيرة من مكان واحد تفوت الأماكن الأخرى.", "en": "Many answers from one place miss other places."}, "wrong_why": {"ar": "لأن الأعداد الكبيرة تغطي كل مكان.", "en": "Because large numbers cover everywhere."}},
+    {"id": "f3", "text": {"ar": "بيانات راكبي الباص تصف المدرسة كلها.", "en": "Data from bus riders describes the whole school."}, "why": {"ar": "هي تفوت الماشين وركاب المترو والسيارات.", "en": "It misses walkers, metro riders and car riders."}, "wrong_why": {"ar": "لأن الباصات تحمل المدرسة كلها.", "en": "Because buses carry the whole school."}},
+    {"id": "f4", "text": {"ar": "بيانات طقس الصيف تتنبأ بيناير جيدا.", "en": "Summer weather data can predict January well."}, "why": {"ar": "لم يقس أحد شهر يناير.", "en": "January was never measured."}, "wrong_why": {"ar": "لأن الطقس يتكرر كل شهر بالضبط.", "en": "Because weather repeats exactly each month."}},
+    {"id": "f5", "text": {"ar": "محل يعد زبائنه يوم الجمعة فقط يعرف كل الأيام.", "en": "A shop counting customers only on Friday knows every day."}, "why": {"ar": "الأيام الأخرى لم تعد.", "en": "Other days were not counted."}, "wrong_why": {"ar": "لأن الجمعة أكثر الأيام ازدحاما.", "en": "Because Friday is the busiest day."}},
+    {"id": "f6", "text": {"ar": "كل مجموعات البيانات كاملة.", "en": "All data sets are complete."}, "why": {"ar": "كل مجموعة بيانات تترك أجزاء خارجها.", "en": "Every data set leaves some parts out."}, "wrong_why": {"ar": "لأن الناس يراجعونها كلها.", "en": "Because people check them all."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "كتبنا أطباق يوم الجمعة فقط في مطبخ البيت. إيه الناقص؟", "en": "We write down only the dishes cooked on Friday. What is missing?"}, "options": [
+      {"id": "a", "text": {"ar": "الأطباق المطبوخة في الأيام الأخرى", "en": "The dishes cooked on other days"}},
+      {"id": "b", "text": {"ar": "الأطباق التي نحبها أقل", "en": "The dishes we like least"}},
+      {"id": "c", "text": {"ar": "أطباق يوم الجمعة نفسها", "en": "The dishes of that same Friday"}}], "answer": "a", "explain": {"ar": "الأيام التانية ما اتسجلتش.", "en": "The other days were not recorded."}},
+    {"id": "c2", "stem": {"ar": "سألنا ركاب مركب صباحي واحد. هل ده يصف كل الرحلات؟", "en": "We asked passengers on one morning boat. Does that describe every trip?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، كل الرحلات متشابهة", "en": "Yes, all trips are alike"}},
+      {"id": "b", "text": {"ar": "لا، أوقات ومراكب أخرى ناقصة", "en": "No, other times and boats are missing"}},
+      {"id": "c", "text": {"ar": "نعم، لأن الركاب أجابوا بعناية", "en": "Yes, because passengers answered carefully"}}], "answer": "b", "explain": {"ar": "رحلة واحدة جزء بس من كل الرحلات.", "en": "One trip is only a part of all trips."}},
+    {"id": "c3", "stem": {"ar": "تطبيق المزرعة قاس المطر في يوليو فقط. إيه اللي لا يعرفه؟", "en": "A farm app measured rain only in July. What can it not tell us?"}, "options": [
+      {"id": "a", "text": {"ar": "كم نزل من مطر في يوليو", "en": "How much rain fell in July"}},
+      {"id": "b", "text": {"ar": "هل أمطرت في يوليو", "en": "Whether it rained in July"}},
+      {"id": "c", "text": {"ar": "كم ينزل من مطر في يناير", "en": "How much rain falls in January"}}], "answer": "c", "explain": {"ar": "يناير ما اتقاسش.", "en": "January was never measured."}},
+    {"id": "c4", "stem": {"ar": "الاستبيان اتعمل خارج استاد نادي واحد. مين الناقص؟", "en": "A survey was taken only outside one club's stadium. Who is missing?"}, "options": [
+      {"id": "a", "text": {"ar": "المشجعون الداخلون لاستاد هذا النادي", "en": "Fans going into that club's stadium"}},
+      {"id": "b", "text": {"ar": "مشجعو الأندية الأخرى", "en": "Fans of other clubs"}},
+      {"id": "c", "text": {"ar": "المشجعون الواقفون أمام الاستاد", "en": "Fans standing outside the stadium"}}], "answer": "b", "explain": {"ar": "مشجعو الأندية التانية ما اتسألوش.", "en": "Fans of other clubs were not asked."}},
+    {"id": "c5", "stem": {"ar": "عندنا 1000 إجابة كلها من مدرسة واحدة. نسأل إيه؟", "en": "We have 1000 answers, all from one school. What should we ask?"}, "options": [
+      {"id": "a", "text": {"ar": "كيف نجعل البيانات أكبر؟", "en": "How can we make it bigger?"}},
+      {"id": "b", "text": {"ar": "أي إجابة هي الأكبر؟", "en": "Which answer is the largest?"}},
+      {"id": "c", "text": {"ar": "من الذي ينقصها؟", "en": "Who is missing from it?"}}], "answer": "c", "explain": {"ar": "حتى لو كتير، لازم نسأل مين الناقص.", "en": "Even if it is big, we ask who is missing."}},
+    {"id": "c6", "stem": {"ar": "إزاي نجمع بيانات أكمل عن طريقة الوصول للمدرسة؟", "en": "How could we collect a more complete set about school travel?"}, "options": [
+      {"id": "a", "text": {"ar": "نسأل طلابا من كل طرق الوصول", "en": "Ask students from every kind of travel"}},
+      {"id": "b", "text": {"ar": "نسأل راكبي الباص مرة أخرى", "en": "Ask only the bus riders again"}},
+      {"id": "c", "text": {"ar": "نسأل أصدقاءنا فقط", "en": "Ask only our friends"}}], "answer": "a", "explain": {"ar": "نسأل من كل الطرق عشان الصورة تكمل.", "en": "We ask every kind of traveller to fill the picture."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات معرفة ما تفوته البيانات.", "en": "Order the steps to see what data misses."}, "items": [
+      {"id": "i1", "text": {"ar": "نقرأ ما تقوله البيانات", "en": "Read what the data says"}},
+      {"id": "i2", "text": {"ar": "نسأل من الذي دخل فيها", "en": "Ask who was included"}},
+      {"id": "i3", "text": {"ar": "نسأل من أو ما الذي ينقصها", "en": "Ask who or what is missing"}},
+      {"id": "i4", "text": {"ar": "نقرر هل الاستنتاج أكبر من البيانات", "en": "Decide if the conclusion is too big"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات جعل الاستبيان أكمل.", "en": "Order the steps to make the survey more complete."}, "items": [
+      {"id": "i1", "text": {"ar": "نلاحظ أن الماشين تركوا خارجه", "en": "Notice that walkers were left out"}},
+      {"id": "i2", "text": {"ar": "نخطط لنسأل الماشين وركاب المترو والسيارات", "en": "Plan to ask walkers, metro riders and car riders"}},
+      {"id": "i3", "text": {"ar": "نسألهم السؤال نفسه", "en": "Ask them the same question"}},
+      {"id": "i4", "text": {"ar": "نجمع كل الإجابات معا", "en": "Combine all the answers"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى من تم سؤالهم.", "en": "Look at who was asked."},
+    {"ar": "هيا نقارن من سألنا بالمجموعة كلها.", "en": "Compare the group asked with the whole group."},
+    {"ar": "هيا نتخيل وقتا أو مكانا مختلفا.", "en": "Imagine a different time or place."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن البيانات الناقصة؟", "en": "What did you learn about missing data?"},
+    {"ar": "هتسأل مين عشان تكمل صورة البيانات؟", "en": "Who will you ask to complete a data picture?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "بطاقة بيانات المخبز", "en": "A bakery data card"},
+  "stem": {"ar": "هيا نصنع بطاقة بيانات عن الخبز المفضل في المخبز.", "en": "Make a data card about our favourite bakery item."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختار سؤالا واحدا نسأله عن المخبز", "en": "Choose one question to ask about the bakery"}},
+   {"id": "p2", "text": {"ar": "نسأل الجميع بالطريقة نفسها ونسجل العلامات", "en": "Ask everyone the same way and keep tallies"}},
+   {"id": "p3", "text": {"ar": "نضع النتائج في جدول بعناوين واضحة", "en": "Put the results in a table with clear headings"}},
+   {"id": "p4", "text": {"ar": "نكتب من أو ما الذي ينقص بياناتنا", "en": "Write who or what our data is missing"}}
+  ],
+  "hints": [
+   {"ar": "هيا نبدأ بسؤال بسيط يسهل عده.", "en": "Start with a simple question that is easy to count."},
+   {"ar": "هيا نفكر من لم نسأله.", "en": "Think about who we did not ask."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "جدول المتحف", "en": "The museum table"}, "stem": {"ar": "جدول استبيان المتحف فيه أرقام بلا عناوين. نعمل إيه؟", "en": "Our museum survey table has numbers but no headings. What should we do?"}, "options": [
+    {"id": "a", "text": {"ar": "نتذكر معنى كل عمود", "en": "Remember what each column means"}},
+    {"id": "b", "text": {"ar": "نضيف عنوانا واضحا لكل عمود", "en": "Add a clear heading to each column"}},
+    {"id": "c", "text": {"ar": "نسأل كل زائر سؤالا جديدا", "en": "Ask each visitor a new question"}}], "answer": "b", "explain": {"ar": "العناوين بتخلي أي حد يقرا الجدول.", "en": "Headings let anyone read the table."}},
+  {"id": "x2", "title": {"ar": "نادي المكتبة", "en": "The library club"}, "stem": {"ar": "سألنا نادي المكتبة فقط عن الكتب المفضلة. نقدر نقول إيه تحبه المدرسة كلها؟", "en": "We asked only the library club about favourite books. Can we say what the whole school likes?"}, "options": [
+    {"id": "a", "text": {"ar": "نعم، لأن أعضاء النادي يحبون القراءة", "en": "Yes, because club members love reading"}},
+    {"id": "b", "text": {"ar": "نعم، إذا كان النادي كبيرا", "en": "Yes, if the club is big"}},
+    {"id": "c", "text": {"ar": "لا، نسأل طلابا آخرين", "en": "No, ask other students too"}}], "answer": "c", "explain": {"ar": "النادي جزء بس، فنسأل طلاب تانيين.", "en": "The club is only a part, so ask other students."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل البيانات جيدة؟", "en": "Is the data good?"},
+  "stem": {"ar": "صنف كل عادة: ممارسة جيدة أم تحتاج إلى إصلاح؟", "en": "Sort each habit: good practice or needs fixing?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "ممارسة جيدة", "en": "Good practice"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs fixing"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "سؤال واحد ثابت لكل شخص", "en": "One fixed question for every person"}},
+   {"id": "m2", "text": {"ar": "سؤال مختلف لكل شخص", "en": "A different question for each person"}},
+   {"id": "m3", "text": {"ar": "عناوين واضحة مع وحدات", "en": "Clear headings with units"}},
+   {"id": "m4", "text": {"ar": "عمود بلا عنوان", "en": "A column with no heading"}},
+   {"id": "m5", "text": {"ar": "السؤال عمن ينقص من البيانات", "en": "Asking who is missing from the data"}},
+   {"id": "m6", "text": {"ar": "القول إن بيانات الباص تصف المدرسة كلها", "en": "Saying bus data describes the whole school"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل يمكن مقارنة الإجابات وقراءتها؟", "en": "Can the answers be compared and read?"},
+   {"ar": "هل يظهر جزءا فقط من العالم؟", "en": "Does it show only part of the world?"}
+  ]
+ }
+}

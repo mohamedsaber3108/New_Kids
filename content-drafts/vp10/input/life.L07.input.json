@@ -1,0 +1,776 @@
+{
+ "domain": "life",
+ "level": 7,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L07.s1",
+   "name": {
+    "ar": "المنشور يبقى",
+    "en": "Posts can stay forever"
+   },
+   "card": {
+    "skill_id": "life.L07.s1",
+    "key_idea_en": "What I post online can stay there for a long time, because others can copy, screenshot or share it.",
+    "key_idea_ar": "اللي بنزله على النت ممكن يفضل موجود وقت طويل، عشان غيري يقدر ينسخه أو يصوره أو يشيره.",
+    "why_it_matters_en": "Thinking before I post protects me and others now and later.",
+    "why_it_matters_ar": "لما أفكر قبل ما أنزل حاجة بحمي نفسي وغيري دلوقتي وبعدين.",
+    "vocabulary": [
+     {
+      "en": "post",
+      "ar": "بوست / منشور"
+     },
+     {
+      "en": "digital footprint",
+      "ar": "البصمة الرقمية"
+     },
+     {
+      "en": "screenshot",
+      "ar": "سكرين شوت"
+     },
+     {
+      "en": "share",
+      "ar": "يشير / ينشر"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one piece of private information.",
+     "question_ar": "قول معلومة خاصة.",
+     "expected": "Address, phone, school, password."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L07.s1.1",
+      "belief_en": "If I delete a post, it is gone everywhere.",
+      "belief_ar": "لو مسحت البوست يبقى اتمسح من كل حتة.",
+      "fix_en": "Show how a screenshot or forward keeps a copy even after deleting."
+     },
+     {
+      "id": "mc.life.L07.s1.2",
+      "belief_en": "Disappearing messages or private groups are completely private.",
+      "belief_ar": "الرسايل اللي بتختفي أو الجروبات الخاصة سرية خالص.",
+      "fix_en": "Anyone in the group can still screenshot or tell others."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Adham wants to send a funny photo of his friend Hamza sleeping in class to the class group.",
+     "steps_en": [
+      "He asks: 'Would Hamza be okay with this?' Probably not.",
+      "He thinks: 'Could this photo stay and be shared?' Yes.",
+      "He thinks: 'How would I feel?' Embarrassed.",
+      "He decides not to send it and shows Hamza only, who laughs and deletes it."
+     ],
+     "answer_en": "Adham does not post; he asks himself 3 questions first.",
+     "summary_ar": "أدهم سأل نفسه 3 أسئلة وقرر مايبعتش الصورة."
+    },
+    "concrete_representation": "A stamp on a page: once stamped and photocopied, rubbing out the original does not remove the copies.",
+    "transfer_contexts": [
+     "A family WhatsApp group where messages get forwarded.",
+     "A comment on a video in a kids' app."
+    ],
+    "mastery_evidence": [
+     "Explains how a post can spread and stay.",
+     "Uses 3 think-before-you-post questions.",
+     "Asks permission before sharing someone's photo."
+    ],
+    "accuracy_notes": [
+     "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+     "Permission matters before sharing photos of others."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Digital Footprint & Identity",
+     "CSTA 1B-IC-19"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L07.s2",
+   "name": {
+    "ar": "كلمات سر قوية",
+    "en": "Strong passwords"
+   },
+   "card": {
+    "skill_id": "life.L07.s2",
+    "key_idea_en": "A strong password is long, hard to guess, different for each account, and shared only with my parent or guardian.",
+    "key_idea_ar": "الباسورد القوي طويل وصعب حد يخمنه، ومختلف لكل حساب، ومبقولوش غير لبابا أو ماما.",
+    "why_it_matters_en": "Strong passwords stop others from getting into my accounts.",
+    "why_it_matters_ar": "الباسورد القوي بيمنع حد يدخل على حساباتي.",
+    "vocabulary": [
+     {
+      "en": "password",
+      "ar": "باسورد"
+     },
+     {
+      "en": "strong",
+      "ar": "قوي"
+     },
+     {
+      "en": "guess",
+      "ar": "يخمن"
+     },
+     {
+      "en": "account",
+      "ar": "حساب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who can you share your password with?",
+     "question_ar": "ممكن تقول الباسورد لمين؟",
+     "expected": "A parent or guardian only."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L07.s2.1",
+      "belief_en": "A short password with symbols, like P@ss1, is very strong.",
+      "belief_ar": "باسورد قصير فيه رموز زي P@ss1 قوي جدًا.",
+      "fix_en": "Show that length matters most: a long phrase of random words is much harder to guess."
+     },
+     {
+      "id": "mc.life.L07.s2.2",
+      "belief_en": "My name and birthday are safe because nobody knows them.",
+      "belief_ar": "اسمي وعيد ميلادي آمنين عشان محدش يعرفهم.",
+      "fix_en": "Classmates, relatives and online profiles can reveal names and birthdays."
+     },
+     {
+      "id": "mc.life.L07.s2.3",
+      "belief_en": "Sharing my password with my best friend is fine.",
+      "belief_ar": "عادي أقول الباسورد لصاحبي الأنتيم.",
+      "fix_en": "Friendships change; keep passwords between you and your parent or guardian."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Rokaya makes a password for her school learning app with her dad.",
+     "steps_en": [
+      "Bad idea: 'rokaya2015' is easy to guess (name + year).",
+      "Better: think of 3 or 4 random words and join them, then add a number.",
+      "Make it long: more than 12 characters.",
+      "She uses a different one for her game account, and her dad stores them safely."
+     ],
+     "answer_en": "A long password made of random words, different for each account, known only to Rokaya and her dad.",
+     "summary_ar": "رقية عملت باسورد طويل من كلمات عشوائية مع باباها، ومختلف لكل حساب."
+    },
+    "concrete_representation": "A 'password strength' ladder: name only → name + number → long random words.",
+    "transfer_contexts": [
+     "A tablet game asks to create an account.",
+     "A friend asks to log in to your account 'just once'."
+    ],
+    "mastery_evidence": [
+     "Rates example passwords as weak or strong and explains why.",
+     "Creates a long passphrase method with an adult (never shown in the app).",
+     "Says who can know their passwords."
+    ],
+    "accuracy_notes": [
+     "Never ask a child to type a real password into a lesson; use made-up examples only.",
+     "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+     "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'."
+    ],
+    "source_refs": [
+     "NIST SP 800-63B (Digital Identity Guidelines)",
+     "CSTA 1A-NI-04",
+     "Common Sense Education Digital Citizenship: Privacy & Security"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L07.s3",
+   "name": {
+    "ar": "أذونات التطبيقات",
+    "en": "App permissions"
+   },
+   "card": {
+    "skill_id": "life.L07.s3",
+    "key_idea_en": "Apps ask for permissions like camera, microphone and location; I give only what the app really needs, with a trusted adult.",
+    "key_idea_ar": "التطبيقات بتطلب أذونات زي الكاميرا والمايك والمكان؛ أدي بس اللي التطبيق محتاجه فعلًا، ومع حد كبير بثق فيه.",
+    "why_it_matters_en": "Permissions decide what an app can see and collect about me.",
+    "why_it_matters_ar": "الأذونات بتحدد التطبيق يقدر يشوف ويجمع إيه عني.",
+    "vocabulary": [
+     {
+      "en": "permission",
+      "ar": "إذن"
+     },
+     {
+      "en": "camera",
+      "ar": "كاميرا"
+     },
+     {
+      "en": "microphone",
+      "ar": "مايك"
+     },
+     {
+      "en": "location",
+      "ar": "المكان / اللوكيشن"
+     },
+     {
+      "en": "allow / deny",
+      "ar": "سماح / رفض"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is your location private information?",
+     "question_ar": "مكانك معلومة خاصة؟",
+     "expected": "Yes."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L07.s3.1",
+      "belief_en": "I must press 'allow' or the app will not work.",
+      "belief_ar": "لازم أدوس 'سماح' وإلا التطبيق مش هيشتغل.",
+      "fix_en": "Try 'deny' or 'only while using' with an adult: most apps still work for what you need."
+     },
+     {
+      "id": "mc.life.L07.s3.2",
+      "belief_en": "An app only uses the camera when I see it.",
+      "belief_ar": "التطبيق بيستخدم الكاميرا بس لما أنا أشوفها.",
+      "fix_en": "Explain that permission lets the app use it when it is allowed; we choose carefully."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A flashlight app on the family tablet asks to access contacts and location.",
+     "steps_en": [
+      "Yasin asks: 'Does a flashlight need my contacts?' No.",
+      "'Does it need my location?' No.",
+      "He asks his mum before choosing.",
+      "Together they press 'Don't allow' for both, and the flashlight still works."
+     ],
+     "answer_en": "Deny contacts and location; the app does not need them.",
+     "summary_ar": "ياسين سأل: الكشاف محتاج الأسماء والمكان؟ لأ. فرفضوا مع مامته."
+    },
+    "concrete_representation": "A 'needs check' card: app name → what it does → which permissions it really needs.",
+    "transfer_contexts": [
+     "A drawing app asking for the microphone.",
+     "A map app asking for location while a family is driving to Alexandria."
+    ],
+    "mastery_evidence": [
+     "Matches 4 apps to the permissions they really need.",
+     "Asks an adult before allowing a permission.",
+     "Explains 'only while using the app'."
+    ],
+    "accuracy_notes": [
+     "Android and iOS both let users allow or deny and later change app permissions in settings.",
+     "Never instruct children to change device settings without an adult."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Privacy & Security",
+     "CSTA 1B-NI-05"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L07.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L07.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L07.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L07.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L07.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L07.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never ask a child to type a real password into a lesson; use made-up examples only.",
+    "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+    "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L07.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never ask a child to type a real password into a lesson; use made-up examples only.",
+    "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+    "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L07.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never ask a child to type a real password into a lesson; use made-up examples only.",
+    "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+    "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L07.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Never ask a child to type a real password into a lesson; use made-up examples only.",
+    "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+    "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L07.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Android and iOS both let users allow or deny and later change app permissions in settings.",
+    "Never instruct children to change device settings without an adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L07.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Android and iOS both let users allow or deny and later change app permissions in settings.",
+    "Never instruct children to change device settings without an adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L07.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Android and iOS both let users allow or deny and later change app permissions in settings.",
+    "Never instruct children to change device settings without an adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L07.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Android and iOS both let users allow or deny and later change app permissions in settings.",
+    "Never instruct children to change device settings without an adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L07.s1",
+    "life.L07.s2",
+    "life.L07.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others.",
+    "Never ask a child to type a real password into a lesson; use made-up examples only.",
+    "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+    "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'.",
+    "Android and iOS both let users allow or deny and later change app permissions in settings.",
+    "Never instruct children to change device settings without an adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L07.s1",
+    "life.L07.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others.",
+    "Never ask a child to type a real password into a lesson; use made-up examples only.",
+    "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+    "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L07.s3",
+    "life.L07.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Android and iOS both let users allow or deny and later change app permissions in settings.",
+    "Never instruct children to change device settings without an adult.",
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L07.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L07.s1",
+    "life.L07.s2",
+    "life.L07.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Many social platforms set 13 as the minimum age in their terms; do not encourage 9 to 10 year olds to open accounts.",
+    "Permission matters before sharing photos of others.",
+    "Never ask a child to type a real password into a lesson; use made-up examples only.",
+    "Follow NIST SP 800-63B ideas: length over complexity; avoid common or personal words; unique per account.",
+    "Glossary: password = 'باسورد' (ar-EG) / 'كلمة مرور' (MSA); never 'كلمة سر'.",
+    "Android and iOS both let users allow or deny and later change app permissions in settings.",
+    "Never instruct children to change device settings without an adult."
+   ]
+  }
+ ]
+}

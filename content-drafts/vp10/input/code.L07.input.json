@@ -1,0 +1,758 @@
+{
+ "domain": "code",
+ "level": 7,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L07.s1",
+   "name": {
+    "ar": "يستخدم التكرار المتداخل",
+    "en": "Use nested loops"
+   },
+   "card": {
+    "skill_id": "code.L07.s1",
+    "key_idea_en": "A nested loop is a loop inside a loop: the inner loop finishes all its rounds every time the outer loop runs once.",
+    "key_idea_ar": "التكرار المتداخل يعني تكرار جوه تكرار: الداخلي بيخلص كل لفاته في كل لفة من الخارجي.",
+    "why_it_matters_en": "Nested loops build rows, grids and repeated shapes with very few blocks.",
+    "why_it_matters_ar": "التكرار المتداخل بيعمل صفوف وشبكات بقطع قليلة.",
+    "vocabulary": [
+     {
+      "en": "nested loop",
+      "ar": "تكرار متداخل"
+     },
+     {
+      "en": "inner",
+      "ar": "داخلي"
+     },
+     {
+      "en": "outer",
+      "ar": "خارجي"
+     },
+     {
+      "en": "row",
+      "ar": "صف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How many moves does repeat 3 [move, move] make?",
+     "question_ar": "تكرار 3 [قدام، قدام] بيعمل كام حركة؟",
+     "expected": "6"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L07.s1.1",
+      "belief_en": "The outer and inner loops take turns: one outer round, then one inner round.",
+      "belief_ar": "الخارجي والداخلي بيبدلوا: لفة ده ولفة ده.",
+      "fix_en": "Trace with two counters: inner counter goes 1, 2, 3 back to start before the outer counter goes up by 1."
+     },
+     {
+      "id": "mc.code.L07.s1.2",
+      "belief_en": "The total is outer + inner.",
+      "belief_ar": "المجموع = الخارجي + الداخلي.",
+      "fix_en": "Draw the grid made by repeat 2 [repeat 3 [stamp]] and count: 6 stamps, which is 2 × 3."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mostafa stamps stars in rows. Script: [repeat 2] { [repeat 3] { [stamp star] [move 30] } [go to next row] }.",
+     "steps_en": [
+      "Outer round 1: inner loop stamps 3 stars, then the pen goes to the next row.",
+      "Outer round 2: inner loop stamps 3 more stars, then goes to the next row.",
+      "Total stars: 2 rows × 3 stars = 6."
+     ],
+     "answer_en": "6 stars in 2 rows of 3.",
+     "summary_ar": "التكرار الخارجي لفتين، وفي كل لفة 3 نجوم، يبقى 6 نجوم."
+    },
+    "concrete_representation": "An egg tray: fill one row of eggs (inner loop), move to the next row (outer loop).",
+    "transfer_contexts": [
+     "Setting a table: for each of 4 people, put 2 spoons.",
+     "Watering plants on 3 balconies, 2 pots each."
+    ],
+    "mastery_evidence": [
+     "Traces a nested loop and gives the total count.",
+     "Explains that the inner loop restarts each outer round.",
+     "Rewrites a long list of repeated rows as a nested loop."
+    ],
+    "accuracy_notes": [
+     "Total inner-body runs = outer count × inner count.",
+     "Blocks after the inner loop but inside the outer loop run once per outer round."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "CSTA 2-AP-12",
+     "Brennan & Resnick 2012: concept 'loops'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L07.s2",
+   "name": {
+    "ar": "يرسم أنماطًا متداخلة",
+    "en": "Draw patterns with nested loops"
+   },
+   "card": {
+    "skill_id": "code.L07.s2",
+    "key_idea_en": "I can draw a shape with a loop, then repeat and turn that shape with an outer loop to make a pattern.",
+    "key_idea_ar": "أقدر أرسم شكل بتكرار، وبعدين أكرره وألفه بتكرار خارجي عشان أعمل نقشة.",
+    "why_it_matters_en": "Many beautiful patterns, like Islamic geometric art, are shapes repeated and turned.",
+    "why_it_matters_ar": "نقوش كتير حلوة، زي النقوش الإسلامية، هي شكل بيتكرر ويلف.",
+    "vocabulary": [
+     {
+      "en": "pattern",
+      "ar": "نقشة"
+     },
+     {
+      "en": "turn",
+      "ar": "يلف"
+     },
+     {
+      "en": "degrees",
+      "ar": "درجات"
+     },
+     {
+      "en": "pen down",
+      "ar": "القلم ينزل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How many degrees is a full turn?",
+     "question_ar": "اللفة الكاملة كام درجة؟",
+     "expected": "360"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L07.s2.1",
+      "belief_en": "To draw a square the pen must turn 360 degrees at each corner.",
+      "belief_ar": "عشان أرسم مربع لازم ألف 360 في كل ركن.",
+      "fix_en": "Act it out: at each corner turn a quarter turn (90). 4 corners × 90 = 360 total."
+     },
+     {
+      "id": "mc.code.L07.s2.2",
+      "belief_en": "The number of turns in the outer loop does not need to match the angle.",
+      "belief_ar": "عدد لفات الخارجي مالوش علاقة بالزاوية.",
+      "fix_en": "Check: 6 copies × 60 degrees = 360, a full circle. Try 6 × 50 and see the gap."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Retaj draws a flower of squares. Inner: [repeat 4] {[move 50] [turn right 90]}. Outer: [repeat 6] {inner square, [turn right 60]}.",
+     "steps_en": [
+      "The inner loop draws one square: 4 sides, 4 × 90 = 360 degrees, so it ends facing the start direction.",
+      "The outer loop then turns 60 degrees.",
+      "After 6 outer rounds: 6 squares and 6 × 60 = 360 degrees, so the flower closes.",
+      "Total sides drawn: 6 × 4 = 24."
+     ],
+     "answer_en": "A closed flower of 6 squares, 24 sides in all.",
+     "summary_ar": "6 مربعات وكل مرة نلف 60 درجة، والمجموع 360 فالوردة بتقفل."
+    },
+    "concrete_representation": "Paper squares pinned at one corner and turned a bit each time to make a flower.",
+    "transfer_contexts": [
+     "Tile patterns in old mosques and houses in Islamic Cairo.",
+     "Designs on Eid cookies (kahk)."
+    ],
+    "mastery_evidence": [
+     "Draws a square or triangle with a loop and the correct angle.",
+     "Chooses outer count and turn so the pattern closes (count × angle = 360).",
+     "Predicts the number of sides drawn."
+    ],
+    "accuracy_notes": [
+     "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+     "A pattern closes when outer count × outer turn = 360 (or a multiple)."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-12",
+     "Brennan & Resnick 2012: concept 'loops'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L07.s3",
+   "name": {
+    "ar": "يتوقع المخرج",
+    "en": "Predict program output"
+   },
+   "card": {
+    "skill_id": "code.L07.s3",
+    "key_idea_en": "I can predict what a program will do by tracing it block by block before I run it.",
+    "key_idea_ar": "أقدر أتوقع البرنامج هيعمل إيه لو مشيت وراه قطعة قطعة قبل ما أشغله.",
+    "why_it_matters_en": "Predicting first shows if I really understand the code.",
+    "why_it_matters_ar": "لما أتوقع الأول بعرف أنا فاهم الكود فعلًا ولا لأ.",
+    "vocabulary": [
+     {
+      "en": "predict",
+      "ar": "يتوقع"
+     },
+     {
+      "en": "trace",
+      "ar": "يتتبع"
+     },
+     {
+      "en": "output",
+      "ar": "المخرج"
+     },
+     {
+      "en": "run",
+      "ar": "يشغّل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "In a nested loop, which loop finishes its rounds first?",
+     "question_ar": "في التكرار المتداخل، مين بيخلص لفاته الأول؟",
+     "expected": "The inner loop."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L07.s3.1",
+      "belief_en": "I can only know what a program does by running it.",
+      "belief_ar": "مش هعرف البرنامج بيعمل إيه غير لما أشغله.",
+      "fix_en": "Make prediction a habit: write the prediction, run, then compare and explain any difference."
+     },
+     {
+      "id": "mc.code.L07.s3.2",
+      "belief_en": "The inner loop runs only once in total.",
+      "belief_ar": "التكرار الداخلي بيشتغل مرة واحدة بس في الكل.",
+      "fix_en": "Write the output line by line while tracing; mark each inner round with a tick."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Predict what the parrot says. [repeat 2] { [say 'tik'] [repeat 2] { [say 'tak'] } }.",
+     "steps_en": [
+      "Outer round 1: says tik, then the inner loop says tak, tak.",
+      "Outer round 2: says tik, then tak, tak.",
+      "Full output: tik, tak, tak, tik, tak, tak.",
+      "Count: 2 tiks and 4 taks, 6 words."
+     ],
+     "answer_en": "tik, tak, tak, tik, tak, tak",
+     "summary_ar": "الببغان قال: تيك، تاك، تاك، تيك، تاك، تاك."
+    },
+    "concrete_representation": "A trace table on paper with columns 'outer round', 'inner round', 'output' filled row by row.",
+    "transfer_contexts": [
+     "Predicting the pattern of a clapping game before playing it.",
+     "Guessing how many cups of tea are needed for 3 visits with 2 guests each."
+    ],
+    "mastery_evidence": [
+     "Writes the full output of a nested loop before running it.",
+     "Explains any difference between prediction and run.",
+     "Uses a trace table with correct counters."
+    ],
+    "accuracy_notes": [
+     "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+     "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-15",
+     "CSTA 2-AP-12",
+     "Brennan & Resnick 2012: practice 'testing and debugging'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L07.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L07.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L07.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L07.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L07.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L07.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+    "A pattern closes when outer count × outer turn = 360 (or a multiple)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L07.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+    "A pattern closes when outer count × outer turn = 360 (or a multiple)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L07.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+    "A pattern closes when outer count × outer turn = 360 (or a multiple)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L07.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+    "A pattern closes when outer count × outer turn = 360 (or a multiple)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L07.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+    "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L07.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+    "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L07.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+    "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L07.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+    "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L07.s1",
+    "code.L07.s2",
+    "code.L07.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round.",
+    "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+    "A pattern closes when outer count × outer turn = 360 (or a multiple).",
+    "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+    "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L07.s1",
+    "code.L07.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round.",
+    "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+    "A pattern closes when outer count × outer turn = 360 (or a multiple)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L07.s3",
+    "code.L07.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+    "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand.",
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L07.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L07.s1",
+    "code.L07.s2",
+    "code.L07.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Total inner-body runs = outer count × inner count.",
+    "Blocks after the inner loop but inside the outer loop run once per outer round.",
+    "Regular polygon exterior turn = 360 / number of sides (square 90, triangle 120, hexagon 60).",
+    "A pattern closes when outer count × outer turn = 360 (or a multiple).",
+    "Make sure the platform's 'say' shows each word long enough, or use 'say for 1 second' when demonstrating sequences.",
+    "Answers must be generated by actually executing the program (gen.code.predict_output), not by hand."
+   ]
+  }
+ ]
+}

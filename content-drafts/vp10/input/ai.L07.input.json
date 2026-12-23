@@ -1,0 +1,754 @@
+{
+ "domain": "ai",
+ "level": 7,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L07.s1",
+   "name": {
+    "ar": "يجمع بيانات بسيطة",
+    "en": "Collect simple data"
+   },
+   "card": {
+    "skill_id": "ai.L07.s1",
+    "key_idea_en": "Data is facts we collect by counting, measuring or asking, and we collect it the same way each time so it can be compared.",
+    "key_idea_ar": "البيانات هي حقائق بنجمعها بالعد أو القياس أو السؤال، وبنجمعها بنفس الطريقة كل مرة عشان نقدر نقارن.",
+    "why_it_matters_en": "AI learns from data, so knowing how data is collected shows you where AI answers come from.",
+    "why_it_matters_ar": "الذكاء الاصطناعي بيتعلم من البيانات، فلما تعرف بتتجمع إزاي هتعرف إجاباته جاية منين.",
+    "vocabulary": [
+     {
+      "en": "data",
+      "ar": "بيانات"
+     },
+     {
+      "en": "collect",
+      "ar": "يجمع"
+     },
+     {
+      "en": "count",
+      "ar": "يعد"
+     },
+     {
+      "en": "survey",
+      "ar": "استبيان"
+     },
+     {
+      "en": "tally",
+      "ar": "علامات العد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How many people live in your home?",
+     "question_ar": "كام واحد عايش في بيتكم؟",
+     "expected": "A whole number answer, e.g. 5."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L07.s1.1",
+      "belief_en": "Data is only numbers.",
+      "belief_ar": "البيانات أرقام بس.",
+      "fix_en": "Collect 'favourite sandwich' answers (ful, taameya, cheese); show that words and categories are data too."
+     },
+     {
+      "id": "mc.ai.L07.s1.2",
+      "belief_en": "It is fine to ask each person a different question.",
+      "belief_ar": "عادي أسأل كل واحد سؤال مختلف.",
+      "fix_en": "Ask half the class 'favourite food?' and half 'favourite sweet?' and try to compare; the answers cannot be combined. Use one fixed question."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Salma asks 10 classmates the same question: 'Which do you like best for breakfast: ful, taameya or cheese?' She records answers with tally marks.",
+     "steps_en": [
+      "Write the question once and ask it the same way each time.",
+      "Make three columns: ful, taameya, cheese.",
+      "Add one tally mark per answer: ful IIII (4), taameya III (3), cheese III (3).",
+      "Check the total: 4 + 3 + 3 = 10, the same as the number of classmates."
+     ],
+     "answer_en": "Ful 4, taameya 3, cheese 3; total 10 answers.",
+     "summary_ar": "سلمى سألت 10 زمايل نفس السؤال وعدت بالعلامات: فول 4، طعمية 3، جبنة 3. المجموع 10."
+    },
+    "concrete_representation": "A clipboard tally screen: tap a column to add a tally mark as virtual classmates answer; the total counter must match the number of people asked.",
+    "transfer_contexts": [
+     "Counting how many cars pass the school gate in 5 minutes.",
+     "Recording daily temperature during Ramadan week from a weather app."
+    ],
+    "mastery_evidence": [
+     "Asks one fixed question to every person.",
+     "Records answers with tallies and gets the right total.",
+     "Names one kind of data that is not a number."
+    ],
+    "accuracy_notes": [
+     "Data can be numbers or categories; collection method affects what the data can tell us.",
+     "When collecting data about people, ask permission and do not collect names unless needed."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "GAISE II (American Statistical Association, 2020)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L07.s2",
+   "name": {
+    "ar": "ينظم البيانات في جدول",
+    "en": "Organize data in labeled tables"
+   },
+   "card": {
+    "skill_id": "ai.L07.s2",
+    "key_idea_en": "A data table has labelled columns for what we measured and one row for each thing, so anyone can read it.",
+    "key_idea_ar": "جدول البيانات فيه أعمدة عليها أسماء للي قسناه، وصف لكل حاجة، فأي حد يقدر يقراه.",
+    "why_it_matters_en": "Models are trained on tables; clear labels stop people and machines from mixing things up.",
+    "why_it_matters_ar": "النماذج بتتدرب على جداول، والأسامي الواضحة بتمنع اللخبطة.",
+    "vocabulary": [
+     {
+      "en": "table",
+      "ar": "جدول"
+     },
+     {
+      "en": "row",
+      "ar": "صف"
+     },
+     {
+      "en": "column",
+      "ar": "عمود"
+     },
+     {
+      "en": "heading",
+      "ar": "عنوان العمود"
+     },
+     {
+      "en": "unit",
+      "ar": "وحدة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Count the tally: IIII II.",
+     "question_ar": "عد العلامات دي: IIII II.",
+     "expected": "7."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L07.s2.1",
+      "belief_en": "Column names are not needed if I remember them.",
+      "belief_ar": "مش محتاج أسامي للأعمدة طالما فاكرها.",
+      "fix_en": "Hand an unlabelled table to a partner and ask what '12' means; then add headings with units (age in years, height in cm)."
+     },
+     {
+      "id": "mc.ai.L07.s2.2",
+      "belief_en": "Rows and columns can mean anything in any box.",
+      "belief_ar": "أي خانة ممكن تبقى فيها أي حاجة.",
+      "fix_en": "Show a table where one row mixes two people; rule: one row = one thing, one column = one feature."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Kirollos has notes about 3 friends: 'Ali 10 years, likes football; Mariam 9 years, likes drawing; Hassan 10 years, likes swimming.'",
+     "steps_en": [
+      "Choose columns: Name, Age (years), Favourite activity.",
+      "Row 1: Ali, 10, football.",
+      "Row 2: Mariam, 9, drawing.",
+      "Row 3: Hassan, 10, swimming."
+     ],
+     "answer_en": "A table with 3 labelled columns and 3 rows, one per friend.",
+     "summary_ar": "كيرلس عمل جدول فيه 3 أعمدة: الاسم، السن، النشاط، و3 صفوف لكل صاحب."
+    },
+    "concrete_representation": "A drag-to-table builder: loose data cards snap into a grid with header slots the child must name before filling cells.",
+    "transfer_contexts": [
+     "A football league table with teams, points and goals.",
+     "A class timetable with days as columns and periods as rows."
+    ],
+    "mastery_evidence": [
+     "Builds a table with labelled columns from messy notes.",
+     "Puts units in headings where needed.",
+     "Reads a value from a table by row and column."
+    ],
+    "accuracy_notes": [
+     "In machine learning tables, a row is usually one example and columns are features or the label."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "GAISE II (American Statistical Association, 2020)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L07.s3",
+   "name": {
+    "ar": "يعرف أن البيانات جزء من الواقع",
+    "en": "Know data describes only part of reality"
+   },
+   "card": {
+    "skill_id": "ai.L07.s3",
+    "key_idea_en": "Data shows only the part of the world that was measured, so it can miss people, places or times that were not included.",
+    "key_idea_ar": "البيانات بتورينا بس الجزء اللي اتقاس من الدنيا، فممكن تفوت ناس أو أماكن أو أوقات متحسبتش.",
+    "why_it_matters_en": "An AI trained on part of the world can make mistakes about the parts it never saw.",
+    "why_it_matters_ar": "الذكاء الاصطناعي اللي اتدرب على جزء بس ممكن يغلط في الحتت اللي مشافهاش.",
+    "vocabulary": [
+     {
+      "en": "part",
+      "ar": "جزء"
+     },
+     {
+      "en": "missing",
+      "ar": "ناقص"
+     },
+     {
+      "en": "reality",
+      "ar": "الواقع"
+     },
+     {
+      "en": "include",
+      "ar": "يشمل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "If you only ask your family their favourite food, do you know Egypt's favourite food?",
+     "question_ar": "لو سألت عيلتك بس عن أكلتهم المفضلة، هتعرف أكلة مصر المفضلة؟",
+     "expected": "No; my family is only a small part."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L07.s3.1",
+      "belief_en": "If it is in the data, it is the whole truth.",
+      "belief_ar": "لو موجود في البيانات يبقى ده الحقيقة كلها.",
+      "fix_en": "Show weather data from summer only and ask it to predict January; discuss what is missing."
+     },
+     {
+      "id": "mc.ai.L07.s3.2",
+      "belief_en": "More data always means the full picture.",
+      "belief_ar": "بيانات أكتر يعني الصورة كاملة.",
+      "fix_en": "Show 1000 answers all collected in one school; it is a lot of data but still one part. Ask who is missing."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Shahd's class collects data about how students get to school. They ask only students who arrive by school bus.",
+     "steps_en": [
+      "Ask: who was included? Only bus riders.",
+      "Ask: who is missing? Students who walk, come by metro, or by car.",
+      "Result: the data says '100% come by bus'.",
+      "Conclusion: this describes bus riders only, not the whole school."
+     ],
+     "answer_en": "The data misses walkers, metro riders and car riders, so it cannot describe the whole school.",
+     "summary_ar": "فصل شهد سأل اللي بييجوا بالباص بس، فالبيانات ناقصة اللي بيمشوا أو بييجوا بالمترو أو العربية."
+    },
+    "concrete_representation": "A 'spotlight' picture of a whole schoolyard where a torch beam lights only part of it; the child moves the beam to see who the data left out.",
+    "transfer_contexts": [
+     "A football fan survey taken only outside one club's stadium.",
+     "A shop counting customers only on Friday."
+    ],
+    "mastery_evidence": [
+     "Names who or what is missing from a data set.",
+     "Explains why a conclusion is too big for the data.",
+     "Suggests how to collect a more complete set."
+    ],
+    "accuracy_notes": [
+     "All data sets are partial; the key question is whether the missing parts matter for the question asked."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "GAISE II (American Statistical Association, 2020)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L07.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L07.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L07.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L07.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L07.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L07.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In machine learning tables, a row is usually one example and columns are features or the label."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L07.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In machine learning tables, a row is usually one example and columns are features or the label."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L07.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In machine learning tables, a row is usually one example and columns are features or the label."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L07.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "In machine learning tables, a row is usually one example and columns are features or the label."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L07.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "All data sets are partial; the key question is whether the missing parts matter for the question asked."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L07.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "All data sets are partial; the key question is whether the missing parts matter for the question asked."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L07.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "All data sets are partial; the key question is whether the missing parts matter for the question asked."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L07.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "All data sets are partial; the key question is whether the missing parts matter for the question asked."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L07.s1",
+    "ai.L07.s2",
+    "ai.L07.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed.",
+    "In machine learning tables, a row is usually one example and columns are features or the label.",
+    "All data sets are partial; the key question is whether the missing parts matter for the question asked."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L07.s1",
+    "ai.L07.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed.",
+    "In machine learning tables, a row is usually one example and columns are features or the label."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L07.s3",
+    "ai.L07.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "All data sets are partial; the key question is whether the missing parts matter for the question asked.",
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L07.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L07.s1",
+    "ai.L07.s2",
+    "ai.L07.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Data can be numbers or categories; collection method affects what the data can tell us.",
+    "When collecting data about people, ask permission and do not collect names unless needed.",
+    "In machine learning tables, a row is usually one example and columns are features or the label.",
+    "All data sets are partial; the key question is whether the missing parts matter for the question asked."
+   ]
+  }
+ ]
+}

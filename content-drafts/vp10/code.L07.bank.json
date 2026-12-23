@@ -1,0 +1,1726 @@
+{
+  "domain": "code",
+  "level": 7,
+  "skills": {
+    "code.L07.s1": {
+      "intro": {
+        "ar": "التكرار المتداخل هو تكرار داخل تكرار.",
+        "en": "A nested loop is a loop inside a loop."
+      },
+      "worked": {
+        "ar": "مصطفى يختم 3 نجوم في الصف، ويعمل 2 صف. يعني 6 نجوم.",
+        "en": "Mostafa stamps 3 stars in a row, and does 2 rows. That is 6 stars."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "في التكرار المتداخل، التكرار الداخلي يعمل داخل التكرار الخارجي.",
+            "en": "In a nested loop, the inner loop runs inside the outer loop."
+          },
+          "why": {
+            "ar": "كل لفة خارجية تبدأ التكرار الداخلي من جديد.",
+            "en": "Every outer round starts the inner loop again."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار الداخلي يعمل في اللفة الأولى فقط.",
+            "en": "Because the inner loop runs only in the first round."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "التكرار الداخلي يخلص كل لفاته في كل لفة خارجية.",
+            "en": "The inner loop finishes all its rounds in each outer round."
+          },
+          "why": {
+            "ar": "يبدأ من جديد كلما عملت اللفة الخارجية مرة.",
+            "en": "It restarts every time the outer loop goes once."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرارين يتناوبان، لفة لكل واحد.",
+            "en": "Because the loops take turns, one round each."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "كرر 2 وبداخله كرر 3 ينفذ الجسم الداخلي 6 مرات.",
+            "en": "Repeat 2 with repeat 3 inside runs the inner body 6 times."
+          },
+          "why": {
+            "ar": "2 لفة خارجية في 3 لفات داخلية تساوي 6.",
+            "en": "2 outer rounds times 3 inner rounds is 6."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرارين يجمعان لفاتهما معا.",
+            "en": "Because the loops add their rounds together."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "برنامج مصطفى يختم 6 نجوم في 2 صف، 3 في كل صف.",
+            "en": "Mostafa's script stamps 6 stars in 2 rows of 3."
+          },
+          "why": {
+            "ar": "كل صف من الصفوف الـ 2 يأخذ 3 نجوم.",
+            "en": "Each of the 2 rows gets 3 stars."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار الخارجي هو الذي يختم النجوم.",
+            "en": "Because the outer loop stamps the stars."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "القطعة بعد التكرار الداخلي تعمل مرة في كل لفة خارجية.",
+            "en": "A block after the inner loop runs once per outer round."
+          },
+          "why": {
+            "ar": "هي داخل التكرار الخارجي وليس الداخلي.",
+            "en": "It sits inside the outer loop, not the inner one."
+          },
+          "wrong_why": {
+            "ar": "لأنها تعمل مرة واحدة في البرنامج كله.",
+            "en": "Because it runs once for the whole program."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "صينية البيض تشبه التكرار المتداخل.",
+            "en": "An egg tray works like a nested loop."
+          },
+          "why": {
+            "ar": "نملأ صفا، ثم ننتقل إلى الصف التالي.",
+            "en": "Fill one row, then move to the next row."
+          },
+          "wrong_why": {
+            "ar": "لأن كل البيض يمتلئ في اللحظة نفسها.",
+            "en": "Because every egg is filled at the same time."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "التكرار الخارجي والداخلي يتناوبان، لفة لكل واحد.",
+            "en": "The outer and inner loops take turns, one round each."
+          },
+          "why": {
+            "ar": "التكرار الداخلي يخلص أولا في كل مرة.",
+            "en": "The inner loop finishes first, every time."
+          },
+          "wrong_why": {
+            "ar": "لأن كل تكرار يجب أن ينتظر الآخر.",
+            "en": "Because each loop must wait for the other."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "مجموع كرر 2 وبداخله كرر 3 هو 5.",
+            "en": "The total of repeat 2 with repeat 3 inside is 5."
+          },
+          "why": {
+            "ar": "المجموع هو 2 ضرب 3 ويساوي 6.",
+            "en": "The total is 2 times 3, which is 6."
+          },
+          "wrong_why": {
+            "ar": "لأننا نجمع عدد الخارجي مع الداخلي.",
+            "en": "Because we add the outer and inner counts."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "التكرار الداخلي يعمل مرة واحدة في المجموع.",
+            "en": "The inner loop runs only once in total."
+          },
+          "why": {
+            "ar": "يعمل من جديد في كل لفة خارجية.",
+            "en": "It runs again in every outer round."
+          },
+          "wrong_why": {
+            "ar": "لأنه يبدأ في اللفة الأولى فقط.",
+            "en": "Because it starts only on the first round."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "كرر 4 وبداخله كرر 2 ينفذ الجسم 6 مرات.",
+            "en": "Repeat 4 with repeat 2 inside runs the body 6 times."
+          },
+          "why": {
+            "ar": "4 ضرب 2 يساوي 8 وليس 6.",
+            "en": "4 times 2 is 8, not 6."
+          },
+          "wrong_why": {
+            "ar": "لأن 4 مع 2 يعطيان المجموع.",
+            "en": "Because 4 plus 2 gives the total."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "برنامج مصطفى يعمل 3 صفوف، 2 نجمة في كل صف.",
+            "en": "Mostafa's script makes 3 rows of 2 stars."
+          },
+          "why": {
+            "ar": "هو يعمل 2 صف، 3 نجوم في كل صف.",
+            "en": "It makes 2 rows of 3 stars."
+          },
+          "wrong_why": {
+            "ar": "لأن الرقم الداخلي يعد الصفوف.",
+            "en": "Because the inner number counts the rows."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "تجهيز مائدة 4 أشخاص بـ 2 ملعقة لكل شخص يحتاج 6 ملاعق.",
+            "en": "Setting a table for 4 people with 2 spoons needs 6 spoons."
+          },
+          "why": {
+            "ar": "4 ضرب 2 يساوي 8 ملاعق.",
+            "en": "4 times 2 is 8 spoons."
+          },
+          "wrong_why": {
+            "ar": "لأن 4 مع 2 هو عدد الملاعق.",
+            "en": "Because 4 plus 2 is the number of spoons."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "كرر 4 [كرر 3 [أطعم]]. كم مرة تعمل قطعة أطعم؟",
+            "en": "Repeat 4 [repeat 3 [feed]]. How many times does feed run?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "7 مرات",
+                "en": "7 times"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "12 مرة",
+                "en": "12 times"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "9 مرات",
+                "en": "9 times"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "4 لفات خارجية في 3 داخلية تساوي 12.",
+            "en": "4 outer rounds times 3 inner rounds is 12."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "كرر 2 [كرر 5 [اختم]]. كم ختما في الكل؟",
+            "en": "Repeat 2 [repeat 5 [stamp]]. How many stamps in all?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "7 أختام",
+                "en": "7 stamps"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "25 ختما",
+                "en": "25 stamps"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "10 أختام",
+                "en": "10 stamps"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "2 ضرب 5 يساوي 10 أختام.",
+            "en": "2 times 5 is 10 stamps."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "نعبئ 3 صناديق في كل صندوق 4 علب. أي برنامج صحيح؟",
+            "en": "Pack 3 boxes with 4 cans each. Which program is right?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كرر 3 [كرر 4 [عبئ علبة]]",
+                "en": "Repeat 3 [repeat 4 [pack can]]"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "كرر 7 [عبئ علبة]",
+                "en": "Repeat 7 [pack can]"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كرر 4 [كرر 4 [عبئ علبة]]",
+                "en": "Repeat 4 [repeat 4 [pack can]]"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "3 صناديق في 4 علب هي 12 علبة.",
+            "en": "3 boxes of 4 cans make 12 cans."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "كرر 2 [قل هاي، كرر 3 [قل هو]]. كم كلمة تقال في الكل؟",
+            "en": "Repeat 2 [say hi, repeat 3 [say ho]]. How many words are said in all?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "5 كلمات",
+                "en": "5 words"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "8 كلمات",
+                "en": "8 words"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "6 كلمات",
+                "en": "6 words"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كل لفة خارجية فيها 1 هاي و3 هو، يعني 4، و2 لفة تعطي 8.",
+            "en": "Each outer round has 1 hi and 3 ho: 4, and 2 rounds make 8."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي تكرار يخلص كل لفاته أولا في كل لفة خارجية؟",
+            "en": "Which loop finishes all its rounds first in each outer round?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "التكرار الداخلي",
+                "en": "The inner loop"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لا أحد، يتناوبان",
+                "en": "Neither, they take turns"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "التكرار الخارجي",
+                "en": "The outer loop"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الداخلي يخلص أولا ثم تبدأ اللفة الخارجية التالية.",
+            "en": "The inner one finishes, then the next outer round starts."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "نجهز مائدة لـ 3 أشخاص، لكل واحد 4 ملاعق. كم ملعقة؟",
+            "en": "We set a table for 3 people, 4 spoons each. How many spoons?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "7 ملاعق",
+                "en": "7 spoons"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "4 ملاعق",
+                "en": "4 spoons"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "12 ملعقة",
+                "en": "12 spoons"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "3 أشخاص في 4 ملاعق تساوي 12.",
+            "en": "3 people times 4 spoons is 12."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب ما يحدث في كرر 2 [كرر 3 [اختم]].",
+            "en": "Order what happens in repeat 2 [repeat 3 [stamp]]."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "تبدأ اللفة الخارجية 1.",
+                "en": "Outer round 1 starts."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "التكرار الداخلي يختم 3 مرات.",
+                "en": "The inner loop stamps 3 times."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "القلم ينتقل إلى الصف التالي.",
+                "en": "The pen moves to the next row."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "تبدأ اللفة الخارجية 2 وتختم 3 أخرى.",
+                "en": "Outer round 2 starts and stamps 3 more."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطوات عد التكرار المتداخل.",
+            "en": "Order the steps to count a nested loop."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اعثر على رقم الخارجي ورقم الداخلي.",
+                "en": "Find the outer and inner numbers."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اضرب الرقمين.",
+                "en": "Multiply them."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قل المجموع.",
+                "en": "Say the total."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في أي تكرار يبدأ من جديد.",
+          "en": "Think about which loop starts again."
+        },
+        {
+          "ar": "فكر في عدد الصفوف وعدد ما في كل صف.",
+          "en": "Think about the number of rows and what each holds."
+        },
+        {
+          "ar": "فكر في كيف يرتبط الرقمان معا.",
+          "en": "Think about how the two numbers connect."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أين ترى صفوفا ومجموعات في بيتك؟",
+          "en": "Where do you see rows and groups at home?"
+        },
+        {
+          "ar": "كيف ستشرح فكرة التكرار المتداخل لصديق لك؟",
+          "en": "How would you explain a nested loop to a friend?"
+        }
+      ]
+    },
+    "code.L07.s2": {
+      "intro": {
+        "ar": "نرسم شكلا بتكرار، وبعدها نكرر الشكل ونلفه لنعمل نقشة.",
+        "en": "Draw a shape with a loop, then repeat and turn it."
+      },
+      "worked": {
+        "ar": "رتاج تكرر مربعا 6 مرات وتلف 60 درجة كل مرة. الوردة تغلق.",
+        "en": "Retaj repeats a square 6 times and turns 60 degrees each time. The flower closes."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "المربع له 4 أضلاع و4 لفات، كل لفة 90 درجة.",
+            "en": "A square has 4 sides and 4 turns of 90 degrees."
+          },
+          "why": {
+            "ar": "4 ضرب 90 يعطي لفة كاملة 360.",
+            "en": "4 times 90 makes a full turn of 360."
+          },
+          "wrong_why": {
+            "ar": "لأن كل ركن يلف 360 درجة.",
+            "en": "Because each corner turns 360 degrees."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "اللفة الكاملة هي 360 درجة.",
+            "en": "A full turn is 360 degrees."
+          },
+          "why": {
+            "ar": "يواجه القلم الاتجاه نفسه مرة أخرى.",
+            "en": "The pen faces the same way again."
+          },
+          "wrong_why": {
+            "ar": "لأن اللفة الكاملة هي 100 درجة.",
+            "en": "Because a full turn is 100 degrees."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "6 مربعات، كل منها يلف 60 درجة، تغلق الوردة.",
+            "en": "6 squares turned 60 degrees each close a flower."
+          },
+          "why": {
+            "ar": "6 ضرب 60 يساوي 360.",
+            "en": "6 times 60 is 360."
+          },
+          "wrong_why": {
+            "ar": "لأن 6 مع 60 يعطي 66.",
+            "en": "Because 6 plus 60 is 66."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "المثلث يحتاج لفة قدرها 120 درجة.",
+            "en": "A triangle needs a turn of 120 degrees."
+          },
+          "why": {
+            "ar": "360 مقسومة على 3 أضلاع تعطي 120.",
+            "en": "360 divided by 3 sides is 120."
+          },
+          "wrong_why": {
+            "ar": "لأن 3 أضلاع تحتاج لفة 90 درجة.",
+            "en": "Because 3 sides need a 90 degree turn."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "وردة من 6 مربعات ترسم 24 ضلعا في الكل.",
+            "en": "The flower of 6 squares draws 24 sides in all."
+          },
+          "why": {
+            "ar": "6 مربعات ضرب 4 أضلاع يساوي 24.",
+            "en": "6 squares times 4 sides is 24."
+          },
+          "wrong_why": {
+            "ar": "لأن 6 مع 4 أضلاع يساوي 10.",
+            "en": "Because 6 plus 4 sides is 10."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "تغلق النقشة عندما يساوي عدد النسخ ضرب اللفة 360.",
+            "en": "A pattern closes when outer count times turn is 360."
+          },
+          "why": {
+            "ar": "حينها يعود القلم إلى البداية.",
+            "en": "Then the pen comes back to the start."
+          },
+          "wrong_why": {
+            "ar": "لأن أي عدد خارجي يعطي نقشة مغلقة.",
+            "en": "Because any outer count makes a closed pattern."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "لرسم مربع يلف القلم 360 درجة عند كل ركن.",
+            "en": "To draw a square, the pen turns 360 degrees at each corner."
+          },
+          "why": {
+            "ar": "يلف 90 درجة عند كل ركن.",
+            "en": "It turns 90 degrees at each corner."
+          },
+          "wrong_why": {
+            "ar": "لأن كل ركن يحتاج لفة كاملة.",
+            "en": "Because a full turn is needed for each corner."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "6 نسخ، كل واحدة تلف 50 درجة، تغلق وردة كاملة.",
+            "en": "6 copies turned 50 degrees each close a perfect flower."
+          },
+          "why": {
+            "ar": "6 ضرب 50 يساوي 300، فتبقى فجوة.",
+            "en": "6 times 50 is 300, so a gap stays."
+          },
+          "wrong_why": {
+            "ar": "لأن 6 نسخ تعمل دائما دائرة كاملة.",
+            "en": "Because 6 copies always make a full circle."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "السداسي يحتاج لفة قدرها 90 درجة.",
+            "en": "A hexagon needs a turn of 90 degrees."
+          },
+          "why": {
+            "ar": "360 مقسومة على 6 أضلاع تعطي 60.",
+            "en": "360 divided by 6 sides is 60."
+          },
+          "wrong_why": {
+            "ar": "لأن كل الأشكال تلف 90 درجة.",
+            "en": "Because all shapes turn 90 degrees."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "عدد لفات التكرار الخارجي لا يهم الزاوية.",
+            "en": "The number of outer turns does not matter for the angle."
+          },
+          "why": {
+            "ar": "العدد الخارجي ضرب الزاوية يجب أن يساوي 360.",
+            "en": "Outer count times angle must make 360."
+          },
+          "wrong_why": {
+            "ar": "لأن الزاوية تختار وحدها.",
+            "en": "Because the angle is chosen alone."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "وردة رتاج ترسم 10 أضلاع في الكل.",
+            "en": "Retaj's flower draws 10 sides in all."
+          },
+          "why": {
+            "ar": "6 مربعات ضرب 4 أضلاع يساوي 24.",
+            "en": "6 squares times 4 sides is 24."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار الخارجي فقط يرسم الأضلاع.",
+            "en": "Because only the outer loop draws sides."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "8 نسخ، كل واحدة تلف 60 درجة، تغلق الوردة.",
+            "en": "8 copies turned 60 degrees each close the flower."
+          },
+          "why": {
+            "ar": "8 ضرب 60 يساوي 480، وليس 360.",
+            "en": "8 times 60 is 480, not 360."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخ الأكثر تغلق دائما.",
+            "en": "Because more copies always close it."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "كم درجة يلف القلم عند كل ركن في المربع؟",
+            "en": "How many degrees does a pen turn at each square corner?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "360 درجة",
+                "en": "360 degrees"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "90 درجة",
+                "en": "90 degrees"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "45 درجة",
+                "en": "45 degrees"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "4 أركان في 90 تعطي لفة كاملة.",
+            "en": "4 corners of 90 make a full turn."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "نرسم مثلثا بتكرار. أي تكرار ولفة تناسب؟",
+            "en": "Draw a triangle with a loop. Which repeat and turn fit?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كرر 4، لف 120",
+                "en": "Repeat 4, turn 120"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "كرر 3، لف 90",
+                "en": "Repeat 3, turn 90"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كرر 3، لف 120",
+                "en": "Repeat 3, turn 120"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "المثلث 3 أضلاع، ولفته 360 على 3 وهي 120.",
+            "en": "A triangle has 3 sides, and 360 divided by 3 is 120."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "نكرر شكلا 8 مرات. أي لفة تغلق النقشة؟",
+            "en": "A pattern repeats a shape 8 times. What turn closes it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "45 درجة",
+                "en": "45 degrees"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "60 درجة",
+                "en": "60 degrees"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "40 درجة",
+                "en": "40 degrees"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "360 مقسومة على 8 تعطي 45.",
+            "en": "360 divided by 8 is 45."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "الخارجي: كرر 6، لف 60. الداخلي: مربع. كام ضلعا في الكل؟",
+            "en": "Outer: repeat 6, turn 60. Inner: a square. How many sides in all?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "10 أضلاع",
+                "en": "10 sides"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "24 ضلعا",
+                "en": "24 sides"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "36 ضلعا",
+                "en": "36 sides"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "6 مربعات في 4 أضلاع تساوي 24.",
+            "en": "6 squares times 4 sides is 24."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "كرر 5 مع لفة 60 درجة. هل تغلق النقشة؟",
+            "en": "Repeat 5 with a turn of 60 degrees. Does the pattern close?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نعم، 5 لفات من 60 قريبة بما يكفي",
+                "en": "Yes, 5 turns of 60 is close enough"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نعم، تعمل دائرة كاملة",
+                "en": "Yes, it makes a full circle"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا، 5 ضرب 60 يساوي 300",
+                "en": "No, 5 times 60 is 300"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "300 أقل من 360، فتبقى فجوة.",
+            "en": "300 is less than 360, so a gap stays."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "للسداسي 6 أركان، كل ركن 60 درجة. كم مجموع اللفات؟",
+            "en": "A hexagon has 6 corners of 60. What is the total turn?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "360 درجة",
+                "en": "360 degrees"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "180 درجة",
+                "en": "180 degrees"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "90 درجة",
+                "en": "90 degrees"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "6 ضرب 60 يساوي 360.",
+            "en": "6 times 60 is 360."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب الخطوات لرسم وردة مقفلة من المربعات.",
+            "en": "Order the steps to draw a closed flower of squares."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أنزل القلم.",
+                "en": "Put the pen down."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "ارسم مربعا: كرر 4 [تحرك، لف 90].",
+                "en": "Draw a square: repeat 4 [move, turn 90]."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "بعد المربع، لف 60 درجة.",
+                "en": "After the square, turn 60 degrees."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "ضع المربع واللفة داخل كرر 6.",
+                "en": "Put the square and the turn inside repeat 6."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب كيف تختار اللفة لنقشة.",
+            "en": "Order how to choose the turn for a pattern."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اختر عدد النسخ، مثل 6.",
+                "en": "Choose how many copies, like 6."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اقسم 360 على عدد النسخ.",
+                "en": "Divide 360 by the number of copies."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "استخدم الناتج كلفة للتكرار الخارجي.",
+                "en": "Use the answer as the outer turn."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في لفة كاملة حول الدائرة.",
+          "en": "Think about a full turn around the circle."
+        },
+        {
+          "ar": "فكر في عدد أركان الشكل.",
+          "en": "Think about how many corners the shape has."
+        },
+        {
+          "ar": "فكر في كيف يعمل عدد النسخ مع اللفة.",
+          "en": "Think about how copies and the turn work together."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي شكل ستحوله إلى نقشة؟",
+          "en": "Which shape will you turn into a pattern?"
+        },
+        {
+          "ar": "أين ترى أشكالا متكررة في القاهرة؟",
+          "en": "Where do you see repeated shapes in Cairo?"
+        }
+      ]
+    },
+    "code.L07.s3": {
+      "intro": {
+        "ar": "نتتبع البرنامج على الورق قبل أن نشغله.",
+        "en": "Trace the program on paper before you run it."
+      },
+      "worked": {
+        "ar": "تتبع الببغاء: تيك، تاك، تاك، تيك، تاك، تاك.",
+        "en": "The parrot trace: tik, tak, tak, tik, tak, tak."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "أتوقع البرنامج بتتبعه قطعة قطعة.",
+            "en": "I can predict a program by tracing it block by block."
+          },
+          "why": {
+            "ar": "أتبع كل قطعة قبل أن أشغله.",
+            "en": "I follow each block before I run it."
+          },
+          "wrong_why": {
+            "ar": "لأن التوقع مجرد تخمين.",
+            "en": "Because prediction is only a guess."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "في التكرار المتداخل، الداخلي يخلص أولا في كل لفة.",
+            "en": "In a nested loop, the inner loop finishes first in each round."
+          },
+          "why": {
+            "ar": "بعدها تبدأ اللفة الخارجية التالية.",
+            "en": "Then the outer loop starts its next round."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار الخارجي يخلص أولا دائما.",
+            "en": "Because the outer loop always finishes first."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "برنامج الببغاء يقول تيك 2 مرة وتاك 4 مرات.",
+            "en": "The parrot program says tik 2 times and tak 4 times."
+          },
+          "why": {
+            "ar": "في كل لفة من 2 يقول تيك ثم تاك مرتين.",
+            "en": "Each of 2 outer rounds says tik, then tak twice."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار الداخلي يقول تيك أيضا.",
+            "en": "Because the inner loop says tik too."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "جدول التتبع فيه أعمدة للخارجي والداخلي والمخرج.",
+            "en": "A trace table has columns for outer round, inner round, and output."
+          },
+          "why": {
+            "ar": "أملؤه صفا بعد صف.",
+            "en": "I fill it row by row."
+          },
+          "wrong_why": {
+            "ar": "لأن جدول التتبع يعرض الجواب النهائي فقط.",
+            "en": "Because a trace table shows the final answer only."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "بعد التشغيل، أقارن الناتج بتوقعي.",
+            "en": "After a run, I compare it with my prediction."
+          },
+          "why": {
+            "ar": "الفرق يعلمني شيئا.",
+            "en": "A difference teaches me something."
+          },
+          "wrong_why": {
+            "ar": "لأن التشغيل صحيح دائما ولا حاجة للتوقع.",
+            "en": "Because the run is always right, so prediction is not needed."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "الببغاء يقول 6 كلمات في الكل.",
+            "en": "The parrot says 6 words in all."
+          },
+          "why": {
+            "ar": "2 تيك و4 تاك يعطيان 6.",
+            "en": "2 tiks and 4 taks make 6."
+          },
+          "wrong_why": {
+            "ar": "لأنه يقول كلمتين 2 فقط.",
+            "en": "Because it says 2 words only."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "أعرف ما يفعله البرنامج فقط بتشغيله.",
+            "en": "I can only know what a program does by running it."
+          },
+          "why": {
+            "ar": "أستطيع أن أتتبعه أولا وأتوقع.",
+            "en": "I can trace it first and predict."
+          },
+          "wrong_why": {
+            "ar": "لأن التتبع لا يطابق المخرج الحقيقي أبدا.",
+            "en": "Because tracing never matches the real output."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "التكرار الداخلي يعمل مرة واحدة في المجموع.",
+            "en": "The inner loop runs only once in total."
+          },
+          "why": {
+            "ar": "يعمل من جديد في كل لفة خارجية.",
+            "en": "It runs again in every outer round."
+          },
+          "wrong_why": {
+            "ar": "لأنه يخص اللفة الأولى فقط.",
+            "en": "Because it belongs to the first round only."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "الببغاء يقول تيك، تيك، تاك، تاك، تاك، تاك.",
+            "en": "The parrot says tik, tik, tak, tak, tak, tak."
+          },
+          "why": {
+            "ar": "يقول تيك، تاك، تاك، ثم تيك، تاك، تاك.",
+            "en": "It says tik, tak, tak, then tik, tak, tak."
+          },
+          "wrong_why": {
+            "ar": "لأن كل التيك تأتي أولا.",
+            "en": "Because all tiks come first."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "التتبع لا يحتاج كتابة، فقط تخمينا.",
+            "en": "A trace needs no writing, only guessing."
+          },
+          "why": {
+            "ar": "أكتب كل خطوة وكل عداد.",
+            "en": "I write each step and each counter."
+          },
+          "wrong_why": {
+            "ar": "لأن الكتابة تبطئ التتبع.",
+            "en": "Because writing slows the trace."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "برنامج الببغاء يقول 4 كلمات في الكل.",
+            "en": "The parrot program says 4 words in all."
+          },
+          "why": {
+            "ar": "2 تيك و4 تاك يعطيان 6.",
+            "en": "2 tiks and 4 taks make 6."
+          },
+          "wrong_why": {
+            "ar": "لأنه يقول تاك 2 فقط.",
+            "en": "Because only 2 taks are said."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "إذا اختلف توقعي عن التشغيل، أتجاهله.",
+            "en": "If my prediction differs from the run, I ignore it."
+          },
+          "why": {
+            "ar": "أشرح سبب الفرق بين الاثنين.",
+            "en": "I explain the difference."
+          },
+          "wrong_why": {
+            "ar": "لأن التشغيل هو الذي يفوز دائما.",
+            "en": "Because the run always wins."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "كرر 3 [قل قلب، كرر 2 [قل أضف]]. كم كلمة تقال؟",
+            "en": "Repeat 3 [say stir, repeat 2 [say add]]. How many words are said?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "5 كلمات",
+                "en": "5 words"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "6 كلمات",
+                "en": "6 words"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "9 كلمات",
+                "en": "9 words"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "كل لفة فيها 3 كلمات، و3 لفات تعطي 9.",
+            "en": "Each round says 3 words, and 3 rounds make 9."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "كرر 2 [كرر 3 [قل جدف]]. ما الذي يقال؟",
+            "en": "Repeat 2 [repeat 3 [say row]]. What is said?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "جدف 5 مرات",
+                "en": "Row 5 times"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "جدف 6 مرات",
+                "en": "Row 6 times"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "جدف 3 مرات",
+                "en": "Row 3 times"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "2 ضرب 3 يساوي 6 مرات.",
+            "en": "2 times 3 is 6 times."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "كرر 2 [قل مو، كرر 2 [قل ماع]]. ما المخرج؟",
+            "en": "Repeat 2 [say moo, repeat 2 [say baa]]. What is the output?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "مو، ماع، ماع، مو، ماع، ماع",
+                "en": "moo, baa, baa, moo, baa, baa"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "مو، مو، ماع، ماع، ماع، ماع",
+                "en": "moo, moo, baa, baa, baa, baa"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "مو، ماع، مو، ماع",
+                "en": "moo, baa, moo, baa"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "كل لفة خارجية: مو ثم ماع مرتين.",
+            "en": "Each outer round: moo, then baa twice."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "كرر 4 [كرر 2 [قل هدف]، قل هورا]. كم مرة تقال هورا؟",
+            "en": "Repeat 4 [repeat 2 [say goal], say hooray]. How many hooray?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "2 مرات",
+                "en": "2 times"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "8 مرات",
+                "en": "8 times"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "4 مرات",
+                "en": "4 times"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "هورا بعد الداخلي، فتقال مرة في كل لفة خارجية.",
+            "en": "Hooray is after the inner loop: once per outer round."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ليه نتوقع قبل التشغيل؟",
+            "en": "Why do we predict before running?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لنتأكد أن الكود يعمل بسرعة",
+                "en": "To check the code runs fast"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لنتأكد أننا نفهم الكود",
+                "en": "To check we understand the code"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لنتجنب كتابة الكود",
+                "en": "To avoid writing the code"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "التوقع يبين هل فهمنا الكود.",
+            "en": "A prediction shows if we understood the code."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "إيه اللي نضع عليه علامة في جدول التتبع؟",
+            "en": "What do we mark with a tick in a trace table?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كل لفة داخلية",
+                "en": "Each inner round"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "آخر سطر فقط",
+                "en": "Only the last line"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الرقم الخارجي",
+                "en": "The outer number"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "العلامة تساعدنا على عد كل لفة داخلية.",
+            "en": "A tick helps us count every inner round."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات توقع مخرج برنامج.",
+            "en": "Order the steps to predict a program's output."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اقرأ البرنامج كله مرة.",
+                "en": "Read the whole program once."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اكتب عدادي اللفة الخارجية والداخلية.",
+                "en": "Write the outer and inner round counters."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تتبع القطع واكتب كل مخرج.",
+                "en": "Trace the blocks, writing each output."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "شغل البرنامج وقارن.",
+                "en": "Run the program and compare."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يفعله الببغاء في اللفة الخارجية 1.",
+            "en": "Order what the parrot does in outer round 1."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "يقول تيك.",
+                "en": "Says tik."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "يبدأ التكرار الداخلي.",
+                "en": "Starts the inner loop."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "يقول تاك، تاك.",
+                "en": "Says tak, tak."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "تبدأ اللفة الخارجية 2.",
+                "en": "Outer round 2 starts."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في أي تكرار يخلص أولا.",
+          "en": "Think about which loop finishes first."
+        },
+        {
+          "ar": "فكر في كتابة كل سطر مخرج.",
+          "en": "Think about writing each output line."
+        },
+        {
+          "ar": "فكر في مقارنة توقعك بالتشغيل.",
+          "en": "Think about comparing your prediction with the run."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ما الذي توقعته بشكل صحيح اليوم؟",
+          "en": "What did you predict correctly today?"
+        },
+        {
+          "ar": "كيف ستتأكد من توقعك القادم؟",
+          "en": "How will you check your next prediction?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "نقشة بلاط المخبز",
+      "en": "Bakery tile pattern"
+    },
+    "stem": {
+      "ar": "ارسم نقشة بلاط للمخبز: وردة من 6 مربعات.",
+      "en": "Draw a bakery tile: a flower of 6 squares."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اختر الشكل وعدد النسخ، مثل 6.",
+          "en": "Choose the shape and the number of copies, like 6."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "ارسم مربعا واحدا بتكرار داخلي.",
+          "en": "Draw one square with an inner loop."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "ضعه داخل كرر 6 مع لفة 60 درجة.",
+          "en": "Put it inside repeat 6 with a turn of 60."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "توقع عدد الأضلاع، ثم شغل البرنامج.",
+          "en": "Predict the number of sides, then run it."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر فيما يرسمه التكرار الداخلي.",
+        "en": "Think about what the inner loop draws."
+      },
+      {
+        "ar": "فكر في الزاوية التي تغلق الدائرة.",
+        "en": "Think about the angle that closes the circle."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "زيارة المتحف",
+        "en": "Museum visit"
+      },
+      "stem": {
+        "ar": "بلاط المتحف: كرر 5، لف 72. هل تغلق النقشة؟",
+        "en": "Museum tile: repeat 5, turn 72. Does the pattern close?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نعم، 5 ضرب 72 يساوي 360",
+            "en": "Yes, 5 times 72 is 360"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "لا، 5 مع 72 يساوي 77",
+            "en": "No, 5 plus 72 is 77"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "لا، فقط 6 نسخ تغلق",
+            "en": "No, only 6 copies close"
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "5 ضرب 72 يساوي 360، فالنقشة تغلق.",
+        "en": "5 times 72 is 360, so the pattern closes."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "مكتبة المدرسة",
+        "en": "School library"
+      },
+      "stem": {
+        "ar": "أختام المكتبة: كرر 3 [كرر 2 [اختم]]. صديق يتوقع 5 أختام. إيه الصح؟",
+        "en": "Library stamps: repeat 3 [repeat 2 [stamp]]. A friend predicts 5. What is right?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "5، لأننا نجمع 3 مع 2",
+            "en": "It is 5, because we add 3 and 2"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "6، لأننا نضرب 3 في 2",
+            "en": "It is 6, because we multiply 3 by 2"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "3، لأن الداخلي يعمل مرة واحدة",
+            "en": "It is 3, because the inner loop runs once"
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "3 لفات خارجية في 2 داخلية تساوي 6.",
+        "en": "3 outer rounds times 2 inner rounds is 6."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "كرر 2 [كرر 3 [اختم]] يختم 6 مرات",
+          "en": "Repeat 2 [repeat 3 [stamp]] stamps 6 times"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "كرر 4 [كرر 2 [قل هاي]] يقول هاي 6 مرات",
+          "en": "Repeat 4 [repeat 2 [say hi]] says hi 6 times"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "المربع يلف 90 درجة عند كل ركن",
+          "en": "A square turns 90 degrees at each corner"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "6 نسخ بلفة 50 درجة تغلق الوردة",
+          "en": "6 copies turned 50 degrees close a flower"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "التتبع أولا يساعد على توقع المخرج",
+          "en": "Tracing first helps predict the output"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "التكرار الداخلي يعمل مرة واحدة في المجموع",
+          "en": "The inner loop runs once in total"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: هل أستطيع ضرب العددين؟",
+        "en": "Think: can I multiply the two numbers?"
+      },
+      {
+        "ar": "فكر: هل يصل المجموع إلى 360؟",
+        "en": "Think: does the total reach 360?"
+      }
+    ]
+  }
+}
