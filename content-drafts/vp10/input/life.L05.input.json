@@ -1,0 +1,756 @@
+{
+ "domain": "life",
+ "level": 5,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L05.s1",
+   "name": {
+    "ar": "يختار بين اثنين",
+    "en": "Choose between two options"
+   },
+   "card": {
+    "skill_id": "life.L05.s1",
+    "key_idea_en": "When I choose between two options, I stop, think about each one, and then pick.",
+    "key_idea_ar": "لما أختار بين حاجتين، بقف، أفكر في كل واحدة، وبعدين أختار.",
+    "why_it_matters_en": "Stopping to think helps me choose what I really want.",
+    "why_it_matters_ar": "لما أقف وأفكر بختار الحاجة اللي عايزها بجد.",
+    "vocabulary": [
+     {
+      "en": "choose",
+      "ar": "يختار"
+     },
+     {
+      "en": "option",
+      "ar": "اختيار"
+     },
+     {
+      "en": "think",
+      "ar": "يفكر"
+     },
+     {
+      "en": "decide",
+      "ar": "يقرر"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Do you want juice or water? Why?",
+     "question_ar": "عايز عصير ولا مية؟ ليه؟",
+     "expected": "The child picks one and gives a reason."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L05.s1.1",
+      "belief_en": "There is always one perfect choice.",
+      "belief_ar": "دايمًا فيه اختيار واحد صح بس.",
+      "fix_en": "Show that both options can be okay; we pick the one that fits us best now."
+     },
+     {
+      "id": "mc.life.L05.s1.2",
+      "belief_en": "Choosing fast is always best.",
+      "belief_ar": "الاختيار بسرعة دايمًا أحسن.",
+      "fix_en": "Use 'stop, think, pick': taking a few breaths helps."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ziad has 20 pounds of pocket money. He can buy a big bag of chips now, or save for a storybook next week.",
+     "steps_en": [
+      "Stop: he does not buy straight away.",
+      "Think: chips are tasty now; the book lasts a long time.",
+      "He asks himself: 'What do I want more?'",
+      "Pick: he decides to save for the book."
+     ],
+     "answer_en": "Ziad stops, thinks about both, and picks saving for the book.",
+     "summary_ar": "زياد وقف وفكر، واختار يحوش عشان القصة."
+    },
+    "concrete_representation": "A 'stop, think, pick' traffic light card: red stop, yellow think, green pick.",
+    "transfer_contexts": [
+     "Choosing which game to play with a friend.",
+     "Choosing to do homework before or after a snack."
+    ],
+    "mastery_evidence": [
+     "Uses stop, think, pick in a story.",
+     "Gives one reason for each option.",
+     "Explains their final choice."
+    ],
+    "accuracy_notes": [
+     "Money amounts are illustrative examples.",
+     "Do not shame any choice; there is no single correct answer in preference choices."
+    ],
+    "source_refs": [
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L05.s2",
+   "name": {
+    "ar": "يفكر في العواقب",
+    "en": "Think of consequences"
+   },
+   "card": {
+    "skill_id": "life.L05.s2",
+    "key_idea_en": "Every choice has consequences: things that happen next, to me and to others.",
+    "key_idea_ar": "كل اختيار ليه نتيجة: حاجات بتحصل بعده، ليا ولغيري.",
+    "why_it_matters_en": "Thinking ahead helps me avoid problems and make things better.",
+    "why_it_matters_ar": "لما أفكر في اللي جاي بتجنب مشاكل وبخلي الحاجات أحسن.",
+    "vocabulary": [
+     {
+      "en": "consequence",
+      "ar": "نتيجة"
+     },
+     {
+      "en": "if ... then ...",
+      "ar": "لو ... يبقى ..."
+     },
+     {
+      "en": "later",
+      "ar": "بعدين"
+     },
+     {
+      "en": "others",
+      "ar": "غيري"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What are the 3 steps: stop, think, ...?",
+     "question_ar": "الخطوات التلاتة: أقف، أفكر، ...؟",
+     "expected": "pick"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L05.s2.1",
+      "belief_en": "Consequences are only punishments.",
+      "belief_ar": "النتيجة يعني عقاب بس.",
+      "fix_en": "Show good consequences too: 'If I study, then I feel ready for the quiz.'"
+     },
+     {
+      "id": "mc.life.L05.s2.2",
+      "belief_en": "My choice only affects me.",
+      "belief_ar": "اختياري بيأثر عليا أنا بس.",
+      "fix_en": "Draw ripples: one choice reaches family, friends and the street."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Malek wants to leave his juice box on the playground.",
+     "steps_en": [
+      "If he leaves it: then the playground gets dirty, and cats or the wind spread it.",
+      "If he throws it in the bin: then the playground stays clean for everyone.",
+      "He thinks of others: the school cleaner and his friends.",
+      "He chooses the bin."
+     ],
+     "answer_en": "Malek thinks 'if ... then ...' for both options and chooses the bin.",
+     "summary_ar": "مالك فكر: لو سبتها يبقى المكان هيتوسخ، ولو رميتها في الصفيحة يبقى نضيف."
+    },
+    "concrete_representation": "A domino line: pushing the first one (the choice) makes the next ones fall (consequences).",
+    "transfer_contexts": [
+     "Leaving toys on the stairs at home.",
+     "Telling the truth about a broken cup."
+    ],
+    "mastery_evidence": [
+     "Says an 'if ... then ...' sentence for 2 options.",
+     "Names a consequence for someone else.",
+     "Chooses an option and explains the consequence."
+    ],
+    "accuracy_notes": [
+     "Keep examples everyday and low-stakes at band A.",
+     "Do not use fear-based consequences."
+    ],
+    "source_refs": [
+     "CASEL: Responsible decision-making",
+     "CASEL: Social awareness"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L05.s3",
+   "name": {
+    "ar": "يتحمل اختياره",
+    "en": "Own your choice"
+   },
+   "card": {
+    "skill_id": "life.L05.s3",
+    "key_idea_en": "Owning my choice means saying what I did, fixing what I can, and planning what I will do next time.",
+    "key_idea_ar": "إني أتحمل اختياري يعني أقول عملت إيه، أصلح اللي أقدر عليه، وأخطط هعمل إيه المرة الجاية.",
+    "why_it_matters_en": "Owning my choices builds trust and helps me grow.",
+    "why_it_matters_ar": "لما أتحمل اختياري الناس بتثق فيا وأنا بتعلم.",
+    "vocabulary": [
+     {
+      "en": "own",
+      "ar": "يتحمل"
+     },
+     {
+      "en": "sorry",
+      "ar": "آسف"
+     },
+     {
+      "en": "fix",
+      "ar": "يصلح"
+     },
+     {
+      "en": "next time",
+      "ar": "المرة الجاية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a consequence?",
+     "question_ar": "يعني إيه نتيجة؟",
+     "expected": "Something that happens after a choice."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L05.s3.1",
+      "belief_en": "Owning my choice means I will be punished.",
+      "belief_ar": "لو اعترفت يبقى هتعاقب.",
+      "fix_en": "Show that owning up often makes things easier to fix and builds trust."
+     },
+     {
+      "id": "mc.life.L05.s3.2",
+      "belief_en": "If I blame someone else, the problem goes away.",
+      "belief_ar": "لو لمت حد تاني المشكلة تخلص.",
+      "fix_en": "Blame does not fix the broken thing; a plan does."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Aya played ball inside and knocked over her grandma's plant pot.",
+     "steps_en": [
+      "Say it: 'Teta, I knocked over your plant while playing ball.'",
+      "Sorry: 'I am sorry.'",
+      "Fix: she helps put the soil back in the pot.",
+      "Next time: 'I will play ball outside.'"
+     ],
+     "answer_en": "Aya says what she did, says sorry, helps fix it, and plans for next time.",
+     "summary_ar": "آية قالت عملت إيه، اعتذرت، ساعدت تصلح، وقالت هتلعب برا المرة الجاية."
+    },
+    "concrete_representation": "Four footprints on the floor: say it, sorry, fix it, next time.",
+    "transfer_contexts": [
+     "Forgetting to give a parent a note from school.",
+     "Breaking a friend's pencil by accident."
+    ],
+    "mastery_evidence": [
+     "Uses the 4 steps in role-play.",
+     "Suggests a fix that fits the problem.",
+     "Says a 'next time' plan."
+    ],
+    "accuracy_notes": [
+     "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+     "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault."
+    ],
+    "source_refs": [
+     "CASEL: Responsible decision-making",
+     "CASEL: Self-management"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L05.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L05.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L05.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L05.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L05.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L05.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep examples everyday and low-stakes at band A.",
+    "Do not use fear-based consequences."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L05.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep examples everyday and low-stakes at band A.",
+    "Do not use fear-based consequences."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L05.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep examples everyday and low-stakes at band A.",
+    "Do not use fear-based consequences."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L05.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Keep examples everyday and low-stakes at band A.",
+    "Do not use fear-based consequences."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L05.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+    "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L05.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+    "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L05.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+    "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L05.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+    "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L05.s1",
+    "life.L05.s2",
+    "life.L05.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices.",
+    "Keep examples everyday and low-stakes at band A.",
+    "Do not use fear-based consequences.",
+    "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+    "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L05.s1",
+    "life.L05.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices.",
+    "Keep examples everyday and low-stakes at band A.",
+    "Do not use fear-based consequences."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L05.s3",
+    "life.L05.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+    "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault.",
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L05.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L05.s1",
+    "life.L05.s2",
+    "life.L05.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Money amounts are illustrative examples.",
+    "Do not shame any choice; there is no single correct answer in preference choices.",
+    "Keep examples everyday and low-stakes at band A.",
+    "Do not use fear-based consequences.",
+    "No shaming language; avoid banned copy like 'غلط!' or 'فاشل'.",
+    "Never ask a child to own something unsafe that happened to them (e.g. bullying); that is not their fault."
+   ]
+  }
+ ]
+}

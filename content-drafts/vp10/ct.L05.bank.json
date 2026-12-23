@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 5,
+ "skills": {
+  "ct.L05.s1": {
+   "intro": {"ar": "يلا نفرق بين الحقيقي والخيالي.", "en": "Let's tell real from pretend."},
+   "worked": {"ar": "أسد في الجنينة حقيقي. أسد طاير خيالي.", "en": "A zoo lion is real. A flying lion is pretend."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الحاجات الحقيقية ممكن تحصل في دنيتنا.", "en": "Real things can happen in our world."}, "why": {"ar": "ممكن نشوفها بتحصل.", "en": "We can see them happen."}, "wrong_why": {"ar": "لأن كل شيء في التلفزيون حقيقي.", "en": "Because everything on TV is real."}},
+    {"id": "t2", "text": {"ar": "الحاجات الخيالية متألفة.", "en": "Pretend things are made up."}, "why": {"ar": "الناس بتتخيلها للمتعة.", "en": "People imagine them for fun."}, "wrong_why": {"ar": "لأن الأشياء الخيالية موجودة سرا.", "en": "Because pretend things exist in secret."}},
+    {"id": "t3", "text": {"ar": "أسد في الجنينة حقيقي.", "en": "A lion in the zoo is real."}, "why": {"ar": "ممكن نشوف أسد في الجنينة.", "en": "We can see a lion in a zoo."}, "wrong_why": {"ar": "لأن الأسد يظهر في الحواديت.", "en": "Because lions appear in stories."}},
+    {"id": "t4", "text": {"ar": "الفانوس اللي بيتكلم خيالي.", "en": "A talking lantern is pretend."}, "why": {"ar": "الفوانيس مبتتكلمش.", "en": "Lanterns cannot talk."}, "wrong_why": {"ar": "لأن الفانوس صغير.", "en": "Because a lantern is small."}},
+    {"id": "t5", "text": {"ar": "الفيديو ممكن يعرض حاجات خيالية.", "en": "A video can show pretend things."}, "why": {"ar": "الفيديوهات ممكن تتألف.", "en": "Videos can be made up."}, "wrong_why": {"ar": "لأن كل فيديو كارتون.", "en": "Because every video is a cartoon."}},
+    {"id": "t6", "text": {"ar": "الحواديت الخيالية ممكن تكون ممتعة.", "en": "Pretend stories can be fun."}, "why": {"ar": "بنستمتع بيها وإحنا عارفين إنها خيالية.", "en": "We enjoy them and know they are made up."}, "wrong_why": {"ar": "لأن الخيال أحسن من الحقيقي دائما.", "en": "Because pretend is always better than real."}},
+    {"id": "f1", "text": {"ar": "الفيديو دايما حقيقي.", "en": "A video is always real."}, "why": {"ar": "الفيديو ممكن يتألف.", "en": "A video can be made up."}, "wrong_why": {"ar": "لأن الكاميرا لا تخطئ.", "en": "Because a camera never gets it wrong."}},
+    {"id": "f2", "text": {"ar": "الحاجات الخيالية وحشة.", "en": "Pretend things are bad."}, "why": {"ar": "الحواديت والألعاب ممتعة.", "en": "Stories and games are fun."}, "wrong_why": {"ar": "لأن الحقيقي أهم دائما.", "en": "Because real things always matter more."}},
+    {"id": "f3", "text": {"ar": "أسد طاير فوق الأهرامات حقيقي.", "en": "A lion flying over pyramids is real."}, "why": {"ar": "الأسود مبتطيرش.", "en": "Lions cannot fly."}, "wrong_why": {"ar": "لأن الأهرامات حقيقية.", "en": "Because the pyramids are real."}},
+    {"id": "f4", "text": {"ar": "طفل راكب عجلة خيالي.", "en": "A child riding a bike is pretend."}, "why": {"ar": "الأطفال بيركبوا عجل في الحقيقة.", "en": "Children ride bikes in real life."}, "wrong_why": {"ar": "لأن العجلة لعبة.", "en": "Because a bike is a toy."}},
+    {"id": "f5", "text": {"ar": "صورة معدلة مضحكة دايما حقيقية.", "en": "A funny edited photo is always real."}, "why": {"ar": "الصور ممكن تتعدل.", "en": "Photos can be edited."}, "wrong_why": {"ar": "لأن الصورة جاءت من هاتف.", "en": "Because the photo came from a phone."}},
+    {"id": "f6", "text": {"ar": "قطة الكارتون ممكن تتكلم بجد.", "en": "A cartoon cat can really talk."}, "why": {"ar": "قطط الكارتون متألفة.", "en": "Cartoon cats are made up."}, "wrong_why": {"ar": "لأن الكارتون يصور الحياة كما هي.", "en": "Because cartoons show life as it is."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "على مركب النيل: أنهي واحد حقيقي؟", "en": "On the Nile boat: which is real?"}, "options": [{"id": "a", "text": {"ar": "سمكة تقود المركب.", "en": "A fish drives the boat."}}, {"id": "b", "text": {"ar": "مركب يبحر في النهر.", "en": "A boat sails on the river."}}, {"id": "c", "text": {"ar": "مركب يطير إلى القمر.", "en": "A boat flies to the moon."}}], "answer": "b", "explain": {"ar": "المراكب بتمشي في الأنهار.", "en": "Boats sail on rivers."}},
+    {"id": "c2", "stem": {"ar": "في المخبز: أنهي واحد خيالي؟", "en": "In the bakery: which is pretend?"}, "options": [{"id": "a", "text": {"ar": "الخباز يخبز العيش.", "en": "A baker bakes bread."}}, {"id": "b", "text": {"ar": "الخباز يبيع الكعك.", "en": "A baker sells cakes."}}, {"id": "c", "text": {"ar": "العيش يغني أغنية.", "en": "Bread sings a song."}}], "answer": "c", "explain": {"ar": "العيش مبيغنيش.", "en": "Bread cannot sing."}},
+    {"id": "c3", "stem": {"ar": "في المزرعة: أنهي واحد حقيقي؟", "en": "On the farm: which is real?"}, "options": [{"id": "a", "text": {"ar": "بقرة تعطي اللبن.", "en": "A cow gives milk."}}, {"id": "b", "text": {"ar": "بقرة تقرأ كتابا.", "en": "A cow reads a book."}}, {"id": "c", "text": {"ar": "دجاجة تقود جرارا.", "en": "A hen drives a tractor."}}], "answer": "a", "explain": {"ar": "البقرة بتدي لبن في الحقيقة.", "en": "A cow gives milk in real life."}},
+    {"id": "c4", "stem": {"ar": "في المتحف: أنهي واحد خيالي؟", "en": "In the museum: which is pretend?"}, "options": [{"id": "a", "text": {"ar": "مرشد يعرض مزهرية.", "en": "A guide shows a vase."}}, {"id": "b", "text": {"ar": "تمثال يحكي نكتة.", "en": "A statue tells a joke."}}, {"id": "c", "text": {"ar": "طفل ينظر إلى العملات.", "en": "A child looks at coins."}}], "answer": "b", "explain": {"ar": "التماثيل مبتحكيش نكت.", "en": "Statues cannot tell jokes."}},
+    {"id": "c5", "stem": {"ar": "فيديو فيه عربية طايرة. هل هو حقيقي؟", "en": "A video shows a flying car. Is it real?"}, "options": [{"id": "a", "text": {"ar": "نعم، الفيديو دائما حقيقي.", "en": "Yes, videos are always real."}}, {"id": "b", "text": {"ar": "نعم، لأنني رأيته.", "en": "Yes, because I saw it."}}, {"id": "c", "text": {"ar": "ربما لا، الفيديو قد يكون مؤلفا.", "en": "Maybe not, videos can be made up."}}], "answer": "c", "explain": {"ar": "الفيديوهات ممكن تتألف.", "en": "Videos can be made up."}},
+    {"id": "c6", "stem": {"ar": "أنهي واحد حدوتة خيالية؟", "en": "Which one is a pretend story?"}, "options": [{"id": "a", "text": {"ar": "فانوس يتكلم ويحكي حدوتة.", "en": "A lantern talks and tells a tale."}}, {"id": "b", "text": {"ar": "فانوس معلق عند الشباك.", "en": "A lantern hangs by a window."}}, {"id": "c", "text": {"ar": "فانوس ينير الشارع.", "en": "A lantern lights the street."}}], "answer": "a", "explain": {"ar": "الفوانيس مبتتكلمش.", "en": "Lanterns cannot talk."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات التفرقة بين حقيقي وخيالي.", "en": "Order the steps to sort real or pretend."}, "items": [{"id": "i1", "text": {"ar": "ننظر إلى الصورة.", "en": "Look at the picture."}}, {"id": "i2", "text": {"ar": "نسأل: هل يحدث هذا في دنيانا؟", "en": "Ask: can this happen in our world?"}}, {"id": "i3", "text": {"ar": "نقرر: حقيقي أم خيالي.", "en": "Decide: real or pretend."}}, {"id": "i4", "text": {"ar": "نقول السبب.", "en": "Say why."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في الأسد الطاير.", "en": "Order the thinking about a flying lion."}, "items": [{"id": "i1", "text": {"ar": "نرى أسدا يطير.", "en": "We see a lion flying."}}, {"id": "i2", "text": {"ar": "نسأل: هل تطير الأسود؟", "en": "We ask: can lions fly?"}}, {"id": "i3", "text": {"ar": "الأسود لا تطير.", "en": "Lions cannot fly."}}, {"id": "i4", "text": {"ar": "إذن هو خيالي.", "en": "So it is pretend."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى ما تعرضه الصورة.", "en": "Look at what the picture shows."},
+    {"ar": "فكر: هل يمكن أن يحدث هذا في دنيانا؟", "en": "Think: can this happen in our world?"},
+    {"ar": "فكر فيما تستطيع الحيوانات والأشياء فعله.", "en": "Think what animals and things can do."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الحقيقي والخيالي؟", "en": "What did you learn about real and pretend?"},
+    {"ar": "هتفرق بينهم فين النهارده؟", "en": "Where will you tell them apart today?"}
+   ]
+  },
+  "ct.L05.s2": {
+   "intro": {"ar": "يلا نسأل: عرفنا إزاي؟", "en": "Let's ask: how do we know?"},
+   "worked": {"ar": "تلميذ سمع: مفيش مدرسة بكرة. سأل: عرفنا إزاي؟", "en": "A pupil heard: no school tomorrow. How do we know?"},
+   "statements": [
+    {"id": "t1", "text": {"ar": "لما نسمع حاجة جديدة، نسأل: عرفنا إزاي؟", "en": "With a new claim, we ask: how do we know?"}, "why": {"ar": "بنتأكد إن الكلام صح.", "en": "It checks if a claim is true."}, "wrong_why": {"ar": "لأن السؤال يعني أننا لا نصدق أحدا.", "en": "Because it means we trust nobody."}},
+    {"id": "t2", "text": {"ar": "إننا نشوف الحاجة طريقة نعرف بيها.", "en": "Seeing something is a way to know."}, "why": {"ar": "حد شافها بتحصل.", "en": "Someone saw it happen."}, "wrong_why": {"ar": "لأن العين لا تخطئ أبدا.", "en": "Because eyes never make mistakes."}},
+    {"id": "t3", "text": {"ar": "القياس طريقة نعرف بيها.", "en": "Measuring is a way to know."}, "why": {"ar": "المسطرة بتدينا رقم.", "en": "A ruler gives a number."}, "wrong_why": {"ar": "لأن المسطرة تخمن النتيجة.", "en": "Because a ruler guesses the result."}},
+    {"id": "t4", "text": {"ar": "مكان موثوق ممكن يقولنا.", "en": "A trusted place can tell us."}, "why": {"ar": "كلامه طلع صح قبل كده.", "en": "It has been right before."}, "wrong_why": {"ar": "لأن الأماكن الكبيرة دائما صح.", "en": "Because big places are always right."}},
+    {"id": "t5", "text": {"ar": "الإشاعة كلام محدش اتأكد منه.", "en": "A rumour is a claim nobody checked."}, "why": {"ar": "محدش شافه أو قاسه.", "en": "No one saw or measured it."}, "wrong_why": {"ar": "لأن الإشاعة كاذبة دائما.", "en": "Because a rumour is always false."}},
+    {"id": "t6", "text": {"ar": "بنسأل بلطف، مش بقلة أدب.", "en": "We ask kindly, not rudely."}, "why": {"ar": "الأسئلة اللطيفة بتساعد الكل.", "en": "Kind questions help everyone."}, "wrong_why": {"ar": "لأن السؤال يزعج الناس دائما.", "en": "Because questions always annoy people."}},
+    {"id": "f1", "text": {"ar": "لو صاحبي قال يبقى عرفنا.", "en": "If a friend said it, we know."}, "why": {"ar": "نسأل صاحبنا عرف إزاي.", "en": "We ask how the friend knows."}, "wrong_why": {"ar": "لأن الأصدقاء لا يخطئون.", "en": "Because friends never get things wrong."}},
+    {"id": "f2", "text": {"ar": "سؤال عرفنا إزاي قلة أدب.", "en": "Asking how we know is rude."}, "why": {"ar": "ممكن نسأله بلطف.", "en": "We can ask it kindly."}, "wrong_why": {"ar": "لأن الكبار لا يحبون الأسئلة.", "en": "Because grown-ups dislike questions."}},
+    {"id": "f3", "text": {"ar": "ناس كتير بتقوله يبقى صح.", "en": "Many people say it: it is true."}, "why": {"ar": "ناس كتير ممكن تكرر إشاعة.", "en": "Many people can repeat a rumour."}, "wrong_why": {"ar": "لأن الكثرة تعني الصواب.", "en": "Because many means correct."}},
+    {"id": "f4", "text": {"ar": "الإشاعة مش محتاجة تأكد.", "en": "A rumour needs no checking."}, "why": {"ar": "بنتأكد قبل ما نصدق.", "en": "We check before we believe."}, "wrong_why": {"ar": "لأن الجميع يعرف الإشاعة.", "en": "Because everyone knows the rumour."}},
+    {"id": "f5", "text": {"ar": "الكلام صح لو مثير.", "en": "A claim is true if it is exciting."}, "why": {"ar": "الإثارة مش بتثبت إنه صح.", "en": "Excitement does not show it is true."}, "wrong_why": {"ar": "لأن الأخبار المهمة تكون مثيرة.", "en": "Because important news is exciting."}},
+    {"id": "f6", "text": {"ar": "مش محتاجين نتأكد من حاجة.", "en": "We never need to check anything."}, "why": {"ar": "التأكد بيحمينا من الإشاعات.", "en": "Checking keeps us safe from rumours."}, "wrong_why": {"ar": "لأن كل ما نسمعه صحيح.", "en": "Because all we hear is true."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "صاحبنا قال: المخيم هيتنقل بكرة. نسأل إيه؟", "en": "A friend says: the camp moves tomorrow. What do we ask?"}, "options": [{"id": "a", "text": {"ar": "كيف عرفنا ذلك؟", "en": "How do we know?"}}, {"id": "b", "text": {"ar": "نصدق لأن صاحبنا قال.", "en": "Believe it, a friend said it."}}, {"id": "c", "text": {"ar": "نخبر باقي المخيم الآن.", "en": "Tell the rest of the camp."}}], "answer": "a", "explain": {"ar": "السؤال بيوصلنا للمصدر.", "en": "The question leads us to the source."}},
+    {"id": "c2", "stem": {"ar": "رسالة تقول: المترو مجاني النهارده. نعمل إيه؟", "en": "A message says: the metro is free today. What next?"}, "options": [{"id": "a", "text": {"ar": "نخبر الجميع فورا.", "en": "Tell everyone at once."}}, {"id": "b", "text": {"ar": "نتحقق من موقع المترو الرسمي.", "en": "Check the official metro site."}}, {"id": "c", "text": {"ar": "نصدقها لأنها مثيرة.", "en": "Believe it, it is exciting."}}], "answer": "b", "explain": {"ar": "الموقع الرسمي هو المكان الموثوق.", "en": "The official site is the trusted place."}},
+    {"id": "c3", "stem": {"ar": "تلميذ قال: المكتبة بتقفل الضهر. نعمل إيه الأول؟", "en": "A pupil says: the library closes at noon. What first?"}, "options": [{"id": "a", "text": {"ar": "نخبر المدرسة كلها.", "en": "Tell the whole school."}}, {"id": "b", "text": {"ar": "نصدقه لأنه من مدرستنا.", "en": "Believe it, it is from our school."}}, {"id": "c", "text": {"ar": "نسأل: كيف عرف ذلك؟", "en": "Ask: how do they know?"}}], "answer": "c", "explain": {"ar": "نسأل الأول، وبعدين نقرر.", "en": "We ask first, then we decide."}},
+    {"id": "c4", "stem": {"ar": "سمعنا إن المعرض يبدأ الساعة 9. إزاي نتأكد؟", "en": "We heard the fair starts at 9. How can we check?"}, "options": [{"id": "a", "text": {"ar": "نقرأ لافتة المعرض الرسمية.", "en": "Read the official fair sign."}}, {"id": "b", "text": {"ar": "نصدق لأن الكل يقوله.", "en": "Believe it, everyone says it."}}, {"id": "c", "text": {"ar": "نصدق أول من قال لنا.", "en": "Believe whoever told us first."}}], "answer": "a", "explain": {"ar": "اللافتة الرسمية مصدر موثوق.", "en": "The official sign is a trusted source."}},
+    {"id": "c5", "stem": {"ar": "صاحبنا حكى إشاعة. نسأله إيه؟", "en": "A friend told a rumour. What do we ask?"}, "options": [{"id": "a", "text": {"ar": "هل هي مثيرة؟", "en": "Is it exciting?"}}, {"id": "b", "text": {"ar": "هل رأيتها بنفسك؟", "en": "Did you see it yourself?"}}, {"id": "c", "text": {"ar": "هل ستخبر الآخرين؟", "en": "Will you tell others?"}}], "answer": "b", "explain": {"ar": "بنرجع لمين شاف الحاجة.", "en": "We trace back to who saw it."}},
+    {"id": "c6", "stem": {"ar": "هل الطاولة طولها 1 متر؟ عرفنا إزاي؟", "en": "Is the table 1 metre long? How do we know?"}, "options": [{"id": "a", "text": {"ar": "نخمن بالنظر.", "en": "Guess by looking."}}, {"id": "b", "text": {"ar": "نسأل صديقا يخمن.", "en": "Ask a friend to guess."}}, {"id": "c", "text": {"ar": "نقيسها بالشريط.", "en": "Measure it with a tape."}}], "answer": "c", "explain": {"ar": "القياس بيدينا رقم صح.", "en": "Measuring gives a true number."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات التعامل مع كلام جديد.", "en": "Order the steps for a new claim."}, "items": [{"id": "i1", "text": {"ar": "نسمع كلاما جديدا.", "en": "Hear a new claim."}}, {"id": "i2", "text": {"ar": "نسأل: كيف عرفنا؟", "en": "Ask: how do we know?"}}, {"id": "i3", "text": {"ar": "نرجع إلى مصدره.", "en": "Trace it back to its source."}}, {"id": "i4", "text": {"ar": "نتأكد من مكان موثوق.", "en": "Check with a trusted place."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في خبر المدرسة.", "en": "Order the thinking about the school news."}, "items": [{"id": "i1", "text": {"ar": "زميل يقول: لا مدرسة غدا.", "en": "A classmate says: no school tomorrow."}}, {"id": "i2", "text": {"ar": "وصله الخبر من زميل آخر في الصف.", "en": "They heard it from another classmate."}}, {"id": "i3", "text": {"ar": "لم ير أحد رسالة رسمية.", "en": "No one has seen an official message."}}, {"id": "i4", "text": {"ar": "إذن نسأل المدرس.", "en": "So we ask the teacher."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر: كيف عرف المتحدث ذلك؟", "en": "Think: how did the speaker find out?"},
+    {"ar": "فكر: هل رآه أحد أو قاسه أو قرأه؟", "en": "Think: did someone see, measure or read it?"},
+    {"ar": "فكر: أين نستطيع أن نتأكد منه؟", "en": "Think: where can we check it?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه من سؤال عرفنا إزاي؟", "en": "What did you learn from that question?"},
+    {"ar": "هتسأل السؤال ده امتى؟", "en": "When will you ask this question?"}
+   ]
+  },
+  "ct.L05.s3": {
+   "intro": {"ar": "يلا نعرف نسأل مين ونصدق مين.", "en": "Let's learn who to ask and trust."},
+   "worked": {"ar": "الدكتور بيعرف الصحة. نسأله مع ماما.", "en": "A doctor knows about health. We ask with a parent."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المصدر الموثوق فاهم في الموضوع.", "en": "A trusted source knows the topic."}, "why": {"ar": "كلامه طلع صح قبل كده.", "en": "It has been right before."}, "wrong_why": {"ar": "لأن المصدر الموثوق مشهور.", "en": "Because a trusted source is famous."}},
+    {"id": "t2", "text": {"ar": "المدرس مصدر موثوق للمدرسة.", "en": "A teacher is a trusted source for school."}, "why": {"ar": "المدرس عارف المدرسة.", "en": "A teacher knows the school."}, "wrong_why": {"ar": "لأن المدرس أكبر من التلاميذ.", "en": "Because a teacher is older than pupils."}},
+    {"id": "t3", "text": {"ar": "الموقع الرسمي ممكن نثق فيه.", "en": "An official website can be trusted."}, "why": {"ar": "بيديره المسؤولون الحقيقيون.", "en": "The real officials run it."}, "wrong_why": {"ar": "لأن اسمه فيه كلمة رسمي.", "en": "Because its name says official."}},
+    {"id": "t4", "text": {"ar": "نسأل أمين المكتبة عن الكتب.", "en": "Ask a librarian about books."}, "why": {"ar": "أمين المكتبة عارف الكتب.", "en": "A librarian knows books."}, "wrong_why": {"ar": "لأن أمين المكتبة يعرف كل شيء.", "en": "Because a librarian knows everything."}},
+    {"id": "t5", "text": {"ar": "لاعب الكورة يعلمنا الكورة.", "en": "A footballer can teach football."}, "why": {"ar": "الكورة هي مجاله.", "en": "Football is their topic."}, "wrong_why": {"ar": "لأن اللاعب مشهور في كل شيء.", "en": "Because a player is famous for everything."}},
+    {"id": "t6", "text": {"ar": "الشخص الغريب على الإنترنت مش موثوق.", "en": "A stranger online is not trusted."}, "why": {"ar": "إحنا منعرفوش.", "en": "We do not know them."}, "wrong_why": {"ar": "لأن الإنترنت كله مزيف.", "en": "Because the whole internet is fake."}},
+    {"id": "f1", "text": {"ar": "المشاهير بيعرفوا كل حاجة.", "en": "Famous people know about everything."}, "why": {"ar": "نختار المصدر حسب الموضوع.", "en": "We match the source to the topic."}, "wrong_why": {"ar": "لأن الشهرة تعني العلم.", "en": "Because fame means knowledge."}},
+    {"id": "f2", "text": {"ar": "أي كبير مصدر موثوق.", "en": "Any adult is a trusted source."}, "why": {"ar": "الموثوق معروف ومتخصص.", "en": "Trusted means known and expert."}, "wrong_why": {"ar": "لأن الكبار تعلموا كل شيء.", "en": "Because adults learned everything."}},
+    {"id": "f3", "text": {"ar": "الكارتون مصدر موثوق.", "en": "A cartoon is a trusted source."}, "why": {"ar": "الكارتون متألف.", "en": "Cartoons are made up."}, "wrong_why": {"ar": "لأن الكارتون يعلمنا أشياء.", "en": "Because cartoons teach us things."}},
+    {"id": "f4", "text": {"ar": "التخمين مصدر موثوق.", "en": "A guess is a trusted source."}, "why": {"ar": "محدش اتأكد من التخمين.", "en": "No one checked a guess."}, "wrong_why": {"ar": "لأن التخمين يأتي من التفكير.", "en": "Because a guess comes from thinking."}},
+    {"id": "f5", "text": {"ar": "لاعب الكورة موثوق في الدواء.", "en": "A footballer is trusted about medicine."}, "why": {"ar": "نسأل الدكتور عن الصحة.", "en": "We ask a doctor about health."}, "wrong_why": {"ar": "لأن اللاعب قوي وصحي.", "en": "Because a player is strong and healthy."}},
+    {"id": "f6", "text": {"ar": "الإشاعة مصدر موثوق.", "en": "A rumour is a trusted source."}, "why": {"ar": "محدش اتأكد من الإشاعة.", "en": "No one checked a rumour."}, "wrong_why": {"ar": "لأن الإشاعة تأتي من ناس كثيرين.", "en": "Because a rumour comes from many people."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في عيادة الحي: مين بيعرف عن الصحة؟", "en": "At the clinic: who knows about health?"}, "options": [{"id": "a", "text": {"ar": "شخصية كارتون", "en": "A cartoon character"}}, {"id": "b", "text": {"ar": "الدكتور", "en": "The doctor"}}, {"id": "c", "text": {"ar": "شخص غريب في دردشة اللعبة", "en": "A stranger in the game chat"}}], "answer": "b", "explain": {"ar": "الدكتور متخصص في الصحة.", "en": "The doctor is an expert in health."}},
+    {"id": "c2", "stem": {"ar": "مين عارف إن كانت السباحة آمنة هنا؟", "en": "Who knows if swimming is safe here?"}, "options": [{"id": "a", "text": {"ar": "صديق يخمن", "en": "A friend guessing"}}, {"id": "b", "text": {"ar": "مغني مشهور", "en": "A famous singer"}}, {"id": "c", "text": {"ar": "المنقذ على الشاطئ", "en": "The lifeguard"}}], "answer": "c", "explain": {"ar": "المنقذ متخصص في الأمان.", "en": "The lifeguard is an expert in safety."}},
+    {"id": "c3", "stem": {"ar": "في استوديو الألعاب: من يعرف اللعبة؟", "en": "In the studio: who knows our game?"}, "options": [{"id": "a", "text": {"ar": "دليل اللعبة الرسمي", "en": "The official game guide"}}, {"id": "b", "text": {"ar": "شخص غريب في الدردشة", "en": "A stranger in chat"}}, {"id": "c", "text": {"ar": "إشاعة من صديق", "en": "A friend's rumour"}}], "answer": "a", "explain": {"ar": "الدليل الرسمي بيعرف اللعبة.", "en": "The official guide knows the game."}},
+    {"id": "c4", "stem": {"ar": "مين يصلح ذراع الروبوت؟", "en": "Who can fix the robot's arm?"}, "options": [{"id": "a", "text": {"ar": "خباز مشهور", "en": "A famous baker"}}, {"id": "b", "text": {"ar": "مدرس الروبوتات", "en": "The robotics teacher"}}, {"id": "c", "text": {"ar": "قط كارتون", "en": "A cartoon cat"}}], "answer": "b", "explain": {"ar": "مدرس الروبوتات متخصص في الموضوع.", "en": "The robotics teacher is an expert here."}},
+    {"id": "c5", "stem": {"ar": "فين نتعلم عن النيل؟", "en": "Where can we learn about the Nile?"}, "options": [{"id": "a", "text": {"ar": "سمكة كارتون تتكلم", "en": "A talking cartoon fish"}}, {"id": "b", "text": {"ar": "إشاعة وقت الغداء", "en": "A rumour at lunch"}}, {"id": "c", "text": {"ar": "أمين مكتبة المدرسة", "en": "The school librarian"}}], "answer": "c", "explain": {"ar": "أمين المكتبة بيعرف الكتب.", "en": "The librarian knows the books."}},
+    {"id": "c6", "stem": {"ar": "نسأل مين عن مواعيد المترو؟", "en": "Who do we ask about metro times?"}, "options": [{"id": "a", "text": {"ar": "موقع المترو الرسمي", "en": "The official metro site"}}, {"id": "b", "text": {"ar": "شخص غريب على الإنترنت", "en": "A stranger online"}}, {"id": "c", "text": {"ar": "ممثل مشهور", "en": "A famous actor"}}], "answer": "a", "explain": {"ar": "الموقع الرسمي هو المصدر.", "en": "The official site is the source."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات اختيار مصدر.", "en": "Order the steps to pick a source."}, "items": [{"id": "i1", "text": {"ar": "نفكر في السؤال.", "en": "Think about the question."}}, {"id": "i2", "text": {"ar": "نسأل: من يعرف هذا الموضوع؟", "en": "Ask: who knows this topic?"}}, {"id": "i3", "text": {"ar": "نتأكد أن كلامه كان صحيحا.", "en": "Check they have been right before."}}, {"id": "i4", "text": {"ar": "نختاره مصدرا.", "en": "Choose them as the source."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات معرفة موعد المترو.", "en": "Order the steps to learn the metro time."}, "items": [{"id": "i1", "text": {"ar": "نريد معرفة موعد المترو.", "en": "We want to know the metro time."}}, {"id": "i2", "text": {"ar": "نبحث عن الموقع الرسمي.", "en": "We look for the official site."}}, {"id": "i3", "text": {"ar": "نفتح الموقع الرسمي.", "en": "We open the official site."}}, {"id": "i4", "text": {"ar": "نقرأ الموعد هناك.", "en": "We read the time there."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر في موضوع السؤال.", "en": "Think about the topic of the question."},
+    {"ar": "اسأل: من يعرف هذا الموضوع جيدا؟", "en": "Ask: who knows this topic well?"},
+    {"ar": "اسأل: هل كان كلام هذا المصدر صحيحا قبل ذلك؟", "en": "Ask: has this source been right before?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن المصادر الموثوقة؟", "en": "What did you learn about trusted sources?"},
+    {"ar": "هتسأل مين لما تحتاج إجابة؟", "en": "Who will you ask for answers?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "تحقيق في حملة الخير", "en": "Charity Drive Investigation"},
+  "stem": {"ar": "سمعنا إن الحملة يوم الجمعة. رتب الخطوات.", "en": "We heard the drive is on Friday. Order the steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اسمع الكلام: الحملة يوم الجمعة.", "en": "Hear the claim: the drive is Friday."}},
+   {"id": "p2", "text": {"ar": "اسأل: كيف عرفنا؟", "en": "Ask: how do we know?"}},
+   {"id": "p3", "text": {"ar": "ابحث عن مصدر موثوق: صفحة الحملة الرسمية.", "en": "Find a trusted source: the official page."}},
+   {"id": "p4", "text": {"ar": "افتح الصفحة وتأكد من اليوم.", "en": "Open the page and check the day."}}
+  ],
+  "hints": [
+   {"ar": "كل خطوة تستخدم الخطوة التي قبلها.", "en": "Each step uses the one before it."},
+   {"ar": "فكر فيما تحتاج إليه أولا.", "en": "Think about what you need first."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "غداء العائلة", "en": "Family lunch"}, "stem": {"ar": "قريب بيعرض فيديو جمل طاير. نسأل إيه؟", "en": "A cousin shows a flying camel video. What do we ask?"}, "options": [{"id": "a", "text": {"ar": "كم إعجابا حصل عليه؟", "en": "How many likes does it have?"}}, {"id": "b", "text": {"ar": "هل الجمل لطيف؟", "en": "Is the camel nice?"}}, {"id": "c", "text": {"ar": "كيف عرفنا أنه حقيقي؟", "en": "How do we know it is real?"}}], "answer": "c", "explain": {"ar": "الفيديوهات ممكن تتألف.", "en": "Videos can be made up."}},
+  {"id": "x2", "title": {"ar": "سوق الحي الشعبي", "en": "Neighbourhood market"}, "stem": {"ar": "إعلان فيه برتقالة بتتكلم. نتعلم عن البرتقال منين؟", "en": "An ad shows a talking orange. Where do we learn about oranges?"}, "options": [{"id": "a", "text": {"ar": "من البرتقالة المتكلمة", "en": "From the talking orange"}}, {"id": "b", "text": {"ar": "من مزارع نعرفه", "en": "From a farmer we know"}}, {"id": "c", "text": {"ar": "من شخص غريب على الإنترنت", "en": "From a stranger online"}}], "answer": "b", "explain": {"ar": "المزارع متخصص ومعروف لنا.", "en": "A farmer is an expert we know."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل", "en": "Sort the claims"},
+  "stem": {"ar": "صنف كل بطاقة في المكان المناسب.", "en": "Sort each card into the right place."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "حقيقي أو متأكد منه", "en": "Real or checked"}},
+   {"id": "no", "text": {"ar": "خيالي أو غير متأكد منه", "en": "Pretend or unchecked"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أسد في الجنينة", "en": "A lion in the zoo"}},
+   {"id": "m2", "text": {"ar": "فانوس يتكلم", "en": "A talking lantern"}},
+   {"id": "m3", "text": {"ar": "رسالة المدرسة الرسمية", "en": "The official school message"}},
+   {"id": "m4", "text": {"ar": "إشاعة لم يرها أحد", "en": "A rumour no one saw"}},
+   {"id": "m5", "text": {"ar": "طول قاسه شريط القياس", "en": "A length a tape measured"}},
+   {"id": "m6", "text": {"ar": "كلام شخص غريب على الإنترنت", "en": "A stranger's online words"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل يمكن أن يحدث؟ ومن تأكد منه؟", "en": "Ask: can it happen, and who checked?"},
+   {"ar": "فكر: من رأى أو قاس أو يعرف؟", "en": "Think: who saw, measured or knows?"}
+  ]
+ }
+}

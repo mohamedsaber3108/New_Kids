@@ -1,0 +1,245 @@
+{
+ "domain": "ai",
+ "level": 5,
+ "skills": {
+  "ai.L05.s1": {
+   "intro": {"ar": "أهلا! المساعد الصوتي بيسمع الكلمات.", "en": "Hi! A voice helper listens for words."},
+   "worked": {"ar": "بسملة قالت كلمة التشغيل. وبعدين المساعد شغل الأغاني.", "en": "Basmala said the wake word. Then the speaker played songs."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المساعد الصوتي يسمع عبر الميكروفون.", "en": "A voice helper listens through a microphone."}, "why": {"ar": "الميكروفون يلتقط صوتك.", "en": "The microphone catches your voice."}, "wrong_why": {"ar": "لأنه يقرأ حركة شفتيك.", "en": "Because it reads your lips."}},
+    {"id": "t2", "text": {"ar": "كلمة التشغيل تبدأ عمل المساعد.", "en": "A wake word starts the helper."}, "why": {"ar": "هو ينتظر هذه الكلمة أولا.", "en": "It listens for that word first."}, "wrong_why": {"ar": "لأن أي ضجة تشغله.", "en": "Because any loud noise starts it."}},
+    {"id": "t3", "text": {"ar": "هو يحول أصواتك إلى كلمات.", "en": "It turns your sounds into words."}, "why": {"ar": "بعد ذلك يطابق الكلمات بعمل.", "en": "Then it matches the words to an action."}, "wrong_why": {"ar": "لأنه يسمع المعنى مباشرة.", "en": "Because it hears the meaning directly."}},
+    {"id": "t4", "text": {"ar": "الكلمات تطابق عملا ما.", "en": "The words are matched to an action."}, "why": {"ar": "عبارة «شغل الأغاني» تبدأ قائمة تشغيل.", "en": "The words 'play songs' start a playlist."}, "wrong_why": {"ar": "لأنه يعرف ما تحب.", "en": "Because it knows what you like."}},
+    {"id": "t5", "text": {"ar": "المساعد قد يواصل الاستماع لكلمة التشغيل.", "en": "A helper may keep listening for its wake word."}, "why": {"ar": "لذلك ننتبه لما نقوله.", "en": "That is why we choose our words."}, "wrong_why": {"ar": "لأنه يسمع فقط حين يرد.", "en": "Because it only listens when it replies."}},
+    {"id": "t6", "text": {"ar": "هو لا يفهم مثل الإنسان.", "en": "It does not understand like a person."}, "why": {"ar": "يحول الكلام لنص ثم يطابقه.", "en": "It changes speech to text, then matches."}, "wrong_why": {"ar": "لأنه جهاز غير متصل بأي شيء.", "en": "Because it is not connected to anything."}},
+    {"id": "f1", "text": {"ar": "المساعد الصوتي يعرفك مثل صديق.", "en": "A voice helper knows you like a friend."}, "why": {"ar": "هو لا يعرفك أبدا.", "en": "It does not know you at all."}, "wrong_why": {"ar": "لأنه يسمع صوتك كل يوم.", "en": "Because it hears your voice every day."}},
+    {"id": "f2", "text": {"ar": "هو يسمع فقط حين يرد علينا.", "en": "It listens only when it talks back."}, "why": {"ar": "هو يواصل الاستماع لكلمة التشغيل.", "en": "It keeps listening for its wake word."}, "wrong_why": {"ar": "لأن السماعة الساكتة مطفأة.", "en": "Because a silent speaker is switched off."}},
+    {"id": "f3", "text": {"ar": "أي كلمة تشغل المساعد الصوتي.", "en": "Any word starts a voice helper."}, "why": {"ar": "هو ينتظر كلمته الخاصة.", "en": "It waits for its own wake word."}, "wrong_why": {"ar": "لأن كل الكلمات تبدو له متشابهة.", "en": "Because all words sound the same to it."}},
+    {"id": "f4", "text": {"ar": "هو يتصرف حسب الأصوات لا الكلمات.", "en": "It acts on sounds, not on words."}, "why": {"ar": "هو يحول الأصوات إلى كلمات أولا.", "en": "It turns sounds into words first."}, "wrong_why": {"ar": "لأن الكلمات بطيئة جدا.", "en": "Because words are too slow."}},
+    {"id": "f5", "text": {"ar": "المساعد دائما يعرض ما يسمعه.", "en": "A voice helper always shows what it hears."}, "why": {"ar": "قد يواصل الاستماع دون أن نرى.", "en": "It may keep listening without us seeing."}, "wrong_why": {"ar": "لأن ضوءا يضيء دائما.", "en": "Because a light always turns on."}},
+    {"id": "f6", "text": {"ar": "المساعد يفهم كل كلمة نقولها.", "en": "The helper understands every word we say."}, "why": {"ar": "قد يسمع خطأ أو يطابق عملا خاطئا.", "en": "It can mishear or match a wrong action."}, "wrong_why": {"ar": "لأنه تعلم كل الكلمات.", "en": "Because it learned every word."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "على المركب السماعة التجريبية أضاءت. سمعت إيه؟", "en": "On the boat, the pretend speaker lights up. What did it hear?"}, "options": [
+      {"id": "a", "text": {"ar": "أي كلمة نقولها", "en": "Any word we say"}},
+      {"id": "b", "text": {"ar": "كلمة التشغيل", "en": "Its wake word"}},
+      {"id": "c", "text": {"ar": "اسم المركب", "en": "The boat's name"}}], "answer": "b", "explain": {"ar": "السماعة التجريبية بتضيء لما تسمع كلمة التشغيل.", "en": "The pretend speaker lights up at the wake word."}},
+    {"id": "c2", "stem": {"ar": "بعد كلمة التشغيل، السماعة تعمل إيه؟", "en": "What does the speaker do next?"}, "options": [
+      {"id": "a", "text": {"ar": "تخمن حالتك المزاجية", "en": "It guesses your mood"}},
+      {"id": "b", "text": {"ar": "تقوم بإطفاء نفسها فورا", "en": "It switches itself off"}},
+      {"id": "c", "text": {"ar": "تحول الأصوات إلى كلمات", "en": "It turns sounds into words"}}], "answer": "c", "explain": {"ar": "بتحول الأصوات لكلمات وبعدين تطابقها.", "en": "It turns sounds into words, then matches them."}},
+    {"id": "c3", "stem": {"ar": "المساعد شغال في المزرعة. أنهي جملة صح؟", "en": "A helper is used on the farm. Which is true?"}, "options": [
+      {"id": "a", "text": {"ar": "يطابق الكلمات بعمل", "en": "It matches words to an action"}},
+      {"id": "b", "text": {"ar": "يفهمني مثل صديقي", "en": "It understands me like my friend"}},
+      {"id": "c", "text": {"ar": "يسمع حين يرد فقط", "en": "It listens only when it replies"}}], "answer": "a", "explain": {"ar": "هو بيطابق الكلمات بعمل، ومش بيفهم زينا.", "en": "It matches words to actions, not like us."}},
+    {"id": "c4", "stem": {"ar": "مين يساعدنا في إعدادات المساعد الصوتي؟", "en": "Who can help with a voice helper's settings?"}, "options": [
+      {"id": "a", "text": {"ar": "الجهاز نفسه يقرر", "en": "The device decides alone"}},
+      {"id": "b", "text": {"ar": "شخص بالغ نثق به", "en": "An adult we trust"}},
+      {"id": "c", "text": {"ar": "صديقنا الذي يسمع معنا", "en": "A friend who listens with us"}}], "answer": "b", "explain": {"ar": "نسأل شخصا بالغا نثق فيه.", "en": "We ask an adult we trust."}},
+    {"id": "c5", "stem": {"ar": "إيه اللي بتعمله كلمة التشغيل؟", "en": "What does the wake word do?"}, "options": [
+      {"id": "a", "text": {"ar": "تجعلها تفهمنا مثل صديق", "en": "It makes it understand us like a friend"}},
+      {"id": "b", "text": {"ar": "تجعلها تسمع فقط حين ترد", "en": "It makes it listen only when it replies"}},
+      {"id": "c", "text": {"ar": "تجعلها تستمع لأمر", "en": "It makes it listen for a command"}}], "answer": "c", "explain": {"ar": "كلمة التشغيل بتخلي المساعد يستمع للأمر.", "en": "The wake word makes it listen for a command."}},
+    {"id": "c6", "stem": {"ar": "المساعد سمع شغل الأغاني. هيعمل إيه؟", "en": "A voice helper hears the words 'play songs'. What action?"}, "options": [
+      {"id": "a", "text": {"ar": "يبدأ قائمة أغان", "en": "Start a playlist"}},
+      {"id": "b", "text": {"ar": "يعرف ماذا تحب ويختار", "en": "It picks what you like"}},
+      {"id": "c", "text": {"ar": "يتصل بصديق", "en": "Call a friend"}}], "answer": "a", "explain": {"ar": "الكلمات بتطابق عمل تشغيل الأغاني.", "en": "The words match the action of playing songs."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات الأمر الصوتي.", "en": "Order the steps of a voice command."}, "items": [
+      {"id": "i1", "text": {"ar": "نقول كلمة التشغيل ثم الأمر", "en": "We say the wake word, then a command"}},
+      {"id": "i2", "text": {"ar": "الميكروفون يلتقط الأصوات", "en": "The microphone catches the sounds"}},
+      {"id": "i3", "text": {"ar": "الأصوات تصبح كلمات", "en": "The sounds become words"}},
+      {"id": "i4", "text": {"ar": "الكلمات تبدأ عملا", "en": "The words start an action"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات الحذر قرب المساعد.", "en": "Order the steps for care near a helper."}, "items": [
+      {"id": "i1", "text": {"ar": "ننتبه أن المساعد قريب", "en": "We notice the helper is nearby"}},
+      {"id": "i2", "text": {"ar": "نتوقف ونفكر قبل الكلام", "en": "We stop and think before speaking"}},
+      {"id": "i3", "text": {"ar": "نقول ما ليس خاصا فقط", "en": "We say only what is not private"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا نفكر في طريق صوتنا.", "en": "Think about the path of your voice."},
+    {"ar": "أي جزء يلتقط الصوت؟", "en": "Which part catches the sound?"},
+    {"ar": "هيا نتذكر ما يحدث لصوتنا بعد ذلك.", "en": "Remember what happens to the sound next."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن المساعد الصوتي؟", "en": "What did you learn about voice helpers?"},
+    {"ar": "هتسأل مين عن إعداداته؟", "en": "Who will you ask about its settings?"}
+   ]
+  },
+  "ai.L05.s2": {
+   "intro": {"ar": "أهلا! الآلة ممكن تسمع الكلام غلط.", "en": "Hi! Machines can mishear words."},
+   "worked": {"ar": "جودي قالت 8، والشاشة كتبت 18.", "en": "Judy said 8, but the screen showed 18."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الآلة قد تسمع الكلمات خطأ.", "en": "Machines can mishear words."}, "why": {"ar": "الضجة قد تخفي الكلمات.", "en": "Noise can hide the words."}, "wrong_why": {"ar": "لأن الآلات لا تستمع بعناية.", "en": "Because machines do not listen carefully."}},
+    {"id": "t2", "text": {"ar": "الضجة قد تجعل الآلة تسمع خطأ.", "en": "Noise can make a machine mishear."}, "why": {"ar": "صوت التلفزيون اختلط بالصوت.", "en": "The TV mixed in with the voice."}, "wrong_why": {"ar": "لأن الضجة تكسر الميكروفون.", "en": "Because noise breaks the microphone."}},
+    {"id": "t3", "text": {"ar": "الكلام السريع قد يربك الآلة.", "en": "Fast speech can make a machine mishear."}, "why": {"ar": "الكلمات تختلط ببعضها.", "en": "The words run together."}, "wrong_why": {"ar": "لأن الآلات لا تسمع الأرقام.", "en": "Because machines cannot hear numbers."}},
+    {"id": "t4", "text": {"ar": "الكلمات النادرة أصعب على الآلة.", "en": "Rare words are harder for a machine."}, "why": {"ar": "تدربت عليها قليلا.", "en": "It had little practice with them."}, "wrong_why": {"ar": "لأن الكلمات النادرة قصيرة جدا.", "en": "Because rare words are too short."}},
+    {"id": "t5", "text": {"ar": "نراجع الكلمات على الشاشة قبل الإرسال.", "en": "We check the words on the screen before sending."}, "why": {"ar": "قد تكون كلمة كتبت خطأ.", "en": "It may have typed a wrong word."}, "wrong_why": {"ar": "لأن الشاشة تتغير بعد الإرسال.", "en": "Because the screen changes after sending."}},
+    {"id": "t6", "text": {"ar": "الجملة نفسها تسمع صحيحة في الصمت.", "en": "A sentence can be heard right in silence."}, "why": {"ar": "الضجة والتدريب كلاهما مهم.", "en": "Noise and training both matter."}, "wrong_why": {"ar": "لأن الصمت يجعلنا نتكلم أفضل.", "en": "Because silence makes us speak better."}},
+    {"id": "f1", "text": {"ar": "إذا سمعت الآلة خطأ فأنا تكلمت بسوء.", "en": "If a machine mishears, I spoke badly."}, "why": {"ar": "الضجة وتدريب الآلة مهمان أيضا.", "en": "Noise and its training matter too."}, "wrong_why": {"ar": "لأن علي أن أتكلم أعلى دائما.", "en": "Because I should always speak louder."}},
+    {"id": "f2", "text": {"ar": "الكتابة بالصوت تكتب ما قلته بالضبط.", "en": "Voice typing always writes exactly what I said."}, "why": {"ar": "قد تكتب كلمة خاطئة.", "en": "It can type a wrong word."}, "wrong_why": {"ar": "لأن ميكروفونها جيد.", "en": "Because it has a good microphone."}},
+    {"id": "f3", "text": {"ar": "الآلة لا تسمع خطأ في غرفة هادئة.", "en": "A machine never mishears in a quiet room."}, "why": {"ar": "قد تخطئ في كلمة غير معتادة.", "en": "It can still mishear unusual words."}, "wrong_why": {"ar": "لأن الغرفة الهادئة بلا صوت.", "en": "Because quiet rooms have no sound."}},
+    {"id": "f4", "text": {"ar": "الآلة تسمع كل الأصوات بالجودة نفسها.", "en": "A machine hears every voice equally well."}, "why": {"ar": "قد تعمل أقل جودة مع أصوات تدربت عليها قليلا.", "en": "It can work less well on voices it practised less."}, "wrong_why": {"ar": "لأن الآلات تسمع الصوت بالطريقة نفسها.", "en": "Because machines hear sound the same way."}},
+    {"id": "f5", "text": {"ar": "الآلة تخبرنا حين تسمع خطأ.", "en": "A machine tells me when it mishears."}, "why": {"ar": "هي لا تعرف أنها أخطأت.", "en": "It does not know it made a mistake."}, "wrong_why": {"ar": "لأن الآلات تعرض تحذيرا.", "en": "Because machines show a warning."}},
+    {"id": "f6", "text": {"ar": "السماع الخاطئ يحدث مع الجمل الطويلة فقط.", "en": "Mishearing only happens with long sentences."}, "why": {"ar": "قد يحدث مع الأرقام والكلمات القصيرة.", "en": "It can happen with numbers and short words."}, "wrong_why": {"ar": "لأن الجمل الطويلة أصعب دائما.", "en": "Because long sentences are always harder."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في المخيم الشاشة كتبت 18 مش 8. نعمل إيه؟", "en": "At camp, the screen shows 18, not 8. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "نرسلها كما هي", "en": "Send it anyway"}},
+      {"id": "b", "text": {"ar": "ننتظر حتى تصلح الآلة نفسها", "en": "Wait for the machine to fix itself"}},
+      {"id": "c", "text": {"ar": "نصلح الرقم قبل الإرسال", "en": "Fix the number before sending"}}], "answer": "c", "explain": {"ar": "بنصلح الرقم قبل ما نبعت.", "en": "We fix the number before we send."}},
+    {"id": "c2", "stem": {"ar": "قائمة المترو اختارت محطة غلط. ممكن يكون السبب إيه؟", "en": "The metro menu picks the wrong station. Why might that be?"}, "options": [
+      {"id": "a", "text": {"ar": "ضجة الزحام اختلطت بالصوت", "en": "Crowd noise mixed with the voice"}},
+      {"id": "b", "text": {"ar": "المتحدث تكلم بسوء", "en": "The speaker spoke badly"}},
+      {"id": "c", "text": {"ar": "الكلمات قصيرة جدا", "en": "The words were too short"}}], "answer": "a", "explain": {"ar": "الدوشة ممكن تخلي الآلة تسمع غلط.", "en": "Noise can make a machine mishear."}},
+    {"id": "c3", "stem": {"ar": "البحث الصوتي جاب كتابا غلط. إيه اللي يساعد؟", "en": "A voice search shows the wrong book. What helps?"}, "options": [
+      {"id": "a", "text": {"ar": "نصرخ باسم الكتاب أكثر", "en": "Shout the title louder"}},
+      {"id": "b", "text": {"ar": "نراجع ثم نعيد ببطء", "en": "Check, then say it slowly"}},
+      {"id": "c", "text": {"ar": "نختار أول كتاب يظهر", "en": "Pick the first book shown"}}], "answer": "b", "explain": {"ar": "بنراجع الكلمات وبعدين نقول ببطء.", "en": "We check the words and speak slowly."}},
+    {"id": "c4", "stem": {"ar": "الروبوت سمع كلمة نادرة غلط. ليه؟", "en": "The robot mishears a rare word. Why?"}, "options": [
+      {"id": "a", "text": {"ar": "الكلمة نطقت بشكل سيئ", "en": "The word was spoken badly"}},
+      {"id": "b", "text": {"ar": "الروبوت لا يسمع إلا الصوت العالي", "en": "Robots only hear loud words"}},
+      {"id": "c", "text": {"ar": "تدرب عليها قليلا", "en": "It had little practice with it"}}], "answer": "c", "explain": {"ar": "الكلمة النادرة اتدرب عليها قليل.", "en": "It practised that rare word very little."}},
+    {"id": "c5", "stem": {"ar": "صاحبنا زعل لما الآلة سمعته غلط. نقول إيه؟", "en": "A friend feels bad when the machine mishears. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "الضجة والتدريب مهمان أيضا", "en": "Noise and training matter too"}},
+      {"id": "b", "text": {"ar": "الآلة تسمع غلط دائما", "en": "The machine always mishears"}},
+      {"id": "c", "text": {"ar": "الآلة لا تخطئ أبدا", "en": "The machine never makes mistakes"}}], "answer": "a", "explain": {"ar": "مش غلطته، الضجة والتدريب ليهم دور.", "en": "It is not their fault; noise and training matter."}},
+    {"id": "c6", "stem": {"ar": "آلة تسمع صوت طفل غلط. إيه اللي ممكن يكون صح؟", "en": "A machine mishears a child's voice. What may be true?"}, "options": [
+      {"id": "a", "text": {"ar": "الطفل تكلم بشكل خاطئ", "en": "The child spoke wrongly"}},
+      {"id": "b", "text": {"ar": "تدربت على أصوات أطفال أقل", "en": "It trained on fewer child voices"}},
+      {"id": "c", "text": {"ar": "أصوات الأطفال هادئة جدا", "en": "Children's voices are too quiet"}}], "answer": "b", "explain": {"ar": "ممكن تكون اتدربت على أصوات أطفال أقل.", "en": "It may have trained on fewer child voices."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات إرسال رسالة بالصوت.", "en": "Order the steps to send a voice-typed message."}, "items": [
+      {"id": "i1", "text": {"ar": "نقول رسالتنا", "en": "We speak our message"}},
+      {"id": "i2", "text": {"ar": "الكلمات تظهر على الشاشة", "en": "The words appear on the screen"}},
+      {"id": "i3", "text": {"ar": "نقرأ ونبحث عن الأخطاء", "en": "We read and look for mistakes"}},
+      {"id": "i4", "text": {"ar": "نصلح الخطأ ثم نرسل", "en": "We fix mistakes, then send"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات معرفة سبب السماع الخاطئ.", "en": "Order the steps to find why it misheard."}, "items": [
+      {"id": "i1", "text": {"ar": "الشاشة تعرض كلمة خاطئة", "en": "The screen shows a wrong word"}},
+      {"id": "i2", "text": {"ar": "نفكر في كل ما يحيط بنا", "en": "We think about what is around us"}},
+      {"id": "i3", "text": {"ar": "نعيد المحاولة في مكان هادئ", "en": "We try again in a quiet place"}},
+      {"id": "i4", "text": {"ar": "نراجع الكلمات الجديدة", "en": "We check the new words"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى الكلمات على الشاشة.", "en": "Look at the words on the screen."},
+    {"ar": "ماذا كان يحدث حول المتحدث؟", "en": "What was happening around the speaker?"},
+    {"ar": "هيا نقارن الكلمات بما قصدناه.", "en": "Compare the words with what we meant."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن السماع الغلط؟", "en": "What did you learn about mishearing?"},
+    {"ar": "هتراجع إيه قبل ما تبعت؟", "en": "What will you check before sending?"}
+   ]
+  },
+  "ai.L05.s3": {
+   "intro": {"ar": "أهلا! الأمر الواضح بيخلي الآلة تعمل الصح.", "en": "Hi! Clear commands help machines get it right."},
+   "worked": {"ar": "حمزة قال: اضبط منبه الساعة 3.", "en": "Hamza says: 'Set an alarm for 3 o'clock.'"},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الأمر الواضح يكون قصيرا.", "en": "A clear command is short."}, "why": {"ar": "الأمر القصير فيه كلمات أقل قد تسمع خطأ.", "en": "Short commands have less to mishear."}, "wrong_why": {"ar": "لأن الكلمات القصيرة أعلى صوتا.", "en": "Because short words are louder."}},
+    {"id": "t2", "text": {"ar": "الأمر الواضح يقول بالضبط ما نريده.", "en": "A clear command says exactly what we want."}, "why": {"ar": "المساعد يعرف العمل المطلوب.", "en": "The helper knows the action."}, "wrong_why": {"ar": "لأنه يخمن بقية الأمر.", "en": "Because it can guess the rest."}},
+    {"id": "t3", "text": {"ar": "علينا أن نتكلم ببطء.", "en": "We should speak slowly."}, "why": {"ar": "الكلمات البطيئة أسهل في الالتقاط.", "en": "Slow words are easier to catch."}, "wrong_why": {"ar": "لأن المساعد يسمع الكلام البطيء أولا.", "en": "Because the helper hears slow speech first."}},
+    {"id": "t4", "text": {"ar": "المكان الهادئ يساعد الأمر الصوتي.", "en": "A quiet place helps a command."}, "why": {"ar": "ضجة أقل تختلط بالصوت.", "en": "There is less noise to mix in."}, "wrong_why": {"ar": "لأن الأماكن الهادئة إشارتها أقوى.", "en": "Because quiet places have better signal."}},
+    {"id": "t5", "text": {"ar": "أمر المنبه الجيد يذكر الوقت.", "en": "A good alarm command names the time."}, "why": {"ar": "اضبط منبه الساعة 3 فيه العمل والوقت.", "en": "'Set an alarm for 3' has both."}, "wrong_why": {"ar": "لأن كلمات الوقت أعلى صوتا.", "en": "Because time words are louder."}},
+    {"id": "t6", "text": {"ar": "الكلمات المهذبة لا تضر.", "en": "Polite words do no harm."}, "why": {"ar": "لكن العمل المطلوب هو الأهم.", "en": "But the key action matters most."}, "wrong_why": {"ar": "لأن المساعد يحتاجها ليعمل.", "en": "Because the helper needs them to work."}},
+    {"id": "f1", "text": {"ar": "الصراخ يجعل الآلة تفهم أفضل.", "en": "Shouting makes the machine understand better."}, "why": {"ar": "الصراخ قد يخلط الصوت.", "en": "Shouting can make the sound messy."}, "wrong_why": {"ar": "لأن الصوت الأعلى أوضح دائما.", "en": "Because louder sound is always clearer."}},
+    {"id": "f2", "text": {"ar": "حكاية طويلة مهذبة هي أفضل أمر.", "en": "A long polite story is the best command."}, "why": {"ar": "الأمر القصير الدقيق أفضل.", "en": "A short exact command works better."}, "wrong_why": {"ar": "لأن المساعد يحب الحكايات.", "en": "Because the helper likes stories."}},
+    {"id": "f3", "text": {"ar": "الأمر الغامض مثل الأمر الدقيق.", "en": "A vague command works as well as an exact one."}, "why": {"ar": "عبارة «افعل الشيء» لا تذكر عملا محددا.", "en": "'Do the thing' names no action."}, "wrong_why": {"ar": "لأن المساعد يخمن المعنى.", "en": "Because the helper guesses the meaning."}},
+    {"id": "f4", "text": {"ar": "يكفي أن نقول الأمر بكلمة واحدة.", "en": "One word is enough for a command."}, "why": {"ar": "نحتاج العمل والتفصيل.", "en": "We need the action and detail."}, "wrong_why": {"ar": "لأن المساعد يرى الشاشة.", "en": "Because the helper can see the screen."}},
+    {"id": "f5", "text": {"ar": "أمر المنبه لا يحتاج وقتا.", "en": "An alarm command needs no time."}, "why": {"ar": "يحتاج الوقت ليضبط المنبه.", "en": "It needs the time to set it."}, "wrong_why": {"ar": "لأن المساعد يعرف خططنا.", "en": "Because the helper knows our plans."}},
+    {"id": "f6", "text": {"ar": "السوق المزدحم مكان جيد لإعطاء أمر.", "en": "A noisy market is a good place for a command."}, "why": {"ar": "الضجة تخفي الكلمات.", "en": "Noise can hide the words."}, "wrong_why": {"ar": "لأن المساعد يسمع أفضل في الزحام.", "en": "Because the helper hears better in crowds."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في عيادة الحي، أنهي أمر أوضح؟", "en": "In the waiting room, which command is clearest?"}, "options": [
+      {"id": "a", "text": {"ar": "ربما افعل شيئا عن ماما لاحقا", "en": "Maybe do something about Mama later"}},
+      {"id": "b", "text": {"ar": "اتصل بماما الآن", "en": "Call Mama now"}},
+      {"id": "c", "text": {"ar": "لو سمحت ربما ماما؟", "en": "If it is no trouble, perhaps Mama?"}}], "answer": "b", "explain": {"ar": "الأمر القصير بيقول العمل بالظبط.", "en": "The short one names the exact action."}},
+    {"id": "c2", "stem": {"ar": "على الشاطئ البحر عالي الصوت. إيه اللي يساعد؟", "en": "At the beach, the sea is loud. What helps?"}, "options": [
+      {"id": "a", "text": {"ar": "نصرخ بالأمر", "en": "Shout the command"}},
+      {"id": "b", "text": {"ar": "نقوله أسرع", "en": "Say it faster"}},
+      {"id": "c", "text": {"ar": "نبتعد عن الأمواج", "en": "Move away from the waves"}}], "answer": "c", "explain": {"ar": "المكان الأهدى بيقلل الدوشة.", "en": "A quieter spot means less noise."}},
+    {"id": "c3", "stem": {"ar": "في استوديو الألعاب، أنهي أمر دقيق؟", "en": "At the studio, which command is exact?"}, "options": [
+      {"id": "a", "text": {"ar": "ذكرني بالقطة الساعة 5", "en": "Remind me of the cat at 5"}},
+      {"id": "b", "text": {"ar": "ذكرني بشيء عن القطة", "en": "Remind me about a cat thing"}},
+      {"id": "c", "text": {"ar": "ذكرني ربما لاحقا بالقطة", "en": "Remind me maybe later, cat"}}], "answer": "a", "explain": {"ar": "فيه العمل والوقت والتفصيل.", "en": "It has the action, time and detail."}},
+    {"id": "c4", "stem": {"ar": "صاحبنا بيزعق للسماعة. إيه الصح؟", "en": "A friend shouts at the speaker. What is true?"}, "options": [
+      {"id": "a", "text": {"ar": "الصراخ يجعلها تسمع أكثر", "en": "Shouting makes it hear more"}},
+      {"id": "b", "text": {"ar": "الصراخ قد يخلط الصوت", "en": "Shouting can make the sound messy"}},
+      {"id": "c", "text": {"ar": "الصراخ هو طريقة إيقاظها", "en": "Shouting is how it wakes"}}], "answer": "b", "explain": {"ar": "الصراخ ممكن يبوظ الصوت.", "en": "Shouting can spoil the sound."}},
+    {"id": "c5", "stem": {"ar": "المساعد بيفوت أمرا طويلا مهذبا. نعمل إيه؟", "en": "The helper misses a long polite command. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "نجعله أطول وأكثر أدبا", "en": "Make it longer and politer"}},
+      {"id": "b", "text": {"ar": "نضيف حكايات أكثر", "en": "Add more stories"}},
+      {"id": "c", "text": {"ar": "نجعله قصيرا ودقيقا", "en": "Make it short and exact"}}], "answer": "c", "explain": {"ar": "الأمر القصير الدقيق أنجح.", "en": "A short exact command works best."}},
+    {"id": "c6", "stem": {"ar": "نراجع إيه قبل أن نقول الأمر؟", "en": "What should we check before speaking a command?"}, "options": [
+      {"id": "a", "text": {"ar": "أن المكان هادئ بما يكفي", "en": "That the place is quiet enough"}},
+      {"id": "b", "text": {"ar": "أن صوتنا عال جدا", "en": "That our voice is very loud"}},
+      {"id": "c", "text": {"ar": "أن لدينا جملة طويلة جاهزة", "en": "That we have a long sentence ready"}}], "answer": "a", "explain": {"ar": "المكان الهادي بيساعد المساعد يسمع صح.", "en": "A quiet place helps it hear right."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات أمر صوتي واضح.", "en": "Order the steps of a clear command."}, "items": [
+      {"id": "i1", "text": {"ar": "نقرر بالضبط ما نريده", "en": "We decide exactly what we want"}},
+      {"id": "i2", "text": {"ar": "نجهز الأمر بالعمل والتفصيل", "en": "We make it with the action and detail"}},
+      {"id": "i3", "text": {"ar": "نحذف الكلمات الزائدة", "en": "We cut the extra words"}},
+      {"id": "i4", "text": {"ar": "نقوله ببطء في مكان هادئ", "en": "We say it slowly in a quiet place"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات إصلاح أمر سمع خطأ.", "en": "Order the steps to fix a misheard command."}, "items": [
+      {"id": "i1", "text": {"ar": "المساعد يفعل شيئا خاطئا", "en": "The helper does the wrong thing"}},
+      {"id": "i2", "text": {"ar": "ننتقل إلى مكان هادئ", "en": "We move to a quiet place"}},
+      {"id": "i3", "text": {"ar": "نكرر أمرا قصيرا ودقيقا", "en": "We repeat a short exact command"}},
+      {"id": "i4", "text": {"ar": "نرى المساعد يفعل الصح", "en": "We see the helper do the right thing"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا نفكر فيما يجب أن يعرفه المساعد.", "en": "Think about what the helper must know."},
+    {"ar": "أي الكلمات ليست ضرورية؟", "en": "Which words are not needed?"},
+    {"ar": "أين أهدأ مكان حولنا؟", "en": "Where is the quietest place near us?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الأوامر؟", "en": "What did you learn about commands?"},
+    {"ar": "هتقول أنهي أمر واضح النهارده؟", "en": "Which clear command will you say today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "مساعد صوتي لحملة الخير", "en": "A voice helper for the kindness drive"},
+  "stem": {"ar": "هيا نصنع بطاقة أمر واضح لحملة الخير.", "en": "Make a clear command card for the drive."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختار عملا نريد من المساعد", "en": "Choose a job we want from the helper"}},
+   {"id": "p2", "text": {"ar": "نكتبه قصيرا بالعمل والتفصيل", "en": "Write it short, with action and detail"}},
+   {"id": "p3", "text": {"ar": "نقوله ببطء في مكان هادئ", "en": "Say it slowly in a quiet place"}},
+   {"id": "p4", "text": {"ar": "نقرأ الكلمات على الشاشة ونصلح الخطأ", "en": "Read the screen words and fix mistakes"}}
+  ],
+  "hints": [
+   {"ar": "هيا نبدأ بعمل بسيط.", "en": "Start with a simple job."},
+   {"ar": "ماذا نفعل لو ظهرت كلمة خاطئة؟", "en": "What if a wrong word appears?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "رسالة العزومة", "en": "The party message"}, "stem": {"ar": "رسالة العزومة بالصوت فيها اسم غلط. نعمل إيه؟", "en": "Our voice-typed party message has a wrong name. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نرسلها دون قراءة", "en": "Send it without reading"}},
+    {"id": "b", "text": {"ar": "نراجعها ونصلحها ثم نرسلها", "en": "Check and fix it, then send"}},
+    {"id": "c", "text": {"ar": "نرسلها لأن الآلة لا تخطئ", "en": "Send it; machines do not make mistakes"}}], "answer": "b", "explain": {"ar": "الآلة بتغلط، فبنراجع قبل الإرسال.", "en": "Machines slip, so we check before sending."}},
+  {"id": "x2", "title": {"ar": "السر قرب السماعة", "en": "A secret near the speaker"}, "stem": {"ar": "صاحبنا هيقول سرا قرب السماعة. إيه الحكمة؟", "en": "A friend tells a secret near the speaker. What is wise?"}, "options": [
+    {"id": "a", "text": {"ar": "نقوله، فالسماعات تنسى", "en": "Say it; speakers forget"}},
+    {"id": "b", "text": {"ar": "نهمس به لكي لا تسمع", "en": "Whisper it so it cannot hear"}},
+    {"id": "c", "text": {"ar": "نبقيه بعيدا عن السماعة", "en": "Keep it away from the speaker"}}], "answer": "c", "explain": {"ar": "المساعد ممكن يفضل يسمع، فنبعد الأسرار.", "en": "It may keep listening, so keep secrets away."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل هي عادة جيدة؟", "en": "Is it a good habit?"},
+  "stem": {"ar": "صنف كل عادة: جيدة أم غير جيدة؟", "en": "Sort each habit: good or not good?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "عادة جيدة", "en": "A good habit"}},
+   {"id": "no", "text": {"ar": "عادة غير جيدة", "en": "Not a good habit"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "إبعاد الأشياء الخاصة عن المساعد", "en": "Keeping private things from the helper"}},
+   {"id": "m2", "text": {"ar": "قراءة الشاشة قبل الإرسال", "en": "Reading the screen before sending"}},
+   {"id": "m3", "text": {"ar": "قول أمر قصير ودقيق", "en": "Saying a short, exact command"}},
+   {"id": "m4", "text": {"ar": "قول كلمة السر قرب المساعد", "en": "Saying a password near the helper"}},
+   {"id": "m5", "text": {"ar": "الإرسال دون مراجعة", "en": "Sending without checking"}},
+   {"id": "m6", "text": {"ar": "الصراخ بحكاية طويلة", "en": "Shouting a long story"}}
+  ],
+  "bins": {"yes": ["m1", "m2", "m3"], "no": ["m4", "m5", "m6"]},
+  "hints": [
+   {"ar": "هل تبقينا آمنين وواضحين؟", "en": "Does it keep us safe and clear?"},
+   {"ar": "هل تساعد المساعد أن يسمع صح؟", "en": "Would it help the helper hear right?"}
+  ]
+ }
+}

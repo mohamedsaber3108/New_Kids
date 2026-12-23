@@ -1,0 +1,745 @@
+{
+ "domain": "ai",
+ "level": 5,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L05.s1",
+   "name": {
+    "ar": "يعرف أن المساعد الصوتي يلتقط الكلمات",
+    "en": "Know voice helpers listen for words"
+   },
+   "card": {
+    "skill_id": "ai.L05.s1",
+    "key_idea_en": "A voice helper listens through a microphone for a wake word and then tries to turn your sounds into words.",
+    "key_idea_ar": "المساعد الصوتي بيسمع من الميكروفون كلمة التشغيل، وبعدين بيحاول يحول صوتك لكلمات.",
+    "why_it_matters_en": "Knowing that a voice helper listens helps you decide when to use it and what not to say near it.",
+    "why_it_matters_ar": "لما تعرف إن المساعد الصوتي بيسمع، هتقرر إمتى تستخدمه وإيه اللي متقولوش قدامه.",
+    "vocabulary": [
+     {
+      "en": "voice helper",
+      "ar": "مساعد صوتي"
+     },
+     {
+      "en": "wake word",
+      "ar": "كلمة التشغيل"
+     },
+     {
+      "en": "listen",
+      "ar": "يسمع"
+     },
+     {
+      "en": "word",
+      "ar": "كلمة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which part of a phone catches your voice?",
+     "question_ar": "أنهي جزء في التليفون بيلقط صوتك؟",
+     "expected": "The microphone."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L05.s1.1",
+      "belief_en": "The voice helper understands me like a friend does.",
+      "belief_ar": "المساعد الصوتي فاهمني زي صاحبي.",
+      "fix_en": "Show the steps on a picture strip: sound, microphone, words on screen, a matching answer. It matches words to actions; it does not know you."
+     },
+     {
+      "id": "mc.ai.L05.s1.2",
+      "belief_en": "The voice helper only listens when it talks back.",
+      "belief_ar": "المساعد بيسمع بس لما يرد عليا.",
+      "fix_en": "Explain that it keeps listening for its wake word; that is why we are careful what we say near it and ask an adult about its settings."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Basmala's family speaker has the wake word 'Hey Helper'. She says: 'Hey Helper, play Ramadan songs.'",
+     "steps_en": [
+      "The microphone catches all the sounds.",
+      "The speaker notices the wake word 'Hey Helper'.",
+      "It turns the rest of the sounds into words: 'play Ramadan songs'.",
+      "It matches those words to an action: start a Ramadan songs playlist."
+     ],
+     "answer_en": "Wake word, then sounds turned into words, then words matched to an action.",
+     "summary_ar": "بسملة قالت كلمة التشغيل، والمساعد حول صوتها لكلمات، وبعدين شغل أغاني رمضان."
+    },
+    "concrete_representation": "A 4-step picture strip (speak, microphone, words appear, action) that animates as the child taps; a pretend speaker lights up only when the wake word is said.",
+    "transfer_contexts": [
+     "Asking a phone to call grandma by voice.",
+     "A car voice system that opens the map when you say a place."
+    ],
+    "mastery_evidence": [
+     "Puts the 4 steps of a voice command in order.",
+     "Says the helper listens for a wake word.",
+     "Names one thing not to say near a voice helper (home address, passwords)."
+    ],
+    "accuracy_notes": [
+     "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+     "Voice helpers do not understand like people; they convert speech to text and match it to actions."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 4 (Natural Interaction)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L05.s2",
+   "name": {
+    "ar": "يلاحظ أن الآلة قد تسيء الفهم",
+    "en": "Notice machines can mishear"
+   },
+   "card": {
+    "skill_id": "ai.L05.s2",
+    "key_idea_en": "Machines can mishear words, especially with noise, fast speech, or words they did not get much practice on.",
+    "key_idea_ar": "الآلة ممكن تسمع الكلام غلط، خصوصا مع الدوشة أو الكلام السريع أو كلمات متدربتش عليها كفاية.",
+    "why_it_matters_en": "If you expect mishearing, you check the words on the screen before you send or act.",
+    "why_it_matters_ar": "لو متوقع إنها تسمع غلط، هتراجع الكلام على الشاشة قبل ما تبعت.",
+    "vocabulary": [
+     {
+      "en": "mishear",
+      "ar": "يسمع غلط"
+     },
+     {
+      "en": "noise",
+      "ar": "دوشة"
+     },
+     {
+      "en": "check",
+      "ar": "يراجع"
+     },
+     {
+      "en": "accent",
+      "ar": "لهجة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is it easier to hear a friend in a quiet room or at a wedding?",
+     "question_ar": "أسهل تسمع صاحبك في أوضة هادية ولا في فرح؟",
+     "expected": "In a quiet room."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L05.s2.1",
+      "belief_en": "If the machine mishears, I spoke badly.",
+      "belief_ar": "لو الآلة سمعت غلط يبقى أنا اللي اتكلمت وحش.",
+      "fix_en": "Show that the same clear sentence is misheard when music plays and heard correctly in silence; noise and the machine's training both matter, not only the speaker."
+     },
+     {
+      "id": "mc.ai.L05.s2.2",
+      "belief_en": "Voice typing is always exactly what I said.",
+      "belief_ar": "الكتابة بالصوت دايما بتكتب اللي قلته بالظبط.",
+      "fix_en": "Play a voice-typed message with a wrong word (e.g. 'koshary' typed as 'kosher') and ask the child to find and fix it before sending."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Judy uses voice typing in the family WhatsApp: she says 'I will bring the lantern at 8'. The screen shows 'I will bring the lantern at 18'.",
+     "steps_en": [
+      "Read the words on the screen before sending.",
+      "Compare with what she meant: 8, not 18.",
+      "Think why: the TV was loud, so the machine misheard.",
+      "Fix the number by typing, then send."
+     ],
+     "answer_en": "The machine misheard 8 as 18; Judy fixes it before sending.",
+     "summary_ar": "جودي لقت الرسالة مكتوب فيها 18 بدل 8 عشان التلفزيون كان عالي، فصلحتها قبل ما تبعت."
+    },
+    "concrete_representation": "A voice-typing simulator showing a sentence typed with one misheard word highlighted only after the child finds it; a noise slider changes how many words go wrong.",
+    "transfer_contexts": [
+     "Voice search for a football player's name that shows a different player.",
+     "A metro ticket machine voice menu that picks the wrong station."
+    ],
+    "mastery_evidence": [
+     "Finds the misheard word in a voice-typed message.",
+     "Names a cause of mishearing (noise, speed, unusual word).",
+     "Checks the screen before sending without being reminded."
+    ],
+    "accuracy_notes": [
+     "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 4 (Natural Interaction)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L05.s3",
+   "name": {
+    "ar": "يعطي أوامر واضحة",
+    "en": "Give clear spoken commands"
+   },
+   "card": {
+    "skill_id": "ai.L05.s3",
+    "key_idea_en": "A clear spoken command is short, says exactly what you want, and is said slowly in a quiet place.",
+    "key_idea_ar": "الأمر الصوتي الواضح بيبقى قصير، وبيقول بالظبط إنت عايز إيه، وبتقوله براحة في مكان هادي.",
+    "why_it_matters_en": "Clear commands help the machine get it right the first time and save you from fixing mistakes.",
+    "why_it_matters_ar": "الكلام الواضح بيخلي الآلة تعمل الصح من أول مرة.",
+    "vocabulary": [
+     {
+      "en": "command",
+      "ar": "أمر صوتي"
+     },
+     {
+      "en": "clear",
+      "ar": "واضح"
+     },
+     {
+      "en": "short",
+      "ar": "قصير"
+     },
+     {
+      "en": "slowly",
+      "ar": "براحة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Say the name of your school slowly.",
+     "question_ar": "قول اسم مدرستك براحة.",
+     "expected": "The child says the name at a slow, clear pace."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L05.s3.1",
+      "belief_en": "Shouting makes the machine understand better.",
+      "belief_ar": "لما أزعق الآلة هتفهم أحسن.",
+      "fix_en": "Test a normal clear voice versus shouting into the microphone; shouting can distort sound. Clear and steady works better."
+     },
+     {
+      "id": "mc.ai.L05.s3.2",
+      "belief_en": "A long, polite story is the best command.",
+      "belief_ar": "حكاية طويلة ومؤدبة هي أحسن أمر.",
+      "fix_en": "Compare 'Can you maybe if it is not a problem find something about a song my grandma likes' with 'Play the song Ahlan Ramadan'; the short exact one works."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hamza wants the speaker to set a timer for Suhoor. His first try: 'Umm can you like do the thing for later maybe.'",
+     "steps_en": [
+      "Ask: what exactly does he want? A timer.",
+      "For how long or what time? An alarm at 3 o'clock.",
+      "Make it short: 'Set an alarm for 3 o'clock.'",
+      "Say it slowly with the TV off."
+     ],
+     "answer_en": "Clear command: 'Set an alarm for 3 o'clock.'",
+     "summary_ar": "حمزة غير كلامه لأمر قصير وواضح: اضبط منبه الساعة 3، وقاله براحة والتلفزيون مقفول."
+    },
+    "concrete_representation": "A command builder: word blocks (action, thing, time) that the child snaps together, then reads aloud to a pretend speaker that only responds when the blocks are complete.",
+    "transfer_contexts": [
+     "Asking a phone to call a parent.",
+     "Telling a map app the name of the metro station to go to."
+    ],
+    "mastery_evidence": [
+     "Rewrites a vague command into a short exact one.",
+     "Includes the action and the needed detail (time, name, place).",
+     "Chooses a quiet moment or place before speaking."
+    ],
+    "accuracy_notes": [
+     "Polite words do no harm, but voice helpers work best with the key action and details."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 4 (Natural Interaction)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L05.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L05.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L05.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L05.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L05.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L05.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L05.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L05.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L05.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L05.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Polite words do no harm, but voice helpers work best with the key action and details."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L05.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Polite words do no harm, but voice helpers work best with the key action and details."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L05.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Polite words do no harm, but voice helpers work best with the key action and details."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L05.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Polite words do no harm, but voice helpers work best with the key action and details."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L05.s1",
+    "ai.L05.s2",
+    "ai.L05.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions.",
+    "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group.",
+    "Polite words do no harm, but voice helpers work best with the key action and details."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L05.s1",
+    "ai.L05.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions.",
+    "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L05.s3",
+    "ai.L05.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Polite words do no harm, but voice helpers work best with the key action and details.",
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L05.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L05.s1",
+    "ai.L05.s2",
+    "ai.L05.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Many voice helpers listen for a wake word on the device; what happens to recordings after that depends on the product and its settings, so do not make claims about a specific brand.",
+    "Voice helpers do not understand like people; they convert speech to text and match it to actions.",
+    "Speech recognition can work less well for some accents, dialects or children's voices when those were less common in its training data; say this without blaming any group.",
+    "Polite words do no harm, but voice helpers work best with the key action and details."
+   ]
+  }
+ ]
+}
