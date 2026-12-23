@@ -1,0 +1,1740 @@
+{
+ "domain": "ent",
+ "level": 6,
+ "skills": {
+  "ent.L06.s1": {
+   "intro": {
+    "ar": "يلا نعرف تكلفة كل كوباية عصير!",
+    "en": "Let's find the cost of each juice cup!"
+   },
+   "worked": {
+    "ar": "برتقال بحوالي 30 لـ 5 كبايات. الكوباية بـ 1. يبقى 7.",
+    "en": "Oranges: about 30 for 5 cups. Cup: 1. So 7 each."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "التكلفة هي النقود التي ننفقها لنصنع شيئا.",
+      "en": "Cost is the money we spend to make something."
+     },
+     "why": {
+      "ar": "تشمل الفاكهة والسكر والكبايات.",
+      "en": "It includes fruit, sugar and cups."
+     },
+     "wrong_why": {
+      "ar": "لأن التكلفة هي الفاكهة فقط.",
+      "en": "Because cost is only the fruit."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الكبايات جزء من التكلفة.",
+      "en": "Cups are part of the cost."
+     },
+     "why": {
+      "ar": "نحن ندفع ثمنها أيضا.",
+      "en": "We pay for them too."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن يحضرون كبايتهم معهم.",
+      "en": "Because customers bring their own cups."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "تكلفة الكوباية هي ما تكلفه كوباية واحدة.",
+      "en": "Cost per cup is what one cup costs to make."
+     },
+     "why": {
+      "ar": "نجدها بجمع الفاكهة والكوباية.",
+      "en": "We find it by adding fruit and cup."
+     },
+     "wrong_why": {
+      "ar": "لأنها النقود التي يدفعها الزبون.",
+      "en": "Because it is the money customers pay."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "30 مقسومة على 5 تساوي 6.",
+      "en": "30 divided by 5 is 6."
+     },
+     "why": {
+      "ar": "كل كوباية فيها فاكهة بـ 6 جنيه.",
+      "en": "Each cup gets 6 pounds of fruit."
+     },
+     "wrong_why": {
+      "ar": "لأننا نطرح 5 من 30.",
+      "en": "Because we take 5 away from 30."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "فاكهة بـ 6 وكوباية بـ 1 تساوي 7 للكوباية.",
+      "en": "Fruit 6 plus cup 1 makes 7 a cup."
+     },
+     "why": {
+      "ar": "نجمع كل ما ندفعه لكوباية واحدة.",
+      "en": "We add every cost for one cup."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع أكبر تكلفة فقط.",
+      "en": "Because we only add the biggest cost."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نكتب كل ما ندفع ثمنه.",
+      "en": "We list everything we pay for."
+     },
+     "why": {
+      "ar": "هكذا لا ننسى أي تكلفة.",
+      "en": "Then we do not forget a cost."
+     },
+     "wrong_why": {
+      "ar": "لأن القائمة تجعل التكلفة أصغر.",
+      "en": "Because a list makes the cost smaller."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "التكلفة هي الفاكهة فقط، والكبايات مجانية.",
+      "en": "Cost is only the fruit; cups are free."
+     },
+     "why": {
+      "ar": "ندفع ثمن الكبايات أيضا.",
+      "en": "We also pay for the cups."
+     },
+     "wrong_why": {
+      "ar": "لأن الفاكهة هي التكلفة الأكبر.",
+      "en": "Because fruit is the biggest cost."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "السعر هو النقود التي ننفقها لنصنع العصير.",
+      "en": "Price is the money we spend to make juice."
+     },
+     "why": {
+      "ar": "هذه هي التكلفة، والسعر يدفعه الزبون.",
+      "en": "That is cost; price is what customers pay."
+     },
+     "wrong_why": {
+      "ar": "لأننا ننفق النقود لنحدد السعر.",
+      "en": "Because we spend money to set a price."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "تكلفة الكوباية هي 6 جنيه فقط.",
+      "en": "The cost per cup is only 6 pounds."
+     },
+     "why": {
+      "ar": "6 للفاكهة، والكوباية تضيف 1، فتصبح 7.",
+      "en": "6 is the fruit; the cup adds 1, so 7."
+     },
+     "wrong_why": {
+      "ar": "لأن الكوباية هدية مجانية.",
+      "en": "Because the cup is a free gift."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نجد فاكهة الكوباية بجمع 30 و5.",
+      "en": "We find fruit per cup by adding 30 and 5."
+     },
+     "why": {
+      "ar": "نقسم 30 على 5 لنوزع تكلفة الفاكهة.",
+      "en": "We divide 30 by 5 to share the fruit cost."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع يعطينا المجموع فورا.",
+      "en": "Because adding gives the total at once."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "معرفة التكلفة لا تفيد المشروع.",
+      "en": "Knowing cost does not help a business."
+     },
+     "why": {
+      "ar": "تمنع المشروع من الخسارة بالخطأ.",
+      "en": "It stops a business losing money by mistake."
+     },
+     "wrong_why": {
+      "ar": "لأن المبيعات وحدها هي المهمة.",
+      "en": "Because only sales matter."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نترك تكلفة صغيرة بلا حساب.",
+      "en": "We can leave out a small cost."
+     },
+     "why": {
+      "ar": "نحسب كل تكلفة، حتى الكوباية.",
+      "en": "We count every cost, even a cup."
+     },
+     "wrong_why": {
+      "ar": "لأن التكاليف الصغيرة لا تتجمع أبدا.",
+      "en": "Because small costs never add up."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في المكتبة الفاكهة بـ 20 لـ 4 كبايات. فاكهة الكوباية كام؟",
+      "en": "Fruit costs 20 for 4 cups. Fruit per cup?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4 جنيه",
+        "en": "4 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "5 جنيه",
+        "en": "5 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "16 جنيه",
+        "en": "16 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "20 مقسومة على 4 تساوي 5.",
+      "en": "20 divided by 4 is 5."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "على الشاطئ: الفاكهة 4 والكوباية 1. تكلفة الكوباية كام؟",
+      "en": "At the beach: fruit 4, cup 1. Cost per cup?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5 جنيه",
+        "en": "5 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 جنيه",
+        "en": "4 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 جنيه",
+        "en": "3 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "4 + 1 = 5. بنجمع كل التكلفة.",
+      "en": "4 + 1 = 5. We add every cost."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في معرض العلوم، أنهي واحدة تكلفة؟",
+      "en": "At the fair, which one is a cost?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "النقود التي يدفعها الزبائن",
+        "en": "The money customers pay"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "السعر المكتوب على اللافتة",
+        "en": "The price on the sign"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الليمون والسكر والكبايات",
+        "en": "Lemons, sugar and cups"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "التكلفة هي اللي بندفعه عشان نعمل العصير.",
+      "en": "Cost is what we pay to make the juice."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في الاستوديو 18 جنيه بتعمل 6 كبايات. فاكهة الكوباية كام؟",
+      "en": "Studio snack: 18 pounds makes 6 cups. Fruit per cup?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 جنيه",
+        "en": "3 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "12 جنيه",
+        "en": "12 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "24 جنيه",
+        "en": "24 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "18 مقسومة على 6 تساوي 3.",
+      "en": "18 divided by 6 is 3."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "للكوباية: فاكهة 3 وكوباية 1 وسكر 1. التكلفة كام؟",
+      "en": "Per cup: fruit 3, cup 1, sugar 1. Cost per cup?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 جنيه",
+        "en": "3 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 جنيه",
+        "en": "4 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 جنيه",
+        "en": "5 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "3 + 1 + 1 = 5. بنعد كل حاجة بندفعها.",
+      "en": "3 + 1 + 1 = 5. We count everything we pay."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي جملة عن التكلفة مش السعر؟",
+      "en": "Which sentence is about cost, not price?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الزبون يدفع 10 لكوباية",
+        "en": "A customer pays 10 for a cup"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نحن ندفع 7 لنصنع كوباية",
+        "en": "We pay 7 to make a cup"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "اللافتة تقول 10 جنيه",
+        "en": "The sign says 10 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "اللي بندفعه إحنا هو التكلفة.",
+      "en": "What we pay is the cost."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات حساب تكلفة الكوباية.",
+      "en": "Order the steps to find cost per cup."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقسم تكلفة الفاكهة: 30 على 5 كبايات",
+        "en": "Share the fruit cost: 30 for 5 cups"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجد فاكهة الكوباية: 6 جنيه",
+        "en": "Find the fruit per cup: 6 pounds"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضيف الكوباية: 1 جنيه",
+        "en": "Add the cup: 1 pound"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول تكلفة الكوباية: 7 جنيه",
+        "en": "Say the cost per cup: 7 pounds"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب كيف نعرف تكلفة منتج.",
+      "en": "Order how to find a product's cost."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب كل ما ندفع ثمنه",
+        "en": "We list everything we pay for"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجد تكلفة الفاكهة لكوباية واحدة",
+        "en": "We find the fruit cost for one cup"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضيف الكوباية والتكاليف الأخرى",
+        "en": "We add the cup and other costs"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول التكلفة الكاملة للكوباية",
+        "en": "We say the full cost per cup"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا ندفع ثمنه لنصنع كوباية واحدة؟",
+     "en": "What do we pay for in one cup?"
+    },
+    {
+     "ar": "هل عددنا كل تكلفة؟",
+     "en": "Did we count every cost?"
+    },
+    {
+     "ar": "كم كوباية تشترك في هذه التكلفة؟",
+     "en": "How many cups share this cost?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه التكلفة اللي اكتشفتها النهارده؟",
+     "en": "Which cost did you find today?"
+    },
+    {
+     "ar": "هتحسب تكلفة إيه المرة الجاية؟",
+     "en": "What cost will you find next?"
+    }
+   ]
+  },
+  "ent.L06.s2": {
+   "intro": {
+    "ar": "يلا نختار سعرا عادلا للكوباية!",
+    "en": "Let's pick a fair price for the cup!"
+   },
+   "worked": {
+    "ar": "التكلفة 7. سعر 10 جنيه عادل.",
+    "en": "Cost is 7. A price of 10 is fair."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "السعر العادل أعلى من التكلفة.",
+      "en": "A fair price is above the cost."
+     },
+     "why": {
+      "ar": "هكذا يكسب الكشك شيئا.",
+      "en": "Then the stand earns something."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر يجب أن يساوي التكلفة.",
+      "en": "Because the price must equal the cost."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "السعر هو ما يدفعه الزبون.",
+      "en": "Price is what the customer pays."
+     },
+     "why": {
+      "ar": "والتكلفة هي ما ندفعه نحن.",
+      "en": "And cost is what we pay."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر هو ما ندفعه ثمن الفاكهة.",
+      "en": "Because price is what we pay for fruit."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "السعر الأقل من التكلفة يسبب خسارة.",
+      "en": "A price below cost loses money."
+     },
+     "why": {
+      "ar": "كل كوباية تكلفنا أكثر مما نأخذ.",
+      "en": "Each cup costs us more than we get."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسعار الرخيصة تجلب مكسبا أكبر.",
+      "en": "Because cheap prices bring more profit."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "السعر العالي جدا يبعد الزبائن.",
+      "en": "A price that is too high keeps customers away."
+     },
+     "why": {
+      "ar": "عندئذ يشتري عدد قليل.",
+      "en": "Then only a few customers buy."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر العالي يجعل العصير ألذ.",
+      "en": "Because a high price makes juice taste better."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نفكر في الزبون وفي التكلفة معا.",
+      "en": "We think about the customer and the cost."
+     },
+     "why": {
+      "ar": "السعر الجيد يناسب الاثنين.",
+      "en": "A good price works for both."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن هم من يحددون التكلفة.",
+      "en": "Because customers set the cost."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نقارن مع المحلات القريبة.",
+      "en": "We can compare with nearby shops."
+     },
+     "why": {
+      "ar": "هذا يبين ما اعتاد الزبائن دفعه.",
+      "en": "It shows what customers expect to pay."
+     },
+     "wrong_why": {
+      "ar": "لأننا يجب أن نأخذ مثل الجميع تماما.",
+      "en": "Because we must charge the same as everyone."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "السعر الأعلى يعني نقودا أكثر دائما.",
+      "en": "A higher price always means more money."
+     },
+     "why": {
+      "ar": "عند 30 جنيه يشتري القليل من الزبائن.",
+      "en": "At 30 pounds few customers buy."
+     },
+     "wrong_why": {
+      "ar": "لأن كل بيع يجلب نقودا أكثر.",
+      "en": "Because each sale brings more money."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "السعر العادل يحدده الكشك وحده.",
+      "en": "The stand alone decides a fair price."
+     },
+     "why": {
+      "ar": "الزبون هو من يدفعه، فنفكر فيه أيضا.",
+      "en": "Customers pay it, so we think of them too."
+     },
+     "wrong_why": {
+      "ar": "لأن الكشك هو من صنع العصير.",
+      "en": "Because the stand made the juice."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "سعر يساوي التكلفة يكسب الكشك نقودا.",
+      "en": "A price equal to cost earns the stand money."
+     },
+     "why": {
+      "ar": "ما يساوي التكلفة لا يترك شيئا.",
+      "en": "Equal to cost leaves us nothing."
+     },
+     "wrong_why": {
+      "ar": "لأن الكشك ما زال يبيع كل كوباية.",
+      "en": "Because the stand still sells every cup."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "كوباية العصير قرب المدرسة سعرها 30 جنيه.",
+      "en": "A cup of juice near school costs 30 pounds."
+     },
+     "why": {
+      "ar": "30 غالية جدا، وقليلون يشترون.",
+      "en": "30 is too high; few would buy."
+     },
+     "wrong_why": {
+      "ar": "لأن العصير مصنوع من فاكهة جيدة.",
+      "en": "Because juice is made from good fruit."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "السعر والتكلفة دائما الرقم نفسه.",
+      "en": "Price and cost are always the same number."
+     },
+     "why": {
+      "ar": "السعر أعلى من التكلفة ليكسب الكشك.",
+      "en": "Price is above cost so the stand earns."
+     },
+     "wrong_why": {
+      "ar": "لأن الكشك يدفع ما يدفعه الزبون.",
+      "en": "Because the stand pays what customers pay."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "سعر 5 عادل عندما تكون التكلفة 7.",
+      "en": "A price of 5 is fair when cost is 7."
+     },
+     "why": {
+      "ar": "5 أقل من التكلفة، ونخسر 2 في كل كوباية.",
+      "en": "5 is below cost: we lose 2 on each cup."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 أسهل على الزبائن.",
+      "en": "Because 5 is easier for customers to pay."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في ورشة الروبوت التكلفة 8. أنهي سعر عادل؟",
+      "en": "A robot kit costs us 8. Which price is fair?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 جنيه",
+        "en": "6 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "9 جنيه",
+        "en": "9 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "40 جنيه",
+        "en": "40 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "9 أعلى من 8 ومش غالي أوي.",
+      "en": "9 is above 8 and not too high."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في المشتل الإصيص تكلفته 5. أنهي سعر فيه خسارة؟",
+      "en": "A plant pot costs us 5. Which price loses money?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4 جنيه",
+        "en": "4 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7 جنيه",
+        "en": "7 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10 جنيه",
+        "en": "10 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "4 أقل من 5، فنخسر في كل إصيص.",
+      "en": "4 is below 5, so we lose on each pot."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في حديقة الحيوان تكلفة الكيكة 10. أحسن سعر؟",
+      "en": "Zoo cake: cost per cake is 10. Best price?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 جنيه",
+        "en": "10 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "9 جنيه",
+        "en": "9 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "14 جنيه",
+        "en": "14 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "14 أعلى من 10، فيكسب الكشك.",
+      "en": "14 is above 10, so the stand earns."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في حملة الخير تكلفة البطاقة 3. أنهي سعر غالي جدا؟",
+      "en": "Cost per card is 3. Which price is too high?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "40 جنيه",
+        "en": "40 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 جنيه",
+        "en": "4 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 جنيه",
+        "en": "5 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "40 غالي أوي على بطاقة.",
+      "en": "40 is far too high for a card."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "ليه السعر لازم يكون أعلى من التكلفة؟",
+      "en": "Why must the price be above the cost?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ليحب الزبائن الكشك أكثر",
+        "en": "So customers like the stand more"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ليكسب الكشك شيئا",
+        "en": "So the stand earns something"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لتنخفض تكلفة الكوباية",
+        "en": "So the cup costs less"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الفرق هو اللي بيكسبه الكشك.",
+      "en": "The difference is what the stand earns."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "التكلفة 6. أنهي سعر مناسب؟",
+      "en": "Cost is 6. Which price is sensible?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30 جنيه",
+        "en": "30 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 جنيه",
+        "en": "4 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "9 جنيه",
+        "en": "9 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "9 أعلى من 6 ومش غالي.",
+      "en": "9 is above 6 and not too high."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات اختيار السعر.",
+      "en": "Order the steps for choosing a price."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد تكلفة الكوباية",
+        "en": "We find the cost per cup"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نختار سعرا أعلى من التكلفة",
+        "en": "We choose a price above the cost"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نتأكد أنه ليس غاليا جدا",
+        "en": "We check it is not too high"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نجربه مع الزبائن",
+        "en": "We try it with customers"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "التكلفة 7. رتب لافتات الأسعار من الأقل إلى الأعلى.",
+      "en": "Cost is 7. Order the price tags from lowest to highest."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "سعر 5: أقل من التكلفة",
+        "en": "A price of 5: below cost"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "سعر 7: يساوي التكلفة",
+        "en": "A price of 7: equal to cost"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "سعر 10: أعلى من التكلفة",
+        "en": "A price of 10: above cost"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "سعر 30: غالي جدا",
+        "en": "A price of 30: too high"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "هل السعر أعلى من التكلفة أم أقل؟",
+     "en": "Is the price above or below the cost?"
+    },
+    {
+     "ar": "هل يدفعه الزبائن قرب المدرسة؟",
+     "en": "Would customers near school pay it?"
+    },
+    {
+     "ar": "ماذا يحدث لكل كوباية نبيعها؟",
+     "en": "What happens to each cup we sell?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه السعر اللي اخترته النهارده؟",
+     "en": "Which price did you pick today?"
+    },
+    {
+     "ar": "إزاي هتتأكد إن السعر عادل؟",
+     "en": "How will you check a price is fair?"
+    }
+   ]
+  },
+  "ent.L06.s3": {
+   "intro": {
+    "ar": "يلا نحسب المكسب بعملات المحاكاة!",
+    "en": "Let's work out profit with sim coins!"
+   },
+   "worked": {
+    "ar": "البيع 200 والتكلفة 140 والمكسب 60.",
+    "en": "Sales 200, cost 140, profit 60."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "المكسب هو فلوس البيع ناقص التكلفة.",
+      "en": "Profit is sales money minus cost."
+     },
+     "why": {
+      "ar": "نطرح التكلفة من البيع.",
+      "en": "We take the cost away from sales."
+     },
+     "wrong_why": {
+      "ar": "لأن المكسب هو كل النقود المجموعة.",
+      "en": "Because profit is all the money collected."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "مكسب الكوباية هو السعر ناقص تكلفة الكوباية.",
+      "en": "Profit per cup is price minus cost per cup."
+     },
+     "why": {
+      "ar": "10 ناقص 7 يساوي 3.",
+      "en": "10 minus 7 is 3."
+     },
+     "wrong_why": {
+      "ar": "لأن مكسب الكوباية هو السعر وحده.",
+      "en": "Because profit per cup is the price alone."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "تكلفة 20 كوباية بـ 7 للكوباية هي 140.",
+      "en": "20 cups at a cost of 7 each cost 140."
+     },
+     "why": {
+      "ar": "7 في 20 يساوي 140.",
+      "en": "7 times 20 is 140."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 7 و20.",
+      "en": "Because we add 7 and 20."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "بيع 200 وتكلفة 140 يعطيان مكسب 60.",
+      "en": "Sales 200 and cost 140 give profit 60."
+     },
+     "why": {
+      "ar": "200 ناقص 140 يساوي 60.",
+      "en": "200 minus 140 is 60."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 140 مع 200.",
+      "en": "Because we add 140 to 200."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "المكسب يبين هل يستمر المشروع.",
+      "en": "Profit shows if a project can go on."
+     },
+     "why": {
+      "ar": "المكسب يعني أن الكشك يكسب شيئا.",
+      "en": "A profit means the stand earns something."
+     },
+     "wrong_why": {
+      "ar": "لأن المكسب هو عدد الزبائن الذين جاءوا.",
+      "en": "Because profit is how many customers came."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "السعر الأقل من التكلفة يعطي خسارة.",
+      "en": "A price below cost gives a loss."
+     },
+     "why": {
+      "ar": "كلما بعنا أكثر زادت الخسارة.",
+      "en": "More sales means a bigger loss."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن الكثيرين يجلبون مكسبا دائما.",
+      "en": "Because many customers always bring profit."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "المكسب هو كل الفلوس التي نجمعها.",
+      "en": "Profit is all the money we collect."
+     },
+     "why": {
+      "ar": "جمعنا 200 وصرفنا 140، فالمكسب 60.",
+      "en": "We collect 200, spend 140, profit is 60."
+     },
+     "wrong_why": {
+      "ar": "لأن نقود البيع كلها لنا.",
+      "en": "Because sales money is all ours to keep."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "لو جاء زبائن كثيرون فهناك مكسب دائما.",
+      "en": "If many customers come, there is always profit."
+     },
+     "why": {
+      "ar": "تحت التكلفة، البيع الأكثر يعني خسارة أكبر.",
+      "en": "Below cost, more sales means a bigger loss."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن يجلبون نقودا كل مرة.",
+      "en": "Because customers bring money each time."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "مكسب الكوباية هو التكلفة ناقص السعر.",
+      "en": "Profit per cup is cost minus price."
+     },
+     "why": {
+      "ar": "نطرح التكلفة من السعر: 10 ناقص 7.",
+      "en": "We take cost from price: 10 minus 7."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب التكلفة قبل السعر.",
+      "en": "Because we write cost before price."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "20 كوباية بمكسب 3 تعطي 23.",
+      "en": "20 cups at a profit of 3 make 23."
+     },
+     "why": {
+      "ar": "نضرب: 3 في 20 يساوي 60.",
+      "en": "We multiply: 3 times 20 is 60."
+     },
+     "wrong_why": {
+      "ar": "لأننا نضيف 3 إلى 20.",
+      "en": "Because we add 3 to 20."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الخسارة تعني أن الكشك لم يبع شيئا.",
+      "en": "A loss means the stand sold nothing."
+     },
+     "why": {
+      "ar": "الخسارة تعني أن التكلفة أكبر من البيع.",
+      "en": "A loss means cost was more than sales."
+     },
+     "wrong_why": {
+      "ar": "لأن الخسارة جزء من البيع.",
+      "en": "Because losing is part of selling."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "المكسب يبقى نفسه لو زادت التكلفة.",
+      "en": "Profit stays the same if the cost rises."
+     },
+     "why": {
+      "ar": "التكلفة الأعلى تجعل المكسب أصغر.",
+      "en": "A higher cost makes the profit smaller."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر يغطي كل التكاليف.",
+      "en": "Because the price pays for all costs."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في محطة الفضاء السعر 12 والتكلفة 9. مكسب الكوباية كام؟",
+      "en": "Space cup: price 12, cost 9. Profit per cup?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 جنيه",
+        "en": "3 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "21 جنيه",
+        "en": "21 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "9 جنيه",
+        "en": "9 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "12 ناقص 9 يساوي 3.",
+      "en": "12 minus 9 is 3."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "بعنا 10 كبايات. المكسب 4 للكوباية. المكسب كله كام؟",
+      "en": "We sell 10 cups with profit 4 each. Total profit?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "14 جنيه",
+        "en": "14 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "40 جنيه",
+        "en": "40 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "6 جنيه",
+        "en": "6 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "4 في 10 يساوي 40.",
+      "en": "4 times 10 is 40."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "يوم التدوير: البيع 90 والتكلفة 60. المكسب كام؟",
+      "en": "Recycling stall: sales 90, cost 60. Profit?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "150 جنيه",
+        "en": "150 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "60 جنيه",
+        "en": "60 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "30 جنيه",
+        "en": "30 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "90 ناقص 60 يساوي 30.",
+      "en": "90 minus 60 is 30."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في العزومة السعر 6 والتكلفة 8. إيه اللي بيحصل؟",
+      "en": "At the party: price 6, cost 8. What happens?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "خسارة 2 في كل كوباية",
+        "en": "A loss of 2 per cup"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مكسب 2 في كل كوباية",
+        "en": "A profit of 2 per cup"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "مكسب 14 في كل كوباية",
+        "en": "A profit of 14 per cup"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "6 أقل من 8، يعني خسارة 2.",
+      "en": "6 is below 8, so a loss of 2."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "15 كوباية تكلفة كل واحدة 7. التكلفة كلها كام؟",
+      "en": "15 cups cost 7 each. What is the total cost?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "22 جنيه",
+        "en": "22 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "105 جنيه",
+        "en": "105 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "150 جنيه",
+        "en": "150 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "7 في 15 يساوي 105.",
+      "en": "7 times 15 is 105."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "السعر أقل من التكلفة. جاء زبائن كتير. النتيجة؟",
+      "en": "Price is below cost. Many customers come. Result?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "مكسب كبير",
+        "en": "A big profit"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا يتغير شيء",
+        "en": "No change"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "خسارة أكبر",
+        "en": "A bigger loss"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "كل كوباية بتخسر، فالأكتر بيزيد الخسارة.",
+      "en": "Each cup loses, so more cups add to the loss."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات حساب المكسب كله.",
+      "en": "Order the steps for total profit."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعرف السعر وتكلفة الكوباية",
+        "en": "We know the price and cost per cup"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطرح: السعر ناقص التكلفة",
+        "en": "We subtract: price minus cost"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضرب في عدد الكبايات المباعة",
+        "en": "We multiply by the cups sold"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول المكسب كله",
+        "en": "We say the total profit"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب حساب مكسب الكشك.",
+      "en": "Order the stand's profit steps."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "البيع 200 والتكلفة 140",
+        "en": "Sales are 200 and cost is 140"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطرح التكلفة من البيع",
+        "en": "We subtract the cost from sales"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "200 ناقص 140 يساوي 60",
+        "en": "200 minus 140 is 60"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "المكسب 60 جنيه محاكاة",
+        "en": "The profit is 60 sim pounds"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا ندفع قبل أن نبيع؟",
+     "en": "What do we pay before we sell?"
+    },
+    {
+     "ar": "هل السعر أعلى من التكلفة أم أقل؟",
+     "en": "Is the price above or below the cost?"
+    },
+    {
+     "ar": "كم كوباية بعنا؟",
+     "en": "How many cups did we sell?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه المكسب اللي حسبته النهارده؟",
+     "en": "Which profit did you work out today?"
+    },
+    {
+     "ar": "هتتأكد من إيه قبل ما تحسب المكسب؟",
+     "en": "What will you check before finding profit?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة كشك عصير في المتحف",
+   "en": "A museum juice stand plan"
+  },
+  "stem": {
+   "ar": "نخطط لكشك عصير صغير في المتحف.",
+   "en": "We plan a small museum juice stand."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نجد تكلفة الكوباية",
+     "en": "Find the cost per cup"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نختار سعرا أعلى من التكلفة",
+     "en": "Choose a price above the cost"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نحسب مكسب الكوباية",
+     "en": "Work out the profit per cup"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نقول المكسب لـ 10 كبايات",
+     "en": "Say the profit for 10 cups"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا يجب أن نعرف قبل اختيار السعر؟",
+    "en": "What must we know before choosing a price?"
+   },
+   {
+    "ar": "أي خطوة تحتاج التكلفة والسعر معا؟",
+    "en": "Which step needs both cost and price?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "عيادة الحي",
+    "en": "Clinic waiting room"
+   },
+   "stem": {
+    "ar": "كوباية الشاي بتكلفنا 4. أنهي سعر أحسن؟",
+    "en": "A tea cup costs us 4. Which price is best?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "3 جنيه",
+      "en": "3 pounds"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "6 جنيه",
+      "en": "6 pounds"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "30 جنيه",
+      "en": "30 pounds"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "6 أعلى من 4 ومش غالي.",
+    "en": "6 is above 4 and not too high."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "يوم رياضي",
+    "en": "Sports day"
+   },
+   "stem": {
+    "ar": "صديق طلب سعر 6. التكلفة 7. نرد بإيه؟",
+    "en": "A friend asks for price 6. Cost is 7. Reply?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "لا، 6 أقل من التكلفة",
+      "en": "No, 6 is below cost"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نعم، 6 سعر لطيف",
+      "en": "Yes, 6 is a kind price"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نعم، كوبايات أكثر تعني مكسبا أكثر",
+      "en": "Yes, more cups mean more profit"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "6 أقل من 7، فنخسر 1 في كل كوباية.",
+    "en": "6 is below 7, so we lose 1 per cup."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات كشك العصير",
+   "en": "Juice stand habits"
+  },
+  "stem": {
+   "ar": "صنف كل عادة: تفيد الكشك أو تعرضه للخسارة؟",
+   "en": "Sort the habits: helps or risks a loss?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "تفيد الكشك",
+     "en": "Helps the stand earn"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "تعرضه للخسارة",
+     "en": "Risks a loss"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نعد الفاكهة والكبايات ضمن التكلفة",
+     "en": "Counting fruit and cups as costs"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نبيع كوباية بأقل من تكلفتها",
+     "en": "Selling a cup below its cost"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نختار سعرا أعلى من التكلفة",
+     "en": "Choosing a price above the cost"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نظن أن التكلفة والسعر شيء واحد",
+     "en": "Thinking cost and price are the same"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نطرح التكلفة من نقود البيع",
+     "en": "Subtracting cost from sales money"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نعد كل نقود البيع مكسبا",
+     "en": "Counting all sales money as profit"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل هذا يساعد الكشك على كسب شيء؟",
+    "en": "Does this help the stand earn something?"
+   },
+   {
+    "ar": "لنفكر ماذا يبقى بعد دفع التكاليف.",
+    "en": "Let's think what is left after paying costs."
+   }
+  ]
+ }
+}

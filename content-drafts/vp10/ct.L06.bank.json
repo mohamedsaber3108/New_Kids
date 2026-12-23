@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 6,
+ "skills": {
+  "ct.L06.s1": {
+   "intro": {"ar": "يلا نتعلم نسمع أفكار صحابنا.", "en": "Let's learn to hear friends' ideas."},
+   "worked": {"ar": "صاحبي قال فكرة. استنيت وقلتها تاني.", "en": "A friend shared an idea. I waited, then repeated it."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الاستماع الكويس عايز انتباه كامل.", "en": "Good listening needs full attention."}, "why": {"ar": "كده بنسمع الفكرة كاملة.", "en": "We hear the whole idea."}, "wrong_why": {"ar": "لأن الانتباه يعني أن نتحدث.", "en": "Because attention means talking."}},
+    {"id": "t2", "text": {"ar": "نستنى لحد ما صاحبنا يخلص.", "en": "Wait until the friend finishes."}, "why": {"ar": "ده أدب وعدل.", "en": "It is polite and fair."}, "wrong_why": {"ar": "لأن المقاطعة تجعل الفكرة أقصر.", "en": "Because cutting in makes the idea shorter."}},
+    {"id": "t3", "text": {"ar": "نقدر نعيد فكرة صاحبنا.", "en": "We can repeat a friend's idea."}, "why": {"ar": "الإعادة بتوري إننا فهمنا.", "en": "Repeating shows we understood."}, "wrong_why": {"ar": "لأن التكرار يجعل الفكرة لنا.", "en": "Because repeating makes the idea ours."}},
+    {"id": "t4", "text": {"ar": "نقدر نسأل: فهمتها صح؟", "en": "We can ask: Did I get it right?"}, "why": {"ar": "صاحبنا يصلح أي خطأ.", "en": "The friend can fix a mistake."}, "wrong_why": {"ar": "لأن السؤال يعني أننا لم نسمع.", "en": "Because asking means we did not listen."}},
+    {"id": "t5", "text": {"ar": "بنسمع حتى الأفكار اللي مش موافقين عليها.", "en": "We listen to ideas we disagree with."}, "why": {"ar": "لازم نفهم قبل ما نرد.", "en": "We need to understand before we answer."}, "wrong_why": {"ar": "لأن الفكرة المختلفة غير مهمة.", "en": "Because a different idea is not important."}},
+    {"id": "t6", "text": {"ar": "اللي بيسمع كويس بيتعلم أفكار جديدة.", "en": "A good listener learns new ideas."}, "why": {"ar": "غيرنا عارف حاجات إحنا منعرفهاش.", "en": "Others know things we do not."}, "wrong_why": {"ar": "لأن كل الأفكار الجديدة صحيحة.", "en": "Because all new ideas are correct."}},
+    {"id": "f1", "text": {"ar": "الاستماع يعني أفكر هقول إيه.", "en": "Listening means planning what I say."}, "why": {"ar": "لازم نسمع الفكرة نفسها.", "en": "We must hear the idea itself."}, "wrong_why": {"ar": "لأن التخطيط يوفر وقتا.", "en": "Because planning saves time."}},
+    {"id": "f2", "text": {"ar": "بسمع بس الأفكار اللي بحبها.", "en": "I only listen to ideas I like."}, "why": {"ar": "بنتعلم من كل الأفكار.", "en": "We learn from all ideas."}, "wrong_why": {"ar": "لأن الأفكار التي لا أحبها خاطئة.", "en": "Because ideas I dislike are mistaken."}},
+    {"id": "f3", "text": {"ar": "أقدر أتكلم وصاحبي بيتكلم.", "en": "I can talk while a friend talks."}, "why": {"ar": "بنستنى لحد ما يخلص.", "en": "We wait until they finish."}, "wrong_why": {"ar": "لأن الكلام معا أسرع.", "en": "Because talking together is quicker."}},
+    {"id": "f4", "text": {"ar": "أنا سمعت لو سكت بس.", "en": "I listened if I stayed quiet."}, "why": {"ar": "لازم نعيد الفكرة كمان.", "en": "We should repeat the idea too."}, "wrong_why": {"ar": "لأن الصمت دليل الفهم.", "en": "Because silence shows understanding."}},
+    {"id": "f5", "text": {"ar": "إعادة الفكرة مضيعة للوقت.", "en": "Repeating the idea is a waste."}, "why": {"ar": "الإعادة بتتأكد إننا فهمنا.", "en": "Repeating checks we understood."}, "wrong_why": {"ar": "لأن الجميع فهم من أول مرة.", "en": "Because everyone understood the first time."}},
+    {"id": "f6", "text": {"ar": "لو عارف الفكرة، أقدر أبطل سمع.", "en": "If I know the idea, I can stop listening."}, "why": {"ar": "ممكن يضيف حاجة جديدة.", "en": "They may add something new."}, "wrong_why": {"ar": "لأن الفكرة لا تتغير أبدا.", "en": "Because ideas never change."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "صاحبنا قال: نقرأ عن الفضاء. نعمل إيه الأول؟", "en": "A friend says: let's read about space. What first?"}, "options": [{"id": "a", "text": {"ar": "أقول فكرتي الآن.", "en": "Say my idea now."}}, {"id": "b", "text": {"ar": "أنتظر حتى ينتهي.", "en": "Wait until they finish."}}, {"id": "c", "text": {"ar": "أنظر في كتابي.", "en": "Look at my book."}}], "answer": "b", "explain": {"ar": "بنسمع الفكرة كلها الأول.", "en": "We hear the whole idea first."}},
+    {"id": "c2", "stem": {"ar": "صاحبنا: نبني قلعة رمل. ده ممتع. قلها تاني.", "en": "Friend: build a sand castle. It is fun. Say it back."}, "options": [{"id": "a", "text": {"ar": "تريد قلعة لأنها ممتعة.", "en": "You want a castle, it is fun."}}, {"id": "b", "text": {"ar": "تريد قلعة لأنها كبيرة.", "en": "You want a castle, it is big."}}, {"id": "c", "text": {"ar": "تريد السباحة لأنها ممتعة.", "en": "You want to swim, it is fun."}}], "answer": "a", "explain": {"ar": "الجملة دي فيها الفكرة والسبب صح.", "en": "This one has the idea and the reason."}},
+    {"id": "c3", "stem": {"ar": "صاحبنا شرح نموذج بركان. إيه اللي يوري إننا سمعنا؟", "en": "A friend explains a volcano model. What shows we listened?"}, "options": [{"id": "a", "text": {"ar": "أعرض نموذجي عليهم فورا.", "en": "Show my own model to them at once."}}, {"id": "b", "text": {"ar": "أذهب إلى الطاولة التالية وأتفرج.", "en": "Go to the next table and look around."}}, {"id": "c", "text": {"ar": "أعيد الفكرة وأسأل إن كانت صحيحة.", "en": "Repeat it and ask if it is right."}}], "answer": "c", "explain": {"ar": "الإعادة والسؤال بيوروا إننا فهمنا.", "en": "Repeating and asking show we understood."}},
+    {"id": "c4", "stem": {"ar": "صاحبنا عرض لعبة ما عجبتناش. نعمل إيه الأول؟", "en": "A friend shows a game we dislike. What first?"}, "options": [{"id": "a", "text": {"ar": "أقول إنها مملة.", "en": "Say it is boring."}}, {"id": "b", "text": {"ar": "أسمع الفكرة كاملة.", "en": "Hear the whole idea."}}, {"id": "c", "text": {"ar": "أتوقف عن الاستماع.", "en": "Stop listening."}}], "answer": "b", "explain": {"ar": "نفهم الفكرة قبل ما نرد.", "en": "We understand before we answer."}},
+    {"id": "c5", "stem": {"ar": "صاحبنا قال: نعيد تدوير الورق. قلها تاني.", "en": "A friend says: let's recycle paper. Say it back."}, "options": [{"id": "a", "text": {"ar": "تعتقد أننا نعيد تدوير الورق.", "en": "You think we recycle paper."}}, {"id": "b", "text": {"ar": "أعتقد أننا نعيد تدوير البلاستيك.", "en": "I think we recycle plastic."}}, {"id": "c", "text": {"ar": "تعتقد أننا نشتري الورق.", "en": "You think we buy paper."}}], "answer": "a", "explain": {"ar": "الإعادة الصح بتحافظ على كلام صاحبنا.", "en": "A right repeat keeps the friend's words."}},
+    {"id": "c6", "stem": {"ar": "صاحبنا سكت شوية وهو بيتكلم. نعمل إيه؟", "en": "A friend pauses while talking. What do we do?"}, "options": [{"id": "a", "text": {"ar": "نقول: يكفي هذا.", "en": "Say: that is enough."}}, {"id": "b", "text": {"ar": "نبدأ الكلام فورا.", "en": "Start talking at once."}}, {"id": "c", "text": {"ar": "ننتظر لحظة أخرى.", "en": "Wait one more moment."}}], "answer": "c", "explain": {"ar": "ممكن لسه عنده كلام.", "en": "There may be more to say."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات الاستماع الجيد.", "en": "Order the steps of good listening."}, "items": [{"id": "i1", "text": {"ar": "ننتظر حتى يكمل صاحبنا.", "en": "Wait until the friend finishes."}}, {"id": "i2", "text": {"ar": "نعيد الفكرة.", "en": "Repeat the idea back."}}, {"id": "i3", "text": {"ar": "نسأل: هل فهمتها صحيحا؟", "en": "Ask: did I get it right?"}}, {"id": "i4", "text": {"ar": "نضيف فكرتنا.", "en": "Add my own idea."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الحديث عن الرحلة.", "en": "Order the talk about the trip."}, "items": [{"id": "i1", "text": {"ar": "صديق يعرض فكرة رحلة.", "en": "A friend shares a trip idea."}}, {"id": "i2", "text": {"ar": "ننتظر حتى ينتهي.", "en": "We wait until they finish."}}, {"id": "i3", "text": {"ar": "نعيد الفكرة وسببها.", "en": "We say the idea and reason back."}}, {"id": "i4", "text": {"ar": "يقول: نعم، هذا صحيح.", "en": "They say: yes, that is right."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر في كل ما قاله صديقك.", "en": "Think about all your friend said."},
+    {"ar": "تأكد أنك تستطيع قول الفكرة مرة أخرى.", "en": "Check you can say the idea again."},
+    {"ar": "اسأل: هل فهمت كلامه جيدا؟", "en": "Ask: did I understand well?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الاستماع؟", "en": "What did you learn about listening?"},
+    {"ar": "هتسمع مين النهارده بانتباه؟", "en": "Who will you listen to today?"}
+   ]
+  },
+  "ct.L06.s2": {
+   "intro": {"ar": "يلا نبني على فكرة صاحبنا.", "en": "Let's build on a friend's idea."},
+   "worked": {"ar": "آه، وكمان كل واحد يعمل فانوس.", "en": "Yes, and we each make a lantern."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "البناء يعني نزود حاجة جديدة.", "en": "Building on means adding something new."}, "why": {"ar": "الفكرة بتكبر.", "en": "The idea grows bigger."}, "wrong_why": {"ar": "لأن الفكرة الجديدة تغطي القديمة.", "en": "Because the new idea covers the old one."}},
+    {"id": "t2", "text": {"ar": "نقدر نقول: آه، وكمان ...", "en": "We can say: Yes, and ..."}, "why": {"ar": "بتوصل بالفكرة.", "en": "It connects to the idea."}, "wrong_why": {"ar": "لأن هذه الجملة تغير الفكرة.", "en": "Because this phrase changes the idea."}},
+    {"id": "t3", "text": {"ar": "الجزء الجديد لازم يرتبط بالفكرة.", "en": "The new part must connect to the idea."}, "why": {"ar": "كده الفكرة بتكبر.", "en": "Then the idea grows."}, "wrong_why": {"ar": "لأن أي جزء جديد يناسب.", "en": "Because any new part fits."}},
+    {"id": "t4", "text": {"ar": "نقدر نقول: عايز أضيف ...", "en": "We can say: I want to add ..."}, "why": {"ar": "بتضيف جزء جديد.", "en": "It adds a new part."}, "wrong_why": {"ar": "لأن الإضافة تعني الرفض.", "en": "Because adding means saying no."}},
+    {"id": "t5", "text": {"ar": "إضافة فوانيس ورق بتبني على الفوانيس.", "en": "Adding paper lanterns builds on lanterns."}, "why": {"ar": "ده جزء جديد ومرتبط.", "en": "It is a new, connected part."}, "wrong_why": {"ar": "لأن كلمة ورق جديدة.", "en": "Because paper is a new word."}},
+    {"id": "t6", "text": {"ar": "نقدر نقول إحنا بنبني على فكرة مين.", "en": "We can name whose idea we build on."}, "why": {"ar": "بتوري إننا سمعنا.", "en": "It shows we listened."}, "wrong_why": {"ar": "لأن الاسم يعطي الفكرة قيمة.", "en": "Because a name gives the idea value."}},
+    {"id": "f1", "text": {"ar": "البناء يعني أقول فكرتي أنا.", "en": "Building on means saying my own idea."}, "why": {"ar": "لازم يرتبط بفكرة صاحبنا.", "en": "It must connect to the friend's idea."}, "wrong_why": {"ar": "لأن فكرتي دائما أفضل.", "en": "Because my idea is always better."}},
+    {"id": "f2", "text": {"ar": "نفس الفكرة تاني يبقى بنيت عليها.", "en": "Saying the same idea is building on it."}, "why": {"ar": "البناء محتاج حاجة جديدة.", "en": "Building needs something new."}, "wrong_why": {"ar": "لأن التكرار يقوي الفكرة.", "en": "Because repeating makes the idea stronger."}},
+    {"id": "f3", "text": {"ar": "موضوع جديد خالص يبقى بناء.", "en": "A brand new topic is building on it."}, "why": {"ar": "الموضوع الجديد مش مرتبط.", "en": "A new topic is not connected."}, "wrong_why": {"ar": "لأن أي موضوع يضيف شيئا.", "en": "Because any topic adds something."}},
+    {"id": "f4", "text": {"ar": "صاحبنا قال: نزرع شجر. أنا قلت: نلعب كورة. ده بناء.", "en": "A friend says: plant trees. I say: play football. That builds on it."}, "why": {"ar": "الكورة موضوع تاني.", "en": "Football is a different topic."}, "wrong_why": {"ar": "لأن الملعب فيه شجر.", "en": "Because a playground has trees."}},
+    {"id": "f5", "text": {"ar": "البناء يعني نقول لأ.", "en": "Building on means saying no."}, "why": {"ar": "بنحافظ على الفكرة ونضيف.", "en": "We keep the idea and add."}, "wrong_why": {"ar": "لأن البناء يغير الفكرة كلها.", "en": "Because building changes the whole idea."}},
+    {"id": "f6", "text": {"ar": "مينفعش نبني على فكرة صاحبنا.", "en": "We cannot build on a friend's idea."}, "why": {"ar": "الأفكار بتكبر لما نبني.", "en": "Ideas grow when people build."}, "wrong_why": {"ar": "لأن الفكرة ملك صاحبها فقط.", "en": "Because an idea belongs only to its owner."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "صاحبنا قال: نبني ذراع روبوت. أنهي جملة بتبني عليها؟", "en": "A friend says: build a robot arm. Which builds on it?"}, "options": [{"id": "a", "text": {"ar": "نلعب كرة القدم بدلا منه.", "en": "Let's play football instead."}}, {"id": "b", "text": {"ar": "نعم، وكمان يرفع الأكواب.", "en": "Yes, and it can lift cups."}}, {"id": "c", "text": {"ar": "نعم، نبني ذراع روبوت.", "en": "Yes, build a robot arm."}}], "answer": "b", "explain": {"ar": "فيها حاجة جديدة ومرتبطة.", "en": "It adds something new and connected."}},
+    {"id": "c2", "stem": {"ar": "صاحبنا قال: نزرع بذور. أنهي جملة بتضيف جزء جديد؟", "en": "A friend says: let's plant seeds. Which adds a new part?"}, "options": [{"id": "a", "text": {"ar": "نعم، وكمان نكتب اسما على كل أصيص.", "en": "Yes, and we label each pot."}}, {"id": "b", "text": {"ar": "نعم، نزرع بذورا.", "en": "Yes, let's plant seeds."}}, {"id": "c", "text": {"ar": "نرسم صورة بدلا منه.", "en": "Let's draw a picture instead."}}], "answer": "a", "explain": {"ar": "كتابة الأسماء إضافة جديدة ومرتبطة.", "en": "Labels are a new, connected part."}},
+    {"id": "c3", "stem": {"ar": "صاحبنا قال: نزور الزرافات. أنهي جملة بتبني عليها؟", "en": "A friend says: visit the giraffes. Which builds on it?"}, "options": [{"id": "a", "text": {"ar": "نعود إلى البيت الآن.", "en": "Let's go home now."}}, {"id": "b", "text": {"ar": "نزور الزرافات.", "en": "Visit the giraffes."}}, {"id": "c", "text": {"ar": "نعم، وكمان نرسمها.", "en": "Yes, and we draw them."}}], "answer": "c", "explain": {"ar": "الرسم إضافة مرتبطة بالفكرة.", "en": "Drawing is a part linked to the idea."}},
+    {"id": "c4", "stem": {"ar": "صاحبنا قال: نجمع كتبا قديمة. أنهي جملة بتبني عليها؟", "en": "A friend says: collect old books. Which builds on it?"}, "options": [{"id": "a", "text": {"ar": "نجمع كتبا قديمة.", "en": "Collect old books."}}, {"id": "b", "text": {"ar": "نعم، وكمان نرتبها حسب النوع.", "en": "Yes, and we sort them by type."}}, {"id": "c", "text": {"ar": "نجمع ألعابا بدلا منها.", "en": "Collect toys instead."}}], "answer": "b", "explain": {"ar": "الترتيب إضافة جديدة ومرتبطة.", "en": "Sorting is a new, connected part."}},
+    {"id": "c5", "stem": {"ar": "صاحبنا قال: نعيد تدوير الزجاجات. أنهي جملة بتضيف جديد؟", "en": "A friend says: recycle bottles. Which adds something new?"}, "options": [{"id": "a", "text": {"ar": "نعم، وكمان نصنع حديقة من الزجاجات.", "en": "Yes, and we make a bottle garden."}}, {"id": "b", "text": {"ar": "نعم، نعيد تدوير الزجاجات.", "en": "Yes, we recycle bottles."}}, {"id": "c", "text": {"ar": "نستخدم الورق بدلا منها.", "en": "Let's use paper instead."}}], "answer": "a", "explain": {"ar": "الحديقة فكرة جديدة ومرتبطة.", "en": "A garden is a new, linked idea."}},
+    {"id": "c6", "stem": {"ar": "إزاي نبدأ نبني على فكرة؟", "en": "How do we start building on an idea?"}, "options": [{"id": "a", "text": {"ar": "هذا لن ينجح.", "en": "That will not work."}}, {"id": "b", "text": {"ar": "عندي فكرة أفضل.", "en": "I have a better idea."}}, {"id": "c", "text": {"ar": "أريد أن أضيف شيئا.", "en": "I want to add something."}}], "answer": "c", "explain": {"ar": "الجملة دي بتبقي على فكرة صاحبنا وبتزود عليها.", "en": "This keeps the friend's idea and adds to it."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات البناء على فكرة.", "en": "Order the steps to build on an idea."}, "items": [{"id": "i1", "text": {"ar": "نسمع فكرة صاحبنا.", "en": "Listen to the friend's idea."}}, {"id": "i2", "text": {"ar": "نفكر: كيف نجعلها أفضل؟", "en": "Think: how can we make it better?"}}, {"id": "i3", "text": {"ar": "نقول: نعم، وكمان، ونضيف جزءا.", "en": "Say: Yes, and, adding a new part."}}, {"id": "i4", "text": {"ar": "نتأكد أنه يرتبط بالفكرة.", "en": "Check it connects to the idea."}}]},
+    {"id": "q2", "stem": {"ar": "رتب بناء فكرة الفوانيس.", "en": "Order how the lantern idea grows."}, "items": [{"id": "i1", "text": {"ar": "صديق يقول: نزين بالفوانيس.", "en": "A friend says: decorate with lanterns."}}, {"id": "i2", "text": {"ar": "نعيد: نزين بالفوانيس.", "en": "We repeat: decorate with lanterns."}}, {"id": "i3", "text": {"ar": "نضيف: كل واحد يصنع فانوسا.", "en": "We add: each makes one lantern."}}, {"id": "i4", "text": {"ar": "الآن الفكرة أكبر.", "en": "Now the idea is bigger."}}]}
+   ],
+   "hints": [
+    {"ar": "انطلق من فكرة صديقك.", "en": "Start from your friend's idea."},
+    {"ar": "اسأل: ما الجزء الجديد الذي أستطيع إضافته؟", "en": "Ask: what new part can I add?"},
+    {"ar": "تأكد أن جزءك مرتبط بالفكرة.", "en": "Check your part connects to the idea."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن البناء على الفكرة؟", "en": "What did you learn about building on ideas?"},
+    {"ar": "هتبني على فكرة مين النهارده؟", "en": "Whose idea will you build on today?"}
+   ]
+  },
+  "ct.L06.s3": {
+   "intro": {"ar": "يلا نختلف بلطف واحترام.", "en": "Let's disagree kindly and with respect."},
+   "worked": {"ar": "نعيد الفكرة، ونقول السبب، ونقترح تصويتا.", "en": "We repeat, give a reason, suggest a vote."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نقدر نختلف ونفضل لطيفين.", "en": "We can disagree and stay kind."}, "why": {"ar": "إحنا بنختلف مع الفكرة.", "en": "We disagree with the idea."}, "wrong_why": {"ar": "لأن الاختلاف مع الشخص مقبول.", "en": "Because disagreeing with the person is fine."}},
+    {"id": "t2", "text": {"ar": "الأول نعيد فكرة صاحبنا.", "en": "First, repeat the friend's idea."}, "why": {"ar": "كده صاحبنا يعرف إننا سمعنا.", "en": "Then the friend knows we listened."}, "wrong_why": {"ar": "لأن الإعادة تعني الموافقة.", "en": "Because repeating means agreeing."}},
+    {"id": "t3", "text": {"ar": "نقول: بشوفها بشكل مختلف.", "en": "We say: I see it differently."}, "why": {"ar": "ده رأينا، مش هجوم.", "en": "It is our view, not an attack."}, "wrong_why": {"ar": "لأن هذه الجملة تعني أننا غاضبون.", "en": "Because this phrase means we are angry."}},
+    {"id": "t4", "text": {"ar": "نقول السبب، مش بس لأ.", "en": "Give a reason, not just no."}, "why": {"ar": "السبب بيساعدنا نقرر.", "en": "A reason helps us decide."}, "wrong_why": {"ar": "لأن السبب يجعل كلامنا أطول.", "en": "Because a reason makes us talk longer."}},
+    {"id": "t5", "text": {"ar": "السبب الهادي ممكن يقنع.", "en": "A calm reason can convince."}, "why": {"ar": "الكلام الهادي سهل نسمعه.", "en": "Calm words are easy to hear."}, "wrong_why": {"ar": "لأن الهدوء يعني أننا متفقون.", "en": "Because calm means we agree."}},
+    {"id": "t6", "text": {"ar": "نقدر نقترح حل عادل.", "en": "We can offer a fair way forward."}, "why": {"ar": "التصويت عادل للكل.", "en": "A vote is fair for everyone."}, "wrong_why": {"ar": "لأن الحل العادل يجعل طرفا يكسب.", "en": "Because a fair way makes one side win."}},
+    {"id": "f1", "text": {"ar": "الاختلاف يعني إني مش بحب الشخص.", "en": "Disagreeing means I dislike the person."}, "why": {"ar": "نقدر نحب صاحبنا ونختلف.", "en": "We can like a friend and differ."}, "wrong_why": {"ar": "لأن الأصدقاء يتفقون دائما.", "en": "Because friends always agree."}},
+    {"id": "f2", "text": {"ar": "عشان أكسب لازم أعلي صوتي.", "en": "To win, I should speak louder."}, "why": {"ar": "السبب الهادي بيقنع أكتر.", "en": "A calm reason convinces more."}, "wrong_why": {"ar": "لأن الصوت العالي يسمعه الجميع.", "en": "Because everyone hears a loud voice."}},
+    {"id": "f3", "text": {"ar": "نقول لأ من غير سبب عادي.", "en": "Saying no without a reason is fine."}, "why": {"ar": "السبب بيساعد غيرنا يفهم.", "en": "A reason helps others understand."}, "wrong_why": {"ar": "لأن كلمة لا واضحة.", "en": "Because no is a clear word."}},
+    {"id": "f4", "text": {"ar": "نضحك على فكرة مش عاجباني.", "en": "We laugh at an idea we dislike."}, "why": {"ar": "بنفضل لطيفين مع الشخص.", "en": "We stay kind to the person."}, "wrong_why": {"ar": "لأن الضحك يوضح رأينا.", "en": "Because laughing shows our view clearly."}},
+    {"id": "f5", "text": {"ar": "نسيب الإعادة ونقول لأ.", "en": "We skip repeating and just say no."}, "why": {"ar": "الإعادة بتوري إننا فهمنا.", "en": "Repeating shows we understood."}, "wrong_why": {"ar": "لأن الإعادة تأخذ وقتا.", "en": "Because repeating takes time."}},
+    {"id": "f6", "text": {"ar": "الاختلاف بينهي الصداقة.", "en": "A disagreement ends the friendship."}, "why": {"ar": "الاختلاف باحترام بيحافظ على الصحاب.", "en": "Respectful disagreement keeps friends."}, "wrong_why": {"ar": "لأن كلمات الاختلاف تجرح دائما.", "en": "Because disagreement words always hurt."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "ابن عمي عايز كعكة وأنا عايز فاكهة. نعمل إيه الأول؟", "en": "A cousin wants cake; I want fruit. What first?"}, "options": [{"id": "a", "text": {"ar": "أقول: الفاكهة أفضل.", "en": "Say: fruit is better."}}, {"id": "b", "text": {"ar": "أعيد: تريد كعكة.", "en": "Repeat: you want cake."}}, {"id": "c", "text": {"ar": "أبتعد بهدوء.", "en": "Walk away quietly."}}], "answer": "b", "explain": {"ar": "نعيد فكرتهم الأول.", "en": "We repeat their idea first."}},
+    {"id": "c2", "stem": {"ar": "زميل الطاقم عايز الزر الأحمر. أنا مش موافق. أقول إيه؟", "en": "A crewmate wants the red button. I disagree. What do I say?"}, "options": [{"id": "a", "text": {"ar": "سمعتك، وأراها بشكل مختلف.", "en": "I heard you; I see it differently."}}, {"id": "b", "text": {"ar": "هذه فكرة سخيفة.", "en": "That idea is silly."}}, {"id": "c", "text": {"ar": "لا، رأيي هو الذي ينفذ.", "en": "No, my way wins."}}], "answer": "a", "explain": {"ar": "الجملة دي مهذبة وبتحترم الفكرة.", "en": "This one is polite and respects the idea."}},
+    {"id": "c3", "stem": {"ar": "المذيع قال: نشغل الطبول. أنا مش موافق. إيه سببي؟", "en": "The host says: play drums. I disagree. My reason?"}, "options": [{"id": "a", "text": {"ar": "لأنني قلت ذلك.", "en": "Because I said so."}}, {"id": "b", "text": {"ar": "لأن صوتي أعلى.", "en": "Because my voice is louder."}}, {"id": "c", "text": {"ar": "لأن المستمعين يذاكرون.", "en": "Because listeners are studying."}}], "answer": "c", "explain": {"ar": "السبب بيتكلم عن الموقف نفسه.", "en": "The reason is about the situation itself."}},
+    {"id": "c4", "stem": {"ar": "اختلفنا على مكان الزجاجات. إيه الحل العادل؟", "en": "We disagree where bottles go. What is a fair way?"}, "options": [{"id": "a", "text": {"ar": "نترك الأعلى صوتا يقرر.", "en": "Let the loudest decide."}}, {"id": "b", "text": {"ar": "نصوت أو نجرب الطريقتين.", "en": "Vote, or try both ways."}}, {"id": "c", "text": {"ar": "نبقي الزجاجات مكانها.", "en": "Leave the bottles where they are."}}], "answer": "b", "explain": {"ar": "التصويت عادل للكل.", "en": "A vote is fair for everyone."}},
+    {"id": "c5", "stem": {"ar": "إزاي نبدأ نختلف بلطف؟", "en": "How do we start disagreeing kindly?"}, "options": [{"id": "a", "text": {"ar": "أنت صديقي، لكنني أراها مختلفة.", "en": "You are my friend; I see it differently."}}, {"id": "b", "text": {"ar": "أنت لست محقا.", "en": "You are not right."}}, {"id": "c", "text": {"ar": "اسمعني أنا فقط.", "en": "Only listen to me."}}], "answer": "a", "explain": {"ar": "فيها لطف مع الشخص وفرق في الفكرة.", "en": "It is kind to the person and clear on the idea."}},
+    {"id": "c6", "stem": {"ar": "صاحبنا مش موافق معانا. نعمل إيه؟", "en": "A friend disagrees with us. What do we do?"}, "options": [{"id": "a", "text": {"ar": "نقول إنهم لا يحبوننا.", "en": "Say they do not like us."}}, {"id": "b", "text": {"ar": "نتكلم بصوت أعلى.", "en": "Speak louder."}}, {"id": "c", "text": {"ar": "نسمع ونعيد فكرتهم.", "en": "Listen and repeat their idea."}}], "answer": "c", "explain": {"ar": "نفهمهم الأول، وبعدين نرد.", "en": "We understand them first, then answer."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات الاختلاف بلطف.", "en": "Order the steps to disagree kindly."}, "items": [{"id": "i1", "text": {"ar": "نعيد فكرة صاحبنا.", "en": "Repeat the friend's idea."}}, {"id": "i2", "text": {"ar": "نقول: أراها بشكل مختلف.", "en": "Say: I see it differently."}}, {"id": "i3", "text": {"ar": "نعطي سببا.", "en": "Give a reason."}}, {"id": "i4", "text": {"ar": "نقترح حلا عادلا، مثل تصويت.", "en": "Offer a fair way, like a vote."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الحديث عن الرحلة.", "en": "Order the talk about the outing."}, "items": [{"id": "i1", "text": {"ar": "صديق يريد حديقة الحيوان.", "en": "A friend wants the zoo."}}, {"id": "i2", "text": {"ar": "نقول: تريد حديقة الحيوان.", "en": "We say: you want the zoo."}}, {"id": "i3", "text": {"ar": "نقول: أراها بشكل مختلف.", "en": "We say: I see it differently."}}, {"id": "i4", "text": {"ar": "نقترح تصويتا.", "en": "We suggest a vote."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر في مشاعر صديقك.", "en": "Think about your friend's feelings."},
+    {"ar": "فكر: ما سببي؟", "en": "Think: what is my reason?"},
+    {"ar": "فكر: ما الحل العادل للجميع؟", "en": "Think: what is a fair way for all?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الاختلاف باحترام؟", "en": "What did you learn about disagreeing kindly?"},
+    {"ar": "هتختلف بلطف مع مين النهارده؟", "en": "When will you disagree kindly today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "خطة زيارة المتحف", "en": "Museum Visit Plan"},
+  "stem": {"ar": "نخطط لزيارة المتحف. رتب الخطوات.", "en": "We plan the museum visit. Order the steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "صديق يعرض فكرة، فاستمع.", "en": "A friend shares an idea; listen."}},
+   {"id": "p2", "text": {"ar": "أعد الفكرة لصديقك.", "en": "Repeat the idea to your friend."}},
+   {"id": "p3", "text": {"ar": "ابن عليها أو اختلف بلطف.", "en": "Build on it or disagree kindly."}},
+   {"id": "p4", "text": {"ar": "اتفقوا معا على خطة عادلة.", "en": "Agree together on a fair plan."}}
+  ],
+  "hints": [
+   {"ar": "كل خطوة تحتاج الخطوة التي قبلها.", "en": "Each step needs the one before it."},
+   {"ar": "فكر فيما تحتاجه أولا.", "en": "Think about what you need first."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "عيادة الحي", "en": "Neighbourhood clinic"}, "stem": {"ar": "في عيادة الحي، طفل قال: نرسم. نعمل إيه؟", "en": "At the clinic, a child says: let's draw. What do we do?"}, "options": [{"id": "a", "text": {"ar": "أسمع وأعيد ثم أضيف.", "en": "Listen, repeat, then add."}}, {"id": "b", "text": {"ar": "أقول فكرتي فورا.", "en": "Say my idea at once."}}, {"id": "c", "text": {"ar": "أنظر إلى هاتفي.", "en": "Look at my phone."}}], "answer": "a", "explain": {"ar": "نسمع ونعيد وبعدين نبني على فكرته.", "en": "We listen, repeat, then build on the idea."}},
+  {"id": "x2", "title": {"ar": "يوم رياضي", "en": "Sports day"}, "stem": {"ar": "زميلنا عايز ركلات جزاء. أنا مش موافق. نعمل إيه الأول؟", "en": "A teammate wants penalties. I disagree. What first?"}, "options": [{"id": "a", "text": {"ar": "أطلب منه أن يسكت.", "en": "Tell them to be quiet."}}, {"id": "b", "text": {"ar": "أقول: لا يمكنك اللعب.", "en": "Say: you cannot play."}}, {"id": "c", "text": {"ar": "أعيد فكرته ثم أعطي سببا.", "en": "Repeat it, then give a reason."}}], "answer": "c", "explain": {"ar": "نعيد الفكرة وبعدين نقول السبب بلطف.", "en": "We repeat, then give a reason kindly."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: كلام لطيف أم لا.", "en": "Sort each sentence: kind talk or not."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "لطيف ومحترم", "en": "Kind and respectful"}},
+   {"id": "no", "text": {"ar": "غير لطيف أو غير محترم", "en": "Not kind or respectful"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "سمعتك، هل فهمتها صحيحا؟", "en": "I heard you. Did I get it right?"}},
+   {"id": "m2", "text": {"ar": "أتوقف عن الاستماع إذا اختلفت.", "en": "I stop listening if I disagree."}},
+   {"id": "m3", "text": {"ar": "نعم، وكمان نضيف ألوانا.", "en": "Yes, and we add colours."}},
+   {"id": "m4", "text": {"ar": "أضحك على فكرة صاحبي.", "en": "I laugh at my friend's idea."}},
+   {"id": "m5", "text": {"ar": "أراها مختلفة، لأن الجو حار.", "en": "I see it differently, because it is hot."}},
+   {"id": "m6", "text": {"ar": "فكرتك سخيفة، وأنا الفائز.", "en": "Your idea is silly, I win."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل هي لطيفة ومرتبطة؟", "en": "Ask: is it kind and connected?"},
+   {"ar": "فكر في مشاعر الصديق.", "en": "Think about the friend's feelings."}
+  ]
+ }
+}

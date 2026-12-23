@@ -1,0 +1,763 @@
+{
+ "domain": "math",
+ "level": 6,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L06.s1",
+   "name": {
+    "ar": "التمثيل بالصور",
+    "en": "Pictographs"
+   },
+   "card": {
+    "skill_id": "math.L06.s1",
+    "key_idea_en": "A pictograph uses pictures to show data. The key tells how many each picture stands for, so always read the key before counting.",
+    "key_idea_ar": "التمثيل بالصور بيستخدم صور عشان يعرض بيانات. المفتاح بيقول كل صورة بكام، فاقرا المفتاح الأول قبل ما تعد.",
+    "why_it_matters_en": "Charts in news, school and shops use symbols; the key changes the meaning.",
+    "why_it_matters_ar": "الرسوم في المدرسة والأخبار بتستخدم رموز، والمفتاح بيغير المعنى.",
+    "vocabulary": [
+     {
+      "en": "pictograph",
+      "ar": "تمثيل بالصور"
+     },
+     {
+      "en": "key",
+      "ar": "مفتاح"
+     },
+     {
+      "en": "data",
+      "ar": "بيانات"
+     },
+     {
+      "en": "symbol",
+      "ar": "رمز"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Count by 2s to 10.",
+     "question_ar": "عد بالاتنينات لحد 10.",
+     "expected": "2, 4, 6, 8, 10"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L06.s1.1",
+      "belief_en": "Each picture always means 1.",
+      "belief_ar": "كل صورة دايمًا معناها 1.",
+      "fix_en": "Read the key aloud first: if 1 ball = 2 children, 4 balls = 8 children."
+     },
+     {
+      "id": "mc.math.L06.s1.2",
+      "belief_en": "Half a picture means nothing.",
+      "belief_ar": "نص الصورة مالوش قيمة.",
+      "fix_en": "If 1 picture = 2, half a picture = 1; cut a picture card in half to show it."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Key: each football = 2 children. Football row shows 4 balls and a half ball. How many children chose football?",
+     "steps_en": [
+      "Read key: 1 ball = 2 children.",
+      "4 balls = 4 × 2 = 8.",
+      "Half ball = 1. Total 8 + 1 = 9."
+     ],
+     "answer_en": "9 children.",
+     "summary_ar": "كل كورة = 2 أطفال. 4 كور = 8، ونص كورة = 1، يبقى 9 أطفال."
+    },
+    "concrete_representation": "Children stand in picture rows, then stickers on a chart, then a key-based pictograph.",
+    "transfer_contexts": [
+     "Class vote on a favourite fruit for a school trip.",
+     "Counting bottles collected on recycling day."
+    ],
+    "mastery_evidence": [
+     "Reads values from pictographs with keys of 1, 2, 5 or 10.",
+     "Interprets half symbols.",
+     "Builds a pictograph with a correct key from a tally."
+    ],
+    "accuracy_notes": [
+     "4 × 2 + 1 = 9.",
+     "Data in examples must be fictional class data."
+    ],
+    "source_refs": [
+     "CCSS 2.MD.D.10",
+     "CCSS 3.MD.B.3",
+     "England NC Year 2 Statistics",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L06.s2",
+   "name": {
+    "ar": "الأعمدة البيانية",
+    "en": "Bar charts"
+   },
+   "card": {
+    "skill_id": "math.L06.s2",
+    "key_idea_en": "A bar chart shows amounts with bar heights. Read the scale on the axis, which may count in 2s or 5s, and compare bars to answer 'how many more'.",
+    "key_idea_ar": "الأعمدة البيانية بتوري الكميات بطول العمود. اقرا التدريج اللي ممكن يبقى بالاتنينات أو بالخمسات، وقارن الأعمدة عشان تعرف الفرق.",
+    "why_it_matters_en": "Bar charts make comparing data quick and are used everywhere.",
+    "why_it_matters_ar": "الأعمدة بتخلي المقارنة سريعة وبنشوفها في كل حتة.",
+    "vocabulary": [
+     {
+      "en": "bar chart",
+      "ar": "أعمدة بيانية"
+     },
+     {
+      "en": "scale",
+      "ar": "تدريج"
+     },
+     {
+      "en": "axis",
+      "ar": "محور"
+     },
+     {
+      "en": "how many more",
+      "ar": "أكتر بكام"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What number is halfway between 6 and 8?",
+     "question_ar": "إيه الرقم اللي في النص بين 6 و8؟",
+     "expected": "7"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L06.s2.1",
+      "belief_en": "Each grid line always means 1.",
+      "belief_ar": "كل خط في الرسم معناه 1.",
+      "fix_en": "Read the axis labels: if lines go 0, 2, 4, a bar ending between 6 and 8 shows 7."
+     },
+     {
+      "id": "mc.math.L06.s2.2",
+      "belief_en": "The tallest bar is the answer to every question.",
+      "belief_ar": "أطول عمود هو إجابة كل سؤال.",
+      "fix_en": "Read the question: 'how many more' needs subtraction between two bars."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mango = 9 votes, guava = 5, banana = 7 (scale in 2s). How many more chose mango than guava?",
+     "steps_en": [
+      "Read mango bar: between 8 and 10, so 9.",
+      "Read guava bar: 5.",
+      "9 - 5 = 4."
+     ],
+     "answer_en": "4 more children chose mango.",
+     "summary_ar": "المانجا 9 والجوافة 5، يبقى المانجا أكتر بـ 4."
+    },
+    "concrete_representation": "Stacking cubes into towers per category, then colouring squares on grid paper, then a scaled bar chart.",
+    "transfer_contexts": [
+     "Comparing hours of sunshine in a week drawn as bars.",
+     "Tracking how many pages each family member read."
+    ],
+    "mastery_evidence": [
+     "Reads bar values on scales of 1, 2 and 5, including halfway values.",
+     "Answers 'how many more/fewer' correctly.",
+     "Draws a bar chart with labelled axes and a sensible scale."
+    ],
+    "accuracy_notes": [
+     "9 - 5 = 4.",
+     "Bars start from 0 on the axis."
+    ],
+    "source_refs": [
+     "CCSS 2.MD.D.10",
+     "CCSS 3.MD.B.3",
+     "England NC Year 3 Statistics",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L06.s3",
+   "name": {
+    "ar": "أنماط الأعداد",
+    "en": "Number patterns"
+   },
+   "card": {
+    "skill_id": "math.L06.s3",
+    "key_idea_en": "A number pattern follows a rule. Find the rule by checking the change between every pair of terms, then use it to continue the pattern.",
+    "key_idea_ar": "نمط الأعداد ماشي بقاعدة. اعرف القاعدة من الفرق بين كل رقمين جنب بعض، وبعدين كمّل بيها.",
+    "why_it_matters_en": "Spotting rules is the start of algebra and helps predict.",
+    "why_it_matters_ar": "اكتشاف القاعدة هو أول الجبر وبيساعدنا نتوقع.",
+    "vocabulary": [
+     {
+      "en": "pattern",
+      "ar": "نمط"
+     },
+     {
+      "en": "rule",
+      "ar": "قاعدة"
+     },
+     {
+      "en": "term",
+      "ar": "حد"
+     },
+     {
+      "en": "next",
+      "ar": "اللي بعده"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 11 + 4?",
+     "question_ar": "11 + 4 = كام؟",
+     "expected": "15"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L06.s3.1",
+      "belief_en": "Look only at the last two numbers to find the rule.",
+      "belief_ar": "أبص على آخر رقمين بس.",
+      "fix_en": "Check the rule on every step: 3, 7, 11, 15 grows by 4 each time."
+     },
+     {
+      "id": "mc.math.L06.s3.2",
+      "belief_en": "All patterns go up by 1 or 2.",
+      "belief_ar": "كل الأنماط بتزيد 1 أو 2.",
+      "fix_en": "Show patterns that add 4, subtract 3 or double."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Continue: 3, 7, 11, 15, __, __.",
+     "steps_en": [
+      "7 - 3 = 4; 11 - 7 = 4; 15 - 11 = 4.",
+      "The rule is add 4.",
+      "15 + 4 = 19; 19 + 4 = 23."
+     ],
+     "answer_en": "19, 23.",
+     "summary_ar": "النمط 3، 7، 11، 15 بيزيد 4 كل مرة، يبقى اللي بعده 19 و23."
+    },
+    "concrete_representation": "Building towers of cubes that grow by the same amount, then a number line with jumps, then the written rule 'add 4'.",
+    "transfer_contexts": [
+     "Seats in a theatre row pattern.",
+     "Days of the week pattern: every 7 days the same day repeats."
+    ],
+    "mastery_evidence": [
+     "Finds and states the rule for add, subtract patterns.",
+     "Continues a pattern 2 or more terms.",
+     "Finds a missing term in the middle."
+    ],
+    "accuracy_notes": [
+     "3, 7, 11, 15, 19, 23 (add 4).",
+     "A rule must fit all given terms."
+    ],
+    "source_refs": [
+     "CCSS 3.OA.D.9",
+     "CCSS 4.OA.C.5",
+     "England NC Year 2 Number",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L06.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L06.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L06.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L06.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L06.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L06.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "9 - 5 = 4.",
+    "Bars start from 0 on the axis."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L06.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "9 - 5 = 4.",
+    "Bars start from 0 on the axis."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L06.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "9 - 5 = 4.",
+    "Bars start from 0 on the axis."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L06.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "9 - 5 = 4.",
+    "Bars start from 0 on the axis."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L06.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "3, 7, 11, 15, 19, 23 (add 4).",
+    "A rule must fit all given terms."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L06.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "3, 7, 11, 15, 19, 23 (add 4).",
+    "A rule must fit all given terms."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L06.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "3, 7, 11, 15, 19, 23 (add 4).",
+    "A rule must fit all given terms."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L06.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "3, 7, 11, 15, 19, 23 (add 4).",
+    "A rule must fit all given terms."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L06.s1",
+    "math.L06.s2",
+    "math.L06.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data.",
+    "9 - 5 = 4.",
+    "Bars start from 0 on the axis.",
+    "3, 7, 11, 15, 19, 23 (add 4).",
+    "A rule must fit all given terms."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L06.s1",
+    "math.L06.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data.",
+    "9 - 5 = 4.",
+    "Bars start from 0 on the axis."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L06.s3",
+    "math.L06.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "3, 7, 11, 15, 19, 23 (add 4).",
+    "A rule must fit all given terms.",
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L06.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L06.s1",
+    "math.L06.s2",
+    "math.L06.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "4 × 2 + 1 = 9.",
+    "Data in examples must be fictional class data.",
+    "9 - 5 = 4.",
+    "Bars start from 0 on the axis.",
+    "3, 7, 11, 15, 19, 23 (add 4).",
+    "A rule must fit all given terms."
+   ]
+  }
+ ]
+}

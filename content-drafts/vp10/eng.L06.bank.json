@@ -1,0 +1,159 @@
+{
+ "domain": "eng",
+ "level": 6,
+ "skills": {
+  "eng.L06.s1": {
+   "intro": {"ar": "يلا نسمع حكاية بالصور!", "en": "Let's listen to a picture story!"},
+   "worked": {"ar": "لوما بتقول: مشمش على السطح. هو خايف.", "en": "Luma says: Mishmish is on the roof. He is scared."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نستمع لنعرف من وأين وماذا حدث.", "en": "We listen for who, where and what happens."}, "why": {"ar": "هذه الأشياء الكبيرة تحكي القصة.", "en": "These big things tell the story."}, "wrong_why": {"ar": "لأن كل كلمة صغيرة هي الأهم.", "en": "Because every small word matters most."}},
+    {"id": "t2", "text": {"ar": "الصور تساعدنا على فهم القصة.", "en": "Pictures help us understand a story."}, "why": {"ar": "الصورة تبين من وأين.", "en": "A picture shows who and where."}, "wrong_why": {"ar": "لأن الصور تزين الصفحة فقط.", "en": "Because pictures only decorate the page."}},
+    {"id": "t3", "text": {"ar": "كلمة وير تسأل عن مكان.", "en": "The word where asks about a place."}, "why": {"ar": "على السطح هو مكان في القصة.", "en": "On the roof is a place in the story."}, "wrong_why": {"ar": "لأن وير تسأل عن شخص.", "en": "Because where asks about a person."}},
+    {"id": "t4", "text": {"ar": "كلمة من تسأل عن شخص أو حيوان.", "en": "The word who asks about a person or animal."}, "why": {"ar": "مشمش القطة هو جواب من في القصة.", "en": "Mishmish the cat answers who in the story."}, "wrong_why": {"ar": "لأن كلمة من تسأل عما حدث.", "en": "Because who asks what happened."}},
+    {"id": "t5", "text": {"ar": "في نهاية القصة مشمش سعيد.", "en": "At the end, Mishmish is happy."}, "why": {"ar": "ولد يساعد القطة، فتشعر القطة بالسعادة.", "en": "A boy helps, so the cat feels happy."}, "wrong_why": {"ar": "لأن القطة ما زالت خائفة في النهاية.", "en": "Because the cat is still scared at the end."}},
+    {"id": "t6", "text": {"ar": "السلم يساعد مشمش في القصة.", "en": "The ladder helps Mishmish in the story."}, "why": {"ar": "ولد يجلبه إلى مشمش.", "en": "A boy brings it to Mishmish."}, "wrong_why": {"ar": "لأن القطة تجلب السلم بنفسها.", "en": "Because the cat brings the ladder itself."}},
+    {"id": "f1", "text": {"ar": "إذا فاتتني كلمة فلن أفهم القصة.", "en": "If I miss one word, I cannot understand the story."}, "why": {"ar": "الصور والكلمات المعروفة تساعدنا.", "en": "Pictures and known words still help."}, "wrong_why": {"ar": "لأن كل كلمة ضرورية للفهم.", "en": "Because every word is needed."}},
+    {"id": "f2", "text": {"ar": "نترجم كل كلمة إلى العربية.", "en": "We should translate every word into Arabic."}, "why": {"ar": "نستمع إلى الأشياء الكبيرة أولا.", "en": "Listen for the big things first."}, "wrong_why": {"ar": "لأن الترجمة تجعلنا نسمع أفضل.", "en": "Because translating helps us listen better."}},
+    {"id": "f3", "text": {"ar": "في القصة لوما على السطح.", "en": "In the story, Luma is on the roof."}, "why": {"ar": "مشمش القطة على السطح، ولوما تحكي القصة.", "en": "Mishmish the cat is on the roof. Luma tells the story."}, "wrong_why": {"ar": "لأن لوما في صورة القصة.", "en": "Because Luma is in the story picture."}},
+    {"id": "f4", "text": {"ar": "مشمش سعيد في بداية القصة.", "en": "Mishmish is happy at the start of the story."}, "why": {"ar": "هو خائف في البداية وسعيد في النهاية.", "en": "He is scared first and happy at the end."}, "wrong_why": {"ar": "لأن القطط سعيدة دائما.", "en": "Because cats are always happy."}},
+    {"id": "f5", "text": {"ar": "نحتاج إلى الجملة الأولى فقط.", "en": "We only need to listen to the first sentence."}, "why": {"ar": "نتابع القصة كلها من البداية إلى النهاية.", "en": "We follow the whole story, start to end."}, "wrong_why": {"ar": "لأن الجملة الأولى تقول كل شيء.", "en": "Because the first sentence says everything."}},
+    {"id": "f6", "text": {"ar": "ننظر إلى الصورة بعد انتهاء القصة فقط.", "en": "We look at the picture only after the story."}, "why": {"ar": "نستخدم الصورة ونحن نستمع.", "en": "We use the picture while we listen."}, "wrong_why": {"ar": "لأن الصورة قد تربك الاستماع.", "en": "Because pictures can confuse listening."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "ولد يجيب سلم. مين اللي خايف؟", "en": "A boy brings a ladder. Who is scared?"}, "options": [{"id": "a", "text": {"ar": "ولد", "en": "A boy"}}, {"id": "b", "text": {"ar": "مشمش القطة", "en": "Mishmish the cat"}}, {"id": "c", "text": {"ar": "لوما", "en": "Luma"}}], "answer": "b", "explain": {"ar": "مشمش القطة هو اللي خايف.", "en": "Mishmish the cat is the one who is scared."}},
+    {"id": "c2", "stem": {"ar": "في القصة، مشمش فين؟", "en": "In the story, where is Mishmish?"}, "options": [{"id": "a", "text": {"ar": "في المدرسة", "en": "At school"}}, {"id": "b", "text": {"ar": "على الشجرة", "en": "In a tree"}}, {"id": "c", "text": {"ar": "على السطح", "en": "On the roof"}}], "answer": "c", "explain": {"ar": "مشمش على السطح في القصة.", "en": "Mishmish is on the roof in the story."}},
+    {"id": "c3", "stem": {"ar": "في القصة، الولد بيجيب إيه؟", "en": "In the story, what does the boy bring?"}, "options": [{"id": "a", "text": {"ar": "سلم (لادر)", "en": "A ladder"}}, {"id": "b", "text": {"ar": "كرة", "en": "A ball"}}, {"id": "c", "text": {"ar": "شنطة", "en": "A bag"}}], "answer": "a", "explain": {"ar": "الولد بيجيب سلم لمشمش.", "en": "The boy brings a ladder for Mishmish."}},
+    {"id": "c4", "stem": {"ar": "مشمش حاسس بإيه في النهاية؟", "en": "How does Mishmish feel at the end?"}, "options": [{"id": "a", "text": {"ar": "خائف", "en": "Scared"}}, {"id": "b", "text": {"ar": "سعيد", "en": "Happy"}}, {"id": "c", "text": {"ar": "نعسان", "en": "Sleepy"}}], "answer": "b", "explain": {"ar": "الولد ساعده، فبقى سعيد.", "en": "The boy helped, so he is happy."}},
+    {"id": "c5", "stem": {"ar": "فاتتك كلمة. إيه اللي بيساعدك؟", "en": "You miss one word. What helps you?"}, "options": [{"id": "a", "text": {"ar": "أفكر في الكلمة الفائتة فقط", "en": "Think only about the missed word"}}, {"id": "b", "text": {"ar": "أترجم كل كلمة", "en": "Translate each word"}}, {"id": "c", "text": {"ar": "أستخدم دلائل الصورة", "en": "Use the picture clues"}}], "answer": "c", "explain": {"ar": "الصورة والكلمات المعروفة بتساعد.", "en": "The picture and known words help."}},
+    {"id": "c6", "stem": {"ar": "أنهي كلمة بتسأل عن مكان؟", "en": "Which word asks about a place?"}, "options": [{"id": "a", "text": {"ar": "أين", "en": "where"}}, {"id": "b", "text": {"ar": "من", "en": "who"}}, {"id": "c", "text": {"ar": "ماذا", "en": "what"}}], "answer": "a", "explain": {"ar": "كلمة وير بتسأل عن المكان.", "en": "The word where asks about a place."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتتابع حكاية بالصور.", "en": "Order the steps to follow a picture story."}, "items": [{"id": "i1", "text": {"ar": "انظر إلى الصورة.", "en": "Look at the picture."}}, {"id": "i2", "text": {"ar": "استمع لتعرف من وأين.", "en": "Listen for who and where."}}, {"id": "i3", "text": {"ar": "استمع لتعرف ماذا يحدث.", "en": "Listen for what happens."}}, {"id": "i4", "text": {"ar": "فكر في نهاية القصة.", "en": "Think about the end."}}]},
+    {"id": "q2", "stem": {"ar": "رتب أجزاء القصة.", "en": "Order the parts of the story."}, "items": [{"id": "i1", "text": {"ar": "مشمش على السطح.", "en": "Mishmish is on the roof."}}, {"id": "i2", "text": {"ar": "هو خائف.", "en": "He is scared."}}, {"id": "i3", "text": {"ar": "ولد يجلب سلما.", "en": "A boy brings a ladder."}}, {"id": "i4", "text": {"ar": "مشمش سعيد.", "en": "Mishmish is happy."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الصورة أولا.", "en": "Look at the picture first."},
+    {"ar": "اسأل: من وأين وماذا؟", "en": "Ask: who, where, what?"},
+    {"ar": "استمع إلى القصة كلها.", "en": "Listen to the whole story."}
+   ],
+   "reflect": [
+    {"ar": "ماذا فهمت أنت من القصة؟", "en": "What did you understand from the story?"},
+    {"ar": "أي قصة ستسمعها اليوم؟", "en": "Which story will you listen to today?"}
+   ]
+  },
+  "eng.L06.s2": {
+   "intro": {"ar": "يلا نرتب الصور بالترتيب الصحيح!", "en": "Let's put the pictures in order!"},
+   "worked": {"ar": "الأول آية بتاخد العيش. بعد كده بتحط عليه جبنة.", "en": "First, Aya takes bread. Next, she puts cheese on it."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "القصة تحدث بترتيب.", "en": "A story happens in order."}, "why": {"ar": "أولا تأتي قبل بعد ذلك.", "en": "First comes before next."}, "wrong_why": {"ar": "لأن القصة يمكن أن تبدأ من أي مكان.", "en": "Because a story can start anywhere."}},
+    {"id": "t2", "text": {"ar": "نقول أولا وبعد ذلك وثم وأخيرا.", "en": "We say first, next, then and last."}, "why": {"ar": "هذه الكلمات تبين الترتيب.", "en": "These words show the order."}, "wrong_why": {"ar": "لأنها تبين من في القصة.", "en": "Because they show who is in the story."}},
+    {"id": "t3", "text": {"ar": "شريط الصور الإنجليزي يسير من اليسار إلى اليمين.", "en": "English picture strips go from left to right."}, "why": {"ar": "المربع رقم 1 يبدأ من اليسار.", "en": "Number box 1 starts on the left."}, "wrong_why": {"ar": "لأن القصص العربية تسير هكذا.", "en": "Because Arabic comics go that way."}},
+    {"id": "t4", "text": {"ar": "أولا، آية تأخذ الخبز.", "en": "First, Aya takes bread."}, "why": {"ar": "تحتاج الخبز قبل الجبنة.", "en": "She needs bread before cheese."}, "wrong_why": {"ar": "لأنها تأكل أولا.", "en": "Because she eats first."}},
+    {"id": "t5", "text": {"ar": "أخيرا، آية تأكل الساندويتش.", "en": "Last, Aya eats the sandwich."}, "why": {"ar": "الأكل يأتي في النهاية.", "en": "Eating comes at the end."}, "wrong_why": {"ar": "لأنها تأكل قبل أن تغلقه.", "en": "Because she eats before she closes it."}},
+    {"id": "t6", "text": {"ar": "نضع الصابون قبل أن نشطف اليدين.", "en": "To wash hands, we use soap before we rinse."}, "why": {"ar": "الصابون يأتي قبل الشطف.", "en": "Soap comes before rinse."}, "wrong_why": {"ar": "لأن الشطف ينظف أولا.", "en": "Because rinsing cleans first."}},
+    {"id": "f1", "text": {"ar": "شريط الصور الإنجليزي يسير من اليمين إلى اليسار.", "en": "English picture strips go from right to left."}, "why": {"ar": "الشريط الإنجليزي يسير من اليسار إلى اليمين.", "en": "They go from left to right."}, "wrong_why": {"ar": "لأن القصص العربية تسير من اليمين إلى اليسار.", "en": "Because Arabic comics go right to left."}},
+    {"id": "f2", "text": {"ar": "أي ترتيب صحيح إذا كانت الصور كلها موجودة.", "en": "Any order is fine if all pictures are there."}, "why": {"ar": "يجب أن يكون الترتيب منطقيا.", "en": "The order must make sense."}, "wrong_why": {"ar": "لأن كل الصور ظاهرة على أي حال.", "en": "Because every picture is shown anyway."}},
+    {"id": "f3", "text": {"ar": "أولا، آية تأكل الساندويتش.", "en": "First, Aya eats the sandwich."}, "why": {"ar": "آية تأخذ الخبز أولا.", "en": "Aya takes bread first."}, "wrong_why": {"ar": "لأن الأكل هو الجزء الأجمل.", "en": "Because eating is the best part."}},
+    {"id": "f4", "text": {"ar": "نجفف اليدين قبل أن نشطفهما.", "en": "We dry our hands before we rinse them."}, "why": {"ar": "نشطف أولا ثم نجفف.", "en": "We rinse first, then dry."}, "wrong_why": {"ar": "لأن اليدين الجافتين أنظف.", "en": "Because dry hands wash better."}},
+    {"id": "f5", "text": {"ar": "كلمة نكست تعني الصورة الأخيرة.", "en": "“Next” means the very last picture."}, "why": {"ar": "نكست تأتي بعد أولا، ولاست هي الأخيرة.", "en": "Next comes after first, last is the end."}, "wrong_why": {"ar": "لأن نكست تشبه النهاية.", "en": "Because next sounds like the end."}},
+    {"id": "f6", "text": {"ar": "تنمو الزهرة قبل أن نزرع البذرة.", "en": "A flower grows before we plant the seed."}, "why": {"ar": "نزرع البذرة أولا.", "en": "We plant the seed first."}, "wrong_why": {"ar": "لأن الزهرة هي الصورة الرئيسية.", "en": "Because the flower is the main picture."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "آية بتعمل ساندويتش. إيه الأول؟", "en": "Aya makes a sandwich. What is first?"}, "options": [{"id": "a", "text": {"ar": "تأكل الساندويتش", "en": "She eats it."}}, {"id": "b", "text": {"ar": "تأخذ الخبز", "en": "She takes bread."}}, {"id": "c", "text": {"ar": "تغلق الساندويتش", "en": "She closes it."}}], "answer": "b", "explain": {"ar": "آية بتاخد العيش الأول.", "en": "Aya takes the bread first."}},
+    {"id": "c2", "stem": {"ar": "آية أخدت العيش. إيه اللي بعده؟", "en": "Aya takes bread. What is next?"}, "options": [{"id": "a", "text": {"ar": "تضع الجبنة عليه", "en": "She puts cheese on it."}}, {"id": "b", "text": {"ar": "تأكل الساندويتش", "en": "She eats it."}}, {"id": "c", "text": {"ar": "تغلق الساندويتش", "en": "She closes it."}}], "answer": "a", "explain": {"ar": "بعد العيش بتحط الجبنة.", "en": "After the bread, she puts cheese on it."}},
+    {"id": "c3", "stem": {"ar": "آية قفلت الساندويتش. إيه الأخير؟", "en": "Aya closes the sandwich. What is last?"}, "options": [{"id": "a", "text": {"ar": "تأخذ الخبز", "en": "She takes bread."}}, {"id": "b", "text": {"ar": "تضع الجبنة", "en": "She puts cheese on."}}, {"id": "c", "text": {"ar": "تأكل الساندويتش", "en": "She eats it."}}], "answer": "c", "explain": {"ar": "الأكل بيجي في الآخر.", "en": "Eating comes at the end."}},
+    {"id": "c4", "stem": {"ar": "إيه اللي بييجي الأول لما نزرع نبتة؟", "en": "What comes first when we grow a plant?"}, "options": [{"id": "a", "text": {"ar": "نسقيها", "en": "We water it."}}, {"id": "b", "text": {"ar": "نزرع البذرة", "en": "We plant the seed."}}, {"id": "c", "text": {"ar": "تنمو الزهرة", "en": "The flower grows."}}], "answer": "b", "explain": {"ar": "بنزرع البذرة قبل ما الزهرة تنمو.", "en": "We plant the seed before the flower grows."}},
+    {"id": "c5", "stem": {"ar": "شريط الصور الإنجليزي بيبدأ من فين؟", "en": "Where does an English picture strip start?"}, "options": [{"id": "a", "text": {"ar": "من اليسار", "en": "On the left"}}, {"id": "b", "text": {"ar": "من اليمين", "en": "On the right"}}, {"id": "c", "text": {"ar": "من الوسط", "en": "In the middle"}}], "answer": "a", "explain": {"ar": "الإنجليزي بيبدأ من الشمال.", "en": "English strips start on the left."}},
+    {"id": "c6", "stem": {"ar": "إيه الترتيب الصح لغسل الإيدين؟", "en": "What is the right order to wash hands?"}, "options": [{"id": "a", "text": {"ar": "صابون، بلل، اشطف، جفف", "en": "Soap, wet, rinse, dry"}}, {"id": "b", "text": {"ar": "بلل، صابون، جفف، اشطف", "en": "Wet, soap, dry, rinse"}}, {"id": "c", "text": {"ar": "بلل، صابون، اشطف، جفف", "en": "Wet, soap, rinse, dry"}}], "answer": "c", "explain": {"ar": "بنبلل، وبنحط صابون، وبنشطف، وبنجفف.", "en": "We wet, use soap, rinse, then dry."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب صور ساندويتش آية.", "en": "Order the pictures of Aya's sandwich."}, "items": [{"id": "i1", "text": {"ar": "آية تأخذ الخبز.", "en": "Aya takes bread."}}, {"id": "i2", "text": {"ar": "آية تضع الجبنة عليه.", "en": "Aya puts cheese on it."}}, {"id": "i3", "text": {"ar": "آية تغلق الساندويتش.", "en": "Aya closes the sandwich."}}, {"id": "i4", "text": {"ar": "آية تأكل الساندويتش.", "en": "Aya eats the sandwich."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات غسل اليدين.", "en": "Order the steps to wash hands."}, "items": [{"id": "i1", "text": {"ar": "بلل يديك.", "en": "Wet your hands."}}, {"id": "i2", "text": {"ar": "ضع الصابون.", "en": "Add soap."}}, {"id": "i3", "text": {"ar": "اشطف الصابون.", "en": "Rinse the soap."}}, {"id": "i4", "text": {"ar": "جفف يديك.", "en": "Dry your hands."}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل: ماذا يجب أن يحدث قبل ذلك؟", "en": "Ask: what must happen before?"},
+    {"ar": "فكر: هل الترتيب منطقي؟", "en": "Think: does the order make sense?"},
+    {"ar": "قارن كل صورة بالتي قبلها.", "en": "Compare each picture with the one before."}
+   ],
+   "reflect": [
+    {"ar": "ما الكلمة التي تدل على الترتيب؟", "en": "Which word shows the order?"},
+    {"ar": "ما الشيء الذي سترتب خطواته اليوم؟", "en": "What will you put in order today?"}
+   ]
+  },
+  "eng.L06.s3": {
+   "intro": {"ar": "يلا نحكي القصة بثلاث كلمات!", "en": "Let's retell a story with three words!"},
+   "worked": {"ar": "قطة، سلم، نزول: القطة تنزل السلم.", "en": "Cat, ladder, down: the cat comes down the ladder."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "لنحكي القصة نختار ثلاث كلمات مهمة.", "en": "To retell, we pick three key words."}, "why": {"ar": "الكلمات المهمة تحمل أهم الأجزاء.", "en": "Key words carry the important parts."}, "wrong_why": {"ar": "لأننا نقول كل كلمة من جديد.", "en": "Because we say every word again."}},
+    {"id": "t2", "text": {"ar": "الحكي من جديد يعني قول الأجزاء المهمة.", "en": "Retelling means saying the important parts."}, "why": {"ar": "نحتفظ بالأجزاء الرئيسية لا بكل كلمة.", "en": "We keep the main parts, not every word."}, "wrong_why": {"ar": "لأن القصة يجب أن تقال كلمة بكلمة.", "en": "Because the story must be said word for word."}},
+    {"id": "t3", "text": {"ar": "كات ولادر وروف كلمات مهمة.", "en": "Cat, ladder and roof are key words."}, "why": {"ar": "هي أسماء وأشياء من القصة.", "en": "They are names and things in the story."}, "wrong_why": {"ar": "لأنها أطول الكلمات.", "en": "Because they are the longest words."}},
+    {"id": "t4", "text": {"ar": "كلمة كات هي الكلمة المهمة لمن.", "en": "Cat is the key word for who."}, "why": {"ar": "كات هو الجواب عن من في القصة.", "en": "Cat answers who in the story."}, "wrong_why": {"ar": "لأن كات يجيب عن أين.", "en": "Because cat answers where."}},
+    {"id": "t5", "text": {"ar": "نقول الكلمات المهمة بالترتيب.", "en": "We say the key words in order."}, "why": {"ar": "للقصة بداية ووسط ونهاية.", "en": "A story has a beginning, middle and end."}, "wrong_why": {"ar": "لأن الترتيب لا يهم في الحكي.", "en": "Because order does not matter in a retell."}},
+    {"id": "t6", "text": {"ar": "الجملة القصيرة إضافة وليست واجبا.", "en": "A short sentence is a bonus, not a must."}, "why": {"ar": "الكلمات المفردة تكفي في هذا المستوى.", "en": "Single words are fine at this level."}, "wrong_why": {"ar": "لأن الجملة الكاملة مطلوبة دائما.", "en": "Because a full sentence is always needed."}},
+    {"id": "f1", "text": {"ar": "الحكي من جديد يعني قول كل كلمة مرة أخرى.", "en": "Retelling means saying every word again."}, "why": {"ar": "الحكي من جديد هو الأجزاء المهمة فقط.", "en": "Retell means the important parts only."}, "wrong_why": {"ar": "لأن كل كلمة مهمة.", "en": "Because every word is important."}},
+    {"id": "f2", "text": {"ar": "نستطيع اختيار أي ثلاث كلمات مثل ذا وإز وإي.", "en": "We can pick any three words, like the, is, a."}, "why": {"ar": "الكلمات المهمة أسماء وأفعال وأشياء.", "en": "Key words are names, actions and things."}, "wrong_why": {"ar": "لأن الكلمات الصغيرة تتكرر كثيرا.", "en": "Because small words appear most often."}},
+    {"id": "f3", "text": {"ar": "كلمة ذا كلمة مهمة في القصة.", "en": "The word the is a key word."}, "why": {"ar": "الأسماء والأفعال والأشياء هي المهمة.", "en": "Names, actions and things are key words."}, "wrong_why": {"ar": "لأن ذا تأتي في كل جملة.", "en": "Because the appears in every sentence."}},
+    {"id": "f4", "text": {"ar": "نبدأ الحكي من جديد بنهاية القصة.", "en": "A retell starts with the end of the story."}, "why": {"ar": "نبدأ من بداية القصة.", "en": "We start at the beginning."}, "wrong_why": {"ar": "لأن النهاية أكثر إثارة.", "en": "Because the end is the most exciting."}},
+    {"id": "f5", "text": {"ar": "يمكن أن تكون الكلمة المهمة شيئا جديدا ليس في القصة.", "en": "A key word can be a new thing not in the story."}, "why": {"ar": "الكلمات المهمة من القصة نفسها.", "en": "Key words come from the story itself."}, "wrong_why": {"ar": "لأن الأشياء الجديدة تحسن الحكي.", "en": "Because new things make a retell better."}},
+    {"id": "f6", "text": {"ar": "وسط القصة يقول كيف انتهت.", "en": "The middle of the story tells how it ended."}, "why": {"ar": "النهاية تقول كيف انتهت القصة.", "en": "The end tells how the story ended."}, "wrong_why": {"ar": "لأن الوسط يأتي في الآخر.", "en": "Because the middle comes last."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أنهي كلمة مهمة بتقول مين في القصة؟", "en": "Which key word tells who is in the story?"}, "options": [{"id": "a", "text": {"ar": "لادر", "en": "ladder"}}, {"id": "b", "text": {"ar": "داون", "en": "down"}}, {"id": "c", "text": {"ar": "كات", "en": "cat"}}], "answer": "c", "explain": {"ar": "كات هي اللي بتقول مين.", "en": "Cat is the word that tells who."}},
+    {"id": "c2", "stem": {"ar": "أنهي كلمة مهمة بتقول إيه اللي حصل؟", "en": "Which key word tells what happened?"}, "options": [{"id": "a", "text": {"ar": "ذا", "en": "the"}}, {"id": "b", "text": {"ar": "لادر", "en": "ladder"}}, {"id": "c", "text": {"ar": "روف", "en": "roof"}}], "answer": "b", "explain": {"ar": "الولد بيجيب لادر، وده اللي حصل.", "en": "The boy brings a ladder, that is what happened."}},
+    {"id": "c3", "stem": {"ar": "أنهي كلمة مهمة بتقول النهاية؟", "en": "Which key word tells the end?"}, "options": [{"id": "a", "text": {"ar": "داون", "en": "down"}}, {"id": "b", "text": {"ar": "روف", "en": "roof"}}, {"id": "c", "text": {"ar": "لادر", "en": "ladder"}}], "answer": "a", "explain": {"ar": "القطة بتنزل، دي النهاية.", "en": "The cat comes down, that is the end."}},
+    {"id": "c4", "stem": {"ar": "اختار أحسن ثلاث كلمات مهمة.", "en": "Pick the best three key words."}, "options": [{"id": "a", "text": {"ar": "ذا، إز، إي", "en": "the, is, a"}}, {"id": "b", "text": {"ar": "روف، ذا، داون", "en": "roof, the, down"}}, {"id": "c", "text": {"ar": "كات، لادر، داون", "en": "cat, ladder, down"}}], "answer": "c", "explain": {"ar": "دي أسماء وأفعال وأشياء من القصة.", "en": "These are names, actions and things from the story."}},
+    {"id": "c5", "stem": {"ar": "ليه بنختار كلمات مهمة؟", "en": "Why do we pick key words?"}, "options": [{"id": "a", "text": {"ar": "لأنها تحمل المعنى الرئيسي", "en": "They carry the main meaning."}}, {"id": "b", "text": {"ar": "لأنها أول كلمات القصة", "en": "They are the first words."}}, {"id": "c", "text": {"ar": "لأنها أسهل في النطق", "en": "They are easy to say."}}], "answer": "a", "explain": {"ar": "الكلمات المهمة بتحمل المعنى الرئيسي.", "en": "Key words carry the main meaning."}},
+    {"id": "c6", "stem": {"ar": "بأي ترتيب بنقول الكلمات المهمة؟", "en": "In which order do we say key words?"}, "options": [{"id": "a", "text": {"ar": "النهاية، الوسط، البداية", "en": "End, middle, beginning"}}, {"id": "b", "text": {"ar": "البداية، الوسط، النهاية", "en": "Beginning, middle, end"}}, {"id": "c", "text": {"ar": "الوسط، النهاية، البداية", "en": "Middle, end, beginning"}}], "answer": "b", "explain": {"ar": "بنبدأ من البداية وننتهي بالنهاية.", "en": "We start at the beginning and finish at the end."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتحكي قصة من جديد.", "en": "Order the steps to retell a story."}, "items": [{"id": "i1", "text": {"ar": "استمع إلى القصة كلها.", "en": "Listen to the whole story."}}, {"id": "i2", "text": {"ar": "اختر من وماذا حدث والنهاية.", "en": "Pick who, what happened and the end."}}, {"id": "i3", "text": {"ar": "ضع الكلمات الثلاث بالترتيب.", "en": "Put the three words in order."}}, {"id": "i4", "text": {"ar": "قلها ثم أضف جملة قصيرة.", "en": "Say them, then add a short sentence."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الكلمات المهمة للقصة.", "en": "Order the key words of the story."}, "items": [{"id": "i1", "text": {"ar": "قطة (من)", "en": "cat (who)"}}, {"id": "i2", "text": {"ar": "سلم (ما حدث)", "en": "ladder (what happened)"}}, {"id": "i3", "text": {"ar": "نزول (النهاية)", "en": "down (the end)"}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل: من، وماذا حدث، والنهاية؟", "en": "Ask: who, what happened, the end?"},
+    {"ar": "اختر كلمات تحمل معنى.", "en": "Pick words that carry meaning."},
+    {"ar": "قلها بترتيب القصة.", "en": "Say them in the story order."}
+   ],
+   "reflect": [
+    {"ar": "ما الكلمات الثلاث التي اخترتها؟", "en": "Which three words did you pick?"},
+    {"ar": "أي قصة ستحكيها لصديقك؟", "en": "Which story will you retell to a friend?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "حكاية زيارة المتحف", "en": "A museum visit story"},
+  "stem": {"ar": "احك حكاية بالصور عن المتحف.", "en": "Tell a picture story about a museum."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "انظر إلى صور المتحف.", "en": "Look at your museum pictures."}},
+   {"id": "p2", "text": {"ar": "قل من وأين وماذا يحدث.", "en": "Say who, where and what happens."}},
+   {"id": "p3", "text": {"ar": "رتب الصور: أولا، بعد ذلك، ثم، أخيرا.", "en": "Order the pictures: first, next, then, last."}},
+   {"id": "p4", "text": {"ar": "احك القصة بثلاث كلمات مهمة.", "en": "Retell it with three key words."}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بمن وأين.", "en": "Start with who and where."},
+   {"ar": "تأكد من الترتيب من الأول إلى الأخير.", "en": "Check the order from first to last."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "غرفة انتظار العيادة", "en": "Clinic waiting room"}, "stem": {"ar": "في العيادة بتسمع حكاية. إيه اللي بيساعدك؟", "en": "At the clinic, you hear a story. What helps you?"}, "options": [{"id": "a", "text": {"ar": "أترجم كل كلمة", "en": "Translate every word"}}, {"id": "b", "text": {"ar": "أستخدم الصور والكلمات", "en": "Use pictures and words"}}, {"id": "c", "text": {"ar": "أتوقف عند الصعب", "en": "Stop at hard words"}}], "answer": "b", "explain": {"ar": "الصور والكلمات المعروفة بتساعدك تفهم.", "en": "Pictures and known words help you understand."}},
+  {"id": "x2", "title": {"ar": "اليوم الرياضي", "en": "Sports day"}, "stem": {"ar": "صاحبك بيحكي بكلمات ذا وإز وإي. هتقول إيه؟", "en": "A friend retells with the, is, a. What do you say?"}, "options": [{"id": "a", "text": {"ar": "أختار أسماء وأفعالا وأشياء", "en": "Pick names, actions and things"}}, {"id": "b", "text": {"ar": "قل كل كلمة من جديد", "en": "Say every word again"}}, {"id": "c", "text": {"ar": "أضف أحداثا جديدة", "en": "Add new events"}}], "answer": "a", "explain": {"ar": "الكلمات المهمة أسماء وأفعال وأشياء.", "en": "Key words are names, actions and things."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف جمل القصة", "en": "Sort the story sentences"},
+  "stem": {"ar": "صنف كل جملة: صحيحة أم تحتاج إلى إصلاح؟", "en": "Sort each sentence: correct or needs a fix."},
+  "targets": [{"id": "yes", "text": {"ar": "صحيحة", "en": "Correct"}}, {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs a fix"}}],
+  "items": [
+   {"id": "m1", "text": {"ar": "نستمع لنعرف من وأين وماذا حدث.", "en": "We listen for who, where and what happens."}},
+   {"id": "m2", "text": {"ar": "شريط الصور الإنجليزي من اليمين إلى اليسار.", "en": "English picture strips go right to left."}},
+   {"id": "m3", "text": {"ar": "لنحكي القصة نختار ثلاث كلمات مهمة.", "en": "To retell, we pick three key words."}},
+   {"id": "m4", "text": {"ar": "إذا فاتتني كلمة فلن أفهم القصة.", "en": "If I miss a word, I cannot understand the story."}},
+   {"id": "m5", "text": {"ar": "أولا نبلل اليدين، ثم نضع الصابون.", "en": "First we wet our hands, then add soap."}},
+   {"id": "m6", "text": {"ar": "الكلمات المهمة هي ذا وإز وإي.", "en": "The key words are the, is and a."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "انظر إلى الاتجاه وإلى الترتيب.", "en": "Check the direction and the order."},
+   {"ar": "تأكد من نوع الكلمات المختارة.", "en": "Check the kind of words picked."}
+  ]
+ }
+}

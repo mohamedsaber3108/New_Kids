@@ -1,0 +1,246 @@
+{
+ "domain": "ai",
+ "level": 6,
+ "skills": {
+  "ai.L06.s1": {
+   "intro": {"ar": "أهلا! الذكاء الاصطناعي ممكن يغلط حتى لو واثق.", "en": "Hi! AI can be wrong, even when sure."},
+   "worked": {"ar": "التطبيق سمى البرتقالة كورة سلة. هو غلط.", "en": "A photo app labelled an orange 'basketball'. It made a mistake."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الذكاء الاصطناعي قد يخطئ.", "en": "AI can be wrong."}, "why": {"ar": "قد يخلط بين أشياء متشابهة.", "en": "It can mix up things that look alike."}, "wrong_why": {"ar": "لأن الناس يسألونه أسئلة خاطئة.", "en": "Because people ask it wrong questions."}},
+    {"id": "t2", "text": {"ar": "قد يخطئ حتى حين يبدو واثقا.", "en": "It can be wrong when it sounds sure."}, "why": {"ar": "الثقة في الصوت ليست دليلا.", "en": "Sounding sure is not proof."}, "wrong_why": {"ar": "لأنه يراجع كل إجابة مرتين.", "en": "Because it checks every answer twice."}},
+    {"id": "t3", "text": {"ar": "نتأكد من الإجابات المهمة.", "en": "We check important answers."}, "why": {"ar": "التأكد يمنعنا من نشر شيء خاطئ.", "en": "Checking stops us sharing wrong things."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي يطلب منا ذلك.", "en": "Because AI asks us to check."}},
+    {"id": "t4", "text": {"ar": "نستطيع أن ننظر بأنفسنا لنتأكد.", "en": "We can look ourselves to check."}, "why": {"ar": "صورة البرتقالة تظهر برتقالة.", "en": "A photo of an orange shows an orange."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي لا يرى الصور.", "en": "Because AI cannot see photos."}},
+    {"id": "t5", "text": {"ar": "نستطيع أن نسأل كبيرا ليتأكد معنا.", "en": "We can ask a grown-up to check."}, "why": {"ar": "كتاب أو كبير يستطيع أن يساعد.", "en": "A book or an adult can help."}, "wrong_why": {"ar": "لأن الكبار يعرفون كل إجابة.", "en": "Because adults know every answer."}},
+    {"id": "t6", "text": {"ar": "الأشياء المتشابهة قد تربك التطبيق.", "en": "Look-alike things can confuse an app."}, "why": {"ar": "البرتقالة وكرة السلة مستديرتان وبرتقاليتان.", "en": "An orange and a basketball are round and orange."}, "wrong_why": {"ar": "لأن التطبيقات لا ترى الألوان.", "en": "Because apps cannot see colours."}},
+    {"id": "f1", "text": {"ar": "الكمبيوتر لا يخطئ أبدا.", "en": "Computers never make mistakes."}, "why": {"ar": "الذكاء الاصطناعي قد يخلط الأشياء.", "en": "AI can mix things up."}, "wrong_why": {"ar": "لأن الكمبيوتر يصنع بعناية كبيرة.", "en": "Because computers are made very carefully."}},
+    {"id": "f2", "text": {"ar": "إذا بدا الذكاء الاصطناعي واثقا فهو محق.", "en": "If AI sounds sure, it is right."}, "why": {"ar": "الإجابة الصحيحة والخاطئة قد تبدوان متشابهتين.", "en": "Right and wrong answers can sound the same."}, "wrong_why": {"ar": "لأن الأصوات الواثقة تراجع قبل أن تقال.", "en": "Because sure voices are checked first."}},
+    {"id": "f3", "text": {"ar": "لا نحتاج أن نتأكد من الإجابات المهمة.", "en": "We need not check important answers."}, "why": {"ar": "قد ننشر إجابة خاطئة بالخطأ.", "en": "Wrong answers can be shared by mistake."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي يراجع نفسه.", "en": "Because AI checks itself."}},
+    {"id": "f4", "text": {"ar": "الذكاء الاصطناعي يخطئ عن قصد.", "en": "AI is wrong on purpose."}, "why": {"ar": "هو أخطأ ولا يخطط لخداعنا.", "en": "It made a mistake and does not plan tricks."}, "wrong_why": {"ar": "لأن الآلات تحب الحيل.", "en": "Because machines like tricks."}},
+    {"id": "f5", "text": {"ar": "تطبيق الصور لا يخطئ في الصور أبدا.", "en": "A photo app is never wrong about photos."}, "why": {"ar": "قد يسمي البرتقالة كرة سلة.", "en": "It can call an orange a basketball."}, "wrong_why": {"ar": "لأن التطبيقات تعلمت كل الصور.", "en": "Because apps have learned every photo."}},
+    {"id": "f6", "text": {"ar": "الإجابة الخاطئة تبدو غريبة دائما.", "en": "A wrong answer always looks strange."}, "why": {"ar": "قد تبدو وتسمع مثل الصحيحة تماما.", "en": "It can look just like a right one."}, "wrong_why": {"ar": "لأن الإجابات الخاطئة قصيرة دائما.", "en": "Because wrong answers are always short."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "التطبيق سمى صورة قطتنا كلبا. نعمل إيه؟", "en": "The app calls our cat photo a dog. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "نصدقه لأن التطبيق لا يخطئ", "en": "Believe it; apps are never wrong"}},
+      {"id": "b", "text": {"ar": "ننظر إلى الصورة بأنفسنا", "en": "Look at the photo ourselves"}},
+      {"id": "c", "text": {"ar": "نشاركها بهذا الاسم", "en": "Share it with that name"}}], "answer": "b", "explain": {"ar": "بنبص على الصورة بنفسنا ونتأكد.", "en": "We look at the photo and check."}},
+    {"id": "c2", "stem": {"ar": "تطبيق الخريطة اختار طريقا طويلا. ليه؟", "en": "A map app picks the long way. Why?"}, "options": [
+      {"id": "a", "text": {"ar": "ضغطنا على الزر الخطأ", "en": "We pressed the wrong button"}},
+      {"id": "b", "text": {"ar": "هو يعرف الطريق الأقصر دائما", "en": "It always knows the shortest way"}},
+      {"id": "c", "text": {"ar": "أخطأ هذه المرة", "en": "It made a mistake this time"}}], "answer": "c", "explain": {"ar": "التطبيق غلط المرة دي، وده ممكن يحصل.", "en": "It made a mistake this time. That can happen."}},
+    {"id": "c3", "stem": {"ar": "إجابتان تبدوان واثقتين. إحداهما خاطئة. إيه اللي يساعد؟", "en": "Two AI answers sound equally sure. One is wrong. What helps?"}, "options": [
+      {"id": "a", "text": {"ar": "نتأكد منهما بأنفسنا", "en": "Check them both ourselves"}},
+      {"id": "b", "text": {"ar": "نختار التي تبدو أكثر ثقة", "en": "Pick the one that sounds surer"}},
+      {"id": "c", "text": {"ar": "نختار الأطول", "en": "Choose the longer one"}}], "answer": "a", "explain": {"ar": "الصوت الواثق مش دليل، فنتأكد.", "en": "A sure voice is no proof, so we check."}},
+    {"id": "c4", "stem": {"ar": "عايزين نشارك إجابة ذكاء اصطناعي. نعمل إيه الأول؟", "en": "We want to share an AI answer. What first?"}, "options": [
+      {"id": "a", "text": {"ar": "نشاركها فورا", "en": "Share it right away"}},
+      {"id": "b", "text": {"ar": "نتأكد منها بطريقة أخرى", "en": "Check it another way"}},
+      {"id": "c", "text": {"ar": "نسأله إن كان متأكدا", "en": "Ask the AI if it is sure"}}], "answer": "b", "explain": {"ar": "بنتأكد بطريقة تانية قبل المشاركة.", "en": "We check another way before sharing."}},
+    {"id": "c5", "stem": {"ar": "إزاي نتأكد من إجابة ذكاء اصطناعي؟", "en": "How can we check an AI answer?"}, "options": [
+      {"id": "a", "text": {"ar": "نسأل الذكاء نفسه مرة ثانية", "en": "Ask the same AI again"}},
+      {"id": "b", "text": {"ar": "ننتظر حتى نشعر أنها صحيحة", "en": "Wait until it feels right"}},
+      {"id": "c", "text": {"ar": "ننظر في كتاب أو نسأل كبيرا", "en": "Look in a book or ask an adult"}}], "answer": "c", "explain": {"ar": "كتاب أو كبير ممكن يساعدنا نتأكد.", "en": "A book or an adult can help us check."}},
+    {"id": "c6", "stem": {"ar": "إجابة ذكاء اصطناعي تبدو واثقة. هل هي صحيحة؟", "en": "An AI answer sounds very sure. Is it right?"}, "options": [
+      {"id": "a", "text": {"ar": "ليس دائما، الثقة ليست دليلا", "en": "Not always; sure is no proof"}},
+      {"id": "b", "text": {"ar": "نعم، الواثق يعني الصحيح", "en": "Yes, sure always means right"}},
+      {"id": "c", "text": {"ar": "نعم، إذا قالها الذكاء مرتين", "en": "Yes, if the AI says it twice"}}], "answer": "a", "explain": {"ar": "الصوت الواثق مش بيثبت إنها صح.", "en": "A sure voice does not prove it is right."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات التأكد من إجابة.", "en": "Order the steps to check an AI answer."}, "items": [
+      {"id": "i1", "text": {"ar": "الذكاء الاصطناعي يعطي إجابة", "en": "AI gives an answer"}},
+      {"id": "i2", "text": {"ar": "ننظر إلى الصورة بأنفسنا", "en": "We look at the picture ourselves"}},
+      {"id": "i3", "text": {"ar": "نقارن الإجابة بما نراه", "en": "We compare the answer with what we see"}},
+      {"id": "i4", "text": {"ar": "نقرر هل كان محقا", "en": "We decide if the AI was right"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات تصحيح اسم خاطئ.", "en": "Order the steps to fix a wrong label."}, "items": [
+      {"id": "i1", "text": {"ar": "نلاحظ أن الاسم غريب", "en": "We notice the label looks odd"}},
+      {"id": "i2", "text": {"ar": "ننظر إلى الصورة بأنفسنا", "en": "We look at the photo ourselves"}},
+      {"id": "i3", "text": {"ar": "نقرر أن التطبيق أخطأ", "en": "We decide the app is wrong"}},
+      {"id": "i4", "text": {"ar": "نصلح الاسم أو نتجاهله", "en": "We fix the label or ignore it"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى الإجابة وإلى الصورة.", "en": "Look at the answer and the picture."},
+    {"ar": "هيا نسأل: كيف نتأكد من هذا؟", "en": "Ask: how could we check this?"},
+    {"ar": "هيا نفكر في طريقة أخرى غير سؤال التطبيق.", "en": "Think of a way other than asking the app."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن أخطاء الذكاء الاصطناعي؟", "en": "What did you learn about AI mistakes?"},
+    {"ar": "هتتأكد من إجابة إيه النهارده؟", "en": "Which answer will you check today?"}
+   ]
+  },
+  "ai.L06.s2": {
+   "intro": {"ar": "أهلا! الحاجات الخاصة تفضل خاصة.", "en": "Hi! Private things stay private."},
+   "worked": {"ar": "يارا قفلت الشات وقالت لمامتها.", "en": "Yara closed the chat and told her mother."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "لا نخبر التطبيقات بأشيائنا الخاصة.", "en": "We never tell apps private things."}, "why": {"ar": "التطبيق قد يحفظ ما نكتبه.", "en": "Apps may save what we type."}, "wrong_why": {"ar": "لأن التطبيقات تنسى كل شيء بسرعة.", "en": "Because apps forget everything fast."}},
+    {"id": "t2", "text": {"ar": "عنوان البيت شيء خاص.", "en": "A home address is private."}, "why": {"ar": "الغرباء لا يجب أن يعرفوا أين نسكن.", "en": "Strangers should not know where we live."}, "wrong_why": {"ar": "لأن الجميع يعرف عنواننا أصلا.", "en": "Because everyone already knows our address."}},
+    {"id": "t3", "text": {"ar": "كلمة السر شيء خاص.", "en": "A password is private."}, "why": {"ar": "هي تحمي أشياءنا.", "en": "It keeps our things safe."}, "wrong_why": {"ar": "لأن كلمات السر تتغير كل يوم.", "en": "Because passwords change every day."}},
+    {"id": "t4", "text": {"ar": "اسم مدرستنا شيء خاص.", "en": "Our school name is private."}, "why": {"ar": "هو يدل على مكاننا كل يوم.", "en": "It tells where we are each day."}, "wrong_why": {"ar": "لأن المعلمين فقط يعرفونه.", "en": "Because only teachers know it."}},
+    {"id": "t5", "text": {"ar": "لوننا المفضل لا بأس بمشاركته.", "en": "Our favourite colour is fine to share."}, "why": {"ar": "هو لا يدل على من نحن أو أين نحن.", "en": "It does not show who or where we are."}, "wrong_why": {"ar": "لأن الجميع يحبون اللون نفسه.", "en": "Because everyone likes the same colour."}},
+    {"id": "t6", "text": {"ar": "الشات برنامج وليس صديقا.", "en": "A chatbot is a program, not a friend."}, "why": {"ar": "ما نكتبه قد يحفظ.", "en": "What we type may be saved."}, "wrong_why": {"ar": "لأن الشات يتكلم مثل الأصدقاء.", "en": "Because a chatbot talks like a friend."}},
+    {"id": "f1", "text": {"ar": "الشات اللطيف آمن لأسرارنا.", "en": "A friendly chatbot is safe for secrets."}, "why": {"ar": "هو برنامج وقد يحفظ كلماتنا.", "en": "It is a program and may save words."}, "wrong_why": {"ar": "لأن الكلام اللطيف يعني صديقا.", "en": "Because friendly words mean a friend."}},
+    {"id": "f2", "text": {"ar": "كلمة السر فقط هي الخاصة.", "en": "Only passwords are private."}, "why": {"ar": "العنوان والمدرسة والصور خاصة أيضا.", "en": "Address, school and photos are private too."}, "wrong_why": {"ar": "لأن كلمة السر هي الرمز السري الوحيد.", "en": "Because a password is the only secret code."}},
+    {"id": "f3", "text": {"ar": "الجائزة تجعل مشاركة العنوان أمرا جيدا.", "en": "A prize makes sharing our address fine."}, "why": {"ar": "الجائزة لا تجعله آمنا.", "en": "A prize does not make it safe."}, "wrong_why": {"ar": "لأن الجوائز تأتي من ناس طيبين.", "en": "Because prizes come from nice people."}},
+    {"id": "f4", "text": {"ar": "صورنا مناسبة لإعطائها للتطبيقات.", "en": "Photos of us are fine to give apps."}, "why": {"ar": "صورنا خاصة أيضا.", "en": "Photos of us are private too."}, "wrong_why": {"ar": "لأن الصورة لا تقول شيئا عنا.", "en": "Because a photo says nothing about us."}},
+    {"id": "f5", "text": {"ar": "الاسم والشارع معا لا بأس بمشاركتهما.", "en": "Name and street together are fine to share."}, "why": {"ar": "معا يدلان على مكان سكننا.", "en": "Together they show where we live."}, "wrong_why": {"ar": "لأن الأسماء ليست سرا.", "en": "Because names are not secret."}},
+    {"id": "f6", "text": {"ar": "أن نعطي صورتنا لغريب أمر آمن.", "en": "Giving our photo to a stranger is safe."}, "why": {"ar": "لا نعرفه، فنتوقف ونخبر كبيرا نثق به.", "en": "We do not know them, so we tell a trusted adult."}, "wrong_why": {"ar": "لأن الغرباء في المجموعة أصدقاء.", "en": "Because strangers in a group are friends."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "شات الروبوت طلب عنوان البيت. نعمل إيه؟", "en": "A robot chat asks for our home address. What do we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نكتبه لأن الروبوت لطيف", "en": "Type it; the robot is nice"}},
+      {"id": "b", "text": {"ar": "نكتب اسم الشارع فقط", "en": "Type only the street name"}},
+      {"id": "c", "text": {"ar": "نتوقف ونخبر كبيرا", "en": "Stop and tell an adult"}}], "answer": "c", "explain": {"ar": "العنوان خاص، فنوقف ونقول لكبير.", "en": "An address is private, so we stop and tell an adult."}},
+    {"id": "c2", "stem": {"ar": "أنهي حاجة خاصة؟", "en": "Which one is private?"}, "options": [
+      {"id": "a", "text": {"ar": "اسمنا الكامل ومدرستنا", "en": "Our full name and school"}},
+      {"id": "b", "text": {"ar": "لوننا المفضل", "en": "Our favourite colour"}},
+      {"id": "c", "text": {"ar": "زهرتنا المفضلة", "en": "Our favourite flower"}}], "answer": "a", "explain": {"ar": "الاسم الكامل مع المدرسة خاصين.", "en": "Full name with school is private."}},
+    {"id": "c3", "stem": {"ar": "لعبة عايزة رقم تليفوننا. نعمل إيه؟", "en": "A game wants our phone number. What do we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نعطيه لأن المراحل ممتعة", "en": "Give it; levels are fun"}},
+      {"id": "b", "text": {"ar": "نتوقف ونغلقها ونخبر كبيرا", "en": "Stop, close it, tell an adult"}},
+      {"id": "c", "text": {"ar": "نعطي نصف الرقم فقط", "en": "Give only half the number"}}], "answer": "b", "explain": {"ar": "رقم التليفون خاص، فنقفل ونقول لكبير.", "en": "A phone number is private, so close and tell."}},
+    {"id": "c4", "stem": {"ar": "الشات طلب صورتنا. نعمل إيه؟", "en": "A chat asks for our photo. What now?"}, "options": [
+      {"id": "a", "text": {"ar": "نرسل صورة صغيرة واحدة", "en": "Send one small photo"}},
+      {"id": "b", "text": {"ar": "نرسلها إذا كان الشات لطيفا", "en": "Send it if the chat is friendly"}},
+      {"id": "c", "text": {"ar": "نغلق الشات ونخبر كبيرا", "en": "Close the chat and tell an adult"}}], "answer": "c", "explain": {"ar": "صورنا خاصة، فنقفل الشات.", "en": "Our photos are private, so we close the chat."}},
+    {"id": "c5", "stem": {"ar": "ليه منقولش أسرارنا للشات؟", "en": "Why not tell a chatbot our secrets?"}, "options": [
+      {"id": "a", "text": {"ar": "هو برنامج وقد يحفظ الكلام", "en": "It is a program and may save words"}},
+      {"id": "b", "text": {"ar": "عنده أصدقاء كثيرون جدا", "en": "It has too many friends"}},
+      {"id": "c", "text": {"ar": "هو ينام في الليل", "en": "It sleeps at night"}}], "answer": "a", "explain": {"ar": "الشات برنامج، وممكن يحفظ اللي نكتبه.", "en": "A chatbot is a program and may save what we type."}},
+    {"id": "c6", "stem": {"ar": "أنهي حاجة نقولها للتطبيق عادي؟", "en": "Which is fine to tell an app?"}, "options": [
+      {"id": "a", "text": {"ar": "عنوان بيتنا", "en": "Our home address"}},
+      {"id": "b", "text": {"ar": "فريقنا المفضل في الكورة", "en": "Our favourite football team"}},
+      {"id": "c", "text": {"ar": "كلمة السر", "en": "Our password"}}], "answer": "b", "explain": {"ar": "الفريق المفضل ما بيدلش علينا.", "en": "A favourite team does not show who we are."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب ما فعلته يارا.", "en": "Order what Yara does."}, "items": [
+      {"id": "i1", "text": {"ar": "تقرأ ما يطلبه الشات", "en": "She reads what the chat asks"}},
+      {"id": "i2", "text": {"ar": "تلاحظ أنه يطلب أشياء خاصة", "en": "She sees it asks for private things"}},
+      {"id": "i3", "text": {"ar": "تغلق الشات", "en": "She closes the chat"}},
+      {"id": "i4", "text": {"ar": "تخبر كبيرا تثق به", "en": "She tells a trusted adult"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات اختيار اسم آمن.", "en": "Order the steps to pick a safe name."}, "items": [
+      {"id": "i1", "text": {"ar": "نفكر فيما يدل على هويتنا", "en": "We think what shows who we are"}},
+      {"id": "i2", "text": {"ar": "نترك هذه الكلمات", "en": "We leave those words out"}},
+      {"id": "i3", "text": {"ar": "نختار اسما مرحا من خيالنا", "en": "We choose a fun made-up name"}},
+      {"id": "i4", "text": {"ar": "نعرضه على كبير نثق به", "en": "We show a trusted adult"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى ما يطلبه التطبيق.", "en": "Look at what the app is asking for."},
+    {"ar": "هل يستطيع غريب أن يجدنا به؟", "en": "Could a stranger find us with it?"},
+    {"ar": "هيا نتذكر الصندوق المقفل.", "en": "Remember the locked chest."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الحاجات الخاصة؟", "en": "What did you learn about private things?"},
+    {"ar": "هتفتكر إيه قبل الكتابة لتطبيق؟", "en": "What will you remember before typing?"}
+   ]
+  },
+  "ai.L06.s3": {
+   "intro": {"ar": "أهلا! لو مش متأكد، وقف واسأل كبيرا.", "en": "Hi! When unsure, stop and ask a grown-up."},
+   "worked": {"ar": "مصطفى مداسش على الرسالة. وسأل باباه.", "en": "Mostafa did not click. He asked his father."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "حين نحس بشيء غريب على النت، نتوقف.", "en": "When something online feels strange, we stop."}, "why": {"ar": "التوقف يعطينا وقتا لنفكر.", "en": "Stopping gives us time to think."}, "wrong_why": {"ar": "لأن التوقف يضيع وقتنا.", "en": "Because stopping wastes our time."}},
+    {"id": "t2", "text": {"ar": "نسأل كبيرا نثق به.", "en": "We ask a grown-up we trust."}, "why": {"ar": "يساعدنا أن نتأكد ونبقى آمنين.", "en": "They help us check and stay safe."}, "wrong_why": {"ar": "لأنه يعرف كل المواقع.", "en": "Because they know every website."}},
+    {"id": "t3", "text": {"ar": "طلب المساعدة اختيار شجاع.", "en": "Asking for help is a brave choice."}, "why": {"ar": "الكبار يشكروننا لأننا أخبرناهم.", "en": "Adults say thank you for telling."}, "wrong_why": {"ar": "لأن السؤال يجعل المشكلة تختفي.", "en": "Because asking makes the problem disappear."}},
+    {"id": "t4", "text": {"ar": "الكبير الذي نثق به شخص حقيقي.", "en": "A trusted adult is a real person."}, "why": {"ar": "هو يعرفنا ويهتم بنا.", "en": "They know us and care about us."}, "wrong_why": {"ar": "لأنه دائما على شاشة.", "en": "Because they are always on a screen."}},
+    {"id": "t5", "text": {"ar": "الرسالة المخيفة ليست ذنبنا.", "en": "A scary message is not our fault."}, "why": {"ar": "الرسائل المزيفة تصنع لتخيف الناس.", "en": "Fake messages are made to scare people."}, "wrong_why": {"ar": "لأننا ضغطنا على شيء خاطئ.", "en": "Because we pressed something wrong."}},
+    {"id": "t6", "text": {"ar": "ننتبه لشعورنا قبل أن نسأل.", "en": "We notice how we feel before asking."}, "why": {"ar": "شعورنا يخبرنا هل نحن آمنون.", "en": "Our feeling tells us if we are safe."}, "wrong_why": {"ar": "لأن الشعور يصلح المشكلة.", "en": "Because feelings fix the problem."}},
+    {"id": "f1", "text": {"ar": "طلب المساعدة يعني أننا فعلنا شيئا سيئا.", "en": "Asking for help means we did something bad."}, "why": {"ar": "السؤال اختيار ذكي وشجاع.", "en": "Asking is a smart, brave choice."}, "wrong_why": {"ar": "لأن الكبار يغضبون من الأسئلة.", "en": "Because adults get angry at questions."}},
+    {"id": "f2", "text": {"ar": "مساعد الذكاء الاصطناعي يصلح كبيرا نثق به.", "en": "An AI helper can be our trusted adult."}, "why": {"ar": "هو برنامج وليس شخصا.", "en": "It is a program, not a person."}, "wrong_why": {"ar": "لأنه يجيب عن كل سؤال.", "en": "Because it answers every question."}},
+    {"id": "f3", "text": {"ar": "نضغط على الرسالة المخيفة لنتأكد.", "en": "We click a scary message to check."}, "why": {"ar": "الضغط قد يزيد المشكلة.", "en": "Clicking can make things worse."}, "wrong_why": {"ar": "لأن الضغط يظهر ما بداخلها.", "en": "Because clicking shows what is inside."}},
+    {"id": "f4", "text": {"ar": "نخفي الرسالة الغريبة كسر.", "en": "We keep a strange message secret."}, "why": {"ar": "كبير نثق به يستطيع أن يساعدنا.", "en": "A trusted adult can help us."}, "wrong_why": {"ar": "لأن الأسرار تحمينا.", "en": "Because secrets keep us safe."}},
+    {"id": "f5", "text": {"ar": "غريب في لعبة هو كبير نثق به.", "en": "A stranger in a game is a trusted adult."}, "why": {"ar": "الكبار الموثوقون يعرفوننا ويهتمون بنا.", "en": "Trusted adults know us and care about us."}, "wrong_why": {"ar": "لأن الغرباء يقولون كلاما لطيفا.", "en": "Because strangers say nice words."}},
+    {"id": "f6", "text": {"ar": "نطلب المساعدة بعد مشكلة كبيرة فقط.", "en": "We ask for help only after a big problem."}, "why": {"ar": "نسأل حين نكون غير متأكدين.", "en": "We ask when we are unsure."}, "wrong_why": {"ar": "لأن الأشياء الصغيرة لا تهم.", "en": "Because small things do not matter."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "فيديو عرض رسالة مخيفة. نعمل إيه الأول؟", "en": "A video shows a scary message. What do we do first?"}, "options": [
+      {"id": "a", "text": {"ar": "نتوقف ونريها لكبير نثق به", "en": "Stop and show a trusted adult"}},
+      {"id": "b", "text": {"ar": "نضغط لنرى المزيد", "en": "Click to see more"}},
+      {"id": "c", "text": {"ar": "نرسلها لكل أولاد عمنا", "en": "Send it to all our cousins"}}], "answer": "a", "explain": {"ar": "بنوقف ونوريها لكبير بنثق فيه.", "en": "We stop and show a trusted adult."}},
+    {"id": "c2", "stem": {"ar": "إجابة ذكاء اصطناعي خلتنا نحس بسوء. نعمل إيه؟", "en": "An AI answer makes us feel bad. What do we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نخفيها كسر", "en": "Keep it secret"}},
+      {"id": "b", "text": {"ar": "نخبر كبيرا نثق به", "en": "Tell a trusted adult"}},
+      {"id": "c", "text": {"ar": "نطلب من الذكاء أن يكون كبيرنا", "en": "Ask the AI to be our trusted adult"}}], "answer": "b", "explain": {"ar": "الكبير الحقيقي يساعدنا.", "en": "A real adult can help us."}},
+    {"id": "c3", "stem": {"ar": "غريب بعت لنا رسالة في لعبة. نعمل إيه؟", "en": "A stranger messages us in a game. What do we do?"}, "options": [
+      {"id": "a", "text": {"ar": "نرد حتى لا نكون غير مهذبين", "en": "Reply so we are polite"}},
+      {"id": "b", "text": {"ar": "نرد باسم مدرستنا", "en": "Reply with our school name"}},
+      {"id": "c", "text": {"ar": "نتوقف ونخبر كبيرا نثق به", "en": "Stop and tell a trusted adult"}}], "answer": "c", "explain": {"ar": "بنوقف ونقول لكبير بنثق فيه.", "en": "We stop and tell a trusted adult."}},
+    {"id": "c4", "stem": {"ar": "أنهي واحد كبير نثق فيه؟", "en": "Which one is a trusted adult?"}, "options": [
+      {"id": "a", "text": {"ar": "أحد الوالدين أو معلم نعرفه", "en": "A parent or a teacher we know"}},
+      {"id": "b", "text": {"ar": "شات لطيف على الهاتف", "en": "A friendly chatbot"}},
+      {"id": "c", "text": {"ar": "غريب لطيف على النت", "en": "A kind stranger online"}}], "answer": "a", "explain": {"ar": "الكبير الموثوق شخص حقيقي بيعرفنا.", "en": "A trusted adult is a real person who knows us."}},
+    {"id": "c5", "stem": {"ar": "الأحمر معناه وقف. الأصفر معناه إيه؟", "en": "Red means stop. What does yellow mean?"}, "options": [
+      {"id": "a", "text": {"ar": "نضغط على الرسالة", "en": "Click the message"}},
+      {"id": "b", "text": {"ar": "ننتبه لشعورنا", "en": "Notice how we feel"}},
+      {"id": "c", "text": {"ar": "نسأل الذكاء الاصطناعي ماذا نفعل", "en": "Ask the AI what to do"}}], "answer": "b", "explain": {"ar": "الأصفر معناه ننتبه لشعورنا.", "en": "Yellow means notice how we feel."}},
+    {"id": "c6", "stem": {"ar": "صديقنا بيقول سؤال الكبار وحش. نقول إيه؟", "en": "A friend says asking adults is bad. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "معك حق، نبقى صامتين", "en": "You are right; stay quiet"}},
+      {"id": "b", "text": {"ar": "الأطفال الصغار فقط يسألون", "en": "Only little children ask"}},
+      {"id": "c", "text": {"ar": "السؤال اختيار ذكي وشجاع", "en": "Asking is a smart, brave choice"}}], "answer": "c", "explain": {"ar": "السؤال اختيار ذكي وشجاع.", "en": "Asking is a smart and brave choice."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات إشارة المرور.", "en": "Order the stop-light steps."}, "items": [
+      {"id": "i1", "text": {"ar": "الأحمر: نتوقف ولا نضغط", "en": "Red: we stop and do not click"}},
+      {"id": "i2", "text": {"ar": "الأصفر: ننتبه لشعورنا", "en": "Yellow: we notice how we feel"}},
+      {"id": "i3", "text": {"ar": "الأخضر: نسأل كبيرا نثق به", "en": "Green: we ask a trusted adult"}},
+      {"id": "i4", "text": {"ar": "نتأكد من الرسالة معه", "en": "We check the message together"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب ما فعله مصطفى.", "en": "Order what Mostafa does."}, "items": [
+      {"id": "i1", "text": {"ar": "تظهر رسالة مخيفة", "en": "A scary message appears"}},
+      {"id": "i2", "text": {"ar": "هو لا يضغط عليها", "en": "He does not click"}},
+      {"id": "i3", "text": {"ar": "يريها لأبيه", "en": "He shows his father"}},
+      {"id": "i4", "text": {"ar": "يغلقان الرسالة المزيفة", "en": "They close the fake message"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا نفكر فيما نفعله قبل أن نلمس شيئا.", "en": "Think what to do before touching anything."},
+    {"ar": "من يعرفنا ويهتم بنا؟", "en": "Who knows us and cares about us?"},
+    {"ar": "هيا نتذكر من نثق به في بيتنا.", "en": "Think of someone we trust at home."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن طلب المساعدة؟", "en": "What did you learn about asking for help?"},
+    {"ar": "مين الكبير اللي هتسأله؟", "en": "Which grown-up will you ask?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "بطاقة ذكاء اصطناعي آمن للمتحف", "en": "A safe AI card for the museum"},
+  "stem": {"ar": "هيا نصنع بطاقة آمنة عن إجابة ذكاء اصطناعي.", "en": "Make a safe card about an AI answer."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختار إجابة بسيطة من الذكاء الاصطناعي", "en": "Pick a simple AI answer"}},
+   {"id": "p2", "text": {"ar": "نتأكد منها بأنفسنا أو بكتاب", "en": "Check it ourselves or in a book"}},
+   {"id": "p3", "text": {"ar": "نكتب الإجابة المؤكدة على البطاقة بلا أشياء خاصة", "en": "Write the checked answer on the card, nothing private"}},
+   {"id": "p4", "text": {"ar": "نعرضها على كبير نثق به", "en": "Show it to a trusted adult"}}
+  ],
+  "hints": [
+   {"ar": "هيا ننظر إلى الخطوات من الأول للآخر.", "en": "Look at the steps from first to last."},
+   {"ar": "من هو الكبير الذي نثق به؟", "en": "Who is our trusted adult?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "الشات الواثق", "en": "The sure chatbot"}, "stem": {"ar": "شات يبدو واثقا. طلب كلمة سرنا. نعمل إيه؟", "en": "A chatbot sounds sure. It asks for our password. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نكتبها لأنه يبدو واثقا", "en": "Type it, since it sounds sure"}},
+    {"id": "b", "text": {"ar": "لا نكتبها ونسأل كبيرا", "en": "Do not type it; ask an adult"}},
+    {"id": "c", "text": {"ar": "نكتبها ثم نغيرها", "en": "Type it and change it later"}}], "answer": "b", "explain": {"ar": "كلمة السر خاصة، والثقة مش دليل.", "en": "A password is private, and sounding sure is no proof."}},
+  {"id": "x2", "title": {"ar": "قبل المباراة", "en": "Before the match"}, "stem": {"ar": "إجابة ذكاء اصطناعي خوفتنا قبل المباراة. نعمل إيه؟", "en": "An AI answer scares us before the match. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نشاركها مع كل الفريق", "en": "Share it with the whole team"}},
+    {"id": "b", "text": {"ar": "نصدقها لأنها واثقة", "en": "Believe it because it is sure"}},
+    {"id": "c", "text": {"ar": "نريها لكبير نثق به ونتأكد", "en": "Show a trusted adult and check"}}], "answer": "c", "explain": {"ar": "نوري كبيرا ونتأكد، لأن الذكاء ممكن يغلط.", "en": "We show an adult and check, as AI can be wrong."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل هو اختيار آمن؟", "en": "Is it a safe choice?"},
+  "stem": {"ar": "صنف كل اختيار: آمن أم غير آمن؟", "en": "Sort each choice: safe or not safe?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "اختيار آمن", "en": "A safe choice"}},
+   {"id": "no", "text": {"ar": "اختيار غير آمن", "en": "Not a safe choice"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "التأكد من إجابة الذكاء بأنفسنا", "en": "Checking an AI answer ourselves"}},
+   {"id": "m2", "text": {"ar": "تصديقه لأنه يبدو واثقا", "en": "Believing it because it sounds sure"}},
+   {"id": "m3", "text": {"ar": "إبقاء عنواننا خاصا", "en": "Keeping our address private"}},
+   {"id": "m4", "text": {"ar": "كتابة مدرستنا وشارعنا لتطبيق", "en": "Typing our school and street to an app"}},
+   {"id": "m5", "text": {"ar": "إخبار كبير بالرسالة المخيفة", "en": "Telling a trusted adult about a scary message"}},
+   {"id": "m6", "text": {"ar": "الضغط على رسالة مخيفة", "en": "Clicking a scary message"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل يحمينا هذا الاختيار؟", "en": "Does this choice keep us safe?"},
+   {"ar": "هل نتأكد أو نحمي أو نسأل؟", "en": "Do we check, protect or ask?"}
+  ]
+ }
+}

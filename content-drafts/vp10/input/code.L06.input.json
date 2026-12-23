@@ -1,0 +1,758 @@
+{
+ "domain": "code",
+ "level": 6,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L06.s1",
+   "name": {
+    "ar": "يخطط القصة مشاهد",
+    "en": "Plan a story in scenes"
+   },
+   "card": {
+    "skill_id": "code.L06.s1",
+    "key_idea_en": "Before coding a story, I plan it in scenes: beginning, middle and end.",
+    "key_idea_ar": "قبل ما أبرمج القصة بخطط لها مشاهد: بداية ونص ونهاية.",
+    "why_it_matters_en": "A plan helps me know which characters, backdrops and blocks I need.",
+    "why_it_matters_ar": "الخطة بتعرفني محتاج أي شخصيات وخلفيات وقطع.",
+    "vocabulary": [
+     {
+      "en": "scene",
+      "ar": "مشهد"
+     },
+     {
+      "en": "plan",
+      "ar": "خطة"
+     },
+     {
+      "en": "backdrop",
+      "ar": "خلفية"
+     },
+     {
+      "en": "beginning, middle, end",
+      "ar": "بداية، نص، نهاية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Tell a story you know in 3 parts.",
+     "question_ar": "احكي قصة تعرفها في 3 أجزاء.",
+     "expected": "Any story told as beginning, middle, end."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L06.s1.1",
+      "belief_en": "Planning wastes time; it is faster to start coding right away.",
+      "belief_ar": "التخطيط تضييع وقت، أحسن أبدأ أبرمج على طول.",
+      "fix_en": "Compare: a child who planned 3 boxes first and one who did not; count how many times each had to redo work."
+     },
+     {
+      "id": "mc.code.L06.s1.2",
+      "belief_en": "A plan cannot change once I write it.",
+      "belief_ar": "الخطة لما أكتبها مينفعش تتغير.",
+      "fix_en": "Show a storyboard with a sticky note moved to a new scene; plans can be updated."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Laila plans a story about a lost kitten in her street.",
+     "steps_en": [
+      "Scene 1 (beginning): street backdrop; kitten says 'Where is my mama?'.",
+      "Scene 2 (middle): kitten asks the grocer; he points to the garden.",
+      "Scene 3 (end): garden backdrop; kitten finds mama.",
+      "List what is needed: 3 backdrops? No, 2 (street, garden); characters: kitten, grocer, mama cat."
+     ],
+     "answer_en": "A 3-scene plan with 2 backdrops and 3 characters.",
+     "summary_ar": "ليلى خططت 3 مشاهد وعرفت إنها محتاجة خلفيتين و3 شخصيات."
+    },
+    "concrete_representation": "A storyboard paper folded into 3 boxes where the child draws each scene before coding.",
+    "transfer_contexts": [
+     "Planning a short play for the school's Mother's Day celebration.",
+     "Planning a family outing: go out, eat, come back."
+    ],
+    "mastery_evidence": [
+     "Draws or writes a 3-scene plan before building.",
+     "Lists the characters and backdrops the plan needs.",
+     "Updates the plan after a change and explains why."
+    ],
+    "accuracy_notes": [
+     "Keep 3 scenes for band A; do not require written text if the child draws.",
+     "Scene changes in blocks are usually done with 'switch backdrop'."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-12",
+     "CSTA 1A-AP-11"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L06.s2",
+   "name": {
+    "ar": "يبرمج الحوار",
+    "en": "Code characters to talk"
+   },
+   "card": {
+    "skill_id": "code.L06.s2",
+    "key_idea_en": "To make characters talk in turns, the second one must wait until the first has finished speaking.",
+    "key_idea_ar": "عشان الشخصيات تتكلم بالدور، التانية لازم تستنى لحد ما الأولى تخلص.",
+    "why_it_matters_en": "Turn-taking makes the conversation easy to read and follow.",
+    "why_it_matters_ar": "الكلام بالدور بيخلي الحوار مفهوم.",
+    "vocabulary": [
+     {
+      "en": "say",
+      "ar": "يقول"
+     },
+     {
+      "en": "dialogue",
+      "ar": "حوار"
+     },
+     {
+      "en": "turn",
+      "ar": "دور"
+     },
+     {
+      "en": "wait",
+      "ar": "يستنى"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How long does [wait 2] pause?",
+     "question_ar": "[استنى 2] بتوقف قد إيه؟",
+     "expected": "2 seconds."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L06.s2.1",
+      "belief_en": "If both scripts start with the green flag, they will take turns by themselves.",
+      "belief_ar": "لو البرنامجين بيبدأوا بالعلم الأخضر هيتكلموا بالدور لوحدهم.",
+      "fix_en": "Run two [say ... for 2 seconds] scripts on the flag: the bubbles appear together. Then add a wait."
+     },
+     {
+      "id": "mc.code.L06.s2.2",
+      "belief_en": "A speech bubble stays as long as I want without a time.",
+      "belief_ar": "فقاعة الكلام بتفضل قد ما أنا عايز من غير وقت.",
+      "fix_en": "Compare [say 'Hi'] (stays) and [say 'Hi' for 2 seconds] (disappears) and choose on purpose."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar and Salma meet at the club. Omar speaks first, then Salma answers.",
+     "steps_en": [
+      "Omar: [when green flag clicked] [say 'Salam!' for 2 seconds].",
+      "Salma: [when green flag clicked] [wait 2 seconds] [say 'Ahlan, Omar!' for 2 seconds].",
+      "Second 0 to 2: only Omar's bubble shows.",
+      "Second 2 to 4: only Salma's bubble shows."
+     ],
+     "answer_en": "Omar talks from 0 to 2 seconds, Salma from 2 to 4 seconds.",
+     "summary_ar": "عمر بيتكلم الأول ثانيتين، وسلمى بتستنى ثانيتين وبعدين ترد."
+    },
+    "concrete_representation": "Two puppets and a timer: the second puppet holds up its speech card only when the timer says it is its turn.",
+    "transfer_contexts": [
+     "Taking turns to speak in a class discussion.",
+     "A phone call with grandpa: one talks, then the other."
+    ],
+    "mastery_evidence": [
+     "Times the waits so each line appears after the previous one ends.",
+     "Writes a 4-line dialogue between 2 characters.",
+     "Fixes overlapping speech bubbles."
+    ],
+    "accuracy_notes": [
+     "Waits must match the length of the previous 'say for' time for clean turns.",
+     "Broadcast messages are another correct method; do not say waits are the only way."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concepts 'sequence' and 'parallelism'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L06.s3",
+   "name": {
+    "ar": "يعيد مزج مشروعه",
+    "en": "Remix own project"
+   },
+   "card": {
+    "skill_id": "code.L06.s3",
+    "key_idea_en": "Remixing means making a copy of a project and changing it to make something new.",
+    "key_idea_ar": "إعادة المزج يعني أعمل نسخة من المشروع وأغير فيها عشان أعمل حاجة جديدة.",
+    "why_it_matters_en": "Remixing lets me build on what already works and try new ideas safely.",
+    "why_it_matters_ar": "إعادة المزج بتخليني أبني على حاجة شغالة وأجرب أفكار جديدة من غير ما أبوظ الأصل.",
+    "vocabulary": [
+     {
+      "en": "remix",
+      "ar": "يعيد المزج"
+     },
+     {
+      "en": "copy",
+      "ar": "نسخة"
+     },
+     {
+      "en": "change",
+      "ar": "يغير"
+     },
+     {
+      "en": "credit",
+      "ar": "ينسب الفضل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is your story project about?",
+     "question_ar": "مشروع قصتك عن إيه؟",
+     "expected": "The child describes their own project."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L06.s3.1",
+      "belief_en": "Remixing means starting again from an empty project.",
+      "belief_ar": "إعادة المزج يعني أبدأ من مشروع فاضي.",
+      "fix_en": "Show 'save a copy' and change one thing (backdrop or ending) in the copy."
+     },
+     {
+      "id": "mc.code.L06.s3.2",
+      "belief_en": "If I remix a friend's project, I do not need to say it is theirs.",
+      "belief_ar": "لو عملت مزج لمشروع صاحبي مش لازم أقول إنه بتاعه.",
+      "fix_en": "Add a line in the notes: 'Remixed from Yara's project' and explain why giving credit is fair."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mina made a story about a kitten in the street. He wants a new version at the beach.",
+     "steps_en": [
+      "Mina saves a copy so the first story stays safe.",
+      "In the copy he changes the backdrop to a beach in Alexandria.",
+      "He changes one line: the kitten now says 'Where are my shells?'.",
+      "He runs it to check that it still works."
+     ],
+     "answer_en": "A new beach story, while the original stays unchanged.",
+     "summary_ar": "مينا عمل نسخة، غير الخلفية وجملة، والأصل فضل زي ما هو."
+    },
+    "concrete_representation": "Photocopy a drawing, then colour the copy differently, keeping the original safe.",
+    "transfer_contexts": [
+     "Changing a known song's words for a birthday at home.",
+     "Using mama's recipe but adding a new topping."
+    ],
+    "mastery_evidence": [
+     "Saves a copy before changing a project.",
+     "Makes at least 2 meaningful changes and explains them.",
+     "Gives credit when remixing another person's work."
+    ],
+    "accuracy_notes": [
+     "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+     "Only remix projects that are shared for remixing on the platform."
+    ],
+    "source_refs": [
+     "CSTA 1A-AP-13",
+     "CSTA 1B-AP-12",
+     "Brennan & Resnick 2012: practice 'reusing and remixing'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L06.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L06.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L06.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L06.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L06.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L06.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Waits must match the length of the previous 'say for' time for clean turns.",
+    "Broadcast messages are another correct method; do not say waits are the only way."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L06.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Waits must match the length of the previous 'say for' time for clean turns.",
+    "Broadcast messages are another correct method; do not say waits are the only way."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L06.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Waits must match the length of the previous 'say for' time for clean turns.",
+    "Broadcast messages are another correct method; do not say waits are the only way."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L06.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Waits must match the length of the previous 'say for' time for clean turns.",
+    "Broadcast messages are another correct method; do not say waits are the only way."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L06.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+    "Only remix projects that are shared for remixing on the platform."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L06.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+    "Only remix projects that are shared for remixing on the platform."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L06.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+    "Only remix projects that are shared for remixing on the platform."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L06.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+    "Only remix projects that are shared for remixing on the platform."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L06.s1",
+    "code.L06.s2",
+    "code.L06.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'.",
+    "Waits must match the length of the previous 'say for' time for clean turns.",
+    "Broadcast messages are another correct method; do not say waits are the only way.",
+    "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+    "Only remix projects that are shared for remixing on the platform."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L06.s1",
+    "code.L06.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'.",
+    "Waits must match the length of the previous 'say for' time for clean turns.",
+    "Broadcast messages are another correct method; do not say waits are the only way."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L06.s3",
+    "code.L06.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+    "Only remix projects that are shared for remixing on the platform.",
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L06.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L06.s1",
+    "code.L06.s2",
+    "code.L06.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Keep 3 scenes for band A; do not require written text if the child draws.",
+    "Scene changes in blocks are usually done with 'switch backdrop'.",
+    "Waits must match the length of the previous 'say for' time for clean turns.",
+    "Broadcast messages are another correct method; do not say waits are the only way.",
+    "Remixing someone else's work needs credit to the original maker (CSTA 1A-AP-13).",
+    "Only remix projects that are shared for remixing on the platform."
+   ]
+  }
+ ]
+}

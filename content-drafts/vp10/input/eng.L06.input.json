@@ -1,0 +1,787 @@
+{
+ "domain": "eng",
+ "level": 6,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "eng.L06.s1",
+   "name": {
+    "ar": "يستمع لقصة مصورة",
+    "en": "Listen to a picture story"
+   },
+   "card": {
+    "skill_id": "eng.L06.s1",
+    "key_idea_en": "When we listen to a picture story we do not need every word. We use the pictures and listen for who, where and what happens.",
+    "key_idea_ar": "لما بنسمع قصة بالصور مش لازم نفهم كل كلمة. بنبص على الصور ونسمع مين وفين وإيه اللي حصل.",
+    "why_it_matters_en": "Listening to stories builds vocabulary and confidence before children can read long texts.",
+    "why_it_matters_ar": "سماع القصص بيزوّد كلماتك وبيخليك واثق قبل ما تقرا قصص طويلة.",
+    "vocabulary": [
+     {
+      "en": "story",
+      "ar": "قصة"
+     },
+     {
+      "en": "picture",
+      "ar": "صورة"
+     },
+     {
+      "en": "who",
+      "ar": "مين"
+     },
+     {
+      "en": "where",
+      "ar": "فين"
+     },
+     {
+      "en": "listen",
+      "ar": "اسمع"
+     },
+     {
+      "en": "end",
+      "ar": "النهاية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Read this word: c-a-t",
+     "question_ar": "اقرا الكلمة: c-a-t",
+     "expected": "cat"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L06.s1.1",
+      "belief_en": "If I miss one word I do not understand the story.",
+      "belief_ar": "لو كلمة فاتتني يبقى مش فاهم القصة.",
+      "fix_en": "Use the picture and the words you know; the story still makes sense."
+     },
+     {
+      "id": "mc.eng.L06.s1.2",
+      "belief_en": "I should translate every word into Arabic as I listen.",
+      "belief_ar": "لازم أترجم كل كلمة.",
+      "fix_en": "Listen for the big things first: who, where, what happened."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Luma tells a story: \"Mishmish the cat is on the roof. He is scared. A boy brings a ladder. Mishmish is happy.\"",
+     "steps_en": [
+      "Who? Mishmish the cat.",
+      "Where? On the roof.",
+      "What happens? A boy brings a ladder.",
+      "How does Mishmish feel at the end? Happy."
+     ],
+     "answer_en": "Mishmish the cat is on the roof. A boy helps him. Mishmish is happy.",
+     "summary_ar": "بنسمع ونبص على الصورة، ونعرف مين وفين وإيه اللي حصل."
+    },
+    "concrete_representation": "Animated picture book with audio; the child taps who/where/what icons after each page; pictures carry meaning for unknown words.",
+    "transfer_contexts": [
+     "Listening to a bedtime story",
+     "Watching a short cartoon in English",
+     "Listening to a teacher read in class"
+    ],
+    "mastery_evidence": [
+     "Answers who/where/what about a 4-6 sentence story",
+     "Points to the picture that matches a sentence",
+     "Says how a character feels at the end"
+    ],
+    "accuracy_notes": [
+     "Story sentences must use only Band A grammar (present simple, be, can).",
+     "Pictures must match the audio exactly; no picture should contradict the text."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Overall listening comprehension (Pre-A1)",
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L06.s2",
+   "name": {
+    "ar": "يرتب الصور",
+    "en": "Sequence pictures"
+   },
+   "card": {
+    "skill_id": "eng.L06.s2",
+    "key_idea_en": "A story happens in order: first, next, then, last. In English, picture strips are read from left to right.",
+    "key_idea_ar": "القصة ليها ترتيب: first, next, then, last. وصور القصة في الإنجليزي بتتقري من الشمال لليمين.",
+    "why_it_matters_en": "Putting events in order helps children understand and tell stories and instructions.",
+    "why_it_matters_ar": "لما ترتب الأحداث بتفهم القصة وتعرف تحكيها.",
+    "vocabulary": [
+     {
+      "en": "first",
+      "ar": "الأول"
+     },
+     {
+      "en": "next",
+      "ar": "بعد كده"
+     },
+     {
+      "en": "then",
+      "ar": "بعدين"
+     },
+     {
+      "en": "last",
+      "ar": "في الآخر"
+     },
+     {
+      "en": "order",
+      "ar": "ترتيب"
+     },
+     {
+      "en": "picture",
+      "ar": "صورة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "In a story, which question asks about the place: who or where?",
+     "question_ar": "سؤال المكان: who ولا where؟",
+     "expected": "where"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L06.s2.1",
+      "belief_en": "Picture stories go right to left like Arabic comics.",
+      "belief_ar": "الصور بتمشي من اليمين للشمال.",
+      "fix_en": "English strips go left to right. Number boxes 1-2-3-4 start on the left."
+     },
+     {
+      "id": "mc.eng.L06.s2.2",
+      "belief_en": "Any order is fine if all pictures are there.",
+      "belief_ar": "أي ترتيب ينفع.",
+      "fix_en": "Order must make sense: you plant a seed before the flower grows."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Four pictures show Aya making a sandwich.",
+     "steps_en": [
+      "First: she takes bread.",
+      "Next: she puts cheese on it.",
+      "Then: she closes the sandwich.",
+      "Last: she eats it."
+     ],
+     "answer_en": "First, Aya takes bread. Next, she puts cheese on it. Then, she closes it. Last, she eats it.",
+     "summary_ar": "بنرتب الصور من الشمال لليمين: first, next, then, last."
+    },
+    "concrete_representation": "Drag-to-order picture strip with numbered slots 1-4 on a left-to-right track; the story plays as animation when correct.",
+    "transfer_contexts": [
+     "Ordering steps for washing your hands",
+     "Ordering a trip: wake up, take the metro, arrive",
+     "Ordering a seed growing into a plant"
+    ],
+    "mastery_evidence": [
+     "Orders 4 pictures correctly left to right",
+     "Uses first/next/then/last to tell the order",
+     "Explains why one step must come before another"
+    ],
+    "accuracy_notes": [
+     "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+     "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry)."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Overall listening comprehension (Pre-A1)",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Coherence and cohesion",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L06.s3",
+   "name": {
+    "ar": "يعيد الحكي بثلاث كلمات",
+    "en": "Retell with three words"
+   },
+   "card": {
+    "skill_id": "eng.L06.s3",
+    "key_idea_en": "To retell a story short, pick three key words: who, what happened, and how it ended. Then say them in order.",
+    "key_idea_ar": "عشان تحكي القصة باختصار، اختار 3 كلمات مهمة: مين، حصل إيه، وخلصت إزاي.",
+    "why_it_matters_en": "Retelling shows real understanding and is the first step to telling stories in English.",
+    "why_it_matters_ar": "لما تعيد حكي القصة ده معناه إنك فهمتها، وده أول خطوة عشان تحكي قصص بالإنجليزي.",
+    "vocabulary": [
+     {
+      "en": "retell",
+      "ar": "يعيد الحكي"
+     },
+     {
+      "en": "key word",
+      "ar": "كلمة مهمة"
+     },
+     {
+      "en": "beginning",
+      "ar": "البداية"
+     },
+     {
+      "en": "middle",
+      "ar": "النص"
+     },
+     {
+      "en": "end",
+      "ar": "النهاية"
+     },
+     {
+      "en": "story",
+      "ar": "قصة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What word comes after \"first\" and \"next\" in a story?",
+     "question_ar": "إيه الكلمة اللي بعد first وnext؟",
+     "expected": "then (or last)"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L06.s3.1",
+      "belief_en": "Retelling means saying every word of the story again.",
+      "belief_ar": "إعادة الحكي يعني أقول القصة كلها.",
+      "fix_en": "Retell means the important parts only: three key words in order."
+     },
+     {
+      "id": "mc.eng.L06.s3.2",
+      "belief_en": "I can pick any three words, like \"the\", \"is\", \"a\".",
+      "belief_ar": "أي 3 كلمات ينفعوا.",
+      "fix_en": "Key words carry meaning: names, actions, things (cat, roof, ladder)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Story: Mishmish the cat is on the roof. A boy brings a ladder. Mishmish comes down.",
+     "steps_en": [
+      "Who? cat.",
+      "What happened? ladder.",
+      "End? down.",
+      "Say them in order, then a short sentence."
+     ],
+     "answer_en": "cat - ladder - down: \"The cat comes down the ladder.\"",
+     "summary_ar": "بنختار 3 كلمات مهمة بالترتيب ونحكي بيهم القصة."
+    },
+    "concrete_representation": "Story-stones: three picture stones the child picks from a set of six and places on beginning/middle/end spots, then records a retell.",
+    "transfer_contexts": [
+     "Telling your family about a cartoon",
+     "Retelling a story from English class",
+     "Telling a friend what happened at the zoo"
+    ],
+    "mastery_evidence": [
+     "Chooses 3 meaningful key words in order",
+     "Retells a 4-6 sentence story using the words",
+     "Keeps beginning, middle and end in order"
+    ],
+    "accuracy_notes": [
+     "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+     "Key words must come from the story itself, not added events."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Sustained monologue: describing experience",
+     "Cambridge English Pre A1 Starters (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.eng.L06.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L06.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L06.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L06.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L06.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L06.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+    "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L06.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+    "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L06.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+    "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L06.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+    "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L06.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+    "Key words must come from the story itself, not added events."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L06.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+    "Key words must come from the story itself, not added events."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L06.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+    "Key words must come from the story itself, not added events."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L06.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+    "Key words must come from the story itself, not added events."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "eng.L06.s1",
+    "eng.L06.s2",
+    "eng.L06.s3"
+   ],
+   "goal": "illustrated story / dialogue performance",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text.",
+    "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+    "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry).",
+    "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+    "Key words must come from the story itself, not added events."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L06.s1",
+    "eng.L06.s2"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text.",
+    "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+    "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L06.s3",
+    "eng.L06.s1"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+    "Key words must come from the story itself, not added events.",
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L06.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "eng.L06.s1",
+    "eng.L06.s2",
+    "eng.L06.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "luma",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Story sentences must use only Band A grammar (present simple, be, can).",
+    "Pictures must match the audio exactly; no picture should contradict the text.",
+    "Use first/next/then/last (or finally); keep comma after these words when they start a sentence in model text.",
+    "Real-world sequences must be correct (e.g. washing hands: wet, soap, scrub, rinse, dry).",
+    "Accept single words at this level; a full sentence is a bonus, not a requirement.",
+    "Key words must come from the story itself, not added events."
+   ]
+  }
+ ]
+}

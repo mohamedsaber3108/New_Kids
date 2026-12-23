@@ -1,0 +1,764 @@
+{
+ "domain": "life",
+ "level": 6,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L06.s1",
+   "name": {
+    "ar": "مساعدو المجتمع",
+    "en": "Community helpers"
+   },
+   "card": {
+    "skill_id": "life.L06.s1",
+    "key_idea_en": "Community helpers, like doctors, teachers, firefighters and police, help keep us healthy, safe and learning.",
+    "key_idea_ar": "اللي بيساعدوا في المجتمع، زي الدكتور والمدرس والمطافي والشرطة، بيحافظوا على صحتنا وأماننا وتعليمنا.",
+    "why_it_matters_en": "Knowing who helps with what tells me where to go when I need help.",
+    "why_it_matters_ar": "لما أعرف مين بيساعد في إيه، أعرف أروح لمين لما أحتاج.",
+    "vocabulary": [
+     {
+      "en": "community",
+      "ar": "مجتمع"
+     },
+     {
+      "en": "doctor",
+      "ar": "دكتور"
+     },
+     {
+      "en": "firefighter",
+      "ar": "مطافي"
+     },
+     {
+      "en": "police",
+      "ar": "شرطة"
+     },
+     {
+      "en": "pharmacist",
+      "ar": "صيدلي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who helps you when you are sick?",
+     "question_ar": "مين بيساعدك لما تتعب؟",
+     "expected": "A doctor, nurse, or parent."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L06.s1.1",
+      "belief_en": "Police are only there to punish people.",
+      "belief_ar": "الشرطة موجودة عشان تعاقب الناس بس.",
+      "fix_en": "Show police helping a lost child or helping people cross."
+     },
+     {
+      "id": "mc.life.L06.s1.2",
+      "belief_en": "Only people in uniforms help the community.",
+      "belief_ar": "اللي لابس زي رسمي بس هو اللي بيساعد.",
+      "fix_en": "Include the grocer, street cleaner, bus driver and neighbours."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Karim sees smoke coming from a building's rubbish room.",
+     "steps_en": [
+      "He does not go near the smoke.",
+      "He tells his mum straight away.",
+      "His mum calls the fire service.",
+      "Firefighters arrive and put out the fire."
+     ],
+     "answer_en": "Karim stays away and tells an adult; the adult calls the firefighters.",
+     "summary_ar": "كريم بعد عن الدخان وقال لمامته، وهي كلمت المطافي."
+    },
+    "concrete_representation": "A neighbourhood map with helper pictures in their places: school, clinic, pharmacy, fire station, police station.",
+    "transfer_contexts": [
+     "Asking a pharmacist with a parent about a medicine.",
+     "Thanking the street cleaner on the way to school."
+    ],
+    "mastery_evidence": [
+     "Matches 6 helpers to what they do.",
+     "Says which helper to ask in a simple situation.",
+     "Explains that in an emergency a child tells an adult first."
+    ],
+    "accuracy_notes": [
+     "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+     "At band A, the main message is: tell a trusted adult."
+    ],
+    "source_refs": [
+     "CASEL: Social awareness"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L06.s2",
+   "name": {
+    "ar": "القواعد وأسبابها",
+    "en": "Rules and why"
+   },
+   "card": {
+    "skill_id": "life.L06.s2",
+    "key_idea_en": "Rules help keep everyone safe and treated fairly, and it is okay to politely ask why a rule exists.",
+    "key_idea_ar": "القواعد بتحافظ على أمان الكل وعلى العدل، وعادي أسأل بأدب القاعدة دي ليه.",
+    "why_it_matters_en": "Understanding the reason makes it easier to follow a rule.",
+    "why_it_matters_ar": "لما أفهم السبب بيبقى أسهل أمشي على القاعدة.",
+    "vocabulary": [
+     {
+      "en": "rule",
+      "ar": "قاعدة"
+     },
+     {
+      "en": "safe",
+      "ar": "أمان"
+     },
+     {
+      "en": "fair",
+      "ar": "عدل"
+     },
+     {
+      "en": "reason",
+      "ar": "سبب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one rule at your school.",
+     "question_ar": "قول قاعدة في مدرستك.",
+     "expected": "Any school rule, e.g. raise your hand to speak."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L06.s2.1",
+      "belief_en": "Rules are only there to stop fun.",
+      "belief_ar": "القواعد موجودة عشان تمنع المتعة بس.",
+      "fix_en": "Pick 3 rules and find the safety or fairness reason for each."
+     },
+     {
+      "id": "mc.life.L06.s2.2",
+      "belief_en": "A rule only matters when someone is watching.",
+      "belief_ar": "القاعدة مهمة بس لما حد بيبص.",
+      "fix_en": "The danger or unfairness is the same when nobody watches, e.g. crossing the street."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Rule: 'Hold an adult's hand when crossing the street.' Mostafa asks why.",
+     "steps_en": [
+      "He asks politely: 'Why do I need to hold hands?'",
+      "Dad explains: 'Cars may not see small children, and they can be fast.'",
+      "Mostafa understands: the rule keeps him safe.",
+      "He holds hands even when the street looks empty."
+     ],
+     "answer_en": "The rule's reason is safety, so Mostafa follows it every time.",
+     "summary_ar": "مصطفى سأل بأدب، وفهم إن القاعدة عشان أمانه."
+    },
+    "concrete_representation": "A rule card with two sides: the rule and the reason behind it.",
+    "transfer_contexts": [
+     "The 'no running near the pool' rule at the club.",
+     "Turn-taking rules for a family game."
+    ],
+    "mastery_evidence": [
+     "Gives a reason for 3 rules.",
+     "Asks 'why' politely in role-play.",
+     "Explains why a rule still matters when nobody is watching."
+    ],
+    "accuracy_notes": [
+     "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+     "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult."
+    ],
+    "source_refs": [
+     "CASEL: Responsible decision-making",
+     "CASEL: Social awareness"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L06.s3",
+   "name": {
+    "ar": "يهتم بالبيئة",
+    "en": "Care for the environment"
+   },
+   "card": {
+    "skill_id": "life.L06.s3",
+    "key_idea_en": "I can care for the environment by not littering, saving water and electricity, and using less plastic.",
+    "key_idea_ar": "أقدر أحافظ على البيئة: مرميش زبالة في الشارع، أوفر المية والكهربا، وأقلل البلاستيك.",
+    "why_it_matters_en": "Our streets, the Nile and the sea are shared by everyone.",
+    "why_it_matters_ar": "الشارع والنيل والبحر بتوعنا كلنا.",
+    "vocabulary": [
+     {
+      "en": "environment",
+      "ar": "بيئة"
+     },
+     {
+      "en": "litter",
+      "ar": "زبالة في الشارع"
+     },
+     {
+      "en": "save water",
+      "ar": "يوفر المية"
+     },
+     {
+      "en": "plastic",
+      "ar": "بلاستيك"
+     },
+     {
+      "en": "recycle",
+      "ar": "يعيد التدوير"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Where should an empty bottle go?",
+     "question_ar": "الزجاجة الفاضية تروح فين؟",
+     "expected": "In a bin or a recycling bag."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L06.s3.1",
+      "belief_en": "One small action makes no difference.",
+      "belief_ar": "حاجة صغيرة واحدة مش هتفرق.",
+      "fix_en": "Multiply: if 30 children in a class each save one plastic bag a day, that is 30 bags a day."
+     },
+     {
+      "id": "mc.life.L06.s3.2",
+      "belief_en": "Water never runs out, so wasting it is fine.",
+      "belief_ar": "المية مش هتخلص، فعادي نهدرها.",
+      "fix_en": "Egypt gets most of its fresh water from the Nile; every family sharing it carefully helps."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Nour brushes her teeth with the tap running.",
+     "steps_en": [
+      "She notices the water running the whole time.",
+      "She turns the tap off while brushing.",
+      "She turns it on only to rinse.",
+      "She also reminds her brother to switch off the light when leaving the room."
+     ],
+     "answer_en": "Tap off while brushing, and lights off when leaving a room.",
+     "summary_ar": "نور قفلت الحنفية وهي بتغسل سنانها، وفكّرت أخوها يطفي النور."
+    },
+    "concrete_representation": "A 'green actions' chart with pictures: bin, tap off, light off, cloth bag.",
+    "transfer_contexts": [
+     "Taking a cloth bag to the market.",
+     "Keeping the beach clean on a summer trip to Alexandria."
+    ],
+    "mastery_evidence": [
+     "Names 3 environment actions they can do.",
+     "Does one action for a week and records it.",
+     "Explains why it matters for others."
+    ],
+    "accuracy_notes": [
+     "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+     "No guilt or fear messaging; focus on small positive actions."
+    ],
+    "source_refs": [
+     "CASEL: Responsible decision-making",
+     "UN Sustainable Development Goals (SDG 6, SDG 12)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L06.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L06.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L06.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L06.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L06.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L06.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+    "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L06.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+    "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L06.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+    "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L06.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+    "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L06.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+    "No guilt or fear messaging; focus on small positive actions."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L06.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+    "No guilt or fear messaging; focus on small positive actions."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L06.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+    "No guilt or fear messaging; focus on small positive actions."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L06.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+    "No guilt or fear messaging; focus on small positive actions."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L06.s1",
+    "life.L06.s2",
+    "life.L06.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult.",
+    "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+    "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult.",
+    "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+    "No guilt or fear messaging; focus on small positive actions."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L06.s1",
+    "life.L06.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult.",
+    "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+    "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L06.s3",
+    "life.L06.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+    "No guilt or fear messaging; focus on small positive actions.",
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L06.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L06.s1",
+    "life.L06.s2",
+    "life.L06.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Egypt emergency numbers commonly listed: police 122, ambulance 123, fire 180; verify against an official source before release and present only with adult involvement.",
+    "At band A, the main message is: tell a trusted adult.",
+    "Respect family and school authority; asking 'why' is taught as polite curiosity, not defiance.",
+    "If a 'rule' makes a child feel unsafe (e.g. keep a bad secret), tell a trusted adult.",
+    "Keep claims general and true: the Nile is the main source of Egypt's fresh water; do not quote percentages unless sourced.",
+    "No guilt or fear messaging; focus on small positive actions."
+   ]
+  }
+ ]
+}

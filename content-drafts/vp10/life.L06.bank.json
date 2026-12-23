@@ -1,0 +1,246 @@
+{
+ "domain": "life",
+ "level": 6,
+ "skills": {
+  "life.L06.s1": {
+   "intro": {"ar": "يلا نتعرف على اللي بيساعدونا حوالينا.", "en": "Let's meet the helpers around us."},
+   "worked": {"ar": "كريم قال لماما. وماما كلمت المطافي.", "en": "Karim told mum. Mum called the firefighters."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المساعدون بيحافظوا على صحتنا وأماننا وتعليمنا.", "en": "Helpers keep us healthy, safe and learning."}, "why": {"ar": "كل مساعد له شغل مختلف.", "en": "Each helper has a different job."}, "wrong_why": {"ar": "لأن كل المساعدين يعملون العمل نفسه.", "en": "Because all helpers do the same job."}},
+    {"id": "t2", "text": {"ar": "الدكتور بيساعدني لما أتعب.", "en": "A doctor helps me when I am sick."}, "why": {"ar": "الدكتور عارف إزاي يهتم بصحتنا.", "en": "Doctors know how to care for our health."}, "wrong_why": {"ar": "لأن الأطباء يساعدون الكبار فقط.", "en": "Because doctors only help grown-ups."}},
+    {"id": "t3", "text": {"ar": "المطافي بيساعدوا لما يحصل حريق.", "en": "Firefighters help when there is a fire."}, "why": {"ar": "بيطفوا الحريق ويحافظوا على أمان الناس.", "en": "They put out fires and keep people safe."}, "wrong_why": {"ar": "لأنهم يزورون المدارس مرة واحدة سنويا.", "en": "Because they only visit schools once a year."}},
+    {"id": "t4", "text": {"ar": "الشرطة ممكن تساعد طفل تاه.", "en": "Police can help a lost child."}, "why": {"ar": "الشرطة بتحافظ على أمان الناس.", "en": "Police help keep people safe."}, "wrong_why": {"ar": "لأن الشرطة تعطي المخالفات فقط.", "en": "Because police only give fines."}},
+    {"id": "t5", "text": {"ar": "البقال وعامل النظافة مساعدين كمان.", "en": "A grocer or street cleaner is a helper too."}, "why": {"ar": "المساعد مش لازم يلبس زيا رسميا.", "en": "A helper does not need a uniform."}, "wrong_why": {"ar": "لأن أصحاب المحلات فقط يعتبرون مساعدين.", "en": "Because only shop owners count as helpers."}},
+    {"id": "t6", "text": {"ar": "في الطوارئ أقول لكبير الأول.", "en": "In an emergency, I tell an adult first."}, "why": {"ar": "الكبير يقدر يكلم المساعد المناسب.", "en": "An adult can call the right helper."}, "wrong_why": {"ar": "لأن المساعدين لا يردون إلا على الكبار.", "en": "Because helpers only answer grown-ups."}},
+    {"id": "f1", "text": {"ar": "الشرطة موجودة عشان تعاقب الناس بس.", "en": "Police are only there to punish people."}, "why": {"ar": "الشرطة بتساعد طفل تايه وبتساعد الناس تعدي.", "en": "They also help lost children and people cross."}, "wrong_why": {"ar": "لأن الشرطة لا تأتي إلا عند مخالفة.", "en": "Because police only come when a rule is broken."}},
+    {"id": "f2", "text": {"ar": "اللي لابس زي رسمي بس هو اللي بيساعد.", "en": "Only people in uniforms are helpers."}, "why": {"ar": "البقال وسواق الأتوبيس والجيران بيساعدوا كمان.", "en": "A grocer, bus driver and neighbours help too."}, "wrong_why": {"ar": "لأن الزي يدل على من هو لطيف.", "en": "Because a uniform shows who is kind."}},
+    {"id": "f3", "text": {"ar": "أقرب من الدخان عشان أشوف.", "en": "I should go near smoke to look."}, "why": {"ar": "أبعد عن الدخان وأقول لكبير.", "en": "I stay away and tell an adult."}, "wrong_why": {"ar": "لأن النظر يساعدني على الوصف.", "en": "Because looking helps me describe it."}},
+    {"id": "f4", "text": {"ar": "الطفل يكلم المطافي لوحده الأول.", "en": "A child should call the fire service alone first."}, "why": {"ar": "الطفل يقول لكبير والكبير هو اللي يكلم.", "en": "A child tells an adult; the adult calls."}, "wrong_why": {"ar": "لأن الأطفال يعرفون الرقم أحسن.", "en": "Because children know the number better."}},
+    {"id": "f5", "text": {"ar": "مش لازم أشكر عامل النظافة.", "en": "I do not need to thank the street cleaner."}, "why": {"ar": "الشكر بيوضح الاحترام لأي مساعد.", "en": "Thanks show respect to any helper."}, "wrong_why": {"ar": "لأن عمال النظافة لا يحبون الكلام.", "en": "Because cleaners prefer not to talk."}},
+    {"id": "f6", "text": {"ar": "المساعدين موجودين في المباني الكبيرة بس.", "en": "Helpers are only found in big buildings."}, "why": {"ar": "هما في الشارع والمحلات والبيوت كمان.", "en": "They are in streets, shops and homes too."}, "wrong_why": {"ar": "لأن الوظائف توجد داخل المباني فقط.", "en": "Because jobs only exist inside buildings."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "شفت دخان في العمارة.", "en": "I see smoke in the building."}, "options": [
+      {"id": "a", "text": {"ar": "أقترب لأنظر", "en": "Go close and look"}},
+      {"id": "b", "text": {"ar": "أبتعد وأخبر كبيرا", "en": "Stay away and tell an adult"}},
+      {"id": "c", "text": {"ar": "أنتظر لأرى ماذا يحدث", "en": "Wait to see what happens"}}], "answer": "b", "explain": {"ar": "كريم ابتعد وقال لماما.", "en": "Karim stayed away and told mum."}},
+    {"id": "c2", "stem": {"ar": "تعبت وأنا في المدرسة.", "en": "I feel sick at school."}, "options": [
+      {"id": "a", "text": {"ar": "أخبر معلمي أو معلمتي", "en": "Tell my teacher"}},
+      {"id": "b", "text": {"ar": "أخفي الأمر طوال اليوم", "en": "Hide it all day"}},
+      {"id": "c", "text": {"ar": "أنتظر الأسبوع القادم", "en": "Wait until next week"}}], "answer": "a", "explain": {"ar": "المدرس بيساعدني أوصل للرعاية.", "en": "A teacher can help me get care."}},
+    {"id": "c3", "stem": {"ar": "مين يساعدني لما سناني توجعني؟", "en": "Who helps me when my tooth hurts?"}, "options": [
+      {"id": "a", "text": {"ar": "رجل المطافي", "en": "A firefighter"}},
+      {"id": "b", "text": {"ar": "رجل الشرطة", "en": "A police officer"}},
+      {"id": "c", "text": {"ar": "طبيب الأسنان", "en": "A dentist"}}], "answer": "c", "explain": {"ar": "طبيب الأسنان بيهتم بالسنان.", "en": "A dentist cares for teeth."}},
+    {"id": "c4", "stem": {"ar": "طفل تايه في السوق.", "en": "A child is lost in the market."}, "options": [
+      {"id": "a", "text": {"ar": "أمشي وأتجاهل الأمر", "en": "Walk on and ignore it"}},
+      {"id": "b", "text": {"ar": "أخبر كبيرا ليجد مساعدا", "en": "Tell an adult to find help"}},
+      {"id": "c", "text": {"ar": "آخذ الطفل إلى بيتي", "en": "Take the child to my home"}}], "answer": "b", "explain": {"ar": "الكبير يقدر يلاقي المساعد المناسب.", "en": "An adult can find the right helper."}},
+    {"id": "c5", "stem": {"ar": "مين بيساعد في نضافة شارعنا؟", "en": "Who helps keep our street clean?"}, "options": [
+      {"id": "a", "text": {"ar": "رجل الشرطة", "en": "A police officer"}},
+      {"id": "b", "text": {"ar": "الدكتور", "en": "A doctor"}},
+      {"id": "c", "text": {"ar": "عامل النظافة", "en": "A street cleaner"}}], "answer": "c", "explain": {"ar": "عامل النظافة مساعد مهم كمان.", "en": "A street cleaner is an important helper too."}},
+    {"id": "c6", "stem": {"ar": "عندي سؤال عن دواء أخذته.", "en": "I have a question about medicine."}, "options": [
+      {"id": "a", "text": {"ar": "أسأل الصيدلي مع أحد والدي", "en": "Ask a pharmacist with a parent"}},
+      {"id": "b", "text": {"ar": "آخذ منه من صديق", "en": "Take some from a friend"}},
+      {"id": "c", "text": {"ar": "أخمن الكمية الصحيحة", "en": "Guess the right amount"}}], "answer": "a", "explain": {"ar": "الصيدلي بيجاوب على سؤالي، ومعايا حد كبير.", "en": "The pharmacist answers, with an adult beside me."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب أحداث قصة كريم بالترتيب.", "en": "Put Karim's story in order."}, "items": [
+      {"id": "i1", "text": {"ar": "يبتعد كريم عن الدخان.", "en": "Karim stays away from the smoke."}},
+      {"id": "i2", "text": {"ar": "يخبر أمه بما رآه في الحال.", "en": "He tells his mum straight away."}},
+      {"id": "i3", "text": {"ar": "تتصل أمه بالمطافي.", "en": "His mum calls the fire service."}},
+      {"id": "i4", "text": {"ar": "يصل رجال المطافي ويطفئون الحريق.", "en": "Firefighters arrive and put out the fire."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما أفعله عند الحاجة لمساعدة.", "en": "Order what I do when help is needed."}, "items": [
+      {"id": "i1", "text": {"ar": "أرى أن شخصا يحتاج مساعدة.", "en": "I see someone needs help."}},
+      {"id": "i2", "text": {"ar": "أخبر كبيرا أثق به.", "en": "I tell a trusted adult."}},
+      {"id": "i3", "text": {"ar": "الكبير يتصل بالمساعد المناسب.", "en": "The adult calls the right helper."}},
+      {"id": "i4", "text": {"ar": "يصل المساعد ويقدم المساعدة.", "en": "The helper arrives and helps."}}]}
+   ],
+   "hints": [
+    {"ar": "من القريب مني الذي أثق به؟", "en": "Who near me can I trust?"},
+    {"ar": "أي مساعد يقوم بهذه المهمة؟", "en": "Which helper does this job?"},
+    {"ar": "فكر في الشخص الأنسب لتخبره.", "en": "Think about the best person to tell."}
+   ],
+   "reflect": [
+    {"ar": "مين المساعد اللي ممكن أشكره النهارده؟", "en": "Which helper can I thank today?"},
+    {"ar": "إيه اللي ممكن أعمله لو شفت دخان؟", "en": "What can I do if I see smoke?"}
+   ]
+  },
+  "life.L06.s2": {
+   "intro": {"ar": "يلا نعرف إزاي القواعد بتساعدنا.", "en": "Let's learn why rules help us."},
+   "worked": {"ar": "مصطفى سأل ليه، وبابا شرح السبب.", "en": "Mostafa asked why. Dad explained the reason."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "القواعد بتحافظ على أمان الكل.", "en": "Rules help keep everyone safe."}, "why": {"ar": "بتحمي الناس من الخطر.", "en": "They protect people from danger."}, "wrong_why": {"ar": "لأن القواعد للكبار فقط.", "en": "Because rules are for adults only."}},
+    {"id": "t2", "text": {"ar": "القواعد بتخلي الكل يتعامل بعدل.", "en": "Rules help everyone be treated fairly."}, "why": {"ar": "الكل بيمشي على نفس القاعدة.", "en": "Everyone follows the same rule."}, "wrong_why": {"ar": "لأن الأقوى هو من يقرر.", "en": "Because the strongest person decides."}},
+    {"id": "t3", "text": {"ar": "عادي أسأل بأدب القاعدة دي ليه.", "en": "It is okay to ask why politely."}, "why": {"ar": "السؤال بأدب بيوضح إني بحاول أفهم.", "en": "Asking politely shows I want to understand."}, "wrong_why": {"ar": "لأن سؤال لماذا يعني أني أرفض.", "en": "Because asking why means I refuse."}},
+    {"id": "t4", "text": {"ar": "مصطفى بيمسك إيد بابا وهو بيعدي الشارع.", "en": "Mostafa holds dad's hand to cross the street."}, "why": {"ar": "العربيات ممكن ما تشوفش الأطفال الصغار.", "en": "Cars may not see small children."}, "wrong_why": {"ar": "لأن الشارع مزدحم دائما.", "en": "Because the street is always crowded."}},
+    {"id": "t5", "text": {"ar": "السبب بيخلي القاعدة أسهل في الاتباع.", "en": "A reason makes a rule easier to follow."}, "why": {"ar": "لما أفهم السبب، أفتكر القاعدة.", "en": "When I understand, I remember it."}, "wrong_why": {"ar": "لأن القواعد التي لها سبب أقصر.", "en": "Because rules with reasons are shorter."}},
+    {"id": "t6", "text": {"ar": "القاعدة مهمة حتى لو مفيش حد بيبص.", "en": "A rule matters even when nobody watches."}, "why": {"ar": "الخطر هو نفسه.", "en": "The danger is the same."}, "wrong_why": {"ar": "لأن الكبار يرون كل شيء.", "en": "Because adults see everything."}},
+    {"id": "f1", "text": {"ar": "القواعد موجودة عشان تمنع المتعة بس.", "en": "Rules are only there to stop fun."}, "why": {"ar": "القواعد بتخلي اللعب آمن وعادل.", "en": "Rules keep play safe and fair."}, "wrong_why": {"ar": "لأن الكبار لا يحبون الألعاب.", "en": "Because grown-ups dislike games."}},
+    {"id": "f2", "text": {"ar": "القاعدة مهمة بس لما حد بيبص.", "en": "A rule only matters if someone watches."}, "why": {"ar": "الخطر نفسه حتى لو محدش شاف.", "en": "The danger is the same when nobody sees."}, "wrong_why": {"ar": "لأن القواعد عقوبات.", "en": "Because rules are punishments."}},
+    {"id": "f3", "text": {"ar": "السؤال عن السبب قلة أدب.", "en": "Asking for the reason is rude."}, "why": {"ar": "السؤال بأدب فضول مش قلة أدب.", "en": "Asking politely is curiosity, not rudeness."}, "wrong_why": {"ar": "لأن الكبار ليس لديهم أسباب أبدا.", "en": "Because adults never have reasons."}},
+    {"id": "f4", "text": {"ar": "قاعدة عدم الجري جنب المسبح للشكل بس.", "en": "No running by the pool is only for looks."}, "why": {"ar": "الأرض المبلولة بتخلي الناس تتزحلق.", "en": "Wet floors make people slip."}, "wrong_why": {"ar": "لأن المسبح يبدو أجمل بدون جري.", "en": "Because pools look nicer without running."}},
+    {"id": "f5", "text": {"ar": "لو القاعدة صعبة أتجاهلها.", "en": "If a rule is hard, I can skip it."}, "why": {"ar": "أسأل بأدب ليه وأحاول.", "en": "I ask why politely and try."}, "wrong_why": {"ar": "لأن القواعد الصعبة غير مهمة.", "en": "Because hard rules are not important."}},
+    {"id": "f6", "text": {"ar": "قاعدة تخليني أحس بعدم أمان لازم ألتزم بيها.", "en": "A rule that feels unsafe must be kept."}, "why": {"ar": "أقول لحد كبير بثق فيه.", "en": "I tell a trusted adult."}, "wrong_why": {"ar": "لأن كل القواعد تأتي من الكبار.", "en": "Because all rules come from adults."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الشارع باين فاضي. أمسك الإيد؟", "en": "The street looks empty. Do I hold hands?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، لا أحد يراقبني", "en": "No, nobody is watching"}},
+      {"id": "b", "text": {"ar": "لا، السيارات بعيدة", "en": "No, the cars are far"}},
+      {"id": "c", "text": {"ar": "نعم، السبب ما زال موجودا", "en": "Yes, the reason is still there"}}], "answer": "c", "explain": {"ar": "الخطر نفسه حتى لو الشارع فاضي.", "en": "The danger is the same on an empty street."}},
+    {"id": "c2", "stem": {"ar": "ما فهمتش ليه القاعدة موجودة.", "en": "I do not know why a rule exists."}, "options": [
+      {"id": "a", "text": {"ar": "أسأل بأدب لماذا", "en": "Ask politely why"}},
+      {"id": "b", "text": {"ar": "أنفذها دون أن أفهم", "en": "Follow it without wondering why"}},
+      {"id": "c", "text": {"ar": "أسأل بصوت عال وغاضب", "en": "Ask loudly and angrily"}}], "answer": "a", "explain": {"ar": "السؤال بأدب بيخليني أفهم.", "en": "Asking politely helps me understand."}},
+    {"id": "c3", "stem": {"ar": "ليه ممنوع الجري جنب المسبح؟", "en": "Why no running by the pool?"}, "options": [
+      {"id": "a", "text": {"ar": "لمنع المتعة فقط", "en": "To stop fun only"}},
+      {"id": "b", "text": {"ar": "قد ينزلق الناس ويتأذون", "en": "People can slip and get hurt"}},
+      {"id": "c", "text": {"ar": "لأن الكبار قالوا ذلك", "en": "Because grown-ups said so"}}], "answer": "b", "explain": {"ar": "القاعدة بتحمي الناس من الزحلقة.", "en": "The rule keeps people from slipping."}},
+    {"id": "c4", "stem": {"ar": "قاعدة بتقول: استنى دورك.", "en": "A rule says: wait for your turn."}, "options": [
+      {"id": "a", "text": {"ar": "هي مهمة فقط إذا راقبني أحد", "en": "It only matters if watched"}},
+      {"id": "b", "text": {"ar": "هي لمنع المتعة فقط", "en": "It is there to stop fun"}},
+      {"id": "c", "text": {"ar": "إنها تجعل اللعب عادلا", "en": "It keeps the game fair"}}], "answer": "c", "explain": {"ar": "الدور بيخلي اللعب عادل للكل.", "en": "Turns keep the game fair for all."}},
+    {"id": "c5", "stem": {"ar": "لا أفهم لماذا نربط حزام الأمان.", "en": "I do not know why we wear seat belts."}, "options": [
+      {"id": "a", "text": {"ar": "أسأل بهدوء وأدب", "en": "Ask in a calm, polite way"}},
+      {"id": "b", "text": {"ar": "أنتظر حتى ينسى الجميع الموضوع", "en": "Wait until everyone forgets it"}},
+      {"id": "c", "text": {"ar": "أقرر أنه غير مهم", "en": "Decide it does not matter"}}], "answer": "a", "explain": {"ar": "السؤال الهادي بيوصل للسبب.", "en": "A calm question gets me the reason."}},
+    {"id": "c6", "stem": {"ar": "حد قال: خلي ده بعيد عن أهلك.", "en": "Someone says: keep this from your parents."}, "options": [
+      {"id": "a", "text": {"ar": "أحتفظ به لأنه قاعدة", "en": "Keep it because it is a rule"}},
+      {"id": "b", "text": {"ar": "أخبر كبيرا أثق به", "en": "Tell a trusted adult"}},
+      {"id": "c", "text": {"ar": "أحتفظ به لأن الشخص أكبر مني", "en": "Keep it because the person is older"}}], "answer": "b", "explain": {"ar": "لو حاجة بتخليني مش آمن، أقول لكبير.", "en": "If it feels unsafe, I tell a trusted adult."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعله مصطفى.", "en": "Put what Mostafa did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "يسأل بأدب: لماذا نمسك الأيدي؟", "en": "He asks: why do we hold hands?"}},
+      {"id": "i2", "text": {"ar": "يشرح أبوه أن السيارات قد لا ترى الصغار.", "en": "Dad says cars may not see children."}},
+      {"id": "i3", "text": {"ar": "يفهم مصطفى أن القاعدة تحميه.", "en": "He sees the rule keeps him safe."}},
+      {"id": "i4", "text": {"ar": "يمسك الأيدي حتى في شارع فارغ.", "en": "He holds hands on an empty street."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات فهم القاعدة بالترتيب.", "en": "Order the steps to understand a rule."}, "items": [
+      {"id": "i1", "text": {"ar": "أقابل قاعدة لا أفهمها.", "en": "I meet a rule I do not understand."}},
+      {"id": "i2", "text": {"ar": "أسأل بأدب لماذا.", "en": "I ask politely why."}},
+      {"id": "i3", "text": {"ar": "يشرح لي كبير السبب.", "en": "An adult explains the reason."}},
+      {"id": "i4", "text": {"ar": "ألتزم بالقاعدة في كل مرة.", "en": "I follow the rule every time."}}]}
+   ],
+   "hints": [
+    {"ar": "ماذا قد يحدث من دون القاعدة؟", "en": "What could happen without it?"},
+    {"ar": "من قد يتأذى أو يعامل بظلم؟", "en": "Who could be hurt or unfairly treated?"},
+    {"ar": "فكر في طريقة تحافظ على الاحترام.", "en": "Think of a way that stays respectful."}
+   ],
+   "reflect": [
+    {"ar": "إيه القاعدة اللي ممكن أسأل عن سببها؟", "en": "Which rule can I ask about?"},
+    {"ar": "إيه القاعدة اللي بتحميني؟", "en": "What rule keeps me safe?"}
+   ]
+  },
+  "life.L06.s3": {
+   "intro": {"ar": "يلا نهتم بشوارعنا وبالنيل.", "en": "Let's care for our streets and the Nile."},
+   "worked": {"ar": "نور قفلت الحنفية وهي بتغسل سنانها.", "en": "Nour turned the tap off while brushing."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "رمي الزبالة في الصفيحة بيساعد الشارع.", "en": "Putting litter in a bin helps the street."}, "why": {"ar": "الشارع ملك لنا كلنا جميعا.", "en": "The street is shared by everyone."}, "wrong_why": {"ar": "لأن عمال النظافة وحدهم يهتمون.", "en": "Because only cleaners should care."}},
+    {"id": "t2", "text": {"ar": "قفل الحنفية بيوفر المية.", "en": "Turning off the tap saves water."}, "why": {"ar": "المية بتفضل تجري لو سبتها.", "en": "Water keeps running if I leave it on."}, "wrong_why": {"ar": "لأن ماء الصنبور يعود وحده.", "en": "Because tap water comes back by itself."}},
+    {"id": "t3", "text": {"ar": "إطفاء النور بيوفر الكهربا.", "en": "Turning off lights saves electricity."}, "why": {"ar": "النور بيستهلك كهربا حتى لو مفيش حد.", "en": "Lights use electricity even when nobody is there."}, "wrong_why": {"ar": "لأن الكهرباء مجانية فلا بأس.", "en": "Because electricity is free to waste."}},
+    {"id": "t4", "text": {"ar": "شنطة القماش بتقلل البلاستيك.", "en": "A cloth bag helps use less plastic."}, "why": {"ar": "أقدر أستخدمها مرة بعد مرة.", "en": "I can use it again and again."}, "wrong_why": {"ar": "لأن الأكياس البلاستيكية ممنوعة.", "en": "Because plastic bags are not allowed."}},
+    {"id": "t5", "text": {"ar": "النيل والبحر ملك لنا جميعا.", "en": "The Nile and the sea belong to everyone."}, "why": {"ar": "إحنا بنشاركهم، فلازم نحافظ عليهم.", "en": "We share them, so we take care of them."}, "wrong_why": {"ar": "لأن الحكومة وحدها تهتم بهما.", "en": "Because the government alone looks after them."}},
+    {"id": "t6", "text": {"ar": "30 طفل كل واحد يوفر كيس، يبقى 30 كيس.", "en": "30 children saving one bag each save 30 bags."}, "why": {"ar": "الحاجات الصغيرة بتتجمع.", "en": "Small actions add up."}, "wrong_why": {"ar": "لأن الأكياس تحسب مرتين.", "en": "Because the bags are counted twice."}},
+    {"id": "f1", "text": {"ar": "حاجة صغيرة واحدة مش هتفرق.", "en": "One small action makes no difference."}, "why": {"ar": "الحاجات الصغيرة الكتيرة بتتجمع.", "en": "Many small actions add up."}, "wrong_why": {"ar": "لأن الشخص الواحد صغير جدا.", "en": "Because one person is too small."}},
+    {"id": "f2", "text": {"ar": "المية مش هتخلص، فعادي نهدرها.", "en": "Water never runs out, so wasting it is fine."}, "why": {"ar": "مصر بتاخد أغلب مياهها العذبة من النيل.", "en": "Egypt gets most of its fresh water from the Nile."}, "wrong_why": {"ar": "لأن النيل كبير جدا وليس له نهاية.", "en": "Because the Nile is huge and never ends."}},
+    {"id": "f3", "text": {"ar": "الزبالة الصغيرة في الشارع عادي.", "en": "Small litter on the street is okay."}, "why": {"ar": "حتى الصغيرة بتوسخ الشارع على الكل.", "en": "Even small litter makes the street dirty for all."}, "wrong_why": {"ar": "لأن الريح تأخذها بعيدا دائما.", "en": "Because the wind always takes it away."}},
+    {"id": "f4", "text": {"ar": "الكبار بس يقدروا يوفروا الكهربا.", "en": "Only adults can save electricity."}, "why": {"ar": "الأطفال يقدروا يطفوا النور كمان.", "en": "Children can switch off lights too."}, "wrong_why": {"ar": "لأن المفاتيح للكبار فقط.", "en": "Because switches are only for adults."}},
+    {"id": "f5", "text": {"ar": "إعادة التدوير زي رمي الزبالة.", "en": "Recycling is the same as throwing away."}, "why": {"ar": "التدوير بيخلي المواد تتستخدم تاني.", "en": "Recycling lets materials be used again."}, "wrong_why": {"ar": "لأن الاثنين ينتهيان في الصندوق نفسه.", "en": "Because both end up in the same bin."}},
+    {"id": "f6", "text": {"ar": "ممكن نسيب الزجاجات على الشاطئ.", "en": "We can leave bottles on the beach."}, "why": {"ar": "ناخدها لصفيحة أو كيس تدوير.", "en": "We take them to a bin or recycling bag."}, "wrong_why": {"ar": "لأن موج البحر يجعلها نظيفة تماما.", "en": "Because the sea washes them clean."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "خلصت زجاجة مية في الشارع.", "en": "I finish a water bottle in the street."}, "options": [
+      {"id": "a", "text": {"ar": "أضعها في صفيحة أو كيس تدوير", "en": "Put it in a bin or recycling bag"}},
+      {"id": "b", "text": {"ar": "أتركها على الرصيف", "en": "Leave it on the pavement"}},
+      {"id": "c", "text": {"ar": "أضعها تحت شجرة", "en": "Put it under a tree"}}], "answer": "a", "explain": {"ar": "الصفيحة بتخلي الشارع نضيف للكل.", "en": "A bin keeps the street clean for all."}},
+    {"id": "c2", "stem": {"ar": "الحنفية مفتوحة وأنا بغسل سناني.", "en": "The tap runs while I brush."}, "options": [
+      {"id": "a", "text": {"ar": "أتركها تجري طوال الوقت", "en": "Leave it running the whole time"}},
+      {"id": "b", "text": {"ar": "أفتحها أكثر لأنتهي أسرع", "en": "Turn it on harder to be quick"}},
+      {"id": "c", "text": {"ar": "أقفلها حتى أشطف فمي", "en": "Turn it off until I rinse"}}], "answer": "c", "explain": {"ar": "قفل الحنفية بيوفر المية.", "en": "Turning off the tap saves water."}},
+    {"id": "c3", "stem": {"ar": "بخرج من أوضتي والنور مفتوح.", "en": "I leave my room. The light is on."}, "options": [
+      {"id": "a", "text": {"ar": "أتركه مفتوحا طوال اليوم", "en": "Leave it on all day"}},
+      {"id": "b", "text": {"ar": "أطفئه عندما أغادر", "en": "Switch it off when I leave"}},
+      {"id": "c", "text": {"ar": "أنتظر حتى يطفئه شخص آخر", "en": "Wait for someone else to switch it off"}}], "answer": "b", "explain": {"ar": "إطفاء النور بيوفر الكهربا.", "en": "Switching off the light saves electricity."}},
+    {"id": "c4", "stem": {"ar": "كيف أقلل البلاستيك في السوق؟", "en": "How do I use less plastic at market?"}, "options": [
+      {"id": "a", "text": {"ar": "آخذ حقيبة قماش", "en": "Take a cloth bag"}},
+      {"id": "b", "text": {"ar": "آخذ أكياسا بلاستيكية جديدة كثيرة", "en": "Take many new plastic bags"}},
+      {"id": "c", "text": {"ar": "أطلب كيسا لكل غرض", "en": "Ask for a bag for each item"}}], "answer": "a", "explain": {"ar": "شنطة القماش بتتستخدم تاني.", "en": "A cloth bag can be used again."}},
+    {"id": "c5", "stem": {"ar": "على الشاطئ شفت زجاجة بلاستيك.", "en": "At the beach I see a plastic bottle."}, "options": [
+      {"id": "a", "text": {"ar": "أتركها لأن البحر سيأخذها", "en": "Leave it, the sea will take it"}},
+      {"id": "b", "text": {"ar": "ألقي معها المزيد", "en": "Throw more in with it"}},
+      {"id": "c", "text": {"ar": "أضعها في صفيحة مع كبير", "en": "Put it in a bin with an adult"}}], "answer": "c", "explain": {"ar": "الشاطئ بتاعنا كلنا، فنحافظ عليه.", "en": "The beach is shared, so we care for it."}},
+    {"id": "c6", "stem": {"ar": "هل حاجة صغيرة واحدة بتفرق؟", "en": "Does one small action matter?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، الواحدة صغيرة جدا", "en": "No, one is too small"}},
+      {"id": "b", "text": {"ar": "نعم، الأفعال الصغيرة تتجمع", "en": "Yes, small actions add up"}},
+      {"id": "c", "text": {"ar": "فقط الأعمال الكبيرة تهم", "en": "Only big actions matter"}}], "answer": "b", "explain": {"ar": "الحاجات الصغيرة الكتيرة بتفرق.", "en": "Many small actions make a difference."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعلته نور.", "en": "Put what Nour did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "تلاحظ أن الحنفية تجري طوال الوقت.", "en": "She notices the tap runs all the time."}},
+      {"id": "i2", "text": {"ar": "تقفل الحنفية وهي تغسل سنانها.", "en": "She turns the tap off while brushing."}},
+      {"id": "i3", "text": {"ar": "تفتح الحنفية فقط لتشطف أسنانها.", "en": "She turns the tap on only to rinse."}},
+      {"id": "i4", "text": {"ar": "تذكر أخاها بإطفاء النور.", "en": "She reminds her brother about the light."}}]},
+    {"id": "q2", "stem": {"ar": "رتب استخدام شنطة القماش.", "en": "Order how I use a cloth bag."}, "items": [
+      {"id": "i1", "text": {"ar": "آخذ حقيبة القماش من البيت.", "en": "I take my cloth bag from home."}},
+      {"id": "i2", "text": {"ar": "أضع مشترياتي فيها.", "en": "I put my shopping in it."}},
+      {"id": "i3", "text": {"ar": "أحملها إلى البيت.", "en": "I carry it home."}},
+      {"id": "i4", "text": {"ar": "أغسل الحقيبة وأستخدمها مرة أخرى.", "en": "I wash it and use it again."}}]}
+   ],
+   "hints": [
+    {"ar": "ما الذي يضيع حين لا أنتبه؟", "en": "What gets wasted when I do not notice?"},
+    {"ar": "من يشارك الشارع والنيل معنا؟", "en": "Who shares the street and the Nile?"},
+    {"ar": "فكر في الأعمال الصغيرة معا.", "en": "Think of small actions together."}
+   ],
+   "reflect": [
+    {"ar": "إيه العمل الأخضر اللي ممكن أعمله الأسبوع ده؟", "en": "What green action can I do this week?"},
+    {"ar": "مين ممكن أفكره يوفر المية؟", "en": "Who can I remind to save water?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "زيارة المتحف المفيدة", "en": "Our helpful museum visit"},
+  "stem": {"ar": "نخطط زيارة المتحف من البداية للنهاية.", "en": "Plan the museum visit from start to end."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "قبل الدخول: أقرأ القواعد وأسأل ليه.", "en": "Before: read the rules and ask why."}},
+   {"id": "p2", "text": {"ar": "جوه المتحف: ألتزم بالقواعد حتى لو محدش بيبص.", "en": "Inside: follow the rules, even unwatched."}},
+   {"id": "p3", "text": {"ar": "قبل الخروج: أرمي الزبالة في الصفيحة.", "en": "Before leaving: put my litter in a bin."}},
+   {"id": "p4", "text": {"ar": "عند الخروج: أشكر مساعد المتحف.", "en": "Leaving: thank the museum helper."}}
+  ],
+  "hints": [
+   {"ar": "ما الذي يأتي قبل الدخول؟", "en": "What comes before going in?"},
+   {"ar": "ما الذي يأتي عند الخروج؟", "en": "What comes when I leave?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "عيادة الحي وغرفة الانتظار", "en": "Clinic waiting room"}, "stem": {"ar": "في العيادة قاعدة: الكل يستنى دوره.", "en": "The clinic rule: everyone waits for a turn."}, "options": [
+    {"id": "a", "text": {"ar": "أتخطى الدور بهدوء", "en": "Skip the line quietly"}},
+    {"id": "b", "text": {"ar": "أسأل بأدب لماذا هي مهمة", "en": "Ask politely why it matters"}},
+    {"id": "c", "text": {"ar": "أقول إن القاعدة سخيفة", "en": "Say the rule is silly"}}], "answer": "b", "explain": {"ar": "السؤال بأدب بيوضح إن الدور عدل.", "en": "Asking politely shows turns are fair."}},
+  {"id": "x2", "title": {"ar": "يوم رياضي", "en": "Sports day"}, "stem": {"ar": "بعد اليوم الرياضي زجاجات على العشب.", "en": "After sports day, bottles lie on the grass."}, "options": [
+    {"id": "a", "text": {"ar": "أتركها لعامل النظافة", "en": "Leave them for the cleaner"}},
+    {"id": "b", "text": {"ar": "أخفيها تحت المقعد", "en": "Hide them under the bench"}},
+    {"id": "c", "text": {"ar": "أضعها في صفيحة وأشكر عامل النظافة", "en": "Put them in a bin, thank the cleaner"}}], "answer": "c", "explain": {"ar": "الصفيحة والشكر بيساعدوا الكل.", "en": "The bin and thanks help everyone."}}
+ ],
+ "simulation": {
+  "title": {"ar": "عادة جيدة أم تحتاج تغيير؟", "en": "Good habit or needs a change?"},
+  "stem": {"ar": "صنف الاختيارات الستة في الصندوق المناسب.", "en": "Sort the six choices into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "عادة جيدة", "en": "Good habit"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى تغيير", "en": "Needs a change"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أقترب من الدخان لأنظر", "en": "Go near smoke to look"}},
+   {"id": "m2", "text": {"ar": "أخبر كبيرا عن الدخان", "en": "Tell an adult about smoke"}},
+   {"id": "m3", "text": {"ar": "أترك الزبالة في الشارع", "en": "Leave litter on the street"}},
+   {"id": "m4", "text": {"ar": "أقفل الحنفية وأنا أغسل أسناني", "en": "Turn off the tap when brushing"}},
+   {"id": "m5", "text": {"ar": "أتجاهل القاعدة إن لم يرني أحد", "en": "Ignore a rule if nobody sees"}},
+   {"id": "m6", "text": {"ar": "أسأل بأدب عن سبب القاعدة", "en": "Ask politely why for a rule"}}
+  ],
+  "bins": {"yes": ["m2", "m4", "m6"], "no": ["m1", "m3", "m5"]},
+  "hints": [
+   {"ar": "هل هذا آمن وعادل ولطيف بالبيئة؟", "en": "Is this safe, fair and kind to nature?"},
+   {"ar": "فكر في الأمان والقواعد والبيئة معا.", "en": "Think about safety, rules and nature."}
+  ]
+ }
+}

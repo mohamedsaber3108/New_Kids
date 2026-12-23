@@ -1,0 +1,780 @@
+{
+ "domain": "ent",
+ "level": 6,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L06.s1",
+   "name": {
+    "ar": "يعرف التكلفة",
+    "en": "Know cost"
+   },
+   "card": {
+    "skill_id": "ent.L06.s1",
+    "key_idea_en": "Cost is the money spent to make or get something. For a juice stand, cost includes fruit, sugar and cups; cost per cup tells how much one cup costs to make.",
+    "key_idea_ar": "التكلفة هي الفلوس اللي بنصرفها عشان نعمل أو نجيب حاجة. في كشك العصير، التكلفة فيها الفاكهة والسكر والكبايات، وتكلفة الكوباية بتقول الكوباية الواحدة بكام.",
+    "why_it_matters_en": "Knowing cost stops a business from losing money by mistake.",
+    "why_it_matters_ar": "معرفة التكلفة بتمنع المشروع إنه يخسر من غير ما ياخد باله.",
+    "vocabulary": [
+     {
+      "en": "cost",
+      "ar": "تكلفة"
+     },
+     {
+      "en": "ingredients",
+      "ar": "مكونات"
+     },
+     {
+      "en": "cup",
+      "ar": "كوباية"
+     },
+     {
+      "en": "per cup",
+      "ar": "للكوباية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 6 + 1?",
+     "question_ar": "6 + 1 = كام؟",
+     "expected": "7"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L06.s1.1",
+      "belief_en": "Cost is only the fruit; cups are free.",
+      "belief_ar": "التكلفة هي الفاكهة بس.",
+      "fix_en": "List everything you pay for: fruit and cups."
+     },
+     {
+      "id": "mc.ent.L06.s1.2",
+      "belief_en": "Cost and price are the same.",
+      "belief_ar": "التكلفة والسعر حاجة واحدة.",
+      "fix_en": "Cost is what you pay; price is what the customer pays you."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "In the juice stand sim, 1 kg of oranges costs 30 pounds and makes 5 cups. Each cup costs 1 pound. What is the cost of one cup of juice?",
+     "steps_en": [
+      "Fruit per cup: 30 ÷ 5 = 6 pounds.",
+      "Cup: 1 pound.",
+      "Cost per cup: 6 + 1 = 7 pounds."
+     ],
+     "answer_en": "7 pounds per cup.",
+     "summary_ar": "كيلو البرتقال بـ 30 بيعمل 5 كبايات، يعني 6 جنيه للكوباية + 1 للكوباية الفاضية = 7 جنيه."
+    },
+    "concrete_representation": "Sim coins placed on each ingredient picture, then a cost list, then the sum.",
+    "transfer_contexts": [
+     "Cost of making a sandwich at home (sim).",
+     "Cost of materials for a handmade card."
+    ],
+    "mastery_evidence": [
+     "Lists all costs of a simple product.",
+     "Finds cost per item with simple division.",
+     "Distinguishes cost from price."
+    ],
+    "accuracy_notes": [
+     "30 ÷ 5 = 6; 6 + 1 = 7.",
+     "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+     "Glossary: use تكلفة; do not use مصاريف.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Money and transactions",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L06.s2",
+   "name": {
+    "ar": "يحدد السعر",
+    "en": "Set a price"
+   },
+   "card": {
+    "skill_id": "ent.L06.s2",
+    "key_idea_en": "Price is what the customer pays. A fair price is above the cost per item, so the stand earns something, and not so high that customers will not buy.",
+    "key_idea_ar": "السعر هو اللي الزبون بيدفعه. السعر العادل أعلى من تكلفة الحاجة عشان الكشك يكسب، ومش غالي أوي لدرجة إن الزباين ميشتروش.",
+    "why_it_matters_en": "A good price keeps the business going and is fair to customers.",
+    "why_it_matters_ar": "السعر الكويس بيخلي المشروع مستمر وعادل مع الزباين.",
+    "vocabulary": [
+     {
+      "en": "price",
+      "ar": "سعر"
+     },
+     {
+      "en": "customer",
+      "ar": "زبون"
+     },
+     {
+      "en": "fair",
+      "ar": "عادل"
+     },
+     {
+      "en": "cost",
+      "ar": "تكلفة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Cost per cup is 7 pounds. Is 5 pounds above or below cost?",
+     "question_ar": "تكلفة الكوباية 7، هل 5 أعلى ولا أقل؟",
+     "expected": "below"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L06.s2.1",
+      "belief_en": "Higher price always means more money.",
+      "belief_ar": "السعر الأعلى يعني فلوس أكتر دايمًا.",
+      "fix_en": "At 30 pounds few customers buy; total money can fall."
+     },
+     {
+      "id": "mc.ent.L06.s2.2",
+      "belief_en": "Any price is fine, even below cost.",
+      "belief_ar": "أي سعر ماشي حتى لو أقل من التكلفة.",
+      "fix_en": "Below cost, each cup sold loses money."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Cost is 7 pounds per cup. Choose a price: 5, 10 or 30 pounds.",
+     "steps_en": [
+      "5 is below cost: lose 2 per cup.",
+      "30 is too high for a cup of juice near school.",
+      "10 is above cost and close to what nearby juice shops charge."
+     ],
+     "answer_en": "10 pounds is a sensible price.",
+     "summary_ar": "التكلفة 7، فالسعر 10 مناسب: أعلى من التكلفة ومش غالي."
+    },
+    "concrete_representation": "Price tags moved along a line from 'too low' to 'too high', then picture choice with reason.",
+    "transfer_contexts": [
+     "Pricing handmade bookmarks for a school fair (sim).",
+     "Comparing two kiosk prices for the same snack."
+    ],
+    "mastery_evidence": [
+     "Chooses a price above cost and explains why.",
+     "Explains what happens if the price is too high or too low.",
+     "Uses the words price and cost correctly."
+    ],
+    "accuracy_notes": [
+     "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Money and transactions",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L06.s3",
+   "name": {
+    "ar": "يحسب الربح بعملات المحاكاة",
+    "en": "Compute profit in sim coins"
+   },
+   "card": {
+    "skill_id": "ent.L06.s3",
+    "key_idea_en": "Profit = money from sales − cost. Profit per cup = price − cost per cup; total profit = profit per cup × cups sold (if all costs are counted per cup).",
+    "key_idea_ar": "المكسب = فلوس البيع − التكلفة. مكسب الكوباية = السعر − تكلفة الكوباية، والمكسب كله = مكسب الكوباية × عدد الكبايات اللي اتباعت.",
+    "why_it_matters_en": "Profit shows whether a project can keep going.",
+    "why_it_matters_ar": "المكسب بيورينا المشروع يقدر يكمل ولا لأ.",
+    "vocabulary": [
+     {
+      "en": "profit",
+      "ar": "مكسب"
+     },
+     {
+      "en": "sales",
+      "ar": "بيع"
+     },
+     {
+      "en": "sim coins",
+      "ar": "عملات المحاكاة"
+     },
+     {
+      "en": "total",
+      "ar": "المجموع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 10 − 7?",
+     "question_ar": "10 − 7 = كام؟",
+     "expected": "3"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L06.s3.1",
+      "belief_en": "Profit is all the money you collect.",
+      "belief_ar": "المكسب هو كل الفلوس اللي جمعناها.",
+      "fix_en": "Collected 200 but spent 140 on fruit and cups: profit is 60."
+     },
+     {
+      "id": "mc.ent.L06.s3.2",
+      "belief_en": "If many customers come, there is always profit.",
+      "belief_ar": "لو الزباين كتير يبقى فيه مكسب أكيد.",
+      "fix_en": "If price is below cost, more sales means bigger loss."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The juice stand (sim) sells 20 cups at 10 pounds each. Cost is 7 pounds per cup.",
+     "steps_en": [
+      "Money from sales: 20 × 10 = 200.",
+      "Total cost: 20 × 7 = 140.",
+      "Profit: 200 − 140 = 60 (or 3 × 20)."
+     ],
+     "answer_en": "60 sim pounds profit.",
+     "summary_ar": "الكشك باع 20 كوباية بـ 10: البيع 200 والتكلفة 140، المكسب 60 جنيه محاكاة."
+    },
+    "concrete_representation": "Two piles of sim coins (sales and costs), then a 3-row table, then subtraction.",
+    "transfer_contexts": [
+     "Profit from a sim bake sale.",
+     "Profit from selling handmade bracelets at a sim fair."
+    ],
+    "mastery_evidence": [
+     "Calculates profit per item and total profit.",
+     "Distinguishes sales money from profit.",
+     "Spots a loss when price is below cost."
+    ],
+    "accuracy_notes": [
+     "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+     "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Money and transactions",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L06.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L06.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L06.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L06.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L06.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L06.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L06.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L06.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L06.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L06.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+    "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L06.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+    "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L06.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+    "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L06.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+    "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L06.s1",
+    "ent.L06.s2",
+    "ent.L06.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+    "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L06.s1",
+    "ent.L06.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L06.s3",
+    "ent.L06.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+    "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L06.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L06.s1",
+    "ent.L06.s2",
+    "ent.L06.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "30 ÷ 5 = 6; 6 + 1 = 7.",
+    "About 30 pounds/kg for oranges is a 2026 illustrative price; say 'about'.",
+    "Glossary: use تكلفة; do not use مصاريف.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "Glossary: ar-EG uses زبون for customer; do not use مشتري.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "20 × 10 = 200; 20 × 7 = 140; 200 − 140 = 60.",
+    "Glossary: ar-EG profit = مكسب; do not use فايدة.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases."
+   ]
+  }
+ ]
+}

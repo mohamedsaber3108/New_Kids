@@ -1,0 +1,732 @@
+{
+ "domain": "ct",
+ "level": 6,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L06.s1",
+   "name": {
+    "ar": "يستمع لأفكار الآخرين",
+    "en": "Listen to others' ideas"
+   },
+   "card": {
+    "skill_id": "ct.L06.s1",
+    "key_idea_en": "Listening well means looking at the speaker, waiting until they finish, and being able to repeat their idea.",
+    "key_idea_ar": "الاستماع الكويس يعني تبص للي بيتكلم، تستنى لحد ما يخلص، وتقدر تقول فكرته تاني.",
+    "why_it_matters_en": "You learn new ideas from others, and they feel respected.",
+    "why_it_matters_ar": "بتتعلم أفكار جديدة من غيرك، وهما بيحسوا إنك محترمهم.",
+    "vocabulary": [
+     {
+      "en": "listen",
+      "ar": "يسمع"
+     },
+     {
+      "en": "wait",
+      "ar": "يستنى"
+     },
+     {
+      "en": "repeat",
+      "ar": "يعيد"
+     },
+     {
+      "en": "idea",
+      "ar": "فكرة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name a trusted source for questions about books.",
+     "question_ar": "قول مصدر موثوق لأسئلة الكتب.",
+     "expected": "E.g. the school librarian or teacher."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L06.s1.1",
+      "belief_en": "Listening means being quiet while I plan what to say.",
+      "belief_ar": "الاستماع يعني أسكت وأنا بفكر هقول إيه.",
+      "fix_en": "After a friend speaks, ask the child to repeat the friend's idea; planning instead of listening shows up quickly."
+     },
+     {
+      "id": "mc.ct.L06.s1.2",
+      "belief_en": "I only need to listen to ideas I agree with.",
+      "belief_ar": "أسمع بس الأفكار اللي موافق عليها.",
+      "fix_en": "Practise repeating an idea you disagree with; you cannot answer well without understanding it."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ziad says: 'For the class trip we should go to the zoo because we can learn about animals.' Retaj listens.",
+     "steps_en": [
+      "Look at Ziad and wait until he finishes.",
+      "Repeat: 'You think we should go to the zoo because we can learn about animals.'",
+      "Ask: 'Did I get it right?'",
+      "Ziad says yes; now Retaj can add her idea."
+     ],
+     "answer_en": "Retaj repeats Ziad's idea and reason correctly before speaking.",
+     "summary_ar": "رتاج سمعت زياد للآخر وقالت فكرته تاني: نروح جنينة الحيوانات عشان نتعلم عن الحيوانات."
+    },
+    "concrete_representation": "A 'say it back' talk-turn card with a listening ear icon; an audio clip of a child's idea plays, and the child records a repeat.",
+    "transfer_contexts": [
+     "Listening to a teammate's plan before a match.",
+     "Listening to grandma's story at iftar."
+    ],
+    "mastery_evidence": [
+     "Repeats a partner's idea and reason accurately.",
+     "Waits until the speaker finishes.",
+     "Asks 'Did I get it right?'"
+    ],
+    "accuracy_notes": [
+     "Accept different cultural norms for eye contact; the key behaviour is accurate repeating."
+    ],
+    "source_refs": [
+     "P4C community of inquiry (Lipman)",
+     "Harvard Project Zero thinking routines"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L06.s2",
+   "name": {
+    "ar": "يبني على فكرة",
+    "en": "Build on an idea"
+   },
+   "card": {
+    "skill_id": "ct.L06.s2",
+    "key_idea_en": "Building on an idea means adding something new to a friend's idea, using 'Yes, and ...' or 'I want to add ...'.",
+    "key_idea_ar": "إنك تبني على فكرة يعني تزود حاجة جديدة على فكرة صاحبك، وتقول \"آه، وكمان ...\" أو \"عايز أضيف ...\".",
+    "why_it_matters_en": "Ideas grow bigger and better when people build on each other.",
+    "why_it_matters_ar": "الأفكار بتكبر وبتتحسن لما الناس تبني على بعض.",
+    "vocabulary": [
+     {
+      "en": "build on",
+      "ar": "يبني على"
+     },
+     {
+      "en": "add",
+      "ar": "يضيف"
+     },
+     {
+      "en": "yes, and",
+      "ar": "آه، وكمان"
+     },
+     {
+      "en": "together",
+      "ar": "سوا"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Repeat this idea: 'We should plant trees because they give shade.'",
+     "question_ar": "قول الفكرة دي تاني: نزرع شجر عشان بيعمل ضل.",
+     "expected": "You think we should plant trees because they give shade."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L06.s2.1",
+      "belief_en": "Building on means saying my own different idea.",
+      "belief_ar": "البناء يعني أقول فكرة تانية خالص بتاعتي.",
+      "fix_en": "Compare 'We should play football' (new topic) with 'Yes, and we can plant trees near the playground for shade' (connected)."
+     },
+     {
+      "id": "mc.ct.L06.s2.2",
+      "belief_en": "Repeating the same idea is building on it.",
+      "belief_ar": "لو قلت نفس الفكرة يبقى بنيت عليها.",
+      "fix_en": "Ask 'What new thing did you add?'; building needs something new."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Jana says: 'For Ramadan, our class can decorate the hallway with lanterns.' Mostafa builds on it.",
+     "steps_en": [
+      "Repeat the idea in his head: decorate with lanterns.",
+      "Think: what can make it better?",
+      "Add: 'Yes, and each of us can make one lantern from recycled paper.'",
+      "Check: it is connected and adds something new."
+     ],
+     "answer_en": "'Yes, and each of us can make one lantern from recycled paper.'",
+     "summary_ar": "مصطفى بنى على فكرة جنى وقال: آه، وكمان كل واحد يعمل فانوس من ورق متدور."
+    },
+    "concrete_representation": "An idea tower: each child's idea is a block; new blocks can only stack if they connect to the block below (with a 'yes, and' label).",
+    "transfer_contexts": [
+     "Planning a birthday surprise with siblings.",
+     "Planning a team strategy for a class match."
+    ],
+    "mastery_evidence": [
+     "Uses 'yes, and' or 'I want to add' correctly.",
+     "Adds a new, connected part.",
+     "Names whose idea they built on."
+    ],
+    "accuracy_notes": [
+     "P4C uses building on others' ideas as a core community-of-inquiry move."
+    ],
+    "source_refs": [
+     "P4C community of inquiry (Lipman)",
+     "Harvard Project Zero thinking routines"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L06.s3",
+   "name": {
+    "ar": "يختلف باحترام",
+    "en": "Disagree respectfully"
+   },
+   "card": {
+    "skill_id": "ct.L06.s3",
+    "key_idea_en": "You can disagree respectfully: repeat the idea, say what you see differently, give a reason, and stay kind to the person.",
+    "key_idea_ar": "ممكن تختلف باحترام: قول الفكرة تاني، وقول إنت شايف إيه مختلف، واديله سبب، وخليك لطيف مع الشخص.",
+    "why_it_matters_en": "Respectful disagreement helps everyone find better answers and keeps friendships.",
+    "why_it_matters_ar": "الاختلاف باحترام بيساعد الكل يوصل لإجابات أحسن وبيحافظ على الصحاب.",
+    "vocabulary": [
+     {
+      "en": "disagree",
+      "ar": "يختلف"
+     },
+     {
+      "en": "respect",
+      "ar": "احترام"
+     },
+     {
+      "en": "reason",
+      "ar": "سبب"
+     },
+     {
+      "en": "kind",
+      "ar": "لطيف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Build on this: 'We can collect old books for the library.'",
+     "question_ar": "ابني على الفكرة دي: نجمع كتب قديمة للمكتبة.",
+     "expected": "Yes, and ... (a connected addition)."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L06.s3.1",
+      "belief_en": "Disagreeing means I do not like the person.",
+      "belief_ar": "إني أختلف يعني مش بحب الشخص.",
+      "fix_en": "Separate idea and person: 'I like you; I see this idea differently.'"
+     },
+     {
+      "id": "mc.ct.L06.s3.2",
+      "belief_en": "To win, I should speak louder.",
+      "belief_ar": "عشان أكسب لازم أعلي صوتي.",
+      "fix_en": "Show that a calm reason convinces more than volume; practise the sentence frame calmly."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ziad says: 'We should go to the zoo.' Hana wants the science museum.",
+     "steps_en": [
+      "Repeat: 'You think the zoo is good for learning about animals.'",
+      "Say the difference: 'I see it differently.'",
+      "Give a reason: 'The museum is indoors, and the weather will be very hot that day.'",
+      "Stay kind: 'Maybe we can vote, or go to the zoo next time.'"
+     ],
+     "answer_en": "Hana disagrees respectfully: repeats, says she sees it differently, gives a reason, and offers a fair way forward.",
+     "summary_ar": "هنا كررت فكرة زياد، وقالت إنها شايفة غير كده عشان الجو حر والمتحف جوه، واقترحت يصوتوا."
+    },
+    "concrete_representation": "A 4-step sentence ladder (I heard ... / I see it differently / because ... / maybe we can ...) used with role-play scenario cards.",
+    "transfer_contexts": [
+     "Disagreeing with a sibling about what to watch.",
+     "Disagreeing with a teammate about who takes the penalty."
+    ],
+    "mastery_evidence": [
+     "Uses all 4 steps in a role-play.",
+     "Keeps a calm, kind tone.",
+     "Gives a reason, not just 'no'."
+    ],
+    "accuracy_notes": [
+     "Avoid scenarios that pit groups (religion, region) against each other."
+    ],
+    "source_refs": [
+     "P4C community of inquiry (Lipman)",
+     "Paul & Elder 2006"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L06.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L06.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L06.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L06.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L06.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L06.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "P4C uses building on others' ideas as a core community-of-inquiry move."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L06.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "P4C uses building on others' ideas as a core community-of-inquiry move."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L06.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "P4C uses building on others' ideas as a core community-of-inquiry move."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L06.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "P4C uses building on others' ideas as a core community-of-inquiry move."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L06.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid scenarios that pit groups (religion, region) against each other."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L06.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid scenarios that pit groups (religion, region) against each other."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L06.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid scenarios that pit groups (religion, region) against each other."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L06.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Avoid scenarios that pit groups (religion, region) against each other."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L06.s1",
+    "ct.L06.s2",
+    "ct.L06.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating.",
+    "P4C uses building on others' ideas as a core community-of-inquiry move.",
+    "Avoid scenarios that pit groups (religion, region) against each other."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L06.s1",
+    "ct.L06.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating.",
+    "P4C uses building on others' ideas as a core community-of-inquiry move."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L06.s3",
+    "ct.L06.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Avoid scenarios that pit groups (religion, region) against each other.",
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L06.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L06.s1",
+    "ct.L06.s2",
+    "ct.L06.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Accept different cultural norms for eye contact; the key behaviour is accurate repeating.",
+    "P4C uses building on others' ideas as a core community-of-inquiry move.",
+    "Avoid scenarios that pit groups (religion, region) against each other."
+   ]
+  }
+ ]
+}
