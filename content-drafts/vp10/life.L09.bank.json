@@ -1,0 +1,246 @@
+{
+ "domain": "life",
+ "level": 9,
+ "skills": {
+  "life.L09.s1": {
+   "intro": {"ar": "يلا نتعلم نحدد أهدافا صغيرة وواضحة.", "en": "Let's learn to set small, clear goals."},
+   "worked": {"ar": "إياد عمل هدفا واضحا: إيه، كام، وإمتى.", "en": "Eyad made a clear goal: what, how much, by when."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الهدف الصغير واضح وممكن أعمله قريب.", "en": "A small goal is clear and doable soon."}, "why": {"ar": "أقدر أبدأه وأخلصه.", "en": "I can start it and finish it."}, "wrong_why": {"ar": "لأن الأهداف الصغيرة لا تحتاج أي مجهود.", "en": "Because small goals need no effort."}},
+    {"id": "t2", "text": {"ar": "الهدف الواضح بيقول إيه وكام وإمتى.", "en": "A clear goal says what, how much and by when."}, "why": {"ar": "كده أقدر أتأكد إني وصلت له.", "en": "Then I can check if I reached it."}, "wrong_why": {"ar": "لأن الهدف الواضح لازم يكون طويلا.", "en": "Because a clear goal must be long."}},
+    {"id": "t3", "text": {"ar": "'أقرأ 10 صفحات كل يوم الأسبوع ده' هدف واضح.", "en": "'Read 10 pages every day this week' is a clear goal."}, "why": {"ar": "فيه إيه وكام وإمتى.", "en": "It says what, how much and by when."}, "wrong_why": {"ar": "لأنه أكبر هدف أستطيع اختياره.", "en": "Because it is the biggest goal I can pick."}},
+    {"id": "t4", "text": {"ar": "الهدف ممكن يكون تحدي بس يفضل ممكن.", "en": "A goal can be a stretch but still doable."}, "why": {"ar": "الانتصارات الصغيرة بتبني ثقتي.", "en": "Small wins build my confidence."}, "wrong_why": {"ar": "لأن الأهداف السهلة لا تفيد أبدا.", "en": "Because easy goals never help me."}},
+    {"id": "t5", "text": {"ar": "إياد حول 'أبقى كويس في العوم' لهدف واضح.", "en": "Eyad turned 'be good at swimming' into a clear goal."}, "why": {"ar": "حدد طول حمام السباحة و3 مرات في الأسبوع و4 أسابيع.", "en": "He set one pool length, 3 times a week, in 4 weeks."}, "wrong_why": {"ar": "لأن المدرب كتب الهدف بدلا منه.", "en": "Because the coach wrote the goal for him."}},
+    {"id": "t6", "text": {"ar": "هدفي بتاعي أنا، مش سباق مع حد.", "en": "My goal is my own, not a race with others."}, "why": {"ar": "بقارن بنفسي لما بدأت، مش بغيري.", "en": "I compare with my own start, not with others."}, "wrong_why": {"ar": "لأن أهداف الآخرين دائما أسهل.", "en": "Because other people's goals are always easier."}},
+    {"id": "f1", "text": {"ar": "هدف كبير زي 'أبقى الأحسن' أحسن.", "en": "A big goal like 'be the best' works better."}, "why": {"ar": "الهدف الصغير الواضح ممكن أتأكد منه، 'الأحسن' لأ.", "en": "A clear small goal can be checked; 'the best' cannot."}, "wrong_why": {"ar": "لأن الأهداف الكبيرة تجعلني أجتهد أكثر.", "en": "Because big goals make me work harder."}},
+    {"id": "f2", "text": {"ar": "الهدف يبقى كويس بس لو صعب جدا.", "en": "A goal is only good if it is very hard."}, "why": {"ar": "الهدف لازم يكون تحدي بس ممكن.", "en": "A goal should be a stretch but doable."}, "wrong_why": {"ar": "لأن الأهداف السهلة لا تحسب.", "en": "Because easy goals do not count."}},
+    {"id": "f3", "text": {"ar": "'نفسي أبقى كويس في العوم' هدف واضح خلاص.", "en": "'I want to be good at swimming' is already a clear goal."}, "why": {"ar": "مش بيقول إيه بالظبط وكام وإمتى.", "en": "It does not say what, how much or by when."}, "wrong_why": {"ar": "لأنه يذكر السباحة.", "en": "Because it names swimming."}},
+    {"id": "f4", "text": {"ar": "الهدف مش محتاج وقت ينتهي فيه.", "en": "A goal needs no time limit."}, "why": {"ar": "جزء 'إمتى' بيقولي أخلص الهدف إمتى.", "en": "By when tells me when to finish."}, "wrong_why": {"ar": "لأن حدود الوقت تصعب الهدف.", "en": "Because time limits make goals harder."}},
+    {"id": "f5", "text": {"ar": "لازم أختار نفس هدف أصحابي بالظبط.", "en": "I should pick the same goal as my friends."}, "why": {"ar": "الهدف بتاعي أنا، ومش بقارن بغيري.", "en": "Goals are my own; I do not compare to others."}, "wrong_why": {"ar": "لأن الأصدقاء يعرفون أفضل هدف لي.", "en": "Because friends know my best goal."}},
+    {"id": "f6", "text": {"ar": "الهدف الواضح مينفعش أتأكد منه.", "en": "A clear goal cannot be checked."}, "why": {"ar": "أقدر أعده، زي 3 مرات في الأسبوع.", "en": "I can count it, like 3 times a week."}, "wrong_why": {"ar": "لأن المعلمين فقط يتأكدون من الأهداف.", "en": "Because only teachers can check goals."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أي هدف هو الصغير والواضح؟", "en": "Which goal is clear and small?"}, "options": [
+      {"id": "a", "text": {"ar": "أصبح الأفضل في كرة القدم", "en": "Become the very best at football"}},
+      {"id": "b", "text": {"ar": "أتدرب على التمرير 3 مرات هذا الأسبوع", "en": "Practise passing 3 times this week"}},
+      {"id": "c", "text": {"ar": "أحاول أن أتحسن كثيرا قريبا", "en": "Try to get a lot better soon"}}], "answer": "b", "explain": {"ar": "فيه إيه وكام وإمتى.", "en": "It says what, how much and when."}},
+    {"id": "c2", "stem": {"ar": "نفسي أقرأ أكتر. إزاي أعمل هدف واضح؟", "en": "I want to read more. How can I make a clear goal?"}, "options": [
+      {"id": "a", "text": {"ar": "أقرأ 10 صفحات كل يوم هذا الأسبوع", "en": "Read 10 pages every day this week"}},
+      {"id": "b", "text": {"ar": "أقرأ كثيرا في وقت ما", "en": "Read a lot at some time"}},
+      {"id": "c", "text": {"ar": "أقرأ أطول كتاب موجود", "en": "Read the longest book there is"}}], "answer": "a", "explain": {"ar": "فيه إيه وكام وإمتى.", "en": "It says what, how much and by when."}},
+    {"id": "c3", "stem": {"ar": "هدفي: أبقى كويس في الرسم. إيه الناقص؟", "en": "My goal is: be good at drawing. What is missing?"}, "options": [
+      {"id": "a", "text": {"ar": "لا شيء، فالهدف واضح", "en": "Nothing, it is clear"}},
+      {"id": "b", "text": {"ar": "هدف أصعب", "en": "A harder goal"}},
+      {"id": "c", "text": {"ar": "ماذا بالضبط وكم ومتى", "en": "What, how much and by when"}}], "answer": "c", "explain": {"ar": "الهدف الواضح فيه الأجزاء التلاتة.", "en": "A clear goal has all three parts."}},
+    {"id": "c4", "stem": {"ar": "أي جزء بيقولي أنهي الهدف إمتى؟", "en": "Which part tells me when to finish the goal?"}, "options": [
+      {"id": "a", "text": {"ar": "ماذا سأفعل", "en": "What I will do"}},
+      {"id": "b", "text": {"ar": "متى سأنتهي من هذا الهدف", "en": "By when I will finish"}},
+      {"id": "c", "text": {"ar": "كم مرة سأفعل ذلك", "en": "How much I will do"}}], "answer": "b", "explain": {"ar": "جزء إمتى بيحدد وقت الانتهاء.", "en": "By when sets the time to finish."}},
+    {"id": "c5", "stem": {"ar": "هل الهدف كويس بس لو كان صعب جدا؟", "en": "Is a goal good only if it is very hard?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، الأهداف السهلة بلا فائدة", "en": "Yes, easy goals are useless"}},
+      {"id": "b", "text": {"ar": "نعم، الأهداف الصعبة فقط تعلمني", "en": "Yes, only hard goals teach me"}},
+      {"id": "c", "text": {"ar": "لا، الأهداف الممكنة تبني الثقة", "en": "No, doable goals build confidence"}}], "answer": "c", "explain": {"ar": "الانتصارات الصغيرة بتبني ثقتي.", "en": "Small wins build my confidence."}},
+    {"id": "c6", "stem": {"ar": "هدف حد من صحابي أكبر من هدفي. أعمل إيه؟", "en": "A friend's goal is bigger than mine. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أقارن بنفسي لما بدأت", "en": "Compare with my own start"}},
+      {"id": "b", "text": {"ar": "أنسخ هدفهم حتى لا أتأخر", "en": "Copy theirs so I am not behind"}},
+      {"id": "c", "text": {"ar": "أترك هدفي ولا أكمله", "en": "Quit my goal for good"}}], "answer": "a", "explain": {"ar": "هدفي بتاعي، وبقارن بنفسي.", "en": "My goal is my own; I compare with myself."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات هدف إياد بترتيب بطاقة الهدف.", "en": "Put Eyad's goal steps in the order of the goal card."}, "items": [
+      {"id": "i1", "text": {"ar": "إياد يقول: أريد أن أكون جيدا في السباحة.", "en": "Eyad says: I want to be good at swimming."}},
+      {"id": "i2", "text": {"ar": "يحدد ماذا: يسبح طول حمام السباحة مرة.", "en": "He decides what: swim one length of the pool."}},
+      {"id": "i3", "text": {"ar": "يحدد كم: يتدرب 3 مرات في الأسبوع.", "en": "He decides how much: practise 3 times a week."}},
+      {"id": "i4", "text": {"ar": "يحدد متى: في 4 أسابيع.", "en": "He decides by when: in 4 weeks."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات عمل هدف واضح ثم مراجعته.", "en": "Order the steps of making a goal and then checking it."}, "items": [
+      {"id": "i1", "text": {"ar": "أبدأ بأمنية، مثل أن أقرأ أكثر.", "en": "I start with a wish, like read more."}},
+      {"id": "i2", "text": {"ar": "أحدد ماذا سأفعل بالضبط.", "en": "I decide what exactly I will do."}},
+      {"id": "i3", "text": {"ar": "أحدد كم سأفعل ومتى سأنتهي.", "en": "I decide how much and by when."}},
+      {"id": "i4", "text": {"ar": "أتأكد أن الهدف صغير وممكن.", "en": "I check the goal is small and doable."}}]}
+   ],
+   "hints": [
+    {"ar": "هل أستطيع أن أتأكد من الهدف بعدد وتاريخ؟", "en": "Can I check this goal with a number and a date?"},
+    {"ar": "أي جزء من بطاقة الهدف ناقص؟", "en": "Which part of the goal card is missing?"},
+    {"ar": "هل هو تحدي لكنه ممكن؟", "en": "Is it a stretch but still doable?"}
+   ],
+   "reflect": [
+    {"ar": "إيه هدف صغير ممكن أبدأ بيه الأسبوع ده؟", "en": "What small goal could I start this week?"},
+    {"ar": "إيه الجزء اللي هيساعدني أتأكد من هدفي؟", "en": "Which part will help me check my goal?"}
+   ]
+  },
+  "life.L09.s2": {
+   "intro": {"ar": "يلا نقسم الهدف لخطوات صغيرة.", "en": "Let's break a goal into small steps."},
+   "worked": {"ar": "هدف جنى: تتعلم 20 كلمة جديدة في أسبوعين.", "en": "Jana's goal: learn 20 new words in two weeks."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "بقسم الهدف لخطوات صغيرة.", "en": "I break a goal into small steps."}, "why": {"ar": "الخطوات الصغيرة أسهل في البداية.", "en": "Small steps are easier to start."}, "wrong_why": {"ar": "لأن الخطوات تصغر الهدف على الورق فقط.", "en": "Because steps only make the goal smaller on paper."}},
+    {"id": "t2", "text": {"ar": "الخطة بتقول إمتى وفين أعمل كل خطوة.", "en": "A plan says when and where I do each step."}, "why": {"ar": "كده أعرف أبدأ إمتى.", "en": "Then I know when to start."}, "wrong_why": {"ar": "لأن الخطط لازم تكون طويلة.", "en": "Because plans must be long."}},
+    {"id": "t3", "text": {"ar": "جنى خططت كلمتين كل يوم دراسة.", "en": "Jana plans two words each school day."}, "why": {"ar": "10 أيام دراسة بكلمتين تساوي 20 كلمة.", "en": "10 school days with two words make 20 words."}, "wrong_why": {"ar": "لأن 20 كلمة تتعلم في يوم واحد.", "en": "Because 20 words can be learned in one day."}},
+    {"id": "t4", "text": {"ar": "الخطة ممكن تكون فيها بدائل لو حصل كذا.", "en": "A plan can have an if-then backup."}, "why": {"ar": "لو زرت تيتا، آخد كروت الكلمات معايا.", "en": "If I visit grandma, I take my word cards."}, "wrong_why": {"ar": "لأن البديل يغني عن الخطة.", "en": "Because a backup replaces the plan."}},
+    {"id": "t5", "text": {"ar": "الخطة المكتوبة بتساعدني أفتكر.", "en": "A written plan helps me remember."}, "why": {"ar": "أشوف أنهي أيام عملت فيها الخطوة.", "en": "I can see which days I did the step."}, "wrong_why": {"ar": "لأن الكتابة تطول اليوم.", "en": "Because writing makes the day longer."}},
+    {"id": "t6", "text": {"ar": "الخطة ممكن تتغير لو حصل حاجة.", "en": "A plan can change when something happens."}, "why": {"ar": "سطر لو كذا بيقولي أعمل إيه بدلها.", "en": "A what-if line tells me what to do instead."}, "wrong_why": {"ar": "لأن تغيير الخطة معناه أني لم أنجح.", "en": "Because changing a plan means I did not succeed."}},
+    {"id": "f1", "text": {"ar": "الخطة الكويسة مش بتتغير أبدا.", "en": "A good plan never needs to change."}, "why": {"ar": "سطر لو كذا بيساعد لما الأمور تتغير.", "en": "A what-if line helps when things change."}, "wrong_why": {"ar": "لأن تغيير الخطة يضيع الوقت.", "en": "Because changing a plan wastes time."}},
+    {"id": "f2", "text": {"ar": "من غير خطة، أكيد هفتكر كل خطوة كل يوم.", "en": "Without a plan, I will always remember every step."}, "why": {"ar": "الخطة المكتوبة بتفكرني بكل خطوة.", "en": "A written plan reminds me of every step."}, "wrong_why": {"ar": "لأنني أتذكر أهدافي دائما.", "en": "Because I always remember my goals."}},
+    {"id": "f3", "text": {"ar": "الخطوة مش محتاجة وقت ولا مكان.", "en": "A step needs no time or place."}, "why": {"ar": "إمتى وفين بيساعدوني أبدأ.", "en": "When and where help me start."}, "wrong_why": {"ar": "لأن الوقت والمكان للكبار فقط.", "en": "Because time and place are for adults only."}},
+    {"id": "f4", "text": {"ar": "خطوة كبيرة واحدة أحسن من خطوات صغيرة كتير.", "en": "One big step is better than many small ones."}, "why": {"ar": "الخطوات الصغيرة أسهل في البداية والنهاية.", "en": "Small steps are easier to start and finish."}, "wrong_why": {"ar": "لأن الخطوة الكبيرة تنهي الهدف أسرع.", "en": "Because a big step finishes the goal faster."}},
+    {"id": "f5", "text": {"ar": "لو فاتتني خطوة مرة، الخطة انتهت.", "en": "If I skip a step once, the plan is over."}, "why": {"ar": "أكمل الخطة في اليوم التالي، فخطوة فائتة لا تنهيها.", "en": "I carry on the next day; one skipped step does not end the plan."}, "wrong_why": {"ar": "لأن الخطط لا تبدأ من جديد.", "en": "Because plans cannot be restarted."}},
+    {"id": "f6", "text": {"ar": "الخطة هي نفس الهدف.", "en": "The plan is the same as the goal."}, "why": {"ar": "الهدف هو اللي بتمناه، والخطة هي إزاي أوصله.", "en": "The goal is what I want; the plan is how."}, "wrong_why": {"ar": "لأن الاثنين يستخدمان نفس الكلمات.", "en": "Because both use the same words."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "هدفي 20 كلمة جديدة في 10 أيام دراسة. كام كلمة كل يوم؟", "en": "I want 20 new words in 10 school days. How many words each day?"}, "options": [
+      {"id": "a", "text": {"ar": "كلمة واحدة", "en": "One word"}},
+      {"id": "b", "text": {"ar": "خمس كلمات", "en": "Five words"}},
+      {"id": "c", "text": {"ar": "كلمتان", "en": "Two words"}}], "answer": "c", "explain": {"ar": "10 أيام بكلمتين تساوي 20 كلمة.", "en": "10 days with two words make 20 words."}},
+    {"id": "c2", "stem": {"ar": "أي خطة بتقول إمتى وفين؟", "en": "Which plan says when and where?"}, "options": [
+      {"id": "a", "text": {"ar": "بعد العشاء، على مكتبي", "en": "After dinner, at my desk"}},
+      {"id": "b", "text": {"ar": "في وقت ما، في مكان ما", "en": "Sometime, somewhere"}},
+      {"id": "c", "text": {"ar": "عندما أشعر بالرغبة", "en": "When I feel like it"}}], "answer": "a", "explain": {"ar": "فيها وقت ومكان واضحين.", "en": "It has a clear time and place."}},
+    {"id": "c3", "stem": {"ar": "خطتي أتمرن بره، بس الجو حر قوي. أعمل إيه؟", "en": "My plan is to practise outside, but it is too hot. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أترك الهدف", "en": "Give up the goal"}},
+      {"id": "b", "text": {"ar": "أنقل التمرين إلى المساء وأكمل", "en": "Move practice to the evening and carry on"}},
+      {"id": "c", "text": {"ar": "أتمرن خارج البيت رغم الحر", "en": "Practise outside in the heat anyway"}}], "answer": "b", "explain": {"ar": "بديل جاهز للحر بيخليني أكمل.", "en": "A backup for hot days lets me carry on."}},
+    {"id": "c4", "stem": {"ar": "هفتكر هدفي من غير خطة. إيه رأيك؟", "en": "I will remember my goal without a plan. What do you think?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، الخطط غير مطلوبة", "en": "Yes, plans are not needed"}},
+      {"id": "b", "text": {"ar": "ربما، لكن الخطة ليست مفيدة", "en": "Maybe, but a plan is not helpful"}},
+      {"id": "c", "text": {"ar": "الخطة المكتوبة تفكرني بكل خطوة", "en": "A written plan reminds me of each step"}}], "answer": "c", "explain": {"ar": "الخطة المكتوبة بتفكرني بكل خطوة.", "en": "A written plan reminds me of each step."}},
+    {"id": "c5", "stem": {"ar": "إيه أول خطوة كويسة لـ 'أتعلم 20 كلمة'؟", "en": "What is a good first step for 'learn 20 words'?"}, "options": [
+      {"id": "a", "text": {"ar": "أتعلم كلمتين بعد العشاء اليوم", "en": "Learn two words after dinner today"}},
+      {"id": "b", "text": {"ar": "أتعلم الـ 20 كلمة كلها الليلة", "en": "Learn all 20 words tonight"}},
+      {"id": "c", "text": {"ar": "أنتظر أسبوعا فارغا", "en": "Wait for a free week"}}], "answer": "a", "explain": {"ar": "خطوة صغيرة بوقت واضح.", "en": "A small step with a clear time."}},
+    {"id": "c6", "stem": {"ar": "هزور تيتا وخطتي فيها كروت كلمات. إيه سطر لو كذا؟", "en": "I visit grandma and my plan has word cards. What is the if-then?"}, "options": [
+      {"id": "a", "text": {"ar": "لو زرت جدتي، أترك الكروت", "en": "If I visit grandma, I skip the cards"}},
+      {"id": "b", "text": {"ar": "لو زرت جدتي، آخذ الكروت", "en": "If I visit grandma, I take my cards"}},
+      {"id": "c", "text": {"ar": "لو زرت جدتي، أغير هدفي", "en": "If I visit grandma, I change my goal"}}], "answer": "b", "explain": {"ar": "السطر ده بيخليني أكمل الخطة.", "en": "This line helps me keep the plan going."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات خطة جنى بالترتيب.", "en": "Put Jana's plan in order."}, "items": [
+      {"id": "i1", "text": {"ar": "تضع الهدف: 20 كلمة في أسبوعين.", "en": "She sets the goal: 20 words in two weeks."}},
+      {"id": "i2", "text": {"ar": "تقسمه: كلمتين كل يوم دراسة.", "en": "She splits it: two words each school day."}},
+      {"id": "i3", "text": {"ar": "تختار الوقت والمكان: بعد العشاء على مكتبها.", "en": "She picks when and where: after dinner, at her desk."}},
+      {"id": "i4", "text": {"ar": "تضيف بديلا لزيارة جدتها.", "en": "She adds a backup for visiting grandma."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات تخطيط هدف.", "en": "Order the steps of planning a goal."}, "items": [
+      {"id": "i1", "text": {"ar": "أكتب هدفي.", "en": "I write my goal."}},
+      {"id": "i2", "text": {"ar": "أقسمه إلى خطوات صغيرة.", "en": "I break it into small steps."}},
+      {"id": "i3", "text": {"ar": "أعطي كل خطوة يوما ومكانا.", "en": "I give each step a day and a place."}},
+      {"id": "i4", "text": {"ar": "أضيف سطر: ماذا لو.", "en": "I add a what-if line."}}]}
+   ],
+   "hints": [
+    {"ar": "ماذا سأفعل كل يوم بقطع صغيرة؟", "en": "What will I do each day, in small pieces?"},
+    {"ar": "هل أعرف متى وأين؟", "en": "Do I know when and where?"},
+    {"ar": "ماذا لو تغير شيء؟", "en": "What if something changes?"}
+   ],
+   "reflect": [
+    {"ar": "إيه الخطوة الصغيرة اللي هبدأ بيها؟", "en": "What small step will I start with?"},
+    {"ar": "إيه اللي هعمله لو حصل طارئ؟", "en": "What will I do if something comes up?"}
+   ]
+  },
+  "life.L09.s3": {
+   "intro": {"ar": "يلا نتابع قطعنا قد إيه.", "en": "Let's track how far we have come."},
+   "worked": {"ar": "جنى حطت علامات في جدولها: 16 من 20 كلمة.", "en": "Jana ticked her chart: 16 of 20 words."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المتابعة بتوريني قطعت قد إيه.", "en": "Tracking shows how far I have come."}, "why": {"ar": "بشوف علاماتي بتزيد.", "en": "I can see my ticks grow."}, "wrong_why": {"ar": "لأن المتابعة تصغر الهدف.", "en": "Because tracking makes the goal smaller."}},
+    {"id": "t2", "text": {"ar": "اليوم اللي فاتني مش بيمسح اللي عملته.", "en": "A missed day does not erase what I did."}, "why": {"ar": "علاماتي القديمة لسه موجودة.", "en": "My earlier ticks are still there."}, "wrong_why": {"ar": "لأن الجدول ينسى الأيام الفائتة.", "en": "Because the chart forgets missed days."}},
+    {"id": "t3", "text": {"ar": "8 أيام من 10 تقدم حقيقي.", "en": "8 of 10 days done is real progress."}, "why": {"ar": "أغلب الأيام تمت وعلاماتي موجودة.", "en": "Most days are done and my ticks are still there."}, "wrong_why": {"ar": "لأن 10 من 10 فقط هو التقدم.", "en": "Because only 10 of 10 is progress."}},
+    {"id": "t4", "text": {"ar": "بقارن تقدمي ببدايتي أنا.", "en": "I compare my progress with my own start."}, "why": {"ar": "قبل كده كنت أعرف 0 كلمة، دلوقتي 16.", "en": "Before I knew 0 words; now I know 16."}, "wrong_why": {"ar": "لأن جداول الأصدقاء ممنوعة.", "en": "Because friends' charts are not allowed."}},
+    {"id": "t5", "text": {"ar": "أقدر أعدل خطتي لما أشوف جدولي.", "en": "I can adjust my plan when I see my chart."}, "why": {"ar": "جنى زودت يومين عشان توصل لـ 20.", "en": "Jana added two days to reach 20."}, "wrong_why": {"ar": "لأن التعديل يعني البدء من الصفر.", "en": "Because adjusting means starting from zero."}},
+    {"id": "t6", "text": {"ar": "جدول العلامات أو برطمان الخرز يوري التقدم.", "en": "A tick chart or bead jar can show progress."}, "why": {"ar": "كل علامة أو خرزة خطوة اتعملت.", "en": "Each tick or bead is one step done."}, "wrong_why": {"ar": "لأن الخرز يعد الخطوات وحده.", "en": "Because beads count steps by themselves."}},
+    {"id": "f1", "text": {"ar": "لو فاتني يوم يبقى الهدف باظ.", "en": "If I miss one day, my goal is ruined."}, "why": {"ar": "8 أيام من 10 تقدم حقيقي، وأبدأ تاني.", "en": "8 of 10 days is real progress; I start again."}, "wrong_why": {"ar": "لأن اليوم الفائت يلغي الأيام السابقة.", "en": "Because a missed day cancels earlier days."}},
+    {"id": "f2", "text": {"ar": "لازم أقارن تقدمي بصحابي.", "en": "I should compare my progress with my friends."}, "why": {"ar": "بقارن ببدايتي أنا.", "en": "I compare with my own start."}, "wrong_why": {"ar": "لأن تقدم الأصدقاء يبين لي تقدمي.", "en": "Because friends' progress shows my own."}},
+    {"id": "f3", "text": {"ar": "المتابعة للأهداف اللي بخلصها بس.", "en": "Tracking is only for goals I finish."}, "why": {"ar": "هي بتوريني كمان اللي عملته لحد دلوقتي.", "en": "It also shows what I did so far."}, "wrong_why": {"ar": "لأن الأهداف غير المنتهية ليس فيها شيء يعد.", "en": "Because unfinished goals have nothing to count."}},
+    {"id": "f4", "text": {"ar": "جنى اتعلمت 20 كلمة في الأسبوعين.", "en": "Jana learned 20 words in the two weeks."}, "why": {"ar": "اتعلمت 16 وزودت يومين لتوصل 20.", "en": "She learned 16 and added two days to reach 20."}, "wrong_why": {"ar": "لأن جدولها أظهر 20 علامة.", "en": "Because her chart showed 20 ticks."}},
+    {"id": "f5", "text": {"ar": "لو فاتني يوم أوقف المتابعة.", "en": "A missed day means I should stop tracking."}, "why": {"ar": "أكمل المتابعة وأبدأ تاني في اليوم اللي بعده.", "en": "I keep tracking and start again the next day."}, "wrong_why": {"ar": "لأن الجدول الذي فيه فجوات لا فائدة منه.", "en": "Because a chart with gaps is useless."}},
+    {"id": "f6", "text": {"ar": "التقدم بيتحسب بس لو عملت كل يوم.", "en": "Progress only counts when I do every single day."}, "why": {"ar": "معظم الأيام تقدم حقيقي.", "en": "Most days done is real progress."}, "wrong_why": {"ar": "لأن الجدول لا يعد إلا الأيام المتتالية.", "en": "Because the chart only counts days in a row."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "جدولي فيه 8 علامات من 10 أيام. معناها إيه؟", "en": "My chart shows 8 ticks out of 10 days. What does it mean?"}, "options": [
+      {"id": "a", "text": {"ar": "تقدم حقيقي، وأبدأ من جديد غدا", "en": "Real progress; I start again tomorrow"}},
+      {"id": "b", "text": {"ar": "هدفي ضاع تماما", "en": "My goal is ruined"}},
+      {"id": "c", "text": {"ar": "يجب أن أوقف المتابعة", "en": "I should stop tracking"}}], "answer": "a", "explain": {"ar": "8 من 10 تقدم حقيقي.", "en": "8 of 10 is real progress."}},
+    {"id": "c2", "stem": {"ar": "فاتني يوم الثلاثاء. أعمل إيه؟", "en": "I missed Tuesday. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أوقف الخطة نهائيا", "en": "Stop the plan for good"}},
+      {"id": "b", "text": {"ar": "أخفي الجدول", "en": "Hide the chart"}},
+      {"id": "c", "text": {"ar": "أبدأ من جديد يوم الأربعاء", "en": "Start again on Wednesday"}}], "answer": "c", "explain": {"ar": "اليوم الفائت مش بيمسح اللي عملته.", "en": "A missed day does not erase my work."}},
+    {"id": "c3", "stem": {"ar": "أعرف قطعت قد إيه إزاي؟", "en": "How do I know how far I have come?"}, "options": [
+      {"id": "a", "text": {"ar": "أنظر إلى جداول أصحابي", "en": "Look at my friends' charts"}},
+      {"id": "b", "text": {"ar": "أقارن ببدايتي أنا", "en": "Compare with my own start"}},
+      {"id": "c", "text": {"ar": "أخمن من دون النظر", "en": "Guess without looking"}}], "answer": "b", "explain": {"ar": "بقارن ببدايتي أنا.", "en": "I compare with my own start."}},
+    {"id": "c4", "stem": {"ar": "جنى عندها 16 من 20 كلمة. بعد كده؟", "en": "Jana has 16 of 20 words. What next?"}, "options": [
+      {"id": "a", "text": {"ar": "تعدل الخطة وتزيد يومين", "en": "Adjust the plan: add two more days"}},
+      {"id": "b", "text": {"ar": "تتخلى عن الـ 20", "en": "Give up on 20"}},
+      {"id": "c", "text": {"ar": "تبدأ من الصفر", "en": "Start over from zero"}}], "answer": "a", "explain": {"ar": "جنى عدلت الخطة عشان توصل لـ 20.", "en": "Jana adjusted the plan to reach 20."}},
+    {"id": "c5", "stem": {"ar": "حد من صحابي خلص قبلي. أعمل إيه؟", "en": "A friend finished before me. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أحس أن هدفي ضاع", "en": "Feel my goal is ruined"}},
+      {"id": "b", "text": {"ar": "أنسخ خطته تماما", "en": "Copy their plan exactly"}},
+      {"id": "c", "text": {"ar": "أنظر إلى تقدمي منذ بدايتي", "en": "Look at my own progress since my start"}}], "answer": "c", "explain": {"ar": "بشوف تقدمي أنا.", "en": "I look at my own progress."}},
+    {"id": "c6", "stem": {"ar": "إيه أحسن طريقة أتابع بيها شرب المية في الحر؟", "en": "What is a good way to track water on hot days?"}, "options": [
+      {"id": "a", "text": {"ar": "أخمن في النهاية", "en": "Guess at the end"}},
+      {"id": "b", "text": {"ar": "أضع علامة لكل كوب", "en": "Tick a chart for each glass"}},
+      {"id": "c", "text": {"ar": "أسأل الآخرين", "en": "Ask others"}}], "answer": "b", "explain": {"ar": "علامة لكل كوب بتوريني اللي شربته.", "en": "A tick for each glass shows what I drank."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب متابعة جنى.", "en": "Put Jana's tracking in order."}, "items": [
+      {"id": "i1", "text": {"ar": "كل يوم تضع علامة إذا تعلمت كلمتين.", "en": "Each day she ticks if she learned two words."}},
+      {"id": "i2", "text": {"ar": "بعد الأسبوع الأول تعد 8 كلمات.", "en": "After the first week, she counts 8 words."}},
+      {"id": "i3", "text": {"ar": "بعد الأسبوع الثاني تصير 16 كلمة.", "en": "After the second week, she has 16 words."}},
+      {"id": "i4", "text": {"ar": "تزيد يومين لتصل إلى 20.", "en": "She adds two days to reach 20."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات المتابعة.", "en": "Order the steps of tracking."}, "items": [
+      {"id": "i1", "text": {"ar": "أجهز جدولا لخطواتي.", "en": "I set up a chart for my steps."}},
+      {"id": "i2", "text": {"ar": "أضع علامة عند كل خطوة تمت.", "en": "I tick each step when it is done."}},
+      {"id": "i3", "text": {"ar": "أعد العلامات وأنظر إلى بدايتي.", "en": "I count the ticks and look at my own start."}},
+      {"id": "i4", "text": {"ar": "أعدل خطتي إذا احتجت.", "en": "I adjust my plan if I need to."}}]}
+   ],
+   "hints": [
+    {"ar": "بماذا بدأت مقارنة بما عندي الآن؟", "en": "What did I start with, compared with now?"},
+    {"ar": "كم علامة عندي بالفعل؟", "en": "How many ticks do I already have?"},
+    {"ar": "ما الذي يمكن تغييره في الخطة؟", "en": "What can I change in the plan?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي ممكن أتابعه الأسبوع ده؟", "en": "What could I track this week?"},
+    {"ar": "إيه اللي ممكن أعمله لو فاتني يوم؟", "en": "What can I do if I miss a day?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "خطة هدفنا في يوم إعادة التدوير", "en": "Our recycling day goal plan"},
+  "stem": {"ar": "نخطط هدفا ليوم إعادة التدوير بالترتيب.", "en": "Plan a recycling day goal in the right order."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "أضع هدفا واضحا: ماذا وكم ومتى.", "en": "Set a clear goal: what, how much, by when."}},
+   {"id": "p2", "text": {"ar": "أخطط خطوات صغيرة بوقت ومكان.", "en": "Plan small steps with a time and place."}},
+   {"id": "p3", "text": {"ar": "أضع علامة على كل خطوة في جدول.", "en": "Tick each step on a chart."}},
+   {"id": "p4", "text": {"ar": "أنظر إلى الجدول وأعدل الخطة.", "en": "Look at the chart and adjust the plan."}}
+  ],
+  "hints": [
+   {"ar": "ما أول شيء أحتاجه قبل التخطيط؟", "en": "What do I need before I can plan?"},
+   {"ar": "ما الذي يأتي بعد أن أتابع؟", "en": "What comes after I track?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "محطة فضاء (خيال)", "en": "Space station (fiction)"}, "stem": {"ar": "على محطة الفضاء نفسي أتعلم تمرين جديد. أبدأ بإيه؟", "en": "On the space station, I want to learn a new exercise. What first?"}, "options": [
+    {"id": "a", "text": {"ar": "أجتهد كل يوم وأنتظر", "en": "Try hard every day and wait"}},
+    {"id": "b", "text": {"ar": "أضع هدفا واضحا: ماذا وكم ومتى", "en": "Make a clear goal: what, how much, by when"}},
+    {"id": "c", "text": {"ar": "أنتظر هدفا من القائد", "en": "Wait for the commander's goal"}}], "answer": "b", "explain": {"ar": "الهدف الواضح بيخليني أعرف أبدأ منين.", "en": "A clear goal shows me where to start."}},
+  {"id": "x2", "title": {"ar": "برنامج إذاعي", "en": "Radio show"}, "stem": {"ar": "في البرنامج بحكي جدولي: 8 أيام من 10. أقول إيه؟", "en": "On the radio show, I share my chart: 8 of 10 days. What do I say?"}, "options": [
+    {"id": "a", "text": {"ar": "هدفي ضاع لأن أيامي فاتت", "en": "My goal is ruined because I missed days"}},
+    {"id": "b", "text": {"ar": "جدول صديقي أكبر من جدولي", "en": "A friend's chart is bigger than mine"}},
+    {"id": "c", "text": {"ar": "عندي تقدم حقيقي وسأبدأ من جديد غدا", "en": "I have real progress and start again tomorrow"}}], "answer": "c", "explain": {"ar": "الأيام اللي فاتت مش بتمسح اللي عملته.", "en": "Missed days do not erase what I did."}}
+ ],
+ "simulation": {
+  "title": {"ar": "عادة مفيدة أم تحتاج تغيير؟", "en": "Helpful habit or needs a change?"},
+  "stem": {"ar": "صنف الاختيارات الستة في الصندوق المناسب.", "en": "Sort the six choices into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "عادة مفيدة", "en": "Helpful habit"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى تغيير", "en": "Needs a change"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "هدف: أبقى الأحسن", "en": "Goal: be the best"}},
+   {"id": "m2", "text": {"ar": "هدف: أقرأ 10 صفحات كل يوم هذا الأسبوع", "en": "Goal: read 10 pages every day this week"}},
+   {"id": "m3", "text": {"ar": "خطة: كلمتان بعد العشاء على مكتبي", "en": "Plan: two words after dinner at my desk"}},
+   {"id": "m4", "text": {"ar": "خطة: أتذكر من دون كتابة", "en": "Plan: remember it without writing"}},
+   {"id": "m5", "text": {"ar": "أوقف المتابعة بعد يوم فائت", "en": "Stop tracking after one missed day"}},
+   {"id": "m6", "text": {"ar": "أقارن جدولي ببدايتي أنا", "en": "Compare my chart with my own start"}}
+  ],
+  "bins": {"yes": ["m2", "m3", "m6"], "no": ["m1", "m4", "m5"]},
+  "hints": [
+   {"ar": "هل هذا واضح وصغير وممكن؟", "en": "Is this clear, small and doable?"},
+   {"ar": "هل يقارن بنفسي أم بالآخرين؟", "en": "Does it compare with myself or with others?"}
+  ]
+ }
+}

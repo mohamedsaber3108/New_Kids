@@ -1,0 +1,1740 @@
+{
+ "domain": "ent",
+ "level": 9,
+ "skills": {
+  "ent.L09.s1": {
+   "intro": {
+    "ar": "يلا نعمل نموذجا بسيطا يجاوب على سؤال واحد!",
+    "en": "Let's build a rough model that answers one question!"
+   },
+   "worked": {
+    "ar": "سؤال الاختبار: هل الناس هتكتب طلبها بالليل؟ عملنا ورقة بسيطة.",
+    "en": "Test question: will people write their order the night before? We made a paper sheet."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "النموذج البسيط نسخة سريعة وخام.",
+      "en": "A low-fi prototype is a quick, rough version."
+     },
+     "why": {
+      "ar": "نعمله لنختبر سؤالا مهما واحدا.",
+      "en": "It is made to test one key question."
+     },
+     "wrong_why": {
+      "ar": "لأنه يجب أن يشبه المنتج النهائي.",
+      "en": "Because it must look like the final product."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الرسمة أو شاشة الورق أو التمثيلية قد تكون نموذجا.",
+      "en": "A sketch, a paper screen or role-play can be a prototype."
+     },
+     "why": {
+      "ar": "هذه الأشياء سريعة ورخيصة.",
+      "en": "They are fast and cheap to make."
+     },
+     "wrong_why": {
+      "ar": "لأن المنتجات الحقيقية فقط تعتبر نماذج.",
+      "en": "Because only real products count as prototypes."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "قبل البناء نكتب سؤال اختبار واحدا.",
+      "en": "Before building, we write one test question."
+     },
+     "why": {
+      "ar": "السؤال يقول لنا ماذا نختبر.",
+      "en": "The question tells us what to test."
+     },
+     "wrong_why": {
+      "ar": "لأن السؤال يجعل النموذج أجمل.",
+      "en": "Because the question makes the prototype prettier."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نقضي دقائق على النموذج البسيط لا أياما.",
+      "en": "We spend minutes on a low-fi prototype, not days."
+     },
+     "why": {
+      "ar": "التلميع يأتي بعد ذلك.",
+      "en": "Polish comes later."
+     },
+     "wrong_why": {
+      "ar": "لأن التزيين ممنوع في النماذج.",
+      "en": "Because decorating is not allowed."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "ورقة طلب فيها الحروف الأولى فقط آمنة.",
+      "en": "A pre-order sheet with initials only is safe."
+     },
+     "why": {
+      "ar": "لا تحتوي بيانات شخصية حقيقية.",
+      "en": "It uses no real personal data."
+     },
+     "wrong_why": {
+      "ar": "لأن الحروف الأولى أسهل في القراءة.",
+      "en": "Because initials are easier to read."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "لوحة قصة من 4 إطارات تعرض الفكرة.",
+      "en": "A storyboard of 4 frames can show an idea."
+     },
+     "why": {
+      "ar": "نختبر القصة قبل أن نبني.",
+      "en": "We can test the story before building."
+     },
+     "wrong_why": {
+      "ar": "لأن لوحة القصة تغني عن الاختبار.",
+      "en": "Because a storyboard replaces testing."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "النموذج لازم يشتغل كاملا.",
+      "en": "A prototype must work fully."
+     },
+     "why": {
+      "ar": "يكفي أن يجيب عن سؤال اختبار واحد.",
+      "en": "It only needs to answer one test question."
+     },
+     "wrong_why": {
+      "ar": "لأن المستخدمين يحكمون على الأشياء غير المكتملة.",
+      "en": "Because users judge unfinished things."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نزين النموذج أياما قبل أي شيء.",
+      "en": "We should decorate the prototype for days first."
+     },
+     "why": {
+      "ar": "نقضي دقائق والتلميع يأتي بعد ذلك.",
+      "en": "Spend minutes; polish comes later."
+     },
+     "wrong_why": {
+      "ar": "لأن النماذج الجميلة تأخذ آراء أفضل.",
+      "en": "Because pretty prototypes get better feedback."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "ورقة الطلب تحتاج أسماء وأرقام هواتف حقيقية.",
+      "en": "A pre-order sheet needs real names and phone numbers."
+     },
+     "why": {
+      "ar": "نستعمل الحروف الأولى فقط بلا بيانات حقيقية.",
+      "en": "We use initials only, with no real personal data."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسماء تجعل الاختبار أكثر واقعية.",
+      "en": "Because names make the test more real."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "النموذج البسيط يختبر كل الأسئلة معا.",
+      "en": "A low-fi prototype tests every question at once."
+     },
+     "why": {
+      "ar": "هو يختبر سؤالا مهما واحدا.",
+      "en": "It tests one key question."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة الأكثر توفر الوقت.",
+      "en": "Because more questions save time."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "نبني النموذج بعد أن ننفق نقودا كثيرة.",
+      "en": "We build a prototype after spending lots of money."
+     },
+     "why": {
+      "ar": "النموذج يعلمنا بتكلفة قليلة قبل أن ننفق.",
+      "en": "It lets us learn cheaply before we spend."
+     },
+     "wrong_why": {
+      "ar": "لأن النقود تجعل النموذج أدق.",
+      "en": "Because money makes a model more accurate."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "التمثيلية لا تختبر الأفكار.",
+      "en": "Role-play cannot test an idea."
+     },
+     "why": {
+      "ar": "تمثيلية مع العائلة تبين هل يستعملها الناس.",
+      "en": "Role-play with family shows if people would use it."
+     },
+     "wrong_why": {
+      "ar": "لأن التمثيلية للمرح فقط.",
+      "en": "Because role-play is only for fun."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في المتحف، أنهي سؤال اختبار جيد لورقة الطلب؟",
+      "en": "At the museum, which is a good test question for a pre-order sheet?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل تعجبنا ألوان أقلامنا؟",
+        "en": "Do we like our marker colours?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هل ورقتنا هي الأجمل؟",
+        "en": "Is our sheet the prettiest one?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "هل سيكتب الناس طلبهم في الليلة السابقة؟",
+        "en": "Will people write their order the night before?"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "سؤال الاختبار بيسأل عن سلوك الناس.",
+      "en": "A test question asks about what people do."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في المكتبة، عندنا 10 دقائق. أنهي نموذج يناسب فكرة إرجاع الكتب؟",
+      "en": "In the library, we have 10 minutes. Which prototype fits a book-return idea?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ورقة وتمثيلية قصيرة",
+        "en": "A paper sheet and a short role-play"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تطبيق حقيقي بقاعدة بيانات",
+        "en": "A real app with a database"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "آلة خشبية كبيرة",
+        "en": "A big wooden machine"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الورقة والتمثيلية سريعتان، ونعملهما في 10 دقائق",
+      "en": "Paper and role-play are quick; we can make them in 10 minutes."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في مخيم الصحراء، أنهي نموذج بسيط لخيمة؟",
+      "en": "At desert camp, which is a low-fi tent prototype?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "خيمة جاهزة من القماش",
+        "en": "A finished tent made of fabric"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "رسمة خيمة على ورق مع ملاحظات",
+        "en": "A paper tent sketch with notes"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "خيمة حقيقية بأضواء",
+        "en": "A real tent with lights"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الرسمة سريعة وخام.",
+      "en": "A sketch is quick and rough."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في معرض العلوم، المفروض النموذج يعمل إيه؟",
+      "en": "At the science fair, what must a prototype do?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "يعمل بالكامل",
+        "en": "Work fully"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "يبدو مثاليا",
+        "en": "Look perfect"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "يجيب عن سؤال اختبار واحد",
+        "en": "Answer one test question"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "يكفي سؤال اختبار واحد.",
+      "en": "One test question is enough."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "صديق بيزوق نموذجه يومين. إيه اللي يساعد؟",
+      "en": "A friend decorates a prototype for two days. What helps?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نقضي دقائق والتلميع بعد ذلك",
+        "en": "Spend minutes; polish comes later"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نضيف زينة أكثر",
+        "en": "Add even more decoration"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نزين النموذج حتى يعجب الناس",
+        "en": "Decorate it until people like it"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "النموذج السريع بيعلمنا أسرع.",
+      "en": "A quick model teaches us faster."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي ورقة طلب آمنة؟",
+      "en": "Which pre-order sheet is safe to use?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الاسم الكامل ورقم الهاتف",
+        "en": "Full name and phone number"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الحروف الأولى وعدد الأرغفة وموعد الاستلام",
+        "en": "Initials, number of loaves, pickup time"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "عنوان البيت والعمر",
+        "en": "Home address and age"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نستعمل الحروف الأولى بس.",
+      "en": "We use initials only."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات صنع النموذج.",
+      "en": "Order the steps for making the prototype."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب سؤال الاختبار",
+        "en": "We write the test question"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نرسم ورقة سريعة",
+        "en": "We sketch a quick paper sheet"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نمثل مع العائلة كأنهم زبائن",
+        "en": "We role-play with family as customers"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب ما تعلمناه",
+        "en": "We note what we learned"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب نموذج ورقة طلب العيش.",
+      "en": "Order the bread sheet prototype."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "سؤال الاختبار: هل يطلب الزبائن في الليلة السابقة؟",
+        "en": "Test question: will customers order the night before?"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعمل ورقة: حروف أولى وأرغفة وميعاد",
+        "en": "We make a sheet: initials, loaves, pickup time"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجربها مع العائلة كزبائن",
+        "en": "We try it with family as customers"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقرر ما نغيره",
+        "en": "We decide what to change"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ما الشيء الواحد الذي نريد أن نعرفه؟",
+     "en": "Which one thing do we want to find out?"
+    },
+    {
+     "ar": "ما أقل شيء نصنعه لنجرب؟",
+     "en": "What is the least we can make to try it?"
+    },
+    {
+     "ar": "ماذا سنتعلم من هذا؟",
+     "en": "What will we learn from this?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه سؤال الاختبار اللي كتبته؟",
+     "en": "Which test question did you write?"
+    },
+    {
+     "ar": "هتعمل نموذج بسيط لإيه؟",
+     "en": "What will you make a rough model of?"
+    }
+   ]
+  },
+  "ent.L09.s2": {
+   "intro": {
+    "ar": "يلا نختبر نموذجنا مع مستخدمين حقيقيين!",
+    "en": "Let's test our prototype with real users!"
+   },
+   "worked": {
+    "ar": "المهمة: اطلب العيش لبكرة. 4 من 5 ملوا الورقة، و2 اتلخبطوا.",
+    "en": "Task: order bread for tomorrow. 4 of 5 filled it; 2 were confused."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نختبر النموذج مع مستخدمين حقيقيين.",
+      "en": "We test a prototype with real users."
+     },
+     "why": {
+      "ar": "نتعلم ما ينفع فعلا.",
+      "en": "We learn what really works."
+     },
+     "wrong_why": {
+      "ar": "لأن المستخدمين يحبون أن يسألهم أحد.",
+      "en": "Because users like to be asked."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نعطي مهمة ثم نراقب في صمت.",
+      "en": "We give a task, then watch silently."
+     },
+     "why": {
+      "ar": "الصمت يبين أين يجدون صعوبة.",
+      "en": "Silence shows where they struggle."
+     },
+     "wrong_why": {
+      "ar": "لأن المستخدمين يعملون أسرع عندما نراقبهم.",
+      "en": "Because users work faster when watched."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "ما يفعله الناس دليل أقوى من آرائهم.",
+      "en": "What people do is stronger evidence than opinions."
+     },
+     "why": {
+      "ar": "الفعل يبين ما ينفع.",
+      "en": "Actions show what works."
+     },
+     "wrong_why": {
+      "ar": "لأن الآراء خاطئة دائما.",
+      "en": "Because opinions are always wrong."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نكتب أين يجد المستخدم صعوبة.",
+      "en": "We note where users struggle."
+     },
+     "why": {
+      "ar": "الصعوبات تبين ما يجب إصلاحه.",
+      "en": "Struggles show what to fix."
+     },
+     "wrong_why": {
+      "ar": "لأن الصعوبات نادرة.",
+      "en": "Because struggles are rare."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نسأل المستخدم ماذا كان يتوقع.",
+      "en": "We ask the user what they expected."
+     },
+     "why": {
+      "ar": "جوابه يفسر الصعوبة.",
+      "en": "Their answer explains the struggle."
+     },
+     "wrong_why": {
+      "ar": "لأن التوقعات هي الجواب النهائي.",
+      "en": "Because expectations are the final answer."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "إنهاء 4 من 5 مستخدمين للمهمة يساوي 80%.",
+      "en": "4 of 5 users finishing the task is 80%."
+     },
+     "why": {
+      "ar": "هذا 80 من كل 100.",
+      "en": "That is 80 out of 100."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 من 5 تساوي 40%.",
+      "en": "Because 4 of 5 is 40%."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "لو قالوا حلو فالاختبار نجح.",
+      "en": "If people say 'nice!', the test passed."
+     },
+     "why": {
+      "ar": "نفحص ماذا فعلوا لا ماذا قالوا فقط.",
+      "en": "We check what they did, not only what they said."
+     },
+     "wrong_why": {
+      "ar": "لأن الكلام الطيب يبين الاستعمال الحقيقي.",
+      "en": "Because kind words show real use."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نساعد المستخدم عندما يتلخبط.",
+      "en": "We should help users when they get stuck."
+     },
+     "why": {
+      "ar": "المساعدة تخفي المشكلة، فنكتب الصعوبة أولا.",
+      "en": "Helping hides the problem; we note the struggle first."
+     },
+     "wrong_why": {
+      "ar": "لأن المستخدم العالق يستسلم.",
+      "en": "Because stuck users give up."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الآراء دليل أقوى من السلوك.",
+      "en": "Opinions are stronger evidence than behaviour."
+     },
+     "why": {
+      "ar": "ما يفعله الناس يبين ما ينفع فعلا.",
+      "en": "What people do shows what really works."
+     },
+     "wrong_why": {
+      "ar": "لأن الناس يقولون دائما ما يفكرون فيه.",
+      "en": "Because people always say what they think."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نقول للمستخدم أين يضغط ونوجهه أثناء الاختبار",
+      "en": "We tell the user where to tap and guide them during the test"
+     },
+     "why": {
+      "ar": "نعطي مهمة ونراقب في صمت.",
+      "en": "We give a task and watch silently."
+     },
+     "wrong_why": {
+      "ar": "لأن الشرح يجعل النتائج عادلة.",
+      "en": "Because explaining makes results fair."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "مستخدم واحد يكفي لنعرف كل شيء.",
+      "en": "One tester is enough to know everything."
+     },
+     "why": {
+      "ar": "نختبر عدة مستخدمين لنرى الأنماط.",
+      "en": "We test several users to see patterns."
+     },
+     "wrong_why": {
+      "ar": "لأن شخصا واحدا يتكلم عن الجميع.",
+      "en": "Because one person speaks for everyone."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نختبر النموذج مع صانعيه فقط.",
+      "en": "We test the prototype only with its makers."
+     },
+     "why": {
+      "ar": "المستخدمون الحقيقيون يظهرون المشاكل الحقيقية.",
+      "en": "Real users show the real problems."
+     },
+     "wrong_why": {
+      "ar": "لأن الصانعين أعرف بالفكرة.",
+      "en": "Because makers know the idea best."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في العيادة، قالوا حلو، لكن 3 من 5 لم ينهوا المهمة. هل نجح؟",
+      "en": "Users say nice, but 3 of 5 could not finish. Did it pass?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، لأنهم قالوا حلو",
+        "en": "Yes, because they said nice"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا، لأن أكثرهم لم ينه المهمة",
+        "en": "No, because most could not finish"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا نستطيع أن نعرف",
+        "en": "We cannot tell at all"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "اللي عملوه أهم من اللي قالوه.",
+      "en": "What they did matters more than what they said."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "على الشاطئ، 4 من 5 أنهوا المهمة. النسبة كام؟",
+      "en": "At the beach, 4 of 5 users finish the task. What percent?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "40%",
+        "en": "40%"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "45%",
+        "en": "45%"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "80%",
+        "en": "80%"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "4 من 5 تساوي 80 من 100.",
+      "en": "4 of 5 is 80 out of 100."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في الاستوديو، مستخدم تعطل. نعمل إيه؟",
+      "en": "A tester is stuck at the studio. What do we do?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نكتب أين وجد الصعوبة",
+        "en": "Write down where they struggle"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نريه الجواب",
+        "en": "Show them the answer"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نوقف الاختبار",
+        "en": "Stop the test"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "بنكتب الأول، والمساعدة بتخبي المشكلة.",
+      "en": "We note it first; helping hides the problem."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في ورشة الروبوت، نسأل إيه بعد المهمة؟",
+      "en": "In the robot workshop, what do we ask after the task?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل يعجبك شعارنا؟",
+        "en": "Do you like our logo?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هل ستخبر أصدقاءك؟",
+        "en": "Will you tell your friends?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ماذا كنت تتوقع هنا؟",
+        "en": "What did you expect here?"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "التوقع بيفسر الصعوبة.",
+      "en": "An expectation explains the struggle."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي دليل أقوى؟",
+      "en": "Which evidence is stronger?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المستخدم أنهى المهمة دون مساعدة",
+        "en": "The user finished without help"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "صديق يقول إنه جيد",
+        "en": "A friend says it is good"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الصانع يظن أنه سهل",
+        "en": "The maker thinks it is easy"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الفعل دليل أقوى من الرأي.",
+      "en": "Action is stronger evidence than opinion."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي مهمة تصلح للاختبار؟",
+      "en": "Which task is good for a test?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "قل لنا هل يعجبك",
+        "en": "Tell us if you like it"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "اطلب الخبز ليوم غد",
+        "en": "Order bread for tomorrow"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "قل كلاما لطيفا",
+        "en": "Say something kind"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "المهمة الحقيقية بتوري اللي بيحصل فعلا.",
+      "en": "A real task shows what really happens."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات اختبار المستخدم.",
+      "en": "Order the steps of a user test."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعطي المستخدم مهمة",
+        "en": "We give the user a task"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نراقب في صمت",
+        "en": "We watch silently"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب أين وجد صعوبة",
+        "en": "We note where they struggle"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نسأله ماذا كان يتوقع",
+        "en": "We ask what they expected"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب نتيجة اختبار ورقة الطلب.",
+      "en": "Order the pre-order sheet test results."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "المهمة: اطلب العيش لبكرة",
+        "en": "Task: order bread for tomorrow"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نراقب: 4 من 5 ملوها، و2 اتلخبطوا",
+        "en": "Watch: 4 of 5 fill it; 2 are confused"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نسأل: ماذا كنتم تتوقعون؟",
+        "en": "Ask: what did you expect?"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نستنتج أن ميعاد الاستلام يحتاج اختيارات",
+        "en": "Conclude: pickup time needs tick boxes"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "هل أنهى المستخدم المهمة وحده؟",
+     "en": "Did the user finish it alone?"
+    },
+    {
+     "ar": "ماذا يمكن أن نراه دون كلام؟",
+     "en": "What can we see without any talking?"
+    },
+    {
+     "ar": "ماذا سنكتب في ورقة المراقب؟",
+     "en": "What would we write on the observer sheet?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "مين اختبرت نموذجك معاه؟",
+     "en": "Who did you test your model with?"
+    },
+    {
+     "ar": "إيه اللي لاحظته من غير كلام؟",
+     "en": "What did you notice without talking?"
+    }
+   ]
+  },
+  "ent.L09.s3": {
+   "intro": {
+    "ar": "يلا نحسن مرة بعد مرة بالأدلة!",
+    "en": "Let's improve again and again with evidence!"
+   },
+   "worked": {
+    "ar": "النسخة 2 فيها اختيارات 6:30 و7:00 و7:30. 5 من 5 ملوها.",
+    "en": "Version 2 has tick boxes: 6:30, 7:00, 7:30. 5 of 5 finished."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "التكرار يعني إعادة الدورة: نختبر ونتعلم ونغير ونختبر.",
+      "en": "Iterate means repeating the cycle: test, learn, change, test."
+     },
+     "why": {
+      "ar": "كل جولة تجعل الفكرة أفضل.",
+      "en": "Each round makes the idea better."
+     },
+     "wrong_why": {
+      "ar": "لأن النسخة الأولى خاطئة دائما.",
+      "en": "Because the first version is always wrong."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نغير ما يشير إليه الدليل.",
+      "en": "We change what the evidence points to."
+     },
+     "why": {
+      "ar": "الدليل يبين ما فشل.",
+      "en": "Evidence shows what failed."
+     },
+     "wrong_why": {
+      "ar": "لأننا نغير ما نحبه أكثر.",
+      "en": "Because we change what we like best."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نبقي ما نجح ونغير ما فشل.",
+      "en": "We keep what worked and change what failed."
+     },
+     "why": {
+      "ar": "لا نبدأ من الصفر كل مرة.",
+      "en": "We do not start over each time."
+     },
+     "wrong_why": {
+      "ar": "لأن الأفكار الجديدة أفضل من القديمة.",
+      "en": "Because new ideas are better than old ones."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نحتفظ بسجل لكل نسخة.",
+      "en": "We keep a record of each version."
+     },
+     "why": {
+      "ar": "نقارن بين النسخة 1 والنسخة 2.",
+      "en": "We can compare version 1 and version 2."
+     },
+     "wrong_why": {
+      "ar": "لأن السجلات تجعل النموذج يعمل.",
+      "en": "Because records make the prototype work."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نعيد الاختبار لنتأكد أن التغيير ساعد.",
+      "en": "We re-test to confirm the change helped."
+     },
+     "why": {
+      "ar": "قد لا يساعد التغيير.",
+      "en": "A change may not help."
+     },
+     "wrong_why": {
+      "ar": "لأن الاختبار الأول لم يكن مهما.",
+      "en": "Because the first test was not important."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "النسخة 1 حصلت على 80% والنسخة 2 على 100%.",
+      "en": "Version 1 got 80% and version 2 got 100%."
+     },
+     "why": {
+      "ar": "5 من 5 مستخدمين أنهوها دون مساعدة.",
+      "en": "5 of 5 users completed it without help."
+     },
+     "wrong_why": {
+      "ar": "لأن الاختيارات الأكثر تعطي 100% دائما.",
+      "en": "Because more tick boxes always give 100%."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "التكرار يعني أن نبدأ من الأول كل مرة.",
+      "en": "Iterating means starting over each time."
+     },
+     "why": {
+      "ar": "نبقي ما نجح.",
+      "en": "We keep what worked."
+     },
+     "wrong_why": {
+      "ar": "لأن النسخ الجديدة تحتاج أفكارا جديدة.",
+      "en": "Because new versions need new ideas."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نتوقف بعد أول تحسين.",
+      "en": "We stop after the first improvement."
+     },
+     "why": {
+      "ar": "نعيد الاختبار لنتأكد أنه ساعد.",
+      "en": "We re-test to confirm it helped."
+     },
+     "wrong_why": {
+      "ar": "لأن تحسينا واحدا يكفي دائما.",
+      "en": "Because one improvement is always enough."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "نغير ما يعجبنا لا ما يبينه الدليل.",
+      "en": "We change what we like, not what the evidence shows."
+     },
+     "why": {
+      "ar": "نغير ما يشير إليه الدليل.",
+      "en": "We change what the evidence points to."
+     },
+     "wrong_why": {
+      "ar": "لأن ذوقنا هو الأهم.",
+      "en": "Because our taste matters most."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "لا نحتاج أن نسجل النسخ.",
+      "en": "We do not need to record versions."
+     },
+     "why": {
+      "ar": "السجل يبين ما تغير.",
+      "en": "A record shows what changed."
+     },
+     "wrong_why": {
+      "ar": "لأننا نتذكر كل نسخة.",
+      "en": "Because we remember every version."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "النسخة 2 بالاختيارات جعلت الأمر أسوأ.",
+      "en": "Version 2 with tick boxes made things worse."
+     },
+     "why": {
+      "ar": "5 من 5 أنهوها مقابل 4 من 5 في النسخة 1",
+      "en": "5 of 5 completed it, up from 4 of 5 in version 1."
+     },
+     "wrong_why": {
+      "ar": "لأن الاختيارات تحدد الإجابات.",
+      "en": "Because tick boxes limit the answers."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "إذا نجحت النسخة 2 فالفكرة انتهت للأبد.",
+      "en": "If version 2 works, the idea is finished forever."
+     },
+     "why": {
+      "ar": "نستطيع أن نستمر في الاختبار والتحسين.",
+      "en": "We can keep testing and improving."
+     },
+     "wrong_why": {
+      "ar": "لأن 100% تعني أنه لا مشاكل بعد ذلك.",
+      "en": "Because 100% means no more problems."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "سجل النسخ بيساعدنا نعمل إيه؟",
+      "en": "What does a version record help us do?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نقارن النسخة 1 بالنسخة 2",
+        "en": "Compare version 1 and version 2"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نخفي الأخطاء القديمة",
+        "en": "Hide the old mistakes"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نتخطى الاختبار",
+        "en": "Skip the testing"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "السجل بيخلينا نقارن.",
+      "en": "The record lets us compare."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في حديقة الحيوان، النسخة 1 حصلت 60% والنسخة 2 حصلت 80%. نعمل إيه؟",
+      "en": "At the zoo, version 1 got 60% and version 2 got 80%. What now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نتوقف لأنها كاملة",
+        "en": "Stop, because it is perfect"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نحذف النسخة 1",
+        "en": "Delete version 1"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نسجل الاثنتين ونختبر مرة أخرى",
+        "en": "Record both and test again"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "بنسجل ونختبر تاني.",
+      "en": "We record and test again."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في حملة الخير، إيه الدورة الصحيحة؟",
+      "en": "At the charity drive, which is the right cycle?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نغير ونغير ونغير",
+        "en": "Change, change, change"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نختبر ونتعلم ونغير ونختبر",
+        "en": "Test, learn, change, test again"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نبني مرة ونتوقف",
+        "en": "Build once and stop"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الدورة بتتكرر.",
+      "en": "The cycle repeats."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "ليه نعيد الاختبار بعد التغيير؟",
+      "en": "Why do we re-test after a change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لأن النسخة الجديدة صحيحة دائما",
+        "en": "Because a new version is always right"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لنبدأ من الأول",
+        "en": "To start over"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لنتأكد أن التغيير ساعد",
+        "en": "To confirm the change helped"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "ممكن التغيير ما يساعدش.",
+      "en": "A change might not help."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "مستخدم تلخبط في ميعاد الاستلام. نغير إيه؟",
+      "en": "A tester struggles with pickup time. What do we change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "موعد الاستلام",
+        "en": "The pickup time part"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الحروف الأولى",
+        "en": "The initials part"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لون الورقة",
+        "en": "The paper colour"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "بنغير اللي الدليل بيشاور عليه.",
+      "en": "We change what the evidence points to."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "في العزومة، النسخة 1 حصلت 4 من 5 والنسخة 2 حصلت 5 من 5. إيه الصح؟",
+      "en": "At the party, version 1 got 4 of 5 and version 2 got 5 of 5. What is true?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "صارت النسخة 2 أسوأ",
+        "en": "Version 2 got worse"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تحسنت النسخة 2",
+        "en": "Version 2 improved"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لم يتغير شيء",
+        "en": "Nothing changed"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "من 4 من 5 إلى 5 من 5.",
+      "en": "From 4 of 5 to 5 of 5."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب دورة التكرار.",
+      "en": "Order the cycle of iterating."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختبر النموذج",
+        "en": "We test the prototype"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نتعلم من الدليل",
+        "en": "We learn from the evidence"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نغير ما فشل",
+        "en": "We change what failed"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نختبر مرة ثانية",
+        "en": "We test one more time"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات صنع النسخة 2 من ورقة الطلب",
+      "en": "Order the steps for making version 2 of the pre-order sheet"
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "الدليل: 2 اتلخبطوا في ميعاد الاستلام",
+        "en": "Evidence: 2 users were confused by pickup time"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "التغيير: اختيارات 6:30 و7:00 و7:30",
+        "en": "Change: tick boxes 6:30, 7:00, 7:30"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نعيد الاختبار مع 5 مستخدمين",
+        "en": "We re-test with 5 users"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نسجل: النسخة 1 80% والنسخة 2 100%",
+        "en": "We record: version 1 80%, version 2 100%"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "إلى ماذا أشار الدليل؟",
+     "en": "What did the evidence point to?"
+    },
+    {
+     "ar": "هل اختبرنا بعد التغيير؟",
+     "en": "Did we try it after the change?"
+    },
+    {
+     "ar": "مع أي نسخة نقارنها؟",
+     "en": "Which version do we compare it with?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه التغيير اللي عملته؟",
+     "en": "What change did you make?"
+    },
+    {
+     "ar": "إزاي عرفت إنه ساعد؟",
+     "en": "How did you know it helped?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة اختبار وتحسين لجمع التدوير",
+   "en": "A test-and-improve plan for recycling"
+  },
+  "stem": {
+   "ar": "نختبر ونحسن خطة جمع التدوير في الحي.",
+   "en": "We test and improve a recycling collection plan."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نكتب سؤال اختبار واحدا",
+     "en": "Write one test question"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نرسم لوحة قصة سريعة للخطة",
+     "en": "Draw a quick storyboard of the plan"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نختبرها مع العائلة ونكتب أين يجدون صعوبة",
+     "en": "Test it with family and note where they struggle"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نغير شيئا واحدا ونختبر مرة ثانية",
+     "en": "Change one thing and test once more"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا نقرر قبل أن نصنع أي شيء؟",
+    "en": "What do we decide before making anything?"
+   },
+   {
+    "ar": "أي خطوة تحتاج نتائج الاختبار؟",
+    "en": "Which step needs the test results?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "محطة الفضاء",
+    "en": "Space station"
+   },
+   "stem": {
+    "ar": "طاقم المحطة اختبر ورقة تحكم. 4 من 5 أنهوها. الخطوة الجاية؟",
+    "en": "A crew tests a paper control sheet. 4 of 5 finish. What next?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نكتب أين وجدوا صعوبة ونغير ذلك الجزء",
+      "en": "Note where they struggled and change that part"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نعلن أنها كاملة",
+      "en": "Say it is perfect"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نطلب من الطاقم أن تعجبهم أكثر",
+      "en": "Ask the crew to like it more"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "بنغير الجزء اللي واحد اتلخبط فيه ونختبر تاني.",
+    "en": "We change the part someone struggled with and re-test."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "برنامج إذاعي",
+    "en": "Radio show"
+   },
+   "stem": {
+    "ar": "ورقة التسجيل قالوا عنها حلو، لكن 2 من 5 تركوها فارغة. بإيه نثق؟",
+    "en": "People say our sign-up sheet is nice, but 2 of 5 left it blank. What do we trust?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "الكلام اللطيف",
+      "en": "The nice words"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "ما فعله المستخدمون",
+      "en": "What users did"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "رأينا نحن",
+      "en": "Our own opinion"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "اللي عملوه دليل أقوى.",
+    "en": "What they did is stronger evidence."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات اختبار الأفكار",
+   "en": "Idea-testing habits"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: تساعدنا نتعلم أو تعطلنا.",
+   "en": "Sort the actions: helps us learn or gets in the way."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "تساعدنا نتعلم",
+     "en": "Helps us learn"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "تعطلنا عن التعلم",
+     "en": "Gets in the way"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نكتب سؤال اختبار واحدا أولا",
+     "en": "Writing one test question first"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نزين النموذج أياما",
+     "en": "Decorating a prototype for days"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نراقب المستخدمين في صمت",
+     "en": "Watching users try it silently"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نساعد مستخدما عالقا فورا",
+     "en": "Helping a stuck user at once"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نغير ما يشير إليه الدليل ثم نعيد الاختبار",
+     "en": "Changing what evidence shows, then re-testing"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نبدأ من الصفر كل مرة",
+     "en": "Starting from zero every time"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل نتعلم شيئا جديدا عن المستخدمين الحقيقيين؟",
+    "en": "Do we learn something new about real users?"
+   },
+   {
+    "ar": "لنفكر ماذا يحدث في الجولة التالية.",
+    "en": "Let's think about what happens in the next round."
+   }
+  ]
+ }
+}

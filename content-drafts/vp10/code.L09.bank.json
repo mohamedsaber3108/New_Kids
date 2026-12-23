@@ -1,0 +1,1740 @@
+{
+  "domain": "code",
+  "level": 9,
+  "skills": {
+    "code.L09.s1": {
+      "intro": {
+        "ar": "المتغير صندوق له اسم، ويحمل قيمة واحدة.",
+        "en": "A variable is a named box that holds one value."
+      },
+      "worked": {
+        "ar": "لعبة تسنيم تبدأ بنقاط 0. كل مانجا تزود 1، فتصير 3 بعد 3 مانجا.",
+        "en": "Tasneem's game starts with score 0. Each mango adds 1, so after 3 mangoes the score is 3."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "المتغير صندوق له اسم يخزن قيمة واحدة.",
+            "en": "A variable is a named box that stores one value."
+          },
+          "why": {
+            "ar": "يستطيع البرنامج استخدام تلك القيمة بعد ذلك.",
+            "en": "The program can use that value later."
+          },
+          "wrong_why": {
+            "ar": "لأن المتغير يخزن الكلمات فقط وليس الأعداد.",
+            "en": "Because a variable stores only words, not numbers."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "المتغير يحمل قيمة واحدة بالضبط في كل وقت.",
+            "en": "A variable holds exactly one value at a time."
+          },
+          "why": {
+            "ar": "القيمة الجديدة تخرج القيمة القديمة.",
+            "en": "A new value pushes the old one out."
+          },
+          "wrong_why": {
+            "ar": "لأنه يحتفظ بقائمة كل القيم القديمة.",
+            "en": "Because it keeps a list of all old values."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "اسم المتغير وقيمته شيئان مختلفان.",
+            "en": "The name and the value of a variable are different."
+          },
+          "why": {
+            "ar": "الاسم ثابت، والبطاقة بالداخل تتغير.",
+            "en": "The label stays, and the card inside changes."
+          },
+          "wrong_why": {
+            "ar": "لأن الاسم هو القيمة نفسها.",
+            "en": "Because the name is the value itself."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "في لعبة تسنيم، تبدأ النقاط من 0.",
+            "en": "In Tasneem's game, the score starts at 0."
+          },
+          "why": {
+            "ar": "برنامج العلم يضع النقاط 0 أولا.",
+            "en": "The flag script sets score to 0 first."
+          },
+          "wrong_why": {
+            "ar": "لأن المتغيرات تبدأ من 0 وحدها دائما.",
+            "en": "Because variables always start at 0 by themselves."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "بعد 3 مانجا، يحمل صندوق النقاط 3.",
+            "en": "After 3 mango catches, the score box holds 3."
+          },
+          "why": {
+            "ar": "كل مانجا تغير النقاط بمقدار 1.",
+            "en": "Each catch changes the score by 1."
+          },
+          "wrong_why": {
+            "ar": "لأن الصندوق يحمل 1 لكل مانجا.",
+            "en": "Because the box holds 1 for each catch."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "الألعاب تتذكر النقاط والأرواح بالمتغيرات.",
+            "en": "Games remember scores and lives with variables."
+          },
+          "why": {
+            "ar": "المتغير يحفظ قيمة لوقت لاحق.",
+            "en": "A variable keeps a value for later."
+          },
+          "wrong_why": {
+            "ar": "لأن الشاشة تتذكر وحدها.",
+            "en": "Because the screen remembers by itself."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "المتغير يحتفظ بقائمة كل قيمه القديمة.",
+            "en": "A variable keeps a list of all its old values."
+          },
+          "why": {
+            "ar": "يحمل قيمة واحدة، والجديدة تحل محل القديمة.",
+            "en": "It holds one value; a new value replaces the old."
+          },
+          "wrong_why": {
+            "ar": "لأن القيم القديمة تحفظ داخل الصندوق.",
+            "en": "Because old values are saved in the box."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "المتغير لا يتغير بعد أن نضع فيه قيمة.",
+            "en": "A variable never changes after we put a value in it."
+          },
+          "why": {
+            "ar": "يمكن أن تتغير القيمة مرات كثيرة.",
+            "en": "The value can change many times."
+          },
+          "wrong_why": {
+            "ar": "لأن القيمة الأولى تبقى مقفلة.",
+            "en": "Because the first value stays locked in."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "بعد 3 مانجا، يحمل صندوق النقاط 1.",
+            "en": "After 3 mango catches, the score box holds 1."
+          },
+          "why": {
+            "ar": "يحمل 3، وهو مجموع المانجا.",
+            "en": "It holds 3, the total of the catches."
+          },
+          "wrong_why": {
+            "ar": "لأن آخر مانجا فقط تحسب.",
+            "en": "Because only the last catch counts."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "المتغير يمكن أن يحمل قيمتين في وقت واحد.",
+            "en": "A variable can hold two values at once."
+          },
+          "why": {
+            "ar": "المتغير البسيط يحمل قيمة واحدة فقط.",
+            "en": "A simple variable holds one value only."
+          },
+          "wrong_why": {
+            "ar": "لأن الصندوق يتسع لبطاقتين.",
+            "en": "Because two cards fit in a box."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "نقاط تسنيم تبدأ من 3 في برنامج العلم.",
+            "en": "Tasneem's score starts at 3 in the flag script."
+          },
+          "why": {
+            "ar": "تبدأ من 0 ثم تصل إلى 3.",
+            "en": "It starts at 0 and grows to 3."
+          },
+          "wrong_why": {
+            "ar": "لأن 3 هو عدد المانجا.",
+            "en": "Because 3 is the number of mangoes."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "المتغير اسم فقط وليس فيه قيمة.",
+            "en": "A variable is only a name; it has no value inside."
+          },
+          "why": {
+            "ar": "هو صندوق له اسم يخزن قيمة.",
+            "en": "It is a named box that stores a value."
+          },
+          "wrong_why": {
+            "ar": "لأن الاسم هو كل ما نراه.",
+            "en": "Because a name is all you can see."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "حط النقاط 0. غير النقاط بمقدار 1 ثلاث مرات. كام النقاط؟",
+            "en": "Set score to 0. Change score by 1 three times. What is score?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 1",
+                "en": "Score is 1"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 3",
+                "en": "Score is 3"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 4",
+                "en": "Score is 4"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "نبدأ من 0 ونزيد 1 ثلاث مرات.",
+            "en": "Start at 0 and add 1 three times."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "متغير يحمل 8. خزنا فيه قيمة جديدة 5. إيه اللي يحمله دلوقتي؟",
+            "en": "A variable holds 8. We store a new value 5. What does it hold now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "5 فقط",
+                "en": "Only 5"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "8 و5 معا",
+                "en": "Both 8 and 5"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "8 فقط",
+                "en": "Only 8"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "القيمة الجديدة تحل محل القديمة.",
+            "en": "The new value replaces the old one."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في «حط الماء على 4»، ما اسم المتغير؟",
+            "en": "In 'set water to 4', which is the name of the variable?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "العدد 4",
+                "en": "The number 4"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "كلمة حط",
+                "en": "The word set"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كلمة الماء",
+                "en": "The word water"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الماء هو الاسم، و4 هي القيمة.",
+            "en": "Water is the name, and 4 is the value."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "اللعبة لازم تبدأ بنقاط 0. فين نحط قطعة حط؟",
+            "en": "A game must start with score 0. Where does the set block go?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "في برنامج العلم في البداية",
+                "en": "In the flag script at the start"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "بعد آخر مانجا مباشرة",
+                "en": "Right after the last catch"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "داخل كل مانجا نمسكها",
+                "en": "Inside every catch we make"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "البداية تضبط النقاط قبل اللعب.",
+            "en": "The start sets the score before play."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ليه نسمي المتغير «النقاط»؟",
+            "en": "Why do we name a variable 'score'?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ليكون اسم المتغير هو قيمته",
+                "en": "So the name is the value"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لنعرف ما الذي يخزنه",
+                "en": "So we know what it stores"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ليحمل قيما كثيرة",
+                "en": "So it holds many values"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الاسم الواضح يخبرنا بما في الصندوق.",
+            "en": "A clear name tells us what is in the box."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "تسنيم تمسك 5 مانجا، وكل مانجا تزود 1. النقاط بدأت 0. كام النقاط؟",
+            "en": "Tasneem catches 5 mangoes. Each adds 1. Score started at 0. What is score?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 6",
+                "en": "Score is 6"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 1",
+                "en": "Score is 1"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 5",
+                "en": "Score is 5"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "0 زائد 5 آحاد يساوي 5.",
+            "en": "0 plus 5 ones is 5."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات صنع متغير النقاط.",
+            "en": "Order the steps to make a score variable."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اصنع متغيرا اسمه النقاط.",
+                "en": "Make a variable named score."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "حط النقاط 0 عند ضغط العلم.",
+                "en": "Set score to 0 when the flag is clicked."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "اضغط العلم وامسك مانجا.",
+                "en": "Click the flag and catch a mango."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "شاهد النقاط تصير 1.",
+                "en": "See the score become 1."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحمله صندوق النقاط.",
+            "en": "Order what the score box holds."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ضغطنا العلم: النقاط 0.",
+                "en": "Flag clicked: score is 0."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الإمساك 1: النقاط 1.",
+                "en": "Catch 1: score is 1."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "الإمساك 2: النقاط 2.",
+                "en": "Catch 2: score is 2."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "الإمساك 3: النقاط 3.",
+                "en": "Catch 3: score is 3."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في ما يحدث عند وضع شيء جديد في الصندوق.",
+          "en": "Think about what happens when you put something new in the box."
+        },
+        {
+          "ar": "فكر فيما يفعله الاسم الجيد للصندوق.",
+          "en": "Think about what a good label does for a box."
+        },
+        {
+          "ar": "فكر فيما تفعله اللعبة قبل أول حركة.",
+          "en": "Think about what a game does before the first move."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا تحب أن تعد في لعبتك؟",
+          "en": "What would you like to count in your game?"
+        },
+        {
+          "ar": "أي اسم واضح ستختاره لمتغيرك الجديد؟",
+          "en": "Which name will you choose for your variable?"
+        }
+      ]
+    },
+    "code.L09.s2": {
+      "intro": {
+        "ar": "«حط» بتحط قيمة جديدة، و«غير بمقدار» بتزود عليها.",
+        "en": "Set gives a new value; change adds to it."
+      },
+      "worked": {
+        "ar": "عملات جودي تبدأ بـ 10. غير بمقدار -3 يعطي 7. وبمقدار 5 يعطي 12.",
+        "en": "Judy's coins start at 10. Change by -3 gives 7. Change by 5 gives 12."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "قطعة حط تضع قيمة جديدة في المتغير.",
+            "en": "Set puts a new value in a variable."
+          },
+          "why": {
+            "ar": "القيمة القديمة تستبدل.",
+            "en": "The old value is replaced."
+          },
+          "wrong_why": {
+            "ar": "لأن حط تزود على القيمة القديمة.",
+            "en": "Because set adds to the old value."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "قطعة غير بمقدار تزود على القيمة الموجودة.",
+            "en": "Change by adds to the value already there."
+          },
+          "why": {
+            "ar": "غير بمقدار 1 على 5 يعطي 6.",
+            "en": "Change by 1 on 5 makes 6."
+          },
+          "wrong_why": {
+            "ar": "لأن غير بمقدار تضع القيمة 1 فقط.",
+            "en": "Because change by replaces the value with 1."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "غير بمقدار -3 ينقص 3 من القيمة.",
+            "en": "Change by -3 subtracts 3 from the value."
+          },
+          "why": {
+            "ar": "العدد السالب يأخذ عملات.",
+            "en": "A negative number takes coins away."
+          },
+          "wrong_why": {
+            "ar": "لأن علامة الناقص تزيد عملات أكثر.",
+            "en": "Because a minus sign adds more coins."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "عملات جودي 7 بعد حط 10 ثم غير بمقدار -3.",
+            "en": "Judy's coins are 7 after set 10 and change by -3."
+          },
+          "why": {
+            "ar": "10 - 3 يساوي 7.",
+            "en": "10 - 3 is 7."
+          },
+          "wrong_why": {
+            "ar": "لأن غير بمقدار -3 تضع العملات على -3.",
+            "en": "Because change by -3 sets coins to -3."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "عملات جودي 12 بعد آخر غير بمقدار 5.",
+            "en": "Judy's coins are 12 after the last change by 5."
+          },
+          "why": {
+            "ar": "7 + 5 يساوي 12.",
+            "en": "7 + 5 is 12."
+          },
+          "wrong_why": {
+            "ar": "لأن حط 5 يحدث قبلها.",
+            "en": "Because set 5 happens before it."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "نعيد ضبط النقاط بقطعة حط عند بدء اللعبة.",
+            "en": "Reset the score with set when the game starts."
+          },
+          "why": {
+            "ar": "هكذا تبدأ كل لعبة من القيمة نفسها.",
+            "en": "Then every game begins at the same value."
+          },
+          "wrong_why": {
+            "ar": "لأن النقاط تعاد وحدها في كل لعبة.",
+            "en": "Because the score resets by itself each game."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "غير النقاط بمقدار 1 تجعل النقاط تساوي 1.",
+            "en": "Change score by 1 makes the score equal to 1."
+          },
+          "why": {
+            "ar": "هي تزود 1 على النقاط الموجودة.",
+            "en": "It adds 1 to the score already there."
+          },
+          "wrong_why": {
+            "ar": "لأن غير بمقدار تعني حط على.",
+            "en": "Because change by means set to."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "أستطيع ترك قيمة البداية، فهي دائما 0.",
+            "en": "I can skip the start value; it always starts at 0."
+          },
+          "why": {
+            "ar": "قد تحتفظ بالنقاط القديمة من اللعبة السابقة.",
+            "en": "It may keep the old score from the last game."
+          },
+          "wrong_why": {
+            "ar": "لأن كل لعبة تبدأ بمتغير جديد.",
+            "en": "Because each game starts with a fresh variable."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "حط 5 تزود 5 على القيمة الحالية.",
+            "en": "Set 5 adds 5 to the current value."
+          },
+          "why": {
+            "ar": "حط تستبدل القيمة بـ 5.",
+            "en": "Set replaces the value with 5."
+          },
+          "wrong_why": {
+            "ar": "لأن حط وغير بمقدار تعملان العمل نفسه.",
+            "en": "Because set and change by do the same job."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "غير بمقدار -3 على 10 يعطي 13.",
+            "en": "Change by -3 on 10 gives 13."
+          },
+          "why": {
+            "ar": "10 مع -3 يساوي 7.",
+            "en": "10 plus -3 is 7."
+          },
+          "wrong_why": {
+            "ar": "لأن ناقص 3 تعني زائد 3.",
+            "en": "Because minus 3 means plus 3."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "عملات جودي 5 بعد آخر غير بمقدار 5.",
+            "en": "Judy's coins are 5 after the last change by 5."
+          },
+          "why": {
+            "ar": "كانت العملات 7، فصارت 12 بعد الزيادة.",
+            "en": "The coins were 7, so they become 12."
+          },
+          "wrong_why": {
+            "ar": "لأن غير بمقدار 5 تضع العملات على 5.",
+            "en": "Because change by 5 sets coins to 5."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "حط وغير بمقدار تعطيان النتيجة نفسها دائما.",
+            "en": "Set and change by always give the same result."
+          },
+          "why": {
+            "ar": "حط تستبدل، وغير بمقدار تزود على القديم.",
+            "en": "Set replaces; change by adds to the old value."
+          },
+          "wrong_why": {
+            "ar": "لأن كليهما يضع أعدادا في المتغير.",
+            "en": "Because both put numbers in the variable."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "النقاط 5. شغلنا غير النقاط بمقدار 2. كام النقاط؟",
+            "en": "Score is 5. Run change score by 2. What is score?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 2",
+                "en": "Score is 2"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 3",
+                "en": "Score is 3"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 7",
+                "en": "Score is 7"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "5 زائد 2 يساوي 7.",
+            "en": "5 plus 2 is 7."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "الماء 20. غير الماء بمقدار -5. كام الماء دلوقتي؟",
+            "en": "Water is 20. Change water by -5. What is water now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الماء 15",
+                "en": "Water is 15"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الماء 25",
+                "en": "Water is 25"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الماء 5",
+                "en": "Water is 5"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "20 ناقص 5 يساوي 15.",
+            "en": "20 minus 5 is 15."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "النقاط 8. شغلنا حط النقاط على 3. كام النقاط؟",
+            "en": "Score is 8. Run set score to 3. What is score?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط 11",
+                "en": "Score is 11"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط 3",
+                "en": "Score is 3"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط 5",
+                "en": "Score is 5"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "حط تستبدل القيمة بـ 3.",
+            "en": "Set replaces the value with 3."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "العملات تبدأ 10. غير بمقدار -4 ثم بمقدار 6. كام العملات؟",
+            "en": "Coins start at 10. Change by -4, then by 6. What are the coins?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "العملات 20",
+                "en": "Coins are 20"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "العملات 0",
+                "en": "Coins are 0"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "العملات 12",
+                "en": "Coins are 12"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "10 ناقص 4 يعطي 6، و6 زائد 6 يعطي 12.",
+            "en": "10 - 4 is 6, and 6 + 6 is 12."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "لعبة جديدة تبدأ بالنقاط القديمة. إيه اللي ناقص؟",
+            "en": "A new game starts with the old score. What is missing?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قطعة غير النقاط بمقدار 1",
+                "en": "A change score by 1 block"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قطعة حط النقاط 0 في البداية",
+                "en": "A set score to 0 block at the start"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا شيء، المتغير يبدأ دائما من 0",
+                "en": "Nothing, a variable always starts at 0"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "حط عند العلم تعيد النقاط إلى 0.",
+            "en": "A set at the flag resets the score to 0."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "أي قطعة تنقص العملات بمقدار 3؟",
+            "en": "Which block lowers coins by 3?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "غير العملات بمقدار -3",
+                "en": "Change coins by -3"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "حط العملات على 3",
+                "en": "Set coins to 3"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "غير العملات بمقدار 3",
+                "en": "Change coins by 3"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الرقم السالب ينقص من القيمة.",
+            "en": "A negative number lowers the value."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب لعبة عملات جودي.",
+            "en": "Order Judy's coin game."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "حط العملات على 10.",
+                "en": "Set coins to 10."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "غير بمقدار -3: العملات 7.",
+                "en": "Change by -3: coins are 7."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "غير بمقدار 5: العملات 12.",
+                "en": "Change by 5: coins are 12."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "قل كم عملة بقيت.",
+                "en": "Say how many coins are left."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب إصلاح نقاط تحتفظ بالقيمة القديمة.",
+            "en": "Order the fix for a score that keeps the old value."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "شغل اللعبة مرتين وانظر إلى النقاط.",
+                "en": "Run the game twice and look at the score."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "لاحظ أن اللعبة الثانية تبدأ بالنقاط القديمة.",
+                "en": "Notice the second game starts with the old score."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أضف قطعة حط للنقاط عند العلم.",
+                "en": "Add a set block for the score at the flag."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "شغل مرة أخرى وتأكد.",
+                "en": "Run again and check."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يحدث للقيمة القديمة عندما تأتي قيمة جديدة.",
+          "en": "Think about what the old value does when a new one comes."
+        },
+        {
+          "ar": "فكر في الفرق بين الاستبدال والإضافة.",
+          "en": "Think about the difference between replacing and adding."
+        },
+        {
+          "ar": "فكر في اللحظة الأولى من كل لعبة جديدة.",
+          "en": "Think about the first moment of every new game."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "متى استخدمت الزيادة أو النقصان اليوم؟",
+          "en": "When did you use adding or taking away today?"
+        },
+        {
+          "ar": "أي لعبة ستعيد ضبط نقاطها؟",
+          "en": "Which game will you reset the points in?"
+        }
+      ]
+    },
+    "code.L09.s3": {
+      "intro": {
+        "ar": "لعرض المتغير نستخدم قطعته من غير علامات تنصيص.",
+        "en": "To show a variable, use its block without quotes."
+      },
+      "worked": {
+        "ar": "النقاط 7. الكلمة بين علامتين تظهر كلمة، وقطعة المتغير تظهر 7.",
+        "en": "Score is 7. A quoted word shows the word; the variable block shows 7."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الكلمة بين علامتي تنصيص تظهر كما كتبت.",
+            "en": "A word in quotes is shown exactly as typed."
+          },
+          "why": {
+            "ar": "علامات التنصيص تجعل البرنامج يعرض الحروف.",
+            "en": "Quotes make the program show the letters."
+          },
+          "wrong_why": {
+            "ar": "لأن علامات التنصيص تجعله يعرض الرقم.",
+            "en": "Because quotes make it show the number."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "قطعة المتغير تعرض القيمة الحالية.",
+            "en": "A variable block shows the current value."
+          },
+          "why": {
+            "ar": "البرنامج ينظر داخل الصندوق.",
+            "en": "The program looks inside the box."
+          },
+          "wrong_why": {
+            "ar": "لأنها تعرض اسم الصندوق.",
+            "en": "Because it shows the name of the box."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "قل (النقاط) يعرض 7 عندما تكون النقاط 7.",
+            "en": "Say (score) shows 7 when the score is 7."
+          },
+          "why": {
+            "ar": "لا توجد علامات تنصيص، فيستخدم القيمة.",
+            "en": "The block has no quotes, so it uses the value."
+          },
+          "wrong_why": {
+            "ar": "لأن قل تعرض الأعداد دائما.",
+            "en": "Because say always shows numbers."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "قطعة اضم تضع عنوانا وقيمة معا.",
+            "en": "Join can put a label and a value together."
+          },
+          "why": {
+            "ar": "العنوان وقطعة النقاط يصنعان نصا واحدا.",
+            "en": "The label and the score block make one text."
+          },
+          "wrong_why": {
+            "ar": "لأن اضم تجمع الأعداد معا.",
+            "en": "Because join adds the numbers together."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قطعة اضم نفسها تعرض النقاط: 8 بعد أن تصير النقاط 8.",
+            "en": "The same join block shows Score: 8 after score becomes 8."
+          },
+          "why": {
+            "ar": "تقرأ القيمة الجديدة في كل مرة.",
+            "en": "It reads the new value each time."
+          },
+          "wrong_why": {
+            "ar": "لأن العنوان يتغير إلى 8.",
+            "en": "Because the label changes to 8."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "الشاشة الحية تعرض المتغير وهو يتغير.",
+            "en": "A live monitor shows a variable as it changes."
+          },
+          "why": {
+            "ar": "تتجدد في كل مرة تتغير القيمة.",
+            "en": "It updates every time the value changes."
+          },
+          "wrong_why": {
+            "ar": "لأن الشاشة تعرض البداية فقط.",
+            "en": "Because the monitor shows only the start."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "قل «النقاط» بين علامتين تعرض الرقم 7.",
+            "en": "Say 'score' in quotes shows the number 7."
+          },
+          "why": {
+            "ar": "تعرض كلمة النقاط وليس 7.",
+            "en": "It shows the word score, not 7."
+          },
+          "wrong_why": {
+            "ar": "لأن علامات التنصيص مثل المتغير.",
+            "en": "Because quotes are the same as a variable."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الشاشة تعرض القيمة في البداية فقط.",
+            "en": "The screen shows the value only at the start."
+          },
+          "why": {
+            "ar": "يمكن أن تتجدد بينما تتغير النقاط.",
+            "en": "It can update while the score changes."
+          },
+          "wrong_why": {
+            "ar": "لأن المتغير يقرأ مرة واحدة.",
+            "en": "Because the variable is read once."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "قطعة اضم تضع مسافة بين النصين وحدها.",
+            "en": "Join adds a space between texts by itself."
+          },
+          "why": {
+            "ar": "يجب أن أكتب المسافة داخل النص.",
+            "en": "I must type the space in the text."
+          },
+          "wrong_why": {
+            "ar": "لأن اضم تعرف أين تنتهي الكلمات.",
+            "en": "Because join knows where words end."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "قطعة المتغير تحتاج علامات تنصيص لتعرض قيمتها.",
+            "en": "A variable block needs quotes to show its value."
+          },
+          "why": {
+            "ar": "من دونها تعرض القيمة.",
+            "en": "Without quotes it shows the value."
+          },
+          "wrong_why": {
+            "ar": "لأن علامات التنصيص تربط القطع.",
+            "en": "Because quotes are how blocks are connected."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "قل (النقاط) تعرض كلمة النقاط.",
+            "en": "Say (score) shows the word score."
+          },
+          "why": {
+            "ar": "تعرض القيمة، مثل 7.",
+            "en": "It shows the value, like 7."
+          },
+          "wrong_why": {
+            "ar": "لأن اسم القطعة هو النقاط.",
+            "en": "Because the block name is score."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "اللاعب لا يحتاج أن يرى نقاطه.",
+            "en": "Players do not need to see their score."
+          },
+          "why": {
+            "ar": "رؤية النقاط تجعل اللعبة ممتعة.",
+            "en": "Seeing the score makes the game fun."
+          },
+          "wrong_why": {
+            "ar": "لأن اللعبة تتذكر النقاط عنه.",
+            "en": "Because the game remembers the score for them."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "النقاط 7. أي قطعة تعرض الرقم 7؟",
+            "en": "Score is 7. Which block shows 7?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قل «النقاط»",
+                "en": "Say 'score'"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قل (النقاط)",
+                "en": "Say (score)"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قل «7 النقاط»",
+                "en": "Say '7 score'"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "بلا علامات تنصيص تظهر القيمة.",
+            "en": "Without quotes the value shows."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "النقاط 7. أي قطعة تعرض «النقاط: 7»؟",
+            "en": "Score is 7. Which block shows 'Score: 7'?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قل «النقاط: » وكلمة النقاط",
+                "en": "Say 'Score: ' and the word score"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قل (النقاط) ولا شيء غيرها",
+                "en": "Say (score) and nothing else"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قل (اضم «النقاط: » (النقاط))",
+                "en": "Say (join 'Score: ' (score))"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "اضم تجمع العنوان مع القيمة.",
+            "en": "Join puts the label with the value."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "النقاط صارت 8. إيه اللي تعرضه قطعة اضم نفسها؟",
+            "en": "Score changes to 8. What does the same join block show?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النقاط: 8",
+                "en": "Score: 8"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "النقاط: 7",
+                "en": "Score: 7"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقاط: النقاط",
+                "en": "Score: score"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "القطعة تقرأ القيمة الجديدة.",
+            "en": "The block reads the new value."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "أي قطعة تعرض الكلمة وليس القيمة؟",
+            "en": "Which block shows the word and not the value?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قل (النقاط)",
+                "en": "Say (score)"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قل «النقاط»",
+                "en": "Say 'score'"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تشغيل الشاشة الحية",
+                "en": "Turn on the live monitor"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "علامات التنصيص تعرض الكلمة كما هي.",
+            "en": "Quotes show the word as it is."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي جملة عن عرض النقاط صحيحة؟",
+            "en": "Which sentence about showing the score is true?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الشاشة تعرض القيمة في البداية فقط",
+                "en": "The screen shows the value only at the start"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الشاشة تتجدد عندما تتغير النقاط",
+                "en": "The screen updates when the score changes"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "اللاعب يكتب النقاط بنفسه ليراها",
+                "en": "The player types the score to see it"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "العرض الحي يتغير مع النقاط.",
+            "en": "A live display changes with the score."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "اضم لا تضع مسافة وحدها. كيف نضيف مسافة؟",
+            "en": "Join adds no space by itself. How do we add one?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نكتب المسافة داخل النص",
+                "en": "Type the space inside the text"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تضع اضم المسافة وحدها",
+                "en": "Join adds the space by itself"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نضيف متغيرا ثانيا",
+                "en": "Add a second variable"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "المسافة جزء من النص نفسه.",
+            "en": "The space is part of the text itself."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب ما تبنيه من الداخل إلى الخارج.",
+            "en": "Order what you build from the inside out."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اكتب العنوان «النقاط: » مع مسافة.",
+                "en": "Type the label 'Score: ' with a space."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "أضف بعده قطعة متغير النقاط.",
+                "en": "Add the score variable block after it."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "ضعهما معا داخل اضم.",
+                "en": "Put both inside join."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "ضع اضم داخل قل وشغل.",
+                "en": "Put join inside say and run."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب كيف تتجدد النقاط الحية.",
+            "en": "Order how a live score updates."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "النقاط 7 والشاشة تعرض 7.",
+                "en": "Score is 7 and the monitor shows 7."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "تمسك تسنيم مانجا.",
+                "en": "Tasneem catches a mango."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تعمل قطعة غير النقاط بمقدار 1.",
+                "en": "Change score by 1 runs."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "الشاشة تعرض 8.",
+                "en": "The monitor shows 8."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما تفعله علامات التنصيص بالكلمة.",
+          "en": "Think about what quotes do to a word."
+        },
+        {
+          "ar": "فكر فيما تعطيه قطعة المتغير للبرنامج.",
+          "en": "Think about what a variable block gives the program."
+        },
+        {
+          "ar": "فكر في كل حرف أو فراغ يحتاجه النص.",
+          "en": "Think about every letter or gap the text needs."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ما الذي أحببت عرضه على الشاشة؟",
+          "en": "What did you like to show on the screen?"
+        },
+        {
+          "ar": "ما الذي ستتأكد منه في عرض نقاطك؟",
+          "en": "What will you check when you show your points?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "عداد يوم التدوير",
+      "en": "Recycling counter"
+    },
+    "stem": {
+      "ar": "اصنع عدادا يعرض الزجاجات التي جمعناها.",
+      "en": "Make a counter that shows the bottles we collected."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اصنع متغيرا اسمه الزجاجات وحط له 0 عند العلم.",
+          "en": "Make variable bottles; set it to 0 at the flag."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "غير الزجاجات بمقدار 1 مع كل زجاجة.",
+          "en": "Change bottles by 1 for each bottle."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "شغل واجمع 3 زجاجات وتأكد أن القيمة 3.",
+          "en": "Run, collect 3 bottles, and check the value is 3."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "ثم اعرض العنوان والقيمة بقطعة اضم: «الزجاجات: 3».",
+          "en": "Then show the label and value with join: 'Bottles: 3'."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر في أول شيء مهم تبنيه في العداد.",
+        "en": "Think about the very first thing you build."
+      },
+      {
+        "ar": "فكر في كيف يرى اللاعب العدد.",
+        "en": "Think about how the player sees the number."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "محطة فضاء (خيال)",
+        "en": "Space station (fiction)"
+      },
+      "stem": {
+        "ar": "كان الوقود 20. بعد الرحلة تعرض الشاشة 28. إيه اللي حصل؟",
+        "en": "Fuel was 20. After a trip the screen shows 28. What went wrong?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "السبب: غير بمقدار 8 أضافت 8 للوقود",
+            "en": "Cause: change by 8 added 8 to fuel"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "السبب: غير بمقدار 20 زادت الوقود",
+            "en": "Cause: change by 20 raised the fuel"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "السبب: القيمة لم تبدأ من 0 عند بدء اللعبة",
+            "en": "Cause: the value did not start from 0"
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "الرحلة تحتاج -8 لا 8، فزاد الوقود.",
+        "en": "A trip needs -8, not 8, so fuel grew."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "برنامج إذاعي",
+        "en": "Radio show"
+      },
+      "stem": {
+        "ar": "الراديو يعرض «المتصلون: المتصلون». إيه اللي ناقص؟",
+        "en": "The radio shows 'Callers: callers'. What is missing?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نضيف علامات تنصيص أكثر حول المتصلين",
+            "en": "Add more quotes around callers"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نستخدم قطعة المتصلين بدل الكلمة بين علامتين",
+            "en": "Use the callers block, not the quoted word"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نغير المتصلين إلى عدد أكبر",
+            "en": "Change callers to a bigger number"
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "التنصيص يعرض الكلمة، والقطعة تعرض القيمة.",
+        "en": "Quotes show the word; the block shows the value."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "المتغير يحمل قيمة واحدة في كل وقت",
+          "en": "A variable holds one value at a time"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "المتغير يحتفظ بكل قيمه القديمة",
+          "en": "A variable keeps all its old values"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "غير بمقدار 1 على 5 يعطي 6",
+          "en": "Change by 1 on 5 gives 6"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "غير بمقدار 1 على 5 يعطي 1",
+          "en": "Change by 1 on 5 gives 1"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "قل (النقاط) تعرض الرقم",
+          "en": "Say (score) shows the number"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "قل «النقاط» تعرض الرقم",
+          "en": "Say 'score' shows the number"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: ماذا يحدث عند دخول بطاقة جديدة؟",
+        "en": "Think: what happens when a new card goes in?"
+      },
+      {
+        "ar": "فكر: ما الفرق بين قطعتي قل؟",
+        "en": "Think: what is different about the two say blocks?"
+      }
+    ]
+  }
+}

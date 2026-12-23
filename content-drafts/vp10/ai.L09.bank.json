@@ -1,0 +1,244 @@
+{
+ "domain": "ai",
+ "level": 9,
+ "skills": {
+  "ai.L09.s1": {
+   "intro": {"ar": "أهلا! النموذج بيتعلم أنماطا من صور عليها تصنيف.", "en": "Hi! A model learns patterns from labelled pictures."},
+   "worked": {"ar": "فريدة دربت نموذجا على 20 صورة عليها تصنيف لكل فئة.", "en": "Farida trained a model with 20 labelled photos of each class."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نموذج بفئتين يتعلم أن يفصل بين نوعين من الصور.", "en": "A two-class model learns to separate two kinds of pictures."}, "why": {"ar": "هو يجد أنماطا تفصل بينهما.", "en": "It finds patterns that separate them."}, "wrong_why": {"ar": "لأنه يحفظ كل صورة عن ظهر قلب.", "en": "Because it learns each picture by heart."}},
+    {"id": "t2", "text": {"ar": "نعطي النموذج صورا كثيرة عليها تصنيف لكل فئة.", "en": "We give the model many labelled pictures of each class."}, "why": {"ar": "التصنيف يقول له إلى أي فئة تنتمي كل صورة.", "en": "The labels tell it which class each picture is."}, "wrong_why": {"ar": "لأن النموذج يجد التصنيفات بنفسه.", "en": "Because the model finds labels by itself."}},
+    {"id": "t3", "text": {"ar": "التدريب هو أن يجد النموذج أنماطا في أمثلة عليها تصنيف.", "en": "Training means the model finds patterns in labelled examples."}, "why": {"ar": "ثم يستخدم الأنماط مع صور جديدة.", "en": "It then uses the patterns on new pictures."}, "wrong_why": {"ar": "لأن التدريب ينسخ الصور داخل النموذج.", "en": "Because training copies the pictures into the model."}},
+    {"id": "t4", "text": {"ar": "الصور المتنوعة تساعد النموذج على تعلم المهم.", "en": "Varied photos help the model learn what matters."}, "why": {"ar": "الزوايا والإضاءة والأماكن المختلفة تظهر النمط الحقيقي.", "en": "Different angles, lights and places show the real pattern."}, "wrong_why": {"ar": "لأن الصور المتنوعة أسهل في التصنيف.", "en": "Because varied photos are easier to label."}},
+    {"id": "t5", "text": {"ar": "الفئتان يجب أن يكون فيهما عدد متقارب من الصور.", "en": "The two classes should have a similar number of pictures."}, "why": {"ar": "عندها لا يفضل النموذج الفئة الأكبر.", "en": "Then the model does not favour the bigger class."}, "wrong_why": {"ar": "لأن الصور يجب أن تعد في أزواج.", "en": "Because pictures must be counted in pairs."}},
+    {"id": "t6", "text": {"ar": "النموذج مبني من أمثلة يختارها الناس.", "en": "A model is built from examples people choose."}, "why": {"ar": "لذلك اختيار الأمثلة يصنع ما يتعلمه.", "en": "So the choice of examples shapes what it learns."}, "wrong_why": {"ar": "لأن النموذج يختار أمثلته بنفسه.", "en": "Because the model chooses its own examples."}},
+    {"id": "f1", "text": {"ar": "النموذج يتعلم اسم الشيء.", "en": "The model learns the name of the object."}, "why": {"ar": "هو يتعلم أنماطا مرتبطة بالتصنيف لا معاني.", "en": "It learns patterns tied to the labels, not meanings."}, "wrong_why": {"ar": "لأن الأسماء موجودة داخل الصور.", "en": "Because names are inside the photos."}},
+    {"id": "f2", "text": {"ar": "عدم تساوي الفئتين لا يهم.", "en": "Uneven classes do not matter."}, "why": {"ar": "مع 50 صورة مقابل 5 يخمن الفئة الأكبر.", "en": "With 50 against 5 pictures, it guesses the big class."}, "wrong_why": {"ar": "لأن النموذج يعد كل صورة بالقيمة نفسها.", "en": "Because models count every picture the same."}},
+    {"id": "f3", "text": {"ar": "رقم الثقة في الأداة يعني أن التخمين صحيح.", "en": "A tool's confidence number means the guess is right."}, "why": {"ar": "الثقة ليست مثل أن يكون التخمين صحيحا.", "en": "Confidence is not the same as being correct."}, "wrong_why": {"ar": "لأن الرقم الكبير رقم حقيقي دائما.", "en": "Because a big number is always a true number."}},
+    {"id": "f4", "text": {"ar": "صورة واحدة من كل فئة تكفي للتدريب.", "en": "One photo of each class is enough to train."}, "why": {"ar": "النموذج يحتاج أمثلة كثيرة ومتنوعة.", "en": "A model needs many varied examples."}, "wrong_why": {"ar": "لأن النمط واضح في صورة واحدة.", "en": "Because the pattern is clear in one photo."}},
+    {"id": "f5", "text": {"ar": "صور وجوه الناس من الإنترنت مناسبة للتدريب.", "en": "Photos of real people's faces from the internet are fine for training."}, "why": {"ar": "نستخدم أشياء أو صورا بإذن أصحابها.", "en": "We use objects or photos with permission."}, "wrong_why": {"ar": "لأن صور الإنترنت متاحة للجميع.", "en": "Because internet photos are public."}},
+    {"id": "f6", "text": {"ar": "تبديل أسماء الفئتين يغير ما يجده النموذج.", "en": "Swapping the class names changes what the model finds."}, "why": {"ar": "هو يفصل الصور نفسها بالطريقة نفسها.", "en": "It still splits the same pictures."}, "wrong_why": {"ar": "لأن الأسماء جزء من النمط.", "en": "Because names are part of the pattern."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "بندرب نموذجا على صور تماثيل وأواني. إيه اللي كل صورة محتاجاه؟", "en": "We train a model on statue and vase photos. What does each photo need?"}, "options": [
+      {"id": "a", "text": {"ar": "رقم ثقة للصورة", "en": "A confidence number"}},
+      {"id": "b", "text": {"ar": "تصنيف لفئتها", "en": "A label for its class"}},
+      {"id": "c", "text": {"ar": "نسخة من الفئة الأخرى", "en": "A copy of the other class"}}], "answer": "b", "explain": {"ar": "كل صورة لازم تتصنف في فئتها.", "en": "Each photo must be labelled with its class."}},
+    {"id": "c2", "stem": {"ar": "نموذجنا فيه 50 صورة كتب قديمة. وفيه 5 صور كتب جديدة. إيه اللي ممكن يحصل؟", "en": "Our model has 50 photos of old books. It has 5 of new books. What may happen?"}, "options": [
+      {"id": "a", "text": {"ar": "يخمن الفئتين بالجودة نفسها", "en": "It guesses both classes equally well"}},
+      {"id": "b", "text": {"ar": "يتعلم أسماء الكتب", "en": "It learns the names of the books"}},
+      {"id": "c", "text": {"ar": "يخمن الكتب القديمة أغلب الوقت", "en": "It guesses old books most of the time"}}], "answer": "c", "explain": {"ar": "الفئة الأكبر بتخلي النموذج يميل لها.", "en": "The bigger class pulls the model toward it."}},
+    {"id": "c3", "stem": {"ar": "بندرب نموذجا للخيمة والحجر. أنهي مجموعة صور أحسن؟", "en": "We train a model for tent and rock. Which photo set is best?"}, "options": [
+      {"id": "a", "text": {"ar": "صور بإضاءة وزوايا وأماكن مختلفة", "en": "Photos in different light, angles and places"}},
+      {"id": "b", "text": {"ar": "20 صورة متطابقة لخيمة واحدة", "en": "20 identical photos of one tent"}},
+      {"id": "c", "text": {"ar": "صور الخيام فقط بلا أحجار", "en": "Only the tent photos, no rocks"}}], "answer": "a", "explain": {"ar": "الصور المتنوعة بتعلم النمط الحقيقي.", "en": "Varied photos teach the real pattern."}},
+    {"id": "c4", "stem": {"ar": "الأداة قالت إنها واثقة 98% إن صورة الحجر دي خيمة. ده بيقول إيه؟", "en": "The tool says 'tent, 98% sure' for a rock photo. What does that show?"}, "options": [
+      {"id": "a", "text": {"ar": "الأداة لا بد أن تكون محقة", "en": "The tool must be right"}},
+      {"id": "b", "text": {"ar": "الثقة ليست مثل الصحة", "en": "Confidence is not the same as correct"}},
+      {"id": "c", "text": {"ar": "الحجر يشبه الخيمة عند الجميع", "en": "Rocks look like tents to everyone"}}], "answer": "b", "explain": {"ar": "الأداة واثقة بس غلطانة، فالثقة مش صحة.", "en": "The tool is sure but wrong, so confidence is not proof."}},
+    {"id": "c5", "stem": {"ar": "حد من صحابنا عايز صور وجوه غرباء من الإنترنت. نستخدم إيه بدلها؟", "en": "A friend wants photos of strangers' faces from the internet. What should we use?"}, "options": [
+      {"id": "a", "text": {"ar": "صور وجوه الغرباء", "en": "Photos of strangers' faces"}},
+      {"id": "b", "text": {"ar": "أي صورة نجدها على الإنترنت", "en": "Any photo found online"}},
+      {"id": "c", "text": {"ar": "أشياء أو صورا بإذن أصحابها", "en": "Objects or photos with permission"}}], "answer": "c", "explain": {"ar": "نستخدم أشياء أو صور بإذن.", "en": "We use objects or photos with permission."}},
+    {"id": "c6", "stem": {"ar": "بدلنا اسمي الفئتين قديم وجديد بعد التدريب. إيه اللي يحصل؟", "en": "We swap the class names 'old' and 'new' after training. What happens?"}, "options": [
+      {"id": "a", "text": {"ar": "يفصل الصور نفسها بالطريقة نفسها", "en": "It splits the same pictures the same way"}},
+      {"id": "b", "text": {"ar": "ينسى كل الصور التي رآها", "en": "It forgets all the pictures"}},
+      {"id": "c", "text": {"ar": "يتعلم أنماطا جديدة فورا", "en": "It learns new patterns at once"}}], "answer": "a", "explain": {"ar": "النموذج بيتعلم أنماطا مش أسماء.", "en": "The model learns patterns, not names."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات تدريب نموذج فريدة.", "en": "Order the steps to train Farida's model."}, "items": [
+      {"id": "i1", "text": {"ar": "نصنع فئتين", "en": "Make two classes"}},
+      {"id": "i2", "text": {"ar": "نلتقط صورا متنوعة لكل فئة", "en": "Take varied photos of each class"}},
+      {"id": "i3", "text": {"ar": "نضع تصنيف الفئة على كل صورة", "en": "Label each photo with its class"}},
+      {"id": "i4", "text": {"ar": "نضغط زر التدريب", "en": "Press the train button"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات فحص النموذج بعد التدريب.", "en": "Order the steps to check a model after training."}, "items": [
+      {"id": "i1", "text": {"ar": "نعرض عليه صورة جديدة", "en": "Show it a new photo"}},
+      {"id": "i2", "text": {"ar": "نقرأ تخمينه ونسبة ثقته", "en": "Read its guess and confidence"}},
+      {"id": "i3", "text": {"ar": "نقرر هل نحتاج صورا أكثر تنوعا", "en": "Decide if we need more varied photos"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى ما تحتاجه كل صورة قبل التدريب.", "en": "Look at what each picture needs before training."},
+    {"ar": "هيا نفكر في عدد الصور في كل فئة.", "en": "Think about how many pictures each class has."},
+    {"ar": "هيا نفكر فيما تظهره الصور غير الشيء نفسه.", "en": "Think about what the photos show besides the object."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن تدريب النموذج؟", "en": "What did you learn about training a model?"},
+    {"ar": "هتدرب نموذجك على فئتين إيه؟", "en": "Which two classes will you train your model on?"}
+   ]
+  },
+  "ai.L09.s2": {
+   "intro": {"ar": "أهلا! الاختبار العادل بيستخدم صورا النموذج مشافهاش.", "en": "Hi! A fair test uses pictures the model never saw."},
+   "worked": {"ar": "نموذج فريدة جاب كل صور التدريب الـ40 صح. وفي 10 صور جديدة جاب 7 صح.", "en": "Farida's model got all 40 training photos right. On 10 new photos it got 7 right."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الاختبار العادل يستخدم صورا لم يرها النموذج.", "en": "A fair test uses pictures the model never saw."}, "why": {"ar": "الصور الجديدة فقط تبين أداءه في الواقع.", "en": "Only new pictures show how it works in real life."}, "wrong_why": {"ar": "لأن الصور الجديدة أسهل دائما.", "en": "Because new pictures are always easier."}},
+    {"id": "t2", "text": {"ar": "صور التدريب تجعل النموذج يبدو أفضل مما هو.", "en": "Training pictures make the model look better than it is."}, "why": {"ar": "هو تعلمها من قبل.", "en": "It already learned them."}, "wrong_why": {"ar": "لأن صور التدريب هي الأصعب.", "en": "Because training pictures are the hardest."}},
+    {"id": "t3", "text": {"ar": "صور الاختبار تبقى خارج التدريب.", "en": "Test pictures stay out of training."}, "why": {"ar": "إضافتها أولا تجعل الاختبار غير عادل.", "en": "Adding them first makes the test unfair."}, "wrong_why": {"ar": "لأن صور الاختبار يجب أن تكون بحجم مختلف.", "en": "Because test pictures must be a different size."}},
+    {"id": "t4", "text": {"ar": "كلما زادت صور الاختبار كانت النتيجة أصدق.", "en": "More test pictures give a more honest result."}, "why": {"ar": "الأخطاء تظهر أكثر في اختبار أكبر.", "en": "Mistakes show up more often in a bigger test."}, "wrong_why": {"ar": "لأن الصور الأكثر تجعل النموذج أذكى.", "en": "Because more pictures make the model smarter."}},
+    {"id": "t5", "text": {"ar": "نموذج فريدة جاب 7 صح من 10 على صور جديدة.", "en": "On unseen photos, Farida's model got 7 of 10 right."}, "why": {"ar": "هذه النتيجة الصادقة، لا 40 من 40.", "en": "That is the honest result, not 40 of 40."}, "wrong_why": {"ar": "لأن 40 رقم أكبر.", "en": "Because 40 is a bigger number."}},
+    {"id": "t6", "text": {"ar": "اختبار على 10 صور جديدة على الأقل خطة جيدة.", "en": "Testing on at least 10 unseen pictures is a good plan."}, "why": {"ar": "الصور الأكثر تكشف أكثر من صورة وحيدة.", "en": "More pictures show more than a single picture."}, "wrong_why": {"ar": "لأن العدد 10 رقم سحري.", "en": "Because 10 is a magic number."}},
+    {"id": "f1", "text": {"ar": "الاختبار بصور التدريب لا بأس به.", "en": "Testing with training pictures is fine."}, "why": {"ar": "درجة التدريب تبدو أفضل من الحقيقة.", "en": "The training score looks better than the truth."}, "wrong_why": {"ar": "لأن صور التدريب صور حقيقية.", "en": "Because training pictures are real pictures."}},
+    {"id": "f2", "text": {"ar": "صورة جديدة واحدة تكفي للاختبار.", "en": "One new picture is enough to test."}, "why": {"ar": "تخمين محظوظ واحد قد يخفي أخطاء كثيرة.", "en": "One lucky guess can hide many mistakes."}, "wrong_why": {"ar": "لأن صورة واحدة تغطي كل الحالات.", "en": "Because one picture covers every case."}},
+    {"id": "f3", "text": {"ar": "40 من 40 على صور التدريب تثبت أن النموذج يعمل.", "en": "40 of 40 on training photos proves the model works."}, "why": {"ar": "هذا يبين فقط أنه يتذكر تلك الصور.", "en": "It only shows it remembers those photos."}, "wrong_why": {"ar": "لأن 40 من 40 درجة كاملة.", "en": "Because 40 of 40 is a perfect score."}},
+    {"id": "f4", "text": {"ar": "نضيف صور الاختبار إلى التدريب قبل الاختبار.", "en": "We can add test photos to training before testing."}, "why": {"ar": "هذا يجعل الاختبار غير عادل.", "en": "That makes the test unfair."}, "wrong_why": {"ar": "لأن الصور الأكثر تفيد دائما.", "en": "Because more photos always help."}},
+    {"id": "f5", "text": {"ar": "صور من محل آخر لا تصلح للاختبار.", "en": "Photos from another shop cannot be used to test."}, "why": {"ar": "هي صور جديدة ممتازة للاختبار.", "en": "They are good unseen photos."}, "wrong_why": {"ar": "لأن النموذج يعمل في محله فقط.", "en": "Because a model only works in its own shop."}},
+    {"id": "f6", "text": {"ar": "درجة التدريب هي أصدق درجة.", "en": "The training score is the most honest score."}, "why": {"ar": "الدرجة على صور جديدة هي الصادقة.", "en": "The score on new pictures is the honest one."}, "wrong_why": {"ar": "لأن صور التدريب مرقمة.", "en": "Because training pictures are numbered."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "نموذجنا جاب كل صور التدريب صح. نعمل إيه قبل ما نثق فيه؟", "en": "Our model got every training photo right. What do we do before trusting it?"}, "options": [
+      {"id": "a", "text": {"ar": "ندربه على الصور نفسها مرة أخرى", "en": "Train it on the same photos again"}},
+      {"id": "b", "text": {"ar": "نختبره على الصور نفسها", "en": "Test it on the same photos"}},
+      {"id": "c", "text": {"ar": "نختبره على صور جديدة", "en": "Test it on new photos"}}], "answer": "c", "explain": {"ar": "الصور الجديدة بس هي اللي بتبين الحقيقة.", "en": "Only new photos show the truth."}},
+    {"id": "c2", "stem": {"ar": "أنهي صور نحتفظ بيها للاختبار؟", "en": "Which photos should we keep for the test?"}, "options": [
+      {"id": "a", "text": {"ar": "صور جديدة خارج التدريب", "en": "New photos kept out of training"}},
+      {"id": "b", "text": {"ar": "صور تدرب عليها النموذج", "en": "Photos the model trained on"}},
+      {"id": "c", "text": {"ar": "صور منسوخة من صور التدريب", "en": "Photos copied from the training tray"}}], "answer": "a", "explain": {"ar": "صور الاختبار لازم تبقى جديدة.", "en": "Test photos must be new."}},
+    {"id": "c3", "stem": {"ar": "نموذجنا جاب 6 صح من 10 صور جديدة. وجاب 40 صح من 40 صورة تدريب. إيه النتيجة الصادقة؟", "en": "Our model got 6 of 10 new photos right. It got 40 of 40 training photos right. Which is honest?"}, "options": [
+      {"id": "a", "text": {"ar": "40 من 40", "en": "40 of 40"}},
+      {"id": "b", "text": {"ar": "6 من 10", "en": "6 of 10"}},
+      {"id": "c", "text": {"ar": "الاثنان معا", "en": "Both together"}}], "answer": "b", "explain": {"ar": "النتيجة على الصور الجديدة هي 6 من 10.", "en": "The result on new photos is 6 of 10."}},
+    {"id": "c4", "stem": {"ar": "حطينا صور الاختبار في التدريب الأول. إيه المشكلة؟", "en": "We put the test photos into training first. What is the problem?"}, "options": [
+      {"id": "a", "text": {"ar": "النموذج يصبح أبطأ", "en": "The model becomes slower"}},
+      {"id": "b", "text": {"ar": "الصور تضيع", "en": "The photos get lost"}},
+      {"id": "c", "text": {"ar": "الاختبار يصبح غير عادل", "en": "The test becomes unfair"}}], "answer": "c", "explain": {"ar": "النموذج شاف الصور قبل الاختبار.", "en": "The model saw the photos before the test."}},
+    {"id": "c5", "stem": {"ar": "حد من صحابنا اختبر بصورة جديدة واحدة وبيقول إنه نجح. نقول إيه؟", "en": "A friend tests with one new photo and says it works. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "نختبر بصور جديدة أكثر", "en": "Test with more new photos"}},
+      {"id": "b", "text": {"ar": "ممتاز، صورة واحدة تكفي", "en": "Great, one is enough"}},
+      {"id": "c", "text": {"ar": "نختبر بصور التدريب", "en": "Test with the training photos"}}], "answer": "a", "explain": {"ar": "تخمين محظوظ ممكن يخبي أخطاء كتير.", "en": "One lucky guess can hide many mistakes."}},
+    {"id": "c6", "stem": {"ar": "عندنا درجتان. 40 من 40 على صور التدريب. 7 من 10 على صور جديدة. أنهي درجة نثق فيها؟", "en": "We have two scores. 40 of 40 on training photos. 7 of 10 on new photos. Which do we trust?"}, "options": [
+      {"id": "a", "text": {"ar": "40 من 40 على صور التدريب", "en": "40 of 40 on training photos"}},
+      {"id": "b", "text": {"ar": "7 من 10 على صور جديدة", "en": "7 of 10 on new photos"}},
+      {"id": "c", "text": {"ar": "الاثنتان صادقتان بالقدر نفسه", "en": "Both are equally honest"}}], "answer": "b", "explain": {"ar": "درجة الصور الجديدة هي الصادقة.", "en": "The new-photo score is the honest one."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات اختبار عادل.", "en": "Order the steps of a fair test."}, "items": [
+      {"id": "i1", "text": {"ar": "نجمع كل الصور", "en": "Collect all the photos"}},
+      {"id": "i2", "text": {"ar": "نضع 10 صور جانبا قبل التدريب", "en": "Set 10 photos aside before training"}},
+      {"id": "i3", "text": {"ar": "ندرب النموذج على باقي الصور", "en": "Train the model on the other photos"}},
+      {"id": "i4", "text": {"ar": "نختبره على 10 صور محجوزة", "en": "Test it on the 10 photos set aside"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات الوصول إلى النتيجة الصادقة.", "en": "Order the steps to reach the honest result."}, "items": [
+      {"id": "i1", "text": {"ar": "نكتب تخمين كل صورة", "en": "Write each guess"}},
+      {"id": "i2", "text": {"ar": "نقارن التخمينات بالتصنيف الحقيقي", "en": "Compare guesses to the true labels"}},
+      {"id": "i3", "text": {"ar": "نعد التخمينات الصحيحة", "en": "Count the right guesses"}},
+      {"id": "i4", "text": {"ar": "نذكر الدرجة على الصور الجديدة", "en": "Report the score on new photos"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى الصور التي رآها النموذج من قبل.", "en": "Look at which pictures the model has seen before."},
+    {"ar": "هيا نفكر فيما يظهره امتحان أسئلته محفوظة.", "en": "Think about what a quiz with memorised questions shows."},
+    {"ar": "هيا نفكر في عدد الصور التي يستخدمها الاختبار.", "en": "Think about how many pictures the test uses."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الاختبار العادل؟", "en": "What did you learn about a fair test?"},
+    {"ar": "هتحتفظ بأنهي صور للاختبار؟", "en": "Which photos will you keep for testing?"}
+   ]
+  },
+  "ai.L09.s3": {
+   "intro": {"ar": "أهلا! الدقة هي التخمينات الصح على كل التخمينات.", "en": "Hi! Accuracy is right guesses divided by all guesses."},
+   "worked": {"ar": "نموذج بيشوي جاب 15 صح من 20. الدقة 75%.", "en": "Bishoy's model got 15 right out of 20. Accuracy is 75%."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الدقة هي التخمينات الصحيحة مقسومة على كل التخمينات.", "en": "Accuracy is right guesses divided by all guesses."}, "why": {"ar": "15 صح من 20 تعطي 15 مقسومة على 20.", "en": "15 right out of 20 gives 15 divided by 20."}, "wrong_why": {"ar": "لأن الدقة تعد التخمينات الخاطئة فقط.", "en": "Because accuracy counts only the wrong guesses."}},
+    {"id": "t2", "text": {"ar": "المجموع هو التخمينات الصحيحة زائد الخاطئة.", "en": "The total is right guesses plus wrong guesses."}, "why": {"ar": "15 زائد 5 يساوي 20.", "en": "15 plus 5 makes 20."}, "wrong_why": {"ar": "لأن المجموع هو التخمينات الصحيحة فقط.", "en": "Because the total is only the right guesses."}},
+    {"id": "t3", "text": {"ar": "15 مقسومة على 20 تساوي 0.75.", "en": "15 divided by 20 is 0.75."}, "why": {"ar": "كنسبة مئوية، 0.75 هي 75%.", "en": "As a percent, 0.75 is 75%."}, "wrong_why": {"ar": "لأن 20 مقسومة على 15 تساوي 0.75.", "en": "Because 20 divided by 15 is 0.75."}},
+    {"id": "t4", "text": {"ar": "يمكن عرض الدقة كنسبة مئوية.", "en": "Accuracy can be shown as a percent."}, "why": {"ar": "0.75 في 100 تساوي 75%.", "en": "0.75 times 100 makes 75%."}, "wrong_why": {"ar": "لأن النسبة المئوية للنقود فقط.", "en": "Because percents are only for money."}},
+    {"id": "t5", "text": {"ar": "8 صح من 100 دقة أقل من 8 صح من 10.", "en": "8 right out of 100 is lower accuracy than 8 right out of 10."}, "why": {"ar": "المجموع مهم، فنقسم عليه.", "en": "The total matters, so we divide."}, "wrong_why": {"ar": "لأن 100 رقم أكبر.", "en": "Because 100 is a bigger number."}},
+    {"id": "t6", "text": {"ar": "رقم الدقة يساعدنا على مقارنة النماذج.", "en": "A number for accuracy helps us compare models."}, "why": {"ar": "نرى هل نفع التعديل.", "en": "We can see if a change helped."}, "wrong_why": {"ar": "لأن كل النماذج لها الدقة نفسها.", "en": "Because every model has the same accuracy."}},
+    {"id": "f1", "text": {"ar": "الدقة هي عدد التخمينات الصحيحة فقط.", "en": "Accuracy is only the number of right guesses."}, "why": {"ar": "نقسم على عدد كل التخمينات.", "en": "We divide by the total number of guesses."}, "wrong_why": {"ar": "لأن المجموع غير لازم.", "en": "Because the total is not needed."}},
+    {"id": "f2", "text": {"ar": "الدقة العالية تعني أن النموذج صحيح مع الجميع.", "en": "High accuracy means the model is right for everyone."}, "why": {"ar": "قد تكون الأخطاء كلها في نوع واحد.", "en": "The mistakes may all be on one kind of case."}, "wrong_why": {"ar": "لأن الأرقام العالية تغطي كل الحالات.", "en": "Because high numbers cover every case."}},
+    {"id": "f3", "text": {"ar": "15 صح من 20 دقة 15%.", "en": "15 right out of 20 is 15% accuracy."}, "why": {"ar": "15 مقسومة على 20 تساوي 75%.", "en": "15 divided by 20 is 75%."}, "wrong_why": {"ar": "لأن عدد الصح هو النسبة المئوية.", "en": "Because the right number is the percent."}},
+    {"id": "f4", "text": {"ar": "الدقة تبين الحالات التي يخطئ فيها النموذج.", "en": "Accuracy shows which cases the model gets wrong."}, "why": {"ar": "هي تخفي الحالات التي تفشل.", "en": "It hides which cases fail."}, "wrong_why": {"ar": "لأن الدقة تسرد كل خطأ.", "en": "Because accuracy lists every mistake."}},
+    {"id": "f5", "text": {"ar": "الدقة هي الخاطئة مقسومة على المجموع.", "en": "Accuracy is the wrong guesses divided by the total."}, "why": {"ar": "الدقة تعد التخمينات الصحيحة.", "en": "Accuracy counts the right guesses."}, "wrong_why": {"ar": "لأن الخاطئة أسهل في العد.", "en": "Because wrong guesses are easier to count."}},
+    {"id": "f6", "text": {"ar": "8 صح من 100 دقتها مثل 8 صح من 10.", "en": "8 right of 100 has the same accuracy as 8 right of 10."}, "why": {"ar": "8 من 10 هي 80%، و8 من 100 هي 8% فقط.", "en": "8 of 10 is 80%, and 8 of 100 is only 8%."}, "wrong_why": {"ar": "لأن في الحالتين 8 تخمينات صحيحة.", "en": "Because both have 8 right guesses."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "نموذج النباتات جاب 18 صح من 20. دقته كام؟", "en": "A plant model got 18 right out of 20. What is its accuracy?"}, "options": [
+      {"id": "a", "text": {"ar": "80%", "en": "80%"}},
+      {"id": "b", "text": {"ar": "90%", "en": "90%"}},
+      {"id": "c", "text": {"ar": "18%", "en": "18%"}}], "answer": "b", "explain": {"ar": "18 مقسومة على 20 تساوي 90%.", "en": "18 divided by 20 makes 90%."}},
+    {"id": "c2", "stem": {"ar": "نموذج الحديقة جاب 7 صح و3 غلط. كام تخمين كلهم؟", "en": "A zoo model got 7 right and 3 wrong. How many guesses in total?"}, "options": [
+      {"id": "a", "text": {"ar": "7", "en": "7"}},
+      {"id": "b", "text": {"ar": "4", "en": "4"}},
+      {"id": "c", "text": {"ar": "10", "en": "10"}}], "answer": "c", "explain": {"ar": "7 زائد 3 يساوي 10.", "en": "7 plus 3 makes 10."}},
+    {"id": "c3", "stem": {"ar": "نموذج الحملة جاب 30 صح من 40. الدقة كام؟", "en": "A charity model got 30 right out of 40. What is the accuracy?"}, "options": [
+      {"id": "a", "text": {"ar": "75%", "en": "75%"}},
+      {"id": "b", "text": {"ar": "70%", "en": "70%"}},
+      {"id": "c", "text": {"ar": "30%", "en": "30%"}}], "answer": "a", "explain": {"ar": "30 مقسومة على 40 تساوي 75%.", "en": "30 divided by 40 makes 75%."}},
+    {"id": "c4", "stem": {"ar": "النموذج الأول جاب 8 صح من 10. الثاني 8 صح من 100. أنهي أدق؟", "en": "Model one got 8 right out of 10. Model two got 8 right out of 100. Which is more accurate?"}, "options": [
+      {"id": "a", "text": {"ar": "النموذج الثاني", "en": "Model two"}},
+      {"id": "b", "text": {"ar": "النموذج الأول", "en": "Model one"}},
+      {"id": "c", "text": {"ar": "الاثنان متساويان", "en": "Both the same"}}], "answer": "b", "explain": {"ar": "8 من 10 هي 80%، و8 من 100 هي 8% بس.", "en": "8 of 10 is 80%, and 8 of 100 is only 8%."}},
+    {"id": "c5", "stem": {"ar": "نموذج دقته 90%. إيه اللي لا يقوله لنا هذا الرقم؟", "en": "A model has 90% accuracy. What does that number not tell us?"}, "options": [
+      {"id": "a", "text": {"ar": "أن أغلب تخميناته صحيحة", "en": "That most guesses are right"}},
+      {"id": "b", "text": {"ar": "أن 10 من كل 100 خطأ", "en": "That 10 of every 100 are wrong"}},
+      {"id": "c", "text": {"ar": "أي الحالات هي الخاطئة", "en": "Which cases are the wrong ones"}}], "answer": "c", "explain": {"ar": "الرقم مش بيقول الأخطاء في أنهي حالات.", "en": "The number does not say which cases fail."}},
+    {"id": "c6", "stem": {"ar": "نموذج جاب 12 صح و8 غلط. الدقة كام؟", "en": "A model got 12 right and 8 wrong. What is the accuracy?"}, "options": [
+      {"id": "a", "text": {"ar": "60%", "en": "60%"}},
+      {"id": "b", "text": {"ar": "12%", "en": "12%"}},
+      {"id": "c", "text": {"ar": "80%", "en": "80%"}}], "answer": "a", "explain": {"ar": "المجموع 20، و12 مقسومة على 20 تساوي 60%.", "en": "The total is 20, and 12 divided by 20 makes 60%."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات حساب الدقة.", "en": "Order the steps to work out accuracy."}, "items": [
+      {"id": "i1", "text": {"ar": "نعد التخمينات الصحيحة والخاطئة", "en": "Count the right and wrong guesses"}},
+      {"id": "i2", "text": {"ar": "نجمعها لنجد المجموع", "en": "Add them to find the total"}},
+      {"id": "i3", "text": {"ar": "نقسم الصحيحة على المجموع", "en": "Divide the right guesses by the total"}},
+      {"id": "i4", "text": {"ar": "نحول الناتج إلى نسبة مئوية", "en": "Change the result to a percent"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب حساب بيشوي.", "en": "Order Bishoy's calculation."}, "items": [
+      {"id": "i1", "text": {"ar": "نجمع 15 و5 فنحصل على 20 تخمينا", "en": "Add 15 and 5 to get 20 guesses"}},
+      {"id": "i2", "text": {"ar": "نقسم 15 على 20 فنحصل على 0.75", "en": "Divide 15 by 20 to get 0.75"}},
+      {"id": "i3", "text": {"ar": "نضرب 0.75 في 100 فنحصل على 75%", "en": "Multiply 0.75 by 100 to get 75%"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى عدد التخمينات التي قام بها النموذج.", "en": "Look at how many guesses the model made."},
+    {"ar": "هيا نفكر في العددين اللذين نحتاجهما.", "en": "Think about which two counts you need."},
+    {"ar": "هيا نفكر فيما قد يخفيه رقم واحد.", "en": "Think about what a single number can hide."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن الدقة؟", "en": "What did you learn about accuracy?"},
+    {"ar": "هتحسب دقة إيه في المدرسة؟", "en": "What will you work out accuracy for at school?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "نموذج صور لإعادة التدوير", "en": "A recycling photo model"},
+  "stem": {"ar": "هيا نبني نموذجا بفئتين ليوم إعادة التدوير.", "en": "Build a two-class model for recycling day."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختار فئتين، مثل الورق والبلاستيك", "en": "Choose two classes, like paper and plastic"}},
+   {"id": "p2", "text": {"ar": "نلتقط صورا متنوعة عليها تصنيف", "en": "Take varied labelled photos of objects"}},
+   {"id": "p3", "text": {"ar": "ندرب النموذج ثم نختبره بصور جديدة", "en": "Train it, then test it on new photos"}},
+   {"id": "p4", "text": {"ar": "نحسب الدقة ونكتب ما قد تخفيه", "en": "Work out accuracy and write what it hides"}}
+  ],
+  "hints": [
+   {"ar": "هيا نختار أشياء لا نحتاج فيها صور وجوه.", "en": "Choose things that need no photos of faces."},
+   {"ar": "هيا نتذكر ما يخفيه الرقم الواحد.", "en": "Remember what one number can hide."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "نموذج محطة الفضاء", "en": "The space station model"}, "stem": {"ar": "نموذجنا جاب كل صور التدريب صح. نقدر نثق فيه دلوقتي؟", "en": "Our space model got every training photo right. Can we trust it now?"}, "options": [
+    {"id": "a", "text": {"ar": "نعم، هذا يعني أنه ممتاز", "en": "Yes, this means it is perfect"}},
+    {"id": "b", "text": {"ar": "لا، نختبره بصور جديدة أولا", "en": "No, test it on new photos first"}},
+    {"id": "c", "text": {"ar": "نعم، نضيف صور تدريب أكثر", "en": "Yes, add more training photos"}}], "answer": "b", "explain": {"ar": "لازم نختبره بصور جديدة قبل ما نثق.", "en": "We test on new photos before we trust it."}},
+  {"id": "x2", "title": {"ar": "أخطاء الأطباق", "en": "The plate mistakes"}, "stem": {"ar": "دقة نموذجنا 95%، وكل أخطائه في نوع واحد من الأطباق. نعمل إيه؟", "en": "Our model has 95% accuracy. All its mistakes are on one kind of plate. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نتجاهل ذلك لأن 95% عالية جدا", "en": "Ignore it, because 95% is very high"}},
+    {"id": "b", "text": {"ar": "نزيل هذا النوع من الاختبار", "en": "Remove that kind of plate from the test"}},
+    {"id": "c", "text": {"ar": "نضيف صورا متنوعة أكثر لهذا النوع", "en": "Add more varied photos of that plate"}}], "answer": "c", "explain": {"ar": "الدقة العالية بتخفي الحالة اللي بتغلط.", "en": "High accuracy hides the case that fails."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل هي ممارسة جيدة؟", "en": "Is it good practice?"},
+  "stem": {"ar": "صنف كل عادة: ممارسة جيدة أم تحتاج إلى إصلاح؟", "en": "Sort each habit: good practice or needs fixing?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "ممارسة جيدة", "en": "Good practice"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs fixing"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "صور متنوعة في الفئتين", "en": "Varied photos in both classes"}},
+   {"id": "m2", "text": {"ar": "50 صورة في فئة و5 في الأخرى", "en": "50 photos in one class, 5 in the other"}},
+   {"id": "m3", "text": {"ar": "الاختبار على صور جديدة", "en": "Testing on new photos"}},
+   {"id": "m4", "text": {"ar": "الاختبار على صور التدريب", "en": "Testing on training photos"}},
+   {"id": "m5", "text": {"ar": "قسمة التخمينات الصحيحة على كل التخمينات", "en": "Dividing right guesses by all guesses"}},
+   {"id": "m6", "text": {"ar": "عد التخمينات الصحيحة فقط", "en": "Counting only the right guesses"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل يجعل هذا النموذج أصدق وأعدل؟", "en": "Does it make the model fairer and truer?"},
+   {"ar": "هل يخفي هذا مشكلة؟", "en": "Would this hide a problem?"}
+  ]
+ }
+}
