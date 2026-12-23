@@ -1,7 +1,7 @@
 # VP-9 plan: turn it on safely
 
 ## Goal
-The owner can try the whole site on the live server without making accounts, and knows what each switch does. A demo family (one parent, four children, one in each band) behind a staff-only flag, and a file that lists every flag with what changes, a 5 minute test and how to turn it off. The step ends with DEPLOY NOW.
+The owner can try the whole site on the live server without making accounts, and knows what each switch does. A demo family (one parent, four children, one in each band) behind a flag that only a top role can use, and a file that lists every flag with what changes, a 5 minute test and how to turn it off. The step ends with DEPLOY NOW.
 
 ## Files
 `server/routes/demo-family.mjs` (new), `server/billing/plans.mjs` (the demo family sees every level), `server/app.mjs` (the flag `DEMO_FAMILY` and the route), `src/admin-content/index.jsx` and `.css` (the Demo family card), `tests/demo-family.test.mjs`, `tests/showcase-browser.e2e.mjs`, `docs/execution/FLAGS_TO_TURN_ON.md`, `docs/execution/**`

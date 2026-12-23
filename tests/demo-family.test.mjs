@@ -8,7 +8,7 @@ import {DEMO_EMAIL, entitlementOf, missionGate, isDemoFamily} from '../server/bi
 test('flag OFF: the route answers 404 for staff, and GET says it is off', async () => {
   const t = await startAdminApp();
   try {
-    const admin = await t.staff('ADMIN');
+    const admin = await t.staff('OWNER');
     const g = await t.call('/api/admin/demo-family', {cookie: admin});
     assert.equal(g.status, 200);
     assert.deepEqual([g.data.enabled, g.data.exists], [false, false]);
@@ -17,7 +17,7 @@ test('flag OFF: the route answers 404 for staff, and GET says it is off', async 
   } finally { await t.stop(); }
 });
 
-test('staff only: a visitor, a child and a parent are refused', async () => {
+test('top role only: a visitor, a child, a parent and a narrow staff role are refused', async () => {
   const t = await startAdminApp();
   try {
     t.flag('DEMO_FAMILY', true);
@@ -26,6 +26,8 @@ test('staff only: a visitor, a child and a parent are refused', async () => {
     assert.equal((await t.call('/api/admin/demo-family', {method: 'POST', cookie: kid.learner, body: {}})).status, 403);
     assert.equal((await t.call('/api/admin/demo-family', {method: 'POST', cookie: kid.guardian, body: {}})).status, 403);
     assert.equal((await t.call('/api/admin/demo-family', {cookie: kid.guardian})).status, 403);
+    assert.equal((await t.call('/api/admin/demo-family', {method: 'POST', cookie: await t.staff('SUPPORT'), body: {}})).status, 403);
+    assert.equal((await t.call('/api/admin/demo-family', {method: 'POST', cookie: await t.staff('ADMIN'), body: {}})).status, 403);
   } finally { await t.stop(); }
 });
 
@@ -33,7 +35,7 @@ test('flag ON: one parent, four children in four bands, first questions answered
   const t = await startAdminApp();
   try {
     t.flag('DEMO_FAMILY', true);
-    const admin = await t.staff('ADMIN');
+    const admin = await t.staff('OWNER');
     const r = await t.call('/api/admin/demo-family', {method: 'POST', cookie: admin, body: {}});
     assert.equal(r.status, 200);
     assert.equal(r.data.email, DEMO_EMAIL);
@@ -69,7 +71,7 @@ test('the demo family sees every level with payments open; a real free family do
   const t = await startAdminApp();
   try {
     t.flag('DEMO_FAMILY', true);
-    const admin = await t.staff('ADMIN');
+    const admin = await t.staff('OWNER');
     const r = await t.call('/api/admin/demo-family', {method: 'POST', cookie: admin, body: {}});
     const demoChild = r.data.children[0].id;
     const guardianId = t.app.db.prepare('SELECT id FROM users WHERE email=?').get(DEMO_EMAIL).id;

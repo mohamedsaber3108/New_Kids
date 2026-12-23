@@ -5,7 +5,7 @@
 - Open `docs/execution/FLAGS_TO_TURN_ON.md`: all 20 flags, what each changes, a 5 minute test, and how to turn it off, plus a suggested order.
 
 ## Tests
-- `tests/demo-family.test.mjs`: 5 tests (flag off gives 404, staff only, four bands with placement and preferences, a new password each time that is stored as a hash and kept out of the audit log, no second family, every level open for the demo family and not for a real free family, and the flags file lists every flag of the database with a change, a test and a way to turn off).
+- `tests/demo-family.test.mjs`: 5 tests (flag off gives 404, top role only, four bands with placement and preferences, a new password each time that is stored as a hash and kept out of the audit log, no second family, every level open for the demo family and not for a real free family, and the flags file lists every flag of the database with a change, a test and a way to turn off).
 - `tests/showcase-browser.e2e.mjs`: SHOWCASE 24 passed, 0 failed (the card says flag off and the button is disabled; with the flag on it makes four children and shows the password once, which signs in).
 - Numbers of `npm test`, `verify:browser` and the gates: see the PR body.
 
