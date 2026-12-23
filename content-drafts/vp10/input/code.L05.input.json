@@ -1,0 +1,756 @@
+{
+ "domain": "code",
+ "level": 5,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L05.s1",
+   "name": {
+    "ar": "يحرك شخصية",
+    "en": "Animate a character"
+   },
+   "card": {
+    "skill_id": "code.L05.s1",
+    "key_idea_en": "Animation is quickly showing pictures that change a little, with short waits so eyes can see them.",
+    "key_idea_ar": "التحريك يعني نغير الصور شوية شوية بسرعة، مع وقفة صغيرة عشان العين تشوف.",
+    "why_it_matters_en": "Changing costumes and moving together makes characters look alive.",
+    "why_it_matters_ar": "لما نغير الشكل ونحرك مع بعض الشخصية تبان كأنها عايشة.",
+    "vocabulary": [
+     {
+      "en": "costume",
+      "ar": "زي (شكل)"
+     },
+     {
+      "en": "animate",
+      "ar": "يحرك"
+     },
+     {
+      "en": "next costume",
+      "ar": "الزي اللي بعده"
+     },
+     {
+      "en": "wait",
+      "ar": "يستنى"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does [move 10] do?",
+     "question_ar": "[تحرك 10] بتعمل إيه؟",
+     "expected": "The character moves 10 steps."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L05.s1.1",
+      "belief_en": "Changing costumes with no wait will show a smooth walk.",
+      "belief_ar": "لو غيرنا الزي من غير ما نستنى المشية هتبان حلوة.",
+      "fix_en": "Run repeat 10 [next costume] with no wait: it flashes too fast. Add wait 0.1 and compare."
+     },
+     {
+      "id": "mc.code.L05.s1.2",
+      "belief_en": "The character must be redrawn by hand for each step.",
+      "belief_ar": "لازم أرسم الشخصية من الأول في كل خطوة.",
+      "fix_en": "Show that 2 costumes swapped again and again make a walking effect."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Shahd's camel has 2 costumes: legs open and legs closed. She wants it to walk across the desert.",
+     "steps_en": [
+      "Script: [repeat 10] [next costume] [move 10] [wait 0.1].",
+      "Each round the costume swaps, the camel moves 10 steps, then waits 0.1 seconds.",
+      "After 10 rounds the camel moved 100 steps and swapped costumes 10 times.",
+      "Total time is about 1 second (10 × 0.1)."
+     ],
+     "answer_en": "The camel walks 100 steps in about 1 second with moving legs.",
+     "summary_ar": "الجمل اتحرك 100 خطوة وغير رجليه 10 مرات في حوالي ثانية."
+    },
+    "concrete_representation": "A flip-book made of 4 small papers with a stick figure drawn slightly differently on each.",
+    "transfer_contexts": [
+     "Cartoons on TV are many pictures shown fast.",
+     "The moving lights on a shop sign in the street."
+    ],
+    "mastery_evidence": [
+     "Uses next costume with a wait inside a loop.",
+     "Adjusts the wait to make the animation slower or faster.",
+     "Explains why the wait is needed."
+    ],
+    "accuracy_notes": [
+     "Without a wait, a loop of costume changes runs too fast to see clearly.",
+     "'Total time' estimates ignore tiny run time; say 'about'."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concepts 'loops' and 'sequence'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L05.s2",
+   "name": {
+    "ar": "يجمع التكرار والأحداث",
+    "en": "Combine loops and events"
+   },
+   "card": {
+    "skill_id": "code.L05.s2",
+    "key_idea_en": "Different scripts can run at the same time, so a loop can keep going while an event starts another action.",
+    "key_idea_ar": "ممكن أكتر من برنامج يشتغلوا مع بعض: تكرار شغال وحدث بيبدأ حركة تانية.",
+    "why_it_matters_en": "Games need things moving all the time while players press keys.",
+    "why_it_matters_ar": "الألعاب محتاجة حاجات بتتحرك على طول وفي نفس الوقت اللاعب بيدوس زراير.",
+    "vocabulary": [
+     {
+      "en": "forever",
+      "ar": "على طول"
+     },
+     {
+      "en": "event",
+      "ar": "حدث"
+     },
+     {
+      "en": "at the same time",
+      "ar": "في نفس الوقت"
+     },
+     {
+      "en": "script",
+      "ar": "برنامج صغير"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does a forever loop do?",
+     "question_ar": "'على طول' بتعمل إيه؟",
+     "expected": "It repeats its inside again and again without stopping."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L05.s2.1",
+      "belief_en": "A forever loop must finish before a key press can work.",
+      "belief_ar": "لازم 'على طول' يخلص الأول قبل ما زرار الكيبورد يشتغل.",
+      "fix_en": "Run a forever-walk script and press the jump key: the cat jumps while still walking."
+     },
+     {
+      "id": "mc.code.L05.s2.2",
+      "belief_en": "All the blocks must be in one long script.",
+      "belief_ar": "كل القطع لازم تبقى في برنامج واحد طويل.",
+      "fix_en": "Split into two scripts with two events and show each one handles its own job."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Seif's fish swims all the time. When the up arrow is pressed it goes up.",
+     "steps_en": [
+      "Script 1: [when green flag clicked] [forever] [move 5] [if on edge, bounce].",
+      "Script 2: [when up arrow key pressed] [change y by 20].",
+      "Flag clicked: script 1 starts and keeps going.",
+      "Seif presses up: script 2 runs once while script 1 keeps swimming."
+     ],
+     "answer_en": "The fish keeps swimming and moves up 20 each time the arrow is pressed.",
+     "summary_ar": "السمكة بتعوم على طول، وكل ما سيف يدوس فوق بتطلع 20."
+    },
+    "concrete_representation": "Two children act it out: one walks in a circle all the time (forever), the other claps; at each clap the walker hops without stopping the walk.",
+    "transfer_contexts": [
+     "A fan keeps spinning while you press its speed button.",
+     "Music plays in a car while the driver uses the indicator."
+    ],
+    "mastery_evidence": [
+     "Builds a forever loop and a separate event script in the same sprite.",
+     "Explains that both scripts run together.",
+     "Fixes a project where a needed action was stuck after a forever loop."
+    ],
+    "accuracy_notes": [
+     "Blocks placed after a forever loop in the same script never run.",
+     "Scratch-like environments run scripts concurrently; do not claim they take turns visibly."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concepts 'events' and 'parallelism'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L05.s3",
+   "name": {
+    "ar": "يضبط التوقيت",
+    "en": "Use timing and waits"
+   },
+   "card": {
+    "skill_id": "code.L05.s3",
+    "key_idea_en": "A wait block pauses the script for some seconds, so I can control when things happen.",
+    "key_idea_ar": "قطعة 'استنى' بتوقف البرنامج كام ثانية، فأقدر أتحكم امتى الحاجة تحصل.",
+    "why_it_matters_en": "Good timing makes stories and games easy to follow.",
+    "why_it_matters_ar": "التوقيت الصح بيخلي القصة واللعبة مفهومة.",
+    "vocabulary": [
+     {
+      "en": "wait",
+      "ar": "يستنى"
+     },
+     {
+      "en": "second",
+      "ar": "ثانية"
+     },
+     {
+      "en": "timing",
+      "ar": "توقيت"
+     },
+     {
+      "en": "pause",
+      "ar": "وقفة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does repeat 4 do?",
+     "question_ar": "تكرار 4 بيعمل إيه؟",
+     "expected": "It runs the inside 4 times."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L05.s3.1",
+      "belief_en": "A wait block makes the character move slower.",
+      "belief_ar": "'استنى' بتخلي الشخصية تمشي أبطأ في الخطوة نفسها.",
+      "fix_en": "Show that during a wait the character does not move at all; it pauses, then continues."
+     },
+     {
+      "id": "mc.code.L05.s3.2",
+      "belief_en": "wait 0.5 inside repeat 4 waits 0.5 seconds in total.",
+      "belief_ar": "استنى 0.5 جوه تكرار 4 يعني نص ثانية بس في الكل.",
+      "fix_en": "Count aloud while tracing: 0.5, 1, 1.5, 2 seconds."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Rahma's traffic light shows red, then green. Script: [repeat 4] [switch to red] [wait 0.5] [switch to green] [wait 0.5].",
+     "steps_en": [
+      "Each round: red for 0.5 seconds, then green for 0.5 seconds = 1 second.",
+      "4 rounds × 1 second = about 4 seconds.",
+      "The light changes colour 8 times in all."
+     ],
+     "answer_en": "About 4 seconds, with 8 colour changes.",
+     "summary_ar": "كل لفة ثانية، و4 لفات يبقى حوالي 4 ثواني."
+    },
+    "concrete_representation": "A sand timer or counting '1 kofta, 2 kofta' aloud while one child holds a pose.",
+    "transfer_contexts": [
+     "Waiting for the green man before crossing the street.",
+     "Waiting for the kettle before pouring tea."
+    ],
+    "mastery_evidence": [
+     "Places waits so actions happen in the planned order and speed.",
+     "Calculates total wait time for a small loop.",
+     "Explains that wait pauses the script, not the whole project."
+    ],
+    "accuracy_notes": [
+     "A wait pauses only its own script; other scripts keep running.",
+     "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concept 'sequence'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L05.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L05.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L05.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L05.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L05.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L05.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Blocks placed after a forever loop in the same script never run.",
+    "Scratch-like environments run scripts concurrently; do not claim they take turns visibly."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L05.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Blocks placed after a forever loop in the same script never run.",
+    "Scratch-like environments run scripts concurrently; do not claim they take turns visibly."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L05.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Blocks placed after a forever loop in the same script never run.",
+    "Scratch-like environments run scripts concurrently; do not claim they take turns visibly."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L05.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Blocks placed after a forever loop in the same script never run.",
+    "Scratch-like environments run scripts concurrently; do not claim they take turns visibly."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L05.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A wait pauses only its own script; other scripts keep running.",
+    "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L05.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A wait pauses only its own script; other scripts keep running.",
+    "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L05.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A wait pauses only its own script; other scripts keep running.",
+    "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L05.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A wait pauses only its own script; other scripts keep running.",
+    "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L05.s1",
+    "code.L05.s2",
+    "code.L05.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'.",
+    "Blocks placed after a forever loop in the same script never run.",
+    "Scratch-like environments run scripts concurrently; do not claim they take turns visibly.",
+    "A wait pauses only its own script; other scripts keep running.",
+    "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L05.s1",
+    "code.L05.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'.",
+    "Blocks placed after a forever loop in the same script never run.",
+    "Scratch-like environments run scripts concurrently; do not claim they take turns visibly."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L05.s3",
+    "code.L05.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "A wait pauses only its own script; other scripts keep running.",
+    "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds.",
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L05.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L05.s1",
+    "code.L05.s2",
+    "code.L05.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Without a wait, a loop of costume changes runs too fast to see clearly.",
+    "'Total time' estimates ignore tiny run time; say 'about'.",
+    "Blocks placed after a forever loop in the same script never run.",
+    "Scratch-like environments run scripts concurrently; do not claim they take turns visibly.",
+    "A wait pauses only its own script; other scripts keep running.",
+    "Use decimals 0.5 and 0.1 only; keep totals to whole or half seconds."
+   ]
+  }
+ ]
+}

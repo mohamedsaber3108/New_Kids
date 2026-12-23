@@ -55,7 +55,11 @@ const evaluate=async expr=>(await cdp('Runtime.evaluate',{expression:expr,return
 async function waitFor(expr,ms=15000){const end=Date.now()+ms;while(Date.now()<end){try{if(await evaluate(expr))return true}catch{}await sleep(200)}return false}
 async function viewport(width,height=900){await cdp('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600})}
 async function setSession(cookieValue){await cdp('Network.clearBrowserCookies');const [name,value]=cookieValue.split('=');await cdp('Network.setCookie',{name,value,url:base,httpOnly:true,sameSite:'Strict'})}
-async function open(path,lang){await cdp('Page.navigate',{url:base+'/'});await waitFor("document.readyState==='complete'");if(lang)await evaluate(`localStorage.setItem('usamkids-lang','${lang}')`);await cdp('Page.navigate',{url:base+path});await waitFor("document.readyState==='complete'")}
+// Each navigation is waited for until the NEW document is the current one: the old document is marked first, and the new one has no mark.
+// The language is written by a script that runs at the start of the new document, before the app reads it. Writing it from the page that is being left
+// (or from the page just loaded) lets the app write its own language back afterwards: under load that gave a page in the wrong language.
+async function go(url){try{await evaluate('window.__leaving=true')}catch{}await cdp('Page.navigate',{url});await waitFor("!window.__leaving&&document.readyState==='complete'")}
+async function open(path,lang){let id=null;if(lang)id=(await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`try{localStorage.setItem('usamkids-lang','${lang}')}catch(e){}`})).identifier;await go(base+path);if(id)await cdp('Page.removeScriptToEvaluateOnNewDocument',{identifier:id})}
 async function shot(name){const {cssContentSize:s}=await cdp('Page.getLayoutMetrics');const {data}=await cdp('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width:Math.ceil(s.width),height:Math.min(6000,Math.ceil(s.height)),scale:1}});const file=join(shots,name+'.png');writeFileSync(file,Buffer.from(data,'base64'));return file}
 const clickExact=labels=>evaluate(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>${JSON.stringify(labels)}.includes(x.textContent.trim())&&!x.disabled);if(!b)return false;b.click();return true})()`);
 const noOverflow="document.documentElement.scrollWidth<=window.innerWidth+1";
@@ -67,7 +71,7 @@ try{
  // ===== Learner: real Hint clicks =====
  await setSession(learner);
  await open('/app/missions/coding-square/run','en');
- ok('mission session player opens in the browser',await waitFor("location.pathname.includes('/run/session-')&&[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Hint')"),await evaluate('location.pathname'));
+ {const seen=await waitFor("location.pathname.includes('/run/session-')&&[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Hint')");ok('mission session player opens in the browser',seen,JSON.stringify({path:await evaluate('location.pathname'),text:String(await evaluate('document.body.innerText')||'').slice(0,500)}))}
  const hintText=(await import('../src/data.js')).missions.find(m=>m.id==='coding-square').questions[0].hintEn;
  ok('hint text hidden before the click',!(await evaluate(bodyHas(hintText))));
  const before=hintCount();
@@ -109,12 +113,13 @@ try{
    await viewport(width);
    await open('/guardian/children/'+childId+'/progress',lang);
    const insightTitle=lang==='en'?'Learning insights':'رؤى التعلّم';
-   ok(`[${lang} ${width}px] Progress tab shows learning insights`,await waitFor(bodyHas(insightTitle)));
+   {const seen=await waitFor(bodyHas(insightTitle));ok(`[${lang} ${width}px] Progress tab shows learning insights`,seen,JSON.stringify({path:await evaluate('location.pathname'),lang:await evaluate("localStorage.getItem('usamkids-lang')"),state:await evaluate('document.readyState'),text:String(await evaluate('document.body.innerText')||'').slice(0,400)}))}
+   ok(`[${lang} ${width}px] the child's page asks for the overview once (not again when the list of children arrives)`,await evaluate("performance.getEntriesByType('resource').filter(r=>/\\/guardian\\/children\\/[^/]+\\/overview/.test(r.name)).length")===1,await evaluate("performance.getEntriesByType('resource').filter(r=>r.name.includes('/overview')).map(r=>r.name).join(' ')"));
    ok(`[${lang} ${width}px] Progress tab has no horizontal overflow`,await evaluate(noOverflow),await evaluate('document.documentElement.scrollWidth+"/"+window.innerWidth'));
    await shot(`guardian-progress-${lang}-${width}`);
    await open('/guardian/children/'+childId+'/activity',lang);
    const hintsTitle=lang==='en'?'Hints used':'التلميحات المستخدمة',weeklyTitle=lang==='en'?'Tracked activity, last 7 days':'النشاط المتتبَّع خلال آخر ٧ أيام';
-   ok(`[${lang} ${width}px] Activity tab shows weekly activity + hints`,await waitFor(bodyHas(hintsTitle))&&await evaluate(bodyHas(weeklyTitle)));
+   {const seen=await waitFor(bodyHas(hintsTitle));const weekly=await evaluate(bodyHas(weeklyTitle));ok(`[${lang} ${width}px] Activity tab shows weekly activity + hints`,seen&&weekly,JSON.stringify({seen,weekly,path:await evaluate("location.pathname"),text:String(await evaluate("document.body.innerText")||"").slice(0,300)}))}
    ok(`[${lang} ${width}px] Activity tab has no horizontal overflow`,await evaluate(noOverflow),await evaluate('document.documentElement.scrollWidth+"/"+window.innerWidth'));
    if(lang==='en'&&width===1280)ok('Activity tab shows the 3 recorded hints',await evaluate(bodyHas('3 in the last 7 days')),await evaluate("document.body.innerText.match(/\\d+ in the last 7 days/)?.[0]"));
    if(lang==='ar')ok(`[ar ${width}px] page direction is RTL`,await evaluate("getComputedStyle(document.querySelector('.guardian-insights')||document.body).direction==='rtl'"));
@@ -124,7 +129,7 @@ try{
  // ===== Guardian: Live AI opt-in honest unavailable state (approved change 2) =====
  await viewport(1280);await open('/guardian/children/'+childId+'/safety','en');
  const liveAi="[...document.querySelectorAll('label')].find(l=>l.textContent.includes('Allow live AI replies'))";
- ok('Live AI checkbox present, off, and disabled (no provider)',await waitFor(`!!${liveAi}`)&&await evaluate(`${liveAi}.querySelector('input').checked===false&&${liveAi}.querySelector('input').disabled===true`));
+ {const found=await waitFor(`!!${liveAi}`);const state=await evaluate(`(()=>{const i=${liveAi}?.querySelector('input');return i?{checked:i.checked,disabled:i.disabled}:null})()`);ok('Live AI checkbox present, off, and disabled (no provider)',found&&state&&state.checked===false&&state.disabled===true,JSON.stringify({found,state,path:await evaluate('location.pathname'),text:String(await evaluate('document.body.innerText')||'').slice(0,500)}))}
  ok('Live AI unavailable message shown',await waitFor(bodyHas('Live AI is not available on this server right now')));
  await shot('guardian-safety-en-1280');
  ok('no uncaught page errors on the last screen',await evaluate("!document.querySelector('.form-error[role=alert]')"));

@@ -556,9 +556,11 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
           if(!requireRole(res,s,['LEARNER']))return;if(limited('companion:'+s.learner_id,30))return fail(res,429,'rate_limited');
           const b=await body(req);if(typeof b.companionId!=='string'||!companions.some(c=>c.id===b.companionId))return fail(res,400,'invalid_companion');
           const row=db.prepare('SELECT preferences_json FROM learner_preferences WHERE learner_id=?').get(s.learner_id);if(!row)return fail(res,409,'onboarding_required');
-          const preferences={...JSON.parse(row.preferences_json),companion:b.companionId};
+          // VP-6 (owner decision D37): the child chooses how old the friend looks, 6 to 15, with a slider. A whole number only; no free text.
+          if(b.lookAge!==undefined&&!(Number.isInteger(b.lookAge)&&b.lookAge>=6&&b.lookAge<=15))return fail(res,400,'invalid_look_age');
+          const preferences={...JSON.parse(row.preferences_json),companion:b.companionId,...(b.lookAge===undefined?{}:{companionLookAge:b.lookAge})};
           db.prepare('UPDATE learner_preferences SET preferences_json=?,updated_at=? WHERE learner_id=?').run(JSON.stringify(preferences),now(),s.learner_id);
-          return json(res,200,{companion:b.companionId});
+          return json(res,200,{companion:b.companionId,...(b.lookAge===undefined?{}:{lookAge:b.lookAge})});
         }
         if(method==='POST'&&p==='/api/learner/preferences'){
           if(!requireRole(res,s,['LEARNER']))return;

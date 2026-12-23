@@ -1,0 +1,1733 @@
+{
+  "domain": "code",
+  "level": 5,
+  "skills": {
+    "code.L05.s1": {
+      "intro": {
+        "ar": "الصور اللي بتتغير شوية شوية بتعمل تحريك.",
+        "en": "Pictures that change a little make animation."
+      },
+      "worked": {
+        "ar": "الجمل يبدل زيه ويتحرك 10 ويستنى. يكرر 10 مرات.",
+        "en": "The camel swaps, moves 10, then waits. It repeats 10 times."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "التحريك يعرض صورا تتغير قليلا.",
+            "en": "Animation shows pictures that change a little."
+          },
+          "why": {
+            "ar": "التغيير السريع يجعل الصورة تبدو حية.",
+            "en": "Fast changes make the picture look alive."
+          },
+          "wrong_why": {
+            "ar": "لأن الكمبيوتر يرسم صورا جديدة وحده.",
+            "en": "Because the computer draws new pictures alone."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الزي هو شكل واحد للشخصية.",
+            "en": "A costume is one look of a character."
+          },
+          "why": {
+            "ar": "تغيير الزي يغير مظهر الشخصية.",
+            "en": "Changing costumes changes how it looks."
+          },
+          "wrong_why": {
+            "ar": "لأن الزي هو شخصية جديدة.",
+            "en": "Because a costume is a new character."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "التكرار يستطيع تبديل الأزياء مرة بعد مرة.",
+            "en": "A loop can swap costumes again and again."
+          },
+          "why": {
+            "ar": "تكرار واحد يغني عن خطوات كثيرة.",
+            "en": "One loop replaces many hand-made steps."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار يجعل الصور ترسم نفسها.",
+            "en": "Because loops make pictures draw themselves."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "2 زي يتبدلان مرة بعد مرة يصنعان مشيا.",
+            "en": "2 costumes swapped again and again make walking."
+          },
+          "why": {
+            "ar": "تبدو الأرجل كأنها تتحرك.",
+            "en": "The legs look like they move."
+          },
+          "wrong_why": {
+            "ar": "لأننا نرسم الجمل من جديد لكل خطوة.",
+            "en": "Because we redraw the camel for every step."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "جمل شهد يبدل أزياءه 10 مرات.",
+            "en": "Shahd's camel swaps costumes 10 times."
+          },
+          "why": {
+            "ar": "التكرار يعمل 10 مرات.",
+            "en": "The loop repeats 10 times."
+          },
+          "wrong_why": {
+            "ar": "لأن عنده 10 أزياء.",
+            "en": "Because it has 10 costumes."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "تحرك 10 في 10 لفات يساوي 100 خطوة.",
+            "en": "Move 10 in 10 rounds is 100 steps."
+          },
+          "why": {
+            "ar": "10 لفات في 10 خطوات يساوي 100.",
+            "en": "10 rounds times 10 steps is 100."
+          },
+          "wrong_why": {
+            "ar": "لأن الانتظار يضيف خطوات زائدة.",
+            "en": "Because the wait adds extra steps."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "لا نحتاج إلى انتظار بين تغييرات الأزياء.",
+            "en": "No wait is needed between costume changes."
+          },
+          "why": {
+            "ar": "من دون انتظار تومض الأزياء بسرعة كبيرة.",
+            "en": "Without a wait, they flash too fast."
+          },
+          "wrong_why": {
+            "ar": "لأن الكمبيوتر أبطأ من العين.",
+            "en": "Because the computer is slower than eyes."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "يجب أن أرسم الشخصية من جديد لكل خطوة.",
+            "en": "I must redraw the character for each step."
+          },
+          "why": {
+            "ar": "زيان يتبدلان مرة بعد مرة يصنعان مشيا.",
+            "en": "Two costumes swapped again make walking."
+          },
+          "wrong_why": {
+            "ar": "لأن الزي لا يمكن استخدامه مرتين.",
+            "en": "Because a costume cannot be used twice."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "الانتظار 0.1 ثانية وقت طويل جدا.",
+            "en": "A wait of 0.1 seconds is very long."
+          },
+          "why": {
+            "ar": "هو وقفة صغيرة فقط.",
+            "en": "It is only a tiny pause."
+          },
+          "wrong_why": {
+            "ar": "لأن 0.1 أكبر من 1.",
+            "en": "Because 0.1 is bigger than 1."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "الجمل يمشي 100 خطوة في 10 ثوان.",
+            "en": "The camel walks 100 steps in 10 seconds."
+          },
+          "why": {
+            "ar": "يستغرق حوالي 1 ثانية.",
+            "en": "It takes about 1 second."
+          },
+          "wrong_why": {
+            "ar": "لأن كل لفة تأخذ ثانية كاملة.",
+            "en": "Because each round takes a whole second."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "التحريك يحتاج صورة جديدة كل ثانية.",
+            "en": "Animation needs a new picture each second."
+          },
+          "why": {
+            "ar": "أزياء قليلة تتبدل بسرعة وتكفي.",
+            "en": "A few costumes swapped quickly are enough."
+          },
+          "wrong_why": {
+            "ar": "لأن الصورة الواحدة لا تكفي ثانية كاملة.",
+            "en": "Because one picture cannot last a whole second."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "قطعة الانتظار تجعل الجمل يمشي أسرع.",
+            "en": "The wait block makes the camel walk faster."
+          },
+          "why": {
+            "ar": "الانتظار يضيف وقفة صغيرة فقط.",
+            "en": "Waiting only adds a small pause."
+          },
+          "wrong_why": {
+            "ar": "لأن الوقفة تساعد الأرجل على الحركة.",
+            "en": "Because a pause helps the legs move."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "أزياء المركب تومض بسرعة. إيه اللي يساعد؟",
+            "en": "The boat's costumes flash too fast. What helps?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نبدل الأزياء بسرعة أكبر",
+                "en": "Swap costumes even faster"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قطعة انتظار قصيرة",
+                "en": "A short wait block"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نضيف قطع تحرك أكثر",
+                "en": "Add more move blocks"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الانتظار يعطي العين وقتا لترى كل زي.",
+            "en": "A wait lets eyes see each costume."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "كرر 10: الزي التالي، انتظر 0.1. كام الوقت؟",
+            "en": "Repeat 10: next costume, wait 0.1. How long?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "حوالي 10 ثوان",
+                "en": "About 10 seconds"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "حوالي 0.1 ثانية",
+                "en": "About 0.1 seconds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "حوالي 1 ثانية",
+                "en": "About 1 second"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "10 لفات في 0.1 تساوي حوالي 1.",
+            "en": "10 rounds times 0.1 is about 1."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "للبقرة 2 زي. إزاي نخليها تمشي؟",
+            "en": "A cow has 2 costumes. How do we make it walk?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نبدلهما في تكرار مع انتظار",
+                "en": "Swap them in a loop with waits"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نستخدم زيا واحدا بلا تكرار",
+                "en": "Use one costume and no loop"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نرسم بقرة جديدة لكل خطوة",
+                "en": "Draw a new cow for every step"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "التبديل المتكرر مع الانتظار يصنع المشي.",
+            "en": "Swapping with waits makes a walk."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "كرر 5: تحرك 10، انتظر 0.1. كام خطوة؟",
+            "en": "Repeat 5: move 10, wait 0.1. How many steps?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "50 خطوة",
+                "en": "50 steps"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "10 خطوات",
+                "en": "10 steps"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "15 خطوة",
+                "en": "15 steps"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "5 لفات في 10 خطوات تساوي 50.",
+            "en": "5 rounds times 10 steps is 50."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "الجمل ما فيهوش انتظار بين الأزياء. إيه اللي نشوفه؟",
+            "en": "The camel has no wait between costumes. What do we see?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "مشية سلسة",
+                "en": "A smooth walk"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "وميض سريع جدا",
+                "en": "A flash too fast"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "مشية بطيئة",
+                "en": "A slow walk"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "من غير انتظار مفيش وقت نشوف.",
+            "en": "No wait means no time to see."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "ليه بنستخدم التكرار مع الأزياء؟",
+            "en": "Why do we use a loop for costumes?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لنرسم كل خطوة بأيدينا",
+                "en": "To draw each step by hand"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لنجعل الجمل يمشي من دون انتظار",
+                "en": "To let the camel walk with no wait"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لنبدل الأزياء مرة بعد مرة",
+                "en": "To swap costumes again and again"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "التكرار يبدل الأزياء من غير رسم جديد.",
+            "en": "A loop swaps costumes without new drawing."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب الخطوات لتحرك الجمل.",
+            "en": "Order the steps to animate a camel."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ارسم 2 زي: أرجل مفتوحة وأرجل مغلقة.",
+                "en": "Draw 2 costumes: legs open, legs closed."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "ضع الزي التالي داخل قطعة تكرار.",
+                "en": "Put next costume inside a repeat."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أضف داخلها انتظارا قصيرا.",
+                "en": "Add a short wait inside it."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "شغل البرنامج وراقب الأرجل.",
+                "en": "Run it and watch the legs."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث في لفة واحدة.",
+            "en": "Order what happens in one round."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "الزي يتبدل إلى التالي.",
+                "en": "The costume swaps to the next one."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الجمل يتحرك 10 خطوات.",
+                "en": "The camel moves 10 steps."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "البرنامج ينتظر 0.1 ثانية.",
+                "en": "The script waits 0.1 seconds."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "تبدأ اللفة التالية.",
+                "en": "The next round starts."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما تحتاجه العين لترى الصور.",
+          "en": "Think about what eyes need to see pictures."
+        },
+        {
+          "ar": "فكر في سرعة تغير الأزياء.",
+          "en": "Think about how fast the costumes change."
+        },
+        {
+          "ar": "فكر فيما يوقف البرنامج قليلا.",
+          "en": "Think about what pauses a script."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ما الذي حركته اليوم؟",
+          "en": "What did you animate today?"
+        },
+        {
+          "ar": "أي شخصية ستحركها بعد ذلك؟",
+          "en": "Which character will you animate next?"
+        }
+      ]
+    },
+    "code.L05.s2": {
+      "intro": {
+        "ar": "2 برامج تقدر تشتغل في نفس الوقت.",
+        "en": "2 scripts can run at the same time."
+      },
+      "worked": {
+        "ar": "سمكة سيف بتعوم. سهم فوق بيطلعها.",
+        "en": "Seif's fish swims. Up arrow moves it up."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "2 برامج يمكن أن تعمل في الوقت نفسه.",
+            "en": "2 scripts can run at the same time."
+          },
+          "why": {
+            "ar": "كل برنامج يؤدي عمله الخاص.",
+            "en": "Each script does its own job."
+          },
+          "wrong_why": {
+            "ar": "لأن برنامجا ينتظر البرنامج الآخر.",
+            "en": "Because one script waits for the other."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "كرر دائما يستمر بينما الأزرار تعمل.",
+            "en": "Forever keeps going while keys still work."
+          },
+          "why": {
+            "ar": "ضغط الزر يبدأ برنامجا آخر.",
+            "en": "A key press starts another script."
+          },
+          "wrong_why": {
+            "ar": "لأن كرر دائما يتوقف ليعمل الزر.",
+            "en": "Because forever stops to let keys work."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "سمكة سيف تستمر في العوم عند ضغط فوق.",
+            "en": "Seif's fish keeps swimming when up is pressed."
+          },
+          "why": {
+            "ar": "العوم برنامج، وفوق برنامج آخر.",
+            "en": "Swimming is one script; up is another."
+          },
+          "wrong_why": {
+            "ar": "لأن ضغط فوق يوقف العوم قليلا.",
+            "en": "Because pressing up pauses the swimming."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "لكل حدث برنامج خاص به.",
+            "en": "Each event can have its own script."
+          },
+          "why": {
+            "ar": "كل برنامج يؤدي عمله.",
+            "en": "Each script handles its own job."
+          },
+          "wrong_why": {
+            "ar": "لأن كل القطع يجب أن تكون في برنامج واحد.",
+            "en": "Because all blocks must be in one script."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "ضغط فوق يحرك السمكة 20 إلى الأعلى.",
+            "en": "Pressing up moves the fish up 20."
+          },
+          "why": {
+            "ar": "برنامج الزر يعمل مرة لكل ضغطة.",
+            "en": "The key script runs once per press."
+          },
+          "wrong_why": {
+            "ar": "لأنه يحرك السمكة إلى الأعلى دائما.",
+            "en": "Because it moves the fish up forever."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "المروحة تدور بينما أضغط زر السرعة.",
+            "en": "A fan keeps spinning while I press speed."
+          },
+          "why": {
+            "ar": "الدوران والضغط يحدثان معا.",
+            "en": "Spinning and pressing happen together."
+          },
+          "wrong_why": {
+            "ar": "لأن المروحة تتوقف أثناء الضغط.",
+            "en": "Because the fan stops while I press."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "كرر دائما يجب أن ينتهي قبل أن يعمل الزر.",
+            "en": "Forever must finish before a key press works."
+          },
+          "why": {
+            "ar": "الأزرار تعمل بينما كرر دائما مستمر.",
+            "en": "Keys work while forever keeps going."
+          },
+          "wrong_why": {
+            "ar": "لأن كرر دائما يحجز لوحة المفاتيح.",
+            "en": "Because forever blocks the keyboard."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "كل القطع يجب أن تكون في برنامج طويل.",
+            "en": "All blocks must be in one long script."
+          },
+          "why": {
+            "ar": "برنامجان قصيران يؤديان عملين.",
+            "en": "Two short scripts can do two jobs."
+          },
+          "wrong_why": {
+            "ar": "لأن البرامج المنفصلة لا تشترك في شخصية.",
+            "en": "Because separate scripts cannot share a sprite."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "القطع بعد كرر دائما ستعمل قريبا.",
+            "en": "Blocks after a forever loop will run soon."
+          },
+          "why": {
+            "ar": "كرر دائما لا ينتهي، فلا تعمل أبدا.",
+            "en": "Forever never ends, so they never run."
+          },
+          "wrong_why": {
+            "ar": "لأن كرر دائما يتوقف بعد وقت قصير.",
+            "en": "Because forever stops after a short time."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "السمكة تتوقف عن العوم عند ضغط فوق.",
+            "en": "The fish stops swimming when up is pressed."
+          },
+          "why": {
+            "ar": "العوم يستمر بينما برنامج الزر يعمل.",
+            "en": "Swimming goes on while the key script runs."
+          },
+          "wrong_why": {
+            "ar": "لأن برنامجا واحدا فقط يستطيع العمل.",
+            "en": "Because only one script can run."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "ضغط فوق يحرك السمكة إلى الأعلى دائما.",
+            "en": "Pressing up moves the fish up forever."
+          },
+          "why": {
+            "ar": "تتحرك 20 مرة واحدة لكل ضغطة.",
+            "en": "It moves up 20 once per press."
+          },
+          "wrong_why": {
+            "ar": "لأن برنامج الزر فيه كرر دائما.",
+            "en": "Because the key script contains forever."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "البرامج تعمل بالتناوب، فيتوقف أحدها.",
+            "en": "Scripts take turns, so one waits."
+          },
+          "why": {
+            "ar": "كلاهما يعمل في الوقت نفسه.",
+            "en": "Both run at the same time."
+          },
+          "wrong_why": {
+            "ar": "لأن الشخصية تفعل شيئا واحدا فقط.",
+            "en": "Because a sprite can do one thing only."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "الجمل يمشي على طول. ضغطنا زر القفز. إيه اللي يحصل؟",
+            "en": "The camel walks forever. We press jump. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يقفز ويكمل المشي",
+                "en": "It jumps and keeps walking"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يتوقف عن المشي للأبد",
+                "en": "It stops walking forever"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "القفز لا يبدأ أبدا",
+                "en": "The jump never starts"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "برنامج القفز يعمل بجانب المشي.",
+            "en": "The jump script runs beside the walk."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "القطار يتحرك على طول. جرس يرن عند النقر. كام برنامج؟",
+            "en": "A train moves forever. A bell rings on click. How many scripts?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "1 برنامج",
+                "en": "1 script"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "3 برامج",
+                "en": "3 scripts"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "2 برامج",
+                "en": "2 scripts"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "التحرك برنامج، والجرس برنامج آخر.",
+            "en": "Moving is one script; the bell is another."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "قطعة موجودة بعد كرر دائما. هل تعمل؟",
+            "en": "A block sits after a forever loop. Does it run?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا، كرر دائما لا ينتهي",
+                "en": "No, forever never ends"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نعم، بعد اللفة الأولى",
+                "en": "Yes, after the first round"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نعم، عندما ينتهي التكرار",
+                "en": "Yes, when the loop ends"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "كرر دائما لا يصل إلى نهايته.",
+            "en": "Forever never reaches its end."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "المروحة تدور على طول. عايزين زر للسرعة. نعمل إيه؟",
+            "en": "The fan spins forever. We want a speed key. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نضع قطعة الزر بعد كرر دائما",
+                "en": "Put the key block after forever"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نضيف برنامج حدث للزر",
+                "en": "Add an event script for the key"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ننتظر حتى ينتهي كرر دائما",
+                "en": "Wait for forever to end"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "برنامج الزر يعمل مع المروحة.",
+            "en": "The key script runs with the fan."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "سيف يريد برنامجا ثانيا للسهم. أي قطعة تبدؤه؟",
+            "en": "Seif wants a second script for the arrow. Which block starts it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كرر دائما",
+                "en": "Forever"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تحرك 5",
+                "en": "Move 5"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "عند ضغط سهم فوق",
+                "en": "When up arrow pressed"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "قطعة الحدث هي التي تبدأ البرنامج.",
+            "en": "An event block starts a script."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "سيف يضغط فوق 3 مرات. كام تشغيل للزر؟",
+            "en": "Seif presses up 3 times. How many key runs?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "1 مرة",
+                "en": "1 time"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "3 مرات",
+                "en": "3 times"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "20 مرة",
+                "en": "20 times"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كل ضغطة تشغله مرة: 3 مرات.",
+            "en": "Each press runs it once: 3 times."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب قطع السمكة: البرنامج 1 ثم 2.",
+            "en": "Order the fish's blocks: script 1, then 2."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أضف: عند ضغط العلم الأخضر.",
+                "en": "Add: when green flag clicked."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "تحتها أضف كرر دائما.",
+                "en": "Under it, add forever."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "داخل كرر دائما أضف تحرك 5.",
+                "en": "Inside forever, add move 5."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "اصنع برنامجا ثانيا: عند ضغط سهم فوق.",
+                "en": "Make a new script: when up pressed."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث بعد العلم.",
+            "en": "Order what happens after the flag."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "يضغط سيف على العلم.",
+                "en": "Seif clicks the flag."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "البرنامج 1 يبدأ والسمكة تعوم.",
+                "en": "Script 1 starts and the fish swims."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "يضغط سيف سهم فوق.",
+                "en": "Seif presses the up arrow."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "البرنامج 2 يرفع السمكة.",
+                "en": "Script 2 moves the fish up."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في عدد الأعمال المطلوبة.",
+          "en": "Think about how many jobs there are."
+        },
+        {
+          "ar": "فكر فيما يبدأ كل عمل.",
+          "en": "Think about what starts each job."
+        },
+        {
+          "ar": "فكر في عمل واحد لكل برنامج.",
+          "en": "Think about one job per script."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا تفعل لعبتك في الوقت نفسه؟",
+          "en": "What can your game do at once?"
+        },
+        {
+          "ar": "أي أحداث ستضيفها بعد ذلك؟",
+          "en": "Which events will you add next?"
+        }
+      ]
+    },
+    "code.L05.s3": {
+      "intro": {
+        "ar": "قطعة انتظر توقف البرنامج قليلا.",
+        "en": "A wait block pauses the script a little."
+      },
+      "worked": {
+        "ar": "إشارة رحمة تكرر 4 مرات: حوالي 4 ثوان.",
+        "en": "Rahma's light repeats 4 times: about 4 seconds."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "قطعة انتظر توقف البرنامج بضع ثوان.",
+            "en": "Wait pauses the script for some seconds."
+          },
+          "why": {
+            "ar": "بعدها يكمل البرنامج.",
+            "en": "Then the script goes on."
+          },
+          "wrong_why": {
+            "ar": "لأن الانتظار ينهي البرنامج.",
+            "en": "Because wait ends the script."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "أثناء الانتظار لا تتحرك الشخصية.",
+            "en": "During a wait, the character does not move."
+          },
+          "why": {
+            "ar": "الشخصية تتوقف قليلا ثم تكمل.",
+            "en": "It pauses a little, then continues."
+          },
+          "wrong_why": {
+            "ar": "لأنها تتحرك ببطء أثناء الانتظار.",
+            "en": "Because it moves slower during a wait."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "انتظر 0.5 داخل تكرار 4 يستغرق 2 ثوان.",
+            "en": "Wait 0.5 in repeat 4 takes 2 seconds."
+          },
+          "why": {
+            "ar": "نعد: 0.5، ثم 1، ثم 1.5، ثم 2.",
+            "en": "Count: 0.5, then 1, then 1.5, then 2."
+          },
+          "wrong_why": {
+            "ar": "لأن الانتظار يحسب مرة واحدة فقط.",
+            "en": "Because the wait counts only once."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "الانتظار يوقف برنامجه فقط.",
+            "en": "A wait only pauses its own script."
+          },
+          "why": {
+            "ar": "البرامج الأخرى تستمر في العمل.",
+            "en": "Other scripts keep running."
+          },
+          "wrong_why": {
+            "ar": "لأن الانتظار يوقف المشروع كله.",
+            "en": "Because a wait stops the whole project."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "إشارة رحمة تغير لونها 8 مرات.",
+            "en": "Rahma's light changes colour 8 times."
+          },
+          "why": {
+            "ar": "4 لفات، وفي كل لفة 2 تغيير.",
+            "en": "4 rounds, with 2 changes in each."
+          },
+          "wrong_why": {
+            "ar": "لأنها تغير لونها مرة في كل لفة.",
+            "en": "Because it changes once per round."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "التوقيت الجيد يجعل القصة سهلة المتابعة.",
+            "en": "Good timing makes a story easy to follow."
+          },
+          "why": {
+            "ar": "الوقفات تعطي وقتا لرؤية كل جزء.",
+            "en": "Pauses give time to see each part."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسرع دائما أسهل في المتابعة.",
+            "en": "Because faster is always easier to follow."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "الانتظار يجعل الشخصية تتحرك ببطء أكثر.",
+            "en": "A wait makes the character move slower."
+          },
+          "why": {
+            "ar": "الشخصية تتوقف ثم تكمل فقط.",
+            "en": "The character just pauses, then continues."
+          },
+          "wrong_why": {
+            "ar": "لأن الانتظار يطيل كل خطوة.",
+            "en": "Because a wait stretches each step."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "انتظر 0.5 داخل تكرار 4 يستغرق 0.5 ثانية.",
+            "en": "Wait 0.5 in repeat 4 takes 0.5 seconds."
+          },
+          "why": {
+            "ar": "يستغرق 2 ثوان في المجموع.",
+            "en": "It takes 2 seconds in all."
+          },
+          "wrong_why": {
+            "ar": "لأن 0.5 هي المجموع لكل التكرار.",
+            "en": "Because 0.5 is the total for the loop."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "الانتظار يوقف كل البرامج في المشروع.",
+            "en": "A wait stops every script in the project."
+          },
+          "why": {
+            "ar": "برنامجه وحده يتوقف.",
+            "en": "Only its own script pauses."
+          },
+          "wrong_why": {
+            "ar": "لأن البرامج تشترك في الوقفة نفسها.",
+            "en": "Because scripts share the same pause."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "إشارة رحمة تستغرق حوالي 8 ثوان.",
+            "en": "Rahma's light takes about 8 seconds."
+          },
+          "why": {
+            "ar": "4 لفات، كل لفة 1 ثانية، فالمجموع 4.",
+            "en": "4 rounds of 1 second makes 4."
+          },
+          "wrong_why": {
+            "ar": "لأن كل تغيير للون يأخذ 1 ثانية.",
+            "en": "Because each colour change takes 1 second."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "انتظار أطول يعني تحريكا أسرع.",
+            "en": "A longer wait means a faster animation."
+          },
+          "why": {
+            "ar": "الانتظار الأطول يجعله أبطأ.",
+            "en": "A longer wait makes it slower."
+          },
+          "wrong_why": {
+            "ar": "لأن الانتظار الأكثر يعطي صورا أكثر.",
+            "en": "Because more waiting means more pictures."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "التوقيت لا يهم في الألعاب والقصص.",
+            "en": "Waits never matter in games or stories."
+          },
+          "why": {
+            "ar": "التوقيت يساعد اللاعب على متابعة الحدث.",
+            "en": "Timing helps players follow the action."
+          },
+          "wrong_why": {
+            "ar": "لأن اللاعبين يقرؤون بسرعة كبيرة.",
+            "en": "Because players can read very fast."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "كرر 4: انتظر 0.5. كام ثانية في الكل؟",
+            "en": "Repeat 4: wait 0.5. How many seconds in all?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "0.5 ثانية",
+                "en": "0.5 seconds"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "2 ثوان",
+                "en": "2 seconds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "4 ثوان",
+                "en": "4 seconds"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "4 لفات في 0.5 تساوي 2.",
+            "en": "4 rounds of 0.5 is 2."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "انتظر 1 ثانية، 3 مرات. كام المجموع؟",
+            "en": "Wait 1 second, 3 times. What is the total?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "3 ثوان",
+                "en": "3 seconds"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "1 ثانية",
+                "en": "1 second"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "6 ثوان",
+                "en": "6 seconds"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "1 و1 و1 تساوي 3.",
+            "en": "1 and 1 and 1 is 3."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "البطل لازم ينتظر قبل القفز. فين قطعة انتظر؟",
+            "en": "The hero should wait before jumping. Where does wait go?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "بعد قطعة القفز",
+                "en": "After the jump block"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "في آخر البرنامج بعد كل شيء",
+                "en": "At the very end of the script"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قبل قطعة القفز",
+                "en": "Before the jump block"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "القطع تعمل بالترتيب، فالانتظار أولا.",
+            "en": "Blocks run in order, so wait first."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "كرر 3: أحمر، انتظر 0.5، أخضر، انتظر 0.5. كام الوقت؟",
+            "en": "Repeat 3: red, wait 0.5, green, wait 0.5. Total time?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "حوالي 6 ثوان",
+                "en": "About 6 seconds"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "حوالي 3 ثوان",
+                "en": "About 3 seconds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "حوالي 1 ثانية",
+                "en": "About 1 second"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كل لفة 1، و3 لفات تساوي 3.",
+            "en": "Each round is 1; 3 rounds is 3."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "إيه اللي تعمله قطعة انتظر؟",
+            "en": "What does a wait block do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "توقف كل البرامج",
+                "en": "Stops all scripts"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تجعل كل خطوة أبطأ",
+                "en": "Makes each step slower"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "توقف برنامجها فقط",
+                "en": "Pauses its own script"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "البرامج الأخرى تكمل شغلها.",
+            "en": "Other scripts keep going."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "صديق يقول إن الانتظار يبطئ كل خطوة. هل هذا صحيح؟",
+            "en": "A friend says wait slows each step. Is that right?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا، هو يتوقف ثم يكمل فقط",
+                "en": "No, it only pauses, then goes on"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نعم، كل خطوة تصبح أطول",
+                "en": "Yes, each step gets longer"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نعم، لكن لمدة 0.5 فقط",
+                "en": "Yes, but only for 0.5"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الانتظار وقفة، مش خطوة أبطأ.",
+            "en": "A wait is a pause, not a slow step."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب الخطوات لتضبط إشارة مرور.",
+            "en": "Order the steps to time a traffic light."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "حول إلى الأحمر.",
+                "en": "Switch to red."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "انتظر: الأحمر يظهر 0.5 ثانية.",
+                "en": "Wait: red shows for 0.5 seconds."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "حول إلى الأخضر.",
+                "en": "Switch to green."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "انتظر: الأخضر يظهر 0.5 ثانية.",
+                "en": "Wait: green shows for 0.5 seconds."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب طريقة حساب وقت الانتظار الكلي.",
+            "en": "Order how to find the total wait time."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اجمع الانتظارات في لفة واحدة.",
+                "en": "Add up the waits in one round."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اضرب الناتج في عدد اللفات.",
+                "en": "Multiply by the number of rounds."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قل المجموع بالثوان.",
+                "en": "Say the total in seconds."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يحدث أثناء الانتظار.",
+          "en": "Think about what happens during a wait."
+        },
+        {
+          "ar": "فكر في وقت لفة واحدة.",
+          "en": "Think about the time of one round."
+        },
+        {
+          "ar": "فكر في عدد اللفات التي تتكرر.",
+          "en": "Think about how many rounds repeat."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أين ساعدك التوقيت في قصتك؟",
+          "en": "Where did timing help your story?"
+        },
+        {
+          "ar": "ماذا ستبطئ بعد ذلك؟",
+          "en": "What will you slow down next?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "مساعد حملة الخير",
+      "en": "Charity helper"
+    },
+    "stem": {
+      "ar": "اصنع مساعدا يغير زيه ويقول شكرا في حملة الخير.",
+      "en": "Make a helper that swaps costumes and says thanks."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "ارسم 2 زي للمساعد.",
+          "en": "Draw 2 costumes for the helper."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "اصنع برنامج العلم: كرر دائما، الزي التالي، انتظر.",
+          "en": "Make a flag script: forever, next costume, wait."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "أضف برنامجا ثانيا: عند ضغط المسافة، قل شكرا.",
+          "en": "Add a second script: on space, say thanks."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "اضغط العلم، ثم المسافة، وراقب.",
+          "en": "Click the flag, press space, and watch."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر فيما يفعله المساعد طوال الوقت.",
+        "en": "Think what the helper does all the time."
+      },
+      {
+        "ar": "فكر فيما يجب أن يفعله الزر مرة واحدة.",
+        "en": "Think what the key should do once."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "عزومة العيلة",
+        "en": "Family celebration"
+      },
+      "stem": {
+        "ar": "الراقص يتحرك على طول. المسافة تضيف قفزة. إزاي؟",
+        "en": "A dancer loops forever. Space should add a jump. How?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نوقف التكرار ثم نقفز",
+            "en": "Stop the loop, then jump"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نضع القفز بعد كرر دائما",
+            "en": "Put jump after the forever loop"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نضيف برنامجا ثانيا للمسافة",
+            "en": "Add a second script for space"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "برنامج الزر يعمل بجانب التكرار.",
+        "en": "A key script runs beside the loop."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "سوق الحي القريب",
+        "en": "Neighbourhood market"
+      },
+      "stem": {
+        "ar": "اللافتة تبدل أزياءها 5 مرات. كل لفة تنتظر 0.1. كام الوقت؟",
+        "en": "A sign swaps costumes 5 times. Each round waits 0.1. How long?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "حوالي 5 ثوان",
+            "en": "About 5 seconds"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "حوالي 0.5 ثانية",
+            "en": "About 0.5 seconds"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "حوالي 1 ثانية",
+            "en": "About 1 second"
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "5 لفات في 0.1 تساوي حوالي 0.5.",
+        "en": "5 rounds of 0.1 is about 0.5."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "الانتظار يساعد العين على رؤية الأزياء",
+          "en": "A wait helps eyes see costumes"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "تبديل الأزياء من غير انتظار يبدو سلسا",
+          "en": "No-wait costume swaps look smooth"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "كرر دائما وبرنامج الزر يعملان معا",
+          "en": "Forever and a key script run together"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "القطع بعد كرر دائما ستعمل",
+          "en": "Blocks after forever will run"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "انتظر 0.5 داخل تكرار 4 يساوي 2 ثوان",
+          "en": "Wait 0.5 in repeat 4 is 2 seconds"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "الانتظار يوقف المشروع كله",
+          "en": "A wait stops the whole project"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: ماذا تفعل قطعة الانتظار فعلا؟",
+        "en": "Think: what does a wait really do?"
+      },
+      {
+        "ar": "فكر: هل تعمل البرامج معا؟",
+        "en": "Think: do scripts run together?"
+      }
+    ]
+  }
+}
