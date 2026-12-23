@@ -61,7 +61,11 @@ export function GuardianPayments({tr, lang, nav, path}) {
     return () => { live = false; };
   }, [isReturn, orderId, checking]);
 
-  useEffect(() => { if (outcome) heading.current?.focus(); }, [outcome]);
+  // the heading exists only once the page data has arrived, and the bank's answer can come first: focus it when both are there, once for each answer
+  const focusedFor = useRef(null);
+  useEffect(() => {
+    if (outcome && data && focusedFor.current !== outcome + ':' + checking) { focusedFor.current = outcome + ':' + checking; heading.current?.focus(); }
+  }, [outcome, data, checking]);
   // back from the bank page (browser back, or a closed tab): the button must work again
   useEffect(() => { const reset = () => setBusy(false); window.addEventListener('pageshow', reset); return () => window.removeEventListener('pageshow', reset); }, []);
 
