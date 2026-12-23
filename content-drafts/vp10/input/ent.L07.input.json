@@ -1,0 +1,766 @@
+{
+ "domain": "ent",
+ "level": 7,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L07.s1",
+   "name": {
+    "ar": "يراقب حيه",
+    "en": "Observe the neighborhood"
+   },
+   "card": {
+    "skill_id": "ent.L07.s1",
+    "key_idea_en": "Opportunities hide in everyday places. Observe your street or neighbourhood carefully: what do people wait for, carry, waste or complain about?",
+    "key_idea_ar": "الفرص مستخبية في الأماكن اللي بنشوفها كل يوم. راقب شارعك أو حيّك كويس: الناس بتستنى إيه، شايلة إيه، بتضيّع إيه، بتشتكي من إيه؟",
+    "why_it_matters_en": "Careful observation finds real needs that others miss.",
+    "why_it_matters_ar": "الملاحظة الكويسة بتلاقي احتياجات حقيقية الناس مش واخدة بالها منها.",
+    "vocabulary": [
+     {
+      "en": "observe",
+      "ar": "يراقب"
+     },
+     {
+      "en": "neighbourhood",
+      "ar": "الحي"
+     },
+     {
+      "en": "notice",
+      "ar": "يلاحظ"
+     },
+     {
+      "en": "need",
+      "ar": "احتياج"
+     },
+     {
+      "en": "opportunity",
+      "ar": "فرصة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one problem you noticed at home.",
+     "question_ar": "قول مشكلة لاحظتها في البيت.",
+     "expected": "any concrete example"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L07.s1.1",
+      "belief_en": "Nothing in my street needs improving.",
+      "belief_ar": "مفيش حاجة في شارعنا محتاجة تتحسن.",
+      "fix_en": "Use a checklist (waiting, carrying, waste, noise, safety) during one safe walk with an adult."
+     },
+     {
+      "id": "mc.ent.L07.s1.2",
+      "belief_en": "Observing means taking photos of people.",
+      "belief_ar": "المراقبة يعني أصور الناس.",
+      "fix_en": "Observe and note behaviours, not faces; never photograph strangers."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hamza walks with his mother past the bakery every morning.",
+     "steps_en": [
+      "He notices a long queue at 7:30.",
+      "People hold heavy bags and wait.",
+      "Some leave because they will be late."
+     ],
+     "answer_en": "Observation: a morning bakery queue makes people late.",
+     "summary_ar": "حمزة لاحظ طابور طويل عند الفرن الساعة 7:30 وناس بتمشي عشان هتتأخر."
+    },
+    "concrete_representation": "A picture checklist on a walk with an adult, then a simple map with stickers where problems were seen.",
+    "transfer_contexts": [
+     "Observing the school canteen at break time.",
+     "Observing the bus stop near home."
+    ],
+    "mastery_evidence": [
+     "Records 3 observations with place and time.",
+     "Separates what was seen from guesses.",
+     "Respects privacy (no photos of strangers)."
+    ],
+    "accuracy_notes": [
+     "Observation walks only with a trusted adult; no photographing strangers.",
+     "EntreComp: Spotting opportunities."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L07.s2",
+   "name": {
+    "ar": "يلاحظ الاتجاهات",
+    "en": "Notice trends"
+   },
+   "card": {
+    "skill_id": "ent.L07.s2",
+    "key_idea_en": "A trend is a change that keeps happening over time, like more people paying by phone or more families recycling. Trends can create new needs.",
+    "key_idea_ar": "الاتجاه هو تغيير بيستمر مع الوقت، زي إن ناس أكتر بتدفع بالموبايل أو أسر أكتر بتفصل الزبالة. الاتجاهات بتخلق احتياجات جديدة.",
+    "why_it_matters_en": "Spotting trends early helps you prepare and help people in new ways.",
+    "why_it_matters_ar": "ملاحظة الاتجاهات بدري بتخليك تستعد وتساعد الناس بطرق جديدة.",
+    "vocabulary": [
+     {
+      "en": "trend",
+      "ar": "اتجاه"
+     },
+     {
+      "en": "change",
+      "ar": "تغيير"
+     },
+     {
+      "en": "over time",
+      "ar": "مع الوقت"
+     },
+     {
+      "en": "more and more",
+      "ar": "أكتر وأكتر"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is one rainy day a trend?",
+     "question_ar": "يوم واحد مطر يبقى اتجاه؟",
+     "expected": "no"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L07.s2.1",
+      "belief_en": "One example is a trend.",
+      "belief_ar": "مثال واحد يبقى اتجاه.",
+      "fix_en": "Look for repeated evidence over weeks or months, e.g. a count each week."
+     },
+     {
+      "id": "mc.ent.L07.s2.2",
+      "belief_en": "Every trend is good for everyone.",
+      "belief_ar": "كل اتجاه كويس للكل.",
+      "fix_en": "Ask who gains and who struggles, e.g. grandparents and phone payments."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Nour counts how many shoppers at a sim supermarket pay by phone each week.",
+     "steps_en": [
+      "Week 1: 10 of 50; week 2: 15 of 50; week 3: 20 of 50.",
+      "The number keeps rising: a trend.",
+      "New need: some older shoppers need help with phone payment."
+     ],
+     "answer_en": "Trend: more phone payments; opportunity: helping older shoppers learn.",
+     "summary_ar": "نور لاحظت إن الدفع بالموبايل بيزيد كل أسبوع: 10 ثم 15 ثم 20 من 50."
+    },
+    "concrete_representation": "Weekly tally charts, then a simple line graph, then a trend sentence.",
+    "transfer_contexts": [
+     "More reusable bags at the market.",
+     "More children reading e-books."
+    ],
+    "mastery_evidence": [
+     "Identifies a trend from repeated data.",
+     "Explains a new need the trend creates.",
+     "Considers who may be left behind."
+    ],
+    "accuracy_notes": [
+     "Example data are fictional.",
+     "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+     "EntreComp: Spotting opportunities, Vision."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Vision",
+     "OECD PISA 2022 Financial Literacy: Financial landscape"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L07.s3",
+   "name": {
+    "ar": "يحوّل المشكلة لفرصة",
+    "en": "Turn problems into opportunities"
+   },
+   "card": {
+    "skill_id": "ent.L07.s3",
+    "key_idea_en": "Turn a problem into an opportunity by asking 'How might we...?' — e.g. 'How might we make the bakery queue faster?' This opens many possible solutions.",
+    "key_idea_ar": "حوّل المشكلة لفرصة بسؤال 'إزاي ممكن...؟' زي: 'إزاي ممكن نخلي طابور الفرن أسرع؟' السؤال ده بيفتح حلول كتير.",
+    "why_it_matters_en": "Reframing makes problems feel solvable and invites creativity.",
+    "why_it_matters_ar": "إعادة صياغة المشكلة بتخليها قابلة للحل وبتفتح باب الإبداع.",
+    "vocabulary": [
+     {
+      "en": "opportunity",
+      "ar": "فرصة"
+     },
+     {
+      "en": "how might we",
+      "ar": "إزاي ممكن"
+     },
+     {
+      "en": "reframe",
+      "ar": "يعيد الصياغة"
+     },
+     {
+      "en": "solution",
+      "ar": "حل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What problem did Hamza observe?",
+     "question_ar": "حمزة لاحظ مشكلة إيه؟",
+     "expected": "a long bakery queue in the morning"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L07.s3.1",
+      "belief_en": "An opportunity must make money.",
+      "belief_ar": "الفرصة لازم تجيب فلوس.",
+      "fix_en": "Opportunities can create social value too (helping neighbours)."
+     },
+     {
+      "id": "mc.ent.L07.s3.2",
+      "belief_en": "'How might we' questions should name the solution.",
+      "belief_ar": "سؤال 'إزاي ممكن' لازم فيه الحل.",
+      "fix_en": "Keep it open: 'How might we reduce waiting?' not 'How might we build an app?'"
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Reframe Hamza's bakery problem.",
+     "steps_en": [
+      "Problem: long queue makes people late.",
+      "Reframe: 'How might we help people get bread without waiting long?'",
+      "Possible ideas: pre-order list, a second window, bread bags ready by size."
+     ],
+     "answer_en": "A 'How might we' question with three idea directions.",
+     "summary_ar": "'إزاي ممكن نخلي الناس تاخد العيش من غير ما تستنى كتير؟' ومنها أفكار زي الطلب المسبق."
+    },
+    "concrete_representation": "Problem cards flipped to 'How might we' cards, then idea sticky notes.",
+    "transfer_contexts": [
+     "'How might we keep the school yard cleaner?'",
+     "'How might we help grandparents with phone payments?'"
+    ],
+    "mastery_evidence": [
+     "Writes an open 'How might we' question from a problem.",
+     "Lists 3 directions it opens.",
+     "Includes social value, not only money."
+    ],
+    "accuracy_notes": [
+     "EntreComp: Spotting opportunities, Creativity.",
+     "Band B: short scaffolded sentences."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Creativity"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L07.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L07.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L07.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L07.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L07.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L07.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Example data are fictional.",
+    "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+    "EntreComp: Spotting opportunities, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L07.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Example data are fictional.",
+    "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+    "EntreComp: Spotting opportunities, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L07.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Example data are fictional.",
+    "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+    "EntreComp: Spotting opportunities, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L07.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Example data are fictional.",
+    "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+    "EntreComp: Spotting opportunities, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L07.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Spotting opportunities, Creativity.",
+    "Band B: short scaffolded sentences."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L07.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Spotting opportunities, Creativity.",
+    "Band B: short scaffolded sentences."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L07.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Spotting opportunities, Creativity.",
+    "Band B: short scaffolded sentences."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L07.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "EntreComp: Spotting opportunities, Creativity.",
+    "Band B: short scaffolded sentences."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L07.s1",
+    "ent.L07.s2",
+    "ent.L07.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities.",
+    "Example data are fictional.",
+    "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+    "EntreComp: Spotting opportunities, Vision.",
+    "EntreComp: Spotting opportunities, Creativity.",
+    "Band B: short scaffolded sentences."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L07.s1",
+    "ent.L07.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities.",
+    "Example data are fictional.",
+    "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+    "EntreComp: Spotting opportunities, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L07.s3",
+    "ent.L07.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "EntreComp: Spotting opportunities, Creativity.",
+    "Band B: short scaffolded sentences.",
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L07.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L07.s1",
+    "ent.L07.s2",
+    "ent.L07.s3"
+   ],
+   "goal": "S4_market",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Observation walks only with a trusted adult; no photographing strangers.",
+    "EntreComp: Spotting opportunities.",
+    "Example data are fictional.",
+    "Instant payment apps exist in Egypt (e.g. InstaPay); missions use sim money only and never ask for real account details.",
+    "EntreComp: Spotting opportunities, Vision.",
+    "EntreComp: Spotting opportunities, Creativity.",
+    "Band B: short scaffolded sentences."
+   ]
+  }
+ ]
+}

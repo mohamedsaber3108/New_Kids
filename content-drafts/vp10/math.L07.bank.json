@@ -1,0 +1,1740 @@
+{
+ "domain": "math",
+ "level": 7,
+ "skills": {
+  "math.L07.s1": {
+   "intro": {
+    "ar": "يلا نكتشف قيمة كل رقم في الأعداد الكبيرة!",
+    "en": "Let's discover what each digit is worth in big numbers!"
+   },
+   "worked": {
+    "ar": "مصنع عبأ 1,250,000 زجاجة. الرقم 5 في خانة عشرات الألوف، فقيمته 50,000.",
+    "en": "A factory filled 1,250,000 bottles. The 5 is in the ten-thousands place, so it is worth 50,000."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "كل خانة تساوي 10 أمثال الخانة التي على يمينها.",
+      "en": "Each place is 10 times the place to its right."
+     },
+     "why": {
+      "ar": "العشرات 10 أمثال الآحاد، والمئات 10 أمثال العشرات.",
+      "en": "Tens are 10 times ones, hundreds are 10 times tens."
+     },
+     "wrong_why": {
+      "ar": "لأن كل خانة تزيد 1 على الخانة التي على يمينها.",
+      "en": "Because each place is 1 more than the place to its right."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "في 1,250,000 قيمة الرقم 5 هي 50,000.",
+      "en": "In 1,250,000 the 5 is worth 50,000."
+     },
+     "why": {
+      "ar": "هو في خانة عشرات الألوف: 5 × 10,000.",
+      "en": "It is in the ten-thousands place: 5 × 10,000."
+     },
+     "wrong_why": {
+      "ar": "لأن قيمة الرقم 5 هي 5 فقط.",
+      "en": "Because the 5 is just worth 5."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "في 3,402,150 يوجد 0 في خانة عشرات الألوف.",
+      "en": "3,402,150 has a 0 in the ten-thousands place."
+     },
+     "why": {
+      "ar": "الرقم 0 يحفظ مكان عشرات الألوف الناقصة.",
+      "en": "The 0 holds the place of the missing ten-thousands."
+     },
+     "wrong_why": {
+      "ar": "لأن الأصفار في الوسط غير مهمة.",
+      "en": "Because zeros in the middle are not needed."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "قيمة الرقم تعتمد على خانته.",
+      "en": "A digit's value depends on its place."
+     },
+     "why": {
+      "ar": "الرقم 4 يساوي 400 في 400، لكن 40 في 40.",
+      "en": "The 4 is worth 400 in 400, but 40 in 40."
+     },
+     "wrong_why": {
+      "ar": "لأن الخانة لا تهم.",
+      "en": "Because the place does not matter."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "المليون هو 1,000,000.",
+      "en": "One million is 1,000,000."
+     },
+     "why": {
+      "ar": "توجد 6 أصفار بعد الرقم 1.",
+      "en": "It has 6 zeros after the 1."
+     },
+     "wrong_why": {
+      "ar": "لأن المليون فيه 5 أصفار.",
+      "en": "Because a million has 5 zeros."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الفواصل تجمع الأرقام في مجموعات من 3.",
+      "en": "Commas group the digits in groups of 3."
+     },
+     "why": {
+      "ar": "في 1,250,000 المجموعات هي 1 و250 و000.",
+      "en": "1,250,000 has groups 1, 250 and 000."
+     },
+     "wrong_why": {
+      "ar": "لأن الفواصل تبين الأجزاء العشرية.",
+      "en": "Because commas show decimal parts."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "يمكننا حذف الأصفار التي في الوسط.",
+      "en": "We can skip the zeros in the middle."
+     },
+     "why": {
+      "ar": "حذف صفر يغير قيمة العدد.",
+      "en": "Removing a zero changes the value of the number."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفر لا قيمة له.",
+      "en": "Because zero is worth nothing."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "مليون ومئتان وخمسون ألفا هو 1,205,000.",
+      "en": "One million two hundred fifty thousand is 1,205,000."
+     },
+     "why": {
+      "ar": "250 ألفا تكتب 250,000، فيصبح العدد 1,250,000.",
+      "en": "250 thousand is 250,000, so it is 1,250,000."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب 205 بعد المليون.",
+      "en": "Because we write 205 after the million."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "في 1,250,000 قيمة الرقم 5 هي 5.",
+      "en": "In 1,250,000 the 5 is worth 5."
+     },
+     "why": {
+      "ar": "قيمته 50,000 لأنه في خانة عشرات الألوف.",
+      "en": "It is worth 50,000 in the ten-thousands place."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 رقم صغير.",
+      "en": "Because 5 is a small number."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "في المليون 5 أصفار.",
+      "en": "A million has 5 zeros."
+     },
+     "why": {
+      "ar": "في 1,000,000 توجد 6 أصفار.",
+      "en": "1,000,000 has 6 zeros."
+     },
+     "wrong_why": {
+      "ar": "لأن 100,000 فيها 5 أصفار.",
+      "en": "Because 100,000 has 5 zeros."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "كل خانة تساوي 100 مثل الخانة التي على يمينها.",
+      "en": "Each place is 100 times the place to its right."
+     },
+     "why": {
+      "ar": "كل خانة تساوي 10 أمثال الخانة التي على يمينها.",
+      "en": "Each place is 10 times the place to its right."
+     },
+     "wrong_why": {
+      "ar": "لأن 100 أكبر من 10.",
+      "en": "Because 100 is bigger than 10."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الفاصلة في 1,250,000 تعني فاصلة عشرية.",
+      "en": "The comma in 1,250,000 means a decimal point."
+     },
+     "why": {
+      "ar": "في 1,250,000 الفواصل تجمع الأرقام فقط.",
+      "en": "In 1,250,000 commas only group digits."
+     },
+     "wrong_why": {
+      "ar": "لأن الكسور العشرية تكتب بفاصلة في بعض الكتب.",
+      "en": "Because decimals use commas in some books."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في 4,630,000 كام قيمة الرقم 6؟",
+      "en": "In 4,630,000, what is the 6 worth?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6,000",
+        "en": "6,000"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "600,000",
+        "en": "600,000"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "60,000",
+        "en": "60,000"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الرقم 6 في خانة مئات الألوف: 6 × 100,000.",
+      "en": "The 6 is in the hundred-thousands place: 6 × 100,000."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي عدد هو مليون ومئتا ألف؟",
+      "en": "Which number is one million, two hundred thousand?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "120,000",
+        "en": "120,000"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "12,000,000",
+        "en": "12,000,000"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1,200,000",
+        "en": "1,200,000"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "مليون ومئتا ألف يكتب 1,200,000.",
+      "en": "One million two hundred thousand is 1,200,000."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي رقم في خانة الآلاف في 2,718,309؟",
+      "en": "Which digit is in the thousands place of 2,718,309?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8",
+        "en": "8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7",
+        "en": "7"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1",
+        "en": "1"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "في 2,718,309 المجموعة 718 هي الآلاف، وآخر رقم فيها هو 8.",
+      "en": "In 2,718,309 the group 718 is the thousands, and its last digit is 8."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في مدينة 3,070,500 شخص. أي رقم في خانة مئات الألوف؟",
+      "en": "A town has 3,070,500 people. Which digit is in the hundred-thousands place?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "7",
+        "en": "7"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0",
+        "en": "0"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3",
+        "en": "3"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "بعد 3 ملايين يأتي 0 في مئات الألوف.",
+      "en": "After the 3 million comes 0 in the hundred-thousands."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي عدد هو الأكبر؟",
+      "en": "Which number is the greatest?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1,009,000",
+        "en": "1,009,000"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "999,999",
+        "en": "999,999"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1,090,000",
+        "en": "1,090,000"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "999,999 أقل من مليون، و1,090,000 أكبر من 1,009,000.",
+      "en": "999,999 is under a million, and 1,090,000 is more than 1,009,000."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي عدد هو مليونان وثلاثمئة وخمسة آلاف وأربعمئة؟",
+      "en": "Which is two million, three hundred five thousand, four hundred?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2,305,400",
+        "en": "2,305,400"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2,350,400",
+        "en": "2,350,400"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2,035,400",
+        "en": "2,035,400"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "305 ألفا تكتب 305,000، ثم 400.",
+      "en": "305 thousand is 305,000, then 400."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات إيجاد قيمة الرقم 5 في 1,250,000.",
+      "en": "Order the steps to find the value of the 5 in 1,250,000."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب العدد في جدول القيمة المكانية.",
+        "en": "Write the number in a place-value chart."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجد خانة الرقم 5: عشرات الألوف.",
+        "en": "Find the place of the 5: ten-thousands."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نأخذ قيمة الخانة: 10,000.",
+        "en": "Take the value of that place: 10,000."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نضرب: 5 × 10,000 = 50,000.",
+        "en": "Multiply: 5 × 10,000 = 50,000."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات كتابة مليون ومئتين وخمسين ألفا.",
+      "en": "Order the steps to write one million two hundred fifty thousand."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب 1 في خانة الملايين.",
+        "en": "Write 1 in the millions place."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "في الخانة التالية يمينا نكتب 2.",
+        "en": "In the next place right, write 2."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "وفي الخانة بعدها نكتب 5.",
+        "en": "In the place after that, write 5."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نملأ الباقي بأصفار: 1,250,000.",
+        "en": "Fill the rest with zeros: 1,250,000."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "استخدم جدول القيمة المكانية.",
+     "en": "Use a place-value chart."
+    },
+    {
+     "ar": "عد الخانات من اليمين.",
+     "en": "Count the places from the right."
+    },
+    {
+     "ar": "فكر كم تساوي كل خانة.",
+     "en": "Think what each place is worth."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن قيمة الرقم في الأعداد الكبيرة؟",
+     "en": "What did you learn about digit values in big numbers?"
+    },
+    {
+     "ar": "أي عدد كبير ستقرؤه اليوم؟",
+     "en": "Which big number will you read today?"
+    }
+   ]
+  },
+  "math.L07.s2": {
+   "intro": {
+    "ar": "يلا نقرب الأعداد الكبيرة في يوم إعادة التدوير!",
+    "en": "Let's round big numbers on recycling day!"
+   },
+   "worked": {
+    "ar": "3,468 يقرب إلى 3,500 لأقرب مئة وإلى 3,000 لأقرب ألف.",
+    "en": "3,468 rounds to 3,500 for hundreds and 3,000 for thousands."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "للتقريب ننظر إلى الرقم الذي على اليمين.",
+      "en": "To round, we look at the digit to the right."
+     },
+     "why": {
+      "ar": "هذا الرقم يخبرنا هل نقرب لأعلى أم لأسفل.",
+      "en": "That digit tells us to round up or down."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم الذي على اليسار هو الذي يقرر.",
+      "en": "Because the left digit decides."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الرقم 5 أو أكثر يقرب لأعلى.",
+      "en": "A digit of 5 or more rounds up."
+     },
+     "why": {
+      "ar": "5 و6 و7 و8 و9 تقرب لأعلى.",
+      "en": "5, 6, 7, 8 and 9 round up."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم 9 فقط يقرب لأعلى.",
+      "en": "Because only 9 rounds up."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "3,468 لأقرب مئة هو 3,500.",
+      "en": "3,468 rounded to the nearest hundred is 3,500."
+     },
+     "why": {
+      "ar": "رقم العشرات 6، فنقرب لأعلى.",
+      "en": "The tens digit is 6, so we round up."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحذف 68 فنحصل على 3,400.",
+      "en": "Because we drop the 68 to get 3,400."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "3,468 لأقرب ألف هو 3,000.",
+      "en": "3,468 rounded to the nearest thousand is 3,000."
+     },
+     "why": {
+      "ar": "رقم المئات 4، فنقرب لأسفل.",
+      "en": "The hundreds digit is 4, so we round down."
+     },
+     "wrong_why": {
+      "ar": "لأن 3,468 يصير 3,470 ثم 3,500 ثم 4,000.",
+      "en": "Because 3,468 becomes 3,470, then 3,500, then 4,000."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نقرب العدد الأصلي مرة واحدة.",
+      "en": "We round the original number once."
+     },
+     "why": {
+      "ar": "التقريب على مراحل قد يعطي إجابة خاطئة.",
+      "en": "Step-by-step rounding can give a wrong answer."
+     },
+     "wrong_why": {
+      "ar": "لأن التقريب على مراحل أكثر دقة.",
+      "en": "Because rounding in steps is more careful."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "7,250 لأقرب مئة هو 7,300.",
+      "en": "7,250 rounded to the nearest hundred is 7,300."
+     },
+     "why": {
+      "ar": "رقم العشرات 5، وهو يقرب لأعلى.",
+      "en": "The tens digit is 5, which rounds up."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 في المنتصف فيقرب لأسفل.",
+      "en": "Because 5 is halfway and rounds down."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "3,468 لأقرب مئة هو 3,400.",
+      "en": "3,468 rounded to the nearest hundred is 3,400."
+     },
+     "why": {
+      "ar": "رقم العشرات 6 يقرب لأعلى إلى 3,500.",
+      "en": "The tens digit 6 rounds up to 3,500."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحذف الباقي فقط.",
+      "en": "Because we just drop the rest."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "3,468 لأقرب ألف هو 4,000.",
+      "en": "3,468 rounds to 4,000 to the nearest thousand."
+     },
+     "why": {
+      "ar": "رقم المئات 4 يقرب لأسفل إلى 3,000.",
+      "en": "The hundreds digit 4 rounds down to 3,000."
+     },
+     "wrong_why": {
+      "ar": "لأن 3,468 يصير 3,470 ثم 3,500 ثم 4,000.",
+      "en": "Because 3,468 becomes 3,470, then 3,500, then 4,000."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الرقم 4 يقرب لأعلى.",
+      "en": "A digit of 4 rounds up."
+     },
+     "why": {
+      "ar": "الرقم 4 أو أقل يقرب لأسفل.",
+      "en": "A digit of 4 or less rounds down."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 قريب من 5.",
+      "en": "Because 4 is close to 5."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نقرب 3,468 على مراحل: 3,470 ثم 3,500 ثم 4,000.",
+      "en": "We round 3,468 step by step: 3,470, 3,500, 4,000."
+     },
+     "why": {
+      "ar": "ننظر إلى العدد الأصلي مرة واحدة.",
+      "en": "We look at the original number once."
+     },
+     "wrong_why": {
+      "ar": "لأن كل مرحلة تغير قليلا.",
+      "en": "Because each step is a small change."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "5,520 لأقرب ألف هو 5,000.",
+      "en": "5,520 rounded to the nearest thousand is 5,000."
+     },
+     "why": {
+      "ar": "رقم المئات 5 يقرب لأعلى إلى 6,000.",
+      "en": "The hundreds digit 5 rounds up to 6,000."
+     },
+     "wrong_why": {
+      "ar": "لأن رقم العشرات 2 يقرب لأسفل.",
+      "en": "Because the tens digit 2 rounds down."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "6,849 لأقرب عشرة هو 6,840.",
+      "en": "6,849 rounded to the nearest ten is 6,840."
+     },
+     "why": {
+      "ar": "رقم الآحاد 9 يقرب لأعلى إلى 6,850.",
+      "en": "The ones digit 9 rounds up to 6,850."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحذف الرقم 9.",
+      "en": "Because we drop the 9."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "قرب 4,372 لأقرب مئة.",
+      "en": "Round 4,372 to the nearest hundred."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4,300",
+        "en": "4,300"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4,400",
+        "en": "4,400"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4,000",
+        "en": "4,000"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "رقم العشرات 7، فنقرب لأعلى إلى 4,400.",
+      "en": "The tens digit is 7, so we round up to 4,400."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "قرب 4,372 لأقرب ألف.",
+      "en": "Round 4,372 to the nearest thousand."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5,000",
+        "en": "5,000"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4,400",
+        "en": "4,400"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4,000",
+        "en": "4,000"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "رقم المئات 3، فنقرب لأسفل إلى 4,000.",
+      "en": "The hundreds digit is 3, so we round down to 4,000."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "قرب 8,650 لأقرب مئة.",
+      "en": "Round 8,650 to the nearest hundred."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8,700",
+        "en": "8,700"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8,600",
+        "en": "8,600"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "9,000",
+        "en": "9,000"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "رقم العشرات 5 يقرب لأعلى إلى 8,700.",
+      "en": "The tens digit 5 rounds up to 8,700."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "قرب 2,945 لأقرب عشرة.",
+      "en": "Round 2,945 to the nearest ten."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2,940",
+        "en": "2,940"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2,950",
+        "en": "2,950"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3,000",
+        "en": "3,000"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "رقم الآحاد 5 يقرب لأعلى إلى 2,950.",
+      "en": "The ones digit 5 rounds up to 2,950."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "قرب 1,499 لأقرب ألف.",
+      "en": "Round 1,499 to the nearest thousand."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2,000",
+        "en": "2,000"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1,500",
+        "en": "1,500"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1,000",
+        "en": "1,000"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "رقم المئات 4، فنقرب لأسفل إلى 1,000.",
+      "en": "The hundreds digit is 4, so we round down to 1,000."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "صنع مصنع 7,568 كوبا. كام كوبا تقريبا لأقرب مئة؟",
+      "en": "A factory made 7,568 cups. About how many to the nearest hundred?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "7,600",
+        "en": "7,600"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7,500",
+        "en": "7,500"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8,000",
+        "en": "8,000"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "رقم العشرات 6، فنقرب لأعلى إلى 7,600.",
+      "en": "The tens digit is 6, so we round up to 7,600."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات تقريب 3,468 لأقرب مئة.",
+      "en": "Order the steps to round 3,468 to the nearest hundred."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد خانة المئات: الرقم 4.",
+        "en": "Find the hundreds place: the 4."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "ننظر إلى الرقم الذي على يمينه: 6.",
+        "en": "Look at the digit to its right: 6."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الرقم 6 هو 5 أو أكثر، فنقرب لأعلى.",
+        "en": "6 is 5 or more, so round up."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب 3,500.",
+        "en": "Write 3,500."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات تقريب 7,250 لأقرب مئة.",
+      "en": "Order the steps to round 7,250 to the nearest hundred."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد خانة المئات في 7,250: الرقم 2.",
+        "en": "Find the hundreds place in 7,250: the 2."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "ننظر إلى رقم العشرات: 5.",
+        "en": "Look at the tens digit: 5."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الرقم 5 في المنتصف يقرب لأعلى.",
+        "en": "The halfway digit 5 rounds up."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب 7,300.",
+        "en": "Write 7,300."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "حدد أولا خانة التقريب.",
+     "en": "Find the rounding place first."
+    },
+    {
+     "ar": "انظر إلى الرقم الذي بجانبها على اليمين.",
+     "en": "Look at the digit just to its right."
+    },
+    {
+     "ar": "تذكر قاعدة الرقم 5 أو أكثر.",
+     "en": "Remember the rule for 5 or more."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن التقريب؟",
+     "en": "What did you learn about rounding?"
+    },
+    {
+     "ar": "أي عدد ستقربه اليوم؟",
+     "en": "Which number will you round today?"
+    }
+   ]
+  },
+  "math.L07.s3": {
+   "intro": {
+    "ar": "يلا نقدر النتائج في مطبخ البيت!",
+    "en": "Let's estimate answers in the family kitchen!"
+   },
+   "worked": {
+    "ar": "نور تشتري أشياء ب 49 و21 و78 جنيها. حوالي 50 + 20 + 80 = 150 جنيه.",
+    "en": "Nour buys items at 49, 21 and 78 pounds. About 50 + 20 + 80 = 150 pounds."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "التقدير إجابة تقريبية معقولة.",
+      "en": "An estimate is a sensible approximate answer."
+     },
+     "why": {
+      "ar": "يأتي من أعداد مقربة وسهلة.",
+      "en": "It comes from rounded, easy numbers."
+     },
+     "wrong_why": {
+      "ar": "لأن التقدير يعني أي رقم نكتبه وخلاص.",
+      "en": "Because an estimate is any number we write down."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "لا يلزم أن يساوي التقدير الإجابة المظبوطة.",
+      "en": "An estimate does not have to equal the exact answer."
+     },
+     "why": {
+      "ar": "المهم أن يكون قريبا: 150 قريب من 148.",
+      "en": "Close is the goal: 150 is close to 148."
+     },
+     "wrong_why": {
+      "ar": "لأننا لا نحتاج الإجابة المظبوطة أبدا.",
+      "en": "Because exact answers are never needed."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "49 + 21 + 78 يساوي حوالي 150.",
+      "en": "49 + 21 + 78 is about 150."
+     },
+     "why": {
+      "ar": "50 + 20 + 80 = 150.",
+      "en": "50 + 20 + 80 = 150."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع أول عددين فقط.",
+      "en": "Because we add only the first two numbers."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "التقدير يساعدنا على مراجعة الإجابة المظبوطة.",
+      "en": "Estimates help us check exact answers."
+     },
+     "why": {
+      "ar": "إجابة بعيدة عن التقدير تقول لنا راجع مرة أخرى.",
+      "en": "A far exact answer tells us to check again."
+     },
+     "wrong_why": {
+      "ar": "لأن التقدير دائما أدق من المظبوط.",
+      "en": "Because estimates are always more exact."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "مع 49 و21 و78 جنيها، 200 جنيه تكفي.",
+      "en": "With 49, 21 and 78 pounds, 200 pounds is enough."
+     },
+     "why": {
+      "ar": "المجموع المظبوط 148، وهو أقل من 200.",
+      "en": "The exact total is 148, below 200."
+     },
+     "wrong_why": {
+      "ar": "لأن 78 قريب من 100.",
+      "en": "Because 78 is nearly 100."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "تقريب 297 إلى 300 يسهل الجمع.",
+      "en": "Rounding 297 to 300 makes adding easier."
+     },
+     "why": {
+      "ar": "300 عدد سهل ومريح في الجمع.",
+      "en": "300 is an easy number to add."
+     },
+     "wrong_why": {
+      "ar": "لأن التقريب يجعل الأعداد أصغر.",
+      "en": "Because rounding makes numbers smaller."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "التقدير يعني أي رقم وخلاص.",
+      "en": "An estimate is just a wild guess."
+     },
+     "why": {
+      "ar": "التقدير يأتي من تقريب أعداد حقيقية.",
+      "en": "An estimate comes from rounding real numbers."
+     },
+     "wrong_why": {
+      "ar": "لأننا لا نستخدم الأعداد.",
+      "en": "Because we do not use the numbers."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "يجب أن يساوي التقدير الإجابة المظبوطة.",
+      "en": "An estimate must equal the exact answer."
+     },
+     "why": {
+      "ar": "التقدير 150 والمظبوط 148 قريبان بما يكفي.",
+      "en": "Estimate 150 and exact 148 are close enough."
+     },
+     "wrong_why": {
+      "ar": "لأن الإجابتين من الأعداد نفسها.",
+      "en": "Because both answers come from the same numbers."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "49 + 21 + 78 يساوي حوالي 100.",
+      "en": "49 + 21 + 78 is about 100."
+     },
+     "why": {
+      "ar": "50 + 20 + 80 = 150 لا 100.",
+      "en": "50 + 20 + 80 = 150, not 100."
+     },
+     "wrong_why": {
+      "ar": "لأننا نتوقف بعد 50 + 20.",
+      "en": "Because we stop after 50 + 20."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "التقدير يجب أن يكون بعيدا عن الإجابة المظبوطة.",
+      "en": "An estimate should be far from the exact answer."
+     },
+     "why": {
+      "ar": "يجب أن يكون التقدير قريبا من الإجابة المظبوطة.",
+      "en": "An estimate should be close to the exact answer."
+     },
+     "wrong_why": {
+      "ar": "لأن التقدير مجرد رقم تقريبي خشن.",
+      "en": "Because an estimate is only a rough number."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "مع 49 و21 و78 جنيها، 100 جنيه تكفي.",
+      "en": "With 49, 21 and 78 pounds, 100 pounds is enough."
+     },
+     "why": {
+      "ar": "المجموع 148، وهو أكثر من 100.",
+      "en": "The total is 148, more than 100."
+     },
+     "wrong_why": {
+      "ar": "لأن كل سعر أقل من 100.",
+      "en": "Because each price is under 100."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "كلمة حوالي تعني أن الإجابة مظبوطة.",
+      "en": "The word about means the answer is exact."
+     },
+     "why": {
+      "ar": "حوالي تعني قريبا لا مظبوطا.",
+      "en": "About means close, not exact."
+     },
+     "wrong_why": {
+      "ar": "لأن حوالي تبين أن العدد مؤكد.",
+      "en": "Because about shows the number is sure."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "قدر ناتج 48 + 31.",
+      "en": "Estimate 48 + 31."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "حوالي 70",
+        "en": "About 70"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حوالي 80",
+        "en": "About 80"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "حوالي 90",
+        "en": "About 90"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "50 + 30 = 80.",
+      "en": "50 + 30 = 80."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "قدر ناتج 297 + 402.",
+      "en": "Estimate 297 + 402."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "حوالي 600",
+        "en": "About 600"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حوالي 800",
+        "en": "About 800"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "حوالي 700",
+        "en": "About 700"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "300 + 400 = 700.",
+      "en": "300 + 400 = 700."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "مع سارة 100 جنيه. الأسعار 52 و38 و19. هل 100 تكفي؟",
+      "en": "Sara has 100 pounds. Prices are 52, 38 and 19. Is 100 enough?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لا، المجموع حوالي 110",
+        "en": "No, the total is about 110"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نعم، المجموع حوالي 90",
+        "en": "Yes, the total is about 90"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، المجموع حوالي 100",
+        "en": "Yes, the total is about 100"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "50 + 40 + 20 = 110، وهو أكثر من 100.",
+      "en": "50 + 40 + 20 = 110, which is more than 100."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "أي تقدير مناسب لـ 198 + 203؟",
+      "en": "Which is a good estimate of 198 + 203?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "حوالي 300",
+        "en": "About 300"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حوالي 400",
+        "en": "About 400"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "حوالي 500",
+        "en": "About 500"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "200 + 200 = 400.",
+      "en": "200 + 200 = 400."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "الإجابة المظبوطة هي 560 والتقدير هو 400. ماذا يجب أن نفعل؟",
+      "en": "The exact answer is 560 and the estimate is 400. What do we do?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نبقي الإجابة المظبوطة كما هي",
+        "en": "Keep the exact answer as it is"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نجعل التقدير أكبر",
+        "en": "Make the estimate bigger"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نراجع الإجابة المظبوطة من جديد",
+        "en": "Check the exact answer again"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الفرق كبير بين 560 و400، فنراجع.",
+      "en": "560 and 400 are far apart, so we check."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "قدر ناتج 612 - 189.",
+      "en": "Estimate 612 - 189."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "حوالي 400",
+        "en": "About 400"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حوالي 500",
+        "en": "About 500"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "حوالي 800",
+        "en": "About 800"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "600 - 200 = 400.",
+      "en": "600 - 200 = 400."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات تقدير 49 + 21 + 78.",
+      "en": "Order the steps to estimate 49 + 21 + 78."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرب كل عدد: 50 و20 و80.",
+        "en": "Round each number: 50, 20, 80."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع الأعداد المقربة.",
+        "en": "Add the rounded numbers."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول: حوالي 150.",
+        "en": "Say: about 150."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقارن النتيجة بالإجابة المظبوطة وهي 148.",
+        "en": "Compare it with the exact answer, which is 148."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات تقدير 297 + 402.",
+      "en": "Order the steps to estimate 297 + 402."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرب العددين: 297 إلى 300 و402 إلى 400.",
+        "en": "Round both: 297 to 300 and 402 to 400."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع المقربين: 300 + 400.",
+        "en": "Add the rounded numbers: 300 + 400."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول: حوالي 700.",
+        "en": "Say: about 700."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتحقق: الإجابة المظبوطة 699.",
+        "en": "Check: the exact answer is 699."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "قرب كل عدد إلى عدد سهل.",
+     "en": "Round each number to an easy one."
+    },
+    {
+     "ar": "استخدم أعدادا سهلة مثل العشرات والمئات.",
+     "en": "Use friendly numbers like tens or hundreds."
+    },
+    {
+     "ar": "قارن إجابتك بالإجابة المظبوطة.",
+     "en": "Compare your answer with the exact one."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن التقدير؟",
+     "en": "What did you learn about estimating?"
+    },
+    {
+     "ar": "متى ستقدر ثمن شيء اليوم؟",
+     "en": "When will you estimate a price today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "مخبز الحي القريب من بيتنا",
+   "en": "The neighbourhood bakery"
+  },
+  "stem": {
+   "ar": "نقدر كم رغيفا باع المخبز في يومين.",
+   "en": "We estimate how many loaves the bakery sold in two days."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "الاثنين: 2,468 رغيفا. الرقم 4 قيمته 400.",
+     "en": "Monday: 2,468 loaves. The 4 is worth 400."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نقرب عدد رغفان يوم الاثنين لأقرب مئة: 2,500.",
+     "en": "Round Monday's number of loaves to the nearest hundred: 2,500."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نقرب 1,960 رغيفا للثلاثاء بالطريقة نفسها: 2,000.",
+     "en": "Round Tuesday's 1,960 the same way: 2,000."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نقدر اليومين: 2,500 + 2,000 = 4,500.",
+     "en": "Estimate two days: 2,500 + 2,000 = 4,500."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ابدأ بمعرفة قيمة الرقم حسب الخانة التي هو فيها.",
+    "en": "Start with the value of the digit in its place."
+   },
+   {
+    "ar": "قرب كل يوم قبل أن تجمع.",
+    "en": "Round each day before you add."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "زيارة المتحف",
+    "en": "Museum visit"
+   },
+   "stem": {
+    "ar": "زار المتحف 3,486,200 شخص. كام تقريبا لأقرب ألف؟",
+    "en": "A museum had 3,486,200 visits. About how many to the nearest thousand?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "3,487,000",
+      "en": "3,487,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "3,486,000",
+      "en": "3,486,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "3,490,000",
+      "en": "3,490,000"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "رقم المئات 2، فنقرب لأسفل إلى 3,486,000.",
+    "en": "The hundreds digit is 2, so we round down to 3,486,000."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "مكتبة المدرسة",
+    "en": "School library"
+   },
+   "stem": {
+    "ar": "في المكتبة 2,508 كتب وجاءها 1,492 كتابا. كام تقريبا الآن؟",
+    "en": "The library has 2,508 books and gets 1,492 more. About how many now?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "حوالي 4,000",
+      "en": "About 4,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "حوالي 3,000",
+      "en": "About 3,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "حوالي 5,000",
+      "en": "About 5,000"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "2,500 + 1,500 = 4,000.",
+    "en": "2,500 + 1,500 = 4,000."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "صنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "في 3,402,150 قيمة الرقم 3 هي 3,000,000.",
+     "en": "In 3,402,150 the 3 is worth 3,000,000."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "2,945 لأقرب عشرة هو 3,000.",
+     "en": "2,945 rounded to the nearest ten is 3,000."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "التقدير يأتي من أعداد مقربة وسهلة.",
+     "en": "An estimate comes from rounded easy numbers."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "في 1,250,000 قيمة الرقم 2 هي 2,000.",
+     "en": "In 1,250,000 the 2 is worth 2,000."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "7,250 لأقرب مئة هو 7,300.",
+     "en": "7,250 rounded to the nearest hundred is 7,300."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "يجب أن يساوي التقدير الإجابة المظبوطة.",
+     "en": "An estimate must equal the exact answer."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اختبر كل جملة بجدول أو بخط أعداد أو بمراجعة.",
+    "en": "Test each sentence with a chart, a number line or a check."
+   },
+   {
+    "ar": "صنف أولا الجمل التي أنت متأكد منها.",
+    "en": "Sort the sentences you are sure about first."
+   }
+  ]
+ }
+}

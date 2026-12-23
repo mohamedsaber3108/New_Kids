@@ -1,0 +1,737 @@
+{
+ "domain": "ct",
+ "level": 7,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L07.s1",
+   "name": {
+    "ar": "يميز الحقيقة والرأي",
+    "en": "Distinguish fact and opinion"
+   },
+   "card": {
+    "skill_id": "ct.L07.s1",
+    "key_idea_en": "A fact can be checked and shown true or false; an opinion is what someone thinks, feels or prefers.",
+    "key_idea_ar": "الحقيقة حاجة نقدر نتأكد منها ونثبت إنها صح أو غلط، والرأي هو اللي حد بيفكر فيه أو بيحسه أو بيفضله.",
+    "why_it_matters_en": "Knowing which is which helps you decide what to check and what to discuss.",
+    "why_it_matters_ar": "لما تعرف الفرق هتعرف إيه اللي تتأكد منه وإيه اللي تتناقش فيه.",
+    "vocabulary": [
+     {
+      "en": "fact",
+      "ar": "حقيقة"
+     },
+     {
+      "en": "opinion",
+      "ar": "رأي"
+     },
+     {
+      "en": "check",
+      "ar": "يتأكد"
+     },
+     {
+      "en": "claim",
+      "ar": "ادعاء"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Disagree respectfully with: 'Summer is the best season.'",
+     "question_ar": "اختلف باحترام مع: الصيف أحلى فصل.",
+     "expected": "Uses a respectful frame and gives a reason."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L07.s1.1",
+      "belief_en": "A fact is something true; a false statement is an opinion.",
+      "belief_ar": "الحقيقة هي الكلام الصح، والكلام الغلط يبقى رأي.",
+      "fix_en": "Show 'Cairo is in Spain': it is checkable and false, so it is a factual claim that is false, not an opinion."
+     },
+     {
+      "id": "mc.ct.L07.s1.2",
+      "belief_en": "If many people agree, it is a fact.",
+      "belief_ar": "لو ناس كتير موافقين يبقى حقيقة.",
+      "fix_en": "'Koshary is the tastiest food' can be shared by many but still cannot be checked; it stays an opinion."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Sort: A) 'The Nile flows through Egypt.' B) 'Taameya is better than ful.' C) 'Our class has 32 students.' D) 'Football is the most fun sport.'",
+     "steps_en": [
+      "Ask for each: can we check it?",
+      "A: check on a map -> fact (true).",
+      "C: count the class list -> fact (checkable).",
+      "B and D: depend on taste -> opinion."
+     ],
+     "answer_en": "Facts: A, C. Opinions: B, D.",
+     "summary_ar": "الحقايق: النيل بيعدي في مصر، وفصلنا فيه 32 طالب. الآراء: الطعمية أحسن، والكورة أمتع رياضة."
+    },
+    "concrete_representation": "Two bins labelled 'can be checked' and 'what someone thinks'; statement cards with a 'how could we check?' button.",
+    "transfer_contexts": [
+     "Reading a football match report.",
+     "Reading product reviews online."
+    ],
+    "mastery_evidence": [
+     "Sorts 8 statements with at least 7 correct.",
+     "Explains a false statement can still be a factual claim.",
+     "Says how to check a fact."
+    ],
+    "accuracy_notes": [
+     "The class size in examples must be presented as an example to be checked, not a real fact."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Stanford SHEG Civic Online Reasoning",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L07.s2",
+   "name": {
+    "ar": "يلاحظ الكلمات الدالة",
+    "en": "Spot signal words"
+   },
+   "card": {
+    "skill_id": "ct.L07.s2",
+    "key_idea_en": "Signal words help spot opinions (I think, best, should, beautiful) and facts (measured, in 2020, according to), but always check the whole sentence.",
+    "key_idea_ar": "فيه كلمات بتدلنا على الرأي (أنا شايف، أحسن، لازم، جميل) وكلمات بتدل على الحقيقة (اتقاس، في سنة 2020، حسب)، بس لازم نبص على الجملة كلها.",
+    "why_it_matters_en": "Signal words help you read quickly and carefully, like a detective.",
+    "why_it_matters_ar": "الكلمات الدالة بتخليك تقرا بسرعة وبتركيز زي المحقق.",
+    "vocabulary": [
+     {
+      "en": "signal word",
+      "ar": "كلمة دالة"
+     },
+     {
+      "en": "best",
+      "ar": "أحسن"
+     },
+     {
+      "en": "should",
+      "ar": "لازم"
+     },
+     {
+      "en": "according to",
+      "ar": "حسب"
+     },
+     {
+      "en": "opinion",
+      "ar": "رأي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is 'Football is the most fun sport' a fact or an opinion?",
+     "question_ar": "\"الكورة أمتع رياضة\" حقيقة ولا رأي؟",
+     "expected": "Opinion."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L07.s2.1",
+      "belief_en": "'According to' always means it is true.",
+      "belief_ar": "كلمة \"حسب\" يعني الكلام صح.",
+      "fix_en": "Show 'According to my cousin, the moon is cheese'; 'according to' tells who said it; we still check the source."
+     },
+     {
+      "id": "mc.ct.L07.s2.2",
+      "belief_en": "A sentence with a number is always a fact.",
+      "belief_ar": "أي جملة فيها رقم تبقى حقيقة.",
+      "fix_en": "'This is the 1 best phone' has a number but is an opinion."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Find the signal words: 'I think the new metro line is the best thing in our city. According to the official website, it has 15 stations.'",
+     "steps_en": [
+      "'I think' -> opinion signal.",
+      "'the best' -> opinion signal.",
+      "'According to the official website' -> source signal.",
+      "'15 stations' -> checkable fact (still check the site)."
+     ],
+     "answer_en": "Opinion: 'I think ... the best'. Fact claim: '15 stations', with its source.",
+     "summary_ar": "\"أنا شايف\" و\"أحسن\" كلمات رأي، و\"حسب الموقع الرسمي\" و\"15 محطة\" حقيقة لازم نتأكد منها."
+    },
+    "concrete_representation": "A highlighter tool with two colours (opinion words, fact/source words) on short texts, with a key of common signal words.",
+    "transfer_contexts": [
+     "Reading an advert for a summer camp.",
+     "Reading a news headline about a match."
+    ],
+    "mastery_evidence": [
+     "Highlights signal words in a short text.",
+     "Says signal words are clues, not proof.",
+     "Finds a fact claim that still needs checking."
+    ],
+    "accuracy_notes": [
+     "The station count in the example is illustrative; the factory must not present it as a real fact unless verified."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Stanford SHEG Civic Online Reasoning"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L07.s3",
+   "name": {
+    "ar": "يدعم الرأي بالحقائق",
+    "en": "Support opinions with facts"
+   },
+   "card": {
+    "skill_id": "ct.L07.s3",
+    "key_idea_en": "A strong opinion is supported by facts that are true and connected: opinion + because + fact.",
+    "key_idea_ar": "الرأي القوي بيتدعم بحقايق صح ومرتبطة بيه: رأي + عشان + حقيقة.",
+    "why_it_matters_en": "Supported opinions are more convincing and fairer to discuss.",
+    "why_it_matters_ar": "الرأي المدعوم بالحقايق بيقنع أكتر، والنقاش فيه بيبقى أعدل.",
+    "vocabulary": [
+     {
+      "en": "support",
+      "ar": "يدعم"
+     },
+     {
+      "en": "opinion",
+      "ar": "رأي"
+     },
+     {
+      "en": "fact",
+      "ar": "حقيقة"
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Find the opinion signal in: 'I think the park is the best place.'",
+     "question_ar": "طلع كلمة الرأي في: أنا شايف الجنينة أحسن مكان.",
+     "expected": "'I think' and 'the best'."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L07.s3.1",
+      "belief_en": "An opinion with feelings is enough.",
+      "belief_ar": "الرأي بالإحساس كفاية.",
+      "fix_en": "Compare 'I love it' with 'it has shade and a water fountain'; the facts help others agree."
+     },
+     {
+      "id": "mc.ct.L07.s3.2",
+      "belief_en": "Any fact supports any opinion.",
+      "belief_ar": "أي حقيقة تدعم أي رأي.",
+      "fix_en": "'The school should have more trees because the Nile is long' is a true fact but not connected."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Opinion: 'Our school should start a recycling corner.' Support it.",
+     "steps_en": [
+      "Find facts: the class throws away about 30 plastic bottles a day (counted for a week).",
+      "Fact 2: the recycling centre near the school accepts plastic.",
+      "Check: both facts are true and connected.",
+      "Write: 'Our school should start a recycling corner because we throw away about 30 bottles a day and the centre nearby accepts plastic.'"
+     ],
+     "answer_en": "Opinion supported by 2 connected, checked facts.",
+     "summary_ar": "دعمنا الرأي بحقيقتين: بنرمي حوالي 30 زجاجة في اليوم، ومركز التدوير جنبنا بياخد بلاستيك."
+    },
+    "concrete_representation": "An opinion card with empty 'fact pillars' underneath; only connected, checked facts can hold the opinion up.",
+    "transfer_contexts": [
+     "Arguing for a longer break time.",
+     "Choosing a place for the family Friday outing."
+    ],
+    "mastery_evidence": [
+     "Supports an opinion with 2 true, connected facts.",
+     "Rejects an unconnected fact.",
+     "Shows how a fact was checked."
+    ],
+    "accuracy_notes": [
+     "The 30-bottle count is a class-collected example, not a general statistic."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L07.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L07.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The class size in examples must be presented as an example to be checked, not a real fact."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L07.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The class size in examples must be presented as an example to be checked, not a real fact."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L07.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The class size in examples must be presented as an example to be checked, not a real fact."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L07.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The class size in examples must be presented as an example to be checked, not a real fact."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L07.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The station count in the example is illustrative; the factory must not present it as a real fact unless verified."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L07.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The station count in the example is illustrative; the factory must not present it as a real fact unless verified."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L07.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The station count in the example is illustrative; the factory must not present it as a real fact unless verified."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L07.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The station count in the example is illustrative; the factory must not present it as a real fact unless verified."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L07.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The 30-bottle count is a class-collected example, not a general statistic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L07.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The 30-bottle count is a class-collected example, not a general statistic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L07.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The 30-bottle count is a class-collected example, not a general statistic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L07.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The 30-bottle count is a class-collected example, not a general statistic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L07.s1",
+    "ct.L07.s2",
+    "ct.L07.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "The class size in examples must be presented as an example to be checked, not a real fact.",
+    "The station count in the example is illustrative; the factory must not present it as a real fact unless verified.",
+    "The 30-bottle count is a class-collected example, not a general statistic."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L07.s1",
+    "ct.L07.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "The class size in examples must be presented as an example to be checked, not a real fact.",
+    "The station count in the example is illustrative; the factory must not present it as a real fact unless verified."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L07.s3",
+    "ct.L07.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "The 30-bottle count is a class-collected example, not a general statistic.",
+    "The class size in examples must be presented as an example to be checked, not a real fact."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L07.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L07.s1",
+    "ct.L07.s2",
+    "ct.L07.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "The class size in examples must be presented as an example to be checked, not a real fact.",
+    "The station count in the example is illustrative; the factory must not present it as a real fact unless verified.",
+    "The 30-bottle count is a class-collected example, not a general statistic."
+   ]
+  }
+ ]
+}

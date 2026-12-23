@@ -1,0 +1,159 @@
+{
+ "domain": "eng",
+ "level": 7,
+ "skills": {
+  "eng.L07.s1": {
+   "intro": {"ar": "يلا نتكلم عن العادات والحقائق بالمضارع البسيط!", "en": "Let's talk about habits and facts with the present simple!"},
+   "worked": {"ar": "مروان بيقول: بابا بيشرب شاي كل صباح. هو ما بيشربش قهوة.", "en": "Marwan says: My father drinks tea every morning. He doesn't drink coffee."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نستخدم المضارع البسيط للعادات والحقائق.", "en": "We use present simple for habits and facts."}, "why": {"ar": "هو يحكي ما يحدث مرة بعد مرة.", "en": "It tells what happens again and again."}, "wrong_why": {"ar": "لأنه يحكي ما يحدث الآن فقط.", "en": "Because it tells what is happening right now."}},
+    {"id": "t2", "text": {"ar": "مع هيي وشي وإت يأخذ الفعل حرف س.", "en": "With he, she and it, the verb adds -s."}, "why": {"ar": "نقول شي ووكس، وهيي درينكس.", "en": "We say she walks and he drinks."}, "wrong_why": {"ar": "لأن حرف س يدل على أكثر من شخص.", "en": "Because -s shows more than one person."}},
+    {"id": "t3", "text": {"ar": "مع آي نستخدم الفعل الأساسي: آي ووك.", "en": "With I, we use the base verb: I walk."}, "why": {"ar": "هيي وشي وإت فقط تحتاج حرف س.", "en": "Only he, she and it need -s."}, "wrong_why": {"ar": "لأن آي مفرد، فيأخذ حرف س.", "en": "Because I is singular, so it needs -s."}},
+    {"id": "t4", "text": {"ar": "جملة “شي داز نت لايك ميلك” صحيحة.", "en": "“She doesn't like milk” is correct."}, "why": {"ar": "داز نت تحمل حرف س، فيبقى الفعل أساسيا.", "en": "Doesn't already carries the -s, so the verb stays base."}, "wrong_why": {"ar": "لأن الفعل يجب أن يبين من يفعله.", "en": "Because the verb must show who does it."}},
+    {"id": "t5", "text": {"ar": "واتش تصير واتشيز مع هيي وشي وإت.", "en": "Watch becomes watches with he, she and it."}, "why": {"ar": "بعد حرف تش نضيف إيز.", "en": "After ch we add -es."}, "wrong_why": {"ar": "لأن كل فعل يأخذ حرف س فقط.", "en": "Because every verb adds only -s."}},
+    {"id": "t6", "text": {"ar": "كلمة يوجوالي تأتي قبل الفعل الرئيسي.", "en": "“Usually” goes before the main verb."}, "why": {"ar": "نضعها بين الفاعل والفعل: شي يوجوالي ووكس.", "en": "We put it between the subject and the verb."}, "wrong_why": {"ar": "لأن هذه الكلمات تأتي دائما في النهاية.", "en": "Because these words always go at the end."}},
+    {"id": "f1", "text": {"ar": "جملة “هيي جو تو سكول” صحيحة.", "en": "“He go to school” is correct."}, "why": {"ar": "هيي يحتاج حرف س: هيي جوز تو سكول.", "en": "He needs -s: He goes to school."}, "wrong_why": {"ar": "لأن آي جو صحيحة، فهيي جو صحيحة.", "en": "Because I go is correct, so he go is too."}},
+    {"id": "f2", "text": {"ar": "جملة “شي داز نت لايكس ميلك” صحيحة.", "en": "“She doesn't likes milk” is correct."}, "why": {"ar": "بعد داز نت يبقى الفعل أساسيا: لايك.", "en": "After doesn't the verb stays base: like."}, "wrong_why": {"ar": "لأن شي تحتاج حرف س على الفعل.", "en": "Because she needs -s on the verb."}},
+    {"id": "f3", "text": {"ar": "نقول “ذي ووكس تو سكول”.", "en": "We say “They walks to school.”"}, "why": {"ar": "ذي تستخدم الفعل الأساسي: ذي ووك.", "en": "They uses the base verb: They walk."}, "wrong_why": {"ar": "لأن ذي مجموعة واحدة، فتأخذ حرف س.", "en": "Because they is one group, so it needs -s."}},
+    {"id": "f4", "text": {"ar": "ستادي تصير ستاديس مع شي.", "en": "Study becomes studys with she."}, "why": {"ar": "حرف واي بعد صامت يصير آيز: ستاديز.", "en": "Consonant + y becomes -ies: studies."}, "wrong_why": {"ar": "لأن حرف واي حرف علة، فنبقيه.", "en": "Because y is a vowel, so we keep it."}},
+    {"id": "f5", "text": {"ar": "جملة “شي أولويز إز ليت” صحيحة.", "en": "“She always is late” is correct."}, "why": {"ar": "مع إز تأتي أولويز بعدها: شي إز أولويز ليت.", "en": "With be, always goes after it: She is always late."}, "wrong_why": {"ar": "لأن هذه الكلمات تأتي قبل الفعل دائما.", "en": "Because these words always go before the verb."}},
+    {"id": "f6", "text": {"ar": "جملة “هيي هاف إي بايك” صحيحة.", "en": "“He have a bike” is correct."}, "why": {"ar": "هاف تصير هاز مع هيي: هيي هاز إي بايك.", "en": "Have becomes has with he: He has a bike."}, "wrong_why": {"ar": "لأن هاف هي الصيغة الأساسية التي نستعملها.", "en": "Because have is the base form we always use."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أختي ___ إلى المدرسة كل يوم. أنهي فعل صح؟", "en": "My sister ___ to school every day. Which verb is right?"}, "options": [{"id": "a", "text": {"ar": "ووك", "en": "walk"}}, {"id": "b", "text": {"ar": "ووكس", "en": "walks"}}, {"id": "c", "text": {"ar": "ووكس إس", "en": "walkes"}}], "answer": "b", "explain": {"ar": "نقول شي عن أختي، فالفعل بياخد حرف س.", "en": "We can say she for my sister, so the verb adds -s."}},
+    {"id": "c2", "stem": {"ar": "الروبوت في محطة الفضاء ما ___ شاي. أنهي فعل صح؟", "en": "A robot on the space station doesn't ___ tea. Which verb is right?"}, "options": [{"id": "a", "text": {"ar": "درينكس", "en": "drinks"}}, {"id": "b", "text": {"ar": "درينكينج", "en": "drinking"}}, {"id": "c", "text": {"ar": "درينك", "en": "drink"}}], "answer": "c", "explain": {"ar": "بعد داز نت الفعل بيبقى أساسي.", "en": "After doesn't the verb stays base."}},
+    {"id": "c3", "stem": {"ar": "أنهي جملة من دول صحيحة؟", "en": "Which sentence is correct?"}, "options": [{"id": "a", "text": {"ar": "شي يوجوالي واتشيز إي فيلم.", "en": "She usually watches a film."}}, {"id": "b", "text": {"ar": "شي يوجوالي واتش إي فيلم.", "en": "She usually watch a film."}}, {"id": "c", "text": {"ar": "شي واتشيز يوجوالي إي فيلم.", "en": "She watches usually a film."}}], "answer": "a", "explain": {"ar": "نضيف إيز بعد تش، وكلمة يوجوالي تأتي قبل الفعل.", "en": "We add -es after ch, and usually goes before the verb."}},
+    {"id": "c4", "stem": {"ar": "أنهي جملة صح مع هيي؟", "en": "Which sentence is right for he?"}, "options": [{"id": "a", "text": {"ar": "هيي هاف إي بايك.", "en": "He have a bike."}}, {"id": "b", "text": {"ar": "هيي هاز إي بايك.", "en": "He has a bike."}}, {"id": "c", "text": {"ar": "هيي هافز إي بايك.", "en": "He haves a bike."}}], "answer": "b", "explain": {"ar": "هاف بتصير هاز مع هيي.", "en": "Have becomes has with he."}},
+    {"id": "c5", "stem": {"ar": "أخي ___ يشرب اللبن. أنهي كلمة صح؟", "en": "My brother ___ drink milk. Which word is right?"}, "options": [{"id": "a", "text": {"ar": "دونت", "en": "don't"}}, {"id": "b", "text": {"ar": "إيزنت", "en": "isn't"}}, {"id": "c", "text": {"ar": "داز نت", "en": "doesn't"}}], "answer": "c", "explain": {"ar": "نقول هيي عن أخي، فنستخدم داز نت.", "en": "We can say he for my brother, so we use doesn't."}},
+    {"id": "c6", "stem": {"ar": "شي ___ متأخرة. أنهي ترتيب صح؟", "en": "She ___ late. Which order is right?"}, "options": [{"id": "a", "text": {"ar": "إز أولويز", "en": "is always"}}, {"id": "b", "text": {"ar": "أولويز إز", "en": "always is"}}, {"id": "c", "text": {"ar": "أولويز آر", "en": "always are"}}], "answer": "a", "explain": {"ar": "بعد إز بنحط أولويز.", "en": "After is, we put always."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتقول ماذا يفعل شخص.", "en": "Order the steps to say what a person does."}, "items": [{"id": "i1", "text": {"ar": "اختر الفاعل، مثل والدي.", "en": "Choose the subject, like my father."}}, {"id": "i2", "text": {"ar": "اختر الفعل، مثل درينك.", "en": "Pick the verb, like drink."}}, {"id": "i3", "text": {"ar": "أضف حرف س إذا كان الفاعل هيي أو شي أو إت.", "en": "Add -s if the subject is he, she or it."}}, {"id": "i4", "text": {"ar": "أضف العادة، مثل كل صباح.", "en": "Add the habit, like every morning."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الكلمات لتكون جملة صحيحة.", "en": "Put the words in order."}, "items": [{"id": "i1", "text": {"ar": "مروان", "en": "Marwan"}}, {"id": "i2", "text": {"ar": "درينكس", "en": "drinks"}}, {"id": "i3", "text": {"ar": "تي", "en": "tea"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى من يفعل الفعل.", "en": "Look at who does the action."},
+    {"ar": "اسأل: هل هو هيي أو شي أو إت؟", "en": "Ask: is it he, she or it?"},
+    {"ar": "انظر إلى الفعل بعد الكلمة المساعدة.", "en": "Check the verb after the helper word."}
+   ],
+   "reflect": [
+    {"ar": "ماذا يفعل شخص تعرفه كل يوم؟", "en": "What does a person you know do every day?"},
+    {"ar": "أي جملة بالمضارع البسيط ستقولها اليوم؟", "en": "Which present simple sentence will you say today?"}
+   ]
+  },
+  "eng.L07.s2": {
+   "intro": {"ar": "يلا نقول الوقت بالإنجليزي!", "en": "Let's tell the time in English!"},
+   "worked": {"ar": "تمرين زياد الساعة هاف باست فور. يعني 4:30.", "en": "Ziad's training is at half past four. That is 4:30."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "هاف باست سيكس تعني 6:30.", "en": "Half past six means 6:30."}, "why": {"ar": "باست تعني بعد الساعة.", "en": "Past means after the hour."}, "wrong_why": {"ar": "لأن هاف باست سيكس تعني 5:30.", "en": "Because half past six means 5:30."}},
+    {"id": "t2", "text": {"ar": "كوارتر تو ناين تعني 8:45.", "en": "Quarter to nine means 8:45."}, "why": {"ar": "تو تعني قبل الساعة التالية.", "en": "To means before the next hour."}, "wrong_why": {"ar": "لأن كوارتر تو ناين تعني 9:15.", "en": "Because quarter to nine means 9:15."}},
+    {"id": "t3", "text": {"ar": "كوارتر باست تو تعني 2:15.", "en": "Quarter past two means 2:15."}, "why": {"ar": "كوارتر باست تعني 15 دقيقة بعد الساعة.", "en": "Quarter past is 15 minutes after the hour."}, "wrong_why": {"ar": "لأن كوارتر باست تعني 15 دقيقة قبل الساعة.", "en": "Because quarter past is 15 minutes before."}},
+    {"id": "t4", "text": {"ar": "نقول “آت 7 أوكلوك” لوقت الساعة.", "en": "We say “at 7 o'clock” for a clock time."}, "why": {"ar": "نستخدم آت قبل وقت الساعة.", "en": "We use at before clock times."}, "wrong_why": {"ar": "لأننا نستخدم أون قبل وقت الساعة.", "en": "Because we use on before clock times."}},
+    {"id": "t5", "text": {"ar": "“وات تايم إز إت؟” سؤال عن الوقت.", "en": "“What time is it?” asks for the time."}, "why": {"ar": "نجيب: إتس 10 أوكلوك.", "en": "We answer: It's 10 o'clock."}, "wrong_why": {"ar": "لأنه سؤال عن اليوم.", "en": "Because it asks for the day."}},
+    {"id": "t6", "text": {"ar": "نستطيع أن نقول 4:30 هكذا: فور ثيرتي.", "en": "We can say 4:30 as “four thirty”."}, "why": {"ar": "الطريقة الرقمية صحيحة أيضا.", "en": "The digital way is also correct."}, "wrong_why": {"ar": "لأن هاف باست هي الطريقة الوحيدة.", "en": "Because half past is the only correct way."}},
+    {"id": "f1", "text": {"ar": "هاف باست ثري تعني 2:30.", "en": "Half past three means 2:30."}, "why": {"ar": "باست تعني بعد الساعة: هاف باست ثري هي 3:30.", "en": "Past is after: half past three is 3:30."}, "wrong_why": {"ar": "لأن هاف تعني قبل الساعة.", "en": "Because half means before the hour."}},
+    {"id": "f2", "text": {"ar": "كوارتر تو فور تعني 4:15.", "en": "Quarter to four means 4:15."}, "why": {"ar": "تو تعني قبل الساعة، فهي 3:45.", "en": "To is before, so it is 3:45."}, "wrong_why": {"ar": "لأن كوارتر تعني 15 بعد الساعة دائما.", "en": "Because quarter always means 15 after."}},
+    {"id": "f3", "text": {"ar": "نقول “إن 7 أوكلوك” لوقت الساعة.", "en": "We say “in 7 o'clock” for a clock time."}, "why": {"ar": "نستخدم آت مع الساعة: آت 7 أوكلوك.", "en": "We use at with the clock: at 7 o'clock."}, "wrong_why": {"ar": "لأن إن تستخدم مع كل كلمات الوقت.", "en": "Because in is used with every time word."}},
+    {"id": "f4", "text": {"ar": "كوارتر باست فايف تعني 5:45.", "en": "Quarter past five means 5:45."}, "why": {"ar": "كوارتر باست فايف هي 5:15.", "en": "Quarter past five is 5:15."}, "wrong_why": {"ar": "لأن كوارتر تعني رقم 45 دائما.", "en": "Because quarter always means the number 45."}},
+    {"id": "f5", "text": {"ar": "عقرب الدقائق عند 12 يعني هاف باست.", "en": "The minute hand at 12 means half past."}, "why": {"ar": "عند 12 تكون الساعة أوكلوك، وعند 6 هاف باست.", "en": "At 12 it is o'clock, at 6 it is half past."}, "wrong_why": {"ar": "لأن العقرب يشير إلى الأعلى، فهو في المنتصف.", "en": "Because the hand points up, so it is halfway."}},
+    {"id": "f6", "text": {"ar": "كلمة باست تعني قبل الساعة التالية.", "en": "“Past” means before the next hour."}, "why": {"ar": "باست تعني بعد الساعة، وتو تعني قبل الساعة التالية.", "en": "Past is after the hour, to is before the next hour."}, "wrong_why": {"ar": "لأن باست تعني أن الساعة قريبة.", "en": "Because past means the hour is almost here."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الساعة بتشير إلى 3:30. الوقت كام؟", "en": "A clock shows 3:30. What time is it?"}, "options": [{"id": "a", "text": {"ar": "هاف باست تو", "en": "Half past two"}}, {"id": "b", "text": {"ar": "هاف باست ثري", "en": "Half past three"}}, {"id": "c", "text": {"ar": "كوارتر باست ثري", "en": "Quarter past three"}}], "answer": "b", "explain": {"ar": "30 دقيقة بعد الساعة 3 يعني هاف باست ثري.", "en": "30 minutes after 3 is half past three."}},
+    {"id": "c2", "stem": {"ar": "الساعة بتشير إلى 3:45. الوقت كام؟", "en": "A clock shows 3:45. What time is it?"}, "options": [{"id": "a", "text": {"ar": "كوارتر باست فور", "en": "Quarter past four"}}, {"id": "b", "text": {"ar": "كوارتر باست ثري", "en": "Quarter past three"}}, {"id": "c", "text": {"ar": "كوارتر تو فور", "en": "Quarter to four"}}], "answer": "c", "explain": {"ar": "15 دقيقة قبل الساعة 4 يعني كوارتر تو فور.", "en": "15 minutes before 4 is quarter to four."}},
+    {"id": "c3", "stem": {"ar": "التمرين بيبدأ 4:15. أنهي وقت صح؟", "en": "Training starts at 4:15. Which time is right?"}, "options": [{"id": "a", "text": {"ar": "كوارتر باست فور", "en": "Quarter past four"}}, {"id": "b", "text": {"ar": "كوارتر تو فور", "en": "Quarter to four"}}, {"id": "c", "text": {"ar": "هاف باست فور", "en": "Half past four"}}], "answer": "a", "explain": {"ar": "15 دقيقة بعد الساعة 4 يعني كوارتر باست فور.", "en": "15 minutes after 4 is quarter past four."}},
+    {"id": "c4", "stem": {"ar": "أنهي جملة من دول صحيحة؟", "en": "Which sentence is correct?"}, "options": [{"id": "a", "text": {"ar": "حصتي إن 8 أوكلوك.", "en": "My class is in 8 o'clock."}}, {"id": "b", "text": {"ar": "حصتي آت 8 أوكلوك.", "en": "My class is at 8 o'clock."}}, {"id": "c", "text": {"ar": "حصتي أون 8 أوكلوك.", "en": "My class is on 8 o'clock."}}], "answer": "b", "explain": {"ar": "بنستخدم آت مع وقت الساعة.", "en": "We use at with a clock time."}},
+    {"id": "c5", "stem": {"ar": "في رحلة المدرسة الأتوبيس بيتحرك 6:30. أنهي وقت صح؟", "en": "On the school trip, the bus leaves at 6:30. Which is right?"}, "options": [{"id": "a", "text": {"ar": "هاف باست سفن", "en": "Half past seven"}}, {"id": "b", "text": {"ar": "كوارتر باست سيكس", "en": "Quarter past six"}}, {"id": "c", "text": {"ar": "هاف باست سيكس", "en": "Half past six"}}], "answer": "c", "explain": {"ar": "30 دقيقة بعد الساعة 6 يعني هاف باست سيكس.", "en": "30 minutes after 6 is half past six."}},
+    {"id": "c6", "stem": {"ar": "إزاي نكتب كوارتر تو فايف بالأرقام؟", "en": "How do we write quarter to five in digits?"}, "options": [{"id": "a", "text": {"ar": "4:45", "en": "4:45"}}, {"id": "b", "text": {"ar": "5:15", "en": "5:15"}}, {"id": "c", "text": {"ar": "4:15", "en": "4:15"}}], "answer": "a", "explain": {"ar": "15 دقيقة قبل الساعة 5 هي 4:45.", "en": "15 minutes before 5 is 4:45."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتقرأ الساعة.", "en": "Order the steps to read the clock."}, "items": [{"id": "i1", "text": {"ar": "انظر أولا إلى عقرب الساعات القصير.", "en": "Look at the short hour hand first."}}, {"id": "i2", "text": {"ar": "ثم انظر إلى عقرب الدقائق الطويل.", "en": "Then look at the long minute hand."}}, {"id": "i3", "text": {"ar": "قرر: هل هي باست أم تو؟", "en": "Decide: is it past or to?"}}, {"id": "i4", "text": {"ar": "قل الوقت كاملا.", "en": "Say the whole time."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأوقات من الأبكر إلى الأخير.", "en": "Order the times from earliest to latest."}, "items": [{"id": "i1", "text": {"ar": "7:15", "en": "7:15"}}, {"id": "i2", "text": {"ar": "7:30", "en": "7:30"}}, {"id": "i3", "text": {"ar": "7:45", "en": "7:45"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى عقرب الساعات أولا.", "en": "Look at the hour hand first."},
+    {"ar": "اسأل: هل عقرب الدقائق قبل 6 أم بعد 6؟", "en": "Ask: is the minute hand before 6 or after 6?"},
+    {"ar": "تذكر: باست بعد الساعة، وتو قبل الساعة التالية.", "en": "Remember: past is after, and to is before the next hour."}
+   ],
+   "reflect": [
+    {"ar": "ما الوقت الذي تبدأ فيه يومك؟", "en": "At what time does your day start?"},
+    {"ar": "أي وقت ستقوله بالإنجليزية اليوم؟", "en": "Which time will you say in English today?"}
+   ]
+  },
+  "eng.L07.s3": {
+   "intro": {"ar": "يلا نتعلم الأيام والشهور!", "en": "Let's learn days and months!"},
+   "worked": {"ar": "رقية بتقول: عيد ميلادي في أغسطس. وهو يوم سبت السنة دي.", "en": "Rokaya says: My birthday is in August. This year it is on a Saturday."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الأيام والشهور تبدأ بحرف كبير.", "en": "Days and months start with a capital letter."}, "why": {"ar": "هي أسماء مثل فرايداي ومي.", "en": "They are names, like Friday and May."}, "wrong_why": {"ar": "لأنها كلمات طويلة.", "en": "Because they are long words."}},
+    {"id": "t2", "text": {"ar": "نقول “أون فرايداي” مع اليوم.", "en": "We say “on Friday” for a day."}, "why": {"ar": "الأيام تستخدم أون.", "en": "Days use on."}, "wrong_why": {"ar": "لأن إن تأتي مع الأيام.", "en": "Because in goes with days."}},
+    {"id": "t3", "text": {"ar": "نقول “إن مي” مع الشهر.", "en": "We say “in May” for a month."}, "why": {"ar": "الشهور تستخدم إن.", "en": "Months use in."}, "wrong_why": {"ar": "لأن الشهور تستخدم أون.", "en": "Because months use on."}},
+    {"id": "t4", "text": {"ar": "عيد ميلادي إن أوجست جملة صحيحة.", "en": "“My birthday is in August” is correct."}, "why": {"ar": "أوجست شهر، فنستخدم إن.", "en": "August is a month, so we use in."}, "wrong_why": {"ar": "لأن عيد الميلاد يحتاج أون.", "en": "Because birthday needs on."}},
+    {"id": "t5", "text": {"ar": "ساترداي تبدأ بحرف كبير.", "en": "Saturday starts with a capital S."}, "why": {"ar": "أسماء الأيام أسماء خاصة.", "en": "Days are names."}, "wrong_why": {"ar": "لأن أول يوم في الأسبوع فقط حرفه كبير.", "en": "Because only the first day of the week is capital."}},
+    {"id": "t6", "text": {"ar": "في مصر العطلة الأسبوعية عادة الجمعة والسبت.", "en": "In Egypt, the weekend is usually Friday and Saturday."}, "why": {"ar": "كثير من الناس يرتاحون في هذين اليومين.", "en": "Many people rest on those two days."}, "wrong_why": {"ar": "لأن العطلة هي السبت والأحد في كل مكان.", "en": "Because the weekend is Saturday and Sunday everywhere."}},
+    {"id": "f1", "text": {"ar": "كلمة فرايداي بحرف صغير مقبولة.", "en": "“friday” with a small f is fine."}, "why": {"ar": "الأيام أسماء، فنكتب فرايداي بحرف كبير.", "en": "Days are names: Friday with a capital."}, "wrong_why": {"ar": "لأن أسماء الأشخاص فقط تحتاج حرفا كبيرا.", "en": "Because only people's names need capitals."}},
+    {"id": "f2", "text": {"ar": "نقول “إن فرايداي” مع اليوم.", "en": "We say “in Friday” for a day."}, "why": {"ar": "الأيام تستخدم أون: أون فرايداي.", "en": "Days use on: on Friday."}, "wrong_why": {"ar": "لأن إن تعمل مثل كلمة في العربية.", "en": "Because in works like the Arabic word for in."}},
+    {"id": "f3", "text": {"ar": "نقول “أون مي” مع الشهر.", "en": "We say “on May” for a month."}, "why": {"ar": "الشهور تستخدم إن: إن مي.", "en": "Months use in: in May."}, "wrong_why": {"ar": "لأن أون هي الكلمة الصغيرة الوحيدة للوقت.", "en": "Because on is the only small word for time."}},
+    {"id": "f4", "text": {"ar": "في السنة 7 شهور.", "en": "A year has 7 months."}, "why": {"ar": "في السنة 12 شهرا، وفي الأسبوع 7 أيام.", "en": "A year has 12 months, a week has 7 days."}, "wrong_why": {"ar": "لأن الأسبوع فيه 7 أيام، فالسنة كذلك.", "en": "Because a week has 7 days, so a year does too."}},
+    {"id": "f5", "text": {"ar": "عيد الميلاد دائما في اليوم نفسه من الأسبوع.", "en": "A birthday is always on the same day of the week."}, "why": {"ar": "التاريخ ثابت، ويوم الأسبوع يتغير.", "en": "The date stays, but the weekday changes."}, "wrong_why": {"ar": "لأن التقويم لا يتغير أبدا.", "en": "Because the calendar never changes."}},
+    {"id": "f6", "text": {"ar": "نقول كل حرف في كلمة ويدنزداي.", "en": "We say every letter in Wednesday."}, "why": {"ar": "في ويدنزداي حرف دي لا ننطقه.", "en": "Wednesday has a silent d."}, "wrong_why": {"ar": "لأن الإنجليزية تنطق كل الحروف.", "en": "Because English says every letter."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "عيد ميلادي ___ أغسطس. أنهي كلمة تناسب؟", "en": "My birthday is ___ August. Which word fits?"}, "options": [{"id": "a", "text": {"ar": "أون", "en": "on"}}, {"id": "b", "text": {"ar": "إن", "en": "in"}}, {"id": "c", "text": {"ar": "آت", "en": "at"}}], "answer": "b", "explain": {"ar": "أغسطس شهر، فبنستخدم إن.", "en": "August is a month, so we use in."}},
+    {"id": "c2", "stem": {"ar": "المباراة ___ الجمعة. أنهي كلمة تناسب؟", "en": "The match is ___ Friday. Which word fits?"}, "options": [{"id": "a", "text": {"ar": "أون", "en": "on"}}, {"id": "b", "text": {"ar": "إن", "en": "in"}}, {"id": "c", "text": {"ar": "آت", "en": "at"}}], "answer": "a", "explain": {"ar": "الجمعة يوم، فبنستخدم أون.", "en": "Friday is a day, so we use on."}},
+    {"id": "c3", "stem": {"ar": "في النادي، أنهي كتابة صح لليوم؟", "en": "At the club, how do we write the day?"}, "options": [{"id": "a", "text": {"ar": "فرايداي بحرف صغير", "en": "friday, with a small f"}}, {"id": "b", "text": {"ar": "فرايداي بحرف كبير في وسطها", "en": "friDay, with a capital D"}}, {"id": "c", "text": {"ar": "فرايداي بحرف كبير في أولها", "en": "Friday, with a capital F"}}], "answer": "c", "explain": {"ar": "اسم اليوم بيبدأ بحرف كبير.", "en": "A day's name starts with a capital letter."}},
+    {"id": "c4", "stem": {"ar": "في المزرعة، أنهي جملة صح؟", "en": "On the farm, which sentence is correct?"}, "options": [{"id": "a", "text": {"ar": "آي سويم إن جون.", "en": "I swim in June."}}, {"id": "b", "text": {"ar": "آي سويم أون جون.", "en": "I swim on June."}}, {"id": "c", "text": {"ar": "آي سويم إن جون بحرف صغير.", "en": "I swim in june."}}], "answer": "a", "explain": {"ar": "يونيو شهر، فبنستخدم إن وحرف كبير.", "en": "June is a month: use in and a capital."}},
+    {"id": "c5", "stem": {"ar": "كام يوم في الأسبوع؟", "en": "How many days are in a week?"}, "options": [{"id": "a", "text": {"ar": "12", "en": "12"}}, {"id": "b", "text": {"ar": "7", "en": "7"}}, {"id": "c", "text": {"ar": "30", "en": "30"}}], "answer": "b", "explain": {"ar": "في الأسبوع 7 أيام.", "en": "A week has 7 days."}},
+    {"id": "c6", "stem": {"ar": "في مصر، أنهي يوم عادة جزء من العطلة الأسبوعية؟", "en": "In Egypt, which day is usually part of the weekend?"}, "options": [{"id": "a", "text": {"ar": "مانداي", "en": "Monday"}}, {"id": "b", "text": {"ar": "ويدنزداي", "en": "Wednesday"}}, {"id": "c", "text": {"ar": "فرايداي", "en": "Friday"}}], "answer": "c", "explain": {"ar": "الجمعة عادة جزء من العطلة في مصر.", "en": "Friday is usually part of the weekend in Egypt."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتكتب عن عيد ميلادك.", "en": "Order the steps to write about your birthday."}, "items": [{"id": "i1", "text": {"ar": "اختر الشهر، مثل أوجست.", "en": "Pick the month, like August."}}, {"id": "i2", "text": {"ar": "ضع إن قبل الشهر: إن أوجست.", "en": "Put in before the month: in August."}}, {"id": "i3", "text": {"ar": "اكتب الجملة كاملة: عيد ميلادي إن أوجست.", "en": "Write the whole sentence: My birthday is in August."}}, {"id": "i4", "text": {"ar": "تأكد من الحرف الكبير في أول أوجست ثم اقرأ الجملة بصوت عال.", "en": "Check the capital A, then read it aloud."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأيام من مانداي إلى ساترداي.", "en": "Put the days in order, from Monday to Saturday."}, "items": [{"id": "i1", "text": {"ar": "مانداي", "en": "Monday"}}, {"id": "i2", "text": {"ar": "تيوزداي", "en": "Tuesday"}}, {"id": "i3", "text": {"ar": "ثيرزداي", "en": "Thursday"}}, {"id": "i4", "text": {"ar": "ساترداي", "en": "Saturday"}}]}
+   ],
+   "hints": [
+    {"ar": "فكر: هل هي يوم أم شهر؟", "en": "Think: is it a day or a month?"},
+    {"ar": "انظر إلى أول حرف في الكلمة.", "en": "Look at the first letter of the word."},
+    {"ar": "اختر أون أو إن حسب نوع الكلمة.", "en": "Pick on or in by the kind of word."}
+   ],
+   "reflect": [
+    {"ar": "في أي شهر عيد ميلادك؟", "en": "In which month is your birthday?"},
+    {"ar": "أي يوم ستكتب اسمه بحرف كبير اليوم؟", "en": "Which day will you write with a capital today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "ملصق المخبز", "en": "A bakery poster"},
+  "stem": {"ar": "اعمل ملصقا قصيرا لمخبز.", "en": "Make a short poster for a bakery."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اختر يوما يفتح فيه المخبز: أون فرايداي.", "en": "Pick a day the bakery opens: on Friday."}},
+   {"id": "p2", "text": {"ar": "أضف وقت الفتح في ذلك اليوم: آت هاف باست سفن.", "en": "Add the opening time for that day: at half past seven."}},
+   {"id": "p3", "text": {"ar": "أضف ما يفعله الخباز في ذلك الوقت: هيي بيكس بريد.", "en": "Add what the baker does then: He bakes bread."}},
+   {"id": "p4", "text": {"ar": "اقرأ ملصقك لصديقك.", "en": "Read your poster to a friend."}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بيوم واحد واكتبه بحرف كبير.", "en": "Start with one day and use a capital."},
+   {"ar": "تأكد من حرف س في فعل الخباز.", "en": "Check the -s in the baker's verb."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "زيارة المتحف", "en": "Museum visit"}, "stem": {"ar": "مرشد المتحف قال: الجولة تبدأ كوارتر باست 10. أنهي جملة صح؟", "en": "A museum guide says the tour starts at quarter past 10. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "الجولة تبدأ آت 10:45.", "en": "The tour starts at 10:45."}}, {"id": "b", "text": {"ar": "الجولة تبدأ آت 10:15.", "en": "The tour starts at 10:15."}}, {"id": "c", "text": {"ar": "الجولة ستارت آت 10:15.", "en": "The tour start at 10:15."}}], "answer": "b", "explain": {"ar": "كوارتر باست 10 هي 10:15، والفعل بياخد حرف س.", "en": "Quarter past 10 is 10:15, and the verb adds -s."}},
+  {"id": "x2", "title": {"ar": "مكتبة المدرسة", "en": "School library"}, "stem": {"ar": "بتكتب عن صاحبتك سلمى اللي بتروح المكتبة. أنهي جملة صح؟", "en": "You write about your friend Salma, who goes to the library. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "شي ريدز إن ذا لايبرري أون فرايداي.", "en": "She reads in the library on Friday."}}, {"id": "b", "text": {"ar": "شي ريدز إن ذا لايبرري إن فرايداي.", "en": "She reads in the library in Friday."}}, {"id": "c", "text": {"ar": "شي ريد إن ذا لايبرري أون فرايداي.", "en": "She read in the library on Friday."}}], "answer": "a", "explain": {"ar": "الفعل بياخد حرف س مع شي، والجمعة بتاخد أون.", "en": "The verb takes -s with she, and Friday takes on."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل الإنجليزية", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: صحيحة أم تحتاج إلى إصلاح؟", "en": "Sort each sentence: correct or needs a fix."},
+  "targets": [{"id": "yes", "text": {"ar": "صحيحة", "en": "Correct"}}, {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs a fix"}}],
+  "items": [
+   {"id": "m1", "text": {"ar": "شي ووكس تو سكول كل يوم.", "en": "She walks to school every day."}},
+   {"id": "m2", "text": {"ar": "هاف باست ثري تعني 2:30.", "en": "Half past three means 2:30."}},
+   {"id": "m3", "text": {"ar": "عيد ميلادي إن أوجست.", "en": "My birthday is in August."}},
+   {"id": "m4", "text": {"ar": "هيي دونت لايك ميلك.", "en": "He don't like milk."}},
+   {"id": "m5", "text": {"ar": "كوارتر تو فور تعني 3:45.", "en": "Quarter to four means 3:45."}},
+   {"id": "m6", "text": {"ar": "عندنا حفلة إن فرايداي.", "en": "We have a party in Friday."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "تأكد من حرف س في الأفعال ومن الأوقات.", "en": "Check the -s on verbs and the times."},
+   {"ar": "تأكد من استخدام أون وإن مع اليوم والشهر.", "en": "Check on and in with days and months."}
+  ]
+ }
+}

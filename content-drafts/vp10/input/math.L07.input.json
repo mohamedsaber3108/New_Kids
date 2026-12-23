@@ -1,0 +1,763 @@
+{
+ "domain": "math",
+ "level": 7,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L07.s1",
+   "name": {
+    "ar": "القيمة المكانية للملايين",
+    "en": "Place value to millions"
+   },
+   "card": {
+    "skill_id": "math.L07.s1",
+    "key_idea_en": "Each place is 10 times the place to its right: ones, tens, hundreds, thousands, ten thousands, hundred thousands, millions. A digit's value depends on its place.",
+    "key_idea_ar": "كل خانة قيمتها 10 أضعاف اللي على يمينها: آحاد، عشرات، مئات، ألوف، عشرات ألوف، مئات ألوف، ملايين. قيمة الرقم على حسب خانته.",
+    "why_it_matters_en": "Big numbers appear in prices, populations and distances; place value makes them readable.",
+    "why_it_matters_ar": "الأعداد الكبيرة بتظهر في الأسعار والمسافات، والقيمة المكانية بتخلينا نقراها.",
+    "vocabulary": [
+     {
+      "en": "million",
+      "ar": "مليون"
+     },
+     {
+      "en": "thousand",
+      "ar": "ألف"
+     },
+     {
+      "en": "place value",
+      "ar": "القيمة المكانية"
+     },
+     {
+      "en": "digit",
+      "ar": "رقم"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is the value of the 3 in 352?",
+     "question_ar": "قيمة الـ 3 في 352 كام؟",
+     "expected": "300"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L07.s1.1",
+      "belief_en": "Zeros in the middle can be skipped when writing the number.",
+      "belief_ar": "الأصفار اللي في النص ممكن أشيلها.",
+      "fix_en": "Use a place-value chart: 3,402,150 keeps a 0 in the ten-thousands place; removing it changes the value."
+     },
+     {
+      "id": "mc.math.L07.s1.2",
+      "belief_en": "Write the number in the order it is spoken in Arabic, so 'one million, two hundred and five and fifty thousand' becomes 1,205,050.",
+      "belief_ar": "أكتب الرقم بنفس ترتيب ما بنقوله.",
+      "fix_en": "Fill a place-value chart from the left: millions, then thousands, then ones; write tens left of ones even if spoken ones-first."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A juice factory filled 1,250,000 bottles. What is the value of the 5?",
+     "steps_en": [
+      "Chart: 1 million, 2 hundred thousands, 5 ten thousands, 0 thousands, 0 hundreds, 0 tens, 0 ones.",
+      "The 5 is in the ten-thousands place.",
+      "5 × 10,000 = 50,000."
+     ],
+     "answer_en": "50,000.",
+     "summary_ar": "في 1,250,000 الرقم 5 في خانة عشرات الألوف، يعني قيمته 50,000."
+    },
+    "concrete_representation": "Place-value discs (1, 10, 100, 1,000...), then a place-value chart, then expanded form 1,000,000 + 200,000 + 50,000.",
+    "transfer_contexts": [
+     "Reading a car price in an advert, e.g. 1,250,000 pounds.",
+     "Reading stadium crowd numbers in a sports report."
+    ],
+    "mastery_evidence": [
+     "Reads and writes numbers to 10,000,000 in digits and words.",
+     "States the value of any digit.",
+     "Writes numbers in expanded form."
+    ],
+    "accuracy_notes": [
+     "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+     "Commas group digits in threes in English; the factory must not mix up comma and decimal point."
+    ],
+    "source_refs": [
+     "CCSS 4.NBT.A.1",
+     "CCSS 4.NBT.A.2",
+     "England NC Year 5 Number and place value",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L07.s2",
+   "name": {
+    "ar": "التقريب",
+    "en": "Rounding"
+   },
+   "card": {
+    "skill_id": "math.L07.s2",
+    "key_idea_en": "To round, look at the digit just right of the rounding place: 5 or more rounds up, 4 or less rounds down. Round the original number once, not step by step.",
+    "key_idea_ar": "عشان نقرّب، نبص على الرقم اللي على يمين الخانة: لو 5 أو أكتر نطلع، ولو 4 أو أقل ننزل. نقرّب العدد الأصلي مرة واحدة.",
+    "why_it_matters_en": "Rounding gives friendly numbers for estimating and quick decisions.",
+    "why_it_matters_ar": "التقريب بيدينا أرقام سهلة للتقدير والقرار السريع.",
+    "vocabulary": [
+     {
+      "en": "round",
+      "ar": "يقرّب"
+     },
+     {
+      "en": "nearest hundred",
+      "ar": "لأقرب مية"
+     },
+     {
+      "en": "round up",
+      "ar": "يطلع"
+     },
+     {
+      "en": "round down",
+      "ar": "ينزل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is 68 nearer to 60 or 70?",
+     "question_ar": "68 أقرب لـ 60 ولا 70؟",
+     "expected": "70"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L07.s2.1",
+      "belief_en": "Round in a chain: 3,468 → 3,470 → 3,500 → 4,000.",
+      "belief_ar": "أقرّب على مراحل: 3,468 ← 3,470 ← 3,500 ← 4,000.",
+      "fix_en": "To the nearest thousand look only at the hundreds digit of 3,468: it is 4, so round down to 3,000."
+     },
+     {
+      "id": "mc.math.L07.s2.2",
+      "belief_en": "Rounding 3,468 to the nearest hundred gives 3,400 because you drop the rest.",
+      "belief_ar": "التقريب لأقرب مية يعني أشيل الباقي: 3,400.",
+      "fix_en": "Place 3,468 on a number line between 3,400 and 3,500; it is nearer 3,500."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Round 3,468 to the nearest hundred and to the nearest thousand.",
+     "steps_en": [
+      "Nearest hundred: tens digit is 6 (5 or more), so round up to 3,500.",
+      "Nearest thousand: hundreds digit is 4 (4 or less), so round down to 3,000.",
+      "Check on a number line."
+     ],
+     "answer_en": "3,500 (hundred) and 3,000 (thousand).",
+     "summary_ar": "3,468 لأقرب مية = 3,500، ولأقرب ألف = 3,000."
+    },
+    "concrete_representation": "A number line 'hill' with the halfway point at the top, then marked number lines, then the digit rule.",
+    "transfer_contexts": [
+     "Rounding the price of a 2,950-pound bicycle to about 3,000 pounds.",
+     "Rounding a 1,486 km trip distance to the nearest hundred."
+    ],
+    "mastery_evidence": [
+     "Rounds to nearest 10, 100, 1,000 correctly, including the halfway case.",
+     "Explains the choice using a number line.",
+     "Avoids chain rounding."
+    ],
+    "accuracy_notes": [
+     "Convention in this curriculum: the halfway digit 5 rounds up.",
+     "3,468 → 3,500 (hundred), 3,000 (thousand)."
+    ],
+    "source_refs": [
+     "CCSS 3.NBT.A.1",
+     "CCSS 4.NBT.A.3",
+     "England NC Year 4 Number and place value",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L07.s3",
+   "name": {
+    "ar": "التقدير",
+    "en": "Estimation"
+   },
+   "card": {
+    "skill_id": "math.L07.s3",
+    "key_idea_en": "An estimate is a sensible approximate answer made with rounded, easy numbers. It is used to predict and to check exact answers.",
+    "key_idea_ar": "التقدير إجابة قريبة ومعقولة بأرقام مقرّبة وسهلة. بنستخدمه نتوقع ونراجع الإجابة المظبوطة.",
+    "why_it_matters_en": "Estimating helps check that you have enough money and catch calculation errors.",
+    "why_it_matters_ar": "التقدير بيساعدك تعرف معاك فلوس كفاية وتمسك الغلط في الحساب.",
+    "vocabulary": [
+     {
+      "en": "estimate",
+      "ar": "تقدير"
+     },
+     {
+      "en": "about",
+      "ar": "حوالي"
+     },
+     {
+      "en": "round",
+      "ar": "يقرّب"
+     },
+     {
+      "en": "exact",
+      "ar": "مظبوط"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Round 49 to the nearest 10.",
+     "question_ar": "قرّب 49 لأقرب 10.",
+     "expected": "50"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L07.s3.1",
+      "belief_en": "An estimate is just a wild guess.",
+      "belief_ar": "التقدير يعني أي رقم وخلاص.",
+      "fix_en": "Show that an estimate comes from rounding real numbers and must be close to the exact answer."
+     },
+     {
+      "id": "mc.math.L07.s3.2",
+      "belief_en": "The estimate must equal the exact answer.",
+      "belief_ar": "التقدير لازم يطلع نفس الإجابة بالظبط.",
+      "fix_en": "Compare: estimate 150, exact 148; close is the goal."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Nour buys items costing 49, 21 and 78 pounds. About how much is that? Is 200 pounds enough?",
+     "steps_en": [
+      "Round: 50 + 20 + 80.",
+      "Estimate = 150 pounds.",
+      "Exact: 49 + 21 + 78 = 148, close to 150; 200 is enough."
+     ],
+     "answer_en": "About 150 pounds; yes, 200 is enough.",
+     "summary_ar": "نور اشترت حاجات بـ 49 و21 و78: تقريبًا 50 + 20 + 80 = 150، والمظبوط 148، يعني 200 جنيه كفاية."
+    },
+    "concrete_representation": "Price tags moved to the nearest ten on a number line, then rounded sums, then compare with exact.",
+    "transfer_contexts": [
+     "Estimating a supermarket total before reaching the cashier.",
+     "Estimating how many minutes a 3-stop metro trip takes."
+    ],
+    "mastery_evidence": [
+     "Estimates sums and differences by rounding before calculating.",
+     "Judges if an exact answer is reasonable using an estimate.",
+     "Uses the word estimate (تقدير) correctly."
+    ],
+    "accuracy_notes": [
+     "49 + 21 + 78 = 148; estimate 150.",
+     "Glossary: use تقدير; never use تخمين for estimate."
+    ],
+    "source_refs": [
+     "CCSS 3.OA.D.8",
+     "CCSS 4.OA.A.3",
+     "England NC Year 4 Addition and subtraction (estimate and check)",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L07.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L07.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L07.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L07.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L07.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L07.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Convention in this curriculum: the halfway digit 5 rounds up.",
+    "3,468 → 3,500 (hundred), 3,000 (thousand)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L07.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Convention in this curriculum: the halfway digit 5 rounds up.",
+    "3,468 → 3,500 (hundred), 3,000 (thousand)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L07.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Convention in this curriculum: the halfway digit 5 rounds up.",
+    "3,468 → 3,500 (hundred), 3,000 (thousand)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L07.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Convention in this curriculum: the halfway digit 5 rounds up.",
+    "3,468 → 3,500 (hundred), 3,000 (thousand)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L07.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "49 + 21 + 78 = 148; estimate 150.",
+    "Glossary: use تقدير; never use تخمين for estimate."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L07.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "49 + 21 + 78 = 148; estimate 150.",
+    "Glossary: use تقدير; never use تخمين for estimate."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L07.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "49 + 21 + 78 = 148; estimate 150.",
+    "Glossary: use تقدير; never use تخمين for estimate."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L07.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "49 + 21 + 78 = 148; estimate 150.",
+    "Glossary: use تقدير; never use تخمين for estimate."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L07.s1",
+    "math.L07.s2",
+    "math.L07.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point.",
+    "Convention in this curriculum: the halfway digit 5 rounds up.",
+    "3,468 → 3,500 (hundred), 3,000 (thousand).",
+    "49 + 21 + 78 = 148; estimate 150.",
+    "Glossary: use تقدير; never use تخمين for estimate."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L07.s1",
+    "math.L07.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point.",
+    "Convention in this curriculum: the halfway digit 5 rounds up.",
+    "3,468 → 3,500 (hundred), 3,000 (thousand)."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L07.s3",
+    "math.L07.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "49 + 21 + 78 = 148; estimate 150.",
+    "Glossary: use تقدير; never use تخمين for estimate.",
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L07.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L07.s1",
+    "math.L07.s2",
+    "math.L07.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Arabic speech orders ones before tens (e.g. 'khamsa w khamsin' for 55); the written order is unchanged.",
+    "Commas group digits in threes in English; the factory must not mix up comma and decimal point.",
+    "Convention in this curriculum: the halfway digit 5 rounds up.",
+    "3,468 → 3,500 (hundred), 3,000 (thousand).",
+    "49 + 21 + 78 = 148; estimate 150.",
+    "Glossary: use تقدير; never use تخمين for estimate."
+   ]
+  }
+ ]
+}
