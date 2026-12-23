@@ -112,7 +112,13 @@ try {
   await page.waitForFunction(() => /received your payment/.test(document.querySelector('.pay-result')?.innerText || ''), null, {timeout: 20000});
   ok('return after the bank captured: the plan is open', app.db.prepare('SELECT COUNT(*) n FROM plan_grants').get().n === 1 && /Child/.test(await page.locator('.pay-now').innerText()));
   ok('the receipt row shows the order, 199 EGP and Paid', /199/.test(await page.locator('.pay-table').innerText()) && /Paid/.test(await page.locator('.pay-table').innerText()));
-  ok('the focus is on the page heading after the result', await page.evaluate(() => document.activeElement?.tagName === 'H1'));
+  ok('the focus is on the page heading after the result', await page.waitForFunction(() => document.activeElement?.tagName === 'H1', null, {timeout: 10000}).then(() => true, () => false));
+  // the same when the bank answers before the page data: the page data is held back for two seconds, the focus must still end on the heading
+  await page.route('**/api/guardian/billing', async route => { await new Promise(r => setTimeout(r, 2000)); await route.continue(); });
+  await page.goto(base + '/guardian/payments/return?order=' + order.id, {waitUntil: 'domcontentloaded'});
+  await page.waitForFunction(() => /received your payment/.test(document.querySelector('.pay-result')?.innerText || ''), null, {timeout: 20000});
+  ok('the focus is on the heading also when the bank answers before the page data', await page.waitForFunction(() => document.activeElement?.tagName === 'H1', null, {timeout: 10000}).then(() => true, () => false));
+  await page.unroute('**/api/guardian/billing');
   if (shots) await page.screenshot({path: shots + '/payments-paid-en-1280.png'});
 
   // 5. the child now plays level 2
