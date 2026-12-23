@@ -1,0 +1,732 @@
+{
+ "domain": "ct",
+ "level": 8,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L08.s1",
+   "name": {
+    "ar": "يحدد الأسباب",
+    "en": "Identify causes"
+   },
+   "card": {
+    "skill_id": "ct.L08.s1",
+    "key_idea_en": "A cause is what makes something happen; to find it, ask \"why did this happen?\" and look for what came before and is connected.",
+    "key_idea_ar": "السبب هو اللي بيخلي حاجة تحصل، وعشان تلاقيه اسأل \"ليه ده حصل؟\" ودور على اللي حصل قبله ومرتبط بيه.",
+    "why_it_matters_en": "Finding the real cause helps you fix problems instead of guessing.",
+    "why_it_matters_ar": "لما تلاقي السبب الحقيقي بتصلح المشكلة بدل ما تخمن.",
+    "vocabulary": [
+     {
+      "en": "cause",
+      "ar": "سبب"
+     },
+     {
+      "en": "happen",
+      "ar": "يحصل"
+     },
+     {
+      "en": "before",
+      "ar": "قبل"
+     },
+     {
+      "en": "because of",
+      "ar": "بسبب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Support this opinion with a fact: 'We need a fan in class.'",
+     "question_ar": "ادعم الرأي ده بحقيقة: محتاجين مروحة في الفصل.",
+     "expected": "A connected fact, e.g. the classroom reaches high temperatures in June."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L08.s1.1",
+      "belief_en": "Whatever happened just before is the cause.",
+      "belief_ar": "أي حاجة حصلت قبلها على طول تبقى السبب.",
+      "fix_en": "'I wore my red socks and we won' - ask: is it connected? Look for a link, not just order."
+     },
+     {
+      "id": "mc.ct.L08.s1.2",
+      "belief_en": "Every event has only one cause.",
+      "belief_ar": "كل حاجة ليها سبب واحد بس.",
+      "fix_en": "List causes for being late (alarm, traffic, missing shoes); many things can add up."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The plant in the class corner has dry, brown leaves. Find possible causes.",
+     "steps_en": [
+      "Ask: why did this happen?",
+      "What came before? No one watered it during the 2-week holiday; it sits in strong sun.",
+      "Is each connected? Yes: no water and strong sun can dry leaves.",
+      "Test: water it and move it to softer light, then watch for a week."
+     ],
+     "answer_en": "Likely causes: no water for 2 weeks and strong sun.",
+     "summary_ar": "الأسباب المحتملة: محدش سقى الزرعة أسبوعين، وهي في شمس جامدة. هنجرب ونشوف."
+    },
+    "concrete_representation": "A 'why?' magnifier over an event card that reveals clue cards; the child links clues to the event with arrows and tags each as connected or not.",
+    "transfer_contexts": [
+     "Why the metro was crowded today.",
+     "Why the team lost the match."
+    ],
+    "mastery_evidence": [
+     "Names a likely cause with a connection.",
+     "Rejects 'it happened before' as the only reason.",
+     "Names more than one cause when there is more than one."
+    ],
+    "accuracy_notes": [
+     "Avoid superstition as causes; treat it as a misconception to fix gently."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L08.s2",
+   "name": {
+    "ar": "يحدد النتائج",
+    "en": "Identify effects"
+   },
+   "card": {
+    "skill_id": "ct.L08.s2",
+    "key_idea_en": "An effect is what happens because of something; to find effects, ask \"what will happen because of this?\"",
+    "key_idea_ar": "النتيجة هي اللي بيحصل بسبب حاجة، وعشان تلاقي النتايج اسأل \"إيه اللي هيحصل بسبب ده؟\"",
+    "why_it_matters_en": "Thinking about effects helps you make choices you will not regret.",
+    "why_it_matters_ar": "التفكير في النتايج بيخليك تختار اختيارات مش هتندم عليها.",
+    "vocabulary": [
+     {
+      "en": "effect",
+      "ar": "نتيجة"
+     },
+     {
+      "en": "result",
+      "ar": "نتيجة"
+     },
+     {
+      "en": "because of",
+      "ar": "بسبب"
+     },
+     {
+      "en": "so",
+      "ar": "فـ"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Why might a plant have dry leaves?",
+     "question_ar": "ليه الزرعة ورقها ممكن ينشف؟",
+     "expected": "No water, too much sun, etc."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L08.s2.1",
+      "belief_en": "An action has only one effect.",
+      "belief_ar": "الفعل ليه نتيجة واحدة بس.",
+      "fix_en": "Brainstorm effects of staying up late: tired, late for school, low focus in class."
+     },
+     {
+      "id": "mc.ct.L08.s2.2",
+      "belief_en": "Only big actions have effects.",
+      "belief_ar": "الأفعال الكبيرة بس هي اللي ليها نتايج.",
+      "fix_en": "Show how leaving the fridge door open a little has effects (warm food, more electricity)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Effects of 'It rained heavily in Alexandria this morning'.",
+     "steps_en": [
+      "Ask: what happens because of heavy rain?",
+      "Effect 1: streets get flooded in some places.",
+      "Effect 2: traffic is slower.",
+      "Effect 3: some students arrive late."
+     ],
+     "answer_en": "Flooded streets, slower traffic, some students arrive late.",
+     "summary_ar": "بسبب المطر الجامد: شوارع اتملت مية، والمرور بقى أبطأ، وطلبة اتأخروا."
+    },
+    "concrete_representation": "A ripple pond: an event stone drops in the middle and the child adds effect cards to the ripples.",
+    "transfer_contexts": [
+     "Effects of a new bus stop near the school.",
+     "Effects of forgetting your football boots."
+    ],
+    "mastery_evidence": [
+     "Lists at least 3 connected effects.",
+     "Uses 'because of this ...' sentences.",
+     "Separates likely effects from unlikely ones."
+    ],
+    "accuracy_notes": [
+     "Keep weather examples realistic for Egyptian cities."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L08.s3",
+   "name": {
+    "ar": "يتتبع السلاسل",
+    "en": "Trace chains"
+   },
+   "card": {
+    "skill_id": "ct.L08.s3",
+    "key_idea_en": "In a cause-and-effect chain, each effect becomes the cause of the next thing, so one small event can lead to a big result.",
+    "key_idea_ar": "في سلسلة السبب والنتيجة كل نتيجة بتبقى سبب للي بعدها، فحاجة صغيرة ممكن توصل لنتيجة كبيرة.",
+    "why_it_matters_en": "Tracing chains helps you find where to stop a problem early.",
+    "why_it_matters_ar": "لما تتبع السلسلة هتعرف توقف المشكلة بدري فين.",
+    "vocabulary": [
+     {
+      "en": "chain",
+      "ar": "سلسلة"
+     },
+     {
+      "en": "link",
+      "ar": "حلقة"
+     },
+     {
+      "en": "lead to",
+      "ar": "يوصل لـ"
+     },
+     {
+      "en": "then",
+      "ar": "وبعدين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name 2 effects of heavy rain.",
+     "question_ar": "قول نتيجتين للمطر الجامد.",
+     "expected": "E.g. flooded streets, slow traffic."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L08.s3.1",
+      "belief_en": "The first cause directly made the last effect.",
+      "belief_ar": "أول سبب هو اللي عمل آخر نتيجة على طول.",
+      "fix_en": "Lay out the chain step by step; remove one link and see if the end still happens."
+     },
+     {
+      "id": "mc.ct.L08.s3.2",
+      "belief_en": "Chains go in any order.",
+      "belief_ar": "السلسلة ممكن تمشي بأي ترتيب.",
+      "fix_en": "Ask 'Could this happen before that?' for each link; time order must make sense."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Seif's alarm did not ring. Trace the chain to 'he missed the school trip bus'.",
+     "steps_en": [
+      "Alarm did not ring -> he woke up late.",
+      "Woke up late -> he left home 20 minutes late.",
+      "Left late -> he missed the usual metro.",
+      "Missed the metro -> he arrived after the trip bus left."
+     ],
+     "answer_en": "Alarm -> late wake-up -> late leaving -> missed metro -> missed bus. Fix the first link: set two alarms.",
+     "summary_ar": "المنبه مرنش، فصحي متأخر، فنزل متأخر، فالمترو فاته، فالأتوبيس مشي. الحل: منبهين."
+    },
+    "concrete_representation": "A domino chain where each domino holds an event card; the child orders them and can remove a domino to see where the chain stops.",
+    "transfer_contexts": [
+     "How a dropped water bottle can lead to a slip in the hallway.",
+     "How sharing a rumour can lead to a friend feeling hurt."
+    ],
+    "mastery_evidence": [
+     "Orders 4 events into a logical chain.",
+     "Explains each link with 'so'.",
+     "Chooses the best link to break the chain."
+    ],
+    "accuracy_notes": [
+     "Chains in examples must be plausible step by step."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L08.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L08.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid superstition as causes; treat it as a misconception to fix gently."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L08.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid superstition as causes; treat it as a misconception to fix gently."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L08.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid superstition as causes; treat it as a misconception to fix gently."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L08.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Avoid superstition as causes; treat it as a misconception to fix gently."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L08.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep weather examples realistic for Egyptian cities."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L08.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep weather examples realistic for Egyptian cities."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L08.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Keep weather examples realistic for Egyptian cities."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L08.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Keep weather examples realistic for Egyptian cities."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L08.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Chains in examples must be plausible step by step."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L08.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Chains in examples must be plausible step by step."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L08.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Chains in examples must be plausible step by step."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L08.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Chains in examples must be plausible step by step."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L08.s1",
+    "ct.L08.s2",
+    "ct.L08.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Avoid superstition as causes; treat it as a misconception to fix gently.",
+    "Keep weather examples realistic for Egyptian cities.",
+    "Chains in examples must be plausible step by step."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L08.s1",
+    "ct.L08.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Avoid superstition as causes; treat it as a misconception to fix gently.",
+    "Keep weather examples realistic for Egyptian cities."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L08.s3",
+    "ct.L08.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Chains in examples must be plausible step by step.",
+    "Avoid superstition as causes; treat it as a misconception to fix gently."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L08.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L08.s1",
+    "ct.L08.s2",
+    "ct.L08.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Avoid superstition as causes; treat it as a misconception to fix gently.",
+    "Keep weather examples realistic for Egyptian cities.",
+    "Chains in examples must be plausible step by step."
+   ]
+  }
+ ]
+}

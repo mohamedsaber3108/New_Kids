@@ -1,0 +1,755 @@
+{
+ "domain": "life",
+ "level": 8,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L08.s1",
+   "name": {
+    "ar": "يستخدم رسائل \"أنا\"",
+    "en": "Use I-messages"
+   },
+   "card": {
+    "skill_id": "life.L08.s1",
+    "key_idea_en": "An I-message says how I feel and what I need without blaming: 'I feel ... when ... because ... I need ...'.",
+    "key_idea_ar": "رسالة 'أنا' بتقول أنا حاسس بإيه ومحتاج إيه من غير لوم: 'أنا حاسس ... لما ... عشان ... ومحتاج ...'.",
+    "why_it_matters_en": "I-messages help others listen instead of getting defensive.",
+    "why_it_matters_ar": "رسالة 'أنا' بتخلي غيري يسمع بدل ما يدافع عن نفسه.",
+    "vocabulary": [
+     {
+      "en": "I-message",
+      "ar": "رسالة 'أنا'"
+     },
+     {
+      "en": "blame",
+      "ar": "لوم"
+     },
+     {
+      "en": "feel",
+      "ar": "يحس"
+     },
+     {
+      "en": "need",
+      "ar": "محتاج"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a feeling word you know?",
+     "question_ar": "قول كلمة إحساس تعرفها.",
+     "expected": "Any feeling word."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L08.s1.1",
+      "belief_en": "Saying 'I feel that you are annoying' is an I-message.",
+      "belief_ar": "'أنا حاسس إنك رخم' دي رسالة 'أنا'.",
+      "fix_en": "That is still blame. Name a feeling (upset, sad) and a specific action, not a label for the person."
+     },
+     {
+      "id": "mc.life.L08.s1.2",
+      "belief_en": "I-messages always make the other person agree.",
+      "belief_ar": "رسالة 'أنا' لازم تخلي التاني يوافق.",
+      "fix_en": "They make listening more likely; the next step is finding a solution together."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Habiba's sister keeps using Habiba's coloured pencils without asking.",
+     "steps_en": [
+      "Blaming: 'You always take my things! You are so annoying!'",
+      "I-message: 'I feel upset when my pencils are taken without asking, because they get lost. I need you to ask me first.'",
+      "Her sister says: 'Okay, sorry. Can I borrow the blue one?'"
+     ],
+     "answer_en": "The I-message names the feeling, the action, the reason and the need.",
+     "summary_ar": "حبيبة قالت إحساسها والسبب واللي محتاجاه من غير ما تلوم أختها."
+    },
+    "concrete_representation": "A fill-in card: I feel ___ when ___ because ___. I need ___.",
+    "transfer_contexts": [
+     "A friend keeps interrupting you in a group game.",
+     "A cousin changes the TV channel while you are watching."
+    ],
+    "mastery_evidence": [
+     "Turns 3 blaming sentences into I-messages.",
+     "Uses an I-message in role-play.",
+     "Names a specific action, not a label."
+    ],
+    "accuracy_notes": [
+     "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+     "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult."
+    ],
+    "source_refs": [
+     "CASEL: Relationship skills"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L08.s2",
+   "name": {
+    "ar": "يبحث عن حل يرضي الطرفين",
+    "en": "Find win-win"
+   },
+   "card": {
+    "skill_id": "life.L08.s2",
+    "key_idea_en": "A win-win solution is one where both people get something they need, found by listening and sharing ideas.",
+    "key_idea_ar": "الحل اللي يرضي الطرفين هو اللي كل واحد ياخد فيه حاجة محتاجها، وبنوصله بالسماع وتبادل الأفكار.",
+    "why_it_matters_en": "Win-win solutions fix the problem and keep the friendship.",
+    "why_it_matters_ar": "الحل ده بيحل المشكلة ويحافظ على الصحوبية.",
+    "vocabulary": [
+     {
+      "en": "win-win",
+      "ar": "حل يرضي الطرفين"
+     },
+     {
+      "en": "need",
+      "ar": "احتياج"
+     },
+     {
+      "en": "idea",
+      "ar": "فكرة"
+     },
+     {
+      "en": "agree",
+      "ar": "يتفق"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Say an I-message about a sibling taking your things.",
+     "question_ar": "قول رسالة 'أنا' عن أخ بياخد حاجتك.",
+     "expected": "An I-message with feeling, action and need."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L08.s2.1",
+      "belief_en": "Win-win means one person gives up everything.",
+      "belief_ar": "الحل ده يعني واحد يتنازل عن كل حاجة.",
+      "fix_en": "List both people's needs; a win-win meets something on both lists."
+     },
+     {
+      "id": "mc.life.L08.s2.2",
+      "belief_en": "The only fair answer is cutting everything 50-50.",
+      "belief_ar": "الحل العادل الوحيد إننا نقسم نص بنص.",
+      "fix_en": "Sometimes a third idea is better than splitting, like recording a show."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Brothers Omar and Khaled want the TV at 8 pm: Omar wants the football match, Khaled a cartoon.",
+     "steps_en": [
+      "Each says his need: Omar wants to see the match live; Khaled wants his cartoon today.",
+      "They list ideas: take turns; watch the match now and the cartoon after; watch the cartoon on the tablet with mum's permission.",
+      "They check each idea: does it give both something they need?",
+      "They choose: match live now, cartoon right after the match."
+     ],
+     "answer_en": "Both get what they need: the match live and the cartoon today.",
+     "summary_ar": "عمر وخالد سمعوا بعض واختاروا: الماتش دلوقتي والكرتون بعده."
+    },
+    "concrete_representation": "Two circles (each person's needs) overlapping; ideas that land in the middle are win-win.",
+    "transfer_contexts": [
+     "Two friends want to play different games at break.",
+     "Choosing where to go on a family Friday outing."
+    ],
+    "mastery_evidence": [
+     "States both sides' needs.",
+     "Lists at least 3 ideas.",
+     "Picks an idea that meets both needs and explains why."
+    ],
+    "accuracy_notes": [
+     "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+     "Respect parents' final decisions in family matters."
+    ],
+    "source_refs": [
+     "CASEL: Relationship skills",
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L08.s3",
+   "name": {
+    "ar": "يعرف متى ينسحب",
+    "en": "Know when to walk away"
+   },
+   "card": {
+    "skill_id": "life.L08.s3",
+    "key_idea_en": "Walking away calmly is a strong choice when a conflict is getting unsafe or someone will not listen.",
+    "key_idea_ar": "إني أمشي بهدوء اختيار قوي لما الخناقة تبقى مش آمنة أو حد مش عايز يسمع.",
+    "why_it_matters_en": "Walking away can stop a fight and keep everyone safe.",
+    "why_it_matters_ar": "إني أمشي ممكن يوقف خناقة ويحافظ على أمان الكل.",
+    "vocabulary": [
+     {
+      "en": "walk away",
+      "ar": "يمشي / ينسحب"
+     },
+     {
+      "en": "unsafe",
+      "ar": "مش آمن"
+     },
+     {
+      "en": "calm",
+      "ar": "هادي"
+     },
+     {
+      "en": "get help",
+      "ar": "يجيب مساعدة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a win-win solution?",
+     "question_ar": "يعني إيه حل يرضي الطرفين؟",
+     "expected": "A solution where both get something they need."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L08.s3.1",
+      "belief_en": "Walking away means I am weak or scared.",
+      "belief_ar": "لو مشيت يبقى أنا ضعيف أو خايف.",
+      "fix_en": "Show it takes strength to stay calm and leave; it is a choice, not running away."
+     },
+     {
+      "id": "mc.life.L08.s3.2",
+      "belief_en": "If I walk away, the problem is solved.",
+      "belief_ar": "لو مشيت يبقى المشكلة اتحلت.",
+      "fix_en": "Walking away is the first step; next, tell a trusted adult if needed."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "At the club, an older boy is shouting at Moaz and pushing.",
+     "steps_en": [
+      "Moaz notices: shouting and pushing means unsafe.",
+      "He says calmly: 'I'm going now.'",
+      "He walks to where the coach is.",
+      "He tells the coach what happened."
+     ],
+     "answer_en": "Moaz leaves calmly and tells a trusted adult.",
+     "summary_ar": "معاذ مشي بهدوء وقال للكابتن على اللي حصل."
+    },
+    "concrete_representation": "A 'traffic light' for conflict: green talk it out, yellow take a break, red walk away and get help.",
+    "transfer_contexts": [
+     "A group chat argument that turns mean.",
+     "A game at the street that turns rough."
+    ],
+    "mastery_evidence": [
+     "Names signs that a conflict is unsafe.",
+     "Shows calm walking-away words and body.",
+     "Says who to tell after walking away."
+    ],
+    "accuracy_notes": [
+     "Walking away is about safety, never about avoiding all disagreements.",
+     "Do not tell children to fight back physically."
+    ],
+    "source_refs": [
+     "CASEL: Self-management",
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L08.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L08.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L08.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L08.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L08.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L08.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+    "Respect parents' final decisions in family matters."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L08.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+    "Respect parents' final decisions in family matters."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L08.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+    "Respect parents' final decisions in family matters."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L08.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+    "Respect parents' final decisions in family matters."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L08.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Walking away is about safety, never about avoiding all disagreements.",
+    "Do not tell children to fight back physically."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L08.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Walking away is about safety, never about avoiding all disagreements.",
+    "Do not tell children to fight back physically."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L08.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Walking away is about safety, never about avoiding all disagreements.",
+    "Do not tell children to fight back physically."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L08.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Walking away is about safety, never about avoiding all disagreements.",
+    "Do not tell children to fight back physically."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L08.s1",
+    "life.L08.s2",
+    "life.L08.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult.",
+    "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+    "Respect parents' final decisions in family matters.",
+    "Walking away is about safety, never about avoiding all disagreements.",
+    "Do not tell children to fight back physically."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L08.s1",
+    "life.L08.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult.",
+    "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+    "Respect parents' final decisions in family matters."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L08.s3",
+    "life.L08.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Walking away is about safety, never about avoiding all disagreements.",
+    "Do not tell children to fight back physically.",
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L08.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L08.s1",
+    "life.L08.s2",
+    "life.L08.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "I-messages come from Thomas Gordon's work on communication (Parent Effectiveness Training).",
+    "Use I-messages for everyday conflicts; for unsafe situations, leave and tell a trusted adult.",
+    "Win-win is for disagreements between equals; when someone is unsafe or bullying, tell a trusted adult instead.",
+    "Respect parents' final decisions in family matters.",
+    "Walking away is about safety, never about avoiding all disagreements.",
+    "Do not tell children to fight back physically."
+   ]
+  }
+ ]
+}

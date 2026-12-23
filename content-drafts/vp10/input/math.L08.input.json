@@ -1,0 +1,762 @@
+{
+ "domain": "math",
+ "level": 8,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L08.s1",
+   "name": {
+    "ar": "ضرب متعدد الأرقام",
+    "en": "Multi-digit multiplication"
+   },
+   "card": {
+    "skill_id": "math.L08.s1",
+    "key_idea_en": "To multiply multi-digit numbers, split by place value and add the partial products: 34 × 26 = 34 × 20 + 34 × 6.",
+    "key_idea_ar": "عشان نضرب أعداد كبيرة، نفكها بالقيمة المكانية ونجمع النواتج الجزئية: 34 × 26 = 34 × 20 + 34 × 6.",
+    "why_it_matters_en": "Multiplying larger numbers is needed for costs, quantities and areas.",
+    "why_it_matters_ar": "ضرب الأعداد الكبيرة بنحتاجه في التكاليف والكميات والمساحات.",
+    "vocabulary": [
+     {
+      "en": "partial product",
+      "ar": "ناتج جزئي"
+     },
+     {
+      "en": "multiply",
+      "ar": "يضرب"
+     },
+     {
+      "en": "place value",
+      "ar": "القيمة المكانية"
+     },
+     {
+      "en": "grid method",
+      "ar": "طريقة الشبكة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 34 × 6?",
+     "question_ar": "34 × 6 = كام؟",
+     "expected": "204"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L08.s1.1",
+      "belief_en": "Multiply tens by tens and ones by ones only: 34 × 26 = 600 + 24 = 624.",
+      "belief_ar": "أضرب العشرات في العشرات والآحاد في الآحاد بس.",
+      "fix_en": "Use an area grid: there are four parts (30×20, 30×6, 4×20, 4×6), not two."
+     },
+     {
+      "id": "mc.math.L08.s1.2",
+      "belief_en": "In the second row, write 34 × 2 as 68 without a zero.",
+      "belief_ar": "في الصف التاني أكتب 68 من غير صفر.",
+      "fix_en": "The 2 in 26 means 20, so the partial product is 34 × 20 = 680."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "26 pupils each pay 34 pounds for a school trip. What is the total?",
+     "steps_en": [
+      "34 × 6 = 204.",
+      "34 × 20 = 680.",
+      "204 + 680 = 884."
+     ],
+     "answer_en": "884 pounds. Estimate check: 30 × 30 = 900.",
+     "summary_ar": "26 تلميذ كل واحد دفع 34 جنيه: 34 × 6 = 204، و34 × 20 = 680، والمجموع 884 جنيه."
+    },
+    "concrete_representation": "Base-10 blocks in a rectangle, then an area (grid) model, then the column method with partial products.",
+    "transfer_contexts": [
+     "Total cost of 12 metro tickets at 15 pounds (180).",
+     "Number of chairs in 24 rows of 18 seats (432)."
+    ],
+    "mastery_evidence": [
+     "Multiplies 2-digit by 2-digit and 3-digit by 1-digit numbers correctly.",
+     "Shows partial products with an area model.",
+     "Checks with an estimate."
+    ],
+    "accuracy_notes": [
+     "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+     "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare."
+    ],
+    "source_refs": [
+     "CCSS 4.NBT.B.5",
+     "CCSS 5.NBT.B.5",
+     "England NC Year 5 Multiplication and division",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L08.s2",
+   "name": {
+    "ar": "القسمة المطولة",
+    "en": "Long division"
+   },
+   "card": {
+    "skill_id": "math.L08.s2",
+    "key_idea_en": "Long division shares a number into equal groups place by place: divide, multiply, subtract, bring down, and repeat. Check by multiplying back.",
+    "key_idea_ar": "القسمة المطولة بتقسّم العدد على مراحل خانة خانة: نقسم، نضرب، نطرح، ننزّل، ونكرر. ونراجع بالضرب.",
+    "why_it_matters_en": "Division is used for sharing costs, packing items and finding rates.",
+    "why_it_matters_ar": "القسمة بنستخدمها لتقسيم الفلوس وتعبئة الحاجات وحساب المعدلات.",
+    "vocabulary": [
+     {
+      "en": "divide",
+      "ar": "يقسم"
+     },
+     {
+      "en": "quotient",
+      "ar": "خارج القسمة"
+     },
+     {
+      "en": "divisor",
+      "ar": "المقسوم عليه"
+     },
+     {
+      "en": "bring down",
+      "ar": "ننزّل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 6 × 12?",
+     "question_ar": "6 × 12 = كام؟",
+     "expected": "72"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L08.s2.1",
+      "belief_en": "If a step cannot divide, skip it and write nothing: 612 ÷ 6 = 12.",
+      "belief_ar": "لو خطوة مش بتتقسم أسيبها: 612 ÷ 6 = 12.",
+      "fix_en": "Write 0 in the quotient for the tens: 612 ÷ 6 = 102. Check: 6 × 102 = 612."
+     },
+     {
+      "id": "mc.math.L08.s2.2",
+      "belief_en": "Divide starting from the ones digit like addition.",
+      "belief_ar": "أبدأ القسمة من الآحاد زي الجمع.",
+      "fix_en": "Share base-10 blocks: start with hundreds, trade leftovers down to tens, then ones."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "756 pounds is shared equally among 6 families. How much each?",
+     "steps_en": [
+      "7 hundreds ÷ 6 = 1 hundred, 1 hundred left = 10 tens; with 5 tens makes 15 tens.",
+      "15 tens ÷ 6 = 2 tens, 3 tens left = 30 ones; with 6 ones makes 36 ones.",
+      "36 ÷ 6 = 6. Quotient 126. Check: 6 × 126 = 756."
+     ],
+     "answer_en": "126 pounds each.",
+     "summary_ar": "756 جنيه على 6 أسر: كل أسرة 126 جنيه، والمراجعة 6 × 126 = 756."
+    },
+    "concrete_representation": "Sharing base-10 blocks into 6 plates, then a written record, then the standard algorithm.",
+    "transfer_contexts": [
+     "Sharing the cost of a 540-pound picnic among 4 friends (135 each).",
+     "Reading a 945-page story series equally over 7 weeks (135 pages a week)."
+    ],
+    "mastery_evidence": [
+     "Divides 3- and 4-digit numbers by 1-digit numbers correctly, including zeros in the quotient.",
+     "Checks by multiplying.",
+     "Explains each step with place value."
+    ],
+    "accuracy_notes": [
+     "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+     "Only use divisions that are exact in this skill; remainders are the next skill."
+    ],
+    "source_refs": [
+     "CCSS 4.NBT.B.6",
+     "CCSS 5.NBT.B.6",
+     "England NC Year 6 Multiplication and division (long division)",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L08.s3",
+   "name": {
+    "ar": "الباقي في سياق",
+    "en": "Remainders in context"
+   },
+   "card": {
+    "skill_id": "math.L08.s3",
+    "key_idea_en": "A remainder's meaning depends on the story: sometimes round up (need another bus), sometimes drop it (whole items only), sometimes it is the answer (leftover).",
+    "key_idea_ar": "معنى الباقي على حسب الحكاية: ساعات نزود واحد (محتاجين عربية كمان)، وساعات نشيله (حاجات كاملة بس)، وساعات هو الإجابة (اللي فاضل).",
+    "why_it_matters_en": "Real decisions like buses, boxes and money need the remainder interpreted, not just calculated.",
+    "why_it_matters_ar": "قرارات زي العربيات والعلب والفلوس محتاجة نفهم الباقي مش نحسبه بس.",
+    "vocabulary": [
+     {
+      "en": "remainder",
+      "ar": "الباقي"
+     },
+     {
+      "en": "round up",
+      "ar": "نزود واحد"
+     },
+     {
+      "en": "leftover",
+      "ar": "فاضل"
+     },
+     {
+      "en": "share",
+      "ar": "يوزع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 50 ÷ 14 with a remainder?",
+     "question_ar": "50 ÷ 14 = كام والباقي كام؟",
+     "expected": "3 remainder 8"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L08.s3.1",
+      "belief_en": "Always ignore the remainder.",
+      "belief_ar": "الباقي دايمًا ملوش لازمة.",
+      "fix_en": "50 pupils, 14 seats per microbus: 3 microbuses leave 8 pupils behind, so 4 are needed."
+     },
+     {
+      "id": "mc.math.L08.s3.2",
+      "belief_en": "3 remainder 8 is the same as 3.8.",
+      "belief_ar": "3 والباقي 8 هي نفس 3.8.",
+      "fix_en": "3 r 8 when dividing by 14 is 3 and 8/14, about 3.57, not 3.8."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "50 pupils go on a trip. Each microbus seats 14. How many microbuses?",
+     "steps_en": [
+      "50 ÷ 14: 14 × 3 = 42.",
+      "50 - 42 = 8 pupils left.",
+      "8 pupils still need seats, so add 1 microbus."
+     ],
+     "answer_en": "4 microbuses.",
+     "summary_ar": "50 تلميذ وكل ميكروباص 14: 3 عربيات بياخدوا 42 ويفضل 8، يبقى محتاجين 4 عربيات."
+    },
+    "concrete_representation": "Children grouped into hoops of a fixed size, then drawings of groups with leftovers, then the division sentence and a decision.",
+    "transfer_contexts": [
+     "50 pounds buys how many 15-pound notebooks? (3, with 5 pounds left).",
+     "Packing 100 sweets into bags of 8 for a party (12 full bags, 4 left)."
+    ],
+    "mastery_evidence": [
+     "Chooses round up, drop or report remainder correctly in 4 of 5 stories.",
+     "Writes a sentence explaining the decision.",
+     "Does not write a remainder as a decimal digit."
+    ],
+    "accuracy_notes": [
+     "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+     "A Hiace-type microbus typically seats 14 passengers."
+    ],
+    "source_refs": [
+     "CCSS 4.OA.A.3",
+     "England NC Year 6 Multiplication and division (interpret remainders)",
+     "Egyptian MoE Mathematics, primary grades 2-4",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L08.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L08.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L08.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L08.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L08.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L08.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+    "Only use divisions that are exact in this skill; remainders are the next skill."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L08.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+    "Only use divisions that are exact in this skill; remainders are the next skill."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L08.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+    "Only use divisions that are exact in this skill; remainders are the next skill."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L08.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+    "Only use divisions that are exact in this skill; remainders are the next skill."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L08.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+    "A Hiace-type microbus typically seats 14 passengers."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L08.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+    "A Hiace-type microbus typically seats 14 passengers."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L08.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+    "A Hiace-type microbus typically seats 14 passengers."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L08.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+    "A Hiace-type microbus typically seats 14 passengers."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L08.s1",
+    "math.L08.s2",
+    "math.L08.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare.",
+    "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+    "Only use divisions that are exact in this skill; remainders are the next skill.",
+    "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+    "A Hiace-type microbus typically seats 14 passengers."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L08.s1",
+    "math.L08.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare.",
+    "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+    "Only use divisions that are exact in this skill; remainders are the next skill."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L08.s3",
+    "math.L08.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+    "A Hiace-type microbus typically seats 14 passengers.",
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L08.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L08.s1",
+    "math.L08.s2",
+    "math.L08.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "34 × 26 = 884; 12 × 15 = 180; 24 × 18 = 432.",
+    "Metro tickets in Cairo cost several fares by zone; use 'about' when quoting a fare.",
+    "756 ÷ 6 = 126; 612 ÷ 6 = 102; 540 ÷ 4 = 135; 945 ÷ 7 = 135.",
+    "Only use divisions that are exact in this skill; remainders are the next skill.",
+    "50 = 14 × 3 + 8; 50 = 15 × 3 + 5; 100 = 8 × 12 + 4.",
+    "A Hiace-type microbus typically seats 14 passengers."
+   ]
+  }
+ ]
+}
