@@ -1,0 +1,761 @@
+{
+ "domain": "ai",
+ "level": 10,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L10.s1",
+   "name": {
+    "ar": "يبيّن أن غياب فئات يسبب أخطاء",
+    "en": "Show missing groups cause errors"
+   },
+   "card": {
+    "skill_id": "ai.L10.s1",
+    "key_idea_en": "If a group is missing or rare in the training data, the model often makes more mistakes for that group.",
+    "key_idea_ar": "لو فيه مجموعة ناقصة أو قليلة في بيانات التدريب، النموذج غالبا بيغلط معاها أكتر.",
+    "why_it_matters_en": "These mistakes can be unfair to real people, so we look for who is missing.",
+    "why_it_matters_ar": "الغلطات دي ممكن تظلم ناس حقيقيين، فلازم ندور مين ناقص.",
+    "vocabulary": [
+     {
+      "en": "bias",
+      "ar": "تحيز"
+     },
+     {
+      "en": "group",
+      "ar": "مجموعة"
+     },
+     {
+      "en": "missing",
+      "ar": "ناقص"
+     },
+     {
+      "en": "error",
+      "ar": "خطأ"
+     },
+     {
+      "en": "fair",
+      "ar": "عادل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is accuracy if a model gets 6 right out of 10?",
+     "question_ar": "لو النموذج جاب 6 صح من 10، الدقة كام؟",
+     "expected": "60%."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L10.s1.1",
+      "belief_en": "The model is biased because it does not like that group.",
+      "belief_ar": "النموذج متحيز عشان مش بيحب المجموعة دي.",
+      "fix_en": "Show it has no likes or dislikes; it simply saw few examples. Add examples and the errors drop."
+     },
+     {
+      "id": "mc.ai.L10.s1.2",
+      "belief_en": "If total accuracy is high, nobody is treated badly.",
+      "belief_ar": "لو الدقة الكلية عالية يبقى محدش مظلوم.",
+      "fix_en": "Split results by group: 95% for one group, 50% for another; overall accuracy hid the gap."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A shoe-type model was trained with 40 sneaker photos and 0 sandal photos. It is tested on 10 sneakers and 10 sandals.",
+     "steps_en": [
+      "Sneakers: 9 of 10 right.",
+      "Sandals: 2 of 10 right; most are called 'sneaker'.",
+      "Overall: 11 of 20 = 55%.",
+      "Cause: sandals were missing from training."
+     ],
+     "answer_en": "Missing sandal data caused most sandal errors (2 of 10 right vs 9 of 10 for sneakers).",
+     "summary_ar": "النموذج متدربش على صنادل خالص، فجاب 2 بس صح من 10 صنادل، و9 من 10 كوتشيات."
+    },
+    "concrete_representation": "A split results chart: one bar per group showing right and wrong, next to a pie of how many training examples each group had.",
+    "transfer_contexts": [
+     "A voice app trained mostly on adult voices failing with children.",
+     "A football highlights app that only learned from one league's camera angles."
+    ],
+    "mastery_evidence": [
+     "Splits test results by group and computes each group's accuracy.",
+     "Links the low group to its small share of training data.",
+     "Says bias comes from data, not from the machine's feelings."
+    ],
+    "accuracy_notes": [
+     "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+     "Bias here means systematic error from data; do not anthropomorphise."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L10.s2",
+   "name": {
+    "ar": "يصلح بموازنة البيانات",
+    "en": "Fix by balancing data"
+   },
+   "card": {
+    "skill_id": "ai.L10.s2",
+    "key_idea_en": "We reduce data bias by adding good examples of the missing group until groups are balanced, then we test again.",
+    "key_idea_ar": "بنقلل تحيز البيانات لما نضيف أمثلة كويسة للمجموعة الناقصة لحد ما المجموعات تتوازن، وبعدين نختبر تاني.",
+    "why_it_matters_en": "Balancing data is one of the simplest ways to make a model fairer and more useful.",
+    "why_it_matters_ar": "موازنة البيانات من أسهل الطرق عشان النموذج يبقى أعدل وأنفع.",
+    "vocabulary": [
+     {
+      "en": "balance",
+      "ar": "يوازن"
+     },
+     {
+      "en": "add",
+      "ar": "يضيف"
+     },
+     {
+      "en": "retrain",
+      "ar": "يعيد التدريب"
+     },
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which group had more errors: one with 40 examples or one with 0?",
+     "question_ar": "أنهي مجموعة غلطها أكتر: اللي ليها 40 مثال ولا اللي ليها 0؟",
+     "expected": "The group with 0 examples."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L10.s2.1",
+      "belief_en": "Deleting the big group is the best fix.",
+      "belief_ar": "أحسن حل إني أمسح المجموعة الكبيرة.",
+      "fix_en": "Show that removing sneaker photos makes sneakers worse; the better fix is adding sandal photos."
+     },
+     {
+      "id": "mc.ai.L10.s2.2",
+      "belief_en": "After balancing, the model is perfect.",
+      "belief_ar": "بعد الموازنة النموذج هيبقى مثالي.",
+      "fix_en": "Retest: sandals rise from 2 to 8 of 10, not 10 of 10; balancing helps but does not remove all errors."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The shoe model had 40 sneaker photos and 0 sandal photos. Malek adds 40 varied sandal photos and retrains.",
+     "steps_en": [
+      "Before: sandals 2 of 10 right.",
+      "Add 40 sandal photos from different angles and colours.",
+      "Retrain with 40 + 40.",
+      "Retest on the same 10 + 10 test photos: sneakers 9 of 10, sandals 8 of 10."
+     ],
+     "answer_en": "Sandal accuracy rises from 20% to 80%; overall from 55% to 85% (17 of 20).",
+     "summary_ar": "مالك زود 40 صورة صنادل ودرب تاني، فصح الصنادل طلع من 2 لـ 8 من 10، والكلي بقى 85%."
+    },
+    "concrete_representation": "A balance scale with training photo stacks on each side; adding photos to the light side tips it level, then a 'retrain and retest' button shows before/after bars.",
+    "transfer_contexts": [
+     "Adding girls' voices and children's voices to a voice test set.",
+     "Adding night-time photos to a street sign model."
+    ],
+    "mastery_evidence": [
+     "Chooses to add data to the missing group rather than delete data.",
+     "Retests on the same test set and compares before and after.",
+     "Says balancing helps but may not fix everything."
+    ],
+    "accuracy_notes": [
+     "Balancing is one tool; fairness can also need better labels, features or human review.",
+     "Test sets must stay the same when comparing before and after."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L10.s3",
+   "name": {
+    "ar": "يطرح أسئلة العدالة",
+    "en": "Ask fairness questions"
+   },
+   "card": {
+    "skill_id": "ai.L10.s3",
+    "key_idea_en": "Fairness questions ask: who is in the data, who is missing, who could be harmed, and who checks the results?",
+    "key_idea_ar": "أسئلة العدالة بتسأل: مين موجود في البيانات، مين ناقص، مين ممكن يتأذي، ومين بيراجع النتايج؟",
+    "why_it_matters_en": "Asking these questions before using an AI helps protect people from unfair decisions.",
+    "why_it_matters_ar": "لما تسأل الأسئلة دي قبل ما تستخدم الذكاء الاصطناعي بتحمي الناس من قرارات ظالمة.",
+    "vocabulary": [
+     {
+      "en": "fairness",
+      "ar": "عدالة"
+     },
+     {
+      "en": "harm",
+      "ar": "ضرر"
+     },
+     {
+      "en": "check",
+      "ar": "يراجع"
+     },
+     {
+      "en": "decision",
+      "ar": "قرار"
+     },
+     {
+      "en": "bias",
+      "ar": "تحيز"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one reason a model could make more mistakes for one group.",
+     "question_ar": "قول سبب يخلي النموذج يغلط أكتر مع مجموعة.",
+     "expected": "That group was missing or rare in the training data."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L10.s3.1",
+      "belief_en": "Fair means treating everyone exactly the same in every way.",
+      "belief_ar": "العدل يعني نعامل الكل بنفس الطريقة بالظبط.",
+      "fix_en": "Discuss a reading app with the same tiny text for all, including a child who needs bigger text; fairness can mean everyone gets what they need to be treated well."
+     },
+     {
+      "id": "mc.ai.L10.s3.2",
+      "belief_en": "Fairness is only the programmer's job.",
+      "belief_ar": "العدالة شغل المبرمج بس.",
+      "fix_en": "Show that users, teachers and families can ask fairness questions and report problems."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A school wants an AI to pick students for the football team from match videos. Retaj asks fairness questions.",
+     "steps_en": [
+      "Who is in the data? Videos only from the boys' matches last year.",
+      "Who is missing? Girls, new students, students who played on another pitch.",
+      "Who could be harmed? Good players who were never filmed.",
+      "Who checks? A coach should review every choice before deciding."
+     ],
+     "answer_en": "The data misses girls and new students; a coach must review the AI's picks.",
+     "summary_ar": "رتاج سألت: مين في الفيديوهات؟ مين ناقص؟ مين ممكن يتظلم؟ ومين يراجع؟ والنتيجة إن المدرب لازم يراجع."
+    },
+    "concrete_representation": "A 4-question fairness card (who is in, who is missing, who could be harmed, who checks) that the child fills for a scenario, with tokens for each group.",
+    "transfer_contexts": [
+     "An app that recommends library books to the whole class.",
+     "A shop's AI deciding who gets discount coupons."
+    ],
+    "mastery_evidence": [
+     "Asks all 4 fairness questions about a new scenario.",
+     "Identifies at least one missing group.",
+     "Suggests a human check for important decisions."
+    ],
+    "accuracy_notes": [
+     "Important decisions about people should keep a human in the loop; do not present AI as the final judge."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "UNICEF Policy Guidance on AI for Children (2021)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L10.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L10.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L10.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L10.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L10.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L10.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Balancing is one tool; fairness can also need better labels, features or human review.",
+    "Test sets must stay the same when comparing before and after."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L10.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Balancing is one tool; fairness can also need better labels, features or human review.",
+    "Test sets must stay the same when comparing before and after."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L10.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Balancing is one tool; fairness can also need better labels, features or human review.",
+    "Test sets must stay the same when comparing before and after."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L10.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Balancing is one tool; fairness can also need better labels, features or human review.",
+    "Test sets must stay the same when comparing before and after."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L10.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Important decisions about people should keep a human in the loop; do not present AI as the final judge."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L10.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Important decisions about people should keep a human in the loop; do not present AI as the final judge."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L10.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Important decisions about people should keep a human in the loop; do not present AI as the final judge."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L10.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Important decisions about people should keep a human in the loop; do not present AI as the final judge."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L10.s1",
+    "ai.L10.s2",
+    "ai.L10.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise.",
+    "Balancing is one tool; fairness can also need better labels, features or human review.",
+    "Test sets must stay the same when comparing before and after.",
+    "Important decisions about people should keep a human in the loop; do not present AI as the final judge."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L10.s1",
+    "ai.L10.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise.",
+    "Balancing is one tool; fairness can also need better labels, features or human review.",
+    "Test sets must stay the same when comparing before and after."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L10.s3",
+    "ai.L10.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Important decisions about people should keep a human in the loop; do not present AI as the final judge.",
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L10.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L10.s1",
+    "ai.L10.s2",
+    "ai.L10.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Real AI systems have shown higher error rates for under-represented groups; avoid naming specific companies or numbers unless verified.",
+    "Bias here means systematic error from data; do not anthropomorphise.",
+    "Balancing is one tool; fairness can also need better labels, features or human review.",
+    "Test sets must stay the same when comparing before and after.",
+    "Important decisions about people should keep a human in the loop; do not present AI as the final judge."
+   ]
+  }
+ ]
+}

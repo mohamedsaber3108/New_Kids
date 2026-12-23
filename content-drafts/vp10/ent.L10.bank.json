@@ -1,0 +1,1726 @@
+{
+ "domain": "ent",
+ "level": 10,
+ "skills": {
+  "ent.L10.s1": {
+   "intro": {
+    "ar": "يلا نوصف زبوننا بوضوح: مين ومحتاج إيه وإمتى!",
+    "en": "Let's describe our customer clearly: who, what need, when!"
+   },
+   "worked": {
+    "ar": "زبوننا: أهالي بيشتغلوا في شارعنا. محتاجين عيش طازة قبل 7:30.",
+    "en": "Our customer: working parents in our street. They need fresh bread before 7:30."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الزبون شخص محدد نصفه بوضوح.",
+      "en": "The customer is a specific person we describe clearly."
+     },
+     "why": {
+      "ar": "نقول من هو وماذا يحتاج ومتى.",
+      "en": "We say who they are, what they need and when."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبون هو أي شخص يمر بنا.",
+      "en": "Because the customer is anyone who walks by."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "بطاقة الزبون فيها من ومتى والاحتياج.",
+      "en": "A customer card has who, need and when."
+     },
+     "why": {
+      "ar": "هذه الخانات الثلاث تبقي الوصف واضحا.",
+      "en": "These three boxes keep the description clear."
+     },
+     "wrong_why": {
+      "ar": "لأن البطاقة تحتاج قصة طويلة.",
+      "en": "Because a card needs a long story."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نختار فئة واحدة أولا ثم نوسع بعد ذلك.",
+      "en": "We choose one group first, then widen later."
+     },
+     "why": {
+      "ar": "الفئة الواحدة أسهل في الفهم.",
+      "en": "One group is easier to understand."
+     },
+     "wrong_why": {
+      "ar": "لأن الفئات الصغيرة تدفع أكثر.",
+      "en": "Because small groups pay more."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "المستخدم والدافع قد يكونان شخصين مختلفين.",
+      "en": "The user and the payer can be different people."
+     },
+     "why": {
+      "ar": "الطفل يستعمل وجبة المدرسة وغالبا أحد والديه يدفع",
+      "en": "A child uses school snacks and a parent often pays."
+     },
+     "wrong_why": {
+      "ar": "لأن الآباء يختارون دائما ما يستعمله الأطفال.",
+      "en": "Because parents always choose what children use."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "أهالي عاملون في صباح أيام الدراسة زبون محدد.",
+      "en": "Working parents on weekday mornings are a specific customer."
+     },
+     "why": {
+      "ar": "الجملة تذكر من ومتى.",
+      "en": "It names who and when."
+     },
+     "wrong_why": {
+      "ar": "لأنها عبارة قصيرة.",
+      "en": "Because it is a short phrase."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "معرفة الزبون تساعد في التصميم والسعر والكلام عن المنتج.",
+      "en": "Knowing the customer helps design, price and talk about the product."
+     },
+     "why": {
+      "ar": "نتخذ قراراتنا لناس حقيقيين.",
+      "en": "We make choices for real people."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن يحددون السعر بدلا منا.",
+      "en": "Because customers choose the price for us."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "زبوني هو كل الناس.",
+      "en": "My customer is everyone."
+     },
+     "why": {
+      "ar": "نختار فئة واحدة أولا ونوسع بعد ذلك.",
+      "en": "Pick one group first; you can widen later."
+     },
+     "wrong_why": {
+      "ar": "لأن كل الناس يحتاجون كل شيء.",
+      "en": "Because everyone needs everything."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "المستخدم هو الدافع دائما.",
+      "en": "The user and the payer are always the same."
+     },
+     "why": {
+      "ar": "في وجبة المدرسة الطفل يستعمل وغالبا أحد والديه يدفع.",
+      "en": "For school snacks, the child uses and a parent often pays."
+     },
+     "wrong_why": {
+      "ar": "لأن من يستعمل معه النقود دائما.",
+      "en": "Because the person who uses always has the money."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "بطاقة الزبون تحتاج رسمة جميلة فقط.",
+      "en": "A customer card needs only a nice drawing."
+     },
+     "why": {
+      "ar": "تحتاج أيضا من والاحتياج ومتى.",
+      "en": "It also needs who, need and when."
+     },
+     "wrong_why": {
+      "ar": "لأن الرسمة تبين كل شيء.",
+      "en": "Because a drawing shows everything."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نصمم لأنفسنا ونترك الزبون.",
+      "en": "We can skip the customer and design for ourselves."
+     },
+     "why": {
+      "ar": "للزبائن الحقيقيين احتياجاتهم الخاصة.",
+      "en": "Real customers have their own needs."
+     },
+     "wrong_why": {
+      "ar": "لأننا نعرف ما يريده الناس.",
+      "en": "Because we know what people want."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الفئة الواسعة أسهل في الفهم من الصغيرة.",
+      "en": "A wide group is easier to understand than a small one."
+     },
+     "why": {
+      "ar": "الفئة المحددة أسهل في الدراسة.",
+      "en": "A specific group is easier to study."
+     },
+     "wrong_why": {
+      "ar": "لأن الفئات الواسعة فيها أفكار أكثر.",
+      "en": "Because wide groups have more ideas."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نصف الزبون باسمه الحقيقي وعنوان بيته.",
+      "en": "We describe a customer by a real name and home address."
+     },
+     "why": {
+      "ar": "لا نستعمل بيانات شخصية حقيقية أبدا.",
+      "en": "We never use real personal data."
+     },
+     "wrong_why": {
+      "ar": "لأن التفاصيل تجعل البطاقة دقيقة.",
+      "en": "Because details make the card exact."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في استوديو الألعاب، أنهي زبون محدد للعبة أرقام؟",
+      "en": "At the game studio, which is a specific customer for a number game?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كل من يلعب",
+        "en": "Everyone who plays"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "أطفال عمرهم 9 و10 بعد المدرسة",
+        "en": "Children aged 9 and 10 after school"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ناس يحبون المرح",
+        "en": "People who like fun"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "ده بيقول مين ومتى.",
+      "en": "It says who and when."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في حديقة الحيوان، طفل بياكل وجبة. مين بيدفع ثمنها عادة؟",
+      "en": "At the zoo, a child eats a snack. Who usually pays for it?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الطفل",
+        "en": "The child"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حارس الحديقة",
+        "en": "The zookeeper"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أحد والدي الطفل",
+        "en": "The parent"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الطفل يستعمل، وغالبا أحد والديه يدفع.",
+      "en": "The child uses; a parent often pays."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في ورشة الروبوت، أنهي بطاقة زبون كاملة؟",
+      "en": "In the robot workshop, which customer card is complete?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "من: أطفال عمرهم 9 و10، الاحتياج: بناء روبوت، متى: يوم السبت",
+        "en": "Who: children aged 9 and 10, need: build robots, when: Saturdays"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "من: كل الناس، الاحتياج: أي شيء، متى: دائما",
+        "en": "Who: all people, need: anything, when: always"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "من: محب للروبوتات، الاحتياج: روبوتات، متى: لم يتحدد",
+        "en": "Who: a robot fan, need: robots, when: not decided"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "البطاقة الكاملة فيها الخانات الثلاث.",
+      "en": "A full card has all three boxes."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في حملة الخير، أنهي فئة نختارها أولا؟",
+      "en": "For the charity drive, which group do we pick first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كل الناس في المدينة",
+        "en": "All people in the city"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الجيران القريبون من مدرستنا",
+        "en": "Neighbours near our school"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كل من في مصر",
+        "en": "Everyone in Egypt"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "بنبدأ بفئة صغيرة ومحددة.",
+      "en": "We start with one small, specific group."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي جملة بتوصف زبونا محددا؟",
+      "en": "Which sentence describes a specific customer?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كل من يحب الألعاب في أي مكان وفي أي وقت",
+        "en": "Everyone who likes games anywhere at any time"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ناس معهم هواتف في المدينة كلها",
+        "en": "People with phones in the whole city"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أهالي عاملون يشترون الخبز صباح أيام الدراسة",
+        "en": "Working parents buying bread on weekday mornings"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الجملة دي بتذكر مين ومتى.",
+      "en": "This one names who and when."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "ليه نختار فئة واحدة أولا؟",
+      "en": "Why do we pick one group first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لأنها أسهل في الفهم ونوسع بعد ذلك",
+        "en": "It is easier to understand, and we widen later"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لأنها تجعل المنتج أرخص في كل الأحوال",
+        "en": "It always makes the product cheaper to build"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لأن أنواعا أخرى من الزبائن لا يهمون أبدا",
+        "en": "Other kinds of customers never matter at all"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الفئة الواحدة أسهل نفهمها.",
+      "en": "One group is easier to understand."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب كيف نحدد الزبون من الواسع إلى الضيق، ومتى في النهاية.",
+      "en": "Order how we narrow down the customer; when comes last."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نبدأ واسعا: كل الناس",
+        "en": "We start broad: everyone"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضيق: الأهالي",
+        "en": "We narrow: parents"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نضيق أكثر: أهالي عاملون في شارعنا",
+        "en": "We narrow more: working parents in our street"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكمل البطاقة: متى؟ صباح أيام الدراسة",
+        "en": "Last, we add when: weekday mornings"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب كيف نعرف المستخدم والدافع.",
+      "en": "Order how we find the user and the payer."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ننظر من يستعمل ومن يدفع",
+        "en": "We look at who uses and who pays"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نتأكد هل هما الشخص نفسه",
+        "en": "We check if they are the same person"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب الاثنين على البطاقة إذا اختلفا",
+        "en": "We write both on the card if different"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "من الذي سيستعمل هذا بالضبط؟",
+     "en": "Who exactly will use this?"
+    },
+    {
+     "ar": "من الذي سيدفع ثمنه؟",
+     "en": "Who will pay for it?"
+    },
+    {
+     "ar": "في أي وقت سيحتاجه؟",
+     "en": "At what time would they need it?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "مين زبونك اللي اخترته؟",
+     "en": "Which customer did you pick?"
+    },
+    {
+     "ar": "إيه الخانة اللي لسه ناقصة في بطاقتك؟",
+     "en": "Which box is still missing on your card?"
+    }
+   ]
+  },
+  "ent.L10.s2": {
+   "intro": {
+    "ar": "يلا نكتب جملة واحدة واضحة عن قيمة فكرتنا!",
+    "en": "Let's write one clear sentence about our value!"
+   },
+   "worked": {
+    "ar": "للأهالي العاملين: عيش طازة في حوالي 1 دقيقة. بعكس الطابور الطويل.",
+    "en": "For working parents: fresh bread in about 1 minute. Unlike the long queue."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "عرض القيمة يقول ماذا نقدم ولمن ولماذا.",
+      "en": "A value proposition says what we offer, for whom and why."
+     },
+     "why": {
+      "ar": "هو جملة واحدة واضحة.",
+      "en": "It is one clear sentence."
+     },
+     "wrong_why": {
+      "ar": "لأنه يعدد كل المميزات.",
+      "en": "Because it lists every feature."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "القالب يذكر زبونا ومنفعة وبديلا.",
+      "en": "The frame names a customer, a benefit and an alternative."
+     },
+     "why": {
+      "ar": "البديل يبين لماذا منتجنا أفضل.",
+      "en": "The alternative shows why ours is better."
+     },
+     "wrong_why": {
+      "ar": "لأن البديل هو منتجنا نفسه.",
+      "en": "Because the alternative is our own product."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نركز على منفعة واحدة يهتم بها الزبون.",
+      "en": "We focus on the one benefit the customer cares about."
+     },
+     "why": {
+      "ar": "منفعة قوية واحدة أسهل في التذكر.",
+      "en": "One strong benefit is easier to remember."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن لا يحبون المنافع.",
+      "en": "Because customers dislike benefits."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الادعاء الجيد صادق ويمكن التحقق منه.",
+      "en": "A good claim is honest and checkable."
+     },
+     "why": {
+      "ar": "يمكن للناس أن يجربوه، مثل 1 دقيقة.",
+      "en": "People can test it, such as 1 minute."
+     },
+     "wrong_why": {
+      "ar": "لأن الادعاءات الصادقة صغيرة دائما.",
+      "en": "Because honest claims are always small."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "البديل قد يكون الانتظار في طابور طويل.",
+      "en": "An alternative can be waiting in a long queue."
+     },
+     "why": {
+      "ar": "هذا ما يفعله الزبون اليوم.",
+      "en": "It is what the customer does today."
+     },
+     "wrong_why": {
+      "ar": "لأن البدائل محلات أخرى دائما.",
+      "en": "Because alternatives are always other shops."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نقرأ الجملة لزميل لنتأكد أنها واضحة.",
+      "en": "We read the sentence to a partner to check clarity."
+     },
+     "why": {
+      "ar": "الزميل يبين لنا إن كانت غير واضحة.",
+      "en": "A partner shows us if it is unclear."
+     },
+     "wrong_why": {
+      "ar": "لأن الزميل يكتب الجملة بدلا منا.",
+      "en": "Because the partner writes it for us."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "كلما عددنا مميزات أكثر زادت القيمة.",
+      "en": "We list every feature; more features means more value."
+     },
+     "why": {
+      "ar": "نركز على المنفعة الأهم.",
+      "en": "Focus on the benefit that matters most."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن يحبون القوائم الطويلة.",
+      "en": "Because customers love long lists."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نقول إن منتجنا الأفضل في العالم.",
+      "en": "We say our product is the best in the world."
+     },
+     "why": {
+      "ar": "نقول ادعاءات صادقة يمكن التحقق منها.",
+      "en": "We make honest claims that can be checked."
+     },
+     "wrong_why": {
+      "ar": "لأن الادعاءات الكبيرة تكسب الزبائن.",
+      "en": "Because big claims win customers."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "يمكن أن يخلو عرض القيمة من ذكر الزبون.",
+      "en": "A value proposition can leave out the customer."
+     },
+     "why": {
+      "ar": "هو يذكر لمن.",
+      "en": "It names for whom."
+     },
+     "wrong_why": {
+      "ar": "لأن كل الناس هم الزبائن المقصودون.",
+      "en": "Because everyone is the customer."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "يجب أن نخفي البديل عن الزبائن.",
+      "en": "We should hide the alternative."
+     },
+     "why": {
+      "ar": "ذكر البديل يبين لماذا نحن أفضل.",
+      "en": "Naming the alternative shows why we are better."
+     },
+     "wrong_why": {
+      "ar": "لأن ذكر الآخرين يساعدهم.",
+      "en": "Because mentioning others helps them."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "لا يهم صدق الادعاء إذا كان جميلا.",
+      "en": "A claim need not be true if it sounds good."
+     },
+     "why": {
+      "ar": "يجب أن يكون الادعاء صادقا ويمكن اختباره.",
+      "en": "Claims must be honest and testable."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن لا يستطيعون التحقق.",
+      "en": "Because customers cannot check claims."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "عرض القيمة فقرة طويلة.",
+      "en": "A value proposition is a long paragraph."
+     },
+     "why": {
+      "ar": "هو جملة واحدة واضحة.",
+      "en": "It is one clear sentence."
+     },
+     "wrong_why": {
+      "ar": "لأن التفاصيل تجعله أقوى.",
+      "en": "Because details make it stronger."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في العزومة، أنهي ادعاء صادق يمكن التحقق منه لعلب الكيك؟",
+      "en": "At the party, which is an honest, checkable claim for our cake boxes?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أفضل علب في العالم",
+        "en": "Best boxes in the world"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "تحفظ الكيك طازجا يوما واحدا",
+        "en": "Keeps cake fresh for one day"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "يحبها الجميع",
+        "en": "Everyone loves them"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "ده ادعاء نقدر نختبره.",
+      "en": "That is a claim we can test."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في محطة الفضاء، أنهي جملة تتبع القالب؟",
+      "en": "On the space station, which sentence follows the frame?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لرواد الفضاء، حقيبتنا تحمل الصناديق بسهولة بعكس العربة",
+        "en": "For astronauts, our bag carries boxes easily, unlike a cart"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حقيبتنا هي أروع حقيبة صنعت في أي مكان في العالم",
+        "en": "Our bag is the coolest bag ever made anywhere in the world"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نبيع الحقائب لكل الناس في العالم",
+        "en": "We sell bags to all people in the whole world"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الجملة فيها زبون ومنفعة وبديل.",
+      "en": "It has a customer, a benefit and an alternative."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "برنامجنا يعطي أخبارا في 5 دقائق بعكس جريدة طويلة. إيه البديل؟",
+      "en": "News in 5 minutes, unlike a long newspaper. What is the alternative?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أخبار في 5 دقائق",
+        "en": "News in 5 minutes"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مستمعون مشغولون",
+        "en": "Busy listeners"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "جريدة طويلة",
+        "en": "A long newspaper"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "البديل هو اللي الزبون بيعمله دلوقتي.",
+      "en": "The alternative is what the customer does now."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "للجيران، صناديقنا تفرز النفايات في خطوة 1. أنهي جزء هو المنفعة؟",
+      "en": "For neighbours, our bins sort rubbish in 1 step. Which part is the benefit?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "صناديقنا",
+        "en": "Our bins"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "للجيران",
+        "en": "For neighbours"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "فرز النفايات في خطوة 1",
+        "en": "Sort rubbish in 1 step"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "المنفعة هي اللي بيستفيده الزبون.",
+      "en": "The benefit is what the customer gains."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي ادعاء نقدر نتحقق منه؟",
+      "en": "Which claim can we check?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "جاهز في حوالي 1 دقيقة",
+        "en": "Ready in about 1 minute"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الأسرع على الإطلاق",
+        "en": "The fastest of all time"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "يحبه العالم كله",
+        "en": "Loved by the whole world"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الدقيقة ممكن نقيسها.",
+      "en": "A minute can be measured."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "ليه نذكر البديل في الجملة؟",
+      "en": "Why do we name an alternative?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لنخفي الخيارات الأخرى",
+        "en": "To hide the other choices"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لنبين لماذا منتجنا أفضل",
+        "en": "To show why ours is better"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لنقلد الخيار الآخر",
+        "en": "To copy the other choice"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "البديل بيوضح الفرق.",
+      "en": "The alternative shows the difference."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب الخطوات كما في القالب: الزبون ثم المنفعة ثم البديل ثم الجملة.",
+      "en": "Order the steps as in the frame: customer, benefit, alternative, sentence."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نسمي الزبون",
+        "en": "We name the customer"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نختار المنفعة الأهم بالنسبة إلى هذا الزبون",
+        "en": "We choose the benefit that matters most to them"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نسمي البديل الذي يستعمله اليوم",
+        "en": "We name the alternative they use today"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتبها جملة واحدة صادقة",
+        "en": "We write it as one honest sentence"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب أجزاء جملة أكياس العيش.",
+      "en": "Order the parts of the bread bag sentence."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "للأهالي العاملين",
+        "en": "For working parents"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "أكياس الخبز الجاهزة تعطيهم خبزا طازجا في حوالي 1 دقيقة",
+        "en": "Ready bread bags give fresh bread in about 1 minute"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "بعكس طابور الصباح الطويل",
+        "en": "unlike the long morning queue"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لمن تكتب هذه الجملة؟",
+     "en": "Who are we writing this sentence for?"
+    },
+    {
+     "ar": "أي جزء يستطيع الزبون أن يجربه؟",
+     "en": "Which part can a customer try out?"
+    },
+    {
+     "ar": "ماذا يفعل الزبون اليوم بدلا من هذا؟",
+     "en": "What does the customer do today instead?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه المنفعة اللي اخترتها؟",
+     "en": "Which benefit did you choose?"
+    },
+    {
+     "ar": "إيه البديل اللي ذكرته؟",
+     "en": "Which alternative did you name?"
+    }
+   ]
+  },
+  "ent.L10.s3": {
+   "intro": {
+    "ar": "يلا نسأل ناس كتير نفس الأسئلة القصيرة!",
+    "en": "Let's ask many people the same short questions!"
+   },
+   "worked": {
+    "ar": "سألنا 20: 12 كل يوم و5 أحيانا و3 لأ. يعني 17 من 20 ممكن يكونوا زباين.",
+    "en": "We asked 20: 12 daily, 5 sometimes, 3 never. So 17 of 20 could buy."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الاستبيان يسأل أشخاصا كثيرين الأسئلة القصيرة نفسها.",
+      "en": "A survey asks many people the same short questions."
+     },
+     "why": {
+      "ar": "عندئذ نقارن بين أجوبتهم.",
+      "en": "Then we can compare their answers."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة المختلفة أمتع.",
+      "en": "Because different questions are more fun."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الاختيارات المقفولة سهلة العد.",
+      "en": "Closed choices are easy to count."
+     },
+     "why": {
+      "ar": "نستعمل علامات العد.",
+      "en": "We can use tally marks."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة المفتوحة لا يمكن الجواب عنها.",
+      "en": "Because open questions cannot be answered."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "سؤال مفتوح واحد قد يجلب أفكارا جديدة.",
+      "en": "One open question can bring new ideas."
+     },
+     "why": {
+      "ar": "يقول الناس أشياء لم نتوقعها.",
+      "en": "People can say things we did not expect."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة المفتوحة هي الأقصر.",
+      "en": "Because open questions are the shortest."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الأسئلة المحايدة لا تدفع الناس إلى جواب واحد.",
+      "en": "Neutral questions do not push people to one answer."
+     },
+     "why": {
+      "ar": "هكذا تظهر آراؤهم الحقيقية.",
+      "en": "So their real views can show."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة المحايدة أطول.",
+      "en": "Because neutral questions are longer."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نسأل أشخاصا من فئة الزبائن الحقيقية.",
+      "en": "We ask people from the real customer group."
+     },
+     "why": {
+      "ar": "أجوبتهم تشبه أجوبة زبائننا.",
+      "en": "Their answers match our customers."
+     },
+     "wrong_why": {
+      "ar": "لأن الغرباء يجيبون أسرع.",
+      "en": "Because strangers answer faster."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "12 + 5 + 3 = 20 يتحقق من العد.",
+      "en": "12 + 5 + 3 = 20 checks the tally."
+     },
+     "why": {
+      "ar": "كل الأجوبة الـ 20 معدودة.",
+      "en": "All 20 answers are counted."
+     },
+     "wrong_why": {
+      "ar": "لأن الأرقام تجمع 17.",
+      "en": "Because the numbers add to 17."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "نسأل بطريقة تعطينا الجواب الذي نريده.",
+      "en": "We ask so people give the answer we want."
+     },
+     "why": {
+      "ar": "نستعمل أسئلة واختيارات محايدة.",
+      "en": "Use neutral questions and choices."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحتاج دعما قويا.",
+      "en": "Because we need strong support."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "سؤال 3 أصدقاء استبيان للشارع كله.",
+      "en": "Asking 3 friends is a survey of the whole street."
+     },
+     "why": {
+      "ar": "نسأل أشخاصا أكثر من فئة الزبائن.",
+      "en": "We ask more people from the customer group."
+     },
+     "wrong_why": {
+      "ar": "لأن الأصدقاء أعرف بالشارع.",
+      "en": "Because friends know the street best."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "ألا تحب حقائبنا؟ سؤال استبيان جيد.",
+      "en": "'Wouldn't you love our bags?' is a good survey question."
+     },
+     "why": {
+      "ar": "هو يدفع إلى نعم، فنستعمل اختيارات محايدة.",
+      "en": "It pushes a yes; use neutral choices."
+     },
+     "wrong_why": {
+      "ar": "لأنه سؤال مهذب.",
+      "en": "Because it is polite."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الاستبيان يحتاج أسماء وأرقام هواتف.",
+      "en": "A survey needs names and phone numbers."
+     },
+     "why": {
+      "ar": "لا نجمع أي بيانات شخصية.",
+      "en": "We collect no personal data."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسماء تبين من أجاب.",
+      "en": "Because names show who answered."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "17 من 20 تساوي 50%.",
+      "en": "17 of 20 is 50%."
+     },
+     "why": {
+      "ar": "17 من 20 تساوي 85%.",
+      "en": "17 of 20 is 85%."
+     },
+     "wrong_why": {
+      "ar": "لأن 17 قريبة من نصف 20.",
+      "en": "Because 17 is about half of 20."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نحتاج أسئلة مفتوحة فقط.",
+      "en": "We only need open questions."
+     },
+     "why": {
+      "ar": "الاختيارات للعد وسؤال مفتوح واحد للأفكار.",
+      "en": "Choices are for counting; one open question gives ideas."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة المفتوحة أسهل في العد.",
+      "en": "Because open questions are easier to count."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في اليوم الرياضي، أنهي سؤال استبيان محايد؟",
+      "en": "At sports day, which survey question is neutral?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "كم مرة تشتري مشروبا في اليوم الرياضي؟",
+        "en": "How often do you buy a drink at sports day?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ألا تحب مشروبا رياضيا جديدا؟",
+        "en": "Wouldn't you love a new sports drink?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ألا توافق أن المشروبات رائعة؟",
+        "en": "Don't you agree drinks are great?"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "السؤال ده مش بيدفع لجواب.",
+      "en": "This question does not push an answer."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في سوق الحي، سألنا 10 من أصحابنا. هل ده استبيان للسوق كله؟",
+      "en": "At the market we ask 10 friends. Is it a survey of the whole market?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، 10 تكفي",
+        "en": "Yes, 10 is enough"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا، نسأل أشخاصا أكثر من فئة الزبائن",
+        "en": "No, ask more people from the customer group"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، لأنهم أصدقاء",
+        "en": "Yes, because they are friends"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "لازم نسأل ناس أكتر من الفئة الصح.",
+      "en": "We must ask more people from the right group."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في رحلة المدرسة: كل يوم 8، أحيانا 6، أبدا 6. كام شخص أجاب؟",
+      "en": "On the school trip: daily 8, sometimes 6, never 6. How many people answered?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "14",
+        "en": "14"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6",
+        "en": "6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "8 + 6 + 6 = 20.",
+      "en": "8 + 6 + 6 = 20."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في مطبخ البيت سألنا عن شراء العيش: كل يوم 12، أحيانا 5، أبدا 3. كام يشتري العيش على الأقل أحيانا؟",
+      "en": "Kitchen survey on bread: daily 12, sometimes 5, never 3. How many buy bread at least sometimes?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "17",
+        "en": "17"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "12",
+        "en": "12"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "12 + 5 = 17.",
+      "en": "12 + 5 = 17."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أنهي جملة نتيجة صحيحة؟",
+      "en": "Which result sentence is correct?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "17 من 20 تساوي 50%",
+        "en": "17 of 20 is 50%"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "17 من 20 تساوي 70%",
+        "en": "17 of 20 is 70%"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "17 من 20 تساوي 85%",
+        "en": "17 of 20 is 85%"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "17 من 20 تساوي 85 من 100.",
+      "en": "17 of 20 is 85 out of 100."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أنهي نوع سؤال مناسب للعد؟",
+      "en": "Which question type is good for counting?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "سؤال مفتوح عن الأفكار",
+        "en": "An open question about ideas"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "اختيار مقفول: كل يوم أو أحيانا أو أبدا",
+        "en": "A closed choice: daily, sometimes or never"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "سؤال يدفع إلى جواب",
+        "en": "A question that pushes an answer"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الاختيارات سهلة العد.",
+      "en": "Choices are easy to count."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات الاستبيان.",
+      "en": "Order the steps of a survey."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب أسئلة قصيرة ومحايدة",
+        "en": "We write short, neutral questions"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نسأل أشخاصا كثيرين من فئة الزبائن",
+        "en": "We ask many people from the customer group"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نعد الأجوبة بعلامات",
+        "en": "We tally the answers"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب جملة النتيجة",
+        "en": "We write a result sentence"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب استبيان العيش المبكر.",
+      "en": "Order the early bread survey."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نسأل 20 شخصا كم مرة يشترون خبزا مبكرا",
+        "en": "We ask 20 people how often they buy early bread"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد: كل يوم 12، أحيانا 5، أبدا 3",
+        "en": "We tally: daily 12, sometimes 5, never 3"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجمع: 12 + 5 = 17",
+        "en": "We add: 12 + 5 = 17"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول: 17 من 20 أي 85% يمكن أن يكونوا زبائن",
+        "en": "We say: 17 of 20, or 85%, could be customers"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "هل السؤال يدفع إلى جواب واحد؟",
+     "en": "Does the question push toward one answer?"
+    },
+    {
+     "ar": "من الذين سألناهم؟",
+     "en": "Who did we ask?"
+    },
+    {
+     "ar": "هل تساوي العلامات العدد الكلي؟",
+     "en": "Do the tallies match the total?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "كام شخص سألت النهارده؟",
+     "en": "How many people did you ask today?"
+    },
+    {
+     "ar": "إيه سؤالك المفتوح الوحيد؟",
+     "en": "What is your one open question?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة زبون لمشروعنا في معرض العلوم",
+   "en": "A customer plan for our science fair idea"
+  },
+  "stem": {
+   "ar": "رتب خطوات الخطة.",
+   "en": "Order the steps of the plan."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نكتب بطاقة زبون",
+     "en": "Write a customer card"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نكتب جملة عرض القيمة",
+     "en": "Write a value proposition sentence"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نكتب 3 أسئلة محايدة لنختبر جملتنا",
+     "en": "Write 3 neutral questions to test our sentence"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نعد الأجوبة ونكتب النتيجة",
+     "en": "Tally the answers and write the result"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا نعرف عن الناس قبل أن نسألهم؟",
+    "en": "What do we know about people before we ask them?"
+   },
+   {
+    "ar": "أي خطوة تحتاج أجوبة الناس؟",
+    "en": "Which step needs people's answers?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مخيم الصحراء",
+    "en": "Desert camp"
+   },
+   "stem": {
+    "ar": "في مخيم الصحراء، كشك بيبيع قبعات للشمس. أنهي بطاقة زبون أحسن؟",
+    "en": "At desert camp, a stand sells sun hats. Which customer card is best?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "من: مخيمون في نزهة قصيرة، الاحتياج: غطاء للشمس، متى: نزهات الصباح",
+      "en": "Who: campers on short walks, need: sun cover, when: morning walks"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "من: كل الناس، الاحتياج: أي شيء على الإطلاق، متى: دائما وفي كل مكان",
+      "en": "Who: everyone, need: anything at all, when: always and everywhere"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "من: مخيم، الاحتياج: قبعة، متى: لم يتحدد بعد عندنا",
+      "en": "Who: a camper, need: a hat, when: not yet decided by us"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "البطاقة الجيدة فيها من والاحتياج ومتى.",
+    "en": "A good card has who, need and when."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "مصيف على البحر",
+    "en": "Beach summer"
+   },
+   "stem": {
+    "ar": "على الشاطئ، سألنا 5 أصدقاء وكلهم قالوا نعم. نعمل إيه؟",
+    "en": "At the beach we asked 5 friends and all said yes. What now?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نقول إن كل الزبائن يريدونه",
+      "en": "Say all customers want it"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نسأل أشخاصا أكثر من فئة الزبائن",
+      "en": "Ask more people from the customer group"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نتوقف لأن الأصدقاء لا يجيبون",
+      "en": "Stop, because friends cannot answer"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "5 أصدقاء مش كفاية.",
+    "en": "5 friends are not enough."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات دراسة الزبائن",
+   "en": "Customer research habits"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: تساعد أو تعطل.",
+   "en": "Sort the actions: helps or gets in the way."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "تساعد",
+     "en": "Helps"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "تعطل العمل وتبعدنا",
+     "en": "Gets in the way"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نصف زبونا محددا واحدا",
+     "en": "Describing one specific customer"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نقول إن زبوننا هو الجميع",
+     "en": "Saying our customer is everyone"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نكتب منفعة صادقة يمكن اختبارها",
+     "en": "Writing an honest, testable benefit"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نقول إننا الأفضل في العالم",
+     "en": "Claiming we are the best in the world"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نسأل أشخاصا كثيرين أسئلة محايدة",
+     "en": "Asking many people neutral questions"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نسأل 3 أصدقاء ونسميه استبيانا",
+     "en": "Asking 3 friends and calling it a survey"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل هذا يعطينا معلومات حقيقية عن الزبائن؟",
+    "en": "Does this give us true information about customers?"
+   },
+   {
+    "ar": "لنفكر هل يمكن اختباره.",
+    "en": "Let's think whether it can be checked."
+   }
+  ]
+ }
+}

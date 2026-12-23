@@ -1,0 +1,779 @@
+{
+ "domain": "life",
+ "level": 10,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L10.s1",
+   "name": {
+    "ar": "يتعرف عليه",
+    "en": "Recognize it"
+   },
+   "card": {
+    "skill_id": "life.L10.s1",
+    "key_idea_en": "Cyberbullying is when someone uses phones, games or the internet again and again to hurt, scare or leave out another person.",
+    "key_idea_ar": "التنمر الإلكتروني إن حد يستخدم الموبايل أو الألعاب أو النت تاني وتاني عشان يجرح أو يخوف أو يبعد حد.",
+    "why_it_matters_en": "Recognising it is the first step to stopping it and getting help.",
+    "why_it_matters_ar": "لما نعرفه بنقدر نوقفه ونطلب مساعدة.",
+    "vocabulary": [
+     {
+      "en": "cyberbullying",
+      "ar": "تنمر إلكتروني"
+     },
+     {
+      "en": "on purpose",
+      "ar": "بقصد"
+     },
+     {
+      "en": "again and again",
+      "ar": "تاني وتاني"
+     },
+     {
+      "en": "hurt",
+      "ar": "يجرح"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a trusted adult?",
+     "question_ar": "مين الحد الكبير اللي بتثق فيه؟",
+     "expected": "A grown-up who keeps you safe and listens."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L10.s1.1",
+      "belief_en": "If it is online, it is not real bullying.",
+      "belief_ar": "لو على النت يبقى مش تنمر بجد.",
+      "fix_en": "Online words and pictures hurt real people and can spread fast."
+     },
+     {
+      "id": "mc.life.L10.s1.2",
+      "belief_en": "It is just a joke if they say 'just kidding'.",
+      "belief_ar": "طالما قال 'بهزر' يبقى هزار.",
+      "fix_en": "If it keeps happening and the other person is hurt, it is not a joke."
+     },
+     {
+      "id": "mc.life.L10.s1.3",
+      "belief_en": "Only strangers cyberbully.",
+      "belief_ar": "الناس الغريبة بس هي اللي بتتنمر.",
+      "fix_en": "It can be classmates or people we know; the behaviour is what matters."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "In a class game group, some players keep sending mean stickers about Sama's glasses and remove her from games.",
+     "steps_en": [
+      "Is it on purpose? Yes, the messages are about her on purpose.",
+      "Is it again and again? Yes, every day this week.",
+      "Does it hurt or leave her out? Yes, she feels sad and is removed.",
+      "So it is cyberbullying, not a one-time joke."
+     ],
+     "answer_en": "Repeated, on purpose and hurtful: this is cyberbullying.",
+     "summary_ar": "الرسايل بتتكرر بقصد وبتجرح، يبقى ده تنمر إلكتروني."
+    },
+    "concrete_representation": "A 3-question check card: on purpose? again and again? hurts or leaves out?",
+    "transfer_contexts": [
+     "Mean comments on a child's drawing posted in a kids' app.",
+     "A fake account pretending to be a classmate."
+    ],
+    "mastery_evidence": [
+     "Uses the 3 questions to identify cyberbullying in stories.",
+     "Tells the difference between a one-time argument and bullying.",
+     "Names 3 forms of cyberbullying."
+    ],
+    "accuracy_notes": [
+     "Never blame the target; bullying is never the target's fault.",
+     "No graphic or frightening examples; no real names; use names.json.",
+     "Children aged 9 to 10 should not be on public social media; examples use games and class chats."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Cyberbullying, Digital Drama & Hate Speech",
+     "CASEL: Social awareness"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L10.s2",
+   "name": {
+    "ar": "يتصرف بأمان",
+    "en": "Respond safely"
+   },
+   "card": {
+    "skill_id": "life.L10.s2",
+    "key_idea_en": "If I am cyberbullied, I do not reply, I save the messages, I block, and I tell a trusted adult.",
+    "key_idea_ar": "لو حد اتنمر عليا على النت: مردش، أحتفظ بالرسايل، أعمل بلوك، وأقول لحد كبير بثق فيه.",
+    "why_it_matters_en": "These steps keep me safe and give adults the evidence they need to help.",
+    "why_it_matters_ar": "الخطوات دي بتحميني وبتدي الكبار الدليل عشان يساعدوا.",
+    "vocabulary": [
+     {
+      "en": "block",
+      "ar": "بلوك"
+     },
+     {
+      "en": "save evidence",
+      "ar": "يحتفظ بالدليل"
+     },
+     {
+      "en": "screenshot",
+      "ar": "سكرين شوت"
+     },
+     {
+      "en": "log off",
+      "ar": "يقفل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What are the 3 questions to check for bullying?",
+     "question_ar": "إيه الـ 3 أسئلة اللي بنعرف بيها التنمر؟",
+     "expected": "On purpose? Again and again? Hurts or leaves out?"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L10.s2.1",
+      "belief_en": "Replying back with mean words will stop it.",
+      "belief_ar": "لو رديت بكلام وحش هيبطل.",
+      "fix_en": "Replying often makes it bigger; do not reply."
+     },
+     {
+      "id": "mc.life.L10.s2.2",
+      "belief_en": "Deleting all the messages is the best thing to do.",
+      "belief_ar": "أحسن حاجة أمسح كل الرسايل.",
+      "fix_en": "Save them first (screenshots with an adult) so adults can help and report."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Anas gets mean messages in a game chat from the same player every day.",
+     "steps_en": [
+      "Stop: he does not reply.",
+      "Save: he takes screenshots with his mum's help.",
+      "Block: he blocks the player.",
+      "Tell: he and his mum tell the teacher, because the player is a classmate."
+     ],
+     "answer_en": "Do not reply, save, block, tell.",
+     "summary_ar": "أنس مردش، صور الرسايل مع مامته، عمل بلوك، وقالوا للمدرس."
+    },
+    "concrete_representation": "A 4-step hand sign: stop (palm), save (fist), block (cross), tell (point to mouth).",
+    "transfer_contexts": [
+     "Mean comments on a video in a family-approved kids' app.",
+     "A friend is being targeted in a class group."
+    ],
+    "mastery_evidence": [
+     "Says the 4 steps in order.",
+     "Explains why not to reply.",
+     "Explains why to save evidence before deleting."
+    ],
+    "accuracy_notes": [
+     "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+     "If there are threats or requests for photos, adults should contact the school and the relevant authorities."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Cyberbullying, Digital Drama & Hate Speech",
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L10.s3",
+   "name": {
+    "ar": "يبلّغ عنه",
+    "en": "Report it"
+   },
+   "card": {
+    "skill_id": "life.L10.s3",
+    "key_idea_en": "Reporting bullying to a trusted adult or with the app's report button helps stop it; reporting is not snitching.",
+    "key_idea_ar": "إني أبلغ عن التنمر لحد كبير أو بزرار البلاغ في التطبيق بيساعد يوقفه؛ ده مش فتنة.",
+    "why_it_matters_en": "Reports bring help to the person being hurt and make spaces safer for everyone.",
+    "why_it_matters_ar": "البلاغ بيجيب مساعدة للي بيتأذى وبيخلي المكان أأمن للكل.",
+    "vocabulary": [
+     {
+      "en": "report",
+      "ar": "يبلغ"
+     },
+     {
+      "en": "bystander",
+      "ar": "اللي شايف"
+     },
+     {
+      "en": "upstander",
+      "ar": "اللي بيساند"
+     },
+     {
+      "en": "support",
+      "ar": "يساند"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What are the 4 steps if you are cyberbullied?",
+     "question_ar": "إيه الـ 4 خطوات لو حد اتنمر عليك؟",
+     "expected": "Do not reply, save, block, tell."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L10.s3.1",
+      "belief_en": "Reporting is snitching on a classmate.",
+      "belief_ar": "البلاغ يعني بفتن على زميلي.",
+      "fix_en": "Snitching is to get someone in trouble; reporting is to keep someone safe."
+     },
+     {
+      "id": "mc.life.L10.s3.2",
+      "belief_en": "If I report, it will make things worse, so I should stay quiet.",
+      "belief_ar": "لو بلغت الموضوع هيكبر، فأحسن أسكت.",
+      "fix_en": "Tell a trusted adult who can report carefully; staying quiet lets it go on."
+     },
+     {
+      "id": "mc.life.L10.s3.3",
+      "belief_en": "If it is not happening to me, it is not my business.",
+      "belief_ar": "طالما مش بيحصلي، مش شغلي.",
+      "fix_en": "Bystanders can help: do not share, support the target, tell an adult."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hassan sees classmates sharing a mean edited picture of Mirna in a group.",
+     "steps_en": [
+      "He does not like, share or laugh at it.",
+      "He sends Mirna a kind private message: 'That's not okay. Are you alright?'",
+      "He tells his dad and the class teacher.",
+      "He uses the report button with his dad."
+     ],
+     "answer_en": "Hassan becomes an upstander: no sharing, supports Mirna, tells adults, reports.",
+     "summary_ar": "حسن مشيرش الصورة، طمن ميرنا، وقال لباباه والمدرس وبلّغ."
+    },
+    "concrete_representation": "A bystander-to-upstander arrow with 4 icons: don't share, support, tell, report.",
+    "transfer_contexts": [
+     "Seeing a mean comment on a cousin's post in a family-approved app.",
+     "A game player being excluded on purpose."
+    ],
+    "mastery_evidence": [
+     "Explains the difference between snitching and reporting.",
+     "Names 3 upstander actions.",
+     "Shows where a report button is in an example app (with an adult)."
+    ],
+    "accuracy_notes": [
+     "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+     "Never encourage a child to confront bullies alone."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Cyberbullying, Digital Drama & Hate Speech",
+     "CASEL: Social awareness",
+     "CASEL: Relationship skills"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L10.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L10.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L10.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L10.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L10.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L10.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+    "If there are threats or requests for photos, adults should contact the school and the relevant authorities."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L10.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+    "If there are threats or requests for photos, adults should contact the school and the relevant authorities."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L10.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+    "If there are threats or requests for photos, adults should contact the school and the relevant authorities."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L10.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+    "If there are threats or requests for photos, adults should contact the school and the relevant authorities."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L10.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+    "Never encourage a child to confront bullies alone."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L10.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+    "Never encourage a child to confront bullies alone."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L10.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+    "Never encourage a child to confront bullies alone."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L10.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+    "Never encourage a child to confront bullies alone."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L10.s1",
+    "life.L10.s2",
+    "life.L10.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats.",
+    "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+    "If there are threats or requests for photos, adults should contact the school and the relevant authorities.",
+    "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+    "Never encourage a child to confront bullies alone."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L10.s1",
+    "life.L10.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats.",
+    "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+    "If there are threats or requests for photos, adults should contact the school and the relevant authorities."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L10.s3",
+    "life.L10.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+    "Never encourage a child to confront bullies alone.",
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L10.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L10.s1",
+    "life.L10.s2",
+    "life.L10.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Never blame the target; bullying is never the target's fault.",
+    "No graphic or frightening examples; no real names; use names.json.",
+    "Children aged 9 to 10 should not be on public social media; examples use games and class chats.",
+    "Saving evidence should be done with a trusted adult; never ask a child to send screenshots of harmful content to others.",
+    "If there are threats or requests for photos, adults should contact the school and the relevant authorities.",
+    "Do not invent helpline numbers; use only numbers from an approved, verified list.",
+    "Never encourage a child to confront bullies alone."
+   ]
+  }
+ ]
+}

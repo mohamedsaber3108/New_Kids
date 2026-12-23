@@ -1,0 +1,1740 @@
+{
+  "domain": "code",
+  "level": 10,
+  "skills": {
+    "code.L10.s1": {
+      "intro": {
+        "ar": "قطعتي فيها خطوات كتير، وببدأها باسمها.",
+        "en": "My own block holds steps, and I use it by name."
+      },
+      "worked": {
+        "ar": "حمزة عمل قطعة اسمها نط. التعريف بيخزن الخطوات، والاسم بيشغلها.",
+        "en": "Hamza makes a block called jump. Defining stores steps; using the name runs them."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "قطعتي الخاصة تحمل مجموعة من الخطوات.",
+            "en": "My own block holds a set of steps."
+          },
+          "why": {
+            "ar": "أستخدم كل الخطوات باستخدام اسمها.",
+            "en": "I use all the steps by using its name."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة تحمل خطوة واحدة فقط.",
+            "en": "Because the block holds only one step."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "كتابة تعريف القطعة تخزن خطواتها من دون تشغيلها.",
+            "en": "Defining a block stores its steps without running them."
+          },
+          "why": {
+            "ar": "لا يتحرك شيء حتى تستخدم القطعة.",
+            "en": "Nothing moves until the block is used."
+          },
+          "wrong_why": {
+            "ar": "لأن التعريف والاستخدام شيء واحد.",
+            "en": "Because defining and using are the same thing."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "استخدام اسم القطعة يشغل خطواتها.",
+            "en": "Using the name of a block runs its steps."
+          },
+          "why": {
+            "ar": "الخطوات المخزنة تعمل عند نداء الاسم.",
+            "en": "The stored steps run when the name is called."
+          },
+          "wrong_why": {
+            "ar": "لأن الاسم مجرد تعليق.",
+            "en": "Because the name is only a comment."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "قطعة نط عند حمزة فيها 3 خطوات.",
+            "en": "Hamza's jump block has 3 steps."
+          },
+          "why": {
+            "ar": "تغيير الارتفاع للأعلى، انتظار، ثم تغييره للأسفل.",
+            "en": "Change y up, wait, then change y down."
+          },
+          "wrong_why": {
+            "ar": "لأن نط فيها خطوة الصعود فقط.",
+            "en": "Because jump has only the up step."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "يمكن استخدام قطعة واحدة في أكثر من برنامج.",
+            "en": "One block can be used in more than one script."
+          },
+          "why": {
+            "ar": "نط تعمل مع ضغط زر ومع لمس زنبرك.",
+            "en": "Jump works with a key press and with a spring."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة تختفي بعد أول استخدام.",
+            "en": "Because a block disappears after its first use."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "قطعة من صنعي تجعل البرنامج أقصر.",
+            "en": "A block made by me makes the program shorter."
+          },
+          "why": {
+            "ar": "اسم واحد يغني عن خطوات كثيرة.",
+            "en": "One name replaces many steps."
+          },
+          "wrong_why": {
+            "ar": "لأنها تحذف خطوات من البرنامج.",
+            "en": "Because it deletes steps from the program."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "تعريف القطعة يشغلها فورا.",
+            "en": "Defining a block runs it straight away."
+          },
+          "why": {
+            "ar": "تعمل فقط عندما تستخدم في برنامج.",
+            "en": "It runs only when the block is used in a script."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة المعرفة تبدأ نفسها.",
+            "en": "Because a defined block starts itself."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "القطعة الجديدة تستخدم مرة واحدة فقط.",
+            "en": "A new block can be used only once."
+          },
+          "why": {
+            "ar": "يمكن استخدامها في برامج كثيرة.",
+            "en": "It can be used in many scripts."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة تمحى بعد أن تعمل.",
+            "en": "Because a block is erased after it runs."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "ضغط العلم يشغل قطعة نط من نفسها.",
+            "en": "Clicking the flag makes the jump block run by itself."
+          },
+          "why": {
+            "ar": "تعمل فقط عندما يستخدمها برنامج.",
+            "en": "It runs only when a script uses it."
+          },
+          "wrong_why": {
+            "ar": "لأن العلم يشغل كل القطع.",
+            "en": "Because the flag runs every block."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "القطعة الخاصة تحمل خطوة واحدة فقط.",
+            "en": "A custom block can hold only one step."
+          },
+          "why": {
+            "ar": "تحمل مجموعة كاملة من الخطوات.",
+            "en": "It can hold a whole set of steps."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة هي الخطوة الواحدة نفسها.",
+            "en": "Because a block is the same as a single step."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "أي اسم للقطعة جيد مثل غيره لمن يقرأ البرنامج.",
+            "en": "Any block name is as good as any other for readers."
+          },
+          "why": {
+            "ar": "الاسم الواضح يبين ما تفعله القطعة.",
+            "en": "A clear name tells what the block does."
+          },
+          "wrong_why": {
+            "ar": "لأن القارئ يعرف دائما ما تفعله القطعة من خطواتها.",
+            "en": "Because the reader always knows what a block does from its steps."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "استخدام القطعة مرتين يحتاج تعريفين منفصلين.",
+            "en": "Using a block twice needs two separate definitions."
+          },
+          "why": {
+            "ar": "تعريف واحد يكفي لكل استخدام.",
+            "en": "One definition works for every use."
+          },
+          "wrong_why": {
+            "ar": "لأن كل استخدام يحتاج نسخته من الخطوات.",
+            "en": "Because each use needs its own copy of steps."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "حمزة عمل تعريف نط، لكن اللاعب لا يتحرك. إيه اللي ناقص؟",
+            "en": "Hamza defines jump, but the player does not move. What is missing?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "خطوات أكثر داخل نط",
+                "en": "More steps inside jump"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "برنامج يستخدم قطعة نط",
+                "en": "A script that uses the jump block"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "اسم جديد لقطعة نط",
+                "en": "A new name for jump"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "التعريف يخزن فقط، والاستخدام يشغل.",
+            "en": "Defining only stores; using runs it."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "روتين إطعام فيه 3 خطوات ونحتاجه 4 مرات. إيه الأقصر والأسهل في التعديل؟",
+            "en": "A feeding routine has 3 steps and is needed 4 times. Which is shortest and easiest to change?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ننسخ الخطوات 4 مرات",
+                "en": "Copy the steps 4 times"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نكتب الخطوات مرة واحدة فقط",
+                "en": "Write the steps only once"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نصنع قطعة ونستخدمها 4 مرات",
+                "en": "Make one block and use it 4 times"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "القطعة الواحدة تغني عن النسخ.",
+            "en": "One block replaces the copies."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "أي سطر يشغل خطوات قطعة نط؟",
+            "en": "Which line runs the steps of the jump block?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "عند ضغط المسافة، نط",
+                "en": "When space pressed, jump"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "اكتب تعريف قطعة نط",
+                "en": "Define the block jump"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "غير اسم قطعة نط",
+                "en": "Rename the block jump"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "استخدام الاسم داخل برنامج يشغل القطعة.",
+            "en": "Using the name in a script runs the block."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "استعد للنوم معناها: فرشاة، بيجامة، إطفاء النور. إيه ده في الكود؟",
+            "en": "'Get ready for bed' means brush, pyjamas, lights off. What is it in code?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "خطوة واحدة",
+                "en": "A single step"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قطعة خاصة فيها 3 خطوات",
+                "en": "A custom block with 3 steps"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تعليق على الكود",
+                "en": "A comment"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "اسم واحد لمجموعة خطوات، زي القطعة.",
+            "en": "One name for a set of steps, like a block."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "كام مرة تتستخدم القطعة الواحدة؟",
+            "en": "How many times can one block be used?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "مرة واحدة فقط",
+                "en": "Only once"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "مرتين على الأكثر",
+                "en": "Twice at most"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "بقدر ما نحتاج",
+                "en": "As often as needed"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "التعريف الواحد يخدم استخدامات كثيرة.",
+            "en": "One definition serves many uses."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "أي اسم أفضل لقطعة ترسم نجمة؟",
+            "en": "Which name is best for a block that draws a star?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قطعة 7",
+                "en": "Block 7"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "ارسم نجمة",
+                "en": "Draw star"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "س",
+                "en": "X"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الاسم الواضح يخبرنا بما تفعله.",
+            "en": "A clear name tells what it does."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات صنع قطعة واستخدامها.",
+            "en": "Order the steps to make and use a block."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اختر اسما واضحا مثل نط.",
+                "en": "Choose a clear name like jump."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اكتب تعريف القطعة بخطواتها.",
+                "en": "Define the block with its steps."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "ضع القطعة في برنامج.",
+                "en": "Put the block in a script."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "اضغط العلم وشاهدها تعمل.",
+                "en": "Click the flag and watch it run."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث مع قطعة نط عند حمزة.",
+            "en": "Order what happens with Hamza's jump."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "تعريف نط: الخطوات تخزن.",
+                "en": "Define jump: steps are stored."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "يضغط اللاعب المسافة.",
+                "en": "Space is pressed."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قطعة نط تشغل خطواتها الـ 3.",
+                "en": "The jump block runs its 3 steps."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "اللاعب يصعد ثم ينزل.",
+                "en": "The player goes up and down."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في الفرق بين تخزين الخطوات وتشغيلها.",
+          "en": "Think about the difference between storing steps and running them."
+        },
+        {
+          "ar": "فكر في كيف نسمي الروتين في حياتنا.",
+          "en": "Think about how we name a routine in daily life."
+        },
+        {
+          "ar": "فكر فيما يخبرك به الاسم الواضح.",
+          "en": "Think about what a clear name tells you."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي روتين تحب أن تحوله إلى قطعة؟",
+          "en": "Which routine would you like to turn into a block?"
+        },
+        {
+          "ar": "ماذا ستسمي قطعتك الخاصة؟",
+          "en": "What would you name your own block?"
+        }
+      ]
+    },
+    "code.L10.s2": {
+      "intro": {
+        "ar": "المعامل خانة بنحط فيها قيمة في قطعتي.",
+        "en": "A parameter is an input slot in my block."
+      },
+      "worked": {
+        "ar": "قطعة رقية ترسم مربعا بمقاس. المقاس 30 والمقاس 60 يعطيان مربعين.",
+        "en": "Rokaya's draw square block takes a size. Size 30 and size 60 give two squares."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "المعامل خانة إدخال في القطعة.",
+            "en": "A parameter is an input slot in a block."
+          },
+          "why": {
+            "ar": "تستطيع القطعة نفسها أخذ قيم مختلفة.",
+            "en": "The same block can take different values."
+          },
+          "wrong_why": {
+            "ar": "لأن المعامل هو اسم القطعة.",
+            "en": "Because a parameter is a block's name."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "قطعة واحدة لها مدخل مقاس ترسم مربعات كثيرة.",
+            "en": "One block with a size input draws many squares."
+          },
+          "why": {
+            "ar": "كل نداء يستطيع استخدام مقاس مختلف.",
+            "en": "Each call can use a different size."
+          },
+          "wrong_why": {
+            "ar": "لأن كل مقاس يحتاج قطعته الخاصة.",
+            "en": "Because each size needs its own block."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "قطعة ارسم مربعا 30 تصنع أضلاعا طول كل منها 30 خطوة.",
+            "en": "Draw square 30 makes sides of 30 steps."
+          },
+          "why": {
+            "ar": "خانة المقاس تحمل 30 أثناء ذلك النداء.",
+            "en": "The size slot holds 30 during that call."
+          },
+          "wrong_why": {
+            "ar": "لأن 30 هو عدد الأضلاع.",
+            "en": "Because 30 is the number of sides."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "قطعة ارسم مربعا 60 تصنع مربعا أكبر من مربع 30.",
+            "en": "Draw square 60 makes a bigger square than 30."
+          },
+          "why": {
+            "ar": "كل ضلع 60 خطوة بدل 30.",
+            "en": "Each side is 60 steps instead of 30."
+          },
+          "wrong_why": {
+            "ar": "لأن 60 هو عدد اللفات.",
+            "en": "Because 60 is the number of turns."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قيمة المعامل تبقى أثناء ذلك النداء فقط.",
+            "en": "A parameter's value lasts only during that call."
+          },
+          "why": {
+            "ar": "النداء التالي يأتي بقيمته الخاصة.",
+            "en": "The next call brings its own value."
+          },
+          "wrong_why": {
+            "ar": "لأن القيمة تحفظ إلى الأبد.",
+            "en": "Because the value is saved forever."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "محل الأحذية يبيع طرازا واحدا بمقاسات كثيرة.",
+            "en": "A shoe shop sells one model in many sizes."
+          },
+          "why": {
+            "ar": "نفس الطراز بمقاس مختلف، مثل المعامل.",
+            "en": "Same model, different size, like a parameter."
+          },
+          "wrong_why": {
+            "ar": "لأن كل مقاس طراز مختلف.",
+            "en": "Because each size is a different model."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "أحتاج قطعة جديدة لكل مقاس.",
+            "en": "I need a new block for every size."
+          },
+          "why": {
+            "ar": "قطعة واحدة بمدخل مقاس تكفي.",
+            "en": "One block with a size input is enough."
+          },
+          "wrong_why": {
+            "ar": "لأن القطع لا تأخذ مدخلات.",
+            "en": "Because blocks cannot take inputs."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "المعامل يحتفظ بقيمته بعد انتهاء القطعة.",
+            "en": "The parameter keeps its value after the block ends."
+          },
+          "why": {
+            "ar": "القيمة تعيش في ذلك النداء فقط، وبعده تذهب.",
+            "en": "The value lives only during that call; afterwards it is gone."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة تتذكر آخر قيمة جاءتها.",
+            "en": "Because the block remembers the last value it got."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "قطعة ارسم مربعا 60 تصنع أضلاعا طولها 30 خطوة.",
+            "en": "Draw square 60 makes sides of 30 steps."
+          },
+          "why": {
+            "ar": "أضلاعه طولها 60 خطوة.",
+            "en": "Its sides are 60 steps long."
+          },
+          "wrong_why": {
+            "ar": "لأن النداء الأول هو الذي يقرر المقاس.",
+            "en": "Because the first call decides the size."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "ارسم مربعا 30 ثم 60 يعطي مربعين متساويين.",
+            "en": "Draw square 30 then 60 gives two equal squares."
+          },
+          "why": {
+            "ar": "الضلعان 30 و60 مختلفان.",
+            "en": "The sides are 30 and 60, so they differ."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة نفسها تصنع الشكل نفسه.",
+            "en": "Because the same block makes the same shape."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "المعامل واسم القطعة شيء واحد.",
+            "en": "A parameter and the block's name are the same."
+          },
+          "why": {
+            "ar": "الاسم ينادي القطعة، والمعامل مدخلها.",
+            "en": "The name calls the block; the parameter is its input."
+          },
+          "wrong_why": {
+            "ar": "لأن الاثنين مكتوبان في القطعة نفسها.",
+            "en": "Because both are written in the same block."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "قطع كثيرة متشابهة أفضل من معامل واحد.",
+            "en": "Many almost-same blocks are better than one parameter."
+          },
+          "why": {
+            "ar": "قطعة واحدة بمدخل أقصر وأوضح.",
+            "en": "One block with an input is shorter and clearer."
+          },
+          "wrong_why": {
+            "ar": "لأن القطع المنفصلة أسهل في الإصلاح.",
+            "en": "Because separate blocks are easier to fix."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "طلب الشاي واحد، لكن عدد السكر يتغير. إيه اللي يشبه المعامل؟",
+            "en": "A tea order stays the same, but the sugar number changes. What is like the parameter?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كلمة الشاي",
+                "en": "The word tea"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "عدد قطع السكر",
+                "en": "The number of sugars"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الكوب",
+                "en": "The cup"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "العدد هو الذي يتغير في كل طلب.",
+            "en": "The number is what changes with each order."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "نادينا ارسم مربعا 30 ثم ارسم مربعا 60. كم الضلع في المربع الثاني؟",
+            "en": "We call draw square 30, then draw square 60. What is the side of the second square?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "60",
+                "en": "60"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "30",
+                "en": "30"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "90",
+                "en": "90"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "النداء الثاني يستخدم 60، و30 اختفت.",
+            "en": "The second call uses 60; the 30 is gone."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "قطعة مستوى الصوت تأخذ عددا. كم قطعة نحتاج للمستويات 1 و5 و9؟",
+            "en": "A volume block takes a number. How many blocks do we need for levels 1, 5, and 9?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "3 قطع",
+                "en": "3 blocks"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "9 قطع",
+                "en": "9 blocks"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قطعة واحدة",
+                "en": "One block"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "قطعة واحدة بمدخل تكفي للثلاثة.",
+            "en": "One block with an input covers all three."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "3 قطع: مربع 20 ومربع 40 ومربع 80. إيه اللي يغني عنهم؟",
+            "en": "3 blocks: square 20, square 40, square 80. What replaces them?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قطعة واحدة بمدخل مقاس",
+                "en": "One block with a size input"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نحتفظ بالقطع الثلاث",
+                "en": "Keep the three blocks"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قطعة ارسم مربعا 140",
+                "en": "A draw square 140 block"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "نفس الشكل بمقاسات مختلفة يحتاج معاملا.",
+            "en": "The same shape in different sizes needs a parameter."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ماذا يحدث لقيمة المقاس بعد أن تنتهي القطعة؟",
+            "en": "What happens to the size value after the block ends?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تبقى إلى الأبد",
+                "en": "It stays forever"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تذهب، ويأتي نداء جديد بقيمة",
+                "en": "It is gone; a new call brings a value"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تبقى للنداء التالي",
+                "en": "It waits for the next call"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "القيمة تعيش في ذلك النداء فقط.",
+            "en": "The value lives in that call only."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "قطعة ارسم مثلثا تأخذ مقاسا. أي نداء يصنع أصغر الأضلاع؟",
+            "en": "The block draw triangle takes a size. Which call makes the smallest sides?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ارسم مثلثا 100",
+                "en": "Draw triangle 100"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "ارسم مثلثا 200",
+                "en": "Draw triangle 200"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ارسم مثلثا 10",
+                "en": "Draw triangle 10"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "10 هو أصغر مقاس في الخيارات.",
+            "en": "10 is the smallest size here."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات صنع ارسم مربعا بمقاس.",
+            "en": "Order the steps to make draw square with a size."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اكتب تعريف ارسم مربعا بمدخل مقاس.",
+                "en": "Define draw square with a size input."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "بداخلها كرر 4: تحرك بالمقاس، لف 90.",
+                "en": "Inside, repeat 4: move size, turn 90."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "استدع ارسم مربعا 30 وافحص الضلع.",
+                "en": "Call draw square 30 and check the side."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "استدع القطعة مرة أخرى بالمقاس 60 وقارنه بالمربع الأول.",
+                "en": "Call the block again with 60 and compare with the first square."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث في النداء الثاني.",
+            "en": "Order what happens in the second call."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "استدع ارسم مربعا 60.",
+                "en": "Call draw square 60."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "خانة المقاس تأخذ 60.",
+                "en": "The size slot takes 60."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "كل ضلع يتحرك 60 خطوة.",
+                "en": "Each side moves 60 steps."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "القطعة تنتهي والقيمة 60 تذهب.",
+                "en": "The block ends; 60 is gone."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يتغير بين النداءات وما يبقى.",
+          "en": "Think about what changes between calls and what stays."
+        },
+        {
+          "ar": "فكر في شيء تراه كل يوم بمقاسات مختلفة.",
+          "en": "Think of something you see every day in different sizes."
+        },
+        {
+          "ar": "فكر فيما يحدث للقيمة بعد انتهاء العمل.",
+          "en": "Think about what happens to a value when work is finished."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أين ترى الشيء نفسه بمقاسات مختلفة؟",
+          "en": "Where do you see the same thing in different sizes?"
+        },
+        {
+          "ar": "أي مدخل ستضيفه إلى قطعتك؟",
+          "en": "Which input will you add to your block?"
+        }
+      ]
+    },
+    "code.L10.s3": {
+      "intro": {
+        "ar": "بنعيد استخدام قطعة ونصلحها مرة واحدة.",
+        "en": "Reuse one block and fix it once."
+      },
+      "worked": {
+        "ar": "قطعة تحية مينا فيها كلمة خاطئة لـ 3 شخصيات. أصلحها مينا مرة، فصارت الـ 3 صحيحة.",
+        "en": "Mina's greet block has a mistake for 3 characters. Mina fixes it once, and all 3 are correct."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "إعادة استخدام القطعة تجعل إصلاحا واحدا يفيد كل استخدام.",
+            "en": "Reusing a block means one fix helps every use."
+          },
+          "why": {
+            "ar": "كل النداءات تشترك في تعريف واحد.",
+            "en": "All calls share one definition."
+          },
+          "wrong_why": {
+            "ar": "لأن كل استخدام له نسخته الخاصة.",
+            "en": "Because each use has its own copy."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "تغيير داخل تعريف القطعة يؤثر في كل نداءاتها.",
+            "en": "A change inside a block definition affects all its calls."
+          },
+          "why": {
+            "ar": "كل نداء يشغل الخطوات نفسها.",
+            "en": "Every call runs the same steps."
+          },
+          "wrong_why": {
+            "ar": "لأن النداء الأول فقط يتغير.",
+            "en": "Because only the first call changes."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "أصلح مينا الكلمة مرة واحدة داخل القطعة.",
+            "en": "Mina fixed the word once, inside the block."
+          },
+          "why": {
+            "ar": "صارت التحيات الـ 3 صحيحة.",
+            "en": "All 3 greetings became correct."
+          },
+          "wrong_why": {
+            "ar": "لأن مينا أصلح كل تحية بيده.",
+            "en": "Because Mina fixed each greeting by hand."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "مع النسخ واللصق يجب إصلاح الخطأ في كل نسخة.",
+            "en": "With copy-paste, a mistake must be fixed in every copy."
+          },
+          "why": {
+            "ar": "كل نسخة منفصلة عن الأخرى.",
+            "en": "Each copy is separate from the others."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخ تحدث بعضها.",
+            "en": "Because copies update each other."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قبل إعادة استخدام قطعة أقرؤها وأجربها.",
+            "en": "Before reusing a block, I read and test it."
+          },
+          "why": {
+            "ar": "التجربة بقيمة مثال تبين كيف تعمل.",
+            "en": "A test with a sample value shows how it works."
+          },
+          "wrong_why": {
+            "ar": "لأن القطع المجربة لا تتغير أبدا.",
+            "en": "Because tested blocks never change."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "أنسب الفضل عند إعادة استخدام قطعة شخص آخر.",
+            "en": "I give credit when I reuse another person's block."
+          },
+          "why": {
+            "ar": "نسب الفضل عادل لصاحب القطعة.",
+            "en": "Credit is fair to the maker."
+          },
+          "wrong_why": {
+            "ar": "لأن نسب الفضل يجعل القطعة تعمل.",
+            "en": "Because credit makes the block run."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "نسخ القطع ولصقها يساوي إعادة استخدام قطعة.",
+            "en": "Copy-pasting the same blocks equals reusing a block."
+          },
+          "why": {
+            "ar": "مع النسخ يحتاج الخطأ إصلاحات كثيرة.",
+            "en": "With copies, a mistake needs many fixes."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخ مرتبطة ببعضها.",
+            "en": "Because copies are linked together."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "إعادة استخدام كود شخص آخر تعني ألا أفهمه.",
+            "en": "Reusing someone's code means I do not need to understand it."
+          },
+          "why": {
+            "ar": "أقرؤه وأجربه أولا.",
+            "en": "I read and test it first."
+          },
+          "wrong_why": {
+            "ar": "لأن كود غيري صحيح دائما.",
+            "en": "Because their code is always correct."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "إصلاح القطعة يصلح التحية الأولى فقط.",
+            "en": "Fixing the block fixes only the first greeting."
+          },
+          "why": {
+            "ar": "يصلح التحيات الـ 3 معا.",
+            "en": "It fixes all 3 greetings at once."
+          },
+          "wrong_why": {
+            "ar": "لأن النداءات الأخرى تحتفظ بالخطوات القديمة.",
+            "en": "Because the other calls keep old steps."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "مع قطعة واحدة أصلح الخطأ 3 مرات.",
+            "en": "With one block, I fix a mistake 3 times."
+          },
+          "why": {
+            "ar": "أصلحه مرة واحدة فتتغير كل الاستخدامات.",
+            "en": "I fix it once and all uses change."
+          },
+          "wrong_why": {
+            "ar": "لأن كل استخدام يحتاج إصلاحه الخاص.",
+            "en": "Because each use needs its own fix."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "إعادة الاستخدام لا توفر وقتا أبدا.",
+            "en": "Reuse never saves time."
+          },
+          "why": {
+            "ar": "إصلاح واحد يغني عن إصلاحات متكررة.",
+            "en": "One fix replaces many repeated fixes."
+          },
+          "wrong_why": {
+            "ar": "لأن كتابة القطعة تأخذ وقتا طويلا.",
+            "en": "Because writing the block takes too long."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "أستطيع استخدام قطعة شخص آخر دون نسب الفضل.",
+            "en": "I can use another person's block without giving credit."
+          },
+          "why": {
+            "ar": "نسب الفضل عادل.",
+            "en": "Giving credit is fair."
+          },
+          "wrong_why": {
+            "ar": "لأن القطعة المشاركة ملك للجميع.",
+            "en": "Because a shared block belongs to everyone."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "عندنا 5 نسخ من برنامج، وفي كل نسخة نفس الخطأ. كام إصلاح؟",
+            "en": "We have 5 copies of a script. Each has the same bug. How many fixes?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "إصلاح 1",
+                "en": "1 fix"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "5 إصلاحات",
+                "en": "5 fixes"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "10 إصلاحات",
+                "en": "10 fixes"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كل نسخة تحتاج إصلاحها.",
+            "en": "Each copy needs its own fix."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "قطعة واحدة مستخدمة في 5 أماكن وفيها خطأ. كام إصلاح؟",
+            "en": "One block used in 5 places has a bug. How many fixes?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "5 إصلاحات",
+                "en": "5 fixes"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "10 إصلاحات",
+                "en": "10 fixes"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "إصلاح 1",
+                "en": "1 fix"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "إصلاح التعريف يصلح كل الأماكن.",
+            "en": "Fixing the definition fixes every place."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "مينا صلح الكلمة داخل التحية. إيه اللي يحصل للتحيات الـ 3؟",
+            "en": "Mina fixed the word inside greet. What happens to the 3 greetings?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الـ 3 كلها تصلح",
+                "en": "All 3 are fixed"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "آخر تحية فقط تصلح",
+                "en": "Only the last is fixed"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا تصلح أي تحية",
+                "en": "None is fixed"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "كل النداءات تأخذ التعريف المصلح.",
+            "en": "Every call uses the fixed definition."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "قبل استخدام قطعة صديقنا، نعمل إيه؟",
+            "en": "Before reusing a friend's block, what do we do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نستخدمها من دون النظر",
+                "en": "Use it without looking"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نقرؤها ونجربها بقيمة مثال",
+                "en": "Read it and test it with a sample"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نغير كل خطواتها",
+                "en": "Change every step"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الفهم والتجربة يمنعان المفاجآت.",
+            "en": "Reading and testing prevent surprises."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ليه إعادة الاستخدام توفر الوقت؟",
+            "en": "Why does reuse save time?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لأن إصلاح كل نسخة يأخذ وقتا قصيرا",
+                "en": "Because fixing each copy is quick"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لأن النسخ تحدث نفسها",
+                "en": "Copies update by themselves"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لأن إصلاحا واحدا يحدث كل الاستخدامات",
+                "en": "One fix updates every use"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الإصلاح مرة واحدة بدل مرات كثيرة.",
+            "en": "Fix once instead of many times."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "صديق شارك قطعة. إيه اللي نكتبه في الملاحظات؟",
+            "en": "A friend shared a block. What do we write in the notes?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قطعة من صنعي أنا",
+                "en": "A block made by me"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "استخدمت قطعة من صديقي",
+                "en": "I used a block from my friend"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا حاجة لملاحظة",
+                "en": "No note is needed"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "نسب الفضل لصاحب القطعة عادل.",
+            "en": "Giving credit to the maker is fair."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب إصلاح خطأ في قطعة معاد استخدامها.",
+            "en": "Order the fix for a bug in a reused block."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "لاحظ الخطأ نفسه في 3 أماكن.",
+                "en": "Notice the same mistake in 3 places."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اعثر على تعريف القطعة المشترك.",
+                "en": "Find the one block definition they share."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أصلح الخطأ داخله مرة واحدة.",
+                "en": "Fix the mistake inside it once."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "شغل الأماكن الـ 3 وتأكد.",
+                "en": "Run all 3 places and check."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب كيف تعيد استخدام قطعة صديق، وتنسب الفضل له في النهاية.",
+            "en": "Order how to reuse a friend's block. Give credit last."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اعثر على القطعة واقرأ خطواتها.",
+                "en": "Find the block and read its steps."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "جربها بقيمة مثال.",
+                "en": "Test it with a sample value."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "استخدمها في برنامجك وشغله.",
+                "en": "Use it in your script and run it."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "اكتب ملاحظة تنسب الفضل لصديقك.",
+                "en": "Write a note that gives your friend credit."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في الأماكن التي كتبت فيها الخطوات.",
+          "en": "Think about where the steps are written."
+        },
+        {
+          "ar": "فكر فيما تشاركه النسخة مع الأصل.",
+          "en": "Think about what a copy shares with its original."
+        },
+        {
+          "ar": "فكر في ما تفعله قبل أن تستخدم شيئا يخص غيرك.",
+          "en": "Think about what you do before using someone else's thing."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "متى وفرت عليك إعادة الاستخدام عملا؟",
+          "en": "When did reuse save you work?"
+        },
+        {
+          "ar": "لمن ستنسب الفضل في مشروعك القادم؟",
+          "en": "Who will you give credit to in your next project?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "معرض العلوم",
+      "en": "Science fair"
+    },
+    "stem": {
+      "ar": "اصنع قطعة ترسم مربعا بأي مقاس لمعرض العلوم.",
+      "en": "Make a block that draws a square of any size for the science fair."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اكتب تعريف ارسم مربعا بمدخل مقاس.",
+          "en": "Define draw square with a size input."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "جربها بمقاس واحد، مثل 40.",
+          "en": "Test it with one size, like 40."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "استخدمها مرة أخرى بمقاس آخر، مثل 80.",
+          "en": "Use it again with another size, like 80."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "ثم أصلح أي خطأ مرة واحدة داخل القطعة وأعد التشغيل.",
+          "en": "Then fix any mistake once inside the block and rerun."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر فيما يتغير من مربع إلى آخر.",
+        "en": "Think about what changes from one square to the next."
+      },
+      {
+        "ar": "فكر في المكان الذي يجب أن يحدث فيه الإصلاح.",
+        "en": "Think about the place where a fix should happen."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "مخيم الصحراء",
+        "en": "Desert camp"
+      },
+      "stem": {
+        "ar": "في المخيم 3 قطع منفصلة: ارسم خيمة 20 و40 و60. إيه الأفضل؟",
+        "en": "The camp has 3 separate blocks: draw tent 20, 40, and 60. What is better?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نحتفظ بثلاث قطع منفصلة",
+            "en": "Keep three separate blocks"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نحذف قطع الخيام",
+            "en": "Delete the tent blocks"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "قطعة واحدة بمدخل مقاس",
+            "en": "One block with a size input"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "المدخل يغني عن القطع الثلاث.",
+        "en": "An input replaces the three blocks."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "مصيف على البحر",
+        "en": "Beach summer"
+      },
+      "stem": {
+        "ar": "خطوات الرش منسوخة 4 مرات. في كل نسخة نفس الخطأ. إيه الأفضل؟",
+        "en": "The splash steps are copied 4 times. Every copy has the same bug. What is best?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نصلح كل نسخة بأيدينا",
+            "en": "Fix each copy by hand"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نصنع قطعة رش ونستخدمها 4 مرات",
+            "en": "Make a splash block and use it 4 times"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نحذف قطعة الرش",
+            "en": "Remove splash"
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "قطعة واحدة تصلح مرة وتفيد كل الأماكن.",
+        "en": "One block is fixed once for every place."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "رامي يراجع المشروع. صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Rami checks the project. Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "تعريف القطعة يشغلها فورا",
+          "en": "Defining a block runs it at once"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "يمكن استخدام القطعة مرات كثيرة",
+          "en": "A block can be used many times"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "قطعة بمدخل مقاس ترسم مربعات كثيرة",
+          "en": "A block with a size input draws many squares"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "المعامل يحتفظ بقيمته بعد انتهاء القطعة",
+          "en": "A parameter keeps its value after the block ends"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "إصلاح واحد في القطعة يصلح كل استخداماتها",
+          "en": "One fix in a block fixes all its uses"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "النسخ واللصق يساوي إعادة استخدام قطعة",
+          "en": "Copy-paste equals reusing a block"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m2",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m1",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: ما الذي يخزن وما الذي يشغل؟",
+        "en": "Think: what is stored and what is run?"
+      },
+      {
+        "ar": "فكر: كم مكانا يحتاج إصلاحا؟",
+        "en": "Think: how many places need a fix?"
+      }
+    ]
+  }
+}
