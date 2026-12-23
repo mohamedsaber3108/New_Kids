@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 10,
+ "skills": {
+  "ct.L10.s1": {
+   "intro": {"ar": "الإعلانات بتستخدم حيل عشان تقنعنا. نكتشف الحيلة ونقرر بهدوء.", "en": "Ads use tricks to persuade us. We spot the trick and decide calmly."},
+   "worked": {"ar": "إعلان فيه شخص مشهور وجماعة وهدية واستعجال. مفيش معلومة عن المنتج.", "en": "An ad uses a celebrity, a crowd, a gift and a rush. It gives no facts about the product."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الإعلان ممكن يستخدم حيل عشان يقنعنا.", "en": "An ad can use tricks to persuade us."}, "why": {"ar": "اكتشاف الحيلة بيساعدنا نقرر بهدوء.", "en": "Spotting the trick helps us decide calmly."}, "wrong_why": {"ar": "لأن الحيل تجعل المنتج أفضل.", "en": "Because tricks make the product better."}},
+    {"id": "t2", "text": {"ar": "الشخص المشهور في الإعلان حيلة مش دليل.", "en": "A celebrity in an ad is a trick, not proof."}, "why": {"ar": "الشهرة مش بتخلي الشخص خبير في المنتج.", "en": "Fame does not make someone an expert on the product."}, "wrong_why": {"ar": "لأن المشاهير لا يظهرون إلا في إعلانات جيدة.", "en": "Because famous people only appear in good ads."}},
+    {"id": "t3", "text": {"ar": "عبارة كله عنده هي حيلة الجماعة.", "en": "The words everyone has it are a bandwagon trick."}, "why": {"ar": "كتر الناس اللي عندها مش بيثبت إنه كويس.", "en": "Many people owning it does not show it is good."}, "wrong_why": {"ar": "لأن الجماعة دائما تعرف الأفضل.", "en": "Because groups always know the best."}},
+    {"id": "t4", "text": {"ar": "الهدية المجانية ممكن تبقى حيلة عشان نشتري.", "en": "A free gift can be a trick to make us buy."}, "why": {"ar": "الهدية بتشغلنا عن المنتج نفسه.", "en": "The gift pulls our attention from the product itself."}, "wrong_why": {"ar": "لأن الهدايا دائما تعني منتجا جيدا.", "en": "Because gifts always mean a good product."}},
+    {"id": "t5", "text": {"ar": "حيلة الاستعجال بتقول لازم نقرر بسرعة.", "en": "A rush trick says we must decide very soon."}, "why": {"ar": "القرار الهادي غالبا أحسن.", "en": "A calm decision is usually better."}, "wrong_why": {"ar": "لأن السرعة تعطي سعرا أفضل.", "en": "Because speed gives a better price."}},
+    {"id": "t6", "text": {"ar": "الحقايق الحقيقية عن المنتج حاجة كويسة ندور عليها.", "en": "Real facts about the product are good to look for."}, "why": {"ar": "الحقايق نقدر نتأكد منها.", "en": "Facts can be checked."}, "wrong_why": {"ar": "لأن الإعلان يقدم الحقائق دائما.", "en": "Because every ad gives the facts."}},
+    {"id": "f1", "text": {"ar": "لو لاعب مشهور بيستخدمه يبقى كويس.", "en": "If a famous player uses it, it must be good."}, "why": {"ar": "هل اللاعب خبير في المنتج ده؟", "en": "Is the player an expert on this product?"}, "wrong_why": {"ar": "لأن اللاعبين لا يختارون إلا الأفضل.", "en": "Because players only choose the best."}},
+    {"id": "f2", "text": {"ar": "الإقناع دايما كدب.", "en": "Persuasion is always lying."}, "why": {"ar": "إعلان صادق ممكن يستخدم حقايق حقيقية.", "en": "An honest ad can use real facts."}, "wrong_why": {"ar": "لأن كل إعلان يريد البيع فقط.", "en": "Because every ad only wants to sell."}},
+    {"id": "f3", "text": {"ar": "الهدية المجانية بتقولنا جودة المنتج.", "en": "A free gift tells us the product's quality."}, "why": {"ar": "الهدية مبتقولش حاجة عن المنتج.", "en": "A gift says nothing about the product."}, "wrong_why": {"ar": "لأن الهدية تأتي من المصنع.", "en": "Because the gift comes from the factory."}},
+    {"id": "f4", "text": {"ar": "نقرر بسرعة لو العرض بيبان مستعجل.", "en": "We should decide fast when an offer sounds urgent."}, "why": {"ar": "الاستعجال ممكن يبقى حيلة توقفنا عن التفكير.", "en": "A rush can be a trick to stop us thinking."}, "wrong_why": {"ar": "لأن العروض السريعة أرخص دائما.", "en": "Because quick offers are always cheaper."}},
+    {"id": "f5", "text": {"ar": "الإعلانات الوحشة بس هي اللي بتستخدم حيل.", "en": "Only bad ads use tricks."}, "why": {"ar": "إعلانات كتير بتستخدم حيل، ونتأكد كل مرة.", "en": "Many ads use tricks, so we check every time."}, "wrong_why": {"ar": "لأن الإعلانات الجيدة لا تحتاج إلى بيع.", "en": "Because good ads do not need to sell."}},
+    {"id": "f6", "text": {"ar": "لو اكتشفنا حيلة يبقى المنتج وحش.", "en": "If we spot a trick, the product is bad."}, "why": {"ar": "المنتج ممكن يكون كويس، وبنحكم بالحقايق.", "en": "The product may be fine; we judge it by facts."}, "wrong_why": {"ar": "لأن الحيلة تثبت الغش.", "en": "Because a trick proves cheating."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "إعلان لعبة بيقول: مطرب مشهور بيلعبها. إيه الحيلة؟", "en": "A game ad says: a famous singer plays it. Which trick is it?"}, "options": [{"id": "a", "text": {"ar": "هدية مجانية", "en": "Free gift"}}, {"id": "b", "text": {"ar": "شخص مشهور", "en": "Celebrity"}}, {"id": "c", "text": {"ar": "استعجال", "en": "Rush"}}], "answer": "b", "explain": {"ar": "الشهرة مش معلومة عن اللعبة.", "en": "Fame is not a fact about the game."}},
+    {"id": "c2", "stem": {"ar": "إعلان الحديقة بيقول: كل أطفال البلد بيزوروها. إيه الحيلة؟", "en": "A zoo ad says: every child in town visits us. Which trick is it?"}, "options": [{"id": "a", "text": {"ar": "كله عنده", "en": "Bandwagon"}}, {"id": "b", "text": {"ar": "شخص مشهور", "en": "Celebrity"}}, {"id": "c", "text": {"ar": "هدية مجانية", "en": "Free gift"}}], "answer": "a", "explain": {"ar": "حيلة الجماعة: الكل بيعمل كده.", "en": "The crowd trick: everyone does it."}},
+    {"id": "c3", "stem": {"ar": "إعلان بيقول: اشتر عدة روبوت وخد ملصق مجاني. إيه الحيلة؟", "en": "An ad says: buy a robot kit and get a free sticker. Which trick is it?"}, "options": [{"id": "a", "text": {"ar": "شخص مشهور", "en": "Celebrity"}}, {"id": "b", "text": {"ar": "كله عنده", "en": "Bandwagon"}}, {"id": "c", "text": {"ar": "هدية مجانية", "en": "Free gift"}}], "answer": "c", "explain": {"ar": "الملصق هدية، مش معلومة عن العدة.", "en": "The sticker is a gift, not a fact about the kit."}},
+    {"id": "c4", "stem": {"ar": "أنهي جملة في إعلان حملة الخير بتديك حقيقة؟", "en": "Which charity drive sentence gives a real fact?"}, "options": [{"id": "a", "text": {"ar": "الجميع يتبرع، فتبرع أنت أيضا.", "en": "Everyone gives, so you give too."}}, {"id": "b", "text": {"ar": "وزعنا كتبا على 5 مدارس.", "en": "We gave books to 5 schools."}}, {"id": "c", "text": {"ar": "مطرب مشهور يحب حملتنا.", "en": "A famous singer loves our drive."}}], "answer": "b", "explain": {"ar": "عدد المدارس نقدر نتأكد منه.", "en": "We can check the number of schools."}},
+    {"id": "c5", "stem": {"ar": "إعلان بيقول إن العرض هيخلص قريب جدا. نعمل إيه؟", "en": "An ad says the offer ends very soon. What do we do?"}, "options": [{"id": "a", "text": {"ar": "نتوقف ونبحث عن حقائق.", "en": "Pause and look for facts."}}, {"id": "b", "text": {"ar": "نقرر في الحال.", "en": "Decide at once."}}, {"id": "c", "text": {"ar": "نخبر الجميع الآن.", "en": "Tell everyone now."}}], "answer": "a", "explain": {"ar": "الاستعجال حيلة، فنقرر بهدوء.", "en": "A rush is a trick, so we decide calmly."}},
+    {"id": "c6", "stem": {"ar": "واحد صاحبي قال: القلم ده كويس. مطرب مشهور بيستخدمه. نرد نقول إيه؟", "en": "A friend says: this pen is good. A famous singer uses it. What do we reply?"}, "options": [{"id": "a", "text": {"ar": "إذن هو جيد بالتأكيد.", "en": "Then it must be good."}}, {"id": "b", "text": {"ar": "لنشتره اليوم.", "en": "Let's buy it today."}}, {"id": "c", "text": {"ar": "هل المطرب خبير بالأقلام؟", "en": "Is the singer an expert on pens?"}}], "answer": "c", "explain": {"ar": "الشهرة مش خبرة.", "en": "Fame is not expertise."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات فحص إعلان.", "en": "Order the steps to check an ad."}, "items": [{"id": "i1", "text": {"ar": "نقرأ الإعلان ببطء.", "en": "Read the ad slowly."}}, {"id": "i2", "text": {"ar": "نجد الحيل مثل الشهرة والهدية.", "en": "Find the tricks, like fame or a gift."}}, {"id": "i3", "text": {"ar": "نبحث عن حقائق عن المنتج.", "en": "Look for facts about the product."}}, {"id": "i4", "text": {"ar": "نقرر بهدوء.", "en": "Decide calmly."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في إعلان العصير.", "en": "Order the thinking about the juice ad."}, "items": [{"id": "i1", "text": {"ar": "مطرب مشهور يشرب العصير.", "en": "A famous singer drinks the juice."}}, {"id": "i2", "text": {"ar": "نسمي هذه حيلة الشخص المشهور.", "en": "We name the celebrity trick."}}, {"id": "i3", "text": {"ar": "نبحث عن حقائق عن العصير.", "en": "We look for facts about the juice."}}, {"id": "i4", "text": {"ar": "لا نجد شيئا، فلا نشتري بسرعة.", "en": "We find none, so we do not buy quickly."}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل من الذي يتكلم في الإعلان.", "en": "Ask who is speaking in the ad."},
+    {"ar": "اسأل ماذا يقول الإعلان عن المنتج نفسه.", "en": "Ask what the ad says about the product itself."},
+    {"ar": "لاحظ الكلمات التي تدفعك للقرار بسرعة.", "en": "Notice words that push you to decide fast."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن حيل الإعلانات؟", "en": "What did you learn about ad tricks?"},
+    {"ar": "أنهي إعلان هتفحصه النهارده؟", "en": "Which ad will you check today?"}
+   ]
+  },
+  "ct.L10.s2": {
+   "intro": {"ar": "الطعم عنوان معمول عشان الناس تدوس عليه.", "en": "Clickbait is a title made to get clicks."},
+   "worked": {"ar": "العنوان بيزعق، والخبر عن حمصة أكبر شوية. ده طعم.", "en": "The title shouts, but the story is about a slightly bigger chickpea. It is clickbait."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الطعم عنوان معمول عشان الناس تدوس.", "en": "Clickbait is a title made to get clicks."}, "why": {"ar": "بيشوقنا أو بيصدمنا.", "en": "It teases or shocks us."}, "wrong_why": {"ar": "لأن الطعم دائما يخبرنا بالحقيقة.", "en": "Because clickbait always tells the truth."}},
+    {"id": "t2", "text": {"ar": "عنوان الطعم غالبا مش بيطابق الخبر.", "en": "A clickbait title often does not match the story."}, "why": {"ar": "الخبر ممكن يكون عادي.", "en": "The story can be ordinary."}, "wrong_why": {"ar": "لأن الأخبار العادية لا تحتاج إلى عناوين.", "en": "Because ordinary stories need no titles."}},
+    {"id": "t3", "text": {"ar": "كلمات التشويق زي مش هتصدق ممكن تدل على طعم.", "en": "Tease words like you will not believe can signal clickbait."}, "why": {"ar": "بتوعد بمفاجأة.", "en": "They promise a surprise."}, "wrong_why": {"ar": "لأن هذه الكلمات تعني خبرا مهما.", "en": "Because these words mean important news."}},
+    {"id": "t4", "text": {"ar": "علامات التعجب الكتير ممكن تبقى دليل.", "en": "Many exclamation marks can be a clue."}, "why": {"ar": "الزعيق طريقة تجذب الانتباه.", "en": "Shouting is a way to get attention."}, "wrong_why": {"ar": "لأن علامات التعجب تدل على الصدق.", "en": "Because exclamation marks show honesty."}},
+    {"id": "t5", "text": {"ar": "بنقارن العنوان بالخبر الحقيقي.", "en": "We compare the title with the real story."}, "why": {"ar": "لو مش متطابقين يبقى طعم.", "en": "A mismatch shows clickbait."}, "wrong_why": {"ar": "لأن العنوان يكفي لمعرفة الخبر.", "en": "Because the title is enough to know the story."}},
+    {"id": "t6", "text": {"ar": "الأصحاب ممكن يشاركوا طعم كمان.", "en": "Friends can share clickbait too."}, "why": {"ar": "فنتأكد كل مرة.", "en": "So we check every time."}, "wrong_why": {"ar": "لأن الأصحاب لا يرسلون إلا الحقيقة.", "en": "Because friends only send the truth."}},
+    {"id": "f1", "text": {"ar": "العنوان المثير معناه إن الخبر مهم.", "en": "An exciting title means the story is important."}, "why": {"ar": "العنوان المثير ممكن يخبي خبر عادي.", "en": "An exciting title can hide an ordinary story."}, "wrong_why": {"ar": "لأن العنوان المثير مكتوب بعناية.", "en": "Because exciting titles are written carefully."}},
+    {"id": "f2", "text": {"ar": "الغرباء بس هما اللي بيعملوا طعم.", "en": "Only strangers make clickbait."}, "why": {"ar": "صفحات مشهورة وأصحاب ممكن يشاركوه.", "en": "Popular pages and friends can share it."}, "wrong_why": {"ar": "لأن الأصدقاء لا يعرفون الطعم.", "en": "Because friends do not know clickbait."}},
+    {"id": "f3", "text": {"ar": "نشارك الأول ونتأكد بعدين.", "en": "We should share first and check later."}, "why": {"ar": "بنتأكد قبل ما نشارك.", "en": "We check before we share."}, "wrong_why": {"ar": "لأن المشاركة تظهر الحقيقة فورا.", "en": "Because sharing shows the truth at once."}},
+    {"id": "f4", "text": {"ar": "العنوان المصدوم يكفي لنعرف الخبر.", "en": "A shocking title is enough to know the story."}, "why": {"ar": "لازم نقارنه بالخبر الأول.", "en": "We must compare it with the story first."}, "wrong_why": {"ar": "لأن العنوان يلخص الخبر دائما.", "en": "Because a title always sums up the story."}},
+    {"id": "f5", "text": {"ar": "الوش المصدوم في الصورة بيثبت الخبر.", "en": "A shocked face in a picture proves the story."}, "why": {"ar": "الوش المصدوم غالبا بيستخدم عشان الدوس.", "en": "Shocked faces are often used just to get clicks."}, "wrong_why": {"ar": "لأن الوجه لا يكذب.", "en": "Because a face does not lie."}},
+    {"id": "f6", "text": {"ar": "العنوان والخبر دايما متطابقين.", "en": "A title and a story always match."}, "why": {"ar": "عناوين الطعم غالبا مش بتطابق.", "en": "Clickbait titles often do not match."}, "wrong_why": {"ar": "لأن الصحافة تراجع كل عنوان.", "en": "Because the press checks every title."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "رسالة عيلة عنوانها بيزعق بعلامات كتير. جواها صورة تورتة بس. إيه هي؟", "en": "A family message has a loud title with many marks. Inside is only a cake photo. What is it?"}, "options": [{"id": "a", "text": {"ar": "خبر عن عيد ميلاد", "en": "A birthday report"}}, {"id": "b", "text": {"ar": "خبر مهم", "en": "Important news"}}, {"id": "c", "text": {"ar": "عنوان طعم مضلل", "en": "Clickbait"}}], "answer": "c", "explain": {"ar": "العنوان كبير والمحتوى عادي.", "en": "The title is big and the content is ordinary."}},
+    {"id": "c2", "stem": {"ar": "عنوان الحكاية: الزوار قادمون!!! الحكاية بتقول إن روبوت نضف شباك. العنوان ده إيه؟", "en": "Story title: Visitors are coming!!! The story says a robot cleaned a window. What kind of title is it?"}, "options": [{"id": "a", "text": {"ar": "ملخص صحيح", "en": "A true summary"}}, {"id": "b", "text": {"ar": "عنوان طعم مضلل", "en": "Clickbait"}}, {"id": "c", "text": {"ar": "خبر عن الزوار فعلا", "en": "News about real visitors"}}], "answer": "b", "explain": {"ar": "العنوان مبالغ ومش بيطابق الحكاية.", "en": "The title is loud and does not match the story."}},
+    {"id": "c3", "stem": {"ar": "عنوان في الراديو: لن تصدق ما سيحدث في هذه الأغنية. أنهي كلمات التشويق؟", "en": "A radio title: You will not believe what happens in this song. Which words tease?"}, "options": [{"id": "a", "text": {"ar": "لن تصدق ما سيحدث", "en": "You will not believe"}}, {"id": "b", "text": {"ar": "هذه الأغنية", "en": "this song"}}, {"id": "c", "text": {"ar": "الراديو", "en": "radio"}}], "answer": "a", "explain": {"ar": "بتوعد بمفاجأة من غير تفاصيل.", "en": "It promises a surprise with no details."}},
+    {"id": "c4", "stem": {"ar": "عنوان: الصندوق ده هيغير حياتك للأبد. الخبر بيقول إنه صندوق عادي. نعمل إيه؟", "en": "A title: this box changes your life forever. The story: a normal box. What do we do?"}, "options": [{"id": "a", "text": {"ar": "نشاركه مع الجميع.", "en": "Share it with everyone."}}, {"id": "b", "text": {"ar": "ندوس عليه مرات كثيرة.", "en": "Click it many times."}}, {"id": "c", "text": {"ar": "نقارنه بالخبر دون أن نشاركه.", "en": "Compare it with the story, do not share it."}}], "answer": "c", "explain": {"ar": "العنوان مش بيطابق الخبر.", "en": "The title does not match the story."}},
+    {"id": "c5", "stem": {"ar": "الخبر: مدرسة كسبت مسابقة العلوم. أنهي عنوان بيطابقه؟", "en": "The story: a school won the science quiz. Which title matches it?"}, "options": [{"id": "a", "text": {"ar": "لن تصدق ما فعلته المدرسة!!!", "en": "You will not believe what a school did!!!"}}, {"id": "b", "text": {"ar": "مدرسة تفوز بمسابقة العلوم", "en": "School wins the science quiz"}}, {"id": "c", "text": {"ar": "الحقيقة الصادمة عن المسابقات", "en": "The shocking truth about quizzes"}}], "answer": "b", "explain": {"ar": "العنوان ده بيقول اللي في الخبر.", "en": "This title says what the story says."}},
+    {"id": "c6", "stem": {"ar": "صاحبك بعت صورة صغيرة بوش مصدوم. نعمل إيه الأول؟", "en": "A friend sends a thumbnail with a shocked face. What first?"}, "options": [{"id": "a", "text": {"ar": "نتأكد من الخبر قبل المشاركة.", "en": "Check the story before sharing."}}, {"id": "b", "text": {"ar": "نشاركها بسرعة.", "en": "Share it fast."}}, {"id": "c", "text": {"ar": "نصدق الصورة.", "en": "Believe the picture."}}], "answer": "a", "explain": {"ar": "الوش المصدوم ممكن يكون طعم.", "en": "A shocked face can be clickbait."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات فحص عنوان.", "en": "Order the steps to check a headline."}, "items": [{"id": "i1", "text": {"ar": "نقرأ العنوان.", "en": "Read the title."}}, {"id": "i2", "text": {"ar": "نبحث عن كلمات التشويق والزعيق.", "en": "Look for tease words and shouting."}}, {"id": "i3", "text": {"ar": "نقارن العنوان بالخبر.", "en": "Compare the title with the story."}}, {"id": "i4", "text": {"ar": "نقرر: نشارك أم لا.", "en": "Decide: share or do not share."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في عنوان الكشري.", "en": "Order the thinking about the koshary title."}, "items": [{"id": "i1", "text": {"ar": "العنوان: لن تصدق ما وجده ولد.", "en": "The title: you will not believe what a boy found."}}, {"id": "i2", "text": {"ar": "فيه كلمات تشويق وعلامات كثيرة.", "en": "It has tease words and many marks."}}, {"id": "i3", "text": {"ar": "الخبر يقول إنه وجد حمصة أكبر قليلا.", "en": "The story says he found a slightly bigger chickpea."}}, {"id": "i4", "text": {"ar": "إنه طعم، فلا نشاركه.", "en": "It is clickbait, so we do not share it."}}]}
+   ],
+   "hints": [
+    {"ar": "لاحظ الكلمات والعلامات في العنوان.", "en": "Notice the words and marks in the title."},
+    {"ar": "انظر ماذا يقول الخبر فعلا.", "en": "Look at what the story really says."},
+    {"ar": "اسأل: هل وعد العنوان بأكثر مما يعطي الخبر؟", "en": "Ask: does the title promise more than the story gives?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الطعم؟", "en": "What did you learn about clickbait?"},
+    {"ar": "أنهي عنوان هتقارنه بالخبر النهارده؟", "en": "Which title will you compare with its story today?"}
+   ]
+  },
+  "ct.L10.s3": {
+   "intro": {"ar": "المبالغة بتخلي الحاجة تبان أكبر من حقيقتها.", "en": "Exaggeration makes something sound bigger than it is."},
+   "worked": {"ar": "في مثالنا، تلميذ قال إن كل الفصل عنده اللعبة. العد بيبين 8 من 30.", "en": "In our example, a pupil says everyone has the game. The count shows 8 of 30."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المبالغة بتخلي الحاجة تبان أكبر من حقيقتها.", "en": "Exaggeration makes something sound bigger than it is."}, "why": {"ar": "بنسأل عن الحجم الحقيقي.", "en": "We ask for the real size."}, "wrong_why": {"ar": "لأن المبالغة تعني الدقة.", "en": "Because exaggeration means being exact."}},
+    {"id": "t2", "text": {"ar": "كلمات زي دايما وأبدا وكل الناس ممكن تدل على مبالغة.", "en": "Words like always, never and everyone can signal exaggeration."}, "why": {"ar": "بتدعي كل الحالات.", "en": "They claim every case."}, "wrong_why": {"ar": "لأن هذه الكلمات دقيقة دائما.", "en": "Because these words are always precise."}},
+    {"id": "t3", "text": {"ar": "في مثالنا، 8 من 30 مش كل الناس.", "en": "In our example, 8 of 30 is not everyone."}, "why": {"ar": "معظم الفصل معهوش اللعبة.", "en": "Most of the class does not have it."}, "wrong_why": {"ar": "لأن 8 رقم كبير.", "en": "Because 8 is a big number."}},
+    {"id": "t4", "text": {"ar": "المبالغة المرحة ممكن تبقى نكتة.", "en": "Playful exaggeration can be a joke."}, "why": {"ar": "الكل عارف إنها مش للتصديق.", "en": "Everyone knows it is not meant to be believed."}, "wrong_why": {"ar": "لأن النكتة لا تحتوي على مبالغة.", "en": "Because jokes have no exaggeration."}},
+    {"id": "t5", "text": {"ar": "نقدر نعيد كتابة المبالغة بشكل أعدل.", "en": "We can rewrite an exaggeration more fairly."}, "why": {"ar": "نستخدم العدد الحقيقي: بعض، مش كل.", "en": "We use the real count: some, not all."}, "wrong_why": {"ar": "لأن الجملة العادلة أطول دائما.", "en": "Because a fair sentence is always longer."}},
+    {"id": "t6", "text": {"ar": "عد سريع في الفصل بيتأكد من ادعاء عن كل الفصل.", "en": "A quick class count can check a claim about the whole class."}, "why": {"ar": "الأرقام بتبين الحجم الحقيقي.", "en": "Numbers show the real size."}, "wrong_why": {"ar": "لأن العد يغير رأي الجميع.", "en": "Because counting changes everyone's mind."}},
+    {"id": "f1", "text": {"ar": "المبالغة هي نفسها الكدب.", "en": "Exaggeration is the same as lying."}, "why": {"ar": "فيه مبالغة مرحة، ونتأكد من الادعاءات الجادة.", "en": "Some is playful; we check serious claims."}, "wrong_why": {"ar": "لأن الكذب يكون دائما مضحكا.", "en": "Because lying is always funny."}},
+    {"id": "f2", "text": {"ar": "كل الناس معناها معظم الناس.", "en": "Everyone means most people."}, "why": {"ar": "كل الناس معناها الكل، والعد ممكن يبين أقل.", "en": "Everyone means all, and a count can show less."}, "wrong_why": {"ar": "لأن الكلمة مجرد عادة في الكلام.", "en": "Because it is just a speaking habit."}},
+    {"id": "f3", "text": {"ar": "كلمة دايما بتبقى صح كل مرة.", "en": "If someone says always, it is true every time."}, "why": {"ar": "مثال واحد بيوري إنها مش صح.", "en": "One example shows it is not."}, "wrong_why": {"ar": "لأن الكلمة تدل على التكرار.", "en": "Because the word shows repeating."}},
+    {"id": "f4", "text": {"ar": "الصياغة العادلة بتستخدم أكبر رقم.", "en": "A fair rewrite uses the biggest number."}, "why": {"ar": "الصياغة العادلة بتستخدم الرقم الحقيقي.", "en": "A fair rewrite uses the real number."}, "wrong_why": {"ar": "لأن الرقم الكبير يقنع أكثر.", "en": "Because a big number convinces more."}},
+    {"id": "f5", "text": {"ar": "ادعاء مبتتكسرش أبدا مش محتاج تأكد.", "en": "The claim 'never breaks' needs no checking."}, "why": {"ar": "ادعاء زي أبدا مبتتكسر لازم نتأكد منه.", "en": "A claim like never breaks should be checked."}, "wrong_why": {"ar": "لأن المنتج الجيد لا ينكسر.", "en": "Because a good product never breaks."}},
+    {"id": "f6", "text": {"ar": "أحسن مباراة في التاريخ حقيقة مقاسة.", "en": "The greatest match ever is a measured fact."}, "why": {"ar": "الأحسن في التاريخ رأي بكلمات كبيرة.", "en": "Greatest ever is an opinion in big words."}, "wrong_why": {"ar": "لأن المعلق يعرف كل المباريات.", "en": "Because the commentator knows every match."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "فريقنا بيخسر دايما. في مثالنا فاز في 2 من 5 مباريات. أنهي كلمة مبالغة؟", "en": "Our team always loses. In our example, it won 2 of 5 matches. Which word exaggerates?"}, "options": [{"id": "a", "text": {"ar": "فريقنا", "en": "team"}}, {"id": "b", "text": {"ar": "دايما", "en": "always"}}, {"id": "c", "text": {"ar": "مباريات", "en": "matches"}}], "answer": "b", "explain": {"ar": "دايما بتدعي كل مرة، والعد بيبين غير كده.", "en": "Always claims every time, and the count shows otherwise."}},
+    {"id": "c2", "stem": {"ar": "بائع قال: الكل بيشتري برتقالي. في مثالنا 12 من 200 اشتروا. إيه الحجم الحقيقي؟", "en": "A seller says: everyone buys my oranges. In our example, 12 of 200 shoppers did. What is the real size?"}, "options": [{"id": "a", "text": {"ar": "كل المتسوقين", "en": "All shoppers"}}, {"id": "b", "text": {"ar": "نصف المتسوقين", "en": "Half the shoppers"}}, {"id": "c", "text": {"ar": "عدد قليل من المتسوقين", "en": "A few shoppers"}}], "answer": "c", "explain": {"ar": "12 من 200 عدد قليل.", "en": "12 of 200 is a small number."}},
+    {"id": "c3", "stem": {"ar": "تقييم بيقول: الشنطة دي مبتتكسرش أبدا. أنهي سؤال بيفحص؟", "en": "A review says: this bag never breaks. Which question checks it?"}, "options": [{"id": "a", "text": {"ar": "كم مدة اختبارها؟", "en": "How long was it tested?"}}, {"id": "b", "text": {"ar": "هل لونها أزرق؟", "en": "Is the bag blue?"}}, {"id": "c", "text": {"ar": "هل هي شنطة مشهورة؟", "en": "Is it a famous bag?"}}], "answer": "a", "explain": {"ar": "مدة الاختبار بتبين لو الادعاء صح.", "en": "Test time shows if the claim is true."}},
+    {"id": "c4", "stem": {"ar": "أنهي جملة تعيد كتابة الآتي بعدل: كل أسرتنا بتكره البازلاء؟", "en": "Which sentence rewrites this fairly: Everyone in our family hates peas?"}, "options": [{"id": "a", "text": {"ar": "الجميع يكره البازلاء بالتأكيد.", "en": "Everyone hates peas, for sure."}}, {"id": "b", "text": {"ar": "بعضنا لا يحب البازلاء.", "en": "Some of us do not like peas."}}, {"id": "c", "text": {"ar": "لا أحد يحب أي طعام.", "en": "Nobody likes any food."}}], "answer": "b", "explain": {"ar": "بعض أعدل من الكل.", "en": "Some is fairer than all."}},
+    {"id": "c5", "stem": {"ar": "أنهي جملة مبالغة مرحة، مش ادعاء؟", "en": "Which sentence is playful exaggeration, not a claim?"}, "options": [{"id": "a", "text": {"ar": "هذا التليفون لا ينكسر أبدا.", "en": "This phone never breaks, ever."}}, {"id": "b", "text": {"ar": "فريقنا فاز في 2 من 5 مباريات.", "en": "Our team won 2 of 5 matches."}}, {"id": "c", "text": {"ar": "أنا جائع جدا حتى آكل جملا.", "en": "I am so hungry I could eat a camel."}}], "answer": "c", "explain": {"ar": "الكل عارف إنها نكتة.", "en": "Everyone knows it is a joke."}},
+    {"id": "c6", "stem": {"ar": "حد قال لك: إنت دايما بتنسى شنطتك. أنهي طريقة عادلة للفحص؟", "en": "Someone says: you always forget your bag. What is a fair way to check?"}, "options": [{"id": "a", "text": {"ar": "نعد المرات التي حدث فيها.", "en": "Count the times it happened."}}, {"id": "b", "text": {"ar": "نقول: أبدا!", "en": "Say: never!"}}, {"id": "c", "text": {"ar": "نسكت ونوافق.", "en": "Say nothing and agree."}}], "answer": "a", "explain": {"ar": "العد بيبين الحجم الحقيقي.", "en": "Counting shows the real size."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات فحص ادعاء كبير.", "en": "Order the steps to check a big claim."}, "items": [{"id": "i1", "text": {"ar": "نجد كلمات مثل دائما أو الجميع.", "en": "Find words like always or everyone."}}, {"id": "i2", "text": {"ar": "نسأل: ما الحجم الحقيقي؟", "en": "Ask: what is the real size?"}}, {"id": "i3", "text": {"ar": "نعد أو نتحقق من الحقائق.", "en": "Count or check the facts."}}, {"id": "i4", "text": {"ar": "نعيد كتابة الادعاء بعدل.", "en": "Rewrite the claim fairly."}}]},
+    {"id": "q2", "stem": {"ar": "رتب فحص ادعاء اللعبة.", "en": "Order the check of the game claim."}, "items": [{"id": "i1", "text": {"ar": "في مثالنا، تلميذ يقول إن الجميع عنده اللعبة.", "en": "In our example, a pupil says everyone has the game."}}, {"id": "i2", "text": {"ar": "نطلب من الفصل أن يعد من عنده اللعبة.", "en": "We ask the class to count who has it."}}, {"id": "i3", "text": {"ar": "العد يبين 8 من 30.", "en": "The count shows 8 of 30."}}, {"id": "i4", "text": {"ar": "نكتب: بعض الزملاء عندهم اللعبة.", "en": "We write: some classmates have the game."}}]}
+   ],
+   "hints": [
+    {"ar": "اقرأ الادعاء ببطء واسأل: كم حجمه؟", "en": "Read the claim slowly and ask how big it is."},
+    {"ar": "فكر: هل نستطيع العد أو القياس هنا؟", "en": "Think: can we count or measure here?"},
+    {"ar": "اسأل: هل يستطيع مثال واحد أن ينقض الادعاء؟", "en": "Ask: can one example break the claim?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن المبالغة؟", "en": "What did you learn about exaggeration?"},
+    {"ar": "أنهي ادعاء هتفحصه بالعد النهارده؟", "en": "Which claim will you check by counting today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "فحص ملصق معرض العلوم", "en": "Science Fair Poster Check"},
+  "stem": {"ar": "ملصق في معرض العلوم فيه كلمات كبيرة وضيف مشهور. رتب خطوات فحصه.", "en": "A science fair poster uses big words and a famous guest. Order the steps to check it."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اقرأ الملصق ببطء.", "en": "Read the poster slowly."}},
+   {"id": "p2", "text": {"ar": "حدد الحيل والكلمات الكبيرة: الشهرة والجماعة والهدية ودائما.", "en": "Mark the tricks and big words: fame, crowd, gift, always."}},
+   {"id": "p3", "text": {"ar": "قارن عنوان الملصق بالحقائق.", "en": "Compare the poster title with the facts."}},
+   {"id": "p4", "text": {"ar": "اكتب ملخصا عادلا بالحقائق.", "en": "Write a fair summary with the facts."}}
+  ],
+  "hints": [
+   {"ar": "كل خطوة تستخدم ما وجدته قبلها.", "en": "Each step uses what you found before."},
+   {"ar": "فكر ماذا تفعل قبل أن تكتب.", "en": "Think what to do before you write."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مخيم الصحراء", "en": "Desert camp"}, "stem": {"ar": "إعلان المخيم: مطرب مشهور ماسك مصباح، والكل عنده واحد. أنهي سؤال بيقولنا إن المصباح كويس؟", "en": "A camp ad: a famous singer holds a lamp; everyone has one. Which question tells us the lamp is good?"}, "options": [{"id": "a", "text": {"ar": "هل المطرب لطيف؟", "en": "Is the singer nice?"}}, {"id": "b", "text": {"ar": "ما الحقائق التي تثبت جودة المصباح؟", "en": "What facts show the lamp is good?"}}, {"id": "c", "text": {"ar": "هل المصباح موجود في كل محل؟", "en": "Is the lamp in every shop?"}}], "answer": "b", "explain": {"ar": "الحقائق عن المصباح هي اللي تهم.", "en": "Facts about the lamp are what matter."}},
+  {"id": "x2", "title": {"ar": "مصيف على البحر", "en": "Beach summer"}, "stem": {"ar": "لافتة كافيه: أحسن آيس كريم في التاريخ، والكل بييجي هنا. صاحبك عايز يشاركها بسرعة. نعمل إيه الأول؟", "en": "A cafe sign says: the best ice cream ever, everyone comes. A friend wants to share it fast. What first?"}, "options": [{"id": "a", "text": {"ar": "نتأكد من الحقائق الحقيقية أولا.", "en": "Check the real facts first."}}, {"id": "b", "text": {"ar": "نشاركها بسرعة.", "en": "Share it fast."}}, {"id": "c", "text": {"ar": "نصدقها لأن الجميع يذهب.", "en": "Believe it, everyone goes."}}], "answer": "a", "explain": {"ar": "الأحسن والكل كلمات كبيرة محتاجة فحص.", "en": "Best and everyone are big words that need checking."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: صادقة أم فيها حيلة.", "en": "Sort each sentence: honest or tricky."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "صادقة ويمكن فحصها", "en": "Honest and checkable"}},
+   {"id": "no", "text": {"ar": "حيلة أو طعم أو مبالغة", "en": "Trick, clickbait or exaggeration"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "للقلم حبر أزرق ومشبك معدني.", "en": "The pen has blue ink and a metal clip."}},
+   {"id": "m2", "text": {"ar": "هدية مجانية مع القلم، يعني القلم ممتاز!", "en": "A free gift comes with the pen, so the pen is great!"}},
+   {"id": "m3", "text": {"ar": "لن تصدق هذا العنوان!!!", "en": "You will not believe this title!!!"}},
+   {"id": "m4", "text": {"ar": "العنوان مدرسة تفوز بالمسابقة، والخبر يطابقه.", "en": "Title: School wins the quiz. The story agrees."}},
+   {"id": "m5", "text": {"ar": "في مثالنا، 8 من 30 تلميذا عندهم اللعبة.", "en": "In our example, 8 of 30 pupils have the game."}},
+   {"id": "m6", "text": {"ar": "كل الناس بياكلوا السناك ده كل يوم.", "en": "Everyone eats this snack every day."}}
+  ],
+  "bins": {"yes": ["m1", "m4", "m5"], "no": ["m2", "m3", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل نستطيع فحص هذا بالحقائق؟", "en": "Ask: can we check this with facts?"},
+   {"ar": "اقرأ كل جملة واسأل: ماذا تقول عن الشيء نفسه؟", "en": "Read each sentence and ask: what does it say about the thing itself?"}
+  ]
+ }
+}

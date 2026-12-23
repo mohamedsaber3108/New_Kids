@@ -1,0 +1,752 @@
+{
+ "domain": "ct",
+ "level": 10,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L10.s1",
+   "name": {
+    "ar": "يكتشف أساليب الإقناع",
+    "en": "Spot persuasion techniques"
+   },
+   "card": {
+    "skill_id": "ct.L10.s1",
+    "key_idea_en": "Ads use persuasion tricks like 'everyone has it', a famous person, a free gift or a fake rush; spotting the trick lets you decide calmly.",
+    "key_idea_ar": "الإعلانات بتستخدم حيل إقناع زي \"كله عنده\" أو شخص مشهور أو هدية ببلاش أو استعجال مصطنع؛ لما تكتشف الحيلة تقرر بهدوء.",
+    "why_it_matters_en": "You can choose what you really need instead of what an ad pushes.",
+    "why_it_matters_ar": "تقدر تختار اللي محتاجه فعلا بدل اللي الإعلان بيزقك ليه.",
+    "vocabulary": [
+     {
+      "en": "persuade",
+      "ar": "يقنع"
+     },
+     {
+      "en": "advert",
+      "ar": "إعلان"
+     },
+     {
+      "en": "trick",
+      "ar": "حيلة"
+     },
+     {
+      "en": "celebrity",
+      "ar": "شخص مشهور"
+     },
+     {
+      "en": "bandwagon",
+      "ar": "كله عنده"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is 'This is the best phone' a fact or an opinion?",
+     "question_ar": "\"ده أحسن تليفون\" حقيقة ولا رأي؟",
+     "expected": "Opinion."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L10.s1.1",
+      "belief_en": "If a famous player uses it, it must be good.",
+      "belief_ar": "لو لاعب مشهور بيستخدمه يبقى كويس أكيد.",
+      "fix_en": "Ask: is the player an expert on this product? Were they paid to appear? A celebrity is a trick, not evidence."
+     },
+     {
+      "id": "mc.ct.L10.s1.2",
+      "belief_en": "Persuasion is always lying.",
+      "belief_ar": "الإقناع دايما كدب.",
+      "fix_en": "Show an honest ad with real facts; persuasion can be honest. The skill is checking."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "An ad: 'A famous footballer drinks Super Juice! Everyone at school drinks it. Buy today and get a free sticker. Offer ends tonight!'",
+     "steps_en": [
+      "Famous footballer -> celebrity trick.",
+      "'Everyone at school drinks it' -> bandwagon trick.",
+      "Free sticker -> gift trick.",
+      "'Offer ends tonight' -> rush trick. Facts given about the juice: none."
+     ],
+     "answer_en": "4 tricks: celebrity, bandwagon, free gift, rush; no facts about the juice itself.",
+     "summary_ar": "الإعلان فيه 4 حيل: لاعب مشهور، كله بيشرب، هدية ببلاش، والعرض بيخلص النهارده. ومفيش ولا معلومة عن العصير نفسه."
+    },
+    "concrete_representation": "An ad poster with tappable parts; each tap reveals the trick name from a trick deck (celebrity, bandwagon, gift, rush, cute character).",
+    "transfer_contexts": [
+     "Toy adverts during children's TV.",
+     "In-game offers in mobile games."
+    ],
+    "mastery_evidence": [
+     "Names at least 3 tricks in an ad.",
+     "Says what facts are missing.",
+     "Explains a calm way to decide (wait, compare, ask)."
+    ],
+    "accuracy_notes": [
+     "Do not use real brand names or real athletes in examples.",
+     "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead."
+    ],
+    "source_refs": [
+     "Stanford SHEG Civic Online Reasoning",
+     "Paul & Elder 2006"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L10.s2",
+   "name": {
+    "ar": "يتعرف على الطُعم",
+    "en": "Recognize clickbait"
+   },
+   "card": {
+    "skill_id": "ct.L10.s2",
+    "key_idea_en": "Clickbait is a title or picture made to get clicks by teasing or shocking, and it often does not match the real content.",
+    "key_idea_ar": "الطعم عنوان أو صورة معمولة عشان تخليك تدوس، بالتشويق أو الصدمة، وغالبا مش شبه المحتوى الحقيقي.",
+    "why_it_matters_en": "Spotting clickbait saves time and stops you from sharing misleading posts.",
+    "why_it_matters_ar": "لما تكتشف الطعم بتوفر وقتك ومش بتنشر بوستات مضللة.",
+    "vocabulary": [
+     {
+      "en": "clickbait",
+      "ar": "طعم"
+     },
+     {
+      "en": "headline",
+      "ar": "عنوان"
+     },
+     {
+      "en": "click",
+      "ar": "يدوس"
+     },
+     {
+      "en": "shock",
+      "ar": "صدمة"
+     },
+     {
+      "en": "mislead",
+      "ar": "يضلل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one persuasion trick in ads.",
+     "question_ar": "قول حيلة إقناع في الإعلانات.",
+     "expected": "E.g. celebrity, bandwagon, free gift, rush."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L10.s2.1",
+      "belief_en": "If the title is exciting, the story is important.",
+      "belief_ar": "لو العنوان مثير يبقى الخبر مهم.",
+      "fix_en": "Click a sample clickbait title and compare with the actual (dull) content."
+     },
+     {
+      "id": "mc.ct.L10.s2.2",
+      "belief_en": "Only strangers make clickbait.",
+      "belief_ar": "الناس الغريبة بس هي اللي بتعمل طعم.",
+      "fix_en": "Show that popular pages and even friends can share clickbait; check every time."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Title: 'You won't BELIEVE what this boy found in his koshary!!!' The article says he found a slightly bigger chickpea.",
+     "steps_en": [
+      "Look for tease words: 'You won't believe'.",
+      "Look for shouting: capital letters and '!!!'.",
+      "Compare title to content: content is ordinary.",
+      "Decide: clickbait; do not share."
+     ],
+     "answer_en": "Clickbait: the teasing, shouting title does not match an ordinary story.",
+     "summary_ar": "العنوان مشوق وبيزعق بعلامات تعجب، والمحتوى عادي خالص. ده طعم ومش هننشره."
+    },
+    "concrete_representation": "A fake feed of headline cards with a 'peek inside' button; the child rates title vs content match on a meter.",
+    "transfer_contexts": [
+     "Video thumbnails with shocked faces and arrows.",
+     "Forwarded family WhatsApp messages with 'URGENT' in the title."
+    ],
+    "mastery_evidence": [
+     "Names 2 signs of clickbait.",
+     "Compares a title with its content.",
+     "Chooses not to share a misleading title."
+    ],
+    "accuracy_notes": [
+     "Examples must be harmless and invented."
+    ],
+    "source_refs": [
+     "Stanford SHEG Civic Online Reasoning"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L10.s3",
+   "name": {
+    "ar": "يكتشف المبالغة",
+    "en": "Spot exaggeration"
+   },
+   "card": {
+    "skill_id": "ct.L10.s3",
+    "key_idea_en": "Exaggeration makes something sound bigger than it is, with words like always, never, everyone, the best ever; ask what the real size is.",
+    "key_idea_ar": "المبالغة بتخلي الحاجة تبان أكبر من حقيقتها، بكلمات زي دايما، أبدا، كل الناس، أحسن حاجة في الدنيا؛ واسأل حجمها الحقيقي قد إيه.",
+    "why_it_matters_en": "Spotting exaggeration helps you see the real facts and avoid unfair arguments.",
+    "why_it_matters_ar": "لما تكتشف المبالغة بتشوف الحقيقة وتبعد عن النقاش الظالم.",
+    "vocabulary": [
+     {
+      "en": "exaggerate",
+      "ar": "يبالغ"
+     },
+     {
+      "en": "always",
+      "ar": "دايما"
+     },
+     {
+      "en": "never",
+      "ar": "أبدا"
+     },
+     {
+      "en": "everyone",
+      "ar": "كل الناس"
+     },
+     {
+      "en": "real size",
+      "ar": "الحجم الحقيقي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Give one sign that a title is clickbait.",
+     "question_ar": "قول علامة إن العنوان طعم.",
+     "expected": "Teasing words, capitals, '!!!', title does not match content."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L10.s3.1",
+      "belief_en": "Exaggeration is the same as lying.",
+      "belief_ar": "المبالغة زي الكدب.",
+      "fix_en": "Separate playful exaggeration ('I am so hungry I could eat a camel') from claims meant to be believed; check the claims."
+     },
+     {
+      "id": "mc.ct.L10.s3.2",
+      "belief_en": "'Everyone' means most people.",
+      "belief_ar": "\"كل الناس\" يعني معظمهم.",
+      "fix_en": "Count: 'everyone in class has the game' -> ask the class; maybe 8 of 30."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Youssef says: 'Everyone in our class has the new football game, and I am always the last to get anything.'",
+     "steps_en": [
+      "Find exaggeration words: 'everyone', 'always'.",
+      "Check 'everyone': a quick class count shows 8 of 30.",
+      "Check 'always': he got a new bike before his cousin last month.",
+      "Rewrite fairly: 'Some classmates (8 of 30) have the game, and sometimes I get things later.'"
+     ],
+     "answer_en": "Exaggerated; the real size is 8 of 30, and 'always' is not true.",
+     "summary_ar": "يوسف بالغ: مش كل الفصل، ده 8 من 30، ومش دايما آخر واحد."
+    },
+    "concrete_representation": "A 'zoom to real size' tool: exaggerated words are shown big; checking facts shrinks them to the measured size.",
+    "transfer_contexts": [
+     "Sports commentators calling a match 'the greatest ever'.",
+     "Product reviews saying 'never breaks'."
+    ],
+    "mastery_evidence": [
+     "Finds exaggeration words in a text.",
+     "Checks the claim's real size with data.",
+     "Rewrites the claim fairly."
+    ],
+    "accuracy_notes": [
+     "Class counts are example numbers."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Stanford SHEG Civic Online Reasoning"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L10.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L10.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L10.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L10.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L10.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L10.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Examples must be harmless and invented."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L10.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Examples must be harmless and invented."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L10.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Examples must be harmless and invented."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L10.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Examples must be harmless and invented."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L10.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Class counts are example numbers."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L10.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Class counts are example numbers."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L10.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Class counts are example numbers."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L10.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Class counts are example numbers."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L10.s1",
+    "ct.L10.s2",
+    "ct.L10.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead.",
+    "Examples must be harmless and invented.",
+    "Class counts are example numbers."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L10.s1",
+    "ct.L10.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead.",
+    "Examples must be harmless and invented."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L10.s3",
+    "ct.L10.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Class counts are example numbers.",
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L10.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L10.s1",
+    "ct.L10.s2",
+    "ct.L10.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Do not use real brand names or real athletes in examples.",
+    "Avoid reproducing pressure phrases from the banned lexicon in mission text; describe them instead.",
+    "Examples must be harmless and invented.",
+    "Class counts are example numbers."
+   ]
+  }
+ ]
+}

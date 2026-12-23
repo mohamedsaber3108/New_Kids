@@ -1,0 +1,246 @@
+{
+ "domain": "ai",
+ "level": 10,
+ "skills": {
+  "ai.L10.s1": {
+   "intro": {"ar": "أهلا! المجموعة الناقصة في البيانات غالبا بتسبب أخطاء أكتر.", "en": "Hi! Missing groups in the data often cause more mistakes."},
+   "worked": {"ar": "نموذج الأحذية شاف 40 كوتشي و0 صنادل. جاب 2 بس صح من 10 صنادل.", "en": "A shoe model saw 40 sneakers and 0 sandals. Sandals: only 2 of 10 right."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المجموعة الناقصة من البيانات غالبا تحصل على أخطاء أكثر.", "en": "A group missing from the data often gets more mistakes."}, "why": {"ar": "النموذج لم يتعلم نمطها أبدا.", "en": "The model never learned its pattern."}, "wrong_why": {"ar": "لأن النموذج لا يحب هذه المجموعة.", "en": "Because the model dislikes that group."}},
+    {"id": "t2", "text": {"ar": "المجموعة النادرة تحصل على أخطاء أكثر أيضا.", "en": "A rare group also gets more mistakes."}, "why": {"ar": "رأى النموذج أمثلة قليلة جدا منها.", "en": "The model saw too few examples."}, "wrong_why": {"ar": "لأن المجموعات النادرة أصعب في الرؤية.", "en": "Because rare groups are harder to see."}},
+    {"id": "t3", "text": {"ar": "التحيز هنا نمط من الأخطاء سببه البيانات.", "en": "Bias here means a pattern of mistakes caused by data."}, "why": {"ar": "هو لا ينشأ من مشاعر.", "en": "It does not come from feelings."}, "wrong_why": {"ar": "لأن الآلات تختار من تعامله بسوء.", "en": "Because machines choose who to treat badly."}},
+    {"id": "t4", "text": {"ar": "الصنادل كانت ناقصة من تدريب نموذج الأحذية.", "en": "Sandals were missing from the shoe model's training."}, "why": {"ar": "رأى 40 كوتشيا و0 صنادل.", "en": "It saw 40 sneakers and 0 sandals."}, "wrong_why": {"ar": "لأن الصنادل أصغر من أن تصور.", "en": "Because sandals are too small to photograph."}},
+    {"id": "t5", "text": {"ar": "نموذج الأحذية جاب 2 صح من 10 صنادل.", "en": "The shoe model got 2 of 10 sandals right."}, "why": {"ar": "أغلب الصنادل سماها كوتشيا.", "en": "Most sandals were called 'sneaker'."}, "wrong_why": {"ar": "لأن الصنادل لا تشبه الأحذية إطلاقا.", "en": "Because sandals look nothing like shoes."}},
+    {"id": "t6", "text": {"ar": "تقسيم النتائج حسب المجموعة يكشف فجوات مخفية.", "en": "Splitting results by group shows hidden gaps."}, "why": {"ar": "الدقة الكلية قد تخفي مجموعة ضعيفة.", "en": "Overall accuracy can hide a weak group."}, "wrong_why": {"ar": "لأن لكل مجموعة نموذجها الخاص.", "en": "Because each group has its own model."}},
+    {"id": "f1", "text": {"ar": "النموذج متحيز لأنه لا يحب مجموعة ما.", "en": "The model is biased because it does not like a group."}, "why": {"ar": "لا مشاعر له، لكنه رأى أمثلة قليلة.", "en": "It has no likes; it saw few examples."}, "wrong_why": {"ar": "لأن للنماذج مجموعات مفضلة.", "en": "Because models have favourite groups."}},
+    {"id": "f2", "text": {"ar": "إذا كانت الدقة الكلية عالية فلا أحد يعامل بسوء.", "en": "If overall accuracy is high, nobody is treated badly."}, "why": {"ar": "الرقم العالي قد يخفي مجموعة ضعيفة.", "en": "A high total can hide a weak group."}, "wrong_why": {"ar": "لأن الدقة العالية تعني أن كل المجموعات بخير.", "en": "Because high accuracy means every group is fine."}},
+    {"id": "f3", "text": {"ar": "55% كلية تعني أن النوعين متساويان.", "en": "55% overall means both shoe types are equal."}, "why": {"ar": "الكوتشي جاب 9 من 10 والصندل 2 من 10.", "en": "Sneakers got 9 of 10 and sandals 2 of 10."}, "wrong_why": {"ar": "لأن 55% متوسط درجتين متساويتين.", "en": "Because 55% is the average of two equal scores."}},
+    {"id": "f4", "text": {"ar": "زيادة المجموعة الكبيرة تصلح المجموعة الناقصة.", "en": "Adding more of the big group fixes the missing group."}, "why": {"ar": "المجموعة الناقصة تحتاج أمثلتها هي.", "en": "The missing group needs its own examples."}, "wrong_why": {"ar": "لأن الصور الأكثر تفيد كل مجموعة.", "en": "Because more photos always help every group."}},
+    {"id": "f5", "text": {"ar": "غياب مجموعة لا يغير الأخطاء.", "en": "A missing group makes no difference to errors."}, "why": {"ar": "المجموعات الناقصة تحصل على أخطاء أكثر.", "en": "Missing groups get more mistakes."}, "wrong_why": {"ar": "لأن الأخطاء عشوائية.", "en": "Because errors are random."}},
+    {"id": "f6", "text": {"ar": "نموذج درب على أصوات البالغين فقط يعمل بالجودة نفسها مع الأطفال.", "en": "A model trained only on adult voices works equally well for children."}, "why": {"ar": "أصوات الأطفال نادرة، فقد يفشل.", "en": "Children's voices were rare, so it may fail."}, "wrong_why": {"ar": "لأن كل الأصوات تبدو متشابهة للنموذج.", "en": "Because voices all sound alike to a model."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "نموذج اللعبة شاف 100 صورة فرسان و3 تنانين. أنهي واحد يغلط معاه أكتر؟", "en": "Our game model saw 100 pictures of knights and 3 of dragons. Which does it get wrong most?"}, "options": [
+      {"id": "a", "text": {"ar": "الفرسان", "en": "Knights"}},
+      {"id": "b", "text": {"ar": "التنانين", "en": "Dragons"}},
+      {"id": "c", "text": {"ar": "الاثنان بالقدر نفسه", "en": "Both the same"}}], "answer": "b", "explain": {"ar": "التنانين شافها قليل، فبيغلط معاها أكتر.", "en": "It saw few dragons, so it errs more on them."}},
+    {"id": "c2", "stem": {"ar": "تطبيق الحديقة تعلم من 50 صورة أسود ومن غير نمور. إيه اللي ممكن يحصل مع صورة نمر؟", "en": "A zoo app learned from 50 lion photos and none of tigers. What may happen with a tiger photo?"}, "options": [
+      {"id": "a", "text": {"ar": "يصيب دائما", "en": "It is always right"}},
+      {"id": "b", "text": {"ar": "يخمن النمور جيدا", "en": "It guesses tigers well"}},
+      {"id": "c", "text": {"ar": "يرتكب أخطاء أكثر", "en": "It makes more mistakes"}}], "answer": "c", "explain": {"ar": "النمور ناقصة من التدريب فبيغلط أكتر.", "en": "Tigers are missing from training, so errors rise."}},
+    {"id": "c3", "stem": {"ar": "روبوت اتدرب أغلب الوقت على أصوات البالغين. مين ممكن يسمعه غلط أكتر؟", "en": "A robot trained mostly on adult voices. Who may it mishear more?"}, "options": [
+      {"id": "a", "text": {"ar": "الأطفال", "en": "Children"}},
+      {"id": "b", "text": {"ar": "البالغون", "en": "Adults"}},
+      {"id": "c", "text": {"ar": "لا أحد", "en": "Nobody"}}], "answer": "a", "explain": {"ar": "أصوات الأطفال كانت قليلة في التدريب.", "en": "Children's voices were few in training."}},
+    {"id": "c4", "stem": {"ar": "مجموعة جابت 95% صح. ومجموعة تانية جابت 50%. الدرجة الكلية بتخبي إيه؟", "en": "One group gets 95% right. Another group gets 50%. What does the overall score hide?"}, "options": [
+      {"id": "a", "text": {"ar": "مشاعر النموذج", "en": "The model's feelings"}},
+      {"id": "b", "text": {"ar": "الفجوة بين المجموعتين", "en": "The gap between the groups"}},
+      {"id": "c", "text": {"ar": "لون الصور التي نعرضها", "en": "The colour of the photos"}}], "answer": "b", "explain": {"ar": "الدرجة الكلية بتخبي الفرق بين المجموعتين.", "en": "The overall score hides the gap."}},
+    {"id": "c5", "stem": {"ar": "النموذج بيغلط مع الببغاوات. هو شاف 3 صور ببغاوات و100 صورة قطط. هل النموذج بيكره الببغاوات؟", "en": "The model errs on parrots. It saw 3 parrot photos and 100 cat photos. Does it dislike parrots?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، هو لا يحب الببغاوات أبدا", "en": "Yes, it truly dislikes parrots"}},
+      {"id": "b", "text": {"ar": "نعم، الببغاوات أصعب في التعرف", "en": "Yes, parrots are always harder to spot"}},
+      {"id": "c", "text": {"ar": "لا مشاعر له، رأى ببغاوات قليلة", "en": "No likes; it saw few parrots"}}], "answer": "c", "explain": {"ar": "النموذج مالوش مشاعر، هو شاف أمثلة قليلة.", "en": "It has no feelings; it saw few examples."}},
+    {"id": "c6", "stem": {"ar": "الكوتشي جاب 9 صح من 10. والصندل جاب 2 من 10. الدقة الكلية كام؟", "en": "Sneakers got 9 of 10 right. Sandals got 2 of 10. What is the overall accuracy?"}, "options": [
+      {"id": "a", "text": {"ar": "55%", "en": "55%"}},
+      {"id": "b", "text": {"ar": "11%", "en": "11%"}},
+      {"id": "c", "text": {"ar": "90%", "en": "90%"}}], "answer": "a", "explain": {"ar": "11 من 20 تساوي 55%.", "en": "11 of 20 makes 55%."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات معرفة سبب فشل الصنادل.", "en": "Order the steps to find why sandals fail."}, "items": [
+      {"id": "i1", "text": {"ar": "نختبر الكوتشي والصنادل كل على حدة", "en": "Test sneakers and sandals separately"}},
+      {"id": "i2", "text": {"ar": "نلاحظ أن نتيجة الصنادل أقل بكثير", "en": "Find that sandals score much lower"}},
+      {"id": "i3", "text": {"ar": "نفحص ما في بيانات التدريب", "en": "Check what the training data had"}},
+      {"id": "i4", "text": {"ar": "نجد أن الصنادل كانت ناقصة", "en": "See that sandals were missing"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات تقسيم النتائج حسب المجموعة.", "en": "Order the steps to split results by group."}, "items": [
+      {"id": "i1", "text": {"ar": "نشغل صور الاختبار", "en": "Run the test photos"}},
+      {"id": "i2", "text": {"ar": "نفرز النتائج حسب المجموعة", "en": "Sort the results by group"}},
+      {"id": "i3", "text": {"ar": "نحسب دقة كل مجموعة", "en": "Work out each group's accuracy"}},
+      {"id": "i4", "text": {"ar": "نقارن بين المجموعات", "en": "Compare the groups"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى نتائج كل مجموعة وحدها.", "en": "Look at each group's results by itself."},
+    {"ar": "هيا نفحص كم مثالا كان لكل مجموعة.", "en": "Check how many examples each group had."},
+    {"ar": "هيا نفكر فيما لم يره النموذج أبدا.", "en": "Think about what the model never saw."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن المجموعات الناقصة؟", "en": "What did you learn about missing groups?"},
+    {"ar": "هتدور فين على المجموعة الناقصة؟", "en": "Where will you look for who is missing?"}
+   ]
+  },
+  "ai.L10.s2": {
+   "intro": {"ar": "أهلا! نقدر نقلل التحيز بإضافة أمثلة.", "en": "Hi! We can reduce data bias by adding examples."},
+   "worked": {"ar": "مالك زود 40 صورة صنادل ودرب تاني. الصنادل طلعت من 2 إلى 8 من 10.", "en": "Malek added 40 sandal photos and retrained. Sandals rose from 2 to 8 of 10."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "إضافة أمثلة جيدة للمجموعة الناقصة تقلل التحيز.", "en": "Adding good examples of the missing group reduces bias."}, "why": {"ar": "عندها يتعلم النموذج نمطها.", "en": "The model then learns its pattern."}, "wrong_why": {"ar": "لأن الصور المضافة تحل محل الأخطاء القديمة.", "en": "Because added photos replace old mistakes."}},
+    {"id": "t2", "text": {"ar": "نوازن المجموعات حتى تتقارب أحجامها.", "en": "We balance groups until their sizes are similar."}, "why": {"ar": "عندها لا تكون مجموعة أصغر بكثير.", "en": "Then no group is far smaller."}, "wrong_why": {"ar": "لأن المجموعة الكبيرة دائما أفضل.", "en": "Because the big group is always better."}},
+    {"id": "t3", "text": {"ar": "بعد الموازنة نختبر النموذج من جديد.", "en": "After balancing, we test the model again."}, "why": {"ar": "الاختبار يبين هل نفع التغيير.", "en": "Testing shows if the change helped."}, "wrong_why": {"ar": "لأن الاختبار لا يلزم بعد التدريب.", "en": "Because testing is not needed after training."}},
+    {"id": "t4", "text": {"ar": "نستخدم صور الاختبار نفسها قبل التغيير وبعده.", "en": "We use the same test photos before and after."}, "why": {"ar": "عندها يمكن مقارنة النتيجتين.", "en": "Then the two results can be compared."}, "wrong_why": {"ar": "لأن صور الاختبار القديمة أسهل في الفهم.", "en": "Because old test photos are easier to understand."}},
+    {"id": "t5", "text": {"ar": "الصور المتنوعة للمجموعة الناقصة هي الأفضل.", "en": "Varied photos of the missing group work best."}, "why": {"ar": "الزوايا والألوان المختلفة تظهر نمطها الحقيقي.", "en": "Different angles and colours show its real pattern."}, "wrong_why": {"ar": "لأن الصور المتنوعة أسهل في العثور عليها.", "en": "Because varied photos are easier to find."}},
+    {"id": "t6", "text": {"ar": "الموازنة تساعد لكنها قد لا تصلح كل شيء.", "en": "Balancing helps, but it may not fix everything."}, "why": {"ar": "وصلت الصنادل إلى 8 من 10 لا 10 من 10.", "en": "Sandals reached 8 of 10, not 10 of 10."}, "wrong_why": {"ar": "لأن الموازنة تعمل مع المجموعات الكبيرة فقط.", "en": "Because balancing only works on big groups."}},
+    {"id": "f1", "text": {"ar": "حذف المجموعة الكبيرة هو أفضل إصلاح.", "en": "Deleting the big group is the best fix."}, "why": {"ar": "حذف الكوتشي يجعل الكوتشي أسوأ.", "en": "Removing sneakers would make sneakers worse."}, "wrong_why": {"ar": "لأن البيانات الأقل أبسط.", "en": "Because less data is simpler."}},
+    {"id": "f2", "text": {"ar": "بعد الموازنة يصبح النموذج مثاليا.", "en": "After balancing, the model is perfect."}, "why": {"ar": "قد تبقى بعض الأخطاء.", "en": "Some errors can remain."}, "wrong_why": {"ar": "لأن البيانات المتوازنة بلا أخطاء.", "en": "Because balanced data has no mistakes."}},
+    {"id": "f3", "text": {"ar": "يجب أن نغير صور الاختبار قبل المقارنة.", "en": "We should change the test photos before comparing."}, "why": {"ar": "صور اختبار مختلفة تجعل المقارنة غير عادلة.", "en": "Different test photos make the comparison unfair."}, "wrong_why": {"ar": "لأن الصور الأسهل تبين تقدما حقيقيا.", "en": "Because easier photos show real progress."}},
+    {"id": "f4", "text": {"ar": "إضافة 40 صورة صنادل ترفع الصنادل إلى 100%.", "en": "Adding 40 sandal photos takes sandals up to 100%."}, "why": {"ar": "ارتفعت إلى 80% فقط.", "en": "They rose to 80% only."}, "wrong_why": {"ar": "لأن 40 صورة تصلح كل اختبارات الـ 10.", "en": "Because 40 photos fix all 10 tests."}},
+    {"id": "f5", "text": {"ar": "صورة صنادل واحدة تكفي للموازنة.", "en": "One sandal photo is enough to balance."}, "why": {"ar": "نضيف صورا كثيرة حتى تتقارب المجموعات.", "en": "We add many photos until groups are similar."}, "wrong_why": {"ar": "لأن صورة واحدة تعلم النمط.", "en": "Because one photo teaches the pattern."}},
+    {"id": "f6", "text": {"ar": "الموازنة تعني أن تأخذ كل مجموعة الدرجة نفسها.", "en": "Balancing means every group gets the same score."}, "why": {"ar": "هي تعطي المجموعات أعدادا متقاربة من الأمثلة.", "en": "It gives groups similar numbers of examples."}, "wrong_why": {"ar": "لأن العدل يعني درجات متساوية دائما.", "en": "Because fair always means equal scores."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "نموذجنا فيه 40 صورة كيك و0 بسبوسة. إيه أحسن إصلاح؟", "en": "Our model has 40 photos of cakes and 0 of basbousa. What is the best fix?"}, "options": [
+      {"id": "a", "text": {"ar": "نحذف صور الكيك", "en": "Delete the cake photos"}},
+      {"id": "b", "text": {"ar": "نختبر على الكيك فقط", "en": "Test only on cakes"}},
+      {"id": "c", "text": {"ar": "نضيف صورا متنوعة للبسبوسة", "en": "Add varied photos of basbousa"}}], "answer": "c", "explain": {"ar": "نضيف أمثلة للمجموعة الناقصة.", "en": "We add examples of the missing group."}},
+    {"id": "c2", "stem": {"ar": "بعد الموازنة بنعيد التدريب. أنهي صور اختبار نستخدمها؟", "en": "After balancing, we retrain. Which test photos do we use?"}, "options": [
+      {"id": "a", "text": {"ar": "صور الاختبار نفسها من قبل", "en": "The same test photos as before"}},
+      {"id": "b", "text": {"ar": "صور جديدة أسهل", "en": "New easier photos"}},
+      {"id": "c", "text": {"ar": "صور التدريب", "en": "The training photos"}}], "answer": "a", "explain": {"ar": "نفس صور الاختبار عشان نقارن بعدل.", "en": "The same test photos make the comparison fair."}},
+    {"id": "c3", "stem": {"ar": "أضفنا أصوات أطفال لنموذج صوتي وأعدنا تدريبه. ارتفع من 2 إلى 8 من 10. ده بيقول إيه؟", "en": "We added children's voices and retrained. It rose from 2 to 8 of 10. What does that show?"}, "options": [
+      {"id": "a", "text": {"ar": "الموازنة أصلحت كل شيء", "en": "Balancing fixed everything"}},
+      {"id": "b", "text": {"ar": "الموازنة ساعدت لكن ليس تماما", "en": "Balancing helped but not perfectly"}},
+      {"id": "c", "text": {"ar": "الموازنة جعلت الأمر أسوأ", "en": "Balancing made things worse"}}], "answer": "b", "explain": {"ar": "اتحسن كتير، لكن لسه فيه أخطاء.", "en": "It improved a lot, but some errors remain."}},
+    {"id": "c4", "stem": {"ar": "الكوتشي جاب 9 من 10. والصندل بقى 8 من 10. النسبة الكلية كام؟", "en": "Sneakers got 9 of 10. Sandals now get 8 of 10. What is the overall percent?"}, "options": [
+      {"id": "a", "text": {"ar": "75%", "en": "75%"}},
+      {"id": "b", "text": {"ar": "80%", "en": "80%"}},
+      {"id": "c", "text": {"ar": "85%", "en": "85%"}}], "answer": "c", "explain": {"ar": "17 من 20 تساوي 85%.", "en": "17 of 20 makes 85%."}},
+    {"id": "c5", "stem": {"ar": "مجموعة أمثلتها 5 من 100. ما الخطوة بعد الإضافة؟", "en": "A group has 5 of 100 examples. What is the step after adding?"}, "options": [
+      {"id": "a", "text": {"ar": "نعيد الاختبار بالصور نفسها", "en": "Retest on the same photos"}},
+      {"id": "b", "text": {"ar": "نحذف المجموعة الأكبر", "en": "Delete the bigger group"}},
+      {"id": "c", "text": {"ar": "نغير صور الاختبار", "en": "Change the test photos"}}], "answer": "a", "explain": {"ar": "بعد الإضافة نعيد التدريب ونختبر بالصور نفسها.", "en": "After adding, we retrain and retest on the same photos."}},
+    {"id": "c6", "stem": {"ar": "حد من صحابنا بيقول الموازنة تخلي النموذج مثاليا. نقول إيه؟", "en": "A friend says balancing makes a model perfect. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "نعم، تزيل كل خطأ", "en": "Yes, it removes every error"}},
+      {"id": "b", "text": {"ar": "تساعد لكن قد تبقى أخطاء", "en": "It helps, but errors may remain"}},
+      {"id": "c", "text": {"ar": "لا، تجعل الأخطاء أسوأ", "en": "No, it makes errors worse"}}], "answer": "b", "explain": {"ar": "الموازنة بتساعد لكن مش بتشيل كل الأخطاء.", "en": "Balancing helps but does not remove all errors."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات موازنة البيانات.", "en": "Order the steps to balance the data."}, "items": [
+      {"id": "i1", "text": {"ar": "نجد المجموعة التي أمثلتها قليلة", "en": "Find the group with too few examples"}},
+      {"id": "i2", "text": {"ar": "نجمع صورا متنوعة لتلك المجموعة", "en": "Collect varied photos of that group"}},
+      {"id": "i3", "text": {"ar": "نعيد تدريب النموذج بكل الصور", "en": "Retrain the model with all the photos"}},
+      {"id": "i4", "text": {"ar": "نعيد الاختبار بصور الاختبار نفسها", "en": "Retest on the same test photos"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات المقارنة قبل الموازنة وبعدها.", "en": "Order the steps to compare before and after."}, "items": [
+      {"id": "i1", "text": {"ar": "نختبر النموذج الأول بصور الاختبار", "en": "Test the first model on the test photos"}},
+      {"id": "i2", "text": {"ar": "نوازن البيانات ونعيد التدريب", "en": "Balance the data and retrain"}},
+      {"id": "i3", "text": {"ar": "نختبر النموذج الجديد بالصور نفسها", "en": "Test the new model on the same photos"}},
+      {"id": "i4", "text": {"ar": "نقارن بين الدرجتين", "en": "Compare the two scores"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر أي مجموعة أمثلتها أقل.", "en": "Look at which group has the fewest examples."},
+    {"ar": "هيا ننظر ماذا ينقص هذه المجموعة.", "en": "Look at what this group is lacking."},
+    {"ar": "هيا نفكر هل نغير الأمثلة أم نضيف إليها.", "en": "Think: do we change the examples or add to them?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن موازنة البيانات؟", "en": "What did you learn about balancing data?"},
+    {"ar": "هتضيف أمثلة لأنهي مجموعة؟", "en": "Which group will you add examples for?"}
+   ]
+  },
+  "ai.L10.s3": {
+   "intro": {"ar": "أهلا! أسئلة العدالة بتحمي الناس من القرارات الظالمة.", "en": "Hi! Fairness questions protect people from unfair choices."},
+   "worked": {"ar": "رتاج سألت عن برنامج الذكاء الاصطناعي: مين في الفيديوهات؟ مين ناقص؟ مين يتظلم؟ ومين يراجع؟", "en": "Retaj asked: who is in the videos? Who is missing? Who could be harmed? Who checks?"},
+   "statements": [
+    {"id": "t1", "text": {"ar": "سؤال عدالة يسأل: من الموجود في البيانات؟", "en": "A fairness question asks who is in the data."}, "why": {"ar": "البيانات تبين من يعرفهم النموذج.", "en": "The data shows which people the model knows."}, "wrong_why": {"ar": "لأن البيانات تقول لنا من يستخدم النموذج.", "en": "Because the data tells us who uses the model."}},
+    {"id": "t2", "text": {"ar": "سؤال آخر يسأل: من الناقص؟", "en": "Another question asks who is missing."}, "why": {"ar": "الناقصون قد يحصلون على نتائج أسوأ.", "en": "Missing people may get worse results."}, "wrong_why": {"ar": "لأن الناقصين يظهرون في كل النتائج.", "en": "Because missing people show up in every result."}},
+    {"id": "t3", "text": {"ar": "نسأل أيضا من الذي قد يتضرر.", "en": "We also ask who could be harmed."}, "why": {"ar": "لاعب جيد لم يصور قد يفقد مكانه.", "en": "Good players never filmed could lose a place."}, "wrong_why": {"ar": "لأن المدرب يعرف كل اللاعبين.", "en": "Because the coach knows every player."}},
+    {"id": "t4", "text": {"ar": "نسأل أيضا من الذي يراجع النتائج.", "en": "We ask who checks the results."}, "why": {"ar": "المدرب يجب أن يراجع كل اختيار.", "en": "A coach should review every choice."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي يراجع نفسه أفضل.", "en": "Because the AI checks itself best."}},
+    {"id": "t5", "text": {"ar": "العدل قد يعني أن نعطي كل شخص ما يحتاجه.", "en": "Fair can mean giving people what they need."}, "why": {"ar": "طفل يحتاج نصا أكبر يحتاجه فعلا.", "en": "A child who needs bigger text needs it."}, "wrong_why": {"ar": "لأن الجميع يحتاجون الأشياء نفسها.", "en": "Because everyone needs the same things."}},
+    {"id": "t6", "text": {"ar": "المستخدمون والمعلمون والأسر يستطيعون سؤال أسئلة العدالة.", "en": "Users, teachers and families can ask fairness questions."}, "why": {"ar": "يستطيعون أيضا الإبلاغ عن المشكلات.", "en": "They can also report problems."}, "wrong_why": {"ar": "لأن المبرمجين فقط يستطيعون السؤال.", "en": "Because only programmers can ask."}},
+    {"id": "f1", "text": {"ar": "العدل يعني معاملة الجميع بالطريقة نفسها تماما.", "en": "Fair means treating everyone exactly the same in every way."}, "why": {"ar": "قد يحتاج الناس أشياء مختلفة ليعاملوا جيدا.", "en": "People may need different things to be treated well."}, "wrong_why": {"ar": "لأن المتشابه دائما متساو.", "en": "Because same is always equal."}},
+    {"id": "f2", "text": {"ar": "العدالة عمل المبرمج فقط.", "en": "Fairness is only the programmer's job."}, "why": {"ar": "كثيرون يستطيعون السؤال والإبلاغ.", "en": "Many people can ask and report problems."}, "wrong_why": {"ar": "لأن المبرمجين يعرفون كل مستخدم.", "en": "Because programmers know every user."}},
+    {"id": "f3", "text": {"ar": "يجب أن نترك الذكاء الاصطناعي يتخذ القرار النهائي عن الناس وحده.", "en": "We should let an AI make the final choice about people alone."}, "why": {"ar": "يجب أن يراجع إنسان القرارات المهمة.", "en": "A human should review important choices."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي لا يتحيز أبدا.", "en": "Because AI is never biased."}},
+    {"id": "f4", "text": {"ar": "فيديوهات مباريات الأولاد فقط تشمل الجميع.", "en": "Videos from only boys' matches include everyone."}, "why": {"ar": "البنات والطلاب الجدد ناقصون.", "en": "Girls and new students are missing."}, "wrong_why": {"ar": "لأن كرة القدم واحدة للجميع.", "en": "Because football is the same for all."}},
+    {"id": "f5", "text": {"ar": "السؤال عمن ينقص ليس ضروريا.", "en": "Asking who is missing is not needed."}, "why": {"ar": "الناقصون قد يعاملون بسوء.", "en": "Missing people may be treated badly."}, "wrong_why": {"ar": "لأن البيانات الكبيرة تغطي الجميع.", "en": "Because big data covers everyone."}},
+    {"id": "f6", "text": {"ar": "نسأل أسئلة العدالة بعد وقوع الضرر فقط.", "en": "We ask fairness questions only after the harm is done."}, "why": {"ar": "نسأل هذه الأسئلة قبل استخدام الذكاء الاصطناعي.", "en": "We ask these questions before using the AI."}, "wrong_why": {"ar": "لأن الضرر يظهر بعد الاستخدام فقط.", "en": "Because harm shows only after use."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "برنامج ذكاء اصطناعي بيختار لاعبين من فيديوهات مباريات أولاد السنة اللي فاتت. مين الناقص؟", "en": "An AI picks football players from last year's boys' match videos. Who is missing?"}, "options": [
+      {"id": "a", "text": {"ar": "المدرب", "en": "The coach"}},
+      {"id": "b", "text": {"ar": "البنات والطلاب الجدد", "en": "Girls and new students"}},
+      {"id": "c", "text": {"ar": "الملعب", "en": "The pitch"}}], "answer": "b", "explain": {"ar": "البنات والجدد ما اتصوروش.", "en": "Girls and new students were never filmed."}},
+    {"id": "c2", "stem": {"ar": "برنامج ذكاء اصطناعي في المحل بيدي كوبونات من بيانات زبائن الجمعة بس. مين ممكن يتساب؟", "en": "A shop AI gives coupons using only Friday customers' data. Who may be left out?"}, "options": [
+      {"id": "a", "text": {"ar": "زبائن يوم الجمعة", "en": "Customers who shop on Friday"}},
+      {"id": "b", "text": {"ar": "صاحب المحل", "en": "The shop owner"}},
+      {"id": "c", "text": {"ar": "زبائن الأيام الأخرى", "en": "Customers who shop on other days"}}], "answer": "c", "explain": {"ar": "زبائن الأيام التانية مش في البيانات.", "en": "Customers on other days are not in the data."}},
+    {"id": "c3", "stem": {"ar": "برنامج ذكاء اصطناعي بيختار طلاب لفريق المدرسة. إيه اللي يحصل قبل ما تبقى الاختيارات نهائية؟", "en": "An AI chooses students for the school team. What should happen before the picks are final?"}, "options": [
+      {"id": "a", "text": {"ar": "معلم يراجع الاختيارات", "en": "A teacher reviews the picks"}},
+      {"id": "b", "text": {"ar": "الذكاء الاصطناعي يقرر وحده", "en": "The AI decides alone"}},
+      {"id": "c", "text": {"ar": "نستخدم اختياراته كما هي", "en": "We use its picks as they are"}}], "answer": "a", "explain": {"ar": "لازم إنسان يراجع القرارات المهمة.", "en": "A person must review important choices."}},
+    {"id": "c4", "stem": {"ar": "تطبيق وصفات بخط صغير للجميع. طفل محتاج نصا أكبر. إيه العدل؟", "en": "A recipe app uses one tiny font for everyone. A child needs bigger text. What is fair?"}, "options": [
+      {"id": "a", "text": {"ar": "الخط الصغير نفسه للجميع", "en": "Same tiny text for all"}},
+      {"id": "b", "text": {"ar": "نص أكبر للطفل المحتاج", "en": "Bigger text for the child who needs it"}},
+      {"id": "c", "text": {"ar": "نعطي الطفل نصا أصغر", "en": "Give the child smaller text"}}], "answer": "b", "explain": {"ar": "العدل إن كل واحد ياخد اللي يحتاجه.", "en": "Fair means each person gets what they need."}},
+    {"id": "c5", "stem": {"ar": "أنهي واحد من أسئلة العدالة الأربعة؟", "en": "Which is one of the four fairness questions?"}, "options": [
+      {"id": "a", "text": {"ar": "من يلعب أحسن؟", "en": "Who plays best?"}},
+      {"id": "b", "text": {"ar": "من يفوز دائما؟", "en": "Who always wins?"}},
+      {"id": "c", "text": {"ar": "من الذي قد يتضرر؟", "en": "Who could be harmed?"}}], "answer": "c", "explain": {"ar": "من ممكن يتضرر سؤال عدالة.", "en": "Who could be harmed is a fairness question."}},
+    {"id": "c6", "stem": {"ar": "حد من صحابنا بيقول العدالة شغل المبرمج بس. نقول إيه؟", "en": "A friend says fairness is only the programmer's job. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "المستخدمون والأسر يسألون ويبلغون أيضا", "en": "Users and families can ask and report too"}},
+      {"id": "b", "text": {"ar": "نعم، المبرمجون فقط", "en": "Yes, only programmers"}},
+      {"id": "c", "text": {"ar": "نعم، لأنهم يعرفون كل مستخدم", "en": "Yes, because they know every user"}}], "answer": "a", "explain": {"ar": "أي حد يقدر يسأل ويبلغ.", "en": "Anyone can ask and report."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب أسئلة العدالة بترتيب رتاج لبرنامج اختيار اللاعبين.", "en": "Order the questions in the way Retaj asked them about the football AI."}, "items": [
+      {"id": "i1", "text": {"ar": "من الموجود في البيانات؟", "en": "Who is in the data?"}},
+      {"id": "i2", "text": {"ar": "من الناقص منها؟", "en": "Who is missing from it?"}},
+      {"id": "i3", "text": {"ar": "من الذي قد يتضرر؟", "en": "Who could be harmed?"}},
+      {"id": "i4", "text": {"ar": "من الذي يراجع النتائج؟", "en": "Who checks the results?"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات استخدام برنامج ذكاء اصطناعي لاختيار الفريق بأمان.", "en": "Order the steps to use team-picking AI safely."}, "items": [
+      {"id": "i1", "text": {"ar": "ننظر إلى الفيديوهات التي استخدمها", "en": "Look at the videos the AI used"}},
+      {"id": "i2", "text": {"ar": "نلاحظ من لم يصور أبدا", "en": "Notice who was never filmed"}},
+      {"id": "i3", "text": {"ar": "نطلب من المدرب مراجعة الاختيارات", "en": "Ask a coach to review the picks"}},
+      {"id": "i4", "text": {"ar": "نتخذ القرار معا مع المدرب", "en": "Decide together with the coach"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا نفكر في الناس الذين تظهرهم البيانات.", "en": "Think about the people the data shows."},
+    {"ar": "هيا نفكر فيمن قد يخسر شيئا.", "en": "Think about who could lose out."},
+    {"ar": "هيا نفكر فيما يجب أن يحدث قبل القرار.", "en": "Think about what should happen before a decision."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن أسئلة العدالة؟", "en": "What did you learn about fairness questions?"},
+    {"ar": "هتسأل أنهي سؤال عدالة عن أنهي برنامج ذكاء اصطناعي؟", "en": "Which fairness question will you ask about which AI?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "بطاقة نموذج صور عادل", "en": "A fair photo model card"},
+  "stem": {"ar": "هيا نصنع بطاقة عن نموذج صور أعدل.", "en": "Make a card about a fairer photo model."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختبر النموذج على كل مجموعة وحدها", "en": "Test the model on each group by itself"}},
+   {"id": "p2", "text": {"ar": "نجد المجموعة الأضعف نتيجة وأمثلتها قليلة", "en": "Find the weakest group, the one with few examples"}},
+   {"id": "p3", "text": {"ar": "نضيف صورا متنوعة لها ونعيد التدريب", "en": "Add varied photos of it and retrain"}},
+   {"id": "p4", "text": {"ar": "نعيد الاختبار ونسأل أسئلة العدالة", "en": "Retest and ask the fairness questions"}}
+  ],
+  "hints": [
+   {"ar": "هيا نفكر ماذا نفعل أولا لنعرف أين الخطأ.", "en": "Think what to do first to see where the errors are."},
+   {"ar": "هيا نفكر من يجب أن يراجع النتيجة.", "en": "Think who should review the result."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "نموذج المخيم", "en": "The camp model"}, "stem": {"ar": "نموذج المخيم عنده 30 صورة خيام و3 جمال. بيغلط مع الجمال. نعمل إيه؟", "en": "Our camp model has 30 tent photos and 3 camel photos. It fails on camels. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نحذف صور الخيام", "en": "Remove the tent photos"}},
+    {"id": "b", "text": {"ar": "نضيف صور جمال متنوعة ونعيد الاختبار", "en": "Add varied camel photos and retest"}},
+    {"id": "c", "text": {"ar": "نقول إن النموذج لا يحب الجمال", "en": "Say the model dislikes camels"}}], "answer": "b", "explain": {"ar": "بنضيف أمثلة للجمال ونختبر تاني.", "en": "We add camel examples and test again."}},
+  {"id": "x2", "title": {"ar": "اختيار المنقذين", "en": "The lifeguard picks"}, "stem": {"ar": "برنامج ذكاء اصطناعي بيختار منقذين من فيديوهات شاطئ واحد. نعمل إيه؟", "en": "An AI picks lifeguards from videos of only one beach. What now?"}, "options": [
+    {"id": "a", "text": {"ar": "نتركه يختار المنقذين وحده تماما", "en": "Let the AI choose the lifeguards fully alone"}},
+    {"id": "b", "text": {"ar": "نستخدم المزيد من فيديوهات الشاطئ نفسه فقط", "en": "Use only more videos of the same beach"}},
+    {"id": "c", "text": {"ar": "نسأل من الناقص ويراجع إنسان", "en": "Ask who is missing and let a person review"}}], "answer": "c", "explain": {"ar": "نسأل مين الناقص ولازم إنسان يراجع.", "en": "We ask who is missing and a person reviews."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل هي ممارسة جيدة؟", "en": "Is it good practice?"},
+  "stem": {"ar": "صنف كل عادة: ممارسة جيدة أم تحتاج إلى إصلاح؟", "en": "Sort each habit: good practice or needs fixing?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "ممارسة جيدة", "en": "Good practice"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs fixing"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "تقسيم النتائج حسب المجموعة", "en": "Splitting results by group"}},
+   {"id": "m2", "text": {"ar": "الاعتماد على الدرجة الكلية فقط", "en": "Trusting only the overall score"}},
+   {"id": "m3", "text": {"ar": "إضافة صور متنوعة للمجموعة الناقصة", "en": "Adding varied photos of the missing group"}},
+   {"id": "m4", "text": {"ar": "حذف أكبر مجموعة", "en": "Deleting the biggest group"}},
+   {"id": "m5", "text": {"ar": "السؤال عمن ينقص من البيانات", "en": "Asking who is missing from the data"}},
+   {"id": "m6", "text": {"ar": "ترك الذكاء الاصطناعي يقرر عن الناس وحده", "en": "Letting an AI decide about people alone"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل يجعل هذا النموذج أعدل؟", "en": "Does it make the model fairer?"},
+   {"ar": "هل يخفي هذا مجموعة أو يتجاهلها؟", "en": "Would this hide or ignore a group?"}
+  ]
+ }
+}

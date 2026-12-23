@@ -1,0 +1,765 @@
+{
+ "domain": "math",
+ "level": 10,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L10.s1",
+   "name": {
+    "ar": "الأعشار والأجزاء من مئة",
+    "en": "Tenths and hundredths"
+   },
+   "card": {
+    "skill_id": "math.L10.s1",
+    "key_idea_en": "Decimals extend place value to the right of the point: tenths, then hundredths. 0.3 = 3/10 = 0.30, and 0.07 = 7/100.",
+    "key_idea_ar": "الكسور العشرية بتكمل القيمة المكانية يمين العلامة: أعشار وبعدين أجزاء من مية. 0.3 = 3/10 = 0.30، و0.07 = 7/100.",
+    "why_it_matters_en": "Decimals are used for money, measurements and sports times.",
+    "why_it_matters_ar": "الكسور العشرية بنستخدمها في الفلوس والقياس وأوقات الرياضة.",
+    "vocabulary": [
+     {
+      "en": "decimal point",
+      "ar": "العلامة العشرية"
+     },
+     {
+      "en": "tenth",
+      "ar": "عُشر"
+     },
+     {
+      "en": "hundredth",
+      "ar": "جزء من مية"
+     },
+     {
+      "en": "place value",
+      "ar": "القيمة المكانية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 3/10 of 100 squares?",
+     "question_ar": "3/10 من 100 مربع كام مربع؟",
+     "expected": "30"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L10.s1.1",
+      "belief_en": "The longer decimal is bigger: 0.25 > 0.3.",
+      "belief_ar": "الرقم الأطول أكبر: 0.25 أكبر من 0.3.",
+      "fix_en": "Write 0.3 as 0.30 and shade hundred-grids: 30 squares beat 25."
+     },
+     {
+      "id": "mc.math.L10.s1.2",
+      "belief_en": "0.7 and 0.07 are the same.",
+      "belief_ar": "0.7 و0.07 زي بعض.",
+      "fix_en": "Shade 7 columns (0.7) and 7 small squares (0.07) on a hundred-grid."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Which is longer: a 0.3 m ribbon or a 0.25 m ribbon?",
+     "steps_en": [
+      "Rename 0.3 as 0.30.",
+      "Compare hundredths: 30 > 25.",
+      "So 0.3 > 0.25."
+     ],
+     "answer_en": "The 0.3 m ribbon is longer.",
+     "summary_ar": "شريط 0.3 متر = 0.30 أطول من 0.25 متر."
+    },
+    "concrete_representation": "Hundred-square grids and metre sticks marked in tenths, then decimal number lines, then place-value charts.",
+    "transfer_contexts": [
+     "Comparing sprint times like 9.8 and 9.75 seconds.",
+     "Reading 0.5 litre on a water bottle."
+    ],
+    "mastery_evidence": [
+     "Writes tenths and hundredths as fractions and decimals.",
+     "Compares and orders decimals with different numbers of places.",
+     "Places decimals on a number line."
+    ],
+    "accuracy_notes": [
+     "0.3 = 0.30 = 3/10 = 30/100.",
+     "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point."
+    ],
+    "source_refs": [
+     "CCSS 4.NF.C.5",
+     "CCSS 4.NF.C.6",
+     "CCSS 4.NF.C.7",
+     "England NC Year 4 Fractions (including decimals)",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L10.s2",
+   "name": {
+    "ar": "الربط بالكسور",
+    "en": "Fraction-decimal link"
+   },
+   "card": {
+    "skill_id": "math.L10.s2",
+    "key_idea_en": "Every fraction can be written as a decimal by thinking in tenths or hundredths: 1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2.",
+    "key_idea_ar": "أي كسر ممكن نكتبه عشري لو فكرنا بالأعشار أو الأجزاء من مية: 1/2 = 0.5، 1/4 = 0.25، 3/4 = 0.75، 1/5 = 0.2.",
+    "why_it_matters_en": "Prices, scales and percentages switch between fraction and decimal forms.",
+    "why_it_matters_ar": "الأسعار والموازين والنسب بتتنقل بين الكسر والعشري.",
+    "vocabulary": [
+     {
+      "en": "convert",
+      "ar": "يحوّل"
+     },
+     {
+      "en": "equivalent",
+      "ar": "يساوي"
+     },
+     {
+      "en": "quarter",
+      "ar": "ربع"
+     },
+     {
+      "en": "fifth",
+      "ar": "خُمس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What fraction of 100 is 25?",
+     "question_ar": "25 من 100 كسر كام؟",
+     "expected": "25/100 = 1/4"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L10.s2.1",
+      "belief_en": "1/4 = 0.4 because you copy the 4.",
+      "belief_ar": "1/4 = 0.4 عشان أنقل الـ 4.",
+      "fix_en": "Rename 1/4 as 25/100 on a hundred-grid: 25 squares = 0.25."
+     },
+     {
+      "id": "mc.math.L10.s2.2",
+      "belief_en": "0.5 is smaller than 1/2 because it has a zero.",
+      "belief_ar": "0.5 أصغر من 1/2.",
+      "fix_en": "Mark both on the same number line: they land on the same point."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hamza buys 3/4 kg of tomatoes. The scale shows decimals. What will it show?",
+     "steps_en": [
+      "3/4 = 75/100 (multiply top and bottom by 25).",
+      "75/100 = 0.75.",
+      "Scale reads 0.75 kg."
+     ],
+     "answer_en": "0.75 kg.",
+     "summary_ar": "حمزة اشترى 3/4 كيلو طماطم، الميزان هيكتب 0.75 كيلو."
+    },
+    "concrete_representation": "Money: 1/4 of a pound is 25 piasters; hundred-grids; then double number lines with fractions above and decimals below.",
+    "transfer_contexts": [
+     "Reading 0.25 kg of cheese on a deli scale.",
+     "Converting 1/2 of 100 pounds to 0.5 × 100 = 50."
+    ],
+    "mastery_evidence": [
+     "Converts halves, quarters, fifths and tenths to decimals and back.",
+     "Uses money to explain 1/4 = 0.25.",
+     "Places equivalent forms on the same point of a number line."
+    ],
+    "accuracy_notes": [
+     "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+     "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'."
+    ],
+    "source_refs": [
+     "CCSS 4.NF.C.6",
+     "CCSS 5.NBT.A.3",
+     "England NC Year 5 Fractions (decimal equivalents)",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L10.s3",
+   "name": {
+    "ar": "حسابات النقود",
+    "en": "Money calculations"
+   },
+   "card": {
+    "skill_id": "math.L10.s3",
+    "key_idea_en": "Money is a decimal system: 12.50 pounds means 12 pounds and 50 piasters. Line up the decimal points to add and subtract, and check change by adding back.",
+    "key_idea_ar": "الفلوس نظام عشري: 12.50 جنيه يعني 12 جنيه و50 قرش. نرص العلامة العشرية تحت بعض ونحن بنجمع ونطرح، ونراجع الباقي بالجمع.",
+    "why_it_matters_en": "Correct money maths prevents losing money and builds trust when buying and selling.",
+    "why_it_matters_ar": "حساب الفلوس الصح بيحمينا من الخسارة وبيبني الثقة في البيع والشرا.",
+    "vocabulary": [
+     {
+      "en": "pound",
+      "ar": "جنيه"
+     },
+     {
+      "en": "piaster",
+      "ar": "قرش"
+     },
+     {
+      "en": "total",
+      "ar": "إجمالي"
+     },
+     {
+      "en": "change",
+      "ar": "الباقي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How many piasters in 1 pound?",
+     "question_ar": "الجنيه فيه كام قرش؟",
+     "expected": "100"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L10.s3.1",
+      "belief_en": "12.5 pounds means 12 pounds and 5 piasters.",
+      "belief_ar": "12.5 جنيه يعني 12 جنيه و5 قروش.",
+      "fix_en": "12.5 = 12.50, the 5 is 5 tenths of a pound = 50 piasters."
+     },
+     {
+      "id": "mc.math.L10.s3.2",
+      "belief_en": "Line up numbers from the right, like whole numbers.",
+      "belief_ar": "أرص الأرقام من اليمين زي الأعداد الصحيحة.",
+      "fix_en": "Line up the decimal points; write 12.50 and 7.75 so tenths sit under tenths."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Retaj buys a sandwich for 12.50 pounds and a juice for 7.75 pounds. She pays 50 pounds. What is the change?",
+     "steps_en": [
+      "Total: 12.50 + 7.75 = 20.25.",
+      "Change: 50.00 - 20.25 = 29.75.",
+      "Check: 20.25 + 29.75 = 50.00."
+     ],
+     "answer_en": "29.75 pounds (29 pounds and 75 piasters).",
+     "summary_ar": "ريتاج دفعت 50 جنيه في حاجات بـ 20.25، الباقي 29.75 جنيه."
+    },
+    "concrete_representation": "Play money with piaster coins, then place-value charts with pounds and piasters, then column calculations.",
+    "transfer_contexts": [
+     "Splitting a 145.50-pound restaurant bill among 3 friends (48.50 each).",
+     "Comparing 2 offers: 3 pens for 13.50 vs 4.75 each (14.25)."
+    ],
+    "mastery_evidence": [
+     "Adds and subtracts money amounts with decimals correctly.",
+     "Finds change and checks by adding back.",
+     "Converts between pounds and piasters."
+    ],
+    "accuracy_notes": [
+     "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+     "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75."
+    ],
+    "source_refs": [
+     "CCSS 4.MD.A.2",
+     "CCSS 5.NBT.B.7",
+     "England NC Year 4 Measurement (money)",
+     "OECD PISA 2022 Financial Literacy: Money and transactions",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L10.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L10.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L10.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L10.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L10.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L10.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+    "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L10.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+    "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L10.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+    "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L10.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+    "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L10.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+    "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L10.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+    "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L10.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+    "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L10.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+    "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L10.s1",
+    "math.L10.s2",
+    "math.L10.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point.",
+    "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+    "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'.",
+    "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+    "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L10.s1",
+    "math.L10.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point.",
+    "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+    "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L10.s3",
+    "math.L10.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+    "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75.",
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L10.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L10.s1",
+    "math.L10.s2",
+    "math.L10.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "0.3 = 0.30 = 3/10 = 30/100.",
+    "Use a point as the decimal mark in English; in Arabic text keep the same Western digits and point.",
+    "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75, 1/5 = 0.2, 3/5 = 0.6, 1/10 = 0.1.",
+    "1/3 is not exactly 0.3 (it is 0.333...); avoid thirds at this level or say 'about'.",
+    "12.50 + 7.75 = 20.25; 50 - 20.25 = 29.75; 145.50 ÷ 3 = 48.50; 3 × 4.75 = 14.25.",
+    "1 pound = 100 piasters; real prices often end in .00, .25, .50 or .75."
+   ]
+  }
+ ]
+}

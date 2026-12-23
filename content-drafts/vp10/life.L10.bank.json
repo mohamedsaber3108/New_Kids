@@ -1,0 +1,246 @@
+{
+ "domain": "life",
+ "level": 10,
+ "skills": {
+  "life.L10.s1": {
+   "intro": {"ar": "يلا نتعلم نفحص: بقصد؟ تاني وتاني؟ بيجرح؟", "en": "Let's check: on purpose? Again and again? Hurts?"},
+   "worked": {"ar": "لاعبين في شات اللعبة بعتوا ملصقات وحشة عن سما تاني وتاني.", "en": "Players keep sending mean stickers about Sama in a game chat."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "التنمر الإلكتروني بيجرح أو بيخوف أو بيستبعد حد.", "en": "Cyberbullying hurts, scares or leaves someone out."}, "why": {"ar": "لأن الهدف منه إنه يجرح حد بقصد.", "en": "Because it is done to hurt someone on purpose."}, "wrong_why": {"ar": "لأنه يحدث وجها لوجه فقط.", "en": "Because it only happens face to face."}},
+    {"id": "t2", "text": {"ar": "الكلام على النت ممكن يجرح شخص حقيقي.", "en": "Online words can hurt a real person."}, "why": {"ar": "الكلام والصور بتنتشر بسرعة وبتوصل لمشاعر حقيقية.", "en": "Words and pictures spread fast and reach real feelings."}, "wrong_why": {"ar": "لأن الشاشات تمنع المشاعر.", "en": "Because screens block feelings."}},
+    {"id": "t3", "text": {"ar": "التنمر الإلكتروني بيحصل بقصد.", "en": "Cyberbullying is on purpose."}, "why": {"ar": "حد بيختار يبعت الرسالة الوحشة.", "en": "Someone chooses to send the mean message."}, "wrong_why": {"ar": "لأنه يحدث بالخطأ.", "en": "Because it happens by mistake."}},
+    {"id": "t4", "text": {"ar": "التنمر الإلكتروني بيتكرر تاني وتاني.", "en": "Cyberbullying happens again and again."}, "why": {"ar": "رسالة واحدة مش زي كل يوم.", "en": "One message is not the same as every day."}, "wrong_why": {"ar": "لأن كل رسالة غير لطيفة تحسب بنفس الشكل.", "en": "Because every unkind message counts the same."}},
+    {"id": "t5", "text": {"ar": "زمايل الفصل ممكن يتنمروا كمان.", "en": "Classmates can cyberbully too."}, "why": {"ar": "اللي يهم هو التصرف، مش مين اللي بيعمله.", "en": "It is the behaviour that matters, not who does it."}, "wrong_why": {"ar": "لأن الغرباء فقط على النت.", "en": "Because strangers are the only ones online."}},
+    {"id": "t6", "text": {"ar": "التنمر مش ذنب اللي بيتعرض له أبدا.", "en": "Bullying is never the target's fault."}, "why": {"ar": "محدش يستحق إنه يتجرح على النت.", "en": "Nobody deserves to be hurt online."}, "wrong_why": {"ar": "لأن التنمر مجرد شجار عادي.", "en": "Because it is just a normal quarrel."}},
+    {"id": "f1", "text": {"ar": "لو على النت يبقى مش تنمر بجد.", "en": "If it is online, it is not real bullying."}, "why": {"ar": "الكلام والصور على النت بتجرح ناس حقيقيين.", "en": "Online words and pictures hurt real people."}, "wrong_why": {"ar": "لأن الكلام على النت يختفي بسرعة.", "en": "Because online words disappear fast."}},
+    {"id": "f2", "text": {"ar": "طالما قال بهزر يبقى هزار.", "en": "It is just a joke if they say just kidding."}, "why": {"ar": "لو بيتكرر وبيجرح، مش هزار.", "en": "If it keeps happening and hurts, it is not a joke."}, "wrong_why": {"ar": "لأن المزاح لا يجرح أحدا أبدا.", "en": "Because jokes can never hurt anyone."}},
+    {"id": "f3", "text": {"ar": "الغرباء بس هما اللي بيتنمروا.", "en": "Only strangers cyberbully."}, "why": {"ar": "ممكن يكونوا زمايل أو ناس نعرفهم.", "en": "It can be classmates or people we know."}, "wrong_why": {"ar": "لأن الأشخاص الذين نعرفهم لطفاء دائما.", "en": "Because people we know are always kind."}},
+    {"id": "f4", "text": {"ar": "الرسايل اللي اتبعتت عن سما كانت هزار مش تنمر.", "en": "The messages sent about Sama were a joke, not cyberbullying."}, "why": {"ar": "كانت بقصد وكل يوم وبتجرح.", "en": "They were on purpose, daily and hurtful."}, "wrong_why": {"ar": "لأن الملصقات ليست كلاما.", "en": "Because stickers are not words."}},
+    {"id": "f5", "text": {"ar": "لو اللي اتنمر عليه زعلان، يبقى ذنبه.", "en": "If the target is sad, it is their own fault."}, "why": {"ar": "التنمر مش ذنب اللي بيتعرض له أبدا.", "en": "Bullying is never the target's fault."}, "wrong_why": {"ar": "لأن الحزن يحدث فقط عندما نخسر في اللعبة.", "en": "Because sadness only comes from losing a game."}},
+    {"id": "f6", "text": {"ar": "إبعاد حد عن الألعاب مش تنمر أبدا.", "en": "Leaving someone out of games is never bullying."}, "why": {"ar": "الإبعاد بقصد وتاني وتاني ممكن يبقى تنمر.", "en": "Leaving out on purpose, again and again, can be bullying."}, "wrong_why": {"ar": "لأن الألعاب للمتعة فقط.", "en": "Because games are only for fun."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "ملصقات وحشة عن سما كل يوم وبتتشال من الألعاب. ده إيه؟", "en": "Mean stickers about Sama come daily, and she is removed. What is it?"}, "options": [
+      {"id": "a", "text": {"ar": "مزحة بين الأصدقاء", "en": "A funny joke among friends"}},
+      {"id": "b", "text": {"ar": "تنمر إلكتروني يتكرر بقصد", "en": "Cyberbullying that repeats on purpose"}},
+      {"id": "c", "text": {"ar": "قاعدة جديدة للمجموعة", "en": "A new rule for the group"}}], "answer": "b", "explain": {"ar": "بقصد وكل يوم وبيجرح، يبقى تنمر.", "en": "On purpose, daily and hurtful, so it is bullying."}},
+    {"id": "c2", "stem": {"ar": "لاعب بعت رسالة واحدة وحشة بالغلط واعتذر. هل ده تنمر؟", "en": "One player sends one unkind message by mistake and says sorry. Is it cyberbullying?"}, "options": [
+      {"id": "a", "text": {"ar": "غالبا لا: لم تتكرر ولم تكن مقصودة", "en": "Probably not: it was not repeated or planned"}},
+      {"id": "b", "text": {"ar": "نعم، أي رسالة غير لطيفة تنمر دائما", "en": "Yes, any unkind message is always bullying"}},
+      {"id": "c", "text": {"ar": "نعم، لأنها حدثت على النت أصلا", "en": "Yes, because it happened online at all"}}], "answer": "a", "explain": {"ar": "مش بقصد ومش بتتكرر، فمش تنمر.", "en": "Not on purpose and not repeated, so not bullying."}},
+    {"id": "c3", "stem": {"ar": "أي سؤال من أسئلة الفحص الثلاثة؟", "en": "Which question is part of the three-question check?"}, "options": [
+      {"id": "a", "text": {"ar": "هل هو بقصد؟", "en": "Is it on purpose?"}},
+      {"id": "b", "text": {"ar": "هل الرسالة طويلة؟", "en": "Is it a long message?"}},
+      {"id": "c", "text": {"ar": "هل هو في مجموعة شات؟", "en": "Is it in a group chat?"}}], "answer": "a", "explain": {"ar": "الأسئلة: بقصد؟ بيتكرر؟ بيجرح أو بيستبعد؟", "en": "The questions: on purpose? repeated? hurts or leaves out?"}},
+    {"id": "c4", "stem": {"ar": "حد قال بهزر، بس الكلام بيجرح كل يوم. إيه الصح؟", "en": "Someone says just kidding, but it hurts every day. What is true?"}, "options": [
+      {"id": "a", "text": {"ar": "هو مزحة لأنه قال ذلك", "en": "It is a joke because they said so"}},
+      {"id": "b", "text": {"ar": "ليس مزحة إذا استمر الأذى", "en": "It is not a joke if it keeps hurting"}},
+      {"id": "c", "text": {"ar": "الغرباء فقط يجرحون", "en": "Only strangers can hurt"}}], "answer": "b", "explain": {"ar": "لو بيجرح وبيتكرر، مش هزار.", "en": "If it hurts and repeats, it is not a joke."}},
+    {"id": "c5", "stem": {"ar": "حساب مزيف بيتظاهر إنه زميل وبينشر كلام وحش. ده إيه؟", "en": "A fake account pretends to be a classmate and posts mean things. What is it?"}, "options": [
+      {"id": "a", "text": {"ar": "إنه مجرد مقلب بريء", "en": "It is only a harmless prank"}},
+      {"id": "b", "text": {"ar": "ليس حقيقيا لأن الحساب مزيف", "en": "It is not real because the account is fake"}},
+      {"id": "c", "text": {"ar": "ممكن يكون تنمرا ويجرح شخصا", "en": "It can be cyberbullying and hurt a person"}}], "answer": "c", "explain": {"ar": "الحساب مزيف بس الجرح حقيقي.", "en": "The account is fake, but the hurt is real."}},
+    {"id": "c6", "stem": {"ar": "سما بتستلم رسايل وحشة كل يوم. على مين المسؤولية؟", "en": "Sama gets mean messages every day. Who is responsible for the bullying?"}, "options": [
+      {"id": "a", "text": {"ar": "كل اللاعبين بالتساوي", "en": "All the players equally"}},
+      {"id": "b", "text": {"ar": "الشخص الذي يرسلها تكرارا", "en": "The person who keeps sending them"}},
+      {"id": "c", "text": {"ar": "لا أحد، هو سوء حظ", "en": "Nobody, it is just bad luck"}}], "answer": "b", "explain": {"ar": "المسؤول هو اللي بيجرح، مش اللي بيتجرح.", "en": "The one who hurts is responsible, not the one who is hurt."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب أسئلة الفحص الثلاثة بترتيب البطاقة، وبعدها النتيجة.", "en": "Put the three check questions in card order, then the result."}, "items": [
+      {"id": "i1", "text": {"ar": "هل هو بقصد؟ نعم، الرسائل عنها.", "en": "Is it on purpose? Yes, the messages are about her."}},
+      {"id": "i2", "text": {"ar": "هل يتكرر؟ نعم، كل يوم هذا الأسبوع.", "en": "Is it again and again? Yes, every day this week."}},
+      {"id": "i3", "text": {"ar": "هل يجرح أو يستبعد؟ نعم، هي حزينة ومستبعدة.", "en": "Does it hurt or leave out? Yes, she is sad and removed."}},
+      {"id": "i4", "text": {"ar": "إذن هو تنمر إلكتروني وليس مزحة عابرة.", "en": "So it is cyberbullying, not a one-time joke."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات فحص رسالة.", "en": "Order the steps of checking a message."}, "items": [
+      {"id": "i1", "text": {"ar": "أقرأ الرسالة التي ضايقتني.", "en": "I read the message that bothers me."}},
+      {"id": "i2", "text": {"ar": "أسأل الأسئلة الثلاثة في بطاقة الفحص.", "en": "I ask the three questions on the check card."}},
+      {"id": "i3", "text": {"ar": "أنظر هل الإجابات الثلاث نعم.", "en": "I see if all three answers are yes."}},
+      {"id": "i4", "text": {"ar": "أقرر هل هي تنمر إلكتروني.", "en": "I decide if it is cyberbullying."}}]}
+   ],
+   "hints": [
+    {"ar": "كم مرة يحدث الأمر ولماذا؟", "en": "How often does it happen, and why?"},
+    {"ar": "هل يشعر الشخص بالحزن أو بالإبعاد؟", "en": "Does the person feel sad or left out?"},
+    {"ar": "ما أسئلة بطاقة الفحص؟", "en": "What are the check card questions?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي ممكن أسأله لنفسي لو وصلتني رسالة وحشة؟", "en": "What can I ask myself if a mean message arrives?"},
+    {"ar": "مين الكبير اللي ممكن أروح له؟", "en": "Which trusted adult could I go to?"}
+   ]
+  },
+  "life.L10.s2": {
+   "intro": {"ar": "يلا نتعلم أربع خطوات آمنة.", "en": "Let's learn four safe steps."},
+   "worked": {"ar": "أنس مردش، صور الرسايل مع ماما، عمل بلوك، وقالوا للمدرس.", "en": "Anas did not reply. He took screenshots with mum, blocked, and they told the teacher."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "لو اتنمر عليا، مبردش.", "en": "If I am cyberbullied, I do not reply."}, "why": {"ar": "الرد غالبا بيكبر الموضوع.", "en": "Replying often makes it bigger."}, "wrong_why": {"ar": "لأن الرد ممنوع في الألعاب.", "en": "Because replying is not allowed in games."}},
+    {"id": "t2", "text": {"ar": "بحفظ الرسايل مع حد كبير بثق فيه.", "en": "I save the messages with a trusted adult."}, "why": {"ar": "الكبار محتاجين دليل عشان يساعدوا ويبلغوا.", "en": "Adults need evidence to help and report."}, "wrong_why": {"ar": "لأن الرسايل المحفوظة توقف المتنمر وحدها.", "en": "Because saved messages stop the bully alone."}},
+    {"id": "t3", "text": {"ar": "أقدر أعمل بلوك للي بيبعت رسايل وحشة.", "en": "I can block the person who sends mean messages."}, "why": {"ar": "البلوك بيمنعه يوصل ليا.", "en": "Blocking stops them from reaching me."}, "wrong_why": {"ar": "لأن المحظور يفقد حسابه.", "en": "Because blocked people lose their account."}},
+    {"id": "t4", "text": {"ar": "بقول لحد كبير بثق فيه.", "en": "I tell a trusted adult."}, "why": {"ar": "هو يقدر يساعد ويكلم المدرسة أو التطبيق.", "en": "They can help and talk to school or the app."}, "wrong_why": {"ar": "لأن الكبار يعاقبون المرسل فورا.", "en": "Because adults punish the sender right away."}},
+    {"id": "t5", "text": {"ar": "أنس صور الرسايل بمساعدة ماما.", "en": "Anas took screenshots with his mum's help."}, "why": {"ar": "حفظ الدليل أأمن مع حد كبير.", "en": "Saving evidence is safer with an adult."}, "wrong_why": {"ar": "لأن لقطات الشاشة تمسح الرسايل.", "en": "Because screenshots delete the messages."}},
+    {"id": "t6", "text": {"ar": "الخطوات الأربع: أتوقف عن الرد، أحفظ، أحظر، أقول.", "en": "The four steps are stop, save, block, tell."}, "why": {"ar": "بتحميني وبتدي الكبار دليل.", "en": "They keep me safe and give adults evidence."}, "wrong_why": {"ar": "لأن الخطوات للألعاب فقط.", "en": "Because the steps are only for games."}},
+    {"id": "f1", "text": {"ar": "لو رديت بكلام وحش هيبطل.", "en": "Replying with mean words will stop it."}, "why": {"ar": "الرد غالبا بيكبر الموضوع.", "en": "Replying often makes it bigger."}, "wrong_why": {"ar": "لأن الكلام الوحش يخوف المرسل.", "en": "Because mean words scare the sender."}},
+    {"id": "f2", "text": {"ar": "أحسن حاجة أمسح كل الرسايل.", "en": "Deleting all the messages is the best thing."}, "why": {"ar": "بحفظها الأول مع كبير عشان يساعدوني.", "en": "I save them first with an adult so they can help."}, "wrong_why": {"ar": "لأن الرسايل الممسوحة لا يمكن إيجادها.", "en": "Because deleted messages cannot be found."}},
+    {"id": "f3", "text": {"ar": "أبعت الرسايل الوحشة لأصحابي.", "en": "I should send the mean messages to my friends."}, "why": {"ar": "الدليل بيتعرض لحد كبير بثق فيه بس.", "en": "Evidence is shown only to a trusted adult."}, "wrong_why": {"ar": "لأن الأصدقاء يحتاجون رؤية الدليل.", "en": "Because friends need to see the proof."}},
+    {"id": "f4", "text": {"ar": "أتصرف لوحدي ومقولش لحد.", "en": "I should handle it alone and tell nobody."}, "why": {"ar": "حد كبير بثق فيه يقدر يحميني.", "en": "A trusted adult can help me stay safe."}, "wrong_why": {"ar": "لأن الإخبار يزيد الموضوع سوءا.", "en": "Because telling makes it worse."}},
+    {"id": "f5", "text": {"ar": "لو عملت بلوك يبقى ارتكبت خطأ.", "en": "Blocking means I did something wrong."}, "why": {"ar": "البلوك اختيار آمن، مش خطأ.", "en": "Blocking is a safe choice, not a mistake."}, "wrong_why": {"ar": "لأن المذنبين فقط يحظرون.", "en": "Because only guilty people block."}},
+    {"id": "f6", "text": {"ar": "لو حد طلب صورتي في الشات، أبعتها.", "en": "If someone asks for my photo in a chat, I send it."}, "why": {"ar": "مبعتش صوري، وأقول لحد كبير.", "en": "I do not send photos; I tell an adult."}, "wrong_why": {"ar": "لأن الرفض قلة أدب.", "en": "Because refusing is rude."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "لاعب بيبعت رسايل وحشة كل يوم. أول خطوة آمنة إيه؟", "en": "A player sends mean messages every day. What is the first safe step?"}, "options": [
+      {"id": "a", "text": {"ar": "أرد بكلام أسوأ", "en": "Reply with even meaner words"}},
+      {"id": "b", "text": {"ar": "أمسح كل شيء فورا", "en": "Delete everything right away"}},
+      {"id": "c", "text": {"ar": "لا أرد على الرسائل", "en": "Do not reply to the messages"}}], "answer": "c", "explain": {"ar": "الرد بيكبر الموضوع، فمبردش.", "en": "Replying makes it bigger, so I do not reply."}},
+    {"id": "c2", "stem": {"ar": "نفسي أحتفظ بدليل الرسايل الوحشة. إيه الأأمن؟", "en": "I want to keep proof of the mean messages. What is safest?"}, "options": [
+      {"id": "a", "text": {"ar": "ألتقط لقطات شاشة مع كبير أثق به", "en": "Take screenshots with a trusted adult"}},
+      {"id": "b", "text": {"ar": "أرسلها إلى كل أصحابي", "en": "Send them to all my friends"}},
+      {"id": "c", "text": {"ar": "أنشرها في مجموعة الفصل", "en": "Post them in the class group"}}], "answer": "a", "explain": {"ar": "الدليل بيتحفظ مع كبير بس.", "en": "Evidence is saved only with an adult."}},
+    {"id": "c3", "stem": {"ar": "الرسايل الوحشة بتيجي من نفس اللاعب.", "en": "The mean messages keep coming from the same player."}, "options": [
+      {"id": "a", "text": {"ar": "أترك الشات مفتوحا وأنتظر", "en": "Keep the chat open and wait"}},
+      {"id": "b", "text": {"ar": "أحظر اللاعب", "en": "Block the player"}},
+      {"id": "c", "text": {"ar": "أرد وأطلب منه التوقف", "en": "Reply to ask them to stop"}}], "answer": "b", "explain": {"ar": "البلوك بيمنعه يوصل ليا.", "en": "Blocking stops them from reaching me."}},
+    {"id": "c4", "stem": {"ar": "مرديتش، وحفظت الرسايل مع كبير، وعملت بلوك. آخر خطوة إيه؟", "en": "I did not reply, saved the messages with an adult and blocked. What is the last step?"}, "options": [
+      {"id": "a", "text": {"ar": "أرد وأطلب منه التوقف", "en": "Reply and ask them to stop"}},
+      {"id": "b", "text": {"ar": "أكمل الكلام معه", "en": "Keep chatting with them"}},
+      {"id": "c", "text": {"ar": "أخبر المعلم أو كبيرا أثق به", "en": "Tell the teacher or a trusted adult"}}], "answer": "c", "explain": {"ar": "آخر خطوة إني أقول لكبير.", "en": "The last step is to tell an adult."}},
+    {"id": "c5", "stem": {"ar": "تعليقات وحشة بتضايقني في تطبيق أطفال. أقول لمين؟", "en": "Mean comments upset me in a kids' app. Who do I tell?"}, "options": [
+      {"id": "a", "text": {"ar": "كبير أثق به، مثل أحد الوالدين أو المعلم", "en": "A trusted adult, like a parent or teacher"}},
+      {"id": "b", "text": {"ar": "الشخص الذي كتب التعليقات وحده", "en": "Only the person who wrote the comments"}},
+      {"id": "c", "text": {"ar": "لا أحد، أظن أنه سيمر قريبا", "en": "Nobody, I think it will pass soon"}}], "answer": "a", "explain": {"ar": "الكبير اللي بثق فيه يقدر يساعدني.", "en": "A trusted adult can help me."}},
+    {"id": "c6", "stem": {"ar": "حد في الشات طلب صوري وقال خليها سر. أعمل إيه؟", "en": "Someone in a chat asks for my photos. They say keep it secret. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أرسل صورة لأكون ودودا", "en": "Send one photo to be friendly"}},
+      {"id": "b", "text": {"ar": "لا أرسل وأخبر كبيرا أثق به", "en": "Do not send, and tell a trusted adult"}},
+      {"id": "c", "text": {"ar": "أرسل صورة بعد أن يعدني بحفظ السر", "en": "Send a photo after they promise to keep it secret"}}], "answer": "b", "explain": {"ar": "مبعتش صور، وأقول لكبير يتواصل مع المدرسة.", "en": "I send no photos; an adult can contact the school."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات أنس الأربع.", "en": "Put Anas's four steps in order."}, "items": [
+      {"id": "i1", "text": {"ar": "أنس لا يرد على الرسائل.", "en": "Anas does not reply."}},
+      {"id": "i2", "text": {"ar": "يصور الرسائل بمساعدة أمه.", "en": "He takes screenshots with his mum."}},
+      {"id": "i3", "text": {"ar": "يحظر اللاعب الذي يرسلها.", "en": "He blocks the player."}},
+      {"id": "i4", "text": {"ar": "يخبر هو وأمه المعلم بما حدث.", "en": "He and his mum tell the teacher."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات بطاقة اليد عند تعليق وحش.", "en": "Order the hand-sign steps for a mean comment."}, "items": [
+      {"id": "i1", "text": {"ar": "لا أرد على التعليق.", "en": "I do not reply to the comment."}},
+      {"id": "i2", "text": {"ar": "أحفظه بلقطة شاشة مع كبير أثق به.", "en": "I save it with a screenshot with a trusted adult."}},
+      {"id": "i3", "text": {"ar": "أحظر الحساب.", "en": "I block the account."}},
+      {"id": "i4", "text": {"ar": "أخبر المعلم أو أبلغ مع الكبير.", "en": "I tell the teacher or report with the adult."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الخطوات الأربع في بطاقة اليد.", "en": "Look at the four steps on the hand sign."},
+    {"ar": "أي خطوة من الأربع يتكلم عنها الموقف؟", "en": "Which of the four steps is this about?"},
+    {"ar": "استبعد الاختيار الخطر أو الذي يخفي الدليل.", "en": "Rule out the choice that is risky or hides the proof."}
+   ],
+   "reflect": [
+    {"ar": "إيه الخطوة اللي هتفتكرها لو وصلتني رسالة وحشة؟", "en": "Which step will I remember if a mean message arrives?"},
+    {"ar": "مين الكبير اللي هقول له؟", "en": "Which trusted adult will I tell?"}
+   ]
+  },
+  "life.L10.s3": {
+   "intro": {"ar": "يلا نتعلم نساند ونبلغ.", "en": "Let's learn how to help and report."},
+   "worked": {"ar": "حسن مشاركش الصورة، وطمن ميرنا، وقال لباباه والمدرس، وبلغ.", "en": "Hassan did not share it. He cheered Mirna up, told his dad and teacher, and reported."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "البلاغ بيحمي حد.", "en": "Reporting keeps someone safe."}, "why": {"ar": "بيجيب مساعدة للي بيتجرح.", "en": "It brings help to the person being hurt."}, "wrong_why": {"ar": "لأن البلاغ يوقع المرسل في مشكلة.", "en": "Because reports get the sender in trouble."}},
+    {"id": "t2", "text": {"ar": "البلاغ مش وشاية.", "en": "Reporting is not snitching."}, "why": {"ar": "الوشاية بتوقع حد في مشكلة، والبلاغ بيحمي حد.", "en": "Snitching gets someone in trouble; reporting keeps someone safe."}, "wrong_why": {"ar": "لأن الاثنين نفس الشيء.", "en": "Because both mean the same thing."}},
+    {"id": "t3", "text": {"ar": "اللي شايف ممكن يبقى بيساند.", "en": "A bystander can become an upstander."}, "why": {"ar": "مبيشيرش، بيساند ويقول لكبير.", "en": "They do not share, they support and tell an adult."}, "wrong_why": {"ar": "لأن من يساند أكبر سنا.", "en": "Because upstanders are older children."}},
+    {"id": "t4", "text": {"ar": "أقدر أبعت رسالة لطيفة خاصة للي اتجرح.", "en": "I can send the target a kind private message."}, "why": {"ar": "المساندة بتوريه إنه مش لوحده.", "en": "Support shows they are not alone."}, "wrong_why": {"ar": "لأن الرسالة توقف التنمر وحدها.", "en": "Because a message stops the bullying alone."}},
+    {"id": "t5", "text": {"ar": "أقول لكبير أثق فيه، وهو يبلغ بحرص.", "en": "I tell a trusted adult who can report carefully."}, "why": {"ar": "السكوت بيخلي الموضوع يستمر.", "en": "Staying quiet lets it go on."}, "wrong_why": {"ar": "لأن الكبار يعرفون دائما.", "en": "Because adults always know already."}},
+    {"id": "t6", "text": {"ar": "حسن بلغ بزرار التطبيق مع باباه.", "en": "Hassan reported with the app's button and his dad."}, "why": {"ar": "البلاغ مع كبير آمن.", "en": "Reporting with an adult is safe."}, "wrong_why": {"ar": "لأن الزرار يعمل من غير كبار فقط.", "en": "Because the button only works without adults."}},
+    {"id": "f1", "text": {"ar": "البلاغ يعني بوشي بزميلي.", "en": "Reporting is snitching on a classmate."}, "why": {"ar": "البلاغ بيحمي حد، والوشاية لتوريط حد.", "en": "Reporting keeps someone safe; snitching gets someone in trouble."}, "wrong_why": {"ar": "لأن الزملاء يحلون كل شيء وحدهم.", "en": "Because classmates should solve everything alone."}},
+    {"id": "f2", "text": {"ar": "لو بلغت الموضوع هيكبر.", "en": "If I report, things will get worse."}, "why": {"ar": "كبير بثق فيه يقدر يبلغ بحرص.", "en": "A trusted adult can report carefully."}, "wrong_why": {"ar": "لأن الإبلاغ يلفت الانتباه دائما.", "en": "Because reporting always draws attention."}},
+    {"id": "f3", "text": {"ar": "طالما الموضوع مش بيحصل معايا أنا، يبقى مش شغلي.", "en": "If it is not happening to me, it is not my business."}, "why": {"ar": "اللي شايف يقدر يساعد: مبيشيرش ويساند ويقول.", "en": "Bystanders can help: do not share, support, tell."}, "wrong_why": {"ar": "لأن المستهدف وحده هو من يبلغ.", "en": "Because only the target can report."}},
+    {"id": "f4", "text": {"ar": "الضحك على صورة بتتريق على حد عادي لو مشيرتهاش.", "en": "Laughing at a mean picture is fine if I do not share it."}, "why": {"ar": "مبضحكش ومبشيرش، ده اللي يساعد.", "en": "Not laughing and not sharing is how I help."}, "wrong_why": {"ar": "لأن الضحك لا يؤذي أحدا.", "en": "Because laughing does no harm."}},
+    {"id": "f5", "text": {"ar": "أواجه المتنمرين لوحدي.", "en": "I should face the bullies alone."}, "why": {"ar": "أقول لحد كبير ومبواجهش لوحدي.", "en": "I tell a trusted adult; I do not face them alone."}, "wrong_why": {"ar": "لأن المتنمر سيخاف من الطفل وحده.", "en": "Because the bully will be scared of a child alone."}},
+    {"id": "f6", "text": {"ar": "السكوت بيخلي التنمر يوقف.", "en": "Staying quiet makes the bullying stop."}, "why": {"ar": "السكوت بيخلي الموضوع يستمر.", "en": "Staying quiet lets it go on."}, "wrong_why": {"ar": "لأن المتنمرين يملون من الصمت.", "en": "Because bullies get bored of silence."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "شفت زمايل بينشروا صورة بتتريق على حد. أعمل إيه؟", "en": "I see classmates sharing a mean picture of someone. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "لا أشاركها وأخبر كبيرا", "en": "Do not share it, and tell an adult"}},
+      {"id": "b", "text": {"ar": "أشاركها مع صديق واحد", "en": "Share it with one friend"}},
+      {"id": "c", "text": {"ar": "أضحك لكن لا أشاركها", "en": "Laugh but do not share"}}], "answer": "a", "explain": {"ar": "مبشيرش، وبقول لكبير.", "en": "I do not share, and I tell an adult."}},
+    {"id": "c2", "stem": {"ar": "حد بيتعرض لتنمر في جروب الفصل. أساعد إزاي؟", "en": "Someone is targeted in a class group. How can I help?"}, "options": [
+      {"id": "a", "text": {"ar": "أبتعد عن الموضوع وأكمل التصفح", "en": "Stay out of it and keep scrolling"}},
+      {"id": "b", "text": {"ar": "أرد على المتنمرين بغضب وبسرعة", "en": "Reply to the bullies angrily and quickly"}},
+      {"id": "c", "text": {"ar": "أرسل رسالة لطيفة وأخبر كبيرا", "en": "Send a kind message, tell an adult"}}], "answer": "c", "explain": {"ar": "المساندة وكبير بيساعدوا.", "en": "Support and an adult both help."}},
+    {"id": "c3", "stem": {"ar": "حد من زمايلي بيقول البلاغ وشاية. إيه الصح؟", "en": "A classmate says reporting is snitching. What is true?"}, "options": [
+      {"id": "a", "text": {"ar": "هو محق، البلاغ وشاية", "en": "They are right, reporting is snitching"}},
+      {"id": "b", "text": {"ar": "البلاغ يحمي شخصا", "en": "Reporting keeps someone safe"}},
+      {"id": "c", "text": {"ar": "البلاغ يزيد الأمور سوءا فقط", "en": "Reporting only makes things worse"}}], "answer": "b", "explain": {"ar": "البلاغ بيحمي حد.", "en": "Reporting keeps someone safe."}},
+    {"id": "c4", "stem": {"ar": "عندي قلق إن البلاغ يزود الموضوع. أعمل إيه؟", "en": "I worry that reporting will make things worse. What do I do?"}, "options": [
+      {"id": "a", "text": {"ar": "أخبر كبيرا أثق به ليبلغ بحرص", "en": "Tell a trusted adult to report carefully"}},
+      {"id": "b", "text": {"ar": "أسكت وأتمنى أن يزول الأمر", "en": "Stay quiet and hope it goes away"}},
+      {"id": "c", "text": {"ar": "أواجه المتنمرين لوحدي وجها لوجه", "en": "Confront the bullies alone, face to face"}}], "answer": "a", "explain": {"ar": "الكبير يبلغ بحرص والسكوت بيخلي الموضوع يستمر.", "en": "An adult reports carefully; silence lets it go on."}},
+    {"id": "c5", "stem": {"ar": "لاعب بيتبعد عن اللعبة بقصد. إيه تصرف المساند؟", "en": "A player is excluded on purpose in a game. What does an upstander do?"}, "options": [
+      {"id": "a", "text": {"ar": "أتجاهل الأمر وأكمل اللعب", "en": "Ignore it and carry on playing"}},
+      {"id": "b", "text": {"ar": "أنضم وأساعد على إبعاده", "en": "Join in and help to exclude them"}},
+      {"id": "c", "text": {"ar": "أدعو اللاعب وأخبر كبيرا", "en": "Invite the player and tell an adult"}}], "answer": "c", "explain": {"ar": "المساند بيدعو وبيقول لكبير.", "en": "An upstander invites and tells an adult."}},
+    {"id": "c6", "stem": {"ar": "في التطبيق رسالة بتضايقني. أي زر أستخدمه مع كبير أثق به؟", "en": "A message in the app upsets me. Which button can I use with a trusted adult?"}, "options": [
+      {"id": "a", "text": {"ar": "زر الإعجاب في التطبيق", "en": "The like button in the app"}},
+      {"id": "b", "text": {"ar": "زر الإبلاغ في التطبيق", "en": "The report button in the app"}},
+      {"id": "c", "text": {"ar": "زر المشاركة في التطبيق", "en": "The share button in the app"}}], "answer": "b", "explain": {"ar": "زر الإبلاغ هو اللي بيبلغ.", "en": "The report button is the one that reports."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب ما فعله حسن.", "en": "Put what Hassan did in order."}, "items": [
+      {"id": "i1", "text": {"ar": "لا يعجب ولا يشارك ولا يضحك.", "en": "He does not like, share or laugh at it."}},
+      {"id": "i2", "text": {"ar": "يرسل لميرنا رسالة لطيفة خاصة.", "en": "He sends Mirna a kind private message."}},
+      {"id": "i3", "text": {"ar": "يخبر أباه ومعلم الفصل.", "en": "He tells his dad and the class teacher."}},
+      {"id": "i4", "text": {"ar": "يستخدم زر الإبلاغ مع أبيه.", "en": "He uses the report button with his dad."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات اللي بيساند.", "en": "Order the steps of an upstander."}, "items": [
+      {"id": "i1", "text": {"ar": "أرى صورة مؤذية في مجموعة.", "en": "I see a mean picture in a group."}},
+      {"id": "i2", "text": {"ar": "أرسل رسالة لطيفة لمن تأذى.", "en": "I send a kind message to the person hurt."}},
+      {"id": "i3", "text": {"ar": "أخبر كبيرا أثق به.", "en": "I tell a trusted adult."}},
+      {"id": "i4", "text": {"ar": "أبلغ بزر الإبلاغ مع الكبير.", "en": "I report with the report button with the adult."}}]}
+   ],
+   "hints": [
+    {"ar": "ما الذي يساعد الشخص المتأذي؟", "en": "What would help the person being hurt?"},
+    {"ar": "تذكر الفرق بين المتفرج والمساند.", "en": "Remember the difference between a bystander and an upstander."},
+    {"ar": "اسأل نفسك: هل يحمي هذا الاختيار الشخص المتأذي ويبقيني آمنا؟", "en": "Ask: does this choice protect the hurt person and keep me safe?"}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي هعمله لو شفت رسالة وحشة لحد؟", "en": "What will I do if I see a mean message about someone?"},
+    {"ar": "إزاي ممكن أبقى مساند؟", "en": "How can I be an upstander?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "خطة ملصق لمساحة لطيفة على الإنترنت", "en": "Our kind online space poster plan"},
+  "stem": {"ar": "نخطط ملصقا لمعرض العلوم بترتيب الدروس.", "en": "Plan a science fair poster in the order of the lessons."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "أشرح كيف نتعرف على التنمر الإلكتروني.", "en": "Explain how to recognise cyberbullying."}},
+   {"id": "p2", "text": {"ar": "أعرض الخطوات الأربع: أتوقف عن الرد، أحفظ، أحظر، أقول.", "en": "Show the four safe steps: stop, save, block, tell."}},
+   {"id": "p3", "text": {"ar": "أعرض كيف نساند ونبلغ.", "en": "Show how to support and report."}},
+   {"id": "p4", "text": {"ar": "أدعو الزوار ليجعلوا مساحاتنا لطيفة.", "en": "Invite visitors to keep our spaces kind."}}
+  ],
+  "hints": [
+   {"ar": "ما الذي يجب أن يعرفه الزائر أولا؟", "en": "What must a visitor know first?"},
+   {"ar": "ما الذي يأتي بعد أن نعرف كيف نتصرف؟", "en": "What comes after we know how to act?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مخيم الصحراء", "en": "Desert camp"}, "stem": {"ar": "في المخيم، لاعب في الشات بيبعت رسايل وحشة كل يوم. أعمل إيه؟", "en": "At camp, a player in a game chat sends mean messages every day. What do I do?"}, "options": [
+    {"id": "a", "text": {"ar": "أرد عليه بكلام قاس أيضا", "en": "Reply to them with angry words too"}},
+    {"id": "b", "text": {"ar": "لا أرد، أحفظ، أحظر، وأقول", "en": "Do not reply; save, block and tell"}},
+    {"id": "c", "text": {"ar": "أمسح كل شيء ولا أخبر أحدا أبدا", "en": "Delete everything and tell nobody at all"}}], "answer": "b", "explain": {"ar": "أتوقف عن الرد وأحفظ وأحظر وأقول: الخطوات الأربع.", "en": "Stop, save, block, tell: the four steps."}},
+  {"id": "x2", "title": {"ar": "مصيف على البحر", "en": "Beach summer"}, "stem": {"ar": "على الشاطئ شفت صورة معدلة بتتريق على حد بتتنقل بين الناس. أعمل إيه؟", "en": "At the beach, I see a mean edited photo going around. What do I do?"}, "options": [
+    {"id": "a", "text": {"ar": "أشاركها مع أصدقائي ليروها", "en": "Share it with my friends to see"}},
+    {"id": "b", "text": {"ar": "أضحك منها وأكمل التصفح", "en": "Laugh at it and keep scrolling"}},
+    {"id": "c", "text": {"ar": "لا أشاركها وأساند الشخص وأخبر كبيرا", "en": "Do not share, support them, tell an adult"}}], "answer": "c", "explain": {"ar": "أنا مساند: مش بشارك وببلغ مع كبير.", "en": "I am an upstander: no sharing, and I report with an adult."}}
+ ],
+ "simulation": {
+  "title": {"ar": "اختيار آمن أم يحتاج تغيير؟", "en": "Safe choice or needs a change?"},
+  "stem": {"ar": "صنف الاختيارات الستة في الصندوق المناسب.", "en": "Sort the six choices into the right box."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "اختيار آمن", "en": "Safe choice"}},
+   {"id": "no", "text": {"ar": "يحتاج إلى تغيير", "en": "Needs a change"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "أرد بكلام قاس", "en": "Reply with mean words"}},
+   {"id": "m2", "text": {"ar": "لا أرد على الرسائل المؤذية", "en": "Do not reply to mean messages"}},
+   {"id": "m3", "text": {"ar": "أقول لكبير أثق به", "en": "Tell a trusted adult"}},
+   {"id": "m4", "text": {"ar": "أشارك صورة مؤذية", "en": "Share a mean picture"}},
+   {"id": "m5", "text": {"ar": "أقول إنه مجرد هزار وهو يجرح", "en": "Say it is a joke when it hurts"}},
+   {"id": "m6", "text": {"ar": "أساند الشخص الذي تأذى", "en": "Support the person who was hurt"}}
+  ],
+  "bins": {"yes": ["m2", "m3", "m6"], "no": ["m1", "m4", "m5"]},
+  "hints": [
+   {"ar": "هل هذا يحمي شخصا ولا يؤذيه؟", "en": "Does this protect a person and not hurt them?"},
+   {"ar": "هل هو عن التعرف أو التصرف أو الإبلاغ؟", "en": "Is it about recognising, responding or reporting?"}
+  ]
+ }
+}

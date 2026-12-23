@@ -1,0 +1,758 @@
+{
+ "domain": "code",
+ "level": 10,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L10.s1",
+   "name": {
+    "ar": "يصنع قطعته",
+    "en": "Make your own block"
+   },
+   "card": {
+    "skill_id": "code.L10.s1",
+    "key_idea_en": "I can make my own block that holds a set of steps, and then use it by its name.",
+    "key_idea_ar": "أقدر أعمل قطعة بتاعتي جواها كذا خطوة، وأستخدمها باسمها.",
+    "why_it_matters_en": "My own blocks make programs shorter and easier to read.",
+    "why_it_matters_ar": "القطع اللي بعملها بتخلي البرنامج أقصر وأسهل في القراية.",
+    "vocabulary": [
+     {
+      "en": "my block",
+      "ar": "قطعتي"
+     },
+     {
+      "en": "define",
+      "ar": "يعرّف"
+     },
+     {
+      "en": "use (call)",
+      "ar": "يستخدم"
+     },
+     {
+      "en": "function",
+      "ar": "دالة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does repeat 4 [move 50, turn 90] draw?",
+     "question_ar": "تكرار 4 [تحرك 50، لف 90] بيرسم إيه؟",
+     "expected": "A square."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L10.s1.1",
+      "belief_en": "Defining a block runs it straight away.",
+      "belief_ar": "لما أعرّف القطعة هي بتشتغل على طول.",
+      "fix_en": "Define a 'jump' block and click the flag: nothing jumps until the block is used in a script."
+     },
+     {
+      "id": "mc.code.L10.s1.2",
+      "belief_en": "A new block can only be used once.",
+      "belief_ar": "القطعة الجديدة تتستخدم مرة واحدة بس.",
+      "fix_en": "Use 'jump' in two scripts (key press and touching a coin) and see it works in both."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hamza makes a block 'jump': [change y by 50] [wait 0.2] [change y by -50].",
+     "steps_en": [
+      "Define jump: the steps are stored, nothing moves yet.",
+      "Script: [when space pressed] [jump].",
+      "Press space: the 3 steps run, the player goes up and down.",
+      "Script 2: [when touching spring] [jump] [jump]: the player jumps twice."
+     ],
+     "answer_en": "Defining stores the steps; using the name runs them.",
+     "summary_ar": "حمزة عرّف 'نط' مرة، واستخدمها في أكتر من مكان."
+    },
+    "concrete_representation": "A recipe card titled 'make tea' kept in a drawer: saying 'make tea' means doing all the card's steps.",
+    "transfer_contexts": [
+     "'Get ready for bed' means: brush teeth, pyjamas, lights off.",
+     "A family word for a routine, like 'prepare the sofra'."
+    ],
+    "mastery_evidence": [
+     "Defines a custom block with a clear name.",
+     "Calls it from at least two places.",
+     "Explains that defining does not run the steps."
+    ],
+    "accuracy_notes": [
+     "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+     "In Scratch 'My Blocks' are procedures; they run only when called."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-14",
+     "CSTA 1B-AP-11",
+     "Brennan & Resnick 2012: practice 'abstracting and modularizing'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L10.s2",
+   "name": {
+    "ar": "يستخدم المعاملات",
+    "en": "Use parameters"
+   },
+   "card": {
+    "skill_id": "code.L10.s2",
+    "key_idea_en": "A parameter is an input slot in my block, so the same block can work with different values.",
+    "key_idea_ar": "المعامل خانة في قطعتي بحط فيها قيمة، فنفس القطعة تشتغل بقيم مختلفة.",
+    "why_it_matters_en": "One block with a parameter replaces many almost-the-same blocks.",
+    "why_it_matters_ar": "قطعة واحدة بمعامل بتغني عن قطع كتير شبه بعض.",
+    "vocabulary": [
+     {
+      "en": "parameter",
+      "ar": "معامل"
+     },
+     {
+      "en": "input",
+      "ar": "مدخل"
+     },
+     {
+      "en": "value",
+      "ar": "قيمة"
+     },
+     {
+      "en": "size",
+      "ar": "مقاس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "How do you use a block you made?",
+     "question_ar": "بتستخدم القطعة اللي عملتها إزاي؟",
+     "expected": "By putting its name block in a script."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L10.s2.1",
+      "belief_en": "I need a new block for every size.",
+      "belief_ar": "محتاج قطعة جديدة لكل مقاس.",
+      "fix_en": "Show 'square 30', 'square 60', 'square 90' all from one block with a size input."
+     },
+     {
+      "id": "mc.code.L10.s2.2",
+      "belief_en": "The parameter keeps its value after the block ends.",
+      "belief_ar": "المعامل بيفضل محتفظ بقيمته بعد ما القطعة تخلص.",
+      "fix_en": "Call 'square 30' then 'square 60': the second call uses 60, the 30 is gone."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Rokaya defines [draw square (size)]: [repeat 4] {[move (size)] [turn 90]}.",
+     "steps_en": [
+      "Call draw square 30: each side is 30 steps.",
+      "Call draw square 60: each side is 60 steps.",
+      "Same block, two different squares."
+     ],
+     "answer_en": "Two squares, sides 30 and 60, from one block.",
+     "summary_ar": "نفس القطعة رسمت مربع ضلعه 30 ومربع ضلعه 60."
+    },
+    "concrete_representation": "A juice machine with a dial for size: same machine, small or large cup.",
+    "transfer_contexts": [
+     "Ordering 'tea with 1 sugar' or 'tea with 2 sugars': same order, different number.",
+     "A shoe shop: same model, different sizes."
+    ],
+    "mastery_evidence": [
+     "Adds a parameter to a custom block and uses it inside.",
+     "Calls the block with at least 2 different values and predicts the results.",
+     "Explains why a parameter is better than copies."
+    ],
+    "accuracy_notes": [
+     "A parameter's value exists only during that call of the block.",
+     "Keep one or two parameters at band B."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-14",
+     "Brennan & Resnick 2012: practice 'abstracting and modularizing'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L10.s3",
+   "name": {
+    "ar": "يعيد استخدام الكود",
+    "en": "Reuse code"
+   },
+   "card": {
+    "skill_id": "code.L10.s3",
+    "key_idea_en": "When I reuse one block in many places, I fix or improve it once and every place gets the change.",
+    "key_idea_ar": "لما أستخدم نفس القطعة في أماكن كتير، أصلحها مرة واحدة وكل الأماكن تتصلح.",
+    "why_it_matters_en": "Reusing code saves time and stops the same bug hiding in many copies.",
+    "why_it_matters_ar": "إعادة الاستخدام بتوفر وقت وبتمنع نفس الغلطة تستخبى في نسخ كتير.",
+    "vocabulary": [
+     {
+      "en": "reuse",
+      "ar": "يعيد الاستخدام"
+     },
+     {
+      "en": "copy",
+      "ar": "نسخة"
+     },
+     {
+      "en": "update",
+      "ar": "يحدّث"
+     },
+     {
+      "en": "one place",
+      "ar": "مكان واحد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a parameter?",
+     "question_ar": "يعني إيه معامل؟",
+     "expected": "An input slot in a block that takes a value."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L10.s3.1",
+      "belief_en": "Copy-pasting the same blocks is the same as reusing a block.",
+      "belief_ar": "لو نسخت القطع ولصقتها يبقى زي إعادة الاستخدام.",
+      "fix_en": "Copy a script 3 times, then find a mistake: it must be fixed 3 times. With one block, once."
+     },
+     {
+      "id": "mc.code.L10.s3.2",
+      "belief_en": "Reusing someone's code means I don't need to understand it.",
+      "belief_ar": "لو استخدمت كود حد تاني مش لازم أفهمه.",
+      "fix_en": "Before reusing, read and test the block with a sample value."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mina has [greet (name)]: [say (join 'Welcom ' (name)) for 2 seconds], used for 3 characters.",
+     "steps_en": [
+      "Calls: greet Hana, greet Karim, greet Jana.",
+      "He notices 'Welcom' is misspelled.",
+      "He fixes the word once, inside the block definition, to 'Welcome '.",
+      "All 3 greetings are now correct."
+     ],
+     "answer_en": "One fix in the block corrected all 3 uses.",
+     "summary_ar": "مينا صلح الكلمة مرة جوه القطعة، والتلات تحيات اتصلحوا."
+    },
+    "concrete_representation": "A rubber stamp: fix the stamp once and every new print is fixed.",
+    "transfer_contexts": [
+     "A shared family shopping list everyone reads from.",
+     "A school timetable changed once and printed for all classes."
+    ],
+    "mastery_evidence": [
+     "Replaces repeated scripts with one reused block.",
+     "Makes a change once and shows it affects every use.",
+     "Explains a time when reuse saved work."
+    ],
+    "accuracy_notes": [
+     "Changes to a block definition affect all its calls.",
+     "When reusing others' blocks, give credit (CSTA 1B-AP-14)."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-12",
+     "CSTA 2-AP-14",
+     "Brennan & Resnick 2012: practice 'reusing and remixing'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L10.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L10.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L10.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L10.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L10.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L10.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A parameter's value exists only during that call of the block.",
+    "Keep one or two parameters at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L10.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A parameter's value exists only during that call of the block.",
+    "Keep one or two parameters at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L10.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A parameter's value exists only during that call of the block.",
+    "Keep one or two parameters at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L10.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A parameter's value exists only during that call of the block.",
+    "Keep one or two parameters at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L10.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Changes to a block definition affect all its calls.",
+    "When reusing others' blocks, give credit (CSTA 1B-AP-14)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L10.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Changes to a block definition affect all its calls.",
+    "When reusing others' blocks, give credit (CSTA 1B-AP-14)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L10.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Changes to a block definition affect all its calls.",
+    "When reusing others' blocks, give credit (CSTA 1B-AP-14)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L10.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Changes to a block definition affect all its calls.",
+    "When reusing others' blocks, give credit (CSTA 1B-AP-14)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L10.s1",
+    "code.L10.s2",
+    "code.L10.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called.",
+    "A parameter's value exists only during that call of the block.",
+    "Keep one or two parameters at band B.",
+    "Changes to a block definition affect all its calls.",
+    "When reusing others' blocks, give credit (CSTA 1B-AP-14)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L10.s1",
+    "code.L10.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called.",
+    "A parameter's value exists only during that call of the block.",
+    "Keep one or two parameters at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L10.s3",
+    "code.L10.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Changes to a block definition affect all its calls.",
+    "When reusing others' blocks, give credit (CSTA 1B-AP-14).",
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L10.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L10.s1",
+    "code.L10.s2",
+    "code.L10.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Glossary: function is 'دالة' (both registers); never 'فانكشن'.",
+    "In Scratch 'My Blocks' are procedures; they run only when called.",
+    "A parameter's value exists only during that call of the block.",
+    "Keep one or two parameters at band B.",
+    "Changes to a block definition affect all its calls.",
+    "When reusing others' blocks, give credit (CSTA 1B-AP-14)."
+   ]
+  }
+ ]
+}

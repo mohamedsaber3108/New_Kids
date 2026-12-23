@@ -1,0 +1,770 @@
+{
+ "domain": "ent",
+ "level": 10,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L10.s1",
+   "name": {
+    "ar": "يحدد العميل",
+    "en": "Identify the customer"
+   },
+   "card": {
+    "skill_id": "ent.L10.s1",
+    "key_idea_en": "The customer is the specific person who will use or pay for the solution. Describe them clearly: who they are, what they need, and when they would use it.",
+    "key_idea_ar": "الزبون هو الشخص المحدد اللي هيستخدم الحل أو يدفع تمنه. وصفه بوضوح: هو مين، محتاج إيه، وهيستخدمه إمتى.",
+    "why_it_matters_en": "Knowing the exact customer helps design, price and talk about the product.",
+    "why_it_matters_ar": "معرفة الزبون بالظبط بتساعد في التصميم والتسعير والكلام عن المنتج.",
+    "vocabulary": [
+     {
+      "en": "customer",
+      "ar": "زبون"
+     },
+     {
+      "en": "user",
+      "ar": "مستخدم"
+     },
+     {
+      "en": "who",
+      "ar": "مين"
+     },
+     {
+      "en": "segment",
+      "ar": "فئة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who were the bread pre-order users?",
+     "question_ar": "مين كانوا مستخدمين الطلب المسبق؟",
+     "expected": "working parents"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L10.s1.1",
+      "belief_en": "My customer is everyone.",
+      "belief_ar": "زبوني هو كل الناس.",
+      "fix_en": "Pick one group first (working parents near the bakery); you can widen later."
+     },
+     {
+      "id": "mc.ent.L10.s1.2",
+      "belief_en": "The user and the payer are always the same.",
+      "belief_ar": "اللي بيستخدم هو اللي بيدفع دايمًا.",
+      "fix_en": "For school snacks, the child uses and the parent often pays."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Describe the customer for ready bread bags.",
+     "steps_en": [
+      "Who: working parents in our street.",
+      "Need: fresh bread fast before 7:30.",
+      "When: weekday mornings; payer is the parent."
+     ],
+     "answer_en": "Customer card: working parents, weekday mornings, need speed and freshness.",
+     "summary_ar": "زبوننا: أهالي بيشتغلوا في شارعنا، الصبح في أيام الشغل، محتاجين عيش طازة بسرعة."
+    },
+    "concrete_representation": "A customer card with a drawing and 3 boxes (who/need/when).",
+    "transfer_contexts": [
+     "Customer of a sim school stationery stand.",
+     "Customer of a sim pet-feeding service."
+    ],
+    "mastery_evidence": [
+     "Writes a specific customer card.",
+     "Separates user and payer when different.",
+     "Explains why one group first."
+    ],
+    "accuracy_notes": [
+     "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+     "EntreComp: Spotting opportunities."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Vision"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L10.s2",
+   "name": {
+    "ar": "يكتب عرض القيمة",
+    "en": "Write a value proposition"
+   },
+   "card": {
+    "skill_id": "ent.L10.s2",
+    "key_idea_en": "A value proposition says, in one sentence, what you offer, for whom, and why it is better for them: 'For [customer], [product] helps [benefit], unlike [alternative].'",
+    "key_idea_ar": "عرض القيمة جملة واحدة بتقول بتقدم إيه، ولمين، وليه أحسن ليهم: 'لـ [الزبون]، [المنتج] بيساعد في [المنفعة للزبون]، بعكس [البديل].'",
+    "why_it_matters_en": "A clear value proposition tells customers why to choose you.",
+    "why_it_matters_ar": "عرض القيمة الواضح بيقول للزبون ليه يختارك.",
+    "vocabulary": [
+     {
+      "en": "value proposition",
+      "ar": "عرض القيمة"
+     },
+     {
+      "en": "benefit",
+      "ar": "منفعة"
+     },
+     {
+      "en": "alternative",
+      "ar": "بديل"
+     },
+     {
+      "en": "unlike",
+      "ar": "بعكس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who is the customer for ready bread bags?",
+     "question_ar": "مين زبون أكياس العيش الجاهزة؟",
+     "expected": "working parents on weekday mornings"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L10.s2.1",
+      "belief_en": "List every feature; more features = more value.",
+      "belief_ar": "أعدد كل المميزات.",
+      "fix_en": "Focus on the one benefit the customer cares most about."
+     },
+     {
+      "id": "mc.ent.L10.s2.2",
+      "belief_en": "Say 'best in the world'.",
+      "belief_ar": "أقول 'الأحسن في العالم'.",
+      "fix_en": "Make honest, checkable claims (e.g. 'ready in 1 minute')."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Write the value proposition for ready bread bags.",
+     "steps_en": [
+      "Customer: working parents.",
+      "Benefit: fresh bread in about 1 minute.",
+      "Alternative: waiting in a long queue."
+     ],
+     "answer_en": "'For working parents, ready bread bags give fresh bread in about a minute, unlike the long morning queue.'",
+     "summary_ar": "للأهالي اللي بيشتغلوا، أكياس العيش الجاهزة بتديهم عيش طازة في دقيقة، بدل الطابور الطويل."
+    },
+    "concrete_representation": "A fill-in sentence card, then reading it to a partner and checking clarity.",
+    "transfer_contexts": [
+     "Value proposition for a sim homework-help club.",
+     "Value proposition for a sim plant-watering service."
+    ],
+    "mastery_evidence": [
+     "Writes a complete, honest value proposition.",
+     "Names a real alternative.",
+     "Explains why the benefit matters to that customer."
+    ],
+    "accuracy_notes": [
+     "Claims must be honest and testable.",
+     "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+     "EntreComp: Valuing ideas, Vision."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Valuing ideas",
+     "EntreComp 2016: Vision"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L10.s3",
+   "name": {
+    "ar": "يجري استبيانًا بسيطًا",
+    "en": "Run a simple survey"
+   },
+   "card": {
+    "skill_id": "ent.L10.s3",
+    "key_idea_en": "A simple survey asks many people the same short, clear questions to learn about a group. Use closed choices for counting and one open question for ideas.",
+    "key_idea_ar": "الاستبيان البسيط بيسأل ناس كتير نفس الأسئلة القصيرة الواضحة عشان نعرف عن مجموعة. استخدم اختيارات للعدّ وسؤال مفتوح واحد للأفكار.",
+    "why_it_matters_en": "Surveys check whether many customers share a need.",
+    "why_it_matters_ar": "الاستبيان بيتأكد إن زباين كتير عندهم نفس الاحتياج.",
+    "vocabulary": [
+     {
+      "en": "survey",
+      "ar": "استبيان"
+     },
+     {
+      "en": "question",
+      "ar": "سؤال"
+     },
+     {
+      "en": "choice",
+      "ar": "اختيار"
+     },
+     {
+      "en": "result",
+      "ar": "نتيجة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is 'Tell me about...' open or closed?",
+     "question_ar": "'احكيلي عن...' مفتوح ولا مقفول؟",
+     "expected": "open"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L10.s3.1",
+      "belief_en": "Ask the questions in a way that gets the answer I want.",
+      "belief_ar": "أسأل بطريقة تجيب الإجابة اللي عايزها.",
+      "fix_en": "Avoid 'Wouldn't you love...?'; ask 'How often do you...?' with neutral choices."
+     },
+     {
+      "id": "mc.ent.L10.s3.2",
+      "belief_en": "Asking 3 friends is a survey of the whole street.",
+      "belief_ar": "سؤال 3 صحاب يبقى استبيان للشارع كله.",
+      "fix_en": "Ask more people from the actual customer group."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Survey 20 sim customers: 'Would you use ready bread bags?'",
+     "steps_en": [
+      "Question: 'How often do you buy bread before 7:30? (daily / sometimes / never)'.",
+      "Results: daily 12, sometimes 5, never 3.",
+      "12 + 5 = 17 of 20 buy early at least sometimes."
+     ],
+     "answer_en": "17 of 20 (85%) could be customers.",
+     "summary_ar": "سألنا 20: 12 كل يوم و5 أحيانًا و3 لأ، يعني 17 من 20 ممكن يبقوا زباين."
+    },
+    "concrete_representation": "Tally marks on a paper survey, then a bar chart, then a result sentence.",
+    "transfer_contexts": [
+     "Survey classmates about preferred club times.",
+     "Survey family about favourite snack for a sim stand."
+    ],
+    "mastery_evidence": [
+     "Writes 3-5 clear, neutral questions.",
+     "Tallies results and states a finding.",
+     "Notes who was and was not asked."
+    ],
+    "accuracy_notes": [
+     "12 + 5 + 3 = 20; 17/20 = 85%.",
+     "No personal data collected; surveys in missions are simulated.",
+     "EntreComp: Spotting opportunities."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Valuing ideas"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L10.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L10.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L10.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L10.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L10.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L10.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Claims must be honest and testable.",
+    "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+    "EntreComp: Valuing ideas, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L10.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Claims must be honest and testable.",
+    "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+    "EntreComp: Valuing ideas, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L10.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Claims must be honest and testable.",
+    "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+    "EntreComp: Valuing ideas, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L10.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Claims must be honest and testable.",
+    "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+    "EntreComp: Valuing ideas, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L10.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "12 + 5 + 3 = 20; 17/20 = 85%.",
+    "No personal data collected; surveys in missions are simulated.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L10.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "12 + 5 + 3 = 20; 17/20 = 85%.",
+    "No personal data collected; surveys in missions are simulated.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L10.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "12 + 5 + 3 = 20; 17/20 = 85%.",
+    "No personal data collected; surveys in missions are simulated.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L10.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "12 + 5 + 3 = 20; 17/20 = 85%.",
+    "No personal data collected; surveys in missions are simulated.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L10.s1",
+    "ent.L10.s2",
+    "ent.L10.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities.",
+    "Claims must be honest and testable.",
+    "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+    "EntreComp: Valuing ideas, Vision.",
+    "12 + 5 + 3 = 20; 17/20 = 85%.",
+    "No personal data collected; surveys in missions are simulated.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L10.s1",
+    "ent.L10.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities.",
+    "Claims must be honest and testable.",
+    "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+    "EntreComp: Valuing ideas, Vision."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L10.s3",
+    "ent.L10.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "12 + 5 + 3 = 20; 17/20 = 85%.",
+    "No personal data collected; surveys in missions are simulated.",
+    "EntreComp: Spotting opportunities.",
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L10.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L10.s1",
+    "ent.L10.s2",
+    "ent.L10.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Glossary: ar-EG زبون; MSA عميل; avoid مشتري.",
+    "EntreComp: Spotting opportunities.",
+    "Claims must be honest and testable.",
+    "Note: in Arabic use منفعة/قيمة for benefit; فايدة is a forbidden synonym only for profit, so prefer منفعة.",
+    "EntreComp: Valuing ideas, Vision.",
+    "12 + 5 + 3 = 20; 17/20 = 85%.",
+    "No personal data collected; surveys in missions are simulated.",
+    "EntreComp: Spotting opportunities."
+   ]
+  }
+ ]
+}

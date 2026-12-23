@@ -1,0 +1,1740 @@
+{
+ "domain": "math",
+ "level": 10,
+ "skills": {
+  "math.L10.s1": {
+   "intro": {
+    "ar": "يلا نكتشف الأعشار والأجزاء من مئة في استوديو الألعاب!",
+    "en": "Let's explore tenths and hundredths in the game studio!"
+   },
+   "worked": {
+    "ar": "قارن شريطي 0.3 متر و0.25 متر. بما أن 0.30 > 0.25، فالشريط 0.3 متر أطول.",
+    "en": "Compare 0.3 m and 0.25 m ribbons. Since 0.30 > 0.25, 0.3 m is longer."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "0.3 يساوي 0.30.",
+      "en": "0.3 equals 0.30."
+     },
+     "why": {
+      "ar": "إضافة صفر في آخر الكسر العشري لا تغير قيمته.",
+      "en": "Adding a zero at the end of a decimal keeps its value."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.30 فيه أرقام أكثر، فهو أكبر.",
+      "en": "Because 0.30 has more digits, so it is bigger."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "العدد 0.3 أكبر من 0.25.",
+      "en": "0.3 is greater than 0.25."
+     },
+     "why": {
+      "ar": "0.3 = 0.30، و30 جزءا من مئة أكبر من 25.",
+      "en": "0.3 = 0.30, and 30 hundredths beat 25 hundredths."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.25 أطول في الكتابة.",
+      "en": "Because 0.25 is longer to write."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "العددان 0.7 و0.07 مختلفان.",
+      "en": "0.7 and 0.07 are different."
+     },
+     "why": {
+      "ar": "0.7 هو 7 أعشار، و0.07 هو 7 أجزاء من مئة.",
+      "en": "0.7 is 7 tenths; 0.07 is 7 hundredths."
+     },
+     "wrong_why": {
+      "ar": "لأن الصفر لا يهم.",
+      "en": "Because the zero does not matter."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "0.3 يساوي 3/10.",
+      "en": "0.3 equals 3/10."
+     },
+     "why": {
+      "ar": "3 أعشار تكتب 0.3.",
+      "en": "3 tenths is written 0.3."
+     },
+     "wrong_why": {
+      "ar": "لأن 3/10 معناها 3 + 10.",
+      "en": "Because 3/10 means 3 + 10."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "0.07 يساوي 7/100.",
+      "en": "0.07 equals 7/100."
+     },
+     "why": {
+      "ar": "الرقم 7 في خانة الأجزاء من مئة.",
+      "en": "The 7 is in the hundredths place."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.07 معناها 7 أعشار.",
+      "en": "Because 0.07 means 7 tenths."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "في 0.45 قيمة الرقم 4 هي 4 أعشار.",
+      "en": "In 0.45 the 4 is worth 4 tenths."
+     },
+     "why": {
+      "ar": "أول خانة بعد العلامة هي الأعشار.",
+      "en": "The first place after the point is tenths."
+     },
+     "wrong_why": {
+      "ar": "لأن قيمة الرقم 4 هي 4 أجزاء من مئة.",
+      "en": "Because the 4 is worth 4 hundredths."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "العدد 0.25 أكبر من 0.3.",
+      "en": "0.25 is greater than 0.3."
+     },
+     "why": {
+      "ar": "0.3 = 0.30، و30 أكبر من 25.",
+      "en": "0.3 = 0.30, and 30 is more than 25."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.25 فيه أرقام أكثر.",
+      "en": "Because 0.25 has more digits."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "العددان 0.7 و0.07 متساويان.",
+      "en": "0.7 and 0.07 are the same."
+     },
+     "why": {
+      "ar": "0.7 هو 7 أعشار، لكن 0.07 هو 7 أجزاء من مئة.",
+      "en": "0.7 is 7 tenths, but 0.07 is 7 hundredths."
+     },
+     "wrong_why": {
+      "ar": "لأن في كل منهما الرقم 7.",
+      "en": "Because both have a 7."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "0.3 يساوي 0.03.",
+      "en": "0.3 equals 0.03."
+     },
+     "why": {
+      "ar": "0.3 هو 3 أعشار، و0.03 هو 3 أجزاء من مئة.",
+      "en": "0.3 is 3 tenths; 0.03 is 3 hundredths."
+     },
+     "wrong_why": {
+      "ar": "لأن الأصفار يمكن أن تتحرك.",
+      "en": "Because zeros can move around."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "0.3 يساوي 3/100.",
+      "en": "0.3 equals 3/100."
+     },
+     "why": {
+      "ar": "0.3 = 3/10 = 30/100.",
+      "en": "0.3 = 3/10 = 30/100."
+     },
+     "wrong_why": {
+      "ar": "لأن آخر خانة هي الأجزاء من مئة.",
+      "en": "Because the last place is hundredths."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "في 0.45 قيمة الرقم 5 هي 5 أعشار.",
+      "en": "In 0.45 the 5 is worth 5 tenths."
+     },
+     "why": {
+      "ar": "الرقم 5 في خانة الأجزاء من مئة.",
+      "en": "The 5 is in the hundredths place."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 أكبر من 4.",
+      "en": "Because 5 is bigger than 4."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "العدد 0.30 أصغر من 0.3.",
+      "en": "0.30 is smaller than 0.3."
+     },
+     "why": {
+      "ar": "العددان 0.30 و0.3 متساويان.",
+      "en": "0.30 and 0.3 are equal."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.30 ينتهي بصفر.",
+      "en": "Because 0.30 ends with a zero."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "أيهما أكبر: 0.6 أم 0.58؟",
+      "en": "Which is greater: 0.6 or 0.58?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "0.58",
+        "en": "0.58"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0.6",
+        "en": "0.6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "هما متساويان",
+        "en": "They are equal"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "0.6 = 0.60، و60 أكبر من 58.",
+      "en": "0.6 = 0.60, and 60 is more than 58."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "كام قيمة الرقم 7 في 0.07؟",
+      "en": "What is the value of the 7 in 0.07?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "7 أعشار",
+        "en": "7 tenths"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7 آحاد",
+        "en": "7 ones"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "7 أجزاء من مئة",
+        "en": "7 hundredths"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الرقم 7 في الخانة الثانية بعد العلامة.",
+      "en": "The 7 is in the second place after the point."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي كسر يساوي 0.3؟",
+      "en": "Which fraction equals 0.3?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30/100",
+        "en": "30/100"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3/100",
+        "en": "3/100"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10/3",
+        "en": "10/3"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "0.3 = 3/10 = 30/100.",
+      "en": "0.3 = 3/10 = 30/100."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "أي عدد هو الأصغر؟",
+      "en": "Which number is the smallest?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "0.5",
+        "en": "0.5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0.05",
+        "en": "0.05"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "0.45",
+        "en": "0.45"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "0.05 هو 5 أجزاء من مئة فقط.",
+      "en": "0.05 is only 5 hundredths."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي عدد يساوي 0.60؟",
+      "en": "Which number equals 0.60?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "0.06",
+        "en": "0.06"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6/100",
+        "en": "6/100"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "0.6",
+        "en": "0.6"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "صفر في آخر الكسر العشري لا يغير قيمته.",
+      "en": "A zero at the end of a decimal keeps its value."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي عدد بين 0.3 و0.4؟",
+      "en": "Which number is between 0.3 and 0.4?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "0.35",
+        "en": "0.35"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0.5",
+        "en": "0.5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "0.25",
+        "en": "0.25"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "0.30 أصغر من 0.35 وهو أصغر من 0.40.",
+      "en": "0.30 is less than 0.35, which is less than 0.40."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات مقارنة 0.6 و0.58.",
+      "en": "Order the steps to compare 0.6 and 0.58."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب العددين بأجزاء من مئة: 0.60 و0.58.",
+        "en": "Write both with hundredths: 0.60 and 0.58."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقارن الأجزاء من مئة: 60 و58.",
+        "en": "Compare the hundredths: 60 and 58."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "العدد 60 أكبر من 58.",
+        "en": "60 is more than 58."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "إذن 0.6 أكبر من 0.58.",
+        "en": "So 0.6 is greater than 0.58."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات قراءة الرقم 7 في 0.07.",
+      "en": "Order the steps to read the 7 in 0.07."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد العلامة العشرية.",
+        "en": "Find the decimal point."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "أول خانة هي الأعشار، وفيها 0.",
+        "en": "The first place is tenths, and it holds 0."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الخانة الثانية هي الأجزاء من مئة، وفيها 7.",
+        "en": "The second place is hundredths, and it holds 7."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "إذن الرقم 7 يساوي 7 أجزاء من مئة.",
+        "en": "So the 7 is worth 7 hundredths."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لننظر إلى الخانات بعد العلامة.",
+     "en": "Look at the places after the point."
+    },
+    {
+     "ar": "لنكتب العددين بعدد الخانات نفسه.",
+     "en": "Write both numbers with the same number of digits."
+    },
+    {
+     "ar": "لنقارن خانة بخانة.",
+     "en": "Compare place by place."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما الذي تعلمناه عن الكسور العشرية؟",
+     "en": "What did you learn about decimals?"
+    },
+    {
+     "ar": "أين سنرى كسرا عشريا اليوم؟",
+     "en": "Where will you see a decimal today?"
+    }
+   ]
+  },
+  "math.L10.s2": {
+   "intro": {
+    "ar": "يلا نربط الكسور بالكسور العشرية في عزومة العيلة!",
+    "en": "Let's link fractions and decimals at the family celebration!"
+   },
+   "worked": {
+    "ar": "حمزة اشترى 3/4 كيلو طماطم. الميزان يكتب 0.75.",
+    "en": "Hamza buys 3/4 kg of tomatoes. The scale shows 0.75."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "1/2 يساوي 0.5.",
+      "en": "1/2 equals 0.5."
+     },
+     "why": {
+      "ar": "1/2 = 5/10.",
+      "en": "1/2 = 5/10."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.5 أصغر من 1/2.",
+      "en": "Because 0.5 is smaller than 1/2."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "1/4 يساوي 0.25.",
+      "en": "1/4 equals 0.25."
+     },
+     "why": {
+      "ar": "1/4 = 25/100.",
+      "en": "1/4 = 25/100."
+     },
+     "wrong_why": {
+      "ar": "لأننا ننقل الرقم 4.",
+      "en": "Because we copy the 4."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "3/4 يساوي 0.75.",
+      "en": "3/4 equals 0.75."
+     },
+     "why": {
+      "ar": "3/4 = 75/100.",
+      "en": "3/4 = 75/100."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب الرقمين 3 ثم 4.",
+      "en": "Because we write 3 then 4."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "1/5 يساوي 0.2.",
+      "en": "1/5 equals 0.2."
+     },
+     "why": {
+      "ar": "1/5 = 2/10.",
+      "en": "1/5 = 2/10."
+     },
+     "wrong_why": {
+      "ar": "لأننا ننقل الرقم 5.",
+      "en": "Because we copy the 5."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "0.5 و1/2 يقعان على النقطة نفسها في خط الأعداد.",
+      "en": "0.5 and 1/2 are the same point on a number line."
+     },
+     "why": {
+      "ar": "كلاهما يمثل الكمية نفسها.",
+      "en": "They show the same amount."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.5 فيه صفر.",
+      "en": "Because 0.5 has a zero."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "3/5 يساوي 0.6.",
+      "en": "3/5 equals 0.6."
+     },
+     "why": {
+      "ar": "3/5 = 6/10.",
+      "en": "3/5 = 6/10."
+     },
+     "wrong_why": {
+      "ar": "لأن 3/5 معناها 0.35.",
+      "en": "Because 3/5 means 0.35."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "1/4 يساوي 0.4.",
+      "en": "1/4 equals 0.4."
+     },
+     "why": {
+      "ar": "1/4 = 25/100 = 0.25.",
+      "en": "1/4 = 25/100 = 0.25."
+     },
+     "wrong_why": {
+      "ar": "لأننا ننقل الرقم 4.",
+      "en": "Because we copy the 4."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "العدد 0.5 أصغر من 1/2.",
+      "en": "0.5 is smaller than 1/2."
+     },
+     "why": {
+      "ar": "هما متساويان.",
+      "en": "They are equal."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.5 فيه صفر.",
+      "en": "Because 0.5 has a zero."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "3/4 يساوي 0.34.",
+      "en": "3/4 equals 0.34."
+     },
+     "why": {
+      "ar": "3/4 = 75/100 = 0.75.",
+      "en": "3/4 = 75/100 = 0.75."
+     },
+     "wrong_why": {
+      "ar": "لأننا نكتب الرقمين 3 ثم 4.",
+      "en": "Because we write 3 then 4."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "1/5 يساوي 0.5.",
+      "en": "1/5 equals 0.5."
+     },
+     "why": {
+      "ar": "1/5 = 2/10 = 0.2.",
+      "en": "1/5 = 2/10 = 0.2."
+     },
+     "wrong_why": {
+      "ar": "لأننا ننقل الرقم 5.",
+      "en": "Because we copy the 5."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "1/10 يساوي 0.01.",
+      "en": "1/10 equals 0.01."
+     },
+     "why": {
+      "ar": "1/10 يساوي 0.1.",
+      "en": "1/10 equals 0.1."
+     },
+     "wrong_why": {
+      "ar": "لأن العشر له خانتان.",
+      "en": "Because a tenth has two places."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "0.5 يساوي 1/5.",
+      "en": "0.5 equals 1/5."
+     },
+     "why": {
+      "ar": "0.5 = 5/10 = 1/2، أما 1/5 = 0.2.",
+      "en": "0.5 = 5/10 = 1/2, but 1/5 = 0.2."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم 5 موجود في العددين.",
+      "en": "Because 5 is in both numbers."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "حمزة اشترى 3/4 كيلو طماطم. الميزان يكتب كام؟",
+      "en": "Hamza buys 3/4 kg of tomatoes. What does the scale show?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "0.34 كيلو",
+        "en": "0.34 kg"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3.4 كيلو",
+        "en": "3.4 kg"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "0.75 كيلو",
+        "en": "0.75 kg"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "3/4 = 75/100 = 0.75.",
+      "en": "3/4 = 75/100 = 0.75."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي كسر عشري يساوي 1/4؟",
+      "en": "Which decimal equals 1/4?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "0.25",
+        "en": "0.25"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0.4",
+        "en": "0.4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "0.14",
+        "en": "0.14"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "1/4 = 25/100 = 0.25.",
+      "en": "1/4 = 25/100 = 0.25."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي كسر يساوي 0.5؟",
+      "en": "Which fraction equals 0.5?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1/5",
+        "en": "1/5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1/2",
+        "en": "1/2"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10/5",
+        "en": "10/5"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "0.5 = 5/10 = 1/2.",
+      "en": "0.5 = 5/10 = 1/2."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "كام يساوي 1/5 ككسر عشري؟",
+      "en": "What is 1/5 as a decimal?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "0.5",
+        "en": "0.5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0.15",
+        "en": "0.15"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "0.2",
+        "en": "0.2"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "1/5 = 2/10 = 0.2.",
+      "en": "1/5 = 2/10 = 0.2."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي كسر يساوي 0.6؟",
+      "en": "Which fraction equals 0.6?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3/5",
+        "en": "3/5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6/100",
+        "en": "6/100"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1/6",
+        "en": "1/6"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "0.6 = 6/10 = 3/5.",
+      "en": "0.6 = 6/10 = 3/5."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أيهما أكبر: 1/4 أم 0.3؟",
+      "en": "Which is greater: 1/4 or 0.3?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1/4",
+        "en": "1/4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0.3",
+        "en": "0.3"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "هما متساويان",
+        "en": "They are equal"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "1/4 = 0.25، و0.3 أكبر منه.",
+      "en": "1/4 = 0.25, and 0.3 is greater."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات كتابة 3/4 ككسر عشري.",
+      "en": "Order the steps to write 3/4 as a decimal."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار 100 مقاما جديدا.",
+        "en": "Choose 100 as the new denominator."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضرب البسط والمقام في 25: 75/100.",
+        "en": "Multiply top and bottom by 25: 75/100."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقرأ 75 جزءا من مئة ككسر عشري.",
+        "en": "Read 75 hundredths as a decimal."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب 0.75.",
+        "en": "Write 0.75."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات كتابة 1/5 ككسر عشري.",
+      "en": "Order the steps to write 1/5 as a decimal."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار 10 مقاما جديدا.",
+        "en": "Choose 10 as the new denominator."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضرب البسط والمقام في 2: 2/10.",
+        "en": "Multiply top and bottom by 2: 2/10."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقرأ 2 من 10، أي 2 أعشار.",
+        "en": "Read 2 out of 10, which is 2 tenths."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب 0.2.",
+        "en": "Write 0.2."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنفكر في الأعشار أو الأجزاء من مئة.",
+     "en": "Think about tenths or hundredths."
+    },
+    {
+     "ar": "لنجعل المقام 10 أو 100.",
+     "en": "Make the denominator 10 or 100."
+    },
+    {
+     "ar": "لنقرأ الكسر الجديد ككسر عشري.",
+     "en": "Read the new fraction as a decimal."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما الذي تعلمناه عن الربط بين الكسور والكسور العشرية؟",
+     "en": "What did you learn about linking fractions and decimals?"
+    },
+    {
+     "ar": "أي كسر سنحوله اليوم؟",
+     "en": "Which fraction will you convert today?"
+    }
+   ]
+  },
+  "math.L10.s3": {
+   "intro": {
+    "ar": "يلا نحسب النقود في يوم رياضي!",
+    "en": "Let's calculate with money on sports day!"
+   },
+   "worked": {
+    "ar": "ريتاج دفعت 50 جنيها. ثمن مشترياتها 12.50 + 7.75 = 20.25. الباقي لها 29.75 جنيها.",
+    "en": "Retaj pays 50 pounds. Her items cost 12.50 + 7.75 = 20.25. Her change is 29.75."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "12.50 جنيها يعني 12 جنيها و50 قرشا.",
+      "en": "12.50 pounds is 12 pounds and 50 piasters."
+     },
+     "why": {
+      "ar": "0.50 من الجنيه تساوي 50 قرشا.",
+      "en": "0.50 of a pound is 50 piasters."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم 5 يعني 5 قروش.",
+      "en": "Because the 5 means 5 piasters."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "12.5 و12.50 مبلغ واحد.",
+      "en": "12.5 and 12.50 are the same amount."
+     },
+     "why": {
+      "ar": "إضافة صفر في الآخر لا تغير القيمة.",
+      "en": "Adding a zero at the end keeps the value."
+     },
+     "wrong_why": {
+      "ar": "لأن 12.50 فيه أرقام أكثر.",
+      "en": "Because 12.50 has more digits."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "12.50 + 7.75 يساوي 20.25.",
+      "en": "12.50 + 7.75 equals 20.25."
+     },
+     "why": {
+      "ar": "نرص العلامات العشرية ثم نجمع.",
+      "en": "Line up the decimal points and add."
+     },
+     "wrong_why": {
+      "ar": "لأننا نرص الأعداد من اليمين.",
+      "en": "Because we line up numbers from the right."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "50 - 20.25 يساوي 29.75.",
+      "en": "50 - 20.25 equals 29.75."
+     },
+     "why": {
+      "ar": "20.25 + 29.75 = 50.00.",
+      "en": "20.25 + 29.75 = 50.00."
+     },
+     "wrong_why": {
+      "ar": "لأننا نطرح 20 ونهمل القروش.",
+      "en": "Because we subtract 20 and ignore the piasters."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نتأكد من الباقي بالجمع من جديد.",
+      "en": "We check change by adding back."
+     },
+     "why": {
+      "ar": "الإجمالي زائد الباقي يساوي المبلغ المدفوع.",
+      "en": "Total plus change equals the money paid."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع أسهل من الطرح.",
+      "en": "Because adding is easier than subtracting."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "3 × 4.75 يساوي 14.25.",
+      "en": "3 × 4.75 equals 14.25."
+     },
+     "why": {
+      "ar": "4.75 + 4.75 + 4.75 = 14.25.",
+      "en": "4.75 + 4.75 + 4.75 = 14.25."
+     },
+     "wrong_why": {
+      "ar": "لأننا نضرب الجنيهات فقط.",
+      "en": "Because we multiply only the pounds."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "12.5 جنيها يعني 12 جنيها و5 قروش.",
+      "en": "12.5 pounds is 12 pounds and 5 piasters."
+     },
+     "why": {
+      "ar": "12.5 = 12.50 أي 50 قرشا.",
+      "en": "12.5 = 12.50, so it is 50 piasters."
+     },
+     "wrong_why": {
+      "ar": "لأن الرقم 5 رقم واحد.",
+      "en": "Because the 5 is one digit."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "12.50 + 7.75 يساوي 19.25.",
+      "en": "12.50 + 7.75 equals 19.25."
+     },
+     "why": {
+      "ar": "الناتج الصحيح 20.25.",
+      "en": "The right total is 20.25."
+     },
+     "wrong_why": {
+      "ar": "لأننا نسينا حمل 1 جنيه.",
+      "en": "Because we forget to carry 1 pound."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "نرص 12.5 و7.75 من اليمين مثل الأعداد الصحيحة.",
+      "en": "We line up 12.5 and 7.75 from the right, like whole numbers."
+     },
+     "why": {
+      "ar": "نرص العلامات العشرية.",
+      "en": "We line up the decimal points."
+     },
+     "wrong_why": {
+      "ar": "لأن الأرقام تنتهي في العمود نفسه.",
+      "en": "Because the digits end in the same column."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "145.50 ÷ 3 يساوي 48.05.",
+      "en": "145.50 ÷ 3 equals 48.05."
+     },
+     "why": {
+      "ar": "3 × 48.50 = 145.50.",
+      "en": "3 × 48.50 = 145.50."
+     },
+     "wrong_why": {
+      "ar": "لأن 0.50 تكتب 0.05.",
+      "en": "Because 0.50 is written as 0.05."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "50 - 20.25 يساوي 30.75.",
+      "en": "50 - 20.25 equals 30.75."
+     },
+     "why": {
+      "ar": "الباقي الصحيح 29.75.",
+      "en": "The right change is 29.75."
+     },
+     "wrong_why": {
+      "ar": "لأننا نطرح 20 ثم نضيف 0.75.",
+      "en": "Because we subtract 20 and then add 0.75."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "3 × 4.75 يساوي 12.75.",
+      "en": "3 × 4.75 equals 12.75."
+     },
+     "why": {
+      "ar": "3 × 4.75 = 14.25.",
+      "en": "3 × 4.75 = 14.25."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 × 4 = 12 و0.75 تبقى.",
+      "en": "Because 3 × 4 = 12 and the 0.75 stays."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "ساندوتش بسعر 12.50 جنيها وعصير بسعر 7.75. كام الإجمالي؟",
+      "en": "A sandwich costs 12.50 pounds and a juice 7.75. Total?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "20.25",
+        "en": "20.25"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "19.25",
+        "en": "19.25"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "21.25",
+        "en": "21.25"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نرص العلامات العشرية: 12.50 + 7.75 = 20.25.",
+      "en": "Line up the points: 12.50 + 7.75 = 20.25."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "دفعت 50 جنيها والإجمالي 20.25. كام الباقي؟",
+      "en": "She pays 50 pounds for a 20.25 total. How much change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30.25",
+        "en": "30.25"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "29.75",
+        "en": "29.75"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "29.25",
+        "en": "29.25"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "50.00 - 20.25 = 29.75.",
+      "en": "50.00 - 20.25 = 29.75."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي رقم يعني 3 جنيهات و50 قرشا؟",
+      "en": "Which means 3 pounds and 50 piasters?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3.05",
+        "en": "3.05"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "35.0",
+        "en": "35.0"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3.5",
+        "en": "3.5"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "3.5 = 3.50 أي 3 جنيهات و50 قرشا.",
+      "en": "3.5 = 3.50, so 3 pounds and 50 piasters."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "كيف نتأكد من الباقي؟",
+      "en": "How do we check the change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نجمع الباقي مع الإجمالي",
+        "en": "Add the change to the total"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نطرح الباقي من الإجمالي",
+        "en": "Subtract the change from the total"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نجمع الإجمالي مع المدفوع",
+        "en": "Add the total to the money paid"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الإجمالي زائد الباقي يجب أن يساوي المدفوع.",
+      "en": "Total plus change must equal the money paid."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "3 كراريس بسعر 4.75 جنيها للكراس. كام الإجمالي؟",
+      "en": "3 notebooks cost 4.75 pounds each. How much in all?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "12.75",
+        "en": "12.75"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "13.25",
+        "en": "13.25"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "14.25",
+        "en": "14.25"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "4.75 + 4.75 + 4.75 = 14.25.",
+      "en": "4.75 + 4.75 + 4.75 = 14.25."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "145.50 جنيها توزع بالتساوي على 3 أصدقاء. كام لكل واحد؟",
+      "en": "145.50 pounds are shared among 3 friends. How much each?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "48.05",
+        "en": "48.05"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "48.50",
+        "en": "48.50"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "49.50",
+        "en": "49.50"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "3 × 48.50 = 145.50.",
+      "en": "3 × 48.50 = 145.50."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات إيجاد الباقي من 50.",
+      "en": "Order the steps to find the change from 50."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجمع الأسعار: 12.50 + 7.75 = 20.25.",
+        "en": "Add the prices: 12.50 + 7.75 = 20.25."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطرح من 50.00: 50.00 - 20.25.",
+        "en": "Subtract from 50.00: 50.00 - 20.25."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الباقي هو 29.75.",
+        "en": "The change is 29.75."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد: 20.25 + 29.75 = 50.00.",
+        "en": "Check: 20.25 + 29.75 = 50.00."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات جمع 12.50 و7.75.",
+      "en": "Order the steps to add 12.50 and 7.75."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرص العلامات العشرية.",
+        "en": "Line up the decimal points."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "أجزاء المئة: 0 + 5 = 5. الأعشار: 5 + 7 = 12، نحمل 1.",
+        "en": "Hundredths: 0 + 5 = 5. Tenths: 5 + 7 = 12, carry 1."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الآحاد مع الحمل: 2 + 7 + 1 = 10، نكتب 0 ونحمل 1.",
+        "en": "Ones plus carry: 2 + 7 + 1 = 10, write 0, carry 1."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "العشرات مع الحمل: 1 + 1 = 2، فالناتج 20.25.",
+        "en": "Tens plus carry: 1 + 1 = 2, so the total is 20.25."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنفكر في الخانات بعد العلامة.",
+     "en": "Think about the places after the point."
+    },
+    {
+     "ar": "لنرص العلامات العشرية تحت بعضها قبل أن نحسب.",
+     "en": "Line up the decimal points before you calculate."
+    },
+    {
+     "ar": "لنتأكد من الإجابة بعملية عكسية.",
+     "en": "Check your answer with the opposite operation."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما الذي تعلمناه عن حساب النقود؟",
+     "en": "What did you learn about calculating with money?"
+    },
+    {
+     "ar": "أين سنحسب نقودا اليوم؟",
+     "en": "Where will you work with money today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "معرض العلوم",
+   "en": "The science fair"
+  },
+  "stem": {
+   "ar": "نخطط لكشك مشروبات في معرض العلوم. الكوب الكبير بسعر 4.75 جنيها، ومعنا 20.00 جنيها.",
+   "en": "We plan a drink stand for the science fair. A big cup costs 4.75 pounds. We have 20.00 pounds."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "الكوب الصغير 1/4 لتر، أي 0.25 لتر.",
+     "en": "Small cup: 1/4 litre = 0.25 litre."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "الكوب الكبير 0.3 لتر. 0.3 أكبر من 0.25.",
+     "en": "Big cup: 0.3 litre. 0.3 is greater than 0.25."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "الكوب الكبير يتسع أكثر، فنأخذ 3 أكواب كبيرة: 3 × 4.75 = 14.25 جنيها.",
+     "en": "Big cup holds more, so 3 big cups: 3 × 4.75 = 14.25 pounds."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "الباقي: 20.00 - 14.25 = 5.75 جنيها.",
+     "en": "Change: 20.00 - 14.25 = 5.75 pounds."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "لنبدأ بتحويل الكسر إلى كسر عشري.",
+    "en": "Start by turning the fraction into a decimal."
+   },
+   {
+    "ar": "لنفكر في الإجمالي قبل الباقي.",
+    "en": "Think about the total before the change."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مخيم الصحراء",
+    "en": "Desert camp"
+   },
+   "stem": {
+    "ar": "الخيمة 1 على بعد 0.5 كم والخيمة 2 على بعد 3/10 كم. أيهما أبعد؟",
+    "en": "Tent 1 is 0.5 km away. Tent 2 is 3/10 km away. Which is farther?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "الخيمة 1",
+      "en": "Tent 1"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "الخيمة 2",
+      "en": "Tent 2"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "المسافة نفسها",
+      "en": "The same distance"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "0.5 = 0.50 و3/10 = 0.30.",
+    "en": "0.5 = 0.50 and 3/10 = 0.30."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "مصيف على البحر",
+    "en": "Beach summer"
+   },
+   "stem": {
+    "ar": "سعر الفوطة 45.50 جنيها وسعر القبعة 12.25 جنيها. كام الإجمالي؟",
+    "en": "A towel costs 45.50 pounds. A hat costs 12.25 pounds. Total?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "57.25",
+      "en": "57.25"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "58.75",
+      "en": "58.75"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "57.75",
+      "en": "57.75"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "نرص العلامات: 45.50 + 12.25 = 57.75.",
+    "en": "Line up the points: 45.50 + 12.25 = 57.75."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "لنصنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "0.4 أكبر من 0.35.",
+     "en": "0.4 is greater than 0.35."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "3/4 يساوي 0.34.",
+     "en": "3/4 equals 0.34."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "20.25 + 29.75 يساوي 50.00.",
+     "en": "20.25 + 29.75 equals 50.00."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "0.05 يساوي 0.5.",
+     "en": "0.05 equals 0.5."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "3/5 يساوي 0.6.",
+     "en": "3/5 equals 0.6."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "7.50 + 2.25 يساوي 9.25.",
+     "en": "7.50 + 2.25 equals 9.25."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "لنختبر كل جملة بشبكة المئة أو بجدول الخانات.",
+    "en": "Test each sentence with a hundred grid or a place chart."
+   },
+   {
+    "ar": "لنصنف أولا الجمل التي نعرف إجابتها.",
+    "en": "Sort the sentences you already know first."
+   }
+  ]
+ }
+}
