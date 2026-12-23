@@ -41,3 +41,10 @@
 /* VP-2: a trial mission can be played without an account */
 .catalog-try{font-weight:700;text-decoration:underline}
 .catalog-world-name{display:flex;align-items:center;gap:var(--usam-space-12)}.catalog-world-name>span{display:grid;gap:var(--usam-space-4)}
+
+/* VP-8: skills of a level, the lock for a plan, the sample link of a world */
+.catalog-skills{display:grid;gap:var(--usam-space-4);margin-block:var(--usam-space-8);color:var(--usam-ink)}
+.catalog-skills ul{margin:0;padding-inline-start:var(--usam-space-24)}
+.catalog-lock{display:flex;align-items:center;gap:var(--usam-space-8);margin:0;color:var(--usam-ink-muted);font-weight:700}
+.catalog-sample{margin:0 0 var(--usam-space-8)}
+.catalog-sample a{display:inline-flex;align-items:center;min-block-size:var(--usam-space-48);font-weight:700}

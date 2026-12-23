@@ -55,6 +55,9 @@ export const ROUTES = Object.freeze([
   ['GET', /^\/api\/admin\/guardians\/pending$/, 'guardians.read'],
   ['*', /^\/api\/admin\/guardians(\/|$)/, 'guardians.manage'],
   ['GET', /^\/api\/admin\/curriculum$/, 'catalog.read'],
+  // VP-8: the content dashboard and the preview as a child read the catalog and never write (the preview scores an answer and forgets it).
+  ['GET', /^\/api\/admin\/curriculum\/dashboard$/, 'catalog.read'],
+  ['*', /^\/api\/admin\/preview(\/|$)/, 'catalog.read'],
   ['GET', /^\/api\/admin\/catalog$/, 'catalog.read'],
   ['POST', /^\/api\/admin\/curriculum\/drafts$/, 'content.draft'],
   ['GET', /^\/api\/admin\/audit$/, 'audit.read'],

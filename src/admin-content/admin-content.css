@@ -1,0 +1,25 @@
+/* VP-8: the content dashboard and the preview as a child. Kit tokens only. */
+.admin-content{display:grid;gap:var(--usam-space-16)}
+.ac-tabs{display:flex;flex-wrap:wrap;gap:var(--usam-space-8)}
+.ac-tab{min-block-size:var(--usam-space-48);padding-inline:var(--usam-space-16);border:1px solid var(--usam-line);border-radius:var(--usam-radius-pill);background:var(--usam-surface);color:var(--usam-ink);font-weight:700}
+.ac-tab[aria-current=page]{background:var(--usam-brand-green);color:var(--usam-brand-white);border-color:var(--usam-brand-green)}
+.ac-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:var(--usam-space-16)}
+.ac-cards li{display:grid;gap:var(--usam-space-8);padding:var(--usam-space-16);border:1px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface);color:var(--usam-ink)}
+.ac-cards strong{font-size:1.75rem}
+.ac-cards small{color:var(--usam-ink-muted)}
+.ac-bar{display:block;inline-size:100%;block-size:var(--usam-space-8);border-radius:var(--usam-radius-pill);background:var(--usam-line);overflow:hidden}
+.ac-bar i{display:block;block-size:100%;background:var(--usam-brand-green)}
+.ac-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--usam-space-8)}
+.ac-chips li{display:inline-flex;gap:var(--usam-space-8);align-items:baseline;padding:var(--usam-space-8) var(--usam-space-12);border:1px solid var(--usam-line);border-radius:var(--usam-radius-pill);background:var(--usam-surface);color:var(--usam-ink)}
+.ac-scroll{overflow-x:auto}
+.ac-table{inline-size:100%;border-collapse:collapse;color:var(--usam-ink)}
+.ac-table th,.ac-table td{padding:var(--usam-space-8) var(--usam-space-12);border-block-end:1px solid var(--usam-line);text-align:start}
+.ac-world{display:inline-flex;align-items:center;gap:var(--usam-space-8)}
+.ac-note{color:var(--usam-ink-muted);margin:0}
+.ac-pick{display:flex;flex-wrap:wrap;gap:var(--usam-space-16)}
+.ac-pick label{display:grid;gap:var(--usam-space-4);font-weight:700}
+.ac-pick select{min-block-size:var(--usam-space-48);padding-inline:var(--usam-space-12)}
+.ac-missions{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--usam-space-8)}
+.ac-missions button[aria-pressed=true]{border-color:var(--usam-brand-green);font-weight:800}
+.ac-stage{border:2px dashed var(--usam-line);border-radius:var(--usam-radius-md);padding:var(--usam-space-16);display:grid;gap:var(--usam-space-12)}
+.ac-banner{margin:0;color:var(--usam-ink-muted)}

@@ -167,7 +167,11 @@ export async function handleCurriculumRoutes(h) {
     if (!m || !isDomain(m[1])) return fail(res, 404, 'not_found'), true;
     const level = Number(m[2]);
     if (level < 1 || level > LEVELS_PER_DOMAIN) return fail(res, 404, 'not_found'), true;
-    return json(res, 200, {domain: m[1], level, missions: catalogLevel(db, m[1], level)}, cache), true;
+    const missions = catalogLevel(db, m[1], level);
+    // VP-8: the skills of the level, by name, so the public page can say what a child learns here (names only: no card, no key)
+    const ids = [...new Set(missions.flatMap(x => Array.isArray(x.skills) ? x.skills : []))].filter(id => /^[a-z]+\.L\d\d\.s\d$/.test(id)).sort();
+    const rows = ids.length ? db.prepare(`SELECT id,name_ar,name_en FROM skills WHERE id IN (${ids.map(() => '?').join(',')}) ORDER BY id`).all(...ids) : [];
+    return json(res, 200, {domain: m[1], level, missions, skills: rows.map(r => ({id: r.id, nameAr: r.name_ar, nameEn: r.name_en}))}, cache), true;
   }
   if (method === 'GET' && p === '/api/admin/curriculum/catalog') {
     if (!requireRole(res, s, ['ADMIN'])) return true;
