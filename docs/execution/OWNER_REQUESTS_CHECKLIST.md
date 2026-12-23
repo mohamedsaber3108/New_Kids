@@ -73,7 +73,7 @@ Verified against the code on 2026-12-23 (main `18623f5` plus the PRs named in ea
 | D5 | Child safety: distress words alert guardian and moderator, calm message with helpline 16000 | BLOCKED: O10 | merged #87; `tests/distress-browser.e2e.mjs`; flag `DISTRESS_SCREEN` stays OFF until the owner tests it (O10, decided 2026-12-21) |
 | D6 | Parent dashboard v2, weekly summary | PARTIAL | the week summary is merged #102 (`tests/week-summary.test.mjs`); the dashboard v2 and the weekly email are T073 |
 | D7 | Offline (PWA), certificates, launch gate | NOT STARTED | T074 to T076 |
-| D8 | 30 features list in VISIBLE_PRODUCT_PLAN section 3 | PARTIAL | statuses below |
+| D8 | 30 features list in VISIBLE_PRODUCT_PLAN section 3 | PARTIAL | 7 DONE, 8 PARTIAL, 12 NOT STARTED, 3 BLOCKED of 30 (table below); the rest close with VP-8 and T045 to T075 |
 
 ### D8: the 30 features, one status each (checked against the code on 2026-12-23)
 
@@ -87,8 +87,8 @@ Verified against the code on 2026-12-23 (main `18623f5` plus the PRs named in ea
 | 6 | Free level per world, then plans | DONE | merged #97; `tests/billing-browser.e2e.mjs` (level 2 locked, calm message) |
 | 7 | Plans and card payment through MPGS | BLOCKED: O19 | A8 |
 | 8 | Gift a plan or a code (coupon) | NOT STARTED | P-65, closed by T073 |
-| 9 | Public curriculum explorer with sample missions | PARTIAL | A16 (VP-8 PR open) |
-| 10 | Admin "preview as child" | PARTIAL | A17 (VP-8 PR open) |
+| 9 | Public curriculum explorer with sample missions | PARTIAL | built in the VP-8 PR (row A16); DONE when that PR merges |
+| 10 | Admin "preview as child" | PARTIAL | built in the VP-8 PR (row A17); DONE when that PR merges |
 | 11 | Today's plan on the child home | DONE | merged #102; `tests/today.test.mjs` |
 | 12 | Reviews due today (FSRS) | PARTIAL | the count and link are on the home (#102); the review session screen is T071 |
 | 13 | Skill map the child understands (stars per skill) | PARTIAL | skill states in the level path (T013 partial); stars and the child's map T071 |
@@ -118,9 +118,9 @@ Verified against the code on 2026-12-23 (main `18623f5` plus the PRs named in ea
 | E2 | Branches then merge, never push to main | DONE | every PR since #74 (latest merged #104); all merges are squash merges of PR branches https://github.com/mohamedsaber3108/New_Kids/pulls?q=is%3Apr+is%3Amerged |
 | E3 | Fast CI under the 45 min limit | DONE | merged #84; a recent run https://github.com/mohamedsaber3108/New_Kids/actions/runs/51155478242 finished in about 10 minutes |
 | E4 | No flaky tests on main | PARTIAL | three causes found and fixed in the flaky-browser PR (`docs/execution/evidence/FLAKY-BROWSER.md`: 24 of 24 and 20 of 20 passes in a row under full CPU load); DONE when that PR is merged and `verify` on main is green |
-| E5 | Deploy that works: one command in the chat, ending with DEPLOY OK | PARTIAL | `deploy/now.sh` exists; the owner is deploying `6013803` on 2026-12-23; DONE when the result is recorded in `DEPLOY_LOG.md` |
+| E5 | Deploy that works: one command in the chat, ending with DEPLOY OK | PARTIAL | `deploy/now.sh` exists; the owner is deploying `6013803` on 2026-12-23; DONE when the result is recorded in `DEPLOY_LOG.md` by the next docs PR |
 | E6 | Automatic nightly deploy | BLOCKED: O2 | scripts are on the server; the owner setup steps remain |
-| E7 | Kiro never stops until everything is finished; every report says what is left | PARTIAL | this file is the stop condition; every report starts with the two counts and ends with DEPLOY NOW or NO DEPLOY NEEDED; stays open until every row is DONE |
+| E7 | Kiro never stops until everything is finished; every report says what is left | PARTIAL | this file is the stop condition; every report starts with the two counts and ends with DEPLOY NOW or NO DEPLOY NEEDED; stays open until every row is DONE (closed by the last PR of VP-10 and T076) |
 | E8 | Disk on the build box (96% full) | BLOCKED: O5 | the owner decides the spend |
 
 ## F. Owner items still open (from OWNER_NEEDED.md)

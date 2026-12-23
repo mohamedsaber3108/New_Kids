@@ -65,6 +65,8 @@ test('D8 is DONE only when all 30 features are DONE', () => {
   const d8 = rows.find(r => r.id === 'D8');
   const all = features.every(f => f.status === 'DONE');
   assert.equal(d8.status === 'DONE', all);
+  const n = s => features.filter(f => (s === 'BLOCKED' ? f.status.startsWith('BLOCKED') : f.status === s)).length;
+  assert.match(d8.proof, new RegExp(`${n('DONE')} DONE, ${n('PARTIAL')} PARTIAL, ${n('NOT STARTED')} NOT STARTED, ${n('BLOCKED')} BLOCKED of 30`), 'D8 must state the counts of its own table');
 });
 
 test('the counts every report starts with are real numbers', () => {

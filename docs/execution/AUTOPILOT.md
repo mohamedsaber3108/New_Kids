@@ -47,7 +47,7 @@ The agent cannot reach production. `deploy/auto-release.sh` plus a systemd timer
 After every 5 merged tasks or at a phase end, max 10 lines: done / partial / not started out of 76 with %, live sha, red CI, open gaps, owner items. Real numbers only.
 
 ## Finished means
-76 `[x]`, OPEN_GAPS empty, T076 launch gate passed, live sha = `main`.
+76 `[x]`, OPEN_GAPS empty, T076 launch gate passed, live sha = `main`. And every row of `docs/execution/OWNER_REQUESTS_CHECKLIST.md` is `DONE` with proof (`tests/owner-requests.test.mjs` enforces the rules of that file). Every report starts with `owner requests DONE n / total` and `missions playable n / 2688` (run `node scripts/owner-requests-count.mjs`), and ends with `DEPLOY NOW` (with the exact commands) or `NO DEPLOY NEEDED`.
 
 ## Owner orders of 2026-12-21 (they refine the sections above)
 
