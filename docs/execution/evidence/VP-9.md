@@ -7,7 +7,7 @@
 ## Tests
 - `tests/demo-family.test.mjs`: 5 tests (flag off gives 404, top role only, four bands with placement and preferences, a new password each time that is stored as a hash and kept out of the audit log, no second family, every level open for the demo family and not for a real free family, and the flags file lists every flag of the database with a change, a test and a way to turn off).
 - `tests/showcase-browser.e2e.mjs`: SHOWCASE 24 passed, 0 failed (the card says flag off and the button is disabled; with the flag on it makes four children and shows the password once, which signs in).
-- Numbers of `npm test`, `verify:browser` and the gates: see the PR body.
+- `npm test` in a clean worktree: 1055 tests, 1053 pass, 0 fail, 2 todo. `npm run verify:browser`: every line green (BROWSER 56, ADMIN CONTROL 54, VP-10 PLAY 142, SHOWCASE 24, COMPANIONS 28, JOURNEY 29, PRACTICE SCREEN 9 and the rest as before). `npm run ui:gate:ci`: 0 blocking.
 
 ## Acceptance
 | Line | Proof |
