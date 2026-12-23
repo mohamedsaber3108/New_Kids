@@ -1,0 +1,755 @@
+{
+ "domain": "life",
+ "level": 9,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L09.s1",
+   "name": {
+    "ar": "يحدد أهدافًا صغيرة",
+    "en": "Set small goals"
+   },
+   "card": {
+    "skill_id": "life.L09.s1",
+    "key_idea_en": "A small goal is clear and doable soon, like 'read 10 pages every day this week'.",
+    "key_idea_ar": "الهدف الصغير واضح وممكن أعمله قريب، زي 'هقرا 10 صفحات كل يوم الأسبوع ده'.",
+    "why_it_matters_en": "Small clear goals are easier to start and to finish.",
+    "why_it_matters_ar": "الأهداف الصغيرة الواضحة أسهل أبدأها وأخلصها.",
+    "vocabulary": [
+     {
+      "en": "goal",
+      "ar": "هدف"
+     },
+     {
+      "en": "small",
+      "ar": "صغير"
+     },
+     {
+      "en": "clear",
+      "ar": "واضح"
+     },
+     {
+      "en": "this week",
+      "ar": "الأسبوع ده"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is something you want to get better at?",
+     "question_ar": "إيه حاجة نفسك تبقى أحسن فيها؟",
+     "expected": "Any skill or habit."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L09.s1.1",
+      "belief_en": "A big goal like 'be the best' works better.",
+      "belief_ar": "هدف كبير زي 'أبقى الأحسن' أحسن.",
+      "fix_en": "Turn it into 'what, how much, by when'; you can check a clear goal."
+     },
+     {
+      "id": "mc.life.L09.s1.2",
+      "belief_en": "A goal is only good if it is hard.",
+      "belief_ar": "الهدف يبقى كويس بس لو صعب.",
+      "fix_en": "A goal should be a stretch but doable; small wins build confidence."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Eyad says: 'I want to be good at swimming.'",
+     "steps_en": [
+      "Make it clear: what exactly? Swim one length of the pool.",
+      "How much? Practise 3 times a week.",
+      "By when? In 4 weeks.",
+      "Goal: 'I will swim one full length of the club pool in 4 weeks, practising 3 times a week with the coach.'"
+     ],
+     "answer_en": "A clear goal: what, how much, by when.",
+     "summary_ar": "إياد خلى هدفه واضح: يعوم طول الحمام في 4 أسابيع، 3 مرات في الأسبوع."
+    },
+    "concrete_representation": "A goal card with 3 boxes: what, how much, by when.",
+    "transfer_contexts": [
+     "Learning 5 new English words each day.",
+     "Helping set the table every evening this week."
+    ],
+    "mastery_evidence": [
+     "Writes a goal with what, how much, by when.",
+     "Turns a vague goal into a clear one.",
+     "Chooses a goal that is doable."
+    ],
+    "accuracy_notes": [
+     "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+     "Goals are the child's own; no comparing to others."
+    ],
+    "source_refs": [
+     "CASEL: Self-management"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L09.s2",
+   "name": {
+    "ar": "يخطط الخطوات",
+    "en": "Plan steps"
+   },
+   "card": {
+    "skill_id": "life.L09.s2",
+    "key_idea_en": "To reach a goal, I break it into small steps and plan when and where I will do each one.",
+    "key_idea_ar": "عشان أوصل لهدفي بقسمه لخطوات صغيرة وبخطط هعمل كل خطوة امتى وفين.",
+    "why_it_matters_en": "A plan turns a wish into action.",
+    "why_it_matters_ar": "الخطة بتحول الأمنية لحاجة بعملها.",
+    "vocabulary": [
+     {
+      "en": "plan",
+      "ar": "خطة"
+     },
+     {
+      "en": "step",
+      "ar": "خطوة"
+     },
+     {
+      "en": "when",
+      "ar": "امتى"
+     },
+     {
+      "en": "where",
+      "ar": "فين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What are the 3 parts of a clear goal?",
+     "question_ar": "إيه الأجزاء التلاتة للهدف الواضح؟",
+     "expected": "What, how much, by when."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L09.s2.1",
+      "belief_en": "Planning means I will never need to change the plan.",
+      "belief_ar": "الخطة مش هتتغير أبدًا.",
+      "fix_en": "Show a plan with a 'what if' line: 'If it is too hot, I will practise in the evening.'"
+     },
+     {
+      "id": "mc.life.L09.s2.2",
+      "belief_en": "I will remember to do it without a plan.",
+      "belief_ar": "هفتكر من غير خطة.",
+      "fix_en": "Compare a week with and without a written plan; count the days done."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Jana's goal: learn 20 new English words in 2 weeks.",
+     "steps_en": [
+      "Step: 2 new words each school day (10 days × 2 = 20).",
+      "When: after dinner. Where: at the desk in her room.",
+      "How: write the word, a picture, and one sentence.",
+      "If-then: 'If I visit grandma, I will take my word cards with me.'"
+     ],
+     "answer_en": "10 school days × 2 words = 20 words, with a time, place and backup plan.",
+     "summary_ar": "جنى قسمت الهدف: كلمتين كل يوم بعد العشا، و10 أيام يبقوا 20 كلمة."
+    },
+    "concrete_representation": "A staircase drawing, each stair a step with a day written on it.",
+    "transfer_contexts": [
+     "Saving money for a gift for mum on Mother's Day.",
+     "Preparing for a Quran or Bible memorisation competition at a family's choice."
+    ],
+    "mastery_evidence": [
+     "Breaks a goal into 3 to 5 steps.",
+     "Writes when and where for each step.",
+     "Writes one if-then backup."
+    ],
+    "accuracy_notes": [
+     "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+     "Respect religious and family activities; examples should be inclusive."
+    ],
+    "source_refs": [
+     "CASEL: Self-management"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L09.s3",
+   "name": {
+    "ar": "يتابع تقدمه",
+    "en": "Track progress"
+   },
+   "card": {
+    "skill_id": "life.L09.s3",
+    "key_idea_en": "Tracking my progress shows how far I have come, and a missed day does not erase what I have done.",
+    "key_idea_ar": "لما أتابع تقدمي بشوف أنا وصلت لفين، ولو يوم فات مش بيمسح اللي عملته.",
+    "why_it_matters_en": "Seeing progress keeps me going and helps me adjust my plan.",
+    "why_it_matters_ar": "لما أشوف تقدمي بكمل، وبعرف أعدل خطتي.",
+    "vocabulary": [
+     {
+      "en": "progress",
+      "ar": "تقدم"
+     },
+     {
+      "en": "track",
+      "ar": "يتابع"
+     },
+     {
+      "en": "chart",
+      "ar": "جدول"
+     },
+     {
+      "en": "adjust",
+      "ar": "يعدل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is one step in your plan?",
+     "question_ar": "إيه خطوة في خطتك؟",
+     "expected": "Any planned step."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L09.s3.1",
+      "belief_en": "If I miss one day, my goal is ruined.",
+      "belief_ar": "لو فاتني يوم يبقى الهدف باظ.",
+      "fix_en": "Show a tracking chart where 8 of 10 days are done: that is real progress. Start again the next day."
+     },
+     {
+      "id": "mc.life.L09.s3.2",
+      "belief_en": "I should compare my progress with my friends.",
+      "belief_ar": "لازم أقارن تقدمي بصحابي.",
+      "fix_en": "Compare with your own start: 'Before I knew 0 words, now I know 16.'"
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Jana tracks her word goal on a chart for 2 weeks.",
+     "steps_en": [
+      "Each day she ticks if she learned 2 words.",
+      "Week 1: 4 of 5 days ticked (8 words).",
+      "Week 2: 4 of 5 days ticked (8 words).",
+      "Total: 16 of 20 words. She adds 2 more days to reach 20."
+     ],
+     "answer_en": "16 words learned; she adjusts the plan to reach 20.",
+     "summary_ar": "جنى اتعلمت 16 كلمة وزودت يومين عشان توصل لـ 20."
+    },
+    "concrete_representation": "A tick chart or a jar where one bead goes in for each step done.",
+    "transfer_contexts": [
+     "Tracking minutes of reading in the school reading challenge.",
+     "Tracking glasses of water in hot summer days."
+    ],
+    "mastery_evidence": [
+     "Keeps a simple tracker for one week.",
+     "Calculates progress (e.g. 16 of 20).",
+     "Adjusts the plan after a missed day."
+    ],
+    "accuracy_notes": [
+     "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+     "Progress is compared with the child's own past only."
+    ],
+    "source_refs": [
+     "CASEL: Self-management",
+     "CASEL: Self-awareness"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L09.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L09.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L09.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L09.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L09.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L09.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+    "Respect religious and family activities; examples should be inclusive."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L09.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+    "Respect religious and family activities; examples should be inclusive."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L09.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+    "Respect religious and family activities; examples should be inclusive."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L09.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+    "Respect religious and family activities; examples should be inclusive."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L09.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+    "Progress is compared with the child's own past only."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L09.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+    "Progress is compared with the child's own past only."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L09.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+    "Progress is compared with the child's own past only."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L09.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+    "Progress is compared with the child's own past only."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L09.s1",
+    "life.L09.s2",
+    "life.L09.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others.",
+    "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+    "Respect religious and family activities; examples should be inclusive.",
+    "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+    "Progress is compared with the child's own past only."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L09.s1",
+    "life.L09.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others.",
+    "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+    "Respect religious and family activities; examples should be inclusive."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L09.s3",
+    "life.L09.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+    "Progress is compared with the child's own past only.",
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L09.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L09.s1",
+    "life.L09.s2",
+    "life.L09.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "SMART goals idea comes from Doran (1981); keep it simple at band B.",
+    "Goals are the child's own; no comparing to others.",
+    "If-then planning is known as implementation intentions (Gollwitzer, 1999).",
+    "Respect religious and family activities; examples should be inclusive.",
+    "Avoid streak pressure: banned copy includes 'don't break your streak' / 'متكسرش السلسلة'.",
+    "Progress is compared with the child's own past only."
+   ]
+  }
+ ]
+}

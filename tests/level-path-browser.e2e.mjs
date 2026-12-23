@@ -55,7 +55,10 @@ try {
   // VP-10: the same panel lists all 16 missions of the level, each with a status; none is an empty level
   await page.waitForSelector('[data-testid="catalog-card"]', {timeout: 15000});
   ok('the level panel lists the 16 missions of the level (VP-10)', await page.locator('[data-testid="level-content"] [data-testid="catalog-card"]').count() === 16);
-  ok('every mission without a build shows "Coming soon"', (await page.locator('[data-testid="level-content"] .catalog-status.is-soon').count()) === 16 && (await page.locator('[data-testid="catalog-level-count"]').innerText()).includes('0 of 16'));
+  // Every card shows exactly one state (play, locked by plan, or coming soon) and the count line equals the ready cards, whatever levels are built.
+  const lc = sel => page.locator('[data-testid="level-content"] ' + sel).count();
+  const readyCards = await lc('.catalog-status.is-ready');
+  ok('every mission shows one state and the count line matches the ready ones', (await lc('.catalog-status.is-soon')) + (await lc('.catalog-play')) + (await lc('.catalog-status.is-locked')) === 16 && (await page.locator('[data-testid="catalog-level-count"]').innerText()).includes(readyCards + ' of 16'), String(readyCards));
   ok('no horizontal overflow with the missions listed', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
 
   // Guardian dashboard: the same positions are visible read-only.

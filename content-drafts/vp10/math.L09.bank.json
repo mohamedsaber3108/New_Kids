@@ -1,0 +1,1740 @@
+{
+ "domain": "math",
+ "level": 9,
+ "skills": {
+  "math.L09.s1": {
+   "intro": {
+    "ar": "يلا نكتشف كسورا تساوي نفس الكمية في المتحف!",
+    "en": "Let's find fractions with the same amount at the museum!"
+   },
+   "worked": {
+    "ar": "كريم أكل 4 من 8 حتت فطير. 4/8 = 1/2.",
+    "en": "Karim ate 4 of 8 feteer slices. 4/8 = 1/2."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الكسران 1/2 و2/4 يمثلان الكمية نفسها.",
+      "en": "1/2 and 2/4 are the same amount."
+     },
+     "why": {
+      "ar": "كلاهما يغطي الجزء نفسه من الشريط.",
+      "en": "Both cover the same part of a strip."
+     },
+     "wrong_why": {
+      "ar": "لأن 2/4 فيه أعداد أكبر.",
+      "en": "Because 2/4 has bigger numbers."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نضرب البسط والمقام في العدد نفسه.",
+      "en": "Multiply top and bottom by the same number."
+     },
+     "why": {
+      "ar": "فيبقى الكسر يمثل الكمية نفسها.",
+      "en": "Then the fraction keeps the same amount."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع العدد نفسه إلى الاثنين.",
+      "en": "Because we add the same number to both."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "4/8 = 1/2.",
+      "en": "4/8 = 1/2."
+     },
+     "why": {
+      "ar": "نقسم البسط والمقام على 4.",
+      "en": "Divide top and bottom by 4."
+     },
+     "wrong_why": {
+      "ar": "لأننا نطرح 4 من العددين.",
+      "en": "Because we take 4 away from both numbers."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "2/3 = 4/6.",
+      "en": "2/3 = 4/6."
+     },
+     "why": {
+      "ar": "نضرب البسط والمقام في 2.",
+      "en": "Multiply top and bottom by 2."
+     },
+     "wrong_why": {
+      "ar": "لأن 2/3 و4/6 لهما أعداد مختلفة.",
+      "en": "Because 2/3 and 4/6 have different numbers."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "شريط 4/8 له الطول نفسه مثل شريط 1/2.",
+      "en": "A 4/8 strip is as long as a 1/2 strip."
+     },
+     "why": {
+      "ar": "القطع أصغر لكنها أكثر.",
+      "en": "The pieces are smaller, but there are more."
+     },
+     "wrong_why": {
+      "ar": "لأن الأثمان قطع أكبر من الأنصاف.",
+      "en": "Because eighths are bigger pieces than halves."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "6/9 = 2/3.",
+      "en": "6/9 = 2/3."
+     },
+     "why": {
+      "ar": "نقسم البسط والمقام على 3.",
+      "en": "Divide top and bottom by 3."
+     },
+     "wrong_why": {
+      "ar": "لأن 9 - 6 = 3.",
+      "en": "Because 9 - 6 = 3."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "1/2 = 2/3.",
+      "en": "1/2 = 2/3."
+     },
+     "why": {
+      "ar": "إضافة 1 إلى العددين تغير الكمية.",
+      "en": "Adding 1 to both changes the amount."
+     },
+     "wrong_why": {
+      "ar": "لأننا نضيف العدد نفسه إلى البسط والمقام.",
+      "en": "Because we add the same number top and bottom."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "الكسر 4/8 أكبر من 1/2.",
+      "en": "4/8 is bigger than 1/2."
+     },
+     "why": {
+      "ar": "الشريطان بالطول نفسه.",
+      "en": "Both strips have the same length."
+     },
+     "wrong_why": {
+      "ar": "لأن أعداده أكبر.",
+      "en": "Because its numbers are bigger."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "2/3 = 4/5.",
+      "en": "2/3 = 4/5."
+     },
+     "why": {
+      "ar": "الكسر المساوي هو 4/6.",
+      "en": "The equal fraction is 4/6."
+     },
+     "wrong_why": {
+      "ar": "لأننا نضيف 2 إلى البسط والمقام.",
+      "en": "Because we add 2 to the top and the bottom."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "قسمة البسط والمقام على عددين مختلفين تحفظ الكمية.",
+      "en": "Dividing top and bottom by two different numbers keeps the amount."
+     },
+     "why": {
+      "ar": "يجب استخدام العدد نفسه.",
+      "en": "We must use the same number."
+     },
+     "wrong_why": {
+      "ar": "لأن أي عددين يحفظان الكمية.",
+      "en": "Because any numbers keep the amount."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "3/6 = 1/3.",
+      "en": "3/6 = 1/3."
+     },
+     "why": {
+      "ar": "3/6 = 1/2.",
+      "en": "3/6 = 1/2."
+     },
+     "wrong_why": {
+      "ar": "لأن 1/3 فيه أعداد أصغر.",
+      "en": "Because 1/3 has smaller numbers."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الكسر يتغير عندما نضرب البسط والمقام في 2.",
+      "en": "A fraction changes when we multiply top and bottom by 2."
+     },
+     "why": {
+      "ar": "يتضاعف الجزآن فتبقى الكمية.",
+      "en": "Both parts double, so the amount stays."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعداد تصبح أكبر.",
+      "en": "Because the numbers become bigger."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "أي كسر يساوي 1/2؟",
+      "en": "Which fraction equals 1/2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2/3",
+        "en": "2/3"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2/4",
+        "en": "2/4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1/4",
+        "en": "1/4"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نضرب 1 و2 في 2 فنحصل على 2/4.",
+      "en": "Multiply 1 and 2 by 2 to get 2/4."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "لينا أكلت 6 من 8 حتت فطير. إيه أبسط كسر؟",
+      "en": "Lina ate 6 of 8 slices. What is the simplest fraction?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6/8",
+        "en": "6/8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1/4",
+        "en": "1/4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3/4",
+        "en": "3/4"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نقسم 6 و8 على 2 فنحصل على 3/4.",
+      "en": "Divide 6 and 8 by 2 to get 3/4."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي كسر يساوي 2/3؟",
+      "en": "Which fraction equals 2/3?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4/6",
+        "en": "4/6"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3/4",
+        "en": "3/4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2/6",
+        "en": "2/6"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نضرب 2 و3 في 2 فنحصل على 4/6.",
+      "en": "Multiply 2 and 3 by 2 to get 4/6."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "أي زوج من الكسور متساو؟",
+      "en": "Which pair of fractions is equal?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3/6 و1/3",
+        "en": "3/6 and 1/3"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3/6 و1/2",
+        "en": "3/6 and 1/2"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3/6 و3/4",
+        "en": "3/6 and 3/4"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نقسم 3 و6 على 3 فنحصل على 1/2.",
+      "en": "Divide 3 and 6 by 3 to get 1/2."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "اكتب 6/9 في أبسط صورة.",
+      "en": "Write 6/9 in simplest form."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3/6",
+        "en": "3/6"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1/3",
+        "en": "1/3"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2/3",
+        "en": "2/3"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نقسم 6 و9 على 3 فنحصل على 2/3.",
+      "en": "Divide 6 and 9 by 3 to get 2/3."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي كسر يساوي 3/4؟",
+      "en": "Which fraction equals 3/4?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6/8",
+        "en": "6/8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3/8",
+        "en": "3/8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4/3",
+        "en": "4/3"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نضرب 3 و4 في 2 فنحصل على 6/8.",
+      "en": "Multiply 3 and 4 by 2 to get 6/8."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات تبسيط 4/8.",
+      "en": "Order the steps to simplify 4/8."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد عددا يقسم 4 و8: العدد 4.",
+        "en": "Find a number that divides 4 and 8: 4."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقسم البسط والمقام على 4: 1 و2.",
+        "en": "Divide top and bottom by 4: 1 and 2."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب الكسر الجديد: 1/2.",
+        "en": "Write the new fraction: 1/2."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد أن 1/2 تساوي 4/8.",
+        "en": "Check that 1/2 equals 4/8."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات إيجاد كسر يساوي 2/3.",
+      "en": "Order the steps to make a fraction equal to 2/3."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار العدد 2.",
+        "en": "Choose the number 2."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضرب البسط والمقام في 2: 4 و6.",
+        "en": "Multiply top and bottom by 2: 4 and 6."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب 4/6.",
+        "en": "Write 4/6."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد أن الشريطين بالطول نفسه.",
+        "en": "Check both strips have the same length."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "فكر في طي شرائط الورق.",
+     "en": "Think about folding paper strips."
+    },
+    {
+     "ar": "تذكر أن العددين يتغيران معا.",
+     "en": "Remember both numbers change together."
+    },
+    {
+     "ar": "استخدم الضرب أو القسمة، لا الجمع.",
+     "en": "Use multiplying or dividing, not adding."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن الكسور المتكافئة؟",
+     "en": "What did you learn about equivalent fractions?"
+    },
+    {
+     "ar": "أين سترى كسرين متساويين اليوم؟",
+     "en": "Where will you see two equal fractions today?"
+    }
+   ]
+  },
+  "math.L09.s2": {
+   "intro": {
+    "ar": "يلا نقارن الكسور في عيادة الحي!",
+    "en": "Let's compare fractions at the clinic waiting room!"
+   },
+   "worked": {
+    "ar": "جنى أكلت 3/4 ومالك أكل 2/3. إذن 9/12 > 8/12.",
+    "en": "Jana ate 3/4 and Malek ate 2/3. So 9/12 > 8/12."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "يمكن مقارنة الكسور بجعل المقام نفسه.",
+      "en": "We can compare fractions by giving them the same denominator."
+     },
+     "why": {
+      "ar": "ثم نقارن البسطين.",
+      "en": "Then we compare the numerators."
+     },
+     "wrong_why": {
+      "ar": "لأن المقامات لا تهم.",
+      "en": "Because the denominators do not matter."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الكسر 1/4 أكبر من 1/8.",
+      "en": "1/4 is bigger than 1/8."
+     },
+     "why": {
+      "ar": "الأرباع قطع أكبر من الأثمان.",
+      "en": "Fourths are bigger pieces than eighths."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 تأتي قبل 8.",
+      "en": "Because 4 comes before 8."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "مع البسط نفسه، المقام الأكبر يعني قطعا أصغر.",
+      "en": "With equal numerators, a larger denominator means smaller pieces."
+     },
+     "why": {
+      "ar": "الكسر 3/8 أصغر من 3/5.",
+      "en": "3/8 is smaller than 3/5."
+     },
+     "wrong_why": {
+      "ar": "لأن المقام الأكبر يعني قطعا أكبر.",
+      "en": "Because a larger denominator means larger pieces."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "3/4 أكبر من 2/3.",
+      "en": "3/4 is greater than 2/3."
+     },
+     "why": {
+      "ar": "9/12 > 8/12.",
+      "en": "9/12 > 8/12."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 أكبر من 3.",
+      "en": "Because 4 is bigger than 3."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "2/5 أصغر من 1/2.",
+      "en": "2/5 is less than 1/2."
+     },
+     "why": {
+      "ar": "2/5 = 4/10 و1/2 = 5/10.",
+      "en": "2/5 = 4/10 and 1/2 = 5/10."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 أكبر من 2.",
+      "en": "Because 5 is bigger than 2."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "3/5 أكبر من 1/2.",
+      "en": "3/5 is greater than 1/2."
+     },
+     "why": {
+      "ar": "3/5 = 6/10 و1/2 = 5/10.",
+      "en": "3/5 = 6/10 and 1/2 = 5/10."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 أصغر من 5.",
+      "en": "Because 3 is smaller than 5."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الكسر 1/8 أكبر من 1/4.",
+      "en": "1/8 is bigger than 1/4."
+     },
+     "why": {
+      "ar": "الأثمان قطع أصغر.",
+      "en": "Eighths are smaller pieces."
+     },
+     "wrong_why": {
+      "ar": "لأن 8 أكبر من 4.",
+      "en": "Because 8 is bigger than 4."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "الكسر 2/5 أكبر من 1/2.",
+      "en": "2/5 is bigger than 1/2."
+     },
+     "why": {
+      "ar": "2/5 = 4/10 لكن 1/2 = 5/10.",
+      "en": "2/5 = 4/10, but 1/2 = 5/10."
+     },
+     "wrong_why": {
+      "ar": "لأن 2 أكبر من 1.",
+      "en": "Because 2 is bigger than 1."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "2/3 أكبر من 3/4.",
+      "en": "2/3 is greater than 3/4."
+     },
+     "why": {
+      "ar": "2/3 = 8/12 و3/4 = 9/12.",
+      "en": "2/3 = 8/12 and 3/4 = 9/12."
+     },
+     "wrong_why": {
+      "ar": "لأن الكسر 2/3 مقامه أصغر من مقام الآخر.",
+      "en": "Because 2/3 has a smaller denominator."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "يمكن مقارنة الكسور دون النظر إلى حجم الواحد الصحيح.",
+      "en": "We can compare fractions without checking the size of the whole."
+     },
+     "why": {
+      "ar": "يجب أن يكون الواحد الصحيح بالحجم نفسه.",
+      "en": "The wholes must be the same size."
+     },
+     "wrong_why": {
+      "ar": "لأن الكسور مجرد أعداد.",
+      "en": "Because fractions are just numbers."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "3/8 أكبر من 3/5.",
+      "en": "3/8 is greater than 3/5."
+     },
+     "why": {
+      "ar": "البسطان متساويان، والأثمان أصغر من الأخماس.",
+      "en": "Same numerators: eighths are smaller than fifths."
+     },
+     "wrong_why": {
+      "ar": "لأن 8 أكبر من 5.",
+      "en": "Because 8 is bigger than 5."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "1/2 أكبر من 3/5.",
+      "en": "1/2 is greater than 3/5."
+     },
+     "why": {
+      "ar": "3/5 = 6/10 و1/2 = 5/10.",
+      "en": "3/5 = 6/10 and 1/2 = 5/10."
+     },
+     "wrong_why": {
+      "ar": "لأن النصف أكبر كسر.",
+      "en": "Because half is the biggest fraction."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "كريم أخذ 1/3 من العيش ونور أخذت 1/4 من العيش نفسه. مين خد أكتر؟",
+      "en": "Karim took 1/3 of the bread. Nour took 1/4 of the same bread. Who took more?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نور",
+        "en": "Nour"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كريم",
+        "en": "Karim"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الكمية نفسها",
+        "en": "The same amount"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "1/3 قطعة أكبر من 1/4.",
+      "en": "1/3 is a bigger piece than 1/4."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي كسر هو الأكبر؟",
+      "en": "Which fraction is the greatest?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1/10",
+        "en": "1/10"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1/5",
+        "en": "1/5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1/3",
+        "en": "1/3"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "البسط 1 للجميع، والمقام الأصغر يعني قطعا أكبر.",
+      "en": "All have numerator 1; the smaller denominator means bigger pieces."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أيهما أكبر: 2/5 أم 1/2؟",
+      "en": "Which is greater: 2/5 or 1/2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1/2",
+        "en": "1/2"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "2/5",
+        "en": "2/5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "هما متساويان",
+        "en": "They are equal"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "2/5 = 4/10 و1/2 = 5/10.",
+      "en": "2/5 = 4/10 and 1/2 = 5/10."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "أي كسر أكبر من 1/2؟",
+      "en": "Which fraction is greater than 1/2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2/5",
+        "en": "2/5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3/5",
+        "en": "3/5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1/3",
+        "en": "1/3"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "3/5 = 6/10 وهو أكبر من 5/10.",
+      "en": "3/5 = 6/10, which is more than 5/10."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "قارن 3/8 مع 3/5.",
+      "en": "Compare 3/8 and 3/5."
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3/8 أكبر",
+        "en": "3/8 is greater"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هما متساويان",
+        "en": "They are equal"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3/5 أكبر",
+        "en": "3/5 is greater"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "البسط نفسه، والأخماس قطع أكبر من الأثمان.",
+      "en": "Same numerator; fifths are bigger than eighths."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "نكتب 2/3 و3/4 بمقام 12. ماذا نحصل؟",
+      "en": "Write 2/3 and 3/4 with denominator 12. What do we get?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8/12 و9/12",
+        "en": "8/12 and 9/12"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6/12 و8/12",
+        "en": "6/12 and 8/12"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "4/12 و3/12",
+        "en": "4/12 and 3/12"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نضرب 2/3 في 4/4 و3/4 في 3/3.",
+      "en": "Multiply 2/3 by 4/4 and 3/4 by 3/3."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات مقارنة 3/4 و2/3.",
+      "en": "Order the steps to compare 3/4 and 2/3."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد مقاما مشتركا: 12.",
+        "en": "Find a common denominator: 12."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نكتب: 3/4 = 9/12 و2/3 = 8/12.",
+        "en": "Rename: 3/4 = 9/12 and 2/3 = 8/12."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن البسطين: 9 و8.",
+        "en": "Compare the numerators: 9 and 8."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول: 3/4 هو الأكبر.",
+        "en": "Say: 3/4 is greater."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات مقارنة 2/5 و1/2.",
+      "en": "Order the steps to compare 2/5 and 1/2."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نختار المقام المشترك 10.",
+        "en": "Choose the common denominator 10."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نكتب: 2/5 = 4/10 و1/2 = 5/10.",
+        "en": "Rename: 2/5 = 4/10 and 1/2 = 5/10."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن: 4/10 أصغر من 5/10.",
+        "en": "Compare: 4/10 is less than 5/10."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول: 2/5 أصغر من 1/2.",
+        "en": "Say: 2/5 is less than 1/2."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "تأكد أن الكسرين من الواحد الصحيح نفسه.",
+     "en": "Check that the wholes are the same size."
+    },
+    {
+     "ar": "فكر كيف تجعل القطع بالحجم نفسه.",
+     "en": "Think about making the pieces the same size."
+    },
+    {
+     "ar": "عندما تتساوى القطع، قارن عدد القطع.",
+     "en": "When the pieces are the same size, compare how many pieces you have."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن مقارنة الكسور؟",
+     "en": "What did you learn about comparing fractions?"
+    },
+    {
+     "ar": "أي كسرين ستقارنهما اليوم؟",
+     "en": "Which two fractions will you compare today?"
+    }
+   ]
+  },
+  "math.L09.s3": {
+   "intro": {
+    "ar": "يلا نجمع ونطرح الكسور في مشتل النباتات!",
+    "en": "Let's add and subtract fractions at the plant nursery!"
+   },
+   "worked": {
+    "ar": "هناء أكلت 2/8 وعلي أكل 3/8. أكلوا 5/8 معا، فيبقى 3/8.",
+    "en": "Hana ate 2/8 and Ali ate 3/8. Together they ate 5/8, so 3/8 is left."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "2/8 + 3/8 = 5/8.",
+      "en": "2/8 + 3/8 = 5/8."
+     },
+     "why": {
+      "ar": "2 أثمان و3 أثمان تصنع 5 أثمان.",
+      "en": "2 eighths and 3 eighths make 5 eighths."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع المقامين أيضا.",
+      "en": "Because we add the denominators too."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "الكسر 8/8 يساوي واحدا صحيحا.",
+      "en": "8/8 is one whole."
+     },
+     "why": {
+      "ar": "8 قطع من الأثمان تصنع دائرة كاملة.",
+      "en": "8 eighth-pieces make a whole circle."
+     },
+     "wrong_why": {
+      "ar": "لأن 8/8 أكبر من الواحد الصحيح.",
+      "en": "Because 8/8 is more than a whole."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "عند الجمع بمقام واحد يبقى المقام نفسه.",
+      "en": "When adding with the same denominator, the denominator stays."
+     },
+     "why": {
+      "ar": "تبقى القطع أثمانا.",
+      "en": "The pieces stay eighths."
+     },
+     "wrong_why": {
+      "ar": "لأن المقامات تجمع معا.",
+      "en": "Because the denominators add up."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "5/8 - 2/8 = 3/8.",
+      "en": "5/8 - 2/8 = 3/8."
+     },
+     "why": {
+      "ar": "5 أثمان ناقص 2 أثمان يبقى 3 أثمان.",
+      "en": "5 eighths minus 2 eighths leaves 3 eighths."
+     },
+     "wrong_why": {
+      "ar": "لأننا نطرح المقامين أيضا.",
+      "en": "Because we subtract the denominators too."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "1/4 + 2/4 = 3/4.",
+      "en": "1/4 + 2/4 = 3/4."
+     },
+     "why": {
+      "ar": "1 ربع و2 أرباع تصنع 3 أرباع.",
+      "en": "1 fourth and 2 fourths make 3 fourths."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 4 و4 أيضا.",
+      "en": "Because we add 4 and 4 too."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "8/8 - 5/8 = 3/8.",
+      "en": "8/8 - 5/8 = 3/8."
+     },
+     "why": {
+      "ar": "الواحد الصحيح هو 8/8، فيبقى 3/8.",
+      "en": "A whole is 8/8, so 3/8 is left."
+     },
+     "wrong_why": {
+      "ar": "لأن الواحد الصحيح هو 1/8.",
+      "en": "Because a whole is 1/8."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "2/8 + 3/8 = 5/16.",
+      "en": "2/8 + 3/8 = 5/16."
+     },
+     "why": {
+      "ar": "تبقى القطع أثمانا: 5/8.",
+      "en": "The pieces stay eighths: 5/8."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 8 + 8.",
+      "en": "Because we add 8 + 8."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "الكسر 8/8 ليس واحدا صحيحا.",
+      "en": "8/8 is not a whole."
+     },
+     "why": {
+      "ar": "8 أثمان تصنع واحدا صحيحا.",
+      "en": "8 eighths make one whole."
+     },
+     "wrong_why": {
+      "ar": "لأن الواحد الصحيح يكتب 1 فقط.",
+      "en": "Because a whole is only written as 1."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "1/4 + 2/4 = 3/8.",
+      "en": "1/4 + 2/4 = 3/8."
+     },
+     "why": {
+      "ar": "المقام يبقى 4: 3/4.",
+      "en": "The denominator stays 4: 3/4."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 + 4 = 8.",
+      "en": "Because 4 + 4 = 8."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "5/8 - 2/8 = 3.",
+      "en": "5/8 - 2/8 = 3."
+     },
+     "why": {
+      "ar": "تبقى القطع أثمانا: 3/8.",
+      "en": "The pieces stay eighths: 3/8."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 - 2 = 3.",
+      "en": "Because 5 - 2 = 3."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "8/8 - 3/8 = 4/8.",
+      "en": "8/8 - 3/8 = 4/8."
+     },
+     "why": {
+      "ar": "8 - 3 = 5، فالناتج 5/8.",
+      "en": "8 - 3 = 5, so the answer is 5/8."
+     },
+     "wrong_why": {
+      "ar": "لأننا أخذنا 4 أثمان.",
+      "en": "Because we took away 4 eighths."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "حجم القطع يتغير عندما نجمع.",
+      "en": "The size of the pieces changes when we add."
+     },
+     "why": {
+      "ar": "تبقى القطع بالحجم نفسه.",
+      "en": "The pieces stay the same size."
+     },
+     "wrong_why": {
+      "ar": "لأن الناتج فيه قطع أكثر.",
+      "en": "Because the answer has more pieces."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "منى صبت 3/5 من زجاجة. وآدم صب 1/5 منها. كام الاتنين معا؟",
+      "en": "Mona poured 3/5 of a bottle. Adam poured 1/5 of it. How much together?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4/10",
+        "en": "4/10"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4/5",
+        "en": "4/5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2/5",
+        "en": "2/5"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "3 أخماس و1 خمس تصنع 4 أخماس.",
+      "en": "3 fifths and 1 fifth make 4 fifths."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أكلوا 6/8 من الفطيرة. كام فاضل؟",
+      "en": "6/8 of the feteer was eaten. How much is left?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2/8",
+        "en": "2/8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6/8",
+        "en": "6/8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2/16",
+        "en": "2/16"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "8/8 - 6/8 = 2/8.",
+      "en": "8/8 - 6/8 = 2/8."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "كام ناتج 1/4 + 2/4؟",
+      "en": "What is 1/4 + 2/4?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3/4",
+        "en": "3/4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3/8",
+        "en": "3/8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2/4",
+        "en": "2/4"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "1 + 2 = 3، والمقام يبقى 4.",
+      "en": "1 + 2 = 3, and the denominator stays 4."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "أي كسر يساوي واحدا صحيحا؟",
+      "en": "Which fraction equals one whole?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1/8",
+        "en": "1/8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8/8",
+        "en": "8/8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8/16",
+        "en": "8/16"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "8 أثمان تصنع دائرة كاملة.",
+      "en": "8 eighths make a whole circle."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "كام ناتج 5/6 - 2/6؟",
+      "en": "What is 5/6 - 2/6?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3",
+        "en": "3"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7/6",
+        "en": "7/6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3/6",
+        "en": "3/6"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "5 - 2 = 3، والمقام يبقى 6.",
+      "en": "5 - 2 = 3, and the denominator stays 6."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "نور أكلت 3/10 وكريم أكل 4/10. كام الاتنين معا؟",
+      "en": "Nour ate 3/10 and Karim ate 4/10. How much together?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "7/10",
+        "en": "7/10"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7/20",
+        "en": "7/20"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1/10",
+        "en": "1/10"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "3 + 4 = 7، والمقام يبقى 10.",
+      "en": "3 + 4 = 7, and the denominator stays 10."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات جمع 2/8 و3/8.",
+      "en": "Order the steps to add 2/8 and 3/8."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نتأكد أن المقام واحد: 8.",
+        "en": "Check the denominators are the same: 8."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع البسطين ونبقي المقام: 2 + 3 = 5.",
+        "en": "Add the numerators, keep the denominator: 2 + 3 = 5."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب الناتج: 5/8.",
+        "en": "Write the answer: 5/8."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد أن 5/8 أصغر من 8/8.",
+        "en": "Check that 5/8 is less than 8/8."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب الخطوات: كام يبقى بعد أكل 5/8 من فطيرة؟",
+      "en": "Order steps: what is left after eating 5/8 of a feteer?"
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب الواحد الصحيح: 8/8.",
+        "en": "Write the whole as 8/8."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطرح الجزء المأكول: 8/8 - 5/8.",
+        "en": "Subtract the eaten part: 8/8 - 5/8."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نطرح البسطين ونبقي 8: 3/8.",
+        "en": "Subtract the numerators, keep 8: 3/8."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول: يبقى 3/8.",
+        "en": "Say: 3/8 is left."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى حجم القطع.",
+     "en": "Look at the size of the pieces."
+    },
+    {
+     "ar": "عد كم قطعة من الحجم نفسه عندك.",
+     "en": "Count how many pieces of the same size you have."
+    },
+    {
+     "ar": "تذكر أن القطع تحتفظ بحجمها.",
+     "en": "Remember the pieces keep their size."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن جمع الكسور؟",
+     "en": "What did you learn about adding fractions?"
+    },
+    {
+     "ar": "أين ستستخدم الكسور اليوم؟",
+     "en": "Where will you use fractions today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "يوم إعادة التدوير",
+   "en": "Recycling day"
+  },
+  "stem": {
+   "ar": "فصل يفرز أكياس إعادة التدوير: ورق وبلاستيك وزجاج.",
+   "en": "A class sorts recycling bags into paper, plastic and glass."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "الورق 4/8 من الأكياس والبلاستيك 3/8.",
+     "en": "Paper is 4/8 of the bags and plastic is 3/8."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "كلاهما أثمان، فنجمع: 4/8 + 3/8 = 7/8.",
+     "en": "Both are eighths, so add: 4/8 + 3/8 = 7/8."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "الزجاج هو الباقي: 8/8 - 7/8 = 1/8.",
+     "en": "Glass is what is left: 8/8 - 7/8 = 1/8."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "الورق 4/8 = 1/2، والزجاج 1/8 أصغر من 1/2.",
+     "en": "Paper is 4/8 = 1/2, and glass 1/8 is less than 1/2."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "انظر إلى الكسور: أي كسر يمكن كتابته بعددين أصغر؟",
+    "en": "Look at the fractions: which one can be written with smaller numbers?"
+   },
+   {
+    "ar": "فكر ما الذي يمثله الواحد الصحيح.",
+    "en": "Think what the whole stands for."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "محطة فضاء خيالية",
+    "en": "A space station"
+   },
+   "stem": {
+    "ar": "لينا استهلكت 2/4 من خزان ماء، وسامي استهلك 3/6 من خزان مماثل. مين استهلك أكتر؟",
+    "en": "Lina used 2/4 of her water tank. Sami used 3/6 of an equal tank. Who used more?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "لينا",
+      "en": "Lina"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "سامي",
+      "en": "Sami"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "الكمية نفسها",
+      "en": "The same amount"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "2/4 = 1/2 و3/6 = 1/2.",
+    "en": "2/4 = 1/2 and 3/6 = 1/2."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "برنامج إذاعي",
+    "en": "Radio show"
+   },
+   "stem": {
+    "ar": "البرنامج يذيع أغاني 3/8 من الوقت وأخبارا 1/8. كام الاتنين معا في أبسط صورة؟",
+    "en": "A show plays songs 3/8 of the time and news 1/8. Together, in simplest form?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "4/8",
+      "en": "4/8"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "1/2",
+      "en": "1/2"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "2/4",
+      "en": "2/4"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "3/8 + 1/8 = 4/8، و4/8 = 1/2.",
+    "en": "3/8 + 1/8 = 4/8, and 4/8 = 1/2."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "صنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "3/6 = 1/2.",
+     "en": "3/6 = 1/2."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "1/10 أكبر من 1/5.",
+     "en": "1/10 is greater than 1/5."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "3/8 + 2/8 = 5/8.",
+     "en": "3/8 + 2/8 = 5/8."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "4/6 = 2/4.",
+     "en": "4/6 = 2/4."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "5/6 أكبر من 1/2.",
+     "en": "5/6 is greater than 1/2."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "1/5 + 2/5 = 3/10.",
+     "en": "1/5 + 2/5 = 3/10."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اختبر كل جملة بالشرائط أو بالمقام المشترك.",
+    "en": "Test each sentence with strips or a common denominator."
+   },
+   {
+    "ar": "صنف أولا الجمل التي تعرف إجابتها.",
+    "en": "Sort the sentences you already know first."
+   }
+  ]
+ }
+}

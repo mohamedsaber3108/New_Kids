@@ -1,0 +1,757 @@
+{
+ "domain": "ct",
+ "level": 9,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L09.s1",
+   "name": {
+    "ar": "منطق لو-إذن",
+    "en": "If-then logic"
+   },
+   "card": {
+    "skill_id": "ct.L09.s1",
+    "key_idea_en": "\"If P, then Q\" means whenever P is true, Q must be true; it does not mean that Q being true makes P true.",
+    "key_idea_ar": "\"لو P، يبقى Q\" معناها كل ما P تبقى صح، Q لازم تبقى صح؛ بس مش معناها إن Q لو صح يبقى P صح.",
+    "why_it_matters_en": "If-then rules are everywhere: in games, code, school rules and arguments.",
+    "why_it_matters_ar": "قواعد لو-يبقى موجودة في كل حتة: الألعاب والبرمجة وقوانين المدرسة والنقاش.",
+    "vocabulary": [
+     {
+      "en": "if",
+      "ar": "لو"
+     },
+     {
+      "en": "then",
+      "ar": "يبقى"
+     },
+     {
+      "en": "rule",
+      "ar": "قاعدة"
+     },
+     {
+      "en": "true",
+      "ar": "صح"
+     },
+     {
+      "en": "conclude",
+      "ar": "يستنتج"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Trace a chain: alarm did not ring -> ? -> late.",
+     "question_ar": "كمل السلسلة: المنبه مرنش -> ؟ -> اتأخر.",
+     "expected": "Woke up late."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L09.s1.1",
+      "belief_en": "If Q is true, then P must be true (reversing the rule).",
+      "belief_ar": "لو Q صح يبقى P صح (بنقلب القاعدة).",
+      "fix_en": "Rule: 'If it rains, the ground is wet.' The ground is wet. Did it rain? Maybe someone washed the car. Reversing does not work."
+     },
+     {
+      "id": "mc.ct.L09.s1.2",
+      "belief_en": "If P is false, Q must be false.",
+      "belief_ar": "لو P غلط يبقى Q غلط.",
+      "fix_en": "It did not rain, but the ground can still be wet from a hose."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Rule: 'If it is Friday, then there is no school.' Which is certain? A) Today is Friday, so there is no school. B) There is no school today, so it is Friday.",
+     "steps_en": [
+      "A: P (Friday) is true, so Q (no school) must be true. Certain.",
+      "B: Q (no school) is true. Could it be a holiday on another day? Yes.",
+      "So B is not certain.",
+      "Answer: only A."
+     ],
+     "answer_en": "Only A is certain; B reverses the rule.",
+     "summary_ar": "أ أكيدة: النهارده الجمعة يبقى مفيش مدرسة. ب مش أكيدة، ممكن يكون إجازة في يوم تاني."
+    },
+    "concrete_representation": "An if-then gate machine: P lights feed into a gate that lights Q; the child tests all four light combinations and sees which conclusions the rule allows.",
+    "transfer_contexts": [
+     "Game rule: 'If you land on a ladder, then you climb.'",
+     "School rule: 'If you finish early, then you may read.'"
+    ],
+    "mastery_evidence": [
+     "Draws the correct conclusion from P being true.",
+     "Rejects reversing the rule with a counterexample.",
+     "Writes one if-then rule of their own."
+    ],
+    "accuracy_notes": [
+     "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+     "Use clear, non-trick wording for band B."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L09.s2",
+   "name": {
+    "ar": "شبكات الاستبعاد",
+    "en": "Elimination grids"
+   },
+   "card": {
+    "skill_id": "ct.L09.s2",
+    "key_idea_en": "In an elimination grid, mark X for what a clue rules out and a check for what must be true, until each row and column has exactly one check.",
+    "key_idea_ar": "في شبكة الاستبعاد بنحط X على اللي الدليل بيلغيه وعلامة صح على اللي لازم يكون صح، لحد ما كل صف وعمود يبقى فيه علامة صح واحدة.",
+    "why_it_matters_en": "Grids help you hold many clues at once and solve puzzles without guessing.",
+    "why_it_matters_ar": "الشبكة بتساعدك تمسك أدلة كتير مرة واحدة وتحل من غير تخمين.",
+    "vocabulary": [
+     {
+      "en": "grid",
+      "ar": "شبكة"
+     },
+     {
+      "en": "clue",
+      "ar": "دليل"
+     },
+     {
+      "en": "eliminate",
+      "ar": "يستبعد"
+     },
+     {
+      "en": "row",
+      "ar": "صف"
+     },
+     {
+      "en": "column",
+      "ar": "عمود"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Rule: if it is Friday, no school. Today is Friday. What follows?",
+     "question_ar": "القاعدة: لو جمعة مفيش مدرسة. النهارده جمعة. يبقى إيه؟",
+     "expected": "No school today."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L09.s2.1",
+      "belief_en": "I can guess and fix it later.",
+      "belief_ar": "أخمن وأصلح بعدين.",
+      "fix_en": "Show a guess leading to a contradiction; use only what the clues force."
+     },
+     {
+      "id": "mc.ct.L09.s2.2",
+      "belief_en": "One check in a row means nothing for the column.",
+      "belief_ar": "علامة صح في الصف ملهاش دعوة بالعمود.",
+      "fix_en": "When a check goes in, X the rest of its row and its column."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar, Mariam and Karim each ate one dish: koshary, feteer, or ful. Clues: 1) Mariam did not eat koshary or feteer. 2) Omar did not eat koshary.",
+     "steps_en": [
+      "Clue 1: Mariam row: X koshary, X feteer -> check ful.",
+      "Ful is taken: X ful for Omar and Karim.",
+      "Clue 2: Omar: X koshary -> check feteer.",
+      "Karim: only koshary is left -> check koshary."
+     ],
+     "answer_en": "Mariam: ful; Omar: feteer; Karim: koshary.",
+     "summary_ar": "مريم أكلت فول، وعمر فطير، وكريم كشري. كل صف وعمود فيه علامة صح واحدة."
+    },
+    "concrete_representation": "A 3x3 logic grid with tappable cells cycling blank -> X -> check, and clue cards that highlight affected cells.",
+    "transfer_contexts": [
+     "Working out who sits where at a family iftar table.",
+     "Working out which friend supports which team."
+    ],
+    "mastery_evidence": [
+     "Solves a 3x3 grid using only clues.",
+     "Fills X's in the row and column after each check.",
+     "Explains which clue gave each step."
+    ],
+    "accuracy_notes": [
+     "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness)."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Polya 1945 (How to Solve It)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L09.s3",
+   "name": {
+    "ar": "ألغاز الصادق والكاذب",
+    "en": "Truth-teller puzzles"
+   },
+   "card": {
+    "skill_id": "ct.L09.s3",
+    "key_idea_en": "In truth-teller puzzles, assume one person is truthful, follow what that means, and drop any assumption that leads to a contradiction.",
+    "key_idea_ar": "في ألغاز الصادق والكداب، افترض إن حد صادق، وكمل اللي يترتب على ده، وسيب أي افتراض يوصلك لتناقض.",
+    "why_it_matters_en": "Testing assumptions and spotting contradictions is a key skill in maths, science and debate.",
+    "why_it_matters_ar": "اختبار الافتراضات واكتشاف التناقض مهارة مهمة في الرياضيات والعلوم والنقاش.",
+    "vocabulary": [
+     {
+      "en": "truth-teller",
+      "ar": "صادق"
+     },
+     {
+      "en": "liar",
+      "ar": "كداب"
+     },
+     {
+      "en": "assume",
+      "ar": "يفترض"
+     },
+     {
+      "en": "contradiction",
+      "ar": "تناقض"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Solve: A is not koshary; B is not ful; dishes are koshary and ful. Who has which?",
+     "question_ar": "حل: أ مش كشري، ب مش فول، والأكلات كشري وفول. مين معاه إيه؟",
+     "expected": "A: ful; B: koshary."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L09.s3.1",
+      "belief_en": "A liar sometimes tells the truth in these puzzles.",
+      "belief_ar": "الكداب ساعات بيقول الصح في الألغاز دي.",
+      "fix_en": "State the rule: truth-tellers always tell the truth and liars always lie in these puzzles."
+     },
+     {
+      "id": "mc.ct.L09.s3.2",
+      "belief_en": "If one assumption works, I do not need to check the other.",
+      "belief_ar": "لو افتراض نفع مش محتاج أجرب التاني.",
+      "fix_en": "Check both cases; the puzzle has one answer only if the other case breaks."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "On the island, each person always tells the truth or always lies. Hana says: 'Ali is a liar.' Ali says: 'We are both truth-tellers.'",
+     "steps_en": [
+      "Assume Ali is truthful: then both are truthful, so Hana is truthful, but Hana says Ali is a liar. Contradiction.",
+      "So Ali is a liar; his sentence is false, which fits (they are not both truthful).",
+      "Hana says 'Ali is a liar': that is true, so Hana is truthful.",
+      "Check: Hana truthful, Ali liar fits both sentences."
+     ],
+     "answer_en": "Hana tells the truth; Ali is the liar.",
+     "summary_ar": "لو علي صادق يحصل تناقض، يبقى علي كداب وهنا صادقة، والاتنين جملهم بتتماشى مع ده."
+    },
+    "concrete_representation": "Two character cards with a 'truth / lie' toggle each; the app checks each statement against the toggles and lights a contradiction warning.",
+    "transfer_contexts": [
+     "Working out which of two signs at a museum is wrong when one is known to be wrong.",
+     "Detective games with conflicting witness statements."
+    ],
+    "mastery_evidence": [
+     "Tests both assumptions.",
+     "Names the contradiction that rules one out.",
+     "States the unique solution and checks it."
+    ],
+    "accuracy_notes": [
+     "Generated puzzles must have a unique consistent solution; verify all cases.",
+     "Use 'always tells the truth / always lies' wording; avoid calling real people liars."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Polya 1945 (How to Solve It)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L09.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L09.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L09.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L09.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L09.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L09.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L09.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L09.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L09.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L09.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Generated puzzles must have a unique consistent solution; verify all cases.",
+    "Use 'always tells the truth / always lies' wording; avoid calling real people liars."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L09.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Generated puzzles must have a unique consistent solution; verify all cases.",
+    "Use 'always tells the truth / always lies' wording; avoid calling real people liars."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L09.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Generated puzzles must have a unique consistent solution; verify all cases.",
+    "Use 'always tells the truth / always lies' wording; avoid calling real people liars."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L09.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Generated puzzles must have a unique consistent solution; verify all cases.",
+    "Use 'always tells the truth / always lies' wording; avoid calling real people liars."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L09.s1",
+    "ct.L09.s2",
+    "ct.L09.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B.",
+    "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness).",
+    "Generated puzzles must have a unique consistent solution; verify all cases.",
+    "Use 'always tells the truth / always lies' wording; avoid calling real people liars."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L09.s1",
+    "ct.L09.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B.",
+    "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L09.s3",
+    "ct.L09.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Generated puzzles must have a unique consistent solution; verify all cases.",
+    "Use 'always tells the truth / always lies' wording; avoid calling real people liars.",
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L09.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L09.s1",
+    "ct.L09.s2",
+    "ct.L09.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "This is the difference between modus ponens (valid) and affirming the consequent (invalid); names can come at band D.",
+    "Use clear, non-trick wording for band B.",
+    "Generated grids must have exactly one solution (generator gen.ct.logic_grid checks uniqueness).",
+    "Generated puzzles must have a unique consistent solution; verify all cases.",
+    "Use 'always tells the truth / always lies' wording; avoid calling real people liars."
+   ]
+  }
+ ]
+}

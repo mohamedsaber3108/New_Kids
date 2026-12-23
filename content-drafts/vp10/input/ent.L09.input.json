@@ -1,0 +1,754 @@
+{
+ "domain": "ent",
+ "level": 9,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L09.s1",
+   "name": {
+    "ar": "نماذج بسيطة",
+    "en": "Low-fi prototypes"
+   },
+   "card": {
+    "skill_id": "ent.L09.s1",
+    "key_idea_en": "A low-fidelity (low-fi) prototype is a quick, rough version — a sketch, paper screen or role-play — made to test one key question about the idea.",
+    "key_idea_ar": "النموذج البسيط نسخة سريعة وخام، زي رسمة أو شاشة ورق أو تمثيلية، بنعملها عشان نختبر سؤال مهم واحد عن الفكرة.",
+    "why_it_matters_en": "Low-fi prototypes let you learn cheaply before investing time and money.",
+    "why_it_matters_ar": "النماذج البسيطة بتخلينا نتعلم بتكلفة قليلة قبل ما نصرف وقت وفلوس.",
+    "vocabulary": [
+     {
+      "en": "low-fi",
+      "ar": "بسيط"
+     },
+     {
+      "en": "sketch",
+      "ar": "رسمة"
+     },
+     {
+      "en": "test question",
+      "ar": "سؤال الاختبار"
+     },
+     {
+      "en": "storyboard",
+      "ar": "لوحة قصة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What idea was shortlisted for bread?",
+     "question_ar": "أنهي فكرة اتختارت للعيش؟",
+     "expected": "pre-order sheet or ready bags"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L09.s1.1",
+      "belief_en": "A prototype must work fully.",
+      "belief_ar": "النموذج لازم يشتغل كامل.",
+      "fix_en": "It only needs to answer one test question, e.g. 'Will people fill a pre-order sheet?'"
+     },
+     {
+      "id": "mc.ent.L09.s1.2",
+      "belief_en": "Spend days decorating it.",
+      "belief_ar": "أقعد أيام أزوّقه.",
+      "fix_en": "Spend minutes; polish comes later."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Prototype the pre-order sheet idea.",
+     "steps_en": [
+      "Test question: will customers write their order the night before?",
+      "Make a paper sheet with name-initials, number of loaves, pickup time.",
+      "Role-play with family as customers."
+     ],
+     "answer_en": "A paper pre-order sheet ready to test.",
+     "summary_ar": "عملنا ورقة طلب مسبق بسيطة عشان نعرف الناس هتكتب طلبها بالليل ولا لأ."
+    },
+    "concrete_representation": "Paper, markers and role-play props, then a storyboard of 4 frames.",
+    "transfer_contexts": [
+     "Paper prototype of a class homework tracker.",
+     "Storyboard of a recycling collection plan."
+    ],
+    "mastery_evidence": [
+     "States the test question before building.",
+     "Builds a quick prototype that targets it.",
+     "Explains why it is low-fi."
+    ],
+    "accuracy_notes": [
+     "Pre-order sheets in simulation use initials only; no real personal data.",
+     "EntreComp: Taking the initiative."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Taking the initiative",
+     "EntreComp 2016: Mobilising resources"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L09.s2",
+   "name": {
+    "ar": "يختبر مع مستخدمين",
+    "en": "Test with users"
+   },
+   "card": {
+    "skill_id": "ent.L09.s2",
+    "key_idea_en": "Test a prototype with real users: give a task, watch silently, note where they struggle, and ask what they expected. Behaviour is stronger evidence than opinions.",
+    "key_idea_ar": "اختبر النموذج مع مستخدمين حقيقيين: اديهم مهمة، وراقب من غير كلام، واكتب بيتلخبطوا فين، واسألهم كانوا متوقعين إيه. اللي بيعملوه أقوى من رأيهم.",
+    "why_it_matters_en": "Testing shows what really works, not just what we hope.",
+    "why_it_matters_ar": "الاختبار بيوري إيه اللي بينفع فعلًا، مش اللي بنتمناه.",
+    "vocabulary": [
+     {
+      "en": "test",
+      "ar": "يختبر"
+     },
+     {
+      "en": "task",
+      "ar": "مهمة"
+     },
+     {
+      "en": "observe",
+      "ar": "يراقب"
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is your test question?",
+     "question_ar": "سؤال الاختبار بتاعك إيه؟",
+     "expected": "will customers fill the pre-order sheet?"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L09.s2.1",
+      "belief_en": "If people say 'nice!', the test passed.",
+      "belief_ar": "لو قالوا 'حلو!' يبقى الاختبار نجح.",
+      "fix_en": "Check what they did: did they fill the sheet without help?"
+     },
+     {
+      "id": "mc.ent.L09.s2.2",
+      "belief_en": "Help users when they get stuck.",
+      "belief_ar": "أساعد المستخدم لما يتلخبط.",
+      "fix_en": "Note the struggle first; helping hides the problem."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Test the pre-order sheet with 5 relatives (sim customers).",
+     "steps_en": [
+      "Task: 'Order bread for tomorrow.'",
+      "Watch: 4 of 5 fill it; 2 are confused by 'pickup time'.",
+      "Ask: 'What did you expect here?' Answer: 'A list of times to tick.'"
+     ],
+     "answer_en": "Evidence: 4/5 completed; 'pickup time' needs tick boxes.",
+     "summary_ar": "4 من 5 ملوا الورقة، و2 اتلخبطوا في ميعاد الاستلام، يبقى نحط اختيارات."
+    },
+    "concrete_representation": "Role-play test session with an observer sheet (did / struggled / said).",
+    "transfer_contexts": [
+     "Testing a paper board game with cousins.",
+     "Testing a class poster for clarity."
+    ],
+    "mastery_evidence": [
+     "Writes a test task and observation sheet.",
+     "Records behaviour and quotes separately.",
+     "Draws one conclusion from evidence."
+    ],
+    "accuracy_notes": [
+     "4/5 = 80% completion.",
+     "EntreComp: Learning through experience, Working with others."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Learning through experience",
+     "EntreComp 2016: Working with others"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L09.s3",
+   "name": {
+    "ar": "يكرر التحسين",
+    "en": "Iterate"
+   },
+   "card": {
+    "skill_id": "ent.L09.s3",
+    "key_idea_en": "Iterate means repeating the cycle: test → learn → change → test again. Change what the evidence points to, and keep a record of each version.",
+    "key_idea_ar": "التكرار يعني نعيد الدورة: نختبر ← نتعلم ← نغيّر ← نختبر تاني. نغيّر اللي الدليل بيشاور عليه، ونسجل كل نسخة.",
+    "why_it_matters_en": "Iteration turns a rough idea into a solution people actually use.",
+    "why_it_matters_ar": "التكرار بيحول الفكرة الخام لحل الناس بتستخدمه فعلًا.",
+    "vocabulary": [
+     {
+      "en": "iterate",
+      "ar": "يكرر التحسين"
+     },
+     {
+      "en": "version",
+      "ar": "نسخة"
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل"
+     },
+     {
+      "en": "record",
+      "ar": "يسجّل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What did the test show?",
+     "question_ar": "الاختبار ورّانا إيه؟",
+     "expected": "pickup time confused users"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L09.s3.1",
+      "belief_en": "Iterating means starting over each time.",
+      "belief_ar": "التكرار يعني أبدأ من الأول كل مرة.",
+      "fix_en": "Keep what worked; change only what failed."
+     },
+     {
+      "id": "mc.ent.L09.s3.2",
+      "belief_en": "Stop after the first improvement.",
+      "belief_ar": "أقف بعد أول تحسين.",
+      "fix_en": "Re-test to confirm the change helped."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Version 2 of the pre-order sheet.",
+     "steps_en": [
+      "Change: replace 'pickup time' with tick boxes 6:30 / 7:00 / 7:30.",
+      "Re-test with 5 sim customers: 5 of 5 complete without help.",
+      "Record: v1 80%, v2 100%."
+     ],
+     "answer_en": "Version 2 works better: 5/5 completed.",
+     "summary_ar": "النسخة التانية بالاختيارات: 5 من 5 ملوها لوحدهم."
+    },
+    "concrete_representation": "Version cards v1, v2 side by side with results.",
+    "transfer_contexts": [
+     "Improving a lunchbox organiser over 3 versions.",
+     "Improving class rules after a trial week."
+    ],
+    "mastery_evidence": [
+     "Makes an evidence-based change and re-tests.",
+     "Keeps a version log.",
+     "Explains what improved and how they know."
+    ],
+    "accuracy_notes": [
+     "5/5 = 100%; 4/5 = 80%.",
+     "EntreComp: Learning through experience, Motivation and perseverance."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Learning through experience",
+     "EntreComp 2016: Motivation and perseverance"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L09.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L09.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L09.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L09.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L09.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L09.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4/5 = 80% completion.",
+    "EntreComp: Learning through experience, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L09.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4/5 = 80% completion.",
+    "EntreComp: Learning through experience, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L09.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "4/5 = 80% completion.",
+    "EntreComp: Learning through experience, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L09.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "4/5 = 80% completion.",
+    "EntreComp: Learning through experience, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L09.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "5/5 = 100%; 4/5 = 80%.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L09.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "5/5 = 100%; 4/5 = 80%.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L09.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "5/5 = 100%; 4/5 = 80%.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L09.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "5/5 = 100%; 4/5 = 80%.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L09.s1",
+    "ent.L09.s2",
+    "ent.L09.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative.",
+    "4/5 = 80% completion.",
+    "EntreComp: Learning through experience, Working with others.",
+    "5/5 = 100%; 4/5 = 80%.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L09.s1",
+    "ent.L09.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative.",
+    "4/5 = 80% completion.",
+    "EntreComp: Learning through experience, Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L09.s3",
+    "ent.L09.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "5/5 = 100%; 4/5 = 80%.",
+    "EntreComp: Learning through experience, Motivation and perseverance.",
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L09.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L09.s1",
+    "ent.L09.s2",
+    "ent.L09.s3"
+   ],
+   "goal": "S4_market",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Pre-order sheets in simulation use initials only; no real personal data.",
+    "EntreComp: Taking the initiative.",
+    "4/5 = 80% completion.",
+    "EntreComp: Learning through experience, Working with others.",
+    "5/5 = 100%; 4/5 = 80%.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  }
+ ]
+}

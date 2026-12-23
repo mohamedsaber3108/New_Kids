@@ -1,0 +1,747 @@
+{
+ "domain": "ai",
+ "level": 9,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L09.s1",
+   "name": {
+    "ar": "يدرّب نموذج صور بفئتين",
+    "en": "Train a 2-class image model"
+   },
+   "card": {
+    "skill_id": "ai.L09.s1",
+    "key_idea_en": "To train a 2-class image model, you give it many labelled pictures of each class and it learns patterns that separate them.",
+    "key_idea_ar": "عشان تدرب نموذج صور بفئتين، بتديله صور كتير عليها تصنيف لكل فئة، وهو بيتعلم أنماط بتفرق بينهم.",
+    "why_it_matters_en": "Training your own model shows that AI is built from examples people choose, not magic.",
+    "why_it_matters_ar": "لما تدرب نموذجك بنفسك هتشوف إن الذكاء الاصطناعي معمول من أمثلة ناس اختارتها.",
+    "vocabulary": [
+     {
+      "en": "model",
+      "ar": "نموذج"
+     },
+     {
+      "en": "class",
+      "ar": "فئة"
+     },
+     {
+      "en": "training",
+      "ar": "تدريب"
+     },
+     {
+      "en": "label",
+      "ar": "تصنيف"
+     },
+     {
+      "en": "image",
+      "ar": "صورة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Give one example of a varied training picture set.",
+     "question_ar": "ادي مثال لصور تدريب متنوعة.",
+     "expected": "Pictures of the thing in different colours, sizes, angles and places."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L09.s1.1",
+      "belief_en": "The model learns the name of the object.",
+      "belief_ar": "النموذج بيتعلم اسم الحاجة.",
+      "fix_en": "Swap the class names 'apple' and 'banana' after training; the model still splits the same pictures. It learns patterns tied to labels, not meanings."
+     },
+     {
+      "id": "mc.ai.L09.s1.2",
+      "belief_en": "Uneven classes do not matter (50 of one, 5 of the other).",
+      "belief_ar": "مش مهم لو فئة فيها 50 صورة والتانية 5.",
+      "fix_en": "Train with 50 vs 5 pictures and watch it guess the big class most of the time; aim for similar numbers."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Farida trains a model in a no-code tool to tell 'empty plate' from 'full plate' for a koshary shop.",
+     "steps_en": [
+      "Make two classes: empty plate, full plate.",
+      "Take 20 photos of each, from different angles, plates and lights.",
+      "Label each photo with its class.",
+      "Press train; then the tool shows a guess and a confidence for a new photo."
+     ],
+     "answer_en": "A model trained on 20 + 20 labelled, varied photos that guesses 'empty' or 'full'.",
+     "summary_ar": "فريدة دربت نموذج على 20 صورة لكل فئة: طبق فاضي وطبق مليان، بزوايا وإضاءة مختلفة."
+    },
+    "concrete_representation": "A no-code training studio (webcam or picture bank) with two class buckets, a photo counter per class and a 'train' button with a progress bar.",
+    "transfer_contexts": [
+     "Telling a Zamalek shirt from an Ahly shirt.",
+     "Telling a ripe from an unripe mango at the market."
+    ],
+    "mastery_evidence": [
+     "Creates two classes with similar numbers of labelled images.",
+     "Includes variety (angles, light, background).",
+     "Explains in words what training does: finds patterns in labelled examples."
+    ],
+    "accuracy_notes": [
+     "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+     "Confidence shown by a tool is not the same as being correct."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L09.s2",
+   "name": {
+    "ar": "يختبر بصور جديدة",
+    "en": "Test with unseen images"
+   },
+   "card": {
+    "skill_id": "ai.L09.s2",
+    "key_idea_en": "A fair test uses new pictures the model never saw in training; testing on training pictures makes the model look better than it is.",
+    "key_idea_ar": "الاختبار العادل بيستخدم صور جديدة النموذج مشافهاش في التدريب، والاختبار بصور التدريب بيخليه يبان أحسن من الحقيقة.",
+    "why_it_matters_en": "Only unseen pictures tell you how the model will do in the real world.",
+    "why_it_matters_ar": "الصور الجديدة بس هي اللي بتقول النموذج هيعمل إيه في الحقيقة.",
+    "vocabulary": [
+     {
+      "en": "unseen",
+      "ar": "جديد مشافهوش"
+     },
+     {
+      "en": "test",
+      "ar": "اختبار"
+     },
+     {
+      "en": "fair",
+      "ar": "عادل"
+     },
+     {
+      "en": "guess",
+      "ar": "تخمين"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Why should a quiz use questions you did not memorise?",
+     "question_ar": "ليه الامتحان المفروض فيه أسئلة مش حافظها؟",
+     "expected": "To check real understanding, not memory."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L09.s2.1",
+      "belief_en": "Testing with training pictures is fine.",
+      "belief_ar": "عادي أختبر بصور التدريب.",
+      "fix_en": "Compare scores on training pictures (near 100%) and new pictures (lower); the second score is the honest one."
+     },
+     {
+      "id": "mc.ai.L09.s2.2",
+      "belief_en": "One new picture is enough to test.",
+      "belief_ar": "صورة جديدة واحدة كفاية للاختبار.",
+      "fix_en": "Test with 1 picture and then with 10; one lucky guess can hide many mistakes."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Farida's plate model got all 40 training photos right. She takes 10 new photos at a different shop.",
+     "steps_en": [
+      "Keep the 10 new photos out of training.",
+      "Run each new photo through the model and write its guess.",
+      "Compare guesses to the true labels: 7 right, 3 wrong.",
+      "The honest result is 7 out of 10, not 40 out of 40."
+     ],
+     "answer_en": "On unseen photos the model got 7 of 10 right.",
+     "summary_ar": "نموذج فريدة جاب صور التدريب كلها صح، بس في 10 صور جديدة جاب 7 بس. ده الرقم الحقيقي."
+    },
+    "concrete_representation": "Two trays, 'training' and 'test', with a lock on the test tray during training; a results board shows each test photo with guess vs true label.",
+    "transfer_contexts": [
+     "Testing a 'ripe mango' model on mangoes from a different market.",
+     "Testing a sign-reading app on street signs in another neighbourhood."
+    ],
+    "mastery_evidence": [
+     "Keeps test pictures separate from training pictures.",
+     "Tests on at least 10 unseen pictures.",
+     "Explains why the training score is not trustworthy alone."
+    ],
+    "accuracy_notes": [
+     "Test pictures must not be added to training before testing; that is data leakage."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L09.s3",
+   "name": {
+    "ar": "يحسب الدقة",
+    "en": "Count accuracy"
+   },
+   "card": {
+    "skill_id": "ai.L09.s3",
+    "key_idea_en": "Accuracy is the number of right guesses divided by the total number of guesses.",
+    "key_idea_ar": "الدقة هي عدد التخمينات الصح على عدد التخمينات كلها.",
+    "why_it_matters_en": "A number for how often a model is right lets you compare models and see if changes helped.",
+    "why_it_matters_ar": "رقم بيقول النموذج بيصيب قد إيه، بيخليك تقارن وتعرف التعديل نفع ولا لأ.",
+    "vocabulary": [
+     {
+      "en": "accuracy",
+      "ar": "الدقة"
+     },
+     {
+      "en": "right",
+      "ar": "صح"
+     },
+     {
+      "en": "total",
+      "ar": "المجموع"
+     },
+     {
+      "en": "percent",
+      "ar": "نسبة مئوية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 7 out of 10 as a percent?",
+     "question_ar": "7 من 10 تبقى كام في المية؟",
+     "expected": "70%."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L09.s3.1",
+      "belief_en": "High accuracy means it is right for everyone and everything.",
+      "belief_ar": "الدقة العالية يعني صح مع كل الناس وكل الحاجات.",
+      "fix_en": "Show 90% accuracy where all 10% of mistakes are on one kind of plate; accuracy hides which cases fail. Look at the mistakes too."
+     },
+     {
+      "id": "mc.ai.L09.s3.2",
+      "belief_en": "Accuracy is the number of right guesses only.",
+      "belief_ar": "الدقة هي عدد الصح بس.",
+      "fix_en": "Compare 8 right out of 10 with 8 right out of 100; the total matters, so divide."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Bishoy's model is tested on 20 new photos of shirts. It gets 15 right and 5 wrong.",
+     "steps_en": [
+      "Total guesses: 15 + 5 = 20.",
+      "Right guesses: 15.",
+      "Accuracy = 15 / 20 = 0.75.",
+      "As a percent: 0.75 x 100 = 75%."
+     ],
+     "answer_en": "Accuracy = 75%.",
+     "summary_ar": "بيشوي حسب: 15 صح من 20، يعني الدقة 75%."
+    },
+    "concrete_representation": "A results grid of 20 photo tiles that flip green (right) or red (wrong), with a fraction bar that fills as the child counts.",
+    "transfer_contexts": [
+     "Your own score on a spelling quiz: right words out of all words.",
+     "A goalkeeper's saves out of all shots."
+    ],
+    "mastery_evidence": [
+     "Computes accuracy as right/total correctly.",
+     "Converts a fraction to a percent.",
+     "Points out one thing accuracy does not show."
+    ],
+    "accuracy_notes": [
+     "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "GAISE II (American Statistical Association, 2020)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L09.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L09.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L09.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L09.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L09.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L09.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Test pictures must not be added to training before testing; that is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L09.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Test pictures must not be added to training before testing; that is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L09.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Test pictures must not be added to training before testing; that is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L09.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Test pictures must not be added to training before testing; that is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L09.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L09.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L09.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L09.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L09.s1",
+    "ai.L09.s2",
+    "ai.L09.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct.",
+    "Test pictures must not be added to training before testing; that is data leakage.",
+    "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L09.s1",
+    "ai.L09.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct.",
+    "Test pictures must not be added to training before testing; that is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L09.s3",
+    "ai.L09.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall.",
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L09.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L09.s1",
+    "ai.L09.s2",
+    "ai.L09.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Do not use photos of real people's faces from the internet for training; use objects or consented photos.",
+    "Confidence shown by a tool is not the same as being correct.",
+    "Test pictures must not be added to training before testing; that is data leakage.",
+    "Accuracy alone can mislead when one class is much bigger than the other; later levels add precision and recall."
+   ]
+  }
+ ]
+}

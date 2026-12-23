@@ -1,0 +1,767 @@
+{
+ "domain": "math",
+ "level": 9,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L09.s1",
+   "name": {
+    "ar": "الكسور المتكافئة",
+    "en": "Equivalent fractions"
+   },
+   "card": {
+    "skill_id": "math.L09.s1",
+    "key_idea_en": "Equivalent fractions name the same amount: 1/2 = 2/4 = 4/8. Multiply or divide the numerator and denominator by the same number to make one.",
+    "key_idea_ar": "الكسور المتكافئة بتعبر عن نفس الكمية: 1/2 = 2/4 = 4/8. نضرب أو نقسم البسط والمقام في نفس الرقم.",
+    "why_it_matters_en": "Equivalent fractions are needed to compare, add and simplify fractions.",
+    "why_it_matters_ar": "الكسور المتكافئة لازمة عشان نقارن ونجمع ونبسط الكسور.",
+    "vocabulary": [
+     {
+      "en": "fraction",
+      "ar": "كسر"
+     },
+     {
+      "en": "numerator",
+      "ar": "بسط"
+     },
+     {
+      "en": "denominator",
+      "ar": "مقام"
+     },
+     {
+      "en": "equivalent",
+      "ar": "متكافئ"
+     },
+     {
+      "en": "simplify",
+      "ar": "يبسط"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Shade half of a rectangle split into 4 equal parts. How many parts?",
+     "question_ar": "لوّن نص مستطيل متقسم 4 أجزاء متساوية. كام جزء؟",
+     "expected": "2"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L09.s1.1",
+      "belief_en": "Add the same number to top and bottom: 1/2 = 2/3.",
+      "belief_ar": "أزود نفس الرقم فوق وتحت: 1/2 = 2/3.",
+      "fix_en": "Fold paper strips: 2/3 covers more than 1/2, so adding changes the amount; only multiplying or dividing keeps it."
+     },
+     {
+      "id": "mc.math.L09.s1.2",
+      "belief_en": "4/8 is bigger than 1/2 because its numbers are bigger.",
+      "belief_ar": "4/8 أكبر من 1/2 عشان أرقامه أكبر.",
+      "fix_en": "Lay a 4/8 strip on a 1/2 strip: same length. Smaller pieces, more of them."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Karim cut a feteer into 8 equal slices and ate 4. What fraction is that in simplest form?",
+     "steps_en": [
+      "He ate 4/8.",
+      "Divide numerator and denominator by 4: 4 ÷ 4 = 1, 8 ÷ 4 = 2.",
+      "4/8 = 1/2."
+     ],
+     "answer_en": "1/2 of the feteer.",
+     "summary_ar": "كريم أكل 4 من 8 حتت فطير يعني 4/8، ولما نقسم الاتنين على 4 تبقى 1/2."
+    },
+    "concrete_representation": "Paper strips folded into halves, quarters and eighths, then fraction-wall drawings, then the rule ×n/×n.",
+    "transfer_contexts": [
+     "Recipes: 2/4 cup of milk is the same as 1/2 cup.",
+     "Sharing a pizza cut into 6 or 12 slices fairly."
+    ],
+    "mastery_evidence": [
+     "Generates 3 equivalent fractions for a given fraction.",
+     "Simplifies fractions to lowest terms.",
+     "Explains equivalence with a fraction wall."
+    ],
+    "accuracy_notes": [
+     "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+     "Glossary: numerator = بسط, denominator = مقام."
+    ],
+    "source_refs": [
+     "CCSS 4.NF.A.1",
+     "CCSS 3.NF.A.3",
+     "England NC Year 4 Fractions",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L09.s2",
+   "name": {
+    "ar": "مقارنة الكسور",
+    "en": "Compare fractions"
+   },
+   "card": {
+    "skill_id": "math.L09.s2",
+    "key_idea_en": "To compare fractions, use the same denominator (or the same numerator) or a benchmark like 1/2. With equal numerators, the larger denominator means smaller pieces.",
+    "key_idea_ar": "عشان نقارن الكسور، نوحد المقامات (أو البسوط) أو نقارن بالنص. لو البسط واحد، المقام الأكبر معناه حتت أصغر.",
+    "why_it_matters_en": "Comparing fractions decides fair shares and better deals.",
+    "why_it_matters_ar": "مقارنة الكسور بتحدد مين خد أكتر وأنهي عرض أحسن.",
+    "vocabulary": [
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     },
+     {
+      "en": "common denominator",
+      "ar": "مقام مشترك"
+     },
+     {
+      "en": "benchmark",
+      "ar": "مرجع"
+     },
+     {
+      "en": "greater",
+      "ar": "أكبر"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is bigger: 3/8 or 5/8?",
+     "question_ar": "أنهي أكبر: 3/8 ولا 5/8؟",
+     "expected": "5/8"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L09.s2.1",
+      "belief_en": "1/8 is bigger than 1/4 because 8 is bigger than 4.",
+      "belief_ar": "1/8 أكبر من 1/4 عشان 8 أكبر من 4.",
+      "fix_en": "Cut two equal cakes into 4 and 8 pieces: one eighth is smaller than one quarter."
+     },
+     {
+      "id": "mc.math.L09.s2.2",
+      "belief_en": "2/5 is bigger than 1/2 because 2 is bigger than 1.",
+      "belief_ar": "2/5 أكبر من 1/2 عشان 2 أكبر من 1.",
+      "fix_en": "Rename with a common denominator: 2/5 = 4/10 and 1/2 = 5/10, so 2/5 < 1/2."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Jana ate 3/4 of her sandwich; Malek ate 2/3 of the same-size sandwich. Who ate more?",
+     "steps_en": [
+      "Common denominator 12.",
+      "3/4 = 9/12 and 2/3 = 8/12.",
+      "9/12 > 8/12."
+     ],
+     "answer_en": "Jana ate more: 3/4 > 2/3.",
+     "summary_ar": "جنى أكلت 3/4 = 9/12 ومالك 2/3 = 8/12، يبقى جنى أكلت أكتر."
+    },
+    "concrete_representation": "Fraction strips of the same whole, then a number line 0-1 with fractions marked, then common-denominator renaming.",
+    "transfer_contexts": [
+     "Comparing 1/3 and 1/4 of a family's bread to see which share is bigger.",
+     "Which phone is more charged: 3/5 or 1/2 battery?"
+    ],
+    "mastery_evidence": [
+     "Compares pairs of fractions using common denominators, numerators or 1/2.",
+     "Places fractions on a 0-1 number line.",
+     "Explains why 1/8 < 1/4."
+    ],
+    "accuracy_notes": [
+     "Comparisons are valid only when wholes are the same size.",
+     "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2."
+    ],
+    "source_refs": [
+     "CCSS 4.NF.A.2",
+     "CCSS 3.NF.A.3d",
+     "England NC Year 5 Fractions",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L09.s3",
+   "name": {
+    "ar": "جمع وطرح بنفس المقام",
+    "en": "Add/subtract like denominators"
+   },
+   "card": {
+    "skill_id": "math.L09.s3",
+    "key_idea_en": "When fractions have the same denominator, add or subtract the numerators and keep the denominator: 2/8 + 3/8 = 5/8. The size of the pieces does not change.",
+    "key_idea_ar": "لو المقامات زي بعض، نجمع أو نطرح البسوط ونسيب المقام زي ما هو: 2/8 + 3/8 = 5/8. حجم الحتة مبيتغيرش.",
+    "why_it_matters_en": "Adding parts of the same whole is common when sharing food, time and distance.",
+    "why_it_matters_ar": "جمع أجزاء من نفس الحاجة بيحصل في الأكل والوقت والمسافة.",
+    "vocabulary": [
+     {
+      "en": "add",
+      "ar": "يجمع"
+     },
+     {
+      "en": "subtract",
+      "ar": "يطرح"
+     },
+     {
+      "en": "same denominator",
+      "ar": "نفس المقام"
+     },
+     {
+      "en": "whole",
+      "ar": "الواحد الصحيح"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does 3/8 mean?",
+     "question_ar": "3/8 معناها إيه؟",
+     "expected": "3 of 8 equal parts"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L09.s3.1",
+      "belief_en": "Add the denominators too: 2/8 + 3/8 = 5/16.",
+      "belief_ar": "أجمع المقامات كمان: 2/8 + 3/8 = 5/16.",
+      "fix_en": "Count eighth-pieces: 2 eighths and 3 eighths are 5 eighths; the pieces are still eighths."
+     },
+     {
+      "id": "mc.math.L09.s3.2",
+      "belief_en": "8/8 is not a whole number.",
+      "belief_ar": "8/8 مش واحد صحيح.",
+      "fix_en": "Put 8 eighth-pieces together: they make one whole circle."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hana ate 2/8 of a feteer and Ali ate 3/8. How much was eaten and how much is left?",
+     "steps_en": [
+      "Eaten: 2/8 + 3/8 = 5/8.",
+      "Whole = 8/8.",
+      "Left: 8/8 - 5/8 = 3/8."
+     ],
+     "answer_en": "5/8 eaten, 3/8 left.",
+     "summary_ar": "هنا أكلت 2/8 وعلي 3/8: المأكول 5/8 والفاضل 3/8."
+    },
+    "concrete_representation": "Fraction circles in eighths, then drawings of shaded parts, then the rule numerators-only.",
+    "transfer_contexts": [
+     "Adding 1/4 hour and 2/4 hour of homework time (3/4 hour).",
+     "Mixing 3/5 and 1/5 of a juice bottle."
+    ],
+    "mastery_evidence": [
+     "Adds and subtracts like-denominator fractions, including totals equal to 1.",
+     "Writes answers above 1 as mixed numbers (e.g. 7/5 = 1 2/5).",
+     "Explains why the denominator stays the same."
+    ],
+    "accuracy_notes": [
+     "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+     "Simplifying the answer is optional unless asked."
+    ],
+    "source_refs": [
+     "CCSS 4.NF.B.3a",
+     "CCSS 4.NF.B.3d",
+     "England NC Year 4 Fractions",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L09.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L09.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L09.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L09.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L09.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L09.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Comparisons are valid only when wholes are the same size.",
+    "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L09.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Comparisons are valid only when wholes are the same size.",
+    "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L09.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Comparisons are valid only when wholes are the same size.",
+    "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L09.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Comparisons are valid only when wholes are the same size.",
+    "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L09.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+    "Simplifying the answer is optional unless asked."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L09.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+    "Simplifying the answer is optional unless asked."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L09.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+    "Simplifying the answer is optional unless asked."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L09.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+    "Simplifying the answer is optional unless asked."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L09.s1",
+    "math.L09.s2",
+    "math.L09.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام.",
+    "Comparisons are valid only when wholes are the same size.",
+    "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2.",
+    "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+    "Simplifying the answer is optional unless asked."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L09.s1",
+    "math.L09.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام.",
+    "Comparisons are valid only when wholes are the same size.",
+    "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L09.s3",
+    "math.L09.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+    "Simplifying the answer is optional unless asked.",
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L09.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L09.s1",
+    "math.L09.s2",
+    "math.L09.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "1/2 = 2/4 = 4/8; 2/3 = 4/6 = 6/9.",
+    "Glossary: numerator = بسط, denominator = مقام.",
+    "Comparisons are valid only when wholes are the same size.",
+    "3/4 = 9/12, 2/3 = 8/12; 3/5 = 0.6 > 1/2.",
+    "2/8 + 3/8 = 5/8; 8/8 - 5/8 = 3/8; 1/4 + 2/4 = 3/4.",
+    "Simplifying the answer is optional unless asked."
+   ]
+  }
+ ]
+}

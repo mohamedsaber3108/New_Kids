@@ -46,7 +46,7 @@ Verified against the code on 2026-12-23 (main `18623f5` plus the PRs named in ea
 | # | Request | Status | Proof / what is missing |
 |---|---|---|---|
 | B1 | All 2,688 missions visible on the platform | DONE | merged #90; `tests/catalog.test.mjs` (2,688 rows), `tests/catalog-browser.e2e.mjs`; `docs/execution/evidence/VP-10/curriculum-en-1280.png` |
-| B2 | All 2,688 missions playable | PARTIAL | 896 / 2,688 merged (levels 1 to 8, #93 #94 #96 #101 #103 #108 #110 and the level 8 PR; `tests/vp10-play-browser.e2e.mjs` plays every one); level 9 is in review, then levels 10 to 24 by VP-10 batches |
+| B2 | All 2,688 missions playable | PARTIAL | 1,008 / 2,688 merged (levels 1 to 9, #93 #94 #96 #101 #103 #108 #110 #111 and the level 9 PR; `tests/vp10-play-browser.e2e.mjs` plays every one); level 10 is in review, then levels 11 to 24 by VP-10 batches |
 | B3 | Every mission built from its knowledge card and brief, science-based, with sources | PARTIAL | each built level has banks checked by `scripts/vp10/bank.mjs` against the cards, the same for the VP-10 batches of levels 6 to 24; sources per mission arrive with T022 |
 | B4 | Missions published `draft`, `reviewed`, `published`, review of 10% per batch | PARTIAL | every published batch had two review rounds on 100% (seven reviewers per round), more than the 10% asked; the same for the VP-10 batches of levels 6 to 24 |
 | B5 | Activity types not built yet use the nearest type, recorded and upgraded later | PARTIAL | recorded in OPEN_GAPS G40; upgraded when T045, T055, T057 land |

@@ -1,0 +1,159 @@
+{
+ "domain": "eng",
+ "level": 9,
+ "skills": {
+  "eng.L09.s1": {
+   "intro": {"ar": "يلا نتكلم عن أشياء انتهت بالماضي البسيط!", "en": "Let's talk about finished actions with past simple!"},
+   "worked": {"ar": "حسن بيقول: أون فرايداي آي فيزيتد ماي جراندمذر. آي ديدنت بلاي فوتبول.", "en": "Hassan says: On Friday I visited my grandmother. I didn't play football."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الماضي البسيط يحكي أفعالا انتهت.", "en": "Past simple tells finished actions."}, "why": {"ar": "ما فعلناه أمس انتهى.", "en": "What we did yesterday is finished."}, "wrong_why": {"ar": "لأنه يحكي أفعالا تحدث كل يوم.", "en": "Because it tells actions that happen every day."}},
+    {"id": "t2", "text": {"ar": "الأفعال العادية تأخذ إد: بلاي تصير بلايد.", "en": "Regular verbs add -ed: play becomes played."}, "why": {"ar": "حرفا إد يدلان على الماضي.", "en": "The -ed shows the past."}, "wrong_why": {"ar": "لأن إد تدل على هيي وشي وإت.", "en": "Because -ed shows he, she or it."}},
+    {"id": "t3", "text": {"ar": "جملة “آي فيزيتد ماي جراندمذر” بالماضي البسيط.", "en": "“I visited my grandmother” is past simple."}, "why": {"ar": "فيزيت فعل عادي، فنضيف إد.", "en": "Visit is regular, so we add -ed."}, "wrong_why": {"ar": "لأن فيزيتد تحتاج ديدنت قبلها.", "en": "Because visited needs didn't before it."}},
+    {"id": "t4", "text": {"ar": "لاست ويك وأجو تدلان على الماضي.", "en": "“Last week” and “ago” show the past."}, "why": {"ar": "تقولان متى انتهى الفعل.", "en": "They tell when the action finished."}, "wrong_why": {"ar": "لأنهما تدلان على عادة.", "en": "Because they show a habit."}},
+    {"id": "t5", "text": {"ar": "جملة “آي ديدنت بلاي” نفي صحيح.", "en": "“I didn't play” is a correct negative."}, "why": {"ar": "ديدنت تحمل الماضي، فيبقى الفعل أساسيا.", "en": "Didn't carries the past, so the verb stays base."}, "wrong_why": {"ar": "لأن ديدنت تحتاج فعلا بالماضي بعدها.", "en": "Because didn't needs a past verb after it."}},
+    {"id": "t6", "text": {"ar": "ستوب تصير ستوبت، ولايك تصير لايكت.", "en": "Stop becomes stopped, and like becomes liked."}, "why": {"ar": "ستوب تضاعف حرف بي، ولايك تأخذ دي فقط.", "en": "Stop doubles the p, and like adds only -d."}, "wrong_why": {"ar": "لأن كل فعل يأخذ إد فقط.", "en": "Because every verb just adds -ed."}},
+    {"id": "f1", "text": {"ar": "جملة “يسترداي آي بلاي” تكفي لتدل على الماضي.", "en": "“Yesterday I play” is enough to show the past."}, "why": {"ar": "يجب أن يتغير الفعل: يسترداي آي بلايد.", "en": "The verb must change: Yesterday I played."}, "wrong_why": {"ar": "لأن كلمة يسترداي تدل على الماضي وحدها.", "en": "Because the word yesterday shows the past alone."}},
+    {"id": "f2", "text": {"ar": "جملة “آي ديدنت بلايد” أوضح في الماضي.", "en": "“I didn't played” is clearer in the past."}, "why": {"ar": "ديدنت تحمل الماضي: آي ديدنت بلاي.", "en": "Didn't carries the past: I didn't play."}, "wrong_why": {"ar": "لأن علامتين للماضي تجعلانه أقوى.", "en": "Because two past signs make it stronger."}},
+    {"id": "f3", "text": {"ar": "الماضي البسيط يأخذ حرف س مع هيي وشي.", "en": "Past simple adds -s for he and she."}, "why": {"ar": "الماضي البسيط له شكل واحد لكل الأشخاص.", "en": "Past simple has one form for all persons."}, "wrong_why": {"ar": "لأن هيي وشي تحتاجان حرف س في كل زمن.", "en": "Because he and she need -s in every tense."}},
+    {"id": "f4", "text": {"ar": "لايك تصير لايكيد (إل آي كي إي إي دي) في الماضي.", "en": "Like becomes likeed in the past."}, "why": {"ar": "لايك تنتهي بحرف إي، فنضيف دي فقط: لايكت (إل آي كي إي دي).", "en": "Like already ends in e, so we add only -d."}, "wrong_why": {"ar": "لأن إد تأتي دائما بعد آخر حرف.", "en": "Because -ed always goes after the last letter."}},
+    {"id": "f5", "text": {"ar": "حرفا إد لهما صوت واحد دائما.", "en": "The ending -ed always has the same sound."}, "why": {"ar": "لها 3 أصوات: ت في ووكت، ود في بلايد، وإد في وانتد.", "en": "It has 3 sounds: /t/ walked, /d/ played, /ɪd/ wanted."}, "wrong_why": {"ar": "لأن كل إد مقطع جديد.", "en": "Because every -ed is a new syllable."}},
+    {"id": "f6", "text": {"ar": "نقول “أجو 2 دايز” للماضي.", "en": "We say “ago 2 days” for the past."}, "why": {"ar": "أجو تأتي بعد الوقت: 2 دايز أجو.", "en": "Ago comes after the time: 2 days ago."}, "wrong_why": {"ar": "لأن أجو مثل لاست: لاست ويك.", "en": "Because ago is like last: last week."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "يسترداي آي ___ فوتبول. أنهي فعل صح؟", "en": "Yesterday I ___ football. Which verb is right?"}, "options": [{"id": "a", "text": {"ar": "بلاي", "en": "play"}}, {"id": "b", "text": {"ar": "بلايد", "en": "played"}}, {"id": "c", "text": {"ar": "بلايز", "en": "plays"}}], "answer": "b", "explain": {"ar": "أمس انتهى، فبنضيف إد للفعل.", "en": "Yesterday is finished, so we add -ed."}},
+    {"id": "c2", "stem": {"ar": "في المتحف بتحكي اللي عملته. أنهي جملة صح؟", "en": "At the museum, you tell what you did. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "آي فيزيت ذا ميوزيم يسترداي.", "en": "I visit the museum yesterday."}}, {"id": "b", "text": {"ar": "آي فيزيتس ذا ميوزيم يسترداي.", "en": "I visits the museum yesterday."}}, {"id": "c", "text": {"ar": "آي فيزيتد ذا ميوزيم يسترداي.", "en": "I visited the museum yesterday."}}], "answer": "c", "explain": {"ar": "يسترداي معناها ماضي، فالفعل بياخد إد.", "en": "Yesterday means past, so the verb takes -ed."}},
+    {"id": "c3", "stem": {"ar": "في المكتبة ما لعبتش. أنهي جملة صح؟", "en": "At the library, you did not play. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "آي ديدنت بلاي إن ذا لايبرري.", "en": "I didn't play in the library."}}, {"id": "b", "text": {"ar": "آي ديدنت بلايد إن ذا لايبرري.", "en": "I didn't played in the library."}}, {"id": "c", "text": {"ar": "آي نوت بلايد إن ذا لايبرري.", "en": "I not played in the library."}}], "answer": "a", "explain": {"ar": "ديدنت بتحمل الماضي، فالفعل أساسي.", "en": "Didn't carries the past, so the verb stays base."}},
+    {"id": "c4", "stem": {"ar": "أنهي عبارة وقت بتدل على الماضي؟", "en": "Which time phrase shows the past?"}, "options": [{"id": "a", "text": {"ar": "تومورو", "en": "tomorrow"}}, {"id": "b", "text": {"ar": "2 دايز أجو", "en": "2 days ago"}}, {"id": "c", "text": {"ar": "نكست ويك", "en": "next week"}}], "answer": "b", "explain": {"ar": "أجو بتقول إن الفعل انتهى.", "en": "Ago says the action is finished."}},
+    {"id": "c5", "stem": {"ar": "امبارح بالليل في المعسكر ___ النجوم. أنهي فعل صح؟", "en": "Last night at camp, we ___ the stars. Which verb is right?"}, "options": [{"id": "a", "text": {"ar": "واتش", "en": "watch"}}, {"id": "b", "text": {"ar": "واتشس", "en": "watchs"}}, {"id": "c", "text": {"ar": "واتشت", "en": "watched"}}], "answer": "c", "explain": {"ar": "امبارح بالليل ماضي، فالفعل بياخد إد.", "en": "Last night is past, so the verb takes -ed."}},
+    {"id": "c6", "stem": {"ar": "أنهي كتابة صح لماضي ستوب؟", "en": "Which spelling is the past of stop?"}, "options": [{"id": "a", "text": {"ar": "ستوبت (إس تي أو بي بي إي دي)", "en": "stopped (s-t-o-p-p-e-d)"}}, {"id": "b", "text": {"ar": "ستوبت (إس تي أو بي إي دي)", "en": "stoped (s-t-o-p-e-d)"}}, {"id": "c", "text": {"ar": "ستوبت (إس تي أو بي دي)", "en": "stopd (s-t-o-p-d)"}}], "answer": "a", "explain": {"ar": "ستوب بتضاعف حرف بي قبل إد.", "en": "Stop doubles the p before -ed."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات عشان تحكي عملت إيه.", "en": "Order the steps to say what you did."}, "items": [{"id": "i1", "text": {"ar": "فكر في فعل انتهى، مثل فيزيت.", "en": "Think of a finished action, like visit."}}, {"id": "i2", "text": {"ar": "أضف إد إلى الفعل: فيزيتد.", "en": "Add -ed to the verb: visited."}}, {"id": "i3", "text": {"ar": "ابن الجملة: آي فيزيتد ماي جراندمذر.", "en": "Build the sentence: I visited my grandmother."}}, {"id": "i4", "text": {"ar": "اقرأ جملتك بصوت عال.", "en": "Read your sentence aloud."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأجزاء لتكون جملة.", "en": "Put the parts in order."}, "items": [{"id": "i1", "text": {"ar": "حسن", "en": "Hassan"}}, {"id": "i2", "text": {"ar": "فيزيتد", "en": "visited"}}, {"id": "i3", "text": {"ar": "هيز جراندمذر", "en": "his grandmother"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى كلمة الوقت في الجملة.", "en": "Look at the time word in the sentence."},
+    {"ar": "اسأل: هل الفعل انتهى أم لا؟", "en": "Ask: is the action finished or not?"},
+    {"ar": "انظر كيف ينتهي الفعل.", "en": "Check how the verb ends."}
+   ],
+   "reflect": [
+    {"ar": "عملت إيه امبارح؟", "en": "What did you do yesterday?"},
+    {"ar": "أي فعل انتهى ستحكيه لصديقك؟", "en": "Which finished action will you tell a friend?"}
+   ]
+  },
+  "eng.L09.s2": {
+   "intro": {"ar": "يلا نتعلم الأفعال الخاصة في الماضي!", "en": "Let's learn special past verbs!"},
+   "worked": {"ar": "لجين بتقول: الصيف اللي فات وي وينت إلى الأهرامات. وي سو جمل.", "en": "Lojain says: Last summer we went to the Pyramids. We saw a camel."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "معظم الأفعال الشاذة تغير شكلها في الماضي.", "en": "Most irregular verbs change form in the past."}, "why": {"ar": "هي لا تأخذ إد.", "en": "They do not add -ed."}, "wrong_why": {"ar": "لأنها تأخذ إد مرتين.", "en": "Because they add -ed twice."}},
+    {"id": "t2", "text": {"ar": "جو تصير وينت في الماضي.", "en": "Go becomes went in the past."}, "why": {"ar": "وينت هي ماضي جو.", "en": "Went is the past of go."}, "wrong_why": {"ar": "لأن وينت هي مستقبل جو.", "en": "Because went is the future of go."}},
+    {"id": "t3", "text": {"ar": "إيت تصير أيت في الماضي.", "en": "Eat becomes ate in the past."}, "why": {"ar": "أيت هي ماضي إيت.", "en": "Ate is the past of eat."}, "wrong_why": {"ar": "لأن أيت تعني إيت الآن.", "en": "Because ate means eat now."}},
+    {"id": "t4", "text": {"ar": "سي تصير سو في الماضي.", "en": "See becomes saw in the past."}, "why": {"ar": "نحفظ الأفعال الشاذة عن ظهر قلب.", "en": "We learn irregular verbs by heart."}, "wrong_why": {"ar": "لأن كل فعل ماض ينتهي بـ إد.", "en": "Because all past verbs end in -ed."}},
+    {"id": "t5", "text": {"ar": "نقول “ديد يو جو؟” في السؤال.", "en": "We say “Did you go?” in a question."}, "why": {"ar": "بعد ديد يبقى الفعل أساسيا.", "en": "After did the verb stays base."}, "wrong_why": {"ar": "لأن السؤال لا يحتاج إلى ديد.", "en": "Because a question does not need did."}},
+    {"id": "t6", "text": {"ar": "بعض الأفعال مثل بوت لا تتغير.", "en": "Some verbs, like put, stay the same."}, "why": {"ar": "بوت لها شكل واحد في الحاضر والماضي.", "en": "Put has one form for now and the past."}, "wrong_why": {"ar": "لأن كل فعل يجب أن يتغير.", "en": "Because every verb must change."}},
+    {"id": "f1", "text": {"ar": "إيت تصير إيتد في الماضي.", "en": "Eat becomes eated in the past."}, "why": {"ar": "إيت شاذة: أيت.", "en": "Eat is irregular: ate."}, "wrong_why": {"ar": "لأن كل ماض يأخذ إد.", "en": "Because every past verb adds -ed."}},
+    {"id": "f2", "text": {"ar": "جملة “ديد يو وينت؟” صحيحة.", "en": "“Did you went?” is correct."}, "why": {"ar": "بعد ديد نستخدم الأساسي: ديد يو جو؟", "en": "After did use base: Did you go?"}, "wrong_why": {"ar": "لأن السؤال يحتاج الفعل بالماضي.", "en": "Because the question needs the past verb."}},
+    {"id": "f3", "text": {"ar": "باي تصير بايد في الماضي.", "en": "Buy becomes buyed in the past."}, "why": {"ar": "باي شاذة: باوت.", "en": "Buy is irregular: bought."}, "wrong_why": {"ar": "لأن باي تنتهي بحرف واي، فنضيف إد.", "en": "Because buy ends in y, so we add -ed."}},
+    {"id": "f4", "text": {"ar": "هاف تصير هافد في الماضي.", "en": "Have becomes haved in the past."}, "why": {"ar": "هاف تصير هاد.", "en": "Have becomes had."}, "wrong_why": {"ar": "لأن هاف تنتهي بحرف إي، فنضيف دي.", "en": "Because have ends in e, so we add d."}},
+    {"id": "f5", "text": {"ar": "نستطيع تخمين كل فعل شاذ.", "en": "We can guess every irregular verb."}, "why": {"ar": "يجب أن نتعلمها واحدا واحدا.", "en": "We must learn them one by one."}, "wrong_why": {"ar": "لأن النمط نفسه دائما.", "en": "Because the pattern is always the same."}},
+    {"id": "f6", "text": {"ar": "سو هي ماضي فعل ساي.", "en": "“Saw” is the past of say."}, "why": {"ar": "سو ماضي سي (يرى)، وماضي ساي (يقول) هو سد.", "en": "Saw is the past of see, and say becomes said."}, "wrong_why": {"ar": "لأن سو تشبه ساي في النطق.", "en": "Because saw sounds like say."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الصيف اللي فات وي ___ إلى الشاطئ. أنهي فعل صح؟", "en": "Last summer we ___ to the beach. Which verb is right?"}, "options": [{"id": "a", "text": {"ar": "جوند", "en": "goed"}}, {"id": "b", "text": {"ar": "وينت", "en": "went"}}, {"id": "c", "text": {"ar": "جون", "en": "gone"}}], "answer": "b", "explain": {"ar": "جو بتصير وينت، دي شاذة.", "en": "Go becomes went, it is irregular."}},
+    {"id": "c2", "stem": {"ar": "امبارح آي ___ تفاحة. أنهي فعل صح؟", "en": "Yesterday I ___ an apple. Which verb is right?"}, "options": [{"id": "a", "text": {"ar": "إيتد", "en": "eated"}}, {"id": "b", "text": {"ar": "إيت", "en": "eat"}}, {"id": "c", "text": {"ar": "أيت", "en": "ate"}}], "answer": "c", "explain": {"ar": "إيت بتصير أيت في الماضي.", "en": "Eat becomes ate in the past."}},
+    {"id": "c3", "stem": {"ar": "في العيادة صاحبك بيسألك عن امبارح. أنهي سؤال صح؟", "en": "At the clinic, a friend asks about yesterday. Which question is right?"}, "options": [{"id": "a", "text": {"ar": "ديد يو جو تو سكول؟", "en": "Did you go to school?"}}, {"id": "b", "text": {"ar": "ديد يو وينت تو سكول؟", "en": "Did you went to school?"}}, {"id": "c", "text": {"ar": "يو ديد وينت تو سكول؟", "en": "You did went to school?"}}], "answer": "a", "explain": {"ar": "بعد ديد الفعل بيرجع أساسي.", "en": "After did the verb goes back to base."}},
+    {"id": "c4", "stem": {"ar": "في استوديو الألعاب آي ___ لعبة جديدة. أنهي فعل صح؟", "en": "In the game studio, I ___ a new game. Which verb is right?"}, "options": [{"id": "a", "text": {"ar": "بايد", "en": "buyed"}}, {"id": "b", "text": {"ar": "باوت", "en": "bought"}}, {"id": "c", "text": {"ar": "باوتد", "en": "boughted"}}], "answer": "b", "explain": {"ar": "باي بتصير باوت، دي شاذة.", "en": "Buy becomes bought, it is irregular."}},
+    {"id": "c5", "stem": {"ar": "في الورشة بتحكي عن امبارح: شفت روبوت. أنهي جملة صح؟", "en": "At the workshop, you tell about yesterday: you see a robot. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "آي سيد إي روبوت.", "en": "I seed a robot."}}, {"id": "b", "text": {"ar": "آي سين إي روبوت.", "en": "I seen a robot."}}, {"id": "c", "text": {"ar": "آي سو إي روبوت.", "en": "I saw a robot."}}], "answer": "c", "explain": {"ar": "سي بتصير سو في الماضي.", "en": "See becomes saw in the past."}},
+    {"id": "c6", "stem": {"ar": "أنهي فعل له الشكل نفسه في الماضي؟", "en": "Which verb has the same form in the past?"}, "options": [{"id": "a", "text": {"ar": "بوت", "en": "put"}}, {"id": "b", "text": {"ar": "جو", "en": "go"}}, {"id": "c", "text": {"ar": "إيت", "en": "eat"}}], "answer": "a", "explain": {"ar": "بوت شكلها واحد في الحاضر والماضي.", "en": "Put has one form for now and the past."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتكتب عن رحلة.", "en": "Order the steps to write about a trip."}, "items": [{"id": "i1", "text": {"ar": "فكر فيما فعلته في الرحلة.", "en": "Think of what you did on the trip."}}, {"id": "i2", "text": {"ar": "اختر الأفعال، مثل جو وسي.", "en": "Choose the verbs, like go and see."}}, {"id": "i3", "text": {"ar": "غيرها: وينت وسو.", "en": "Change them: went and saw."}}, {"id": "i4", "text": {"ar": "اكتب الجمل بالترتيب.", "en": "Write the sentences in order."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأجزاء لتكون جملة.", "en": "Put the parts in order."}, "items": [{"id": "i1", "text": {"ar": "وي", "en": "We"}}, {"id": "i2", "text": {"ar": "وينت", "en": "went"}}, {"id": "i3", "text": {"ar": "تو ذا بيتش", "en": "to the beach"}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل: هل يتبع الفعل القاعدة المعتادة؟", "en": "Ask: does this verb follow the usual rule?"},
+    {"ar": "فكر في الأشكال الخاصة التي تعلمتها.", "en": "Think of the special forms you learned."},
+    {"ar": "بعد ديد، انظر إلى شكل الفعل.", "en": "After did, look at the verb form."}
+   ],
+   "reflect": [
+    {"ar": "ما الفعل الشاذ الذي حفظته اليوم؟", "en": "Which irregular verb did you learn today?"},
+    {"ar": "ماذا ستحكي عن رحلتك الأخيرة؟", "en": "What will you tell about your last trip?"}
+   ]
+  },
+  "eng.L09.s3": {
+   "intro": {"ar": "يلا نحكي قصة بالترتيب!", "en": "Let's tell a story in order!"},
+   "worked": {"ar": "الأول طبخنا الأرز والعدس. بعد كده طبخنا المكرونة.", "en": "First, we cooked rice and lentils. Then, we cooked pasta."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "القصة القصيرة تستخدم كلمات الترتيب.", "en": "A short story uses order words."}, "why": {"ar": "هي تبين ترتيب الخطوات.", "en": "They show the order of the steps."}, "wrong_why": {"ar": "لأن كلمات الترتيب تغير الأفعال.", "en": "Because order words change the verbs."}},
+    {"id": "t2", "text": {"ar": "نكتب فاصلة بعد فيرست في أول الجملة.", "en": "We write a comma after First."}, "why": {"ar": "تأتي فاصلة بعد كلمة الترتيب في أول الجملة.", "en": "A comma follows an order word at the start."}, "wrong_why": {"ar": "لأن الفاصلة تأتي قبل فيرست.", "en": "Because a comma comes before First."}},
+    {"id": "t3", "text": {"ar": "كل خطوة في القصة جملة بالماضي.", "en": "Each step in the story is a past sentence."}, "why": {"ar": "القصة تحكي أفعالا انتهت.", "en": "The story tells finished actions."}, "wrong_why": {"ar": "لأن خطوات القصة تستخدم الحاضر.", "en": "Because story steps use the present."}},
+    {"id": "t4", "text": {"ar": "نستطيع أن نخلط كلمات الترتيب في القصة.", "en": "We can mix different order words in a story."}, "why": {"ar": "الخلط يجعل القصة أوضح.", "en": "Mixing makes the story clearer."}, "wrong_why": {"ar": "لأن علينا استخدام ذن لكل خطوة.", "en": "Because we must use then for every step."}},
+    {"id": "t5", "text": {"ar": "كلمة فاينالي للخطوة الأخيرة فقط.", "en": "“Finally” is for the last step only."}, "why": {"ar": "هي تقول نهاية القصة.", "en": "It tells the end of the story."}, "wrong_why": {"ar": "لأن فاينالي تأتي في أي مكان.", "en": "Because finally can come anywhere."}},
+    {"id": "t6", "text": {"ar": "في قصة الكشري يأتي البصل المقرمش أخيرا.", "en": "In the koshary story, crispy onions come last."}, "why": {"ar": "نضع البصل المقرمش فوق الطبق في النهاية.", "en": "Crispy onions go on top at the end."}, "wrong_why": {"ar": "لأن البصل يطبخ أولا.", "en": "Because onions are cooked first."}},
+    {"id": "f1", "text": {"ar": "نستخدم ذن في كل جملة: ذن، ذن، ذن.", "en": "We use then for every sentence: Then, then, then."}, "why": {"ar": "نخلط الكلمات: فيرست وذن وأفتر ذات وفاينالي.", "en": "Mix First, Then, After that, Finally."}, "wrong_why": {"ar": "لأن ذن هي كلمة الترتيب الوحيدة.", "en": "Because then is the only order word."}},
+    {"id": "f2", "text": {"ar": "فاينالي تأتي في أي مكان في القصة.", "en": "“Finally” can come anywhere in a story."}, "why": {"ar": "فاينالي تعني الخطوة الأخيرة فقط.", "en": "Finally means the last step only."}, "wrong_why": {"ar": "لأن فاينالي تعني بعد وقت طويل.", "en": "Because finally means after a long time."}},
+    {"id": "f3", "text": {"ar": "نكتب فيرست من غير فاصلة بعدها.", "en": "We write First with no comma after it."}, "why": {"ar": "تأتي فاصلة بعد كلمة الترتيب.", "en": "A comma follows the order word."}, "wrong_why": {"ar": "لأن الفواصل للقوائم فقط.", "en": "Because commas are only for lists."}},
+    {"id": "f4", "text": {"ar": "نقول “فيرست، وي كوك رايس” في قصة بالماضي.", "en": "We say “First, we cook rice” in a past story."}, "why": {"ar": "قصة الماضي تستخدم كوكد.", "en": "A past story uses cooked."}, "wrong_why": {"ar": "لأن فيرست تحتاج الحاضر.", "en": "Because First needs the present."}},
+    {"id": "f5", "text": {"ar": "الصلصة تأتي قبل الأرز والعدس.", "en": "The sauce goes before the rice and lentils."}, "why": {"ar": "الأرز والعدس أولا، ثم المكرونة، ثم الصلصة.", "en": "Rice and lentils, then pasta, then sauce."}, "wrong_why": {"ar": "لأن الصلصة هي النكهة الرئيسية.", "en": "Because sauce is the main flavour."}},
+    {"id": "f6", "text": {"ar": "كلمات الترتيب تأتي في آخر كل جملة.", "en": "Order words go at the end of each sentence."}, "why": {"ar": "هي تبدأ الجملة.", "en": "They start the sentence."}, "wrong_why": {"ar": "لأن النهاية تبين الترتيب أحسن.", "en": "Because the end shows the order best."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أنهي كلمة ترتيب بتبدأ بيها القصة؟", "en": "Which order word starts a story?"}, "options": [{"id": "a", "text": {"ar": "فاينالي", "en": "Finally"}}, {"id": "b", "text": {"ar": "فيرست", "en": "First"}}, {"id": "c", "text": {"ar": "ذن", "en": "Then"}}], "answer": "b", "explain": {"ar": "القصة بتبدأ بالخطوة الأولى.", "en": "A story starts with the first step."}},
+    {"id": "c2", "stem": {"ar": "أنهي جملة الفاصلة فيها في مكانها الصح؟", "en": "Which sentence has the comma in the right place?"}, "options": [{"id": "a", "text": {"ar": "فيرست وي كوكد رايس.", "en": "First we cooked rice."}}, {"id": "b", "text": {"ar": "فيرست. وي كوكد رايس.", "en": "First. we cooked rice."}}, {"id": "c", "text": {"ar": "فيرست، وي كوكد رايس.", "en": "First, we cooked rice."}}], "answer": "c", "explain": {"ar": "بنحط فاصلة بعد كلمة الترتيب.", "en": "We put a comma after the order word."}},
+    {"id": "c3", "stem": {"ar": "في حديقة الحيوان، أنهي كلمة للخطوة الأخيرة؟", "en": "At the zoo, which word is for the last step?"}, "options": [{"id": "a", "text": {"ar": "فاينالي", "en": "Finally"}}, {"id": "b", "text": {"ar": "فيرست", "en": "First"}}, {"id": "c", "text": {"ar": "ذن", "en": "Then"}}], "answer": "a", "explain": {"ar": "فاينالي للخطوة الأخيرة بس.", "en": "Finally is for the last step only."}},
+    {"id": "c4", "stem": {"ar": "في حملة الخير بتحكي اللي حصل. أنهي جملة صح؟", "en": "At the charity drive, you tell what happened. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذن، وي كوك باستا.", "en": "Then, we cook pasta."}}, {"id": "b", "text": {"ar": "ذن، وي كوكد باستا.", "en": "Then, we cooked pasta."}}, {"id": "c", "text": {"ar": "ذن، وي كوكينج باستا.", "en": "Then, we cooking pasta."}}], "answer": "b", "explain": {"ar": "القصة في الماضي، فنقول كوكد.", "en": "The story is in the past, so we say cooked."}},
+    {"id": "c5", "stem": {"ar": "الخطوة 1 والخطوة 2 بفيرست وذن. أنهي كلمة تناسب الخطوة 3؟", "en": "Steps 1 and 2 use First and Then. Which word fits step 3?"}, "options": [{"id": "a", "text": {"ar": "ذن، ذن،", "en": "Then, then,"}}, {"id": "b", "text": {"ar": "فيرست،", "en": "First,"}}, {"id": "c", "text": {"ar": "أفتر ذات،", "en": "After that,"}}], "answer": "c", "explain": {"ar": "بنخلط كلمات الترتيب عشان القصة تبقى أوضح.", "en": "We mix order words so the story is clearer."}},
+    {"id": "c6", "stem": {"ar": "في حفلة العيلة بتحكي خطوات الكشري. أنهي ترتيب صح؟", "en": "At the family party, you tell the koshary steps. Which order is right?"}, "options": [{"id": "a", "text": {"ar": "أرز وعدس، مكرونة، صلصة، بصل", "en": "Rice and lentils, pasta, sauce, onions"}}, {"id": "b", "text": {"ar": "مكرونة، بصل، أرز وعدس، صلصة", "en": "Pasta, onions, rice and lentils, sauce"}}, {"id": "c", "text": {"ar": "صلصة، مكرونة، أرز وعدس، بصل", "en": "Sauce, pasta, rice and lentils, onions"}}], "answer": "a", "explain": {"ar": "الأرز والعدس أولا، والبصل في الآخر.", "en": "Rice and lentils come first, onions last."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتحكي قصة.", "en": "Order the steps to tell a story."}, "items": [{"id": "i1", "text": {"ar": "فكر في خطوات القصة.", "en": "Think of the story steps."}}, {"id": "i2", "text": {"ar": "رتب الخطوات من الأولى إلى الأخيرة.", "en": "Put the steps in order, from first to last."}}, {"id": "i3", "text": {"ar": "اكتب كل خطوة بالماضي مع كلمة ترتيب وفاصلة.", "en": "Write each step in the past, with an order word and a comma."}}, {"id": "i4", "text": {"ar": "اقرأ قصتك بصوت عال.", "en": "Read your story aloud."}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات الكشري.", "en": "Order the koshary steps."}, "items": [{"id": "i1", "text": {"ar": "اطبخ الأرز والعدس.", "en": "Cook rice and lentils."}}, {"id": "i2", "text": {"ar": "اطبخ المكرونة.", "en": "Cook the pasta."}}, {"id": "i3", "text": {"ar": "أضف صلصة الطماطم.", "en": "Add the tomato sauce."}}, {"id": "i4", "text": {"ar": "ضع البصل المقرمش فوقه.", "en": "Put crispy onions on top."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر في بداية القصة ونهايتها.", "en": "Think about the beginning and the end."},
+    {"ar": "اسأل: أي كلمة تناسب هذه الخطوة؟", "en": "Ask: which word fits this step?"},
+    {"ar": "انظر إلى علامة الترقيم بعد الكلمة.", "en": "Check the punctuation after the word."}
+   ],
+   "reflect": [
+    {"ar": "ما كلمات الترتيب التي استخدمتها؟", "en": "Which order words did you use?"},
+    {"ar": "أي قصة ستحكيها بالترتيب اليوم؟", "en": "Which story will you tell in order today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "قصة يوم إعادة التدوير", "en": "A recycling day story"},
+  "stem": {"ar": "احك قصة عن يوم إعادة التدوير.", "en": "Tell a story about a recycling day."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "فكر فيما فعلته في يوم التدوير.", "en": "Think of what you did on recycling day."}},
+   {"id": "p2", "text": {"ar": "اكتب ما حدث بالماضي: وي سورتد بوتلز، وي وينت تو ذا سنتر.", "en": "Write what happened in the past: we sorted bottles, we went to the centre."}},
+   {"id": "p3", "text": {"ar": "رتب جملك من الأولى إلى الأخيرة.", "en": "Put your sentences in order, from first to last."}},
+   {"id": "p4", "text": {"ar": "أضف فيرست وذن وفاينالي مع الفواصل، ثم اقرأ القصة بصوت عال.", "en": "Add First, Then and Finally with commas, and read it aloud."}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بما فعلته أنت.", "en": "Start with what you did."},
+   {"ar": "راجع كل فعل في قصتك.", "en": "Review each verb in your story."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "محطة الفضاء", "en": "Space station"}, "stem": {"ar": "في محطة الفضاء (خيال) بتحكي عن أمس. أنهي جملة صح؟", "en": "On the space station (fiction), you tell about yesterday. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "يسترداي آي جو تو ذا مون.", "en": "Yesterday I go to the moon."}}, {"id": "b", "text": {"ar": "يسترداي آي وينت تو ذا مون.", "en": "Yesterday I went to the moon."}}, {"id": "c", "text": {"ar": "يسترداي آي جوند تو ذا مون.", "en": "Yesterday I goed to the moon."}}], "answer": "b", "explain": {"ar": "جو بتصير وينت، ودي شاذة.", "en": "Go becomes went, it is irregular."}},
+  {"id": "x2", "title": {"ar": "برنامج إذاعي", "en": "Radio show"}, "stem": {"ar": "في الإذاعة بتحكي قصتك. أنهي جملة صح؟", "en": "On the radio, you tell your story. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "فيرست، آي فيزيتد ماي جراندمذر.", "en": "First, I visited my grandmother."}}, {"id": "b", "text": {"ar": "فيرست، آي فيزيت ماي جراندمذر.", "en": "First, I visit my grandmother."}}, {"id": "c", "text": {"ar": "فيرست آي فيزيتد، ماي جراندمذر.", "en": "First I visited, my grandmother."}}], "answer": "a", "explain": {"ar": "فاصلة بعد فيرست، والفعل بالماضي.", "en": "A comma after First, and the verb in the past."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل الإنجليزية", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: صحيحة أم تحتاج إلى إصلاح؟", "en": "Sort each sentence: correct or needs a fix."},
+  "targets": [{"id": "yes", "text": {"ar": "صحيحة", "en": "Correct"}}, {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs a fix"}}],
+  "items": [
+   {"id": "m1", "text": {"ar": "يسترداي آي بلايد فوتبول.", "en": "Yesterday I played football."}},
+   {"id": "m2", "text": {"ar": "يسترداي آي إيتد إي آبل.", "en": "Yesterday I eated an apple."}},
+   {"id": "m3", "text": {"ar": "فيرست، وي كوكد رايس.", "en": "First, we cooked rice."}},
+   {"id": "m4", "text": {"ar": "آي ديدنت بلايد فوتبول.", "en": "I didn't played football."}},
+   {"id": "m5", "text": {"ar": "وي وينت تو ذا بيتش.", "en": "We went to the beach."}},
+   {"id": "m6", "text": {"ar": "لاست ويك وي جوند تو ذا زو.", "en": "Last week we goed to the zoo."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "انظر إلى شكل الفعل بعد ديدنت.", "en": "Check the verb form after didn't."},
+   {"ar": "انظر إلى شكل الفعل مع جو وإيت.", "en": "Check the verb forms of go and eat."}
+  ]
+ }
+}

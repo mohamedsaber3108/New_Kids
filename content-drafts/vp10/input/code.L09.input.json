@@ -1,0 +1,756 @@
+{
+ "domain": "code",
+ "level": 9,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L09.s1",
+   "name": {
+    "ar": "يخزن النقاط",
+    "en": "Store a score"
+   },
+   "card": {
+    "skill_id": "code.L09.s1",
+    "key_idea_en": "A variable is a named box that stores one value, like a score, that the program can use later.",
+    "key_idea_ar": "المتغير صندوق ليه اسم بيشيل قيمة واحدة، زي النقط، والبرنامج يستخدمها بعدين.",
+    "why_it_matters_en": "Games remember scores, lives and time with variables.",
+    "why_it_matters_ar": "الألعاب بتفتكر النقط والأرواح والوقت بالمتغيرات.",
+    "vocabulary": [
+     {
+      "en": "variable",
+      "ar": "متغير"
+     },
+     {
+      "en": "value",
+      "ar": "قيمة"
+     },
+     {
+      "en": "name",
+      "ar": "اسم"
+     },
+     {
+      "en": "set",
+      "ar": "يحط قيمة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "If you put 3 marbles in a box, how many are in it?",
+     "question_ar": "لو حطيت 3 بلي في علبة، يبقى فيها كام؟",
+     "expected": "3"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L09.s1.1",
+      "belief_en": "A variable keeps a list of all the values it ever had.",
+      "belief_ar": "المتغير بيحفظ كل القيم اللي كانت فيه قبل كده.",
+      "fix_en": "Use a box with a single slot: putting a new card in pushes the old card out."
+     },
+     {
+      "id": "mc.code.L09.s1.2",
+      "belief_en": "The name of the variable and its value are the same thing.",
+      "belief_ar": "اسم المتغير وقيمته حاجة واحدة.",
+      "fix_en": "Label a box 'score' and put the card '5' inside: the label stays, the card changes."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Tasneem's game: catch mangoes. [when flag clicked] [set score to 0]. [when mango touched] [change score by 1].",
+     "steps_en": [
+      "Flag clicked: score = 0.",
+      "Catch 1: score = 1.",
+      "Catch 2: score = 2.",
+      "Catch 3: score = 3."
+     ],
+     "answer_en": "After 3 catches the box 'score' holds 3.",
+     "summary_ar": "المتغير 'النقط' بدأ بـ 0 وبعد 3 مانجايات بقى 3."
+    },
+    "concrete_representation": "A shoebox labelled 'score' with one number card inside that is swapped each time.",
+    "transfer_contexts": [
+     "A board on the wall at the club showing the match score.",
+     "Counting how many pages you read today."
+    ],
+    "mastery_evidence": [
+     "Creates a variable with a clear name and sets a start value.",
+     "Says the value of a variable after a few changes.",
+     "Explains that a variable holds one value at a time."
+    ],
+    "accuracy_notes": [
+     "A simple variable holds exactly one value at a time.",
+     "Glossary: 'متغير'; never 'فاريبل'."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-09",
+     "Brennan & Resnick 2012: concept 'data'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L09.s2",
+   "name": {
+    "ar": "يغيّر المتغير",
+    "en": "Change a variable"
+   },
+   "card": {
+    "skill_id": "code.L09.s2",
+    "key_idea_en": "'set' puts a new value in the variable; 'change by' adds to the value that is already there.",
+    "key_idea_ar": "'حط' بتحط قيمة جديدة، و'غيّر بمقدار' بتزود على القيمة اللي موجودة.",
+    "why_it_matters_en": "Knowing set from change stops many score bugs.",
+    "why_it_matters_ar": "لما أفرّق بين 'حط' و'غيّر' بتختفي غلطات كتير في النقط.",
+    "vocabulary": [
+     {
+      "en": "set",
+      "ar": "حط"
+     },
+     {
+      "en": "change by",
+      "ar": "غيّر بمقدار"
+     },
+     {
+      "en": "add",
+      "ar": "يزود"
+     },
+     {
+      "en": "subtract",
+      "ar": "ينقص"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 10 - 3?",
+     "question_ar": "10 - 3 بكام؟",
+     "expected": "7"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L09.s2.1",
+      "belief_en": "'change score by 1' makes the score equal to 1.",
+      "belief_ar": "'غيّر النقط بمقدار 1' بتخلي النقط = 1.",
+      "fix_en": "Start score at 5, run 'change by 1' and show it becomes 6, not 1."
+     },
+     {
+      "id": "mc.code.L09.s2.2",
+      "belief_en": "Forgetting to set a start value is fine; it starts at 0 every time.",
+      "belief_ar": "مش لازم أحط قيمة البداية، هي بتبدأ من 0 كل مرة.",
+      "fix_en": "Run the game twice without 'set score to 0': the second game starts with the old score."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Judy's shop game: [set coins to 10] [change coins by -3] [change coins by 5].",
+     "steps_en": [
+      "After set: coins = 10.",
+      "After change by -3: 10 - 3 = 7.",
+      "After change by 5: 7 + 5 = 12."
+     ],
+     "answer_en": "coins = 12",
+     "summary_ar": "بدأت بـ 10، نقصت 3 بقت 7، وزادت 5 بقت 12."
+    },
+    "concrete_representation": "A money box: 'set' means empty it and put an exact amount; 'change by' means add or take coins.",
+    "transfer_contexts": [
+     "Pocket money: set to 20 at the start of the week, change by -5 when buying a snack.",
+     "Water bottle: refill (set) vs drink some (change by a minus)."
+    ],
+    "mastery_evidence": [
+     "Chooses set or change by correctly for a goal.",
+     "Traces 3 or 4 changes and gives the final value.",
+     "Fixes a game that forgets to reset the score at the start."
+    ],
+    "accuracy_notes": [
+     "'change by' with a negative number subtracts.",
+     "Reset variables with 'set' when the game starts (green flag)."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-09",
+     "Brennan & Resnick 2012: concept 'data'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L09.s3",
+   "name": {
+    "ar": "يعرض المتغير",
+    "en": "Display a variable"
+   },
+   "card": {
+    "skill_id": "code.L09.s3",
+    "key_idea_en": "To show a variable, I use its block without quotes so the program shows the value, not the word.",
+    "key_idea_ar": "عشان أعرض المتغير بستخدم قطعته من غير علامات تنصيص، فيظهر الرقم مش الكلمة.",
+    "why_it_matters_en": "Players need to see their score and time to enjoy the game.",
+    "why_it_matters_ar": "اللاعب محتاج يشوف نقطه والوقت عشان يستمتع.",
+    "vocabulary": [
+     {
+      "en": "display",
+      "ar": "يعرض"
+     },
+     {
+      "en": "join",
+      "ar": "يضم"
+     },
+     {
+      "en": "text",
+      "ar": "نص"
+     },
+     {
+      "en": "value",
+      "ar": "قيمة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "If score is 7 and you change it by 1, what is it?",
+     "question_ar": "لو النقط 7 وغيرتها بمقدار 1 تبقى كام؟",
+     "expected": "8"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L09.s3.1",
+      "belief_en": "Typing the word score in a say block will show the number.",
+      "belief_ar": "لو كتبت كلمة النقط في 'قول' هيظهر الرقم.",
+      "fix_en": "Compare [say 'score'] (shows the word) with [say (score)] (shows 7)."
+     },
+     {
+      "id": "mc.code.L09.s3.2",
+      "belief_en": "The screen shows the value only at the start.",
+      "belief_ar": "الشاشة بتعرض القيمة في الأول بس.",
+      "fix_en": "Turn on the variable monitor and watch it update while the score changes."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Score is 7. Aya wants the cat to say 'Score: 7'.",
+     "steps_en": [
+      "[say 'score'] shows the word: score.",
+      "[say (score)] shows: 7.",
+      "[say (join 'Score: ' (score))] shows: Score: 7.",
+      "When score becomes 8, the same block shows Score: 8."
+     ],
+     "answer_en": "Use join with the score block: 'Score: 7'.",
+     "summary_ar": "بالقطعة 'اضم' مع قطعة المتغير بيظهر 'النقط: 7'."
+    },
+    "concrete_representation": "A cardboard scoreboard where the label is fixed and the number card is swapped.",
+    "transfer_contexts": [
+     "The price screen at the supermarket checkout.",
+     "The floor number shown in a building's lift."
+    ],
+    "mastery_evidence": [
+     "Displays a variable's value with a label.",
+     "Explains the difference between 'score' as text and the score block.",
+     "Shows a live-updating score in a game."
+    ],
+    "accuracy_notes": [
+     "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+     "Join adds no space automatically; include the space inside the text."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-09",
+     "Brennan & Resnick 2012: concept 'data'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L09.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L09.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L09.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L09.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L09.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L09.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'change by' with a negative number subtracts.",
+    "Reset variables with 'set' when the game starts (green flag)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L09.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'change by' with a negative number subtracts.",
+    "Reset variables with 'set' when the game starts (green flag)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L09.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'change by' with a negative number subtracts.",
+    "Reset variables with 'set' when the game starts (green flag)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L09.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "'change by' with a negative number subtracts.",
+    "Reset variables with 'set' when the game starts (green flag)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L09.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+    "Join adds no space automatically; include the space inside the text."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L09.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+    "Join adds no space automatically; include the space inside the text."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L09.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+    "Join adds no space automatically; include the space inside the text."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L09.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+    "Join adds no space automatically; include the space inside the text."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L09.s1",
+    "code.L09.s2",
+    "code.L09.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'.",
+    "'change by' with a negative number subtracts.",
+    "Reset variables with 'set' when the game starts (green flag).",
+    "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+    "Join adds no space automatically; include the space inside the text."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L09.s1",
+    "code.L09.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'.",
+    "'change by' with a negative number subtracts.",
+    "Reset variables with 'set' when the game starts (green flag)."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L09.s3",
+    "code.L09.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+    "Join adds no space automatically; include the space inside the text.",
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L09.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L09.s1",
+    "code.L09.s2",
+    "code.L09.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "A simple variable holds exactly one value at a time.",
+    "Glossary: 'متغير'; never 'فاريبل'.",
+    "'change by' with a negative number subtracts.",
+    "Reset variables with 'set' when the game starts (green flag).",
+    "Text in quotes is shown exactly as typed; a variable block shows its current value.",
+    "Join adds no space automatically; include the space inside the text."
+   ]
+  }
+ ]
+}
