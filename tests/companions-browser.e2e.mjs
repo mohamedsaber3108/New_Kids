@@ -116,6 +116,34 @@ try {
     ok('the player page does not overflow at 390', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await ctx.close();
   }
+
+  // 4. the child chooses how old the friend looks (owner decision D37: a slider, 6 to 15)
+  {
+    const ctx = await browser.newContext({viewport: {width: 390, height: 900}});
+    await ctx.addCookies([{name: 'kids_session', value: kid.split('=')[1], url: base, httpOnly: true, sameSite: 'Lax'}]);
+    const page = await ctx.newPage();
+    await page.goto(base + '/', {waitUntil: 'networkidle'});
+    await page.evaluate(() => localStorage.setItem('usamkids-lang', 'en'));
+    await page.goto(base + '/app/characters/azouz', {waitUntil: 'networkidle'});
+    await page.waitForSelector('[data-testid=look-slider] input[type=range]', {timeout: 15000});
+    const range = page.locator('[data-testid=look-slider] input[type=range]');
+    ok('the slider goes from 6 to 15', await range.getAttribute('min') === '6' && await range.getAttribute('max') === '15');
+    ok('the child is 8 years old: the friend starts young', await page.locator('[data-testid=look-slider] .companion-figure').getAttribute('data-look') === 'young');
+    await range.fill('14');
+    ok('moving the slider changes the friend at once (14: older)', await page.locator('[data-testid=look-slider] .companion-figure').getAttribute('data-look') === 'older' && /14/.test(await page.locator('.look-age').innerText()));
+    await page.waitForFunction(() => true);
+    for (let i = 0; i < 30 && !JSON.parse(app.db.prepare('SELECT preferences_json FROM learner_preferences').get().preferences_json).companionLookAge; i++) await page.waitForTimeout(100);
+    ok('the choice is saved on the server as a whole number', JSON.parse(app.db.prepare('SELECT preferences_json FROM learner_preferences').get().preferences_json).companionLookAge === 14);
+    await page.goto(base + '/app/characters/azouz', {waitUntil: 'networkidle'});
+    await page.waitForSelector('[data-testid=look-slider] input[type=range]');
+    ok('after a reload the slider still says 14', await page.locator('[data-testid=look-slider] input[type=range]').inputValue() === '14');
+    await page.goto(base + '/app/missions/v2/code.L02.companion-mission', {waitUntil: 'networkidle'});
+    await page.waitForSelector('.mv2-done svg.companion-figure', {timeout: 15000});
+    ok('the mission follows the band of the mission, not the slider (band A: young)', await page.locator('.mv2-done svg.companion-figure').getAttribute('data-look') === 'young');
+    const bad = async v => (await fetch(base + '/api/learner/companion', {method: 'PUT', headers: {'Content-Type': 'application/json', Origin: base, Cookie: kid}, body: JSON.stringify({companionId: 'azouz', lookAge: v})})).status;
+    ok('a look age outside 6 to 15, or not a whole number, is refused', await bad(5) === 400 && await bad(16) === 400 && await bad(10.5) === 400 && await bad('9') === 400 && await bad(15) === 200);
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   await new Promise(r => app.server.close(() => { app.db.close(); r(); }));

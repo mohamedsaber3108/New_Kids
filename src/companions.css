@@ -37,3 +37,9 @@
 .sheet-cell small{color:var(--usam-ink-muted)}
 .public-feature>span:has(.companion-figure){width:auto;height:auto;background:none;border-radius:0;justify-items:start}
 .onboard-options button>span:has(.companion-figure),.onboard-options button>span:has(.world-icon){width:auto;height:auto;background:none;border-radius:0}
+
+/* VP-6: the look slider on the companion page (decision D37: the child chooses 6 to 15) */
+.look-slider{display:grid;justify-items:center;gap:var(--usam-space-12);margin-block:var(--usam-space-16)}
+.look-slider label{display:grid;gap:var(--usam-space-8);inline-size:min(100%,22rem);font-weight:700}
+.look-slider input[type=range]{inline-size:100%;min-block-size:var(--usam-space-48)}
+.look-age{font-weight:800}
