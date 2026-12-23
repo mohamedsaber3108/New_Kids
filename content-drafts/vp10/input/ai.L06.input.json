@@ -1,0 +1,764 @@
+{
+ "domain": "ai",
+ "level": 6,
+ "band": "A",
+ "ages": "7-8",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 8,
+  "max_say_words": 12,
+  "max_prompt_words": 12,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_A.txt + en_A.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L06.s1",
+   "name": {
+    "ar": "يعرف أن الذكاء قد يخطئ",
+    "en": "Know AI can be wrong"
+   },
+   "card": {
+    "skill_id": "ai.L06.s1",
+    "key_idea_en": "AI can be wrong even when it sounds sure, so we check important answers.",
+    "key_idea_ar": "الذكاء الاصطناعي ممكن يغلط حتى لو باين واثق، فلازم نتأكد من الإجابات المهمة.",
+    "why_it_matters_en": "Checking keeps you from believing or sharing something wrong.",
+    "why_it_matters_ar": "التأكد بيحميك إنك تصدق أو تبعت حاجة غلط.",
+    "vocabulary": [
+     {
+      "en": "wrong",
+      "ar": "غلط"
+     },
+     {
+      "en": "check",
+      "ar": "يتأكد"
+     },
+     {
+      "en": "sure",
+      "ar": "واثق"
+     },
+     {
+      "en": "answer",
+      "ar": "إجابة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can a grown-up ever make a mistake?",
+     "question_ar": "هو الكبير ممكن يغلط؟",
+     "expected": "Yes, everyone can make mistakes."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L06.s1.1",
+      "belief_en": "Computers never make mistakes.",
+      "belief_ar": "الكمبيوتر عمره ما بيغلط.",
+      "fix_en": "Show three AI answers, one obviously wrong (e.g. it says a cat picture is a dog); talk about why: it learned from examples and can mix things up."
+     },
+     {
+      "id": "mc.ai.L06.s1.2",
+      "belief_en": "If the AI sounds sure, it is right.",
+      "belief_ar": "لو الذكاء الاصطناعي كلامه واثق يبقى صح.",
+      "fix_en": "Show two answers said in the same confident voice, one right and one wrong; sounding sure is not proof."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A photo app labels Carol's picture of her brother holding a big orange as 'basketball'.",
+     "steps_en": [
+      "Look at the photo yourself: it is an orange.",
+      "Think how the app could mix it up: round, orange colour.",
+      "Decide: the app is wrong this time.",
+      "Fix the label or ignore it."
+     ],
+     "answer_en": "The app is wrong; it mixed up an orange and a basketball because they look alike.",
+     "summary_ar": "كارول لقت التطبيق مسمي البرتقانة كورة سلة. التطبيق غلط عشان الشكل شبه بعض."
+    },
+    "concrete_representation": "'Right or oops?' cards: an AI answer next to a picture; the child taps a check mark or an oops face and then sees the reason.",
+    "transfer_contexts": [
+     "A translation app giving a funny wrong meaning for an Egyptian phrase.",
+     "A map app sending the family the long way to the school trip."
+    ],
+    "mastery_evidence": [
+     "Spots a wrong AI answer in 2 of 3 examples.",
+     "Says 'it can be wrong even if it sounds sure'.",
+     "Names one way to check (look yourself, ask an adult, a book)."
+    ],
+    "accuracy_notes": [
+     "Never teach that AI or chatbots are always right.",
+     "Avoid saying the AI 'lied'; say it 'made a mistake'."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Long & Magerko 2020"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L06.s2",
+   "name": {
+    "ar": "لا يشارك معلوماته الخاصة",
+    "en": "Never share private info with apps"
+   },
+   "card": {
+    "skill_id": "ai.L06.s2",
+    "key_idea_en": "Never tell an app or a chatbot private things: your full name, home address, school, phone number, passwords or photos of you.",
+    "key_idea_ar": "متقولش لأي تطبيق أو شات حاجات خاصة: اسمك كامل، عنوان البيت، مدرستك، رقم التليفون، الباسورد، أو صورك.",
+    "why_it_matters_en": "Private things can be saved or seen by people you do not know; keeping them safe protects you and your family.",
+    "why_it_matters_ar": "الحاجات الخاصة ممكن تتحفظ أو يشوفها ناس متعرفهمش، والحفاظ عليها بيحميك إنت وعيلتك.",
+    "vocabulary": [
+     {
+      "en": "private",
+      "ar": "خاص"
+     },
+     {
+      "en": "password",
+      "ar": "كلمة السر"
+     },
+     {
+      "en": "address",
+      "ar": "العنوان"
+     },
+     {
+      "en": "safe",
+      "ar": "آمن"
+     },
+     {
+      "en": "share",
+      "ar": "يشارك"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who should know your house key's hiding place?",
+     "question_ar": "مين المفروض يعرف مكان مفتاح البيت؟",
+     "expected": "Only my family."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L06.s2.1",
+      "belief_en": "A friendly chatbot is safe to tell secrets to.",
+      "belief_ar": "الشات اللطيف أمان أقوله أسراري.",
+      "fix_en": "Explain that a chatbot is a computer program, not a friend; what you type may be saved. Practise 'stop, do not type, ask an adult'."
+     },
+     {
+      "id": "mc.ai.L06.s2.2",
+      "belief_en": "Only passwords are private.",
+      "belief_ar": "الباسورد بس هو اللي خاص.",
+      "fix_en": "Sort cards into 'private' and 'OK to share': school name, street, birthday and selfies go to private too."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A game chat asks Yara: 'What is your name, school and street so we can send you a prize?'",
+     "steps_en": [
+      "Stop and read: it asks for school and street.",
+      "Those are private things.",
+      "Do not type them; close the chat.",
+      "Tell a trusted adult what happened."
+     ],
+     "answer_en": "Yara does not share; she closes the chat and tells her mother.",
+     "summary_ar": "يارا مكتبتش اسم مدرستها ولا الشارع، قفلت الشات وقالت لمامتها."
+    },
+    "concrete_representation": "A 'private or OK?' sorting chest with a lock: the child drags cards (favourite colour, home address, password, favourite football team, school name) into the locked chest or the open box.",
+    "transfer_contexts": [
+     "A free game that asks for a phone number to unlock a level.",
+     "Someone in a family WhatsApp group from an unknown number asking for a photo."
+    ],
+    "mastery_evidence": [
+     "Sorts at least 6 of 7 cards correctly into private or OK.",
+     "Refuses a pretend request for private details.",
+     "Says they will tell a trusted adult."
+    ],
+    "accuracy_notes": [
+     "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+     "Favourite colour or favourite team is generally OK; full name with school and address together is private."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "UN Convention on the Rights of the Child (1989)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L06.s3",
+   "name": {
+    "ar": "يسأل كبيرًا يثق به",
+    "en": "Ask a trusted adult when unsure"
+   },
+   "card": {
+    "skill_id": "ai.L06.s3",
+    "key_idea_en": "When something online or from an AI feels strange, scary or confusing, stop and ask a grown-up you trust.",
+    "key_idea_ar": "لو حاجة على النت أو من الذكاء الاصطناعي حسيتها غريبة أو مخوفة أو ملخبطة، وقف واسأل كبير بتثق فيه.",
+    "why_it_matters_en": "A trusted adult can help you check, stay safe and fix a problem before it gets bigger.",
+    "why_it_matters_ar": "الكبير اللي بتثق فيه يقدر يساعدك تتأكد وتفضل آمن.",
+    "vocabulary": [
+     {
+      "en": "trusted adult",
+      "ar": "كبير بتثق فيه"
+     },
+     {
+      "en": "unsure",
+      "ar": "مش متأكد"
+     },
+     {
+      "en": "stop",
+      "ar": "وقف"
+     },
+     {
+      "en": "help",
+      "ar": "مساعدة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name a grown-up you trust.",
+     "question_ar": "قول اسم كبير بتثق فيه.",
+     "expected": "A parent, grandparent, teacher or another named caring adult."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L06.s3.1",
+      "belief_en": "Asking for help means I did something bad.",
+      "belief_ar": "لو طلبت مساعدة يبقى أنا عملت حاجة وحشة.",
+      "fix_en": "Role-play an adult saying 'Thank you for telling me'; asking is the smart, brave choice, not a confession."
+     },
+     {
+      "id": "mc.ai.L06.s3.2",
+      "belief_en": "The AI helper can be my trusted adult.",
+      "belief_ar": "المساعد الذكي ممكن يبقى الكبير اللي بثق فيه.",
+      "fix_en": "Explain that an AI helper is a computer program, not a person; a trusted adult is a real person who knows and cares about you."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A video app shows Mostafa a message: 'Click here or your phone will break!' He feels scared.",
+     "steps_en": [
+      "Stop: do not click.",
+      "Notice the feeling: scared and unsure.",
+      "Go to a trusted adult, his father, and show him.",
+      "His father checks: it is a fake message; they close it."
+     ],
+     "answer_en": "Mostafa stops, does not click, and asks his father.",
+     "summary_ar": "مصطفى وقف ومداسش على الرسالة، وراح لباباه اللي عرف إنها رسالة مضروبة."
+    },
+    "concrete_representation": "A stop-light card: red 'stop', yellow 'how do I feel?', green 'ask a trusted adult', used with short pop-up scenarios.",
+    "transfer_contexts": [
+     "A stranger messaging in an online game.",
+     "An AI chat answer that says something that makes you feel bad."
+    ],
+    "mastery_evidence": [
+     "Names at least two trusted adults.",
+     "Chooses 'stop and ask' in 3 of 3 scary or strange scenarios.",
+     "Shows what they would say to the adult."
+    ],
+    "accuracy_notes": [
+     "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+     "Praise asking for help; never shame the child for what they saw."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "UNICEF Policy Guidance on AI for Children (2021)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L06.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L06.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L06.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L06.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L06.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L06.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+    "Favourite colour or favourite team is generally OK; full name with school and address together is private."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L06.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+    "Favourite colour or favourite team is generally OK; full name with school and address together is private."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L06.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+    "Favourite colour or favourite team is generally OK; full name with school and address together is private."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L06.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+    "Favourite colour or favourite team is generally OK; full name with school and address together is private."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L06.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+    "Praise asking for help; never shame the child for what they saw."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L06.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+    "Praise asking for help; never shame the child for what they saw."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L06.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+    "Praise asking for help; never shame the child for what they saw."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L06.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     5,
+     8
+    ],
+    "max_choices": 3,
+    "max_instruction_words": 12,
+    "free_text": "none",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+    "Praise asking for help; never shame the child for what they saw."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L06.s1",
+    "ai.L06.s2",
+    "ai.L06.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     10,
+     24
+    ]
+   },
+   "accuracy_notes": [
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'.",
+    "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+    "Favourite colour or favourite team is generally OK; full name with school and address together is private.",
+    "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+    "Praise asking for help; never shame the child for what they saw."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L06.s1",
+    "ai.L06.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'.",
+    "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+    "Favourite colour or favourite team is generally OK; full name with school and address together is private."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L06.s3",
+    "ai.L06.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+    "Praise asking for help; never shame the child for what they saw.",
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L06.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L06.s1",
+    "ai.L06.s2",
+    "ai.L06.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "Never teach that AI or chatbots are always right.",
+    "Avoid saying the AI 'lied'; say it 'made a mistake'.",
+    "Do not make the chatbot seem like a friend who keeps secrets; it is a program and inputs may be stored.",
+    "Favourite colour or favourite team is generally OK; full name with school and address together is private.",
+    "The trusted adult must be a real person; never present an AI character as a trusted adult.",
+    "Praise asking for help; never shame the child for what they saw."
+   ]
+  }
+ ]
+}

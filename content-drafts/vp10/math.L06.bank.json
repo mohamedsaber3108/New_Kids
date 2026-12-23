@@ -1,0 +1,1740 @@
+{
+ "domain": "math",
+ "level": 6,
+ "skills": {
+  "math.L06.s1": {
+   "intro": {
+    "ar": "يلا نقرأ الصور والمفتاح في مكتبة المدرسة!",
+    "en": "Let's read pictures and keys in the library!"
+   },
+   "worked": {
+    "ar": "1 كورة = 2 أطفال. 4 كور ونص: 9 أطفال.",
+    "en": "1 ball = 2 kids. 4 balls and a half: 9 kids."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "المفتاح يبين معنى كل صورة.",
+      "en": "The key tells what each picture means."
+     },
+     "why": {
+      "ar": "اقرأ المفتاح أولا دائما.",
+      "en": "Always read the key first."
+     },
+     "wrong_why": {
+      "ar": "لأن كل صورة تعني 1.",
+      "en": "Because each picture means 1."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "1 كورة = 2 أطفال، إذن 3 كور = 6 أطفال.",
+      "en": "If 1 ball = 2 kids, 3 balls = 6 kids."
+     },
+     "why": {
+      "ar": "2 + 2 + 2 = 6.",
+      "en": "2 + 2 + 2 = 6."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 كور تعني 3 أطفال.",
+      "en": "Because 3 balls are 3 kids."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "إذا كانت 1 صورة = 2، فنصف الصورة = 1.",
+      "en": "If 1 picture = 2, half a picture = 1."
+     },
+     "why": {
+      "ar": "نصف 2 هو 1.",
+      "en": "Half of 2 is 1."
+     },
+     "wrong_why": {
+      "ar": "لأن نصف الصورة لا قيمة له.",
+      "en": "Because half a picture means nothing."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "4 كور ونصف كورة، و1 كورة = 2، تعني 9 أطفال.",
+      "en": "4 balls and a half, 1 ball = 2: 9 kids."
+     },
+     "why": {
+      "ar": "4 × 2 = 8، ونصف الكورة 1.",
+      "en": "4 × 2 = 8, and half a ball is 1."
+     },
+     "wrong_why": {
+      "ar": "لأننا نعد الكور الكاملة فقط.",
+      "en": "Because we count only whole balls."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "التمثيل بالصور يبين البيانات بالصور.",
+      "en": "A pictograph shows data with pictures."
+     },
+     "why": {
+      "ar": "كل صورة تمثل عددا.",
+      "en": "Each picture stands for a number."
+     },
+     "wrong_why": {
+      "ar": "لأن الصور للزينة فقط.",
+      "en": "Because pictures are only for decoration."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "إذا كانت 1 نجمة = 5، فكل 4 نجوم = 20.",
+      "en": "If 1 star = 5, 4 stars = 20."
+     },
+     "why": {
+      "ar": "المجموع: 5 + 5 + 5 + 5 = 20.",
+      "en": "Sum: 5 + 5 + 5 + 5 = 20."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 نجوم تعني 4.",
+      "en": "Because 4 stars are 4."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "كل صورة تعني 1 دائما.",
+      "en": "Each picture always means 1."
+     },
+     "why": {
+      "ar": "المفتاح يقول ماذا تعني كل صورة.",
+      "en": "The key says what each picture means."
+     },
+     "wrong_why": {
+      "ar": "لأن الصورة تبين شيئا واحدا.",
+      "en": "Because a picture shows a single thing."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نصف الصورة لا يعني شيئا.",
+      "en": "Half a picture means nothing."
+     },
+     "why": {
+      "ar": "يعني نصف العدد في المفتاح.",
+      "en": "It means half of the key number."
+     },
+     "wrong_why": {
+      "ar": "لأنه ليس صورة كاملة.",
+      "en": "Because it is not a whole picture."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "إذا كانت 1 كورة = 2، فكل 4 كور = 6 أطفال.",
+      "en": "If 1 ball = 2, then 4 balls = 6 kids."
+     },
+     "why": {
+      "ar": "4 × 2 = 8 لا 6.",
+      "en": "4 × 2 = 8, not 6."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 + 2 = 6.",
+      "en": "Because 4 + 2 = 6."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نعد الصور قبل أن نقرأ المفتاح.",
+      "en": "We count pictures before reading the key."
+     },
+     "why": {
+      "ar": "نقرأ المفتاح أولا ثم نعد.",
+      "en": "Read the key first, then count."
+     },
+     "wrong_why": {
+      "ar": "لأن العد هو الجزء السهل.",
+      "en": "Because counting is the easy part."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "إذا كانت 1 كورة = 2، فكل 4 كور ونصف = 10.",
+      "en": "With 1 ball = 2, 4 balls and a half make 10."
+     },
+     "why": {
+      "ar": "8 + 1 = 9 لأن نصف الكورة 1.",
+      "en": "8 + 1 = 9, as half a ball is 1."
+     },
+     "wrong_why": {
+      "ar": "لأن نصف الكورة يعد 2.",
+      "en": "Because half a ball counts as 2."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "إذا كانت 1 نجمة = 5، فكل 4 نجوم = 9.",
+      "en": "If 1 star = 5, 4 stars = 9."
+     },
+     "why": {
+      "ar": "المجموع: 5 + 5 + 5 + 5 = 20.",
+      "en": "Sum: 5 + 5 + 5 + 5 = 20."
+     },
+     "wrong_why": {
+      "ar": "لأن 4 + 5 = 9.",
+      "en": "Because 4 + 5 = 9."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "المفتاح: 1 كورة = 2 أطفال. 4 كور. كام طفلا؟",
+      "en": "Key: 1 ball = 2 kids. 4 balls. How many kids?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4 أطفال",
+        "en": "4 kids"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 أطفال",
+        "en": "6 kids"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8 أطفال",
+        "en": "8 kids"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "4 × 2 = 8.",
+      "en": "4 × 2 = 8."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "المفتاح: 1 نجمة = 5. 3 نجوم. كام تمثل؟",
+      "en": "Key: 1 star = 5. 3 stars. What do they show?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8",
+        "en": "8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3",
+        "en": "3"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "5 + 5 + 5 = 15.",
+      "en": "5 + 5 + 5 = 15."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "المفتاح: 1 كورة = 2 أطفال. نصف كورة يمثل كام؟",
+      "en": "Key: 1 ball = 2 kids. Half a ball shows?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "2 أطفال",
+        "en": "2 kids"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1 طفل",
+        "en": "1 kid"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا شيء",
+        "en": "Nothing"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نصف 2 هو 1.",
+      "en": "Half of 2 is 1."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "المفتاح: 1 كورة = 2 أطفال. 3 كور ونصف. كام طفلا؟",
+      "en": "Key: 1 ball = 2 kids. 3 balls and a half. Kids?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 أطفال",
+        "en": "6 kids"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "5 أطفال",
+        "en": "5 kids"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "7 أطفال",
+        "en": "7 kids"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "3 × 2 = 6، ثم 6 + 1 = 7.",
+      "en": "3 × 2 = 6, then 6 + 1 = 7."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "ماذا نقرأ قبل عد الصور؟",
+      "en": "What do we read before counting pictures?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المفتاح",
+        "en": "The key"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الصف الأخير",
+        "en": "The last row"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "العنوان",
+        "en": "The title"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المفتاح يبين قيمة كل صورة.",
+      "en": "The key shows each picture's value."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "المفتاح: 1 كوب = 10 جنيهات. 3 أكواب. كام المجموع؟",
+      "en": "Key: 1 cup = 10 pounds. 3 cups. What is the total?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "13 جنيها",
+        "en": "13 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "30 جنيها",
+        "en": "30 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 جنيهات",
+        "en": "3 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "10 + 10 + 10 = 30.",
+      "en": "10 + 10 + 10 = 30."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات قراءة التمثيل بالصور.",
+      "en": "Order the steps to read a pictograph."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرأ المفتاح: 1 كورة = 2 أطفال.",
+        "en": "Read the key: 1 ball = 2 kids."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد الكور الكاملة: 4.",
+        "en": "Count the whole balls: 4."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "الكور الكاملة: 4 × 2 = 8 أطفال.",
+        "en": "Whole balls: 4 × 2 = 8 kids."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نضيف نصف الكورة: 8 + 1 = 9.",
+        "en": "Add the half ball: 8 + 1 = 9."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات حل مسألة 3 نجوم.",
+      "en": "Order the steps for 3 stars."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد المفتاح: 1 نجمة = 5.",
+        "en": "Find the key: 1 star = 5."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد النجوم: 3.",
+        "en": "Count the stars: 3."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجمع قيمة النجوم: 5 + 5 + 5.",
+        "en": "Add the star values: 5 + 5 + 5."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول المجموع: 15.",
+        "en": "Say the total: 15."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "فكر فيما تمثله الصورة الواحدة.",
+     "en": "Think about what one picture stands for."
+    },
+    {
+     "ar": "انتبه للصور الكاملة ونصف الصور.",
+     "en": "Check whole pictures and half pictures."
+    },
+    {
+     "ar": "اجمع كل الأجزاء معا.",
+     "en": "Add all the parts together."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن التمثيل بالصور؟",
+     "en": "What did you learn about pictographs?"
+    },
+    {
+     "ar": "أين سترى مفتاحا اليوم؟",
+     "en": "Where will you see a key today?"
+    }
+   ]
+  },
+  "math.L06.s2": {
+   "intro": {
+    "ar": "يلا نقرأ الأعمدة البيانية في ورشة الروبوت!",
+    "en": "Let's read bar charts in the robot workshop!"
+   },
+   "worked": {
+    "ar": "المانجا 9 والجوافة 5: المانجا أكثر ب 4.",
+    "en": "Mango 9, guava 5: mango has 4 more."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الأعمدة البيانية تبين الكميات بارتفاع العمود.",
+      "en": "A bar chart shows amounts with bar heights."
+     },
+     "why": {
+      "ar": "العمود الأطول يعني كمية أكبر.",
+      "en": "A taller bar means a bigger amount."
+     },
+     "wrong_why": {
+      "ar": "لأن العمود الأعرض أكبر.",
+      "en": "Because a wider bar is bigger."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نقرأ التدريج على المحور.",
+      "en": "We read the scale on the axis."
+     },
+     "why": {
+      "ar": "يبين ماذا يعني كل خط.",
+      "en": "It tells what each line means."
+     },
+     "wrong_why": {
+      "ar": "لأن كل خط يعني 1 دائما.",
+      "en": "Because each line always means 1."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "في تدريج 2: عمود ينتهي في منتصف 6 و8 يمثل 7.",
+      "en": "Scale in 2s: a bar halfway between 6 and 8 shows 7."
+     },
+     "why": {
+      "ar": "العدد 7 في منتصف 6 و8.",
+      "en": "7 is halfway between 6 and 8."
+     },
+     "wrong_why": {
+      "ar": "لأن العمود يجب أن ينتهي على خط.",
+      "en": "Because the bar must end on a line."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "لنعرف أكثر بكام نطرح.",
+      "en": "To find how many more, we subtract."
+     },
+     "why": {
+      "ar": "9 - 5 = 4.",
+      "en": "9 - 5 = 4."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع العمودين.",
+      "en": "Because we add the two bars."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الأعمدة تبدأ من 0 على المحور.",
+      "en": "Bars start at 0 on the axis."
+     },
+     "why": {
+      "ar": "نقيس الارتفاع من 0.",
+      "en": "Height is measured from 0."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعمدة تبدأ من أول خط.",
+      "en": "Because bars start at the first line."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "مانجا 9 وموز 7: المانجا أكثر ب 2.",
+      "en": "Mango 9 and banana 7: mango has 2 more."
+     },
+     "why": {
+      "ar": "9 - 7 = 2.",
+      "en": "9 - 7 = 2."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع العددين.",
+      "en": "Because we add the two numbers."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "كل خط في الرسم يعني 1 دائما.",
+      "en": "Each grid line always means 1."
+     },
+     "why": {
+      "ar": "أرقام المحور تبين التدريج.",
+      "en": "The axis labels tell the scale."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطوط تبعد 1 مسافة.",
+      "en": "Because lines are 1 space apart."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "أطول عمود يجيب عن كل سؤال.",
+      "en": "The tallest bar answers every question."
+     },
+     "why": {
+      "ar": "اقرأ السؤال أولا.",
+      "en": "Read the question first."
+     },
+     "wrong_why": {
+      "ar": "لأن أطول عمود هو الأكبر.",
+      "en": "Because the tallest bar is the biggest."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "مانجا 9 وجوافة 5: المانجا أكثر ب 14.",
+      "en": "Mango 9, guava 5: mango has 14 more."
+     },
+     "why": {
+      "ar": "9 - 5 = 4.",
+      "en": "9 - 5 = 4."
+     },
+     "wrong_why": {
+      "ar": "لأن 9 + 5 = 14.",
+      "en": "Because 9 + 5 = 14."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "عمود في منتصف 6 و8 يمثل 6.",
+      "en": "A bar halfway between 6 and 8 shows 6."
+     },
+     "why": {
+      "ar": "منتصف 6 و8 هو 7.",
+      "en": "Halfway between 6 and 8 is 7."
+     },
+     "wrong_why": {
+      "ar": "لأن العمود تجاوز 6.",
+      "en": "Because the bar passed 6."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "العمود يمكن أن يبدأ من أي عدد.",
+      "en": "A bar can start at any number."
+     },
+     "why": {
+      "ar": "الأعمدة تبدأ من 0.",
+      "en": "Bars start at 0."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحتاج قمة العمود فقط.",
+      "en": "Because we only need the top."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "جوافة 5 وموز 7: الجوافة أكثر ب 2.",
+      "en": "Guava 5, banana 7: guava has 2 more."
+     },
+     "why": {
+      "ar": "الموز أكثر ب 2: 7 - 5 = 2.",
+      "en": "Banana has 2 more: 7 - 5 = 2."
+     },
+     "wrong_why": {
+      "ar": "لأن الجوافة تأتي أولا.",
+      "en": "Because guava comes first."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "مانجا 9 وجوافة 5. كام أكثر اختار المانجا؟",
+      "en": "Mango 9, guava 5. How many more chose mango?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "14",
+        "en": "14"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4",
+        "en": "4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5",
+        "en": "5"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نطرح: 9 - 5 = 4.",
+      "en": "We subtract: 9 - 5 = 4."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "الأحمر 6 والأزرق 9. الأزرق أكثر بكام؟",
+      "en": "Red 6, blue 9. How many more is blue?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6",
+        "en": "6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3",
+        "en": "3"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نطرح: 9 - 6 = 3.",
+      "en": "We subtract: 9 - 6 = 3."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "التدريج 2. عمود ينتهي في منتصف 4 و6. كام قيمته؟",
+      "en": "Scale in 2s. A bar ends halfway between 4 and 6. Value?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5",
+        "en": "5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4",
+        "en": "4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "6",
+        "en": "6"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "منتصف 4 و6 هو 5.",
+      "en": "Halfway between 4 and 6 is 5."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "قطط 8 وكلاب 6 وعصافير 10. أي عمود أطول؟",
+      "en": "Cats 8, dogs 6, birds 10. Which bar is tallest?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "القطط",
+        "en": "Cats"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "العصافير",
+        "en": "Birds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الكلاب",
+        "en": "Dogs"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "العدد 10 هو الأكبر.",
+      "en": "10 is the biggest."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "لماذا نقرأ أرقام المحور؟",
+      "en": "Why do we read the axis labels?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لنجد أطول عمود",
+        "en": "To find the tallest bar"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لنعد الأعمدة فقط",
+        "en": "To count the bars only"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لنعرف معنى الخطوط",
+        "en": "To see what lines mean"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الأرقام تبين التدريج.",
+      "en": "The labels show the scale."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أولاد 12 وبنات 9. كام العدد كله؟",
+      "en": "Boys 12, girls 9. How many in all?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "21",
+        "en": "21"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3",
+        "en": "3"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "12",
+        "en": "12"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "العدد كله يعني نجمع: 12 + 9 = 21.",
+      "en": "In all means add: 12 + 9 = 21."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات مقارنة عمودين.",
+      "en": "Order the steps to compare two bars."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرأ التدريج على المحور.",
+        "en": "Read the scale on the axis."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقرأ قمتي العمودين: 9 و5.",
+        "en": "Read both bar tops: 9 and 5."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نطرح: 9 - 5.",
+        "en": "Subtract: 9 - 5."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقول: المانجا أكثر ب 4.",
+        "en": "Say: mango has 4 more."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات قراءة عمود بين خطين.",
+      "en": "Order the steps to read a bar between lines."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد الخطين حول العمود: 6 و8.",
+        "en": "Find the lines around the bar: 6 and 8."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "العمود ينتهي في منتصفهما.",
+        "en": "The bar ends halfway between them."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "منتصف 6 و8 هو 7.",
+        "en": "Halfway between 6 and 8 is 7."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "العمود يمثل 7.",
+        "en": "The bar shows 7."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى الأرقام بجانب الأعمدة.",
+     "en": "Look at the numbers beside the bars."
+    },
+    {
+     "ar": "فكر ماذا يطلب السؤال.",
+     "en": "Think about what the question asks."
+    },
+    {
+     "ar": "قرر: هل نجمع أم نطرح أم نقرأ فقط؟",
+     "en": "Decide: add, subtract, or just read?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن الأعمدة البيانية؟",
+     "en": "What did you learn about bar charts?"
+    },
+    {
+     "ar": "أين سترى أعمدة بيانية اليوم؟",
+     "en": "Where will you see a bar chart today?"
+    }
+   ]
+  },
+  "math.L06.s3": {
+   "intro": {
+    "ar": "يلا نبحث عن الأنماط في عزومة العيلة!",
+    "en": "Let's find patterns at the family celebration!"
+   },
+   "worked": {
+    "ar": "3 و7 و11 و15: نزيد 4. بعدها 19 و23.",
+    "en": "3, 7, 11, 15: add 4. Next: 19, 23."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "النمط يتبع قاعدة.",
+      "en": "A pattern follows a rule."
+     },
+     "why": {
+      "ar": "القاعدة تصلح لكل الحدود.",
+      "en": "The rule works for every term."
+     },
+     "wrong_why": {
+      "ar": "لأن القواعد للأعداد الكبيرة فقط.",
+      "en": "Because rules are only for big numbers."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "في 3 و7 و11 و15 نزيد 4 كل مرة.",
+      "en": "In 3, 7, 11, 15 we add 4 each time."
+     },
+     "why": {
+      "ar": "7 - 3 = 4 و11 - 7 = 4.",
+      "en": "7 - 3 = 4 and 11 - 7 = 4."
+     },
+     "wrong_why": {
+      "ar": "لأن 15 - 11 = 4 فقط.",
+      "en": "Because 15 - 11 = 4 only."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "في 3 و7 و11 و15 الحد التالي 19.",
+      "en": "In 3, 7, 11, 15 the next term is 19."
+     },
+     "why": {
+      "ar": "15 + 4 = 19.",
+      "en": "15 + 4 = 19."
+     },
+     "wrong_why": {
+      "ar": "لأننا نزيد 2 كل مرة.",
+      "en": "Because we add 2 each time."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "نفحص التغير بين كل عددين.",
+      "en": "We check the change between every pair."
+     },
+     "why": {
+      "ar": "القاعدة يجب أن تناسب كل الحدود.",
+      "en": "A rule must fit all the terms."
+     },
+     "wrong_why": {
+      "ar": "لأن آخر عددين يكفيان.",
+      "en": "Because the last two are enough."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "النمط 20 و17 و14 ينقص 3 كل مرة.",
+      "en": "The pattern 20, 17, 14 subtracts 3 each time."
+     },
+     "why": {
+      "ar": "20 - 3 = 17 و17 - 3 = 14.",
+      "en": "20 - 3 = 17 and 17 - 3 = 14."
+     },
+     "wrong_why": {
+      "ar": "لأن الأنماط تصعد فقط.",
+      "en": "Because patterns only go up."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "النمط 2 و4 و8 يضاعف كل مرة.",
+      "en": "The pattern 2, 4, 8 doubles each time."
+     },
+     "why": {
+      "ar": "2 × 2 = 4 و4 × 2 = 8.",
+      "en": "2 × 2 = 4 and 4 × 2 = 8."
+     },
+     "wrong_why": {
+      "ar": "لأن كل خطوة تزيد 2.",
+      "en": "Because each step adds 2."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "ننظر إلى آخر عددين فقط.",
+      "en": "We look only at the last two numbers."
+     },
+     "why": {
+      "ar": "افحص كل خطوة في النمط.",
+      "en": "Check every step of the pattern."
+     },
+     "wrong_why": {
+      "ar": "لأن آخر الأعداد هي الأكبر.",
+      "en": "Because the last numbers are biggest."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "كل الأنماط تزيد 1 أو 2.",
+      "en": "All patterns go up by 1 or 2."
+     },
+     "why": {
+      "ar": "قد يزيد النمط 4 أو ينقص 3.",
+      "en": "A pattern can add 4 or subtract 3."
+     },
+     "wrong_why": {
+      "ar": "لأن 1 و2 عددان صغيران.",
+      "en": "Because 1 and 2 are small numbers."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "في 3 و7 و11 و15 الحد التالي 17.",
+      "en": "In 3, 7, 11, 15 the next term is 17."
+     },
+     "why": {
+      "ar": "القاعدة نزيد 4: 15 + 4 = 19.",
+      "en": "The rule is add 4: 15 + 4 = 19."
+     },
+     "wrong_why": {
+      "ar": "لأن النمط يزيد 2 في النهاية.",
+      "en": "Because the pattern adds 2 at the end."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "في 3 و7 و12 و15 نزيد 4 كل مرة.",
+      "en": "In 3, 7, 12, 15 we add 4 each time."
+     },
+     "why": {
+      "ar": "12 - 7 = 5، فالتغير يختلف.",
+      "en": "12 - 7 = 5, so the change differs."
+     },
+     "wrong_why": {
+      "ar": "لأن 7 - 3 = 4.",
+      "en": "Because 7 - 3 = 4."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "النمط 20 و17 و14 يزيد 3.",
+      "en": "The pattern 20, 17, 14 adds 3."
+     },
+     "why": {
+      "ar": "هو ينقص 3 كل مرة.",
+      "en": "It subtracts 3 each time."
+     },
+     "wrong_why": {
+      "ar": "لأن 14 و17 و20 تصعد.",
+      "en": "Because 14, 17, 20 goes up."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "القاعدة يمكن أن تناسب بعض الحدود فقط.",
+      "en": "A rule can fit only some terms."
+     },
+     "why": {
+      "ar": "القاعدة يجب أن تناسب كل الحدود.",
+      "en": "A rule must fit all the given terms."
+     },
+     "wrong_why": {
+      "ar": "لأن النمط قد ينكسر في أي مكان.",
+      "en": "Because patterns can break anywhere."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "أكمل: 5 و9 و13 و17 و؟",
+      "en": "Continue: 5, 9, 13, 17, ?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "19",
+        "en": "19"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "21",
+        "en": "21"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "القاعدة نزيد 4: 17 + 4 = 21.",
+      "en": "The rule is add 4: 17 + 4 = 21."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "ما القاعدة: 10 و20 و30 و40؟",
+      "en": "What is the rule: 10, 20, 30, 40?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نزيد 10",
+        "en": "Add 10"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نزيد 1",
+        "en": "Add 1"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نزيد 20",
+        "en": "Add 20"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "كل مرة نزيد 10.",
+      "en": "Each time we add 10."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أكمل: 20 و17 و14 و؟",
+      "en": "Continue: 20, 17, 14, ?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "17",
+        "en": "17"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "13",
+        "en": "13"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "11",
+        "en": "11"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "القاعدة ننقص 3: 14 - 3 = 11.",
+      "en": "The rule is subtract 3: 14 - 3 = 11."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "النمط 2 و4 و8 و16. ما التالي؟",
+      "en": "The pattern 2, 4, 8, 16. What is next?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "32",
+        "en": "32"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "24",
+        "en": "24"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "كل مرة نضاعف: 16 × 2 = 32.",
+      "en": "Each time we double: 16 × 2 = 32."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي نمط له قاعدة؟",
+      "en": "Which pattern has a rule?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 و7 و12 و15",
+        "en": "3, 7, 12, 15"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 و8 و12 و16",
+        "en": "4, 8, 12, 16"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2 و4 و7 و8",
+        "en": "2, 4, 7, 8"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "كل مرة نزيد 4.",
+      "en": "Each time we add 4."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "حبيبة وفرت 5 ثم 10 ثم 15 جنيها. كام بعدها؟",
+      "en": "Habiba saved 5, then 10, then 15 pounds. Next?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "25 جنيها",
+        "en": "25 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "16 جنيها",
+        "en": "16 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20 جنيها",
+        "en": "20 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "نزيد 5: 15 + 5 = 20.",
+      "en": "We add 5: 15 + 5 = 20."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات إكمال 3 و7 و11 و15.",
+      "en": "Order the steps to continue 3, 7, 11, 15."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نجد التغير: 7 - 3 = 4.",
+        "en": "Find the change: 7 - 3 = 4."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نفحصه على باقي الأزواج.",
+        "en": "Check it on the other pairs."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "القاعدة: نزيد 4.",
+        "en": "The rule is add 4."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "التالي: 15 + 4 = 19.",
+        "en": "Next: 15 + 4 = 19."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات إكمال 20 و17 و14.",
+      "en": "Order the steps to continue 20, 17, 14."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نفحص التغير: 20 - 17 = 3.",
+        "en": "Check the change: 20 - 17 = 3."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "القاعدة: ننقص 3.",
+        "en": "The rule is subtract 3."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "التالي: 14 - 3 = 11.",
+        "en": "Next: 14 - 3 = 11."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "بعده: 11 - 3 = 8.",
+        "en": "Then: 11 - 3 = 8."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "انظر إلى التغير بين عددين.",
+     "en": "Look at the change between two numbers."
+    },
+    {
+     "ar": "تأكد أن التغير نفسه في كل مكان.",
+     "en": "Check that the change is the same everywhere."
+    },
+    {
+     "ar": "استخدم القاعدة لإيجاد الحد التالي.",
+     "en": "Use the rule to find the next term."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ماذا تعلمت عن الأنماط؟",
+     "en": "What did you learn about patterns?"
+    },
+    {
+     "ar": "أي نمط ستبحث عنه اليوم؟",
+     "en": "Which pattern will you look for today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "زيارة المتحف",
+   "en": "The museum visit"
+  },
+  "stem": {
+   "ar": "ندرس زوار المتحف على مدى 3 أيام.",
+   "en": "We study museum visitors over 3 days."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نقرأ المفتاح: 1 صورة = 5 زوار.",
+     "en": "Read the key: 1 picture = 5 visitors."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "الاثنين فيه 4 صور: 4 × 5 = 20.",
+     "en": "Monday has 4 pictures: 4 × 5 = 20."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "عمود الثلاثاء 25: 25 - 20 = 5 أكثر.",
+     "en": "Tuesday's bar shows 25: 25 - 20 = 5 more."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "القاعدة حتى الآن نزيد 5: الأربعاء ربما 30.",
+     "en": "Rule so far: add 5, so Wednesday may be 30."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ابدأ بقراءة ما تمثله الصورة.",
+    "en": "Start by reading what a picture stands for."
+   },
+   {
+    "ar": "قارن اليومين ثم ابحث عن القاعدة.",
+    "en": "Compare the two days, then find the rule."
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "عيادة الحي",
+    "en": "Clinic waiting room"
+   },
+   "stem": {
+    "ar": "المفتاح: 1 كرسي = 4 أشخاص. 5 كراسي. كام شخصا؟",
+    "en": "Key: 1 chair = 4 people. 5 chairs. How many people?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "20 شخصا",
+      "en": "20 people"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "9 أشخاص",
+      "en": "9 people"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "45 شخصا",
+      "en": "45 people"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "نعد بالعدد 4، 5 مرات: 20.",
+    "en": "Count by 4, 5 times: 20."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "اليوم الرياضي",
+    "en": "Sports day"
+   },
+   "stem": {
+    "ar": "الأهداف في 3 أيام: 2 و5 و8. كام في اليوم 4؟",
+    "en": "Goals in 3 days: 2, 5, 8. How many on day 4?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "10 أهداف",
+      "en": "10 goals"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "9 أهداف",
+      "en": "9 goals"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "11 هدفا",
+      "en": "11 goals"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "نزيد 3: 8 + 3 = 11.",
+    "en": "We add 3: 8 + 3 = 11."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "صنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "1 كورة = 2، إذن 5 كور = 10.",
+     "en": "1 ball = 2, so 5 balls = 10."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "الأعمدة البيانية تبدأ دائما من 1.",
+     "en": "A bar chart always starts at 1."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "في 6 و9 و12 نزيد 3 كل مرة.",
+     "en": "In 6, 9, 12 we add 3 each time."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نصف الصورة لا يعني شيئا.",
+     "en": "Half a picture means nothing."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "موز 8 وجوافة 5: الموز أكثر ب 3.",
+     "en": "Banana 8, guava 5: banana has 3 more."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "في 2 و4 و7 نزيد 2 كل مرة.",
+     "en": "In 2, 4, 7 we add 2 each time."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "اختبر كل جملة بالمفتاح أو التدريج أو القاعدة.",
+    "en": "Test each sentence with the key, scale or rule."
+   },
+   {
+    "ar": "صنف أولا الجمل التي أنت متأكد منها.",
+    "en": "Sort the sentences you are sure about first."
+   }
+  ]
+ }
+}

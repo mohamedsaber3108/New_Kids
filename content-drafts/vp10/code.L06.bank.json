@@ -1,0 +1,1726 @@
+{
+  "domain": "code",
+  "level": 6,
+  "skills": {
+    "code.L06.s1": {
+      "intro": {
+        "ar": "نخطط القصة: بداية ونص ونهاية.",
+        "en": "Plan a story: beginning, middle, end."
+      },
+      "worked": {
+        "ar": "ليلى خططت 3 مشاهد وتحتاج 2 خلفيات.",
+        "en": "Laila plans 3 scenes and needs 2 backdrops."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "خطة القصة فيها 3 مشاهد.",
+            "en": "A story plan has 3 scenes."
+          },
+          "why": {
+            "ar": "بداية ووسط ونهاية.",
+            "en": "Beginning, middle, and end."
+          },
+          "wrong_why": {
+            "ar": "لأن كل قصة يجب أن تحتوي 3 شخصيات.",
+            "en": "Because every story must have 3 characters."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الخطة تقول لي أي خلفيات أحتاج.",
+            "en": "A plan tells which backdrops I need."
+          },
+          "why": {
+            "ar": "أكتبها قبل أن أبني.",
+            "en": "I list them before I build."
+          },
+          "wrong_why": {
+            "ar": "لأن الخلفيات ترسم نفسها.",
+            "en": "Because backdrops draw themselves."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "الخطة تقول لي أي شخصيات أحتاج.",
+            "en": "A plan tells which characters I need."
+          },
+          "why": {
+            "ar": "تبين من يظهر في كل مشهد.",
+            "en": "It lists who is in each scene."
+          },
+          "wrong_why": {
+            "ar": "لأن الشخصيات تظهر عند بدء القصة.",
+            "en": "Because characters appear when the story starts."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "يمكن أن تتغير الخطة بعد كتابتها.",
+            "en": "A plan can change after I write it."
+          },
+          "why": {
+            "ar": "أستطيع نقل ورقة لاصقة.",
+            "en": "I can move a sticky note."
+          },
+          "wrong_why": {
+            "ar": "لأن الورقة اللاصقة هي البرنامج نفسه.",
+            "en": "Because sticky notes are the code."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قصة ليلى تحتاج 2 خلفيات.",
+            "en": "Laila's story needs 2 backdrops."
+          },
+          "why": {
+            "ar": "الشارع والحديقة.",
+            "en": "The street and the garden."
+          },
+          "wrong_why": {
+            "ar": "لأن كل مشهد يحتاج خلفية خاصة به.",
+            "en": "Because each scene needs its own backdrop."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "التخطيط أولا يقلل إعادة العمل.",
+            "en": "Planning first helps me redo less work."
+          },
+          "why": {
+            "ar": "أعرف ماذا سأبني.",
+            "en": "I know what to build."
+          },
+          "wrong_why": {
+            "ar": "لأن التخطيط يجعل البرنامج أسرع.",
+            "en": "Because planning makes the code run faster."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "التخطيط يضيع الوقت، والبرمجة أولا أسرع.",
+            "en": "Planning wastes time; coding first is faster."
+          },
+          "why": {
+            "ar": "من دون خطة أعيد عملا أكثر.",
+            "en": "Without a plan, I redo more work."
+          },
+          "wrong_why": {
+            "ar": "لأن البرمجة أولا لا تحتاج إلى تفكير.",
+            "en": "Because coding first needs no thinking."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "لا تتغير الخطة بعد أن أكتبها.",
+            "en": "A plan cannot change once I write it."
+          },
+          "why": {
+            "ar": "أستطيع تحديث الخطة في أي وقت.",
+            "en": "I can update the plan any time."
+          },
+          "wrong_why": {
+            "ar": "لأن الخطة المكتوبة مقفلة.",
+            "en": "Because a written plan is locked."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "قصة ليلى تحتاج 3 خلفيات.",
+            "en": "Laila's story needs 3 backdrops."
+          },
+          "why": {
+            "ar": "المشهدان 1 و2 في الشارع نفسه.",
+            "en": "Scenes 1 and 2 share the street."
+          },
+          "wrong_why": {
+            "ar": "لأن 3 مشاهد تحتاج دائما 3 خلفيات.",
+            "en": "Because 3 scenes always need 3 backdrops."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "نهاية القصة تأتي أولا.",
+            "en": "The end of a story comes first."
+          },
+          "why": {
+            "ar": "البداية تأتي أولا.",
+            "en": "The beginning comes first."
+          },
+          "wrong_why": {
+            "ar": "لأن النهاية أكثر جزء مثير.",
+            "en": "Because the end is the most exciting part."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الخطة تذكر القطع وليس الشخصيات.",
+            "en": "A plan lists blocks, not characters."
+          },
+          "why": {
+            "ar": "تذكر الشخصيات والخلفيات والقطع.",
+            "en": "It lists characters, backdrops, and blocks."
+          },
+          "wrong_why": {
+            "ar": "لأن القطع هي كل ما أحتاج إليه.",
+            "en": "Because blocks are the only thing I need."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "كل خطة قصة يجب أن تحتوي 6 مشاهد.",
+            "en": "Every story plan must have 6 scenes."
+          },
+          "why": {
+            "ar": "خططنا تستخدم 3 مشاهد.",
+            "en": "Our plans use 3 scenes."
+          },
+          "wrong_why": {
+            "ar": "لأن المشاهد الأكثر تعطي قصة أفضل.",
+            "en": "Because more scenes make a better story."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "القطة تسأل البقال. في أي مشهد ده؟",
+            "en": "The kitten asks the grocer. Which scene is it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "البداية",
+                "en": "Beginning"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الوسط",
+                "en": "Middle"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النهاية",
+                "en": "The end"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "القطة تطلب المساعدة في الوسط.",
+            "en": "The kitten asks for help in the middle."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "المشهد 1: شاطئ. المشهد 2: شارع. المشهد 3: شاطئ. كام خلفية؟",
+            "en": "Scene 1: beach. Scene 2: street. Scene 3: beach. Backdrops?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "3 خلفيات",
+                "en": "3 backdrops"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "1 خلفية",
+                "en": "1 backdrop"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "2 خلفيات",
+                "en": "2 backdrops"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الشاطئ يتكرر، فنحتاج 2 خلفيات فقط.",
+            "en": "The beach repeats, so we need 2."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "إيه اللي بنخطط له قبل ما نبرمج؟",
+            "en": "What do we plan before we code?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "المشاهد والشخصيات والخلفيات",
+                "en": "Scenes, characters, and backdrops"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الألوان والأصوات فقط",
+                "en": "Only the colours and sounds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا شيء، نبدأ البرمجة",
+                "en": "Nothing, we start coding"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الخطة تقول لنا ما سنحتاج إليه.",
+            "en": "A plan says what we will need."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "خطتنا محتاجة تغيير. نعمل إيه؟",
+            "en": "The plan needs a change. What do we do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نرمي القصة كلها",
+                "en": "Throw the story away"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نحدث الخطة",
+                "en": "Update the plan"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نتجاهل الفكرة الجديدة",
+                "en": "Ignore the new idea"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الخطة تتغير بسهولة.",
+            "en": "Plans are easy to change."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي قطعة تغير صورة المشهد؟",
+            "en": "Which block changes the scene's picture?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قل مرحبا",
+                "en": "Say hello"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "انتظر 2 ثانية",
+                "en": "Wait 2 seconds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "بدل الخلفية",
+                "en": "Switch backdrop"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "بدل الخلفية ينقلنا للمشهد التالي.",
+            "en": "Switch backdrop moves us to the next scene."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "قطة، بقال، ماما قطة. كام شخصية؟",
+            "en": "Kitten, grocer, mama cat. How many characters?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "3 شخصيات",
+                "en": "3 characters"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "2 شخصيات",
+                "en": "2 characters"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "4 شخصيات",
+                "en": "4 characters"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "القطة والبقال وماما قطة هم 3.",
+            "en": "The kitten, grocer, and mama cat make 3."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب الخطوات لتخطط قصة.",
+            "en": "Order the steps to plan a story."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اطو الورقة إلى 3 مربعات.",
+                "en": "Fold paper into 3 boxes."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "ارسم مشهدا في كل مربع.",
+                "en": "Draw one scene in each box."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "اكتب الشخصيات والخلفيات.",
+                "en": "List the characters and backdrops."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "ابدأ برمجة المشهد الأول.",
+                "en": "Start coding the first scene."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب مشاهد ليلى الثلاثة.",
+            "en": "Order Laila's three scenes."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "الشارع: القطة تبحث عن ماما.",
+                "en": "Street: the kitten looks for mama."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الشارع: القطة تسأل البقال.",
+                "en": "Street: the kitten asks the grocer."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "الحديقة: القطة تجد ماما.",
+                "en": "Garden: the kitten finds mama."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في كيف تبدأ القصة وكيف تنتهي.",
+          "en": "Think about how a story starts and ends."
+        },
+        {
+          "ar": "فكر فيما يحتاجه كل مشهد.",
+          "en": "Think about what each scene needs."
+        },
+        {
+          "ar": "فكر فيما سترسمه أولا.",
+          "en": "Think about what you draw first."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي قصة ستخطط لها بعد ذلك؟",
+          "en": "What story will you plan next?"
+        },
+        {
+          "ar": "أي مشهد سترسمه أولا؟",
+          "en": "Which scene will you draw first?"
+        }
+      ]
+    },
+    "code.L06.s2": {
+      "intro": {
+        "ar": "الشخصيات تتكلم بالدور لما نضيف انتظار.",
+        "en": "Characters take turns when we add waits."
+      },
+      "worked": {
+        "ar": "عمر يقول سلام 2 ثانية. وسلمى تنتظر 2.",
+        "en": "Omar says hi for 2 seconds. Salma waits 2."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الشخصية الثانية يجب أن تنتظر الأولى.",
+            "en": "The second character must wait for the first."
+          },
+          "why": {
+            "ar": "هكذا تأتي الجمل بالدور.",
+            "en": "Then the lines come in turns."
+          },
+          "wrong_why": {
+            "ar": "لأن العلم هو الذي يقرر من يتكلم أولا.",
+            "en": "Because the flag decides who talks first."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "يجب أن يساوي الانتظار زمن الجملة الأولى.",
+            "en": "The wait must match the first line's time."
+          },
+          "why": {
+            "ar": "هكذا تبدأ الجملة التالية في وقتها.",
+            "en": "Then the next line starts on time."
+          },
+          "wrong_why": {
+            "ar": "لأن أي انتظار يصلح لأي جملة.",
+            "en": "Because any wait works for any line."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "قل لمدة 2 ثانية تخفي الفقاعة بعد ذلك.",
+            "en": "Say for 2 seconds hides the bubble after."
+          },
+          "why": {
+            "ar": "تختفي الفقاعة عندما ينتهي الوقت.",
+            "en": "The bubble disappears when time is up."
+          },
+          "wrong_why": {
+            "ar": "لأنها تبقى حتى قطعة قل التالية.",
+            "en": "Because it stays until the next say."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "عمر يتكلم من الثانية 0 إلى 2.",
+            "en": "Omar speaks from second 0 to 2."
+          },
+          "why": {
+            "ar": "سلمى تنتظر في هذا الوقت.",
+            "en": "Salma waits during that time."
+          },
+          "wrong_why": {
+            "ar": "لأن الاثنين يبدآن الكلام في الثانية 2.",
+            "en": "Because both start speaking at second 2."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "فقاعة سلمى تظهر من الثانية 2 إلى 4.",
+            "en": "Salma's bubble shows from second 2 to 4."
+          },
+          "why": {
+            "ar": "تنتظر سلمى 2 ثم تتكلم 2.",
+            "en": "Salma waits 2, then speaks 2."
+          },
+          "wrong_why": {
+            "ar": "لأن فقاعتها تظهر 4 ثوان كاملة.",
+            "en": "Because her bubble shows for 4 seconds."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "الكلام بالدور يجعل الحوار سهل المتابعة.",
+            "en": "Taking turns makes a dialogue easy to follow."
+          },
+          "why": {
+            "ar": "تظهر جملة واحدة في كل مرة.",
+            "en": "One line is shown at a time."
+          },
+          "wrong_why": {
+            "ar": "لأن الفقاعات المتداخلة أكثر متعة.",
+            "en": "Because overlapping bubbles look more fun."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "برنامجا العلم يتكلمان بالدور من تلقاء نفسيهما.",
+            "en": "Two flag scripts take turns by themselves."
+          },
+          "why": {
+            "ar": "ستظهر الفقاعتان معا.",
+            "en": "Both bubbles would show together."
+          },
+          "wrong_why": {
+            "ar": "لأن العلم الأخضر يرتب الأدوار تلقائيا.",
+            "en": "Because the green flag sorts the turns automatically."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "قل من دون وقت تختفي وحدها.",
+            "en": "Say without a time disappears by itself."
+          },
+          "why": {
+            "ar": "تبقى حتى قطعة قل أخرى.",
+            "en": "It stays until another say block."
+          },
+          "wrong_why": {
+            "ar": "لأن كل فقاعة تنتهي بعد وقت قصير.",
+            "en": "Because every bubble ends after a short time."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "سلمى لا تحتاج انتظارا لترد على عمر.",
+            "en": "Salma needs no wait to answer after Omar."
+          },
+          "why": {
+            "ar": "من دون انتظار يتكلمان معا.",
+            "en": "Without a wait, both speak together."
+          },
+          "wrong_why": {
+            "ar": "لأن الرد يأتي دائما بعد السؤال.",
+            "en": "Because the answer comes after the question."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "سلمى تنتظر 2 ثانية، فيتكلم عمر ثانيا.",
+            "en": "Salma waits 2 seconds, so Omar speaks second."
+          },
+          "why": {
+            "ar": "عمر يتكلم أولا وسلمى تنتظر.",
+            "en": "Omar speaks first; Salma waits."
+          },
+          "wrong_why": {
+            "ar": "لأن من ينتظر يتكلم أولا.",
+            "en": "Because waiting characters speak first."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الانتظار الأقصر من الجملة يعطي دورا نظيفا.",
+            "en": "A wait shorter than the line still gives clean turns."
+          },
+          "why": {
+            "ar": "تتداخل الفقاعتان إذا بدأت الثانية قبل أن تنتهي الأولى.",
+            "en": "Bubbles overlap if the second starts before the first ends."
+          },
+          "wrong_why": {
+            "ar": "لأن الانتظار القصير يوفر الوقت.",
+            "en": "Because a short wait saves time."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "الانتظار هو الطريقة الوحيدة للكلام بالدور.",
+            "en": "Waits are the only way to take turns."
+          },
+          "why": {
+            "ar": "الرسائل تنفع أيضا للأدوار.",
+            "en": "Messages also work for turns."
+          },
+          "wrong_why": {
+            "ar": "لأن الرسائل لا تجعل الشخصيات تتكلم.",
+            "en": "Because messages cannot make characters talk."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "الروبوت أ يتكلم 2 ثانية. كام ينتظر الروبوت ب؟",
+            "en": "Robot A speaks for 2 seconds. How long should Robot B wait?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "1 ثانية",
+                "en": "1 second"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "2 ثانية",
+                "en": "2 seconds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "4 ثواني",
+                "en": "4 seconds"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "ينتظر قدر زمن الجملة الأولى.",
+            "en": "It waits as long as the first line."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "البرنامجان يبدآن بالعلم. إيه اللي يحصل؟",
+            "en": "Both scripts start on the flag. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يتكلمان بالدور وحدهما",
+                "en": "They take turns by themselves"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الأول فقط يتكلم",
+                "en": "Only the first one speaks"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تظهر الفقاعتان معا",
+                "en": "Both bubbles show together"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "من غير انتظار الفقاعتان تظهران معا.",
+            "en": "Without a wait, both bubbles show."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "الببغاء يتكلم 3 ثواني. كام ينتظر القرد؟",
+            "en": "Parrot talks for 3 seconds. How long does Monkey wait?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "3 ثواني",
+                "en": "3 seconds"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "1 ثانية",
+                "en": "1 second"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "6 ثواني",
+                "en": "6 seconds"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "القرد ينتظر 3 حتى ينتهي الببغاء.",
+            "en": "Monkey waits 3 until Parrot ends."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "أي قطعة تخفي الفقاعة بعد 2 ثانية؟",
+            "en": "Which block hides a bubble after 2 seconds?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قل مرحبا",
+                "en": "Say hi"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قل مرحبا لمدة 2 ثانية",
+                "en": "Say hi for 2 seconds"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "انتظر 2 ثانية",
+                "en": "Wait 2 seconds"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "قل لمدة 2 ثانية تخفي الفقاعة.",
+            "en": "Say for 2 seconds hides the bubble."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "سلمى تتكلم ثانيا. أي قطعة تسبق كلامها؟",
+            "en": "Salma speaks second. Which block comes before her say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قطعة انتظر",
+                "en": "A wait block"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قطعة قل أخرى",
+                "en": "Another say block"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قطعة تحرك",
+                "en": "A move block"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الانتظار يجعل دورها يأتي بعد دور عمر.",
+            "en": "The wait puts her turn after Omar's."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "عمر يتكلم 2 ثانية. سلمى تنتظر 2 وتتكلم 2. متى دور سلمى؟",
+            "en": "Omar speaks for 2. Salma waits 2, speaks 2. Salma's turn when?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "من الثانية 0 إلى 2",
+                "en": "Seconds 0 to 2"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "من الثانية 4 إلى 6",
+                "en": "Seconds 4 to 6"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "من الثانية 2 إلى 4",
+                "en": "Seconds 2 to 4"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "تنتظر 2، ثم تتكلم من 2 إلى 4.",
+            "en": "After waiting 2, she speaks from 2 to 4."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب القطع في برنامج سلمى.",
+            "en": "Order the blocks in Salma's script."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ابدأ بقطعة: عند ضغط العلم الأخضر.",
+                "en": "Start with: when green flag clicked."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "أضف: انتظر 2 ثانية.",
+                "en": "Add: wait 2 seconds."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أضف: قل مرحبا لمدة 2 ثانية.",
+                "en": "Add: say hello for 2 seconds."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث في الحوار.",
+            "en": "Order what happens in the dialogue."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نضغط العلم الأخضر فيبدأ البرنامجان.",
+                "en": "Flag clicked: both scripts start."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "فقاعة عمر تظهر 2 ثانية.",
+                "en": "Omar's bubble shows for 2 seconds."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "بعد 2 ثانية تنتهي الفقاعة وينتهي الانتظار.",
+                "en": "At 2 seconds, the bubble and wait end."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "فقاعة سلمى تظهر 2 ثانية.",
+                "en": "Salma's bubble shows for 2 seconds."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر متى يبدأ كل برنامج.",
+          "en": "Think about when each script starts."
+        },
+        {
+          "ar": "فكر في مدة الجملة الأولى.",
+          "en": "Think about how long the first line lasts."
+        },
+        {
+          "ar": "فكر فيما يحدث من دون وقفة.",
+          "en": "Think about what happens without a pause."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "كيف جعلت الشخصيات تتكلم بالدور؟",
+          "en": "How did you make characters take turns?"
+        },
+        {
+          "ar": "لأي قصة معروفة ستكتب حوارا للشخصيات؟",
+          "en": "Which story will you write a dialogue for?"
+        }
+      ]
+    },
+    "code.L06.s3": {
+      "intro": {
+        "ar": "المزج يعني ننسخ ثم نغير.",
+        "en": "Remix means copy it, then change it."
+      },
+      "worked": {
+        "ar": "مينا ينسخ القصة ثم يغير الخلفية.",
+        "en": "Mina copies the story, then changes the backdrop."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "المزج يعني نسخ مشروع ثم تغييره.",
+            "en": "Remixing means copying a project and changing it."
+          },
+          "why": {
+            "ar": "أصنع منه شيئا جديدا.",
+            "en": "I make something new from it."
+          },
+          "wrong_why": {
+            "ar": "لأن المزج يعني حذف المشروع.",
+            "en": "Because remixing means deleting the project."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "أحفظ نسخة قبل أن أغير.",
+            "en": "I save a copy before I change."
+          },
+          "why": {
+            "ar": "يبقى الأصل آمنا.",
+            "en": "The original stays safe."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخة تجعل المشروع أسرع.",
+            "en": "Because a copy makes the project run faster."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "مينا يغير الخلفية في النسخة.",
+            "en": "Mina changes the backdrop in the copy."
+          },
+          "why": {
+            "ar": "القصة الأولى تبقى كما هي.",
+            "en": "The first story stays unchanged."
+          },
+          "wrong_why": {
+            "ar": "لأن القصتين تتغيران معا.",
+            "en": "Because both stories change together."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "المزج يسمح لي بالبناء على شيء يعمل.",
+            "en": "Remixing lets me build on something that works."
+          },
+          "why": {
+            "ar": "لا أبدأ من لا شيء.",
+            "en": "I do not start from nothing."
+          },
+          "wrong_why": {
+            "ar": "لأن المشاريع الفارغة ممنوعة.",
+            "en": "Because empty projects are not allowed."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "أنسب الفضل عند مزج عمل صديق.",
+            "en": "I give credit when remixing a friend's work."
+          },
+          "why": {
+            "ar": "نسب الفضل عادل لصاحب العمل.",
+            "en": "Credit is fair to the maker."
+          },
+          "wrong_why": {
+            "ar": "لأن نسب الفضل يجعل مشروعي يعمل.",
+            "en": "Because credit makes my project run."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "أشغل المزج لأتأكد أنه يعمل.",
+            "en": "I run the remix to check it works."
+          },
+          "why": {
+            "ar": "قد يفسد تغيير شيئا.",
+            "en": "A change can break something."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخة تعمل دائما على أي حال.",
+            "en": "Because the copy always works anyway."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "المزج يعني البدء من مشروع فارغ.",
+            "en": "Remixing means starting from an empty project."
+          },
+          "why": {
+            "ar": "المزج يبدأ من نسخة.",
+            "en": "Remixing starts from a copy."
+          },
+          "wrong_why": {
+            "ar": "لأن المشاريع الفارغة أسهل.",
+            "en": "Because empty projects are easier."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "أغير الأصل ولا أحتفظ بنسخة.",
+            "en": "I change the original and keep no copy."
+          },
+          "why": {
+            "ar": "النسخة تحمي الأصل من التغيير.",
+            "en": "The copy keeps the original safe."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخ تأخذ مساحة كبيرة.",
+            "en": "Because copies take too much space."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "مشروع صديقي لا يحتاج إلى نسب الفضل.",
+            "en": "A friend's project needs no credit."
+          },
+          "why": {
+            "ar": "أكتب: ممزوج من مشروع صديقي.",
+            "en": "I write: remixed from my friend's project."
+          },
+          "wrong_why": {
+            "ar": "لأن الأصدقاء لا يمانعون.",
+            "en": "Because friends do not mind."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "المزج لا يغير شيئا في النسخة.",
+            "en": "A remix changes nothing in the copy."
+          },
+          "why": {
+            "ar": "أغير 2 أشياء على الأقل، مثل الخلفية والجملة.",
+            "en": "I change at least 2 things, like the backdrop and a line."
+          },
+          "wrong_why": {
+            "ar": "لأن التغييرات الصغيرة ممنوعة.",
+            "en": "Because small changes are not allowed."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "نسخة مينا تحل محل القصة الأولى.",
+            "en": "Mina's copy replaces the first story."
+          },
+          "why": {
+            "ar": "القصة الأولى تبقى كما هي.",
+            "en": "The first story stays unchanged."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخة تمحو الأصل دائما.",
+            "en": "Because a copy always overwrites the first."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "أمزج مشاريع غير مشاركة للمزج.",
+            "en": "I may remix projects not shared for remixing."
+          },
+          "why": {
+            "ar": "نمزج فقط المشاريع المشاركة للمزج.",
+            "en": "Only shared projects can be remixed."
+          },
+          "wrong_why": {
+            "ar": "لأن كل المشاريع مفتوحة للجميع.",
+            "en": "Because every project is open to everyone."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "مينا عايز نسخة جديدة. إيه أول حاجة؟",
+            "en": "Mina wants a new version. What comes first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نحفظ نسخة",
+                "en": "Save a copy"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نبدأ مشروعا فارغا",
+                "en": "Start an empty project"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نحذف القصة الأولى",
+                "en": "Delete the first story"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "النسخة تحمي القصة الأولى.",
+            "en": "The copy keeps the first story safe."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "أي تغيير يناسب المزج؟",
+            "en": "Which is a good remix change?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "مسح القصة بالكامل",
+                "en": "Deleting the whole story"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "خلفية جديدة وجملة جديدة",
+                "en": "A new backdrop and a new line"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "عدم تغيير أي شيء",
+                "en": "Nothing at all"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "نغير حاجات تخلي القصة جديدة.",
+            "en": "We change things to make it new."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "صديق شارك قصة للمزج. إيه اللي نضيفه؟",
+            "en": "A friend shared a story for remixing. What do we add?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا شيء، صارت لي",
+                "en": "Nothing, it is mine now"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "اسم مالك جديد",
+                "en": "A new owner name"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ملاحظة نسب الفضل",
+                "en": "A credit note"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "نكتب إن القصة ممزوجة من عمل صديقنا.",
+            "en": "We say it is remixed from our friend's."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "ليه نحفظ نسخة أولا؟",
+            "en": "Why do we save a copy first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لنجعل القصة أطول",
+                "en": "To make the story longer"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لنبقي القصة الأولى آمنة",
+                "en": "To keep the first story safe"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لنستخدم ذاكرة أقل",
+                "en": "To use less memory"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "لو حصل خطأ، الأصل يفضل سليما.",
+            "en": "If something breaks, the original stays fine."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي مشروع نقدر نمزجه؟",
+            "en": "Which project may we remix?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "مشروع مشارك للمزج",
+                "en": "One shared for remixing"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أي مشروع نجده",
+                "en": "Any project we find"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "مشروع خاص بصديق",
+                "en": "A private project"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "نمزج فقط ما شاركه صاحبه للمزج.",
+            "en": "We remix only what the maker shared."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "بعد المزج، نعمل إيه؟",
+            "en": "After remixing, what do we do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نغلقه من دون تجربة",
+                "en": "Close it without a test"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نحذف النسخة",
+                "en": "Delete the copy"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نشغله لنتأكد أنه يعمل",
+                "en": "Run it to check it works"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "التجربة تكشف أي شيء تعطل.",
+            "en": "A test shows anything that broke."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب الخطوات لتمزج قصة.",
+            "en": "Order the steps to remix a story."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "احفظ نسخة من المشروع.",
+                "en": "Save a copy of the project."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "غير الخلفية في النسخة.",
+                "en": "Change the backdrop in the copy."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "غير جملة لتناسب الخلفية الجديدة.",
+                "en": "Change a line to fit the new backdrop."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "شغل النسخة لتتأكد منها.",
+                "en": "Run the copy to check it."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب كيف تنسب الفضل لعمل صديق.",
+            "en": "Order how to credit a friend's work."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ابحث عن مشروع مشارك للمزج.",
+                "en": "Find a project shared for remixing."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "احفظ نسخة منه.",
+                "en": "Save a copy of it."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "اصنع تغييراتك في النسخة.",
+                "en": "Make your changes in the copy."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "في النهاية اكتب: ممزوج من مشروع صديقي.",
+                "en": "At the end, write: remixed from my friend's project."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يجب أن يبقى من دون تغيير.",
+          "en": "Think about what must stay unchanged."
+        },
+        {
+          "ar": "فكر في من صنع المشروع الأول.",
+          "en": "Think about who made the first project."
+        },
+        {
+          "ar": "فكر في كيف تتأكد من تغييراتك.",
+          "en": "Think about how to check your changes."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ما الذي غيرته في مزجك أنت؟",
+          "en": "What did you change in your remix?"
+        },
+        {
+          "ar": "لعمل من ستنسب الفضل بعد المزج؟",
+          "en": "Whose work will you give credit to?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "قصة زيارة المتحف",
+      "en": "Museum visit story"
+    },
+    "stem": {
+      "ar": "اصنع قصة متحف قصيرة: مرشد وزائر.",
+      "en": "Make a short museum story: guide and visitor."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "خطط 3 مشاهد على ورقة مطوية.",
+          "en": "Plan 3 scenes on folded paper."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "برمج المرشد: قل مرحبا لمدة 2 ثانية.",
+          "en": "Code the guide: say hello for 2 seconds."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "برمج الزائر: انتظر 2، ثم رد.",
+          "en": "Code the visitor: wait 2, then answer."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "احفظ نسخة ثم غير الخلفية.",
+          "en": "Save a copy, then change the backdrop."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر فيما تفعله قبل أن تبرمج.",
+        "en": "Think about what to do before coding."
+      },
+      {
+        "ar": "فكر في من يتكلم ثانيا.",
+        "en": "Think about who speaks second."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "قاعة انتظار العيادة",
+        "en": "Clinic waiting room"
+      },
+      "stem": {
+        "ar": "فقاعتان تظهران معا. إيه اللي نضيفه؟",
+        "en": "Two bubbles show at once. What do we add?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "خلفية جديدة",
+            "en": "A new backdrop"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "انتظارا قبل الثانية",
+            "en": "A wait before the second"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "شخصية ثالثة",
+            "en": "A third character"
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "الانتظار يجعل الثانية تتكلم بعد الأولى.",
+        "en": "A wait makes the second speak after."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "اليوم الرياضي",
+        "en": "Sports day"
+      },
+      "stem": {
+        "ar": "صديق شارك قصة رياضية للمزج. نعمل إيه؟",
+        "en": "A friend shared a sports story for remixing. What now?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "ننسخها ونقول إنها لنا",
+            "en": "Copy it and say it is mine"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نغير الأصل من دون نسخة",
+            "en": "Change the original, no copy"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "ننسخها ونغيرها وننسب الفضل",
+            "en": "Copy it, change it, give credit"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "المزج نسخ وتغيير ونسب فضل.",
+        "en": "Remix means copy, change, and give credit."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "فكرة جيدة أم لا؟",
+      "en": "Good move or not?"
+    },
+    "stem": {
+      "ar": "صنف كل فكرة: خطوة جيدة أم لا؟",
+      "en": "Sort each idea: good move or not?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "خطوة جيدة",
+          "en": "Good move"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست خطوة جيدة",
+          "en": "Not a good move"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "أخطط المشاهد قبل البرمجة",
+          "en": "Plan scenes before coding"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "برنامجان بالعلم لحوار بالدور من دون انتظار",
+          "en": "Two flag scripts for turns, with no wait"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "المتكلم الثاني ينتظر زمن الجملة الأولى",
+          "en": "The second speaker waits the first line's time"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "أغير الأصل ولا أحتفظ بنسخة",
+          "en": "Change the original and keep no copy"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "أنسب الفضل عند مزج عمل صديق",
+          "en": "Give credit when remixing a friend's work"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "الخطة لا تتغير أبدا",
+          "en": "A plan never changes"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: هل يساعد القصة على العمل؟",
+        "en": "Think: does it help the story work?"
+      },
+      {
+        "ar": "فكر: هل هو عادل وآمن؟",
+        "en": "Think: is it fair and safe?"
+      }
+    ]
+  }
+}
