@@ -23,6 +23,38 @@ function Bar({value, max, label}) {
   return <span className="ac-bar" role="progressbar" aria-valuemin="0" aria-valuemax={max} aria-valuenow={value} aria-label={label}><i style={{width: (max ? Math.round(value / max * 100) : 0) + '%'}}/></span>;
 }
 
+
+/** VP-9: the demo family (flag DEMO_FAMILY): one parent, four children, one in each band. The password shows once. */
+function DemoFamily({tr}) {
+  const [info, setInfo] = useState(null);
+  const [shown, setShown] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  useEffect(() => {
+    let alive = true;
+    api('/admin/demo-family').then(x => { if (alive) setInfo(x); }).catch(() => { if (alive) setError(tr('تعذّر تحميل العائلة التجريبية.', 'The demo family could not be loaded.')); });
+    return () => { alive = false; };
+  }, []);
+  async function make() {
+    setBusy(true); setError('');
+    try { const r = await api('/admin/demo-family', {method: 'POST', body: {}}); setShown(r.password); setInfo({enabled: true, exists: r.exists, email: r.email, children: r.children}); }
+    catch (e) { setError(e.message === 'not_found' ? tr('العلم DEMO_FAMILY مغلق. افتحه من مركز التحكم أولًا.', 'The flag DEMO_FAMILY is off. Turn it on in the control center first.') : tr('تعذّر إنشاء العائلة.', 'The family could not be made.')); }
+    finally { setBusy(false); }
+  }
+  if (!info && !error) return null;
+  return <section className="ac-demo" aria-labelledby="demo-title" data-testid="demo-family">
+    <h2 id="demo-title">{tr('العائلة التجريبية', 'Demo family')}</h2>
+    <p className="ac-note">{tr('ولي أمر واحد وأربعة أطفال، واحد في كل فئة عمرية، لتجرّب كل شيء على الموقع. لا تستقبل رسائل.', 'One parent and four children, one in each band, to try everything on the site. It cannot receive mail.')}</p>
+    {error && <p role="alert" className="form-error">{error}</p>}
+    {info && <>
+      <p>{tr('البريد', 'Email')}: <code dir="ltr">{info.email}</code> · {info.exists ? tr('موجودة', 'exists') : tr('غير موجودة بعد', 'not made yet')} · {info.enabled ? tr('العلم مفتوح', 'flag on') : tr('العلم مغلق', 'flag off')}</p>
+      {info.children.length > 0 && <ul className="ac-chips" data-testid="demo-children">{info.children.map(c => <li key={c.id}><span>{c.nickname}</span> <strong>{c.band}</strong></li>)}</ul>}
+      <button type="button" className="btn outline" disabled={busy || !info.enabled} onClick={make}>{tr('اصنع العائلة أو غيّر كلمة سرّها', 'Make or reset the demo family')}</button>
+      {shown && <p role="status" className="ac-password" data-testid="demo-password">{tr('كلمة السر (تظهر مرة واحدة):', 'Password (shown once):')} <code dir="ltr">{shown}</code></p>}
+    </>}
+  </section>;
+}
+
 export function ContentDashboard({tr, lang, nav}) {
   const [d, setD] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -45,6 +77,8 @@ export function ContentDashboard({tr, lang, nav}) {
         <li data-testid="dash-steps"><strong><bdi dir="ltr">{d.steps}</bdi></strong><small>{tr('خطوة نشاط في المهمات المنشورة', 'activity steps in the published missions')}</small></li>
         <li data-testid="dash-gaps"><strong><bdi dir="ltr">{d.gaps.levelsEmpty} / {d.gaps.levelsTotal}</bdi></strong><small>{tr('مستوى بلا أي مهمة منشورة', 'levels with no published mission')}</small></li>
       </ul>
+
+      <DemoFamily tr={tr}/>
 
       <h2>{tr('حسب الحالة', 'By status')}</h2>
       <ul className="ac-chips" data-testid="dash-status">{Object.entries(d.byStatus).map(([k, n]) => <li key={k}><span>{status(k)}</span> <strong><bdi dir="ltr">{n}</bdi></strong></li>)}</ul>

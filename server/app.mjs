@@ -17,6 +17,7 @@ import {handleNextBestActionRoutes} from './routes/next-best-action.mjs';
 import {handleTodayRoutes} from './routes/today.mjs';
 import {handleWeekSummaryRoutes} from './routes/week-summary.mjs';
 import {handleContentAdminRoutes} from './routes/content-admin.mjs';
+import {handleDemoFamilyRoutes} from './routes/demo-family.mjs';
 import {handleCurriculumRoutes} from './routes/curriculum.mjs';
 import {handleMissionV2Routes} from './routes/missions-v2.mjs';
 import {handleTrialRoutes} from './routes/trial.mjs';
@@ -165,7 +166,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
   // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
   const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
-  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES','GUARDIAN_MANUAL_APPROVAL','CHILD_CONSENT_STEP','PAYMENTS_ENABLED'];
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES','GUARDIAN_MANUAL_APPROVAL','CHILD_CONSENT_STEP','PAYMENTS_ENABLED','DEMO_FAMILY'];
   for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
   const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
   // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
@@ -406,6 +407,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited,clientIp}))return;
         if(await handleNextBestActionRoutes({db,s,method,p,res,json,requireRole,snapshot,now}))return;
         if(await handleTodayRoutes({db,s,method,p,res,json,requireRole,snapshot,now,planGate:level=>missionGate(db,s.learner_id,level,{paymentsEnabled:paymentsOn()}),practiceOn:skillId=>flagOn('GENERATED_PRACTICE')&&generators.eligible().some(d=>d.skills.includes(skillId))}))return;
+        if(await handleDemoFamilyRoutes({db,s,method,p,res,json,fail,requireRole,flagOn,limited,id,now,passwordHashAsync,syncBand,scorePlacement,emit,audit}))return;
         if(await handleContentAdminRoutes({db,s,method,p,url,req,res,json,fail,body,requireRole,limited}))return;
         if(await handleWeekSummaryRoutes({db,s,method,p,res,json,requireRole,snapshot,now,planGateFor:learnerId=>level=>missionGate(db,learnerId,level,{paymentsEnabled:paymentsOn()})}))return;
         if(method==='GET'&&p==='/api/catalog'){const catalogMissions=publishedMissions(db,missions,cmsMode());return json(res,200,{worlds,companions,missions:catalogMissions.map(({questions,...m})=>({...m,questions:(questions||[]).map(({answer,...q})=>q)}))})};

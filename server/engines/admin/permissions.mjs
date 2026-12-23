@@ -30,6 +30,8 @@ export const ROUTES = Object.freeze([
   ['*', /^\/api\/admin\/secrets(\/|$)/, 'secrets.manage'],
   // T017: turning one of the control center flags on or off (production behaviour) is a top role action and needs a fresh step-up.
   ['*', /^\/api\/admin\/control-flags(\/|$)/, 'flags.manage'],
+  // VP-9: the demo family has a login and a password, so only a top role makes it (the owner), like a flag.
+  ['*', /^\/api\/admin\/demo-family$/, 'flags.manage'],
   ['GET', /^\/api\/admin\/staff$/, 'roles.read'],
   // ADMIN reaches the handler, which answers 403 super_admin_required (the answer that existed before). Narrow roles are refused here.
   ['PUT', /^\/api\/admin\/staff\/[^/]+\/role$/, 'roles.write'],
