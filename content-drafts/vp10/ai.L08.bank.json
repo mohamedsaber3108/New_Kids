@@ -1,0 +1,245 @@
+{
+ "domain": "ai",
+ "level": 8,
+ "skills": {
+  "ai.L08.s1": {
+   "intro": {"ar": "أهلا! سؤال إجابته آه أو لأ بيقسم الحاجات لمجموعتين.", "en": "Hi! A yes/no question splits things into two groups."},
+   "worked": {"ar": "إياد سأل: فيها سكر أو شربات؟ البسبوسة والكنافة آه. الفول والطعمية لأ.", "en": "Eyad asked: 'Does it have sugar or syrup?' Basbousa and konafa said yes. Ful and taameya said no."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "سؤال نعم أو لا يجاب عنه بنعم أو لا فقط.", "en": "A yes/no question can only be answered with yes or no."}, "why": {"ar": "هل هو أحمر؟ سؤال من هذا النوع.", "en": "'Is it red?' is a yes/no question."}, "wrong_why": {"ar": "لأن لكل سؤال إجابتين.", "en": "Because every question has two answers."}},
+    {"id": "t2", "text": {"ar": "سؤال نعم أو لا يمكن أن يقسم الأشياء إلى مجموعتين.", "en": "A yes/no question can split things into two groups."}, "why": {"ar": "ما إجابته نعم يذهب إلى جهة، وما إجابته لا يذهب إلى الجهة الأخرى.", "en": "Yes things go one way, no things go the other."}, "wrong_why": {"ar": "لأنه يقسم الأشياء بالتساوي دائما.", "en": "Because it always splits things equally."}},
+    {"id": "t3", "text": {"ar": "سؤال بعد سؤال يمكن أن يصنف الأشياء.", "en": "Asking one question after another can classify things."}, "why": {"ar": "كل إجابة تضيق المجموعة.", "en": "Each answer narrows down the group."}, "wrong_why": {"ar": "لأن الأسئلة تصبح أسهل كل مرة.", "en": "Because the questions get easier each time."}},
+    {"id": "t4", "text": {"ar": "سؤال «ما لونه؟» يمكن أن يتحول إلى «هل هو أحمر؟»", "en": "'What colour is it?' can become 'Is it red?'"}, "why": {"ar": "الآن يمكن الإجابة بنعم أو لا.", "en": "Now it can be answered with yes or no."}, "wrong_why": {"ar": "لأن الأحمر أفضل لون نسأل عنه.", "en": "Because red is the best colour to ask about."}},
+    {"id": "t5", "text": {"ar": "السؤال الجيد يقسم المجموعة إلى جزأين.", "en": "A good question splits the group into two parts."}, "why": {"ar": "بعض العناصر تجيب بنعم وبعضها بلا.", "en": "Some items answer yes and some answer no."}, "wrong_why": {"ar": "لأن الأسئلة الجيدة قصيرة.", "en": "Because good questions are short."}},
+    {"id": "t6", "text": {"ar": "شجرة القرار تستخدم أسئلة نعم أو لا عن الخصائص.", "en": "A decision tree uses yes/no questions about features."}, "why": {"ar": "كل إجابة تقود إلى فرع.", "en": "Each answer leads to a branch."}, "wrong_why": {"ar": "لأن الأشجار تحتاج أنواعا كثيرة من الأسئلة.", "en": "Because trees need many kinds of questions."}},
+    {"id": "f1", "text": {"ar": "سؤال ما لونه هو سؤال نعم أو لا.", "en": "'What colour is it?' is a yes/no question."}, "why": {"ar": "لا يمكن الإجابة عنه بنعم أو لا.", "en": "It cannot be answered with yes or no."}, "wrong_why": {"ar": "لأن للألوان إجابتين فقط.", "en": "Because colours have only two answers."}},
+    {"id": "f2", "text": {"ar": "أي سؤال نعم أو لا يفيد في التصنيف.", "en": "Any yes/no question helps to classify."}, "why": {"ar": "هل هو شيء؟ تجيب عنه كل الفواكه بنعم.", "en": "'Is it a thing?' gets yes from every fruit."}, "wrong_why": {"ar": "لأن إجابة نعم مفيدة دائما.", "en": "Because yes answers are always useful."}},
+    {"id": "f3", "text": {"ar": "سؤال يجيب عنه الجميع بنعم يقسم المجموعة.", "en": "A question everyone answers yes still splits the group."}, "why": {"ar": "إذا قال الجميع نعم فلا يتقسم شيء.", "en": "If everyone says yes, nothing is split."}, "wrong_why": {"ar": "لأن نعم هي الإجابة الأهم.", "en": "Because yes is the more important answer."}},
+    {"id": "f4", "text": {"ar": "سؤال إياد وضع الفول في مجموعة الحلوى.", "en": "Eyad's question put ful in the sweet group."}, "why": {"ar": "الفول بلا سكر أو شربات، فالإجابة لا.", "en": "Ful has no sugar or syrup, so the answer is no."}, "wrong_why": {"ar": "لأن الفول حلو.", "en": "Because ful tastes sweet."}},
+    {"id": "f5", "text": {"ar": "سؤال نعم أو لا قد تكون له ثلاث إجابات.", "en": "A yes/no question can have three answers."}, "why": {"ar": "له إجابتان فقط: نعم أو لا.", "en": "It only has yes or no."}, "wrong_why": {"ar": "لأن ربما إجابة أيضا.", "en": "Because maybe is also an answer."}},
+    {"id": "f6", "text": {"ar": "الشجرة لا تحتاج أسئلة لتصنف الأشياء.", "en": "A tree needs no questions to classify things."}, "why": {"ar": "الأسئلة هي التي تقسم العناصر.", "en": "The questions are what split the items."}, "wrong_why": {"ar": "لأن الآلة تعرف الإجابات من قبل.", "en": "Because the machine already knows the answers."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "البائع بيفرز الفاكهة لأحمر وغير أحمر. أنهي سؤال يقسمها؟", "en": "A seller sorts fruit into red and not red. Which question splits them?"}, "options": [
+      {"id": "a", "text": {"ar": "ما لونها؟", "en": "What colour is it?"}},
+      {"id": "b", "text": {"ar": "هل هي حمراء؟", "en": "Is it red?"}},
+      {"id": "c", "text": {"ar": "هل هي فاكهة؟", "en": "Is it a fruit?"}}], "answer": "b", "explain": {"ar": "هل هي حمراء؟ إجابتها آه أو لأ وبتقسم الفاكهة.", "en": "'Is it red?' is yes or no and splits the fruit."}},
+    {"id": "c2", "stem": {"ar": "أنهي واحد من دول سؤال إجابته آه أو لأ؟", "en": "Which of these is a yes/no question?"}, "options": [
+      {"id": "a", "text": {"ar": "إلى أين يذهب المركب؟", "en": "Where is the boat going?"}},
+      {"id": "b", "text": {"ar": "كم مقعدا فيه؟", "en": "How many seats are there?"}},
+      {"id": "c", "text": {"ar": "هل المركب يتحرك؟", "en": "Is the boat moving?"}}], "answer": "c", "explain": {"ar": "هل المركب يتحرك؟ إجابته آه أو لأ.", "en": "'Is the boat moving?' is answered yes or no."}},
+    {"id": "c3", "stem": {"ar": "في الرحلة بنفرز علب الأكل وزجاجات المية. أنهي سؤال يقسمها؟", "en": "We sort lunch boxes and water bottles. Which question splits them?"}, "options": [
+      {"id": "a", "text": {"ar": "هل هو للشرب؟", "en": "Is it for drinking?"}},
+      {"id": "b", "text": {"ar": "هل هو شيء؟", "en": "Is it an object?"}},
+      {"id": "c", "text": {"ar": "هل هو للرحلة؟", "en": "Is it for the trip?"}}], "answer": "a", "explain": {"ar": "الزجاجة للشرب والعلبة لأ، فالسؤال بيقسمهم.", "en": "A bottle is for drinking and a box is not."}},
+    {"id": "c4", "stem": {"ar": "في المزرعة: بقرة ودجاجة وخروف وماعز. أنهي أول سؤال يقسمها؟", "en": "On the farm: cow, hen, sheep, goat. Which first question splits them?"}, "options": [
+      {"id": "a", "text": {"ar": "هل يأكل؟", "en": "Does it eat?"}},
+      {"id": "b", "text": {"ar": "هل يعيش في المزرعة؟", "en": "Does it live on the farm?"}},
+      {"id": "c", "text": {"ar": "هل له أربع أرجل؟", "en": "Does it have four legs?"}}], "answer": "c", "explain": {"ar": "الدجاجة بس مالهاش أربع أرجل، فالسؤال بيقسم.", "en": "Only the hen lacks four legs, so it splits them."}},
+    {"id": "c5", "stem": {"ar": "نسأل «هل هو مشروب؟» عن الشاي والعصير والخبز والأرز. كام واحد يقول آه؟", "en": "We ask 'Is it a drink?' about tea, juice, bread and rice. How many say yes?"}, "options": [
+      {"id": "a", "text": {"ar": "2 أشياء", "en": "2 items"}},
+      {"id": "b", "text": {"ar": "3 أشياء", "en": "3 items"}},
+      {"id": "c", "text": {"ar": "4 أشياء", "en": "4 items"}}], "answer": "a", "explain": {"ar": "الشاي والعصير آه، والخبز والأرز لأ.", "en": "Tea and juice say yes; bread and rice say no."}},
+    {"id": "c6", "stem": {"ar": "صاحبك سأل في اللعبة: لونه إيه؟ نصلحه إزاي؟", "en": "A friend asks 'What colour is it?' in a guessing game. How do we fix it?"}, "options": [
+      {"id": "a", "text": {"ar": "نضيف ألوانا أكثر للسؤال", "en": "Add more colours to the question"}},
+      {"id": "b", "text": {"ar": "نسأل: هل هو أحمر؟", "en": "Ask 'Is it red?' instead"}},
+      {"id": "c", "text": {"ar": "نسأل السؤال نفسه مرتين", "en": "Ask the same question twice"}}], "answer": "b", "explain": {"ar": "نحوله لسؤال آه أو لأ.", "en": "We turn it into a yes/no question."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات تقسيم الأطعمة بسؤال واحد.", "en": "Order the steps to split foods with one question."}, "items": [
+      {"id": "i1", "text": {"ar": "ننظر إلى الأطعمة", "en": "Look at the foods"}},
+      {"id": "i2", "text": {"ar": "نفكر في خاصية واحدة مثل السكر", "en": "Think of one feature, like sugar"}},
+      {"id": "i3", "text": {"ar": "نكتب سؤال نعم أو لا عنها", "en": "Write a yes/no question about it"}},
+      {"id": "i4", "text": {"ar": "نرسل كل طعام إلى مجموعة نعم أو لا", "en": "Send each food to the yes or no group"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات إصلاح سؤال لا يفيد.", "en": "Order the steps to fix a bad question."}, "items": [
+      {"id": "i1", "text": {"ar": "نلاحظ أن السؤال لا يقسم شيئا", "en": "Notice the question splits nothing"}},
+      {"id": "i2", "text": {"ar": "نسأل ما الذي يجعل العناصر مختلفة", "en": "Ask what makes the items different"}},
+      {"id": "i3", "text": {"ar": "نكتب سؤالا جديدا عن هذا الفرق", "en": "Write a new yes/no question about it"}},
+      {"id": "i4", "text": {"ar": "نتأكد أن في كل مجموعة عناصر", "en": "Check that both groups have items"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى عدد الإجابات الممكنة للسؤال.", "en": "Look at the number of replies the question allows."},
+    {"ar": "هل يجيب كل عنصر بالطريقة نفسها؟", "en": "Does every item answer the same way?"},
+    {"ar": "هيا نفكر في خاصية لا تشترك فيها العناصر كلها.", "en": "Think of a feature the items do not all share."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن أسئلة آه أو لأ؟", "en": "What did you learn about yes/no questions?"},
+    {"ar": "هتصنف إيه بسؤال آه أو لأ في البيت؟", "en": "What will you classify with a yes/no question at home?"}
+   ]
+  },
+  "ai.L08.s2": {
+   "intro": {"ar": "أهلا! الشجرة بتسأل أسئلة آه أو لأ بالترتيب.", "en": "Hi! A tree asks yes/no questions in order."},
+   "worked": {"ar": "أنس سمى 4 حيوانات بعد 3 أسئلة. كل حيوان وصل لورقة واحدة.", "en": "Anas named 4 animals with 3 questions. Each animal reached one leaf."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "شجرة القرار تسأل حتى 3 أسئلة نعم أو لا.", "en": "A decision tree asks up to 3 yes/no questions."}, "why": {"ar": "هي تسألها بالترتيب.", "en": "It asks them in order."}, "wrong_why": {"ar": "لأن للشجرة 3 فروع.", "en": "Because trees have 3 branches."}},
+    {"id": "t2", "text": {"ar": "كل طريق من الأعلى ينتهي بإجابة واحدة.", "en": "Each path from the top ends with one answer."}, "why": {"ar": "تقع هذه الإجابة على ورقة.", "en": "That answer sits on a leaf."}, "wrong_why": {"ar": "لأن كل الطرق تنتهي بالورقة نفسها.", "en": "Because all paths end at the same leaf."}},
+    {"id": "t3", "text": {"ar": "حين يصل العنصر إلى ورقة تتوقف الأسئلة.", "en": "Once an item reaches a leaf, the questions stop."}, "why": {"ar": "هو حصل على إجابته.", "en": "It already has its answer."}, "wrong_why": {"ar": "لأن السؤال التالي مخفي.", "en": "Because the next question is hidden."}},
+    {"id": "t4", "text": {"ar": "العناصر المختلفة قد تسلك طرقا مختلفة.", "en": "Different items can take different paths."}, "why": {"ar": "كل إجابة ترسلها يمينا أو يسارا.", "en": "Each answer sends them left or right."}, "wrong_why": {"ar": "لأن كل عنصر يبدأ من مكان مختلف.", "en": "Because every item starts in a different place."}},
+    {"id": "t5", "text": {"ar": "ترتيب الأسئلة قد يغير عدد الأسئلة اللازمة.", "en": "Question order can change how many questions we need."}, "why": {"ar": "السؤال الأول الجيد يقسم المجموعة جيدا.", "en": "A good first question splits the group well."}, "wrong_why": {"ar": "لأن السؤال الأخير هو الأهم.", "en": "Because the last question matters most."}},
+    {"id": "t6", "text": {"ar": "مع 3 أسئلة على الطريق تفصل الشجرة حتى 8 مجموعات.", "en": "With 3 questions on a path, a tree can separate up to 8 groups."}, "why": {"ar": "2 في 2 في 2 يساوي 8.", "en": "2 times 2 times 2 makes 8."}, "wrong_why": {"ar": "لأن 2 زائد 2 زائد 2 يساوي 8.", "en": "Because 2 plus 2 plus 2 makes 8."}},
+    {"id": "f1", "text": {"ar": "كل سؤال يجب أن يسأل لكل عنصر.", "en": "Every question must be asked for every item."}, "why": {"ar": "العنصر يتوقف حين يصل إلى ورقة.", "en": "Items stop when they reach a leaf."}, "wrong_why": {"ar": "لأن الشجرة تفحص كل عنصر من جديد.", "en": "Because trees check each item again."}},
+    {"id": "f2", "text": {"ar": "ترتيب الأسئلة لا يهم أبدا.", "en": "The order of questions never matters."}, "why": {"ar": "سؤال أول مختلف قد يحتاج أسئلة أكثر.", "en": "A different first question can need more questions."}, "wrong_why": {"ar": "لأن كل ترتيب يعطي الطرق نفسها.", "en": "Because every order gives the same paths."}},
+    {"id": "f3", "text": {"ar": "شجرة طريقها 3 أسئلة تسمي 3 أشياء فقط.", "en": "A tree with 3 questions on a path can name only 3 things."}, "why": {"ar": "هي تفصل حتى 8 مجموعات.", "en": "It can separate up to 8 groups."}, "wrong_why": {"ar": "لأن كل سؤال يسمي شيئا واحدا.", "en": "Because each question names one thing."}},
+    {"id": "f4", "text": {"ar": "العنصر الواحد قد ينتهي عند ورقتين.", "en": "An item can end on two leaves."}, "why": {"ar": "كل طريق ينتهي بإجابة واحدة بالضبط.", "en": "Each path ends with exactly one answer."}, "wrong_why": {"ar": "لأن بعض العناصر تناسب حيوانين.", "en": "Because some items fit two animals."}},
+    {"id": "f5", "text": {"ar": "السؤال الأول الجيد يضع كل العناصر في جهة.", "en": "A good first question puts all items on one side."}, "why": {"ar": "السؤال الأول الجيد يقسم المجموعة.", "en": "A good first question splits the group."}, "wrong_why": {"ar": "لأن جهة واحدة تجعل الشجرة أقصر.", "en": "Because one side makes the tree shorter."}},
+    {"id": "f6", "text": {"ar": "الورقة هي سؤال في وسط الشجرة.", "en": "A leaf is a question in the middle of the tree."}, "why": {"ar": "الورقة تحمل الإجابة الأخيرة.", "en": "A leaf holds the final answer."}, "wrong_why": {"ar": "لأن الورقة تسأل آخر سؤال.", "en": "Because the leaf asks the last question."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "السمكة جاوبت آه على: بتعيش في المية؟ إيه اللي يحصل بعدين؟", "en": "A fish answers yes to 'Does it live in water?' What happens next?"}, "options": [
+      {"id": "a", "text": {"ar": "ترجع إلى أعلى الشجرة", "en": "It goes back to the top"}},
+      {"id": "b", "text": {"ar": "تأخذ 3 أسئلة كلها", "en": "It gets all 3 questions"}},
+      {"id": "c", "text": {"ar": "تصل إلى ورقة السمكة وتتوقف", "en": "It reaches the fish leaf and stops"}}], "answer": "c", "explain": {"ar": "السمكة وصلت لورقتها وخلاص.", "en": "The fish reached its leaf, so it stops."}},
+    {"id": "c2", "stem": {"ar": "في شجرة أنس (مية؟ ريش؟ سنام؟) الدجاجة تقف فين؟", "en": "In Anas's tree (water? feathers? hump?) where does a chicken stop?"}, "options": [
+      {"id": "a", "text": {"ar": "بعد سؤال الريش", "en": "After the feathers question"}},
+      {"id": "b", "text": {"ar": "بعد سؤال الماء", "en": "After the water question"}},
+      {"id": "c", "text": {"ar": "بعد سؤال السنام", "en": "After the hump question"}}], "answer": "a", "explain": {"ar": "الدجاجة عندها ريش، فبتقف هناك.", "en": "A chicken has feathers, so it stops there."}},
+    {"id": "c3", "stem": {"ar": "شجرة المتحف لازم تسمي 4 قطع. إيه اللي تصل له كل قطعة؟", "en": "A museum tree must name 4 objects. What should each object reach?"}, "options": [
+      {"id": "a", "text": {"ar": "سؤال القمة فقط", "en": "The top question only"}},
+      {"id": "b", "text": {"ar": "ورقة واحدة بالضبط", "en": "Exactly one leaf"}},
+      {"id": "c", "text": {"ar": "كل الأوراق بالتتابع", "en": "Every leaf in turn"}}], "answer": "b", "explain": {"ar": "كل قطعة بتوصل لورقة واحدة.", "en": "Each object reaches exactly one leaf."}},
+    {"id": "c4", "stem": {"ar": "عندنا 8 حيوانات: 4 أليفة و4 غير أليفة. أنهي أول سؤال أحسن؟", "en": "We have 8 animals: 4 pets and 4 not pets. Which first question is best?"}, "options": [
+      {"id": "a", "text": {"ar": "هل هو جمل؟", "en": "Is it a camel?"}},
+      {"id": "b", "text": {"ar": "هل هو حيوان؟", "en": "Is it an animal?"}},
+      {"id": "c", "text": {"ar": "هل هو أليف؟", "en": "Is it a pet?"}}], "answer": "c", "explain": {"ar": "سؤال أليف بيقسم 4 و4، وده أحسن.", "en": "The pet question splits 4 and 4, which is best."}},
+    {"id": "c5", "stem": {"ar": "في شجرة القرار أي طريق فيه 3 أسئلة. أكتر كام إجابة مختلفة تقدر تدي؟", "en": "In a tree, each path has 3 questions. At most how many different answers can the tree give?"}, "options": [
+      {"id": "a", "text": {"ar": "8 إجابات", "en": "8 answers"}},
+      {"id": "b", "text": {"ar": "6 إجابات", "en": "6 answers"}},
+      {"id": "c", "text": {"ar": "3 إجابات", "en": "3 answers"}}], "answer": "a", "explain": {"ar": "2 في 2 في 2 يساوي 8 إجابات.", "en": "2 times 2 times 2 makes 8 answers."}},
+    {"id": "c6", "stem": {"ar": "صاحبنا بيقول ترتيب الأسئلة مش مهم. نقول إيه؟", "en": "A friend says question order never matters. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "الترتيب لا يهم أبدا", "en": "Order never matters"}},
+      {"id": "b", "text": {"ar": "السؤال الأول الجيد يحتاج أسئلة أقل", "en": "A good first question needs fewer questions"}},
+      {"id": "c", "text": {"ar": "السؤال الأخير فقط هو المهم", "en": "Only the last question matters"}}], "answer": "b", "explain": {"ar": "السؤال الأول الكويس بيوفر أسئلة.", "en": "A good first question saves questions."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات بناء شجرة أنس.", "en": "Order the steps to build Anas's tree."}, "items": [
+      {"id": "i1", "text": {"ar": "نكتب الحيوانات التي نفرق بينها", "en": "List the animals to tell apart"}},
+      {"id": "i2", "text": {"ar": "نختار سؤالا أول يقسمها", "en": "Choose a first question that splits them"}},
+      {"id": "i3", "text": {"ar": "نضيف سؤالا ثانيا للمجموعة الباقية", "en": "Add a second question for the group left"}},
+      {"id": "i4", "text": {"ar": "نعطي كل حيوان ورقة واحدة", "en": "Give each animal one leaf"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب مسار القطة في شجرة أنس.", "en": "Order the cat's path in Anas's tree."}, "items": [
+      {"id": "i1", "text": {"ar": "هل تعيش في الماء؟ لا", "en": "Does it live in water? No"}},
+      {"id": "i2", "text": {"ar": "هل لها ريش؟ لا", "en": "Does it have feathers? No"}},
+      {"id": "i3", "text": {"ar": "هل لها سنام؟ لا", "en": "Does it have a hump? No"}},
+      {"id": "i4", "text": {"ar": "نصل إلى ورقة القطة", "en": "We reach the cat leaf"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا نتابع عنصرا واحدا من أعلى الشجرة.", "en": "Follow one item from the top of the tree."},
+    {"ar": "أين يتوقف العنصر في الطريق؟", "en": "Where does the item stop on its path?"},
+    {"ar": "هيا ننظر كم عنصرا في كل جهة بعد السؤال الأول.", "en": "Look at how many items are on each side after the first question."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن شجرة القرار؟", "en": "What did you learn about decision trees?"},
+    {"ar": "هتبني شجرة لإيه؟", "en": "What will you build a tree for?"}
+   ]
+  },
+  "ai.L08.s3": {
+   "intro": {"ar": "أهلا! الشجرة الكويسة بتنفع مع حاجات جديدة كمان.", "en": "Hi! A good tree works on new items too."},
+   "worked": {"ar": "أنس جرب الشجرة على بطة وكلب. الاتنين اتصنفوا غلط.", "en": "Anas tested the tree on a duck and a dog. Both went wrong."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الشجرة جيدة فقط إذا نفعت مع عناصر جديدة.", "en": "A tree is good only if it works on new items."}, "why": {"ar": "العناصر الجديدة تكشف الأسئلة الضعيفة.", "en": "New items show weak questions."}, "wrong_why": {"ar": "لأن العناصر الجديدة أسهل.", "en": "Because new items are easier."}},
+    {"id": "t2", "text": {"ar": "نختبر الشجرة على عناصر لم تبن منها.", "en": "We test a tree on items it was not built from."}, "why": {"ar": "عندها نعرف هل تعمل فعلا.", "en": "Then we learn if it really works."}, "wrong_why": {"ar": "لأن العناصر القديمة خاطئة دائما.", "en": "Because old items are always wrong."}},
+    {"id": "t3", "text": {"ar": "البطة قد تذهب في طريق خاطئ في شجرة أنس.", "en": "A duck can go the wrong way in Anas's tree."}, "why": {"ar": "سؤال هل تعيش في الماء يرسلها إلى السمكة.", "en": "'Lives in water?' sends the duck to fish."}, "wrong_why": {"ar": "لأن البطة تشبه السمكة.", "en": "Because ducks look like fish."}},
+    {"id": "t4", "text": {"ar": "حين يفشل الاختبار نغير الشجرة.", "en": "When a test fails, we change the tree."}, "why": {"ar": "الشجرة هي التي تحتاج إصلاحا.", "en": "The tree is what needs fixing."}, "wrong_why": {"ar": "لأن الأشجار تتغير وحدها.", "en": "Because trees change by themselves."}},
+    {"id": "t5", "text": {"ar": "تغيير ترتيب الأسئلة قد يصلح اختبارا لم ينجح.", "en": "Changing question order can fix a failed test."}, "why": {"ar": "سؤال الريش أولا يرسل البطة إلى الطيور.", "en": "Asking about feathers first sends the duck to birds."}, "wrong_why": {"ar": "لأن الترتيب يجعل الشجرة أقصر.", "en": "Because order makes the tree shorter."}},
+    {"id": "t6", "text": {"ar": "بعد الإصلاح نفحص العناصر القديمة من جديد.", "en": "After a fix, we check old items again."}, "why": {"ar": "الإصلاح يجب ألا يفسد ما كان يعمل.", "en": "A fix must not break what worked before."}, "wrong_why": {"ar": "لأن العناصر القديمة هي الوحيدة التي تهم.", "en": "Because old items are the only ones that count."}},
+    {"id": "f1", "text": {"ar": "إذا نفعت الشجرة مع أمثلتي فهي تنفع مع كل شيء.", "en": "If a tree works on my examples, it works on everything."}, "why": {"ar": "العناصر الجديدة قد تكشف أسئلة ضعيفة.", "en": "New items can expose weak questions."}, "wrong_why": {"ar": "لأن الأمثلة تختار بعناية.", "en": "Because examples are chosen carefully."}},
+    {"id": "f2", "text": {"ar": "حين يفشل الاختبار فالعيب في العنصر الجديد.", "en": "When a test fails, the new item is the problem."}, "why": {"ar": "الشجرة تحتاج سؤالا أفضل، لا بطة أخرى.", "en": "The tree needs a better question, not a different duck."}, "wrong_why": {"ar": "لأن العناصر الجديدة غير معتادة.", "en": "Because new items are unusual."}},
+    {"id": "f3", "text": {"ar": "نختبر الشجرة فقط على عناصر بنيت منها.", "en": "We should only test a tree on items we built it from."}, "why": {"ar": "هذه العناصر لا تكشف أخطاء جديدة.", "en": "Those items cannot show new mistakes."}, "wrong_why": {"ar": "لأن العناصر الأخرى ممنوعة.", "en": "Because other items are not allowed."}},
+    {"id": "f4", "text": {"ar": "عدم نجاح الاختبار يعني أن نرمي الشجرة.", "en": "A failed test means we must throw away the tree."}, "why": {"ar": "نستطيع إصلاح السؤال الذي فشل.", "en": "We can fix the question that failed."}, "wrong_why": {"ar": "لأن شجرة لم تنجح لا يمكن تعديلها.", "en": "Because a failed tree cannot be edited."}},
+    {"id": "f5", "text": {"ar": "إصلاح الشجرة لعنصر جديد لا يفسد القديمة أبدا.", "en": "Fixing a tree for a new item never breaks old ones."}, "why": {"ar": "الإصلاح قد يفسد عناصر كانت تعمل.", "en": "A fix can break items that worked before."}, "wrong_why": {"ar": "لأن الأشجار تتذكر كل عنصر قديم.", "en": "Because trees remember every old item."}},
+    {"id": "f6", "text": {"ar": "الاختبار على عنصر جديد واحد يثبت أن الشجرة مثالية.", "en": "Testing on one new item proves a tree is perfect."}, "why": {"ar": "عناصر جديدة أخرى قد تفشل.", "en": "More new items can still fail."}, "wrong_why": {"ar": "لأن اختبارا واحدا يغطي كل الحالات.", "en": "Because one test covers every case."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "جربنا شجرة المترو على محطة جديدة فدلتنا على خط غلط. نغير إيه؟", "en": "We tested a metro tree on a new station. It gave a wrong line. What do we change?"}, "options": [
+      {"id": "a", "text": {"ar": "المحطة الجديدة", "en": "The new station"}},
+      {"id": "b", "text": {"ar": "سؤالا في الشجرة", "en": "A question in the tree"}},
+      {"id": "c", "text": {"ar": "تذكرة الراكب", "en": "The rider's ticket"}}], "answer": "b", "explain": {"ar": "بنغير السؤال في الشجرة، مش المحطة.", "en": "We change a question, not the station."}},
+    {"id": "c2", "stem": {"ar": "أنهي عنصر يصلح لاختبار شجرة الكتب؟", "en": "Which item is a good test for our book tree?"}, "options": [
+      {"id": "a", "text": {"ar": "كتاب موجود في الشجرة", "en": "A book already in the tree"}},
+      {"id": "b", "text": {"ar": "الكتاب نفسه مرة ثانية", "en": "The same book again"}},
+      {"id": "c", "text": {"ar": "كتاب جديد لم تشاهده الشجرة", "en": "A new book the tree never saw"}}], "answer": "c", "explain": {"ar": "نختبر الشجرة بحاجة جديدة لم تتعلم منها.", "en": "A test uses a new item."}},
+    {"id": "c3", "stem": {"ar": "في معرض العلوم الشجرة بعتت البطة لورقة السمكة. إيه اللي يساعد؟", "en": "At the fair, the tree sends a duck to the fish leaf. What helps?"}, "options": [
+      {"id": "a", "text": {"ar": "نسأل عن الريش أولا", "en": "Ask about feathers first"}},
+      {"id": "b", "text": {"ar": "نتجاهل البطة لأنها غير معتادة", "en": "Ignore the duck; it is unusual"}},
+      {"id": "c", "text": {"ar": "نضيف سمكا أكثر", "en": "Add more fish"}}], "answer": "a", "explain": {"ar": "سؤال الريش الأول يخلي البطة تروح للطيور.", "en": "Asking about feathers first sends the duck to birds."}},
+    {"id": "c4", "stem": {"ar": "بعد إصلاح الشجرة للبطة، نعمل إيه بعدين؟", "en": "After fixing the tree for the duck, what should we do next?"}, "options": [
+      {"id": "a", "text": {"ar": "نتوقف لأن البطة تعمل", "en": "Stop; the duck works"}},
+      {"id": "b", "text": {"ar": "نختبر العناصر القديمة من جديد", "en": "Test the old items again"}},
+      {"id": "c", "text": {"ar": "نحذف السؤال الأول", "en": "Delete the first question"}}], "answer": "b", "explain": {"ar": "لازم نتأكد إن القديم لسه شغال.", "en": "We check the old items still work."}},
+    {"id": "c5", "stem": {"ar": "أصلحنا الشجرة للكلب فغلطت القطة. ده بيقول إيه؟", "en": "We fix a tree for a dog. The cat now goes wrong. What does it show?"}, "options": [
+      {"id": "a", "text": {"ar": "القطط لا يمكن تصنيفها", "en": "Cats cannot be classified"}},
+      {"id": "b", "text": {"ar": "الكلب عنصر سيئ", "en": "The dog was a bad item"}},
+      {"id": "c", "text": {"ar": "الإصلاح قد يفسد القديم", "en": "A fix can break old items"}}], "answer": "c", "explain": {"ar": "الإصلاح ممكن يبوظ حاجة كانت شغالة.", "en": "A fix can spoil something that worked."}},
+    {"id": "c6", "stem": {"ar": "صاحبنا بيقول الشجرة تمام لأنها نفعت مع أمثلتها. نقول إيه؟", "en": "A friend says the tree is fine, it worked on its examples. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "نختبرها على عناصر جديدة أيضا", "en": "Test it on new items too"}},
+      {"id": "b", "text": {"ar": "نعم، الأمثلة تكفي", "en": "Yes, examples are enough"}},
+      {"id": "c", "text": {"ar": "نعم، لا نحتاج اختبارا", "en": "Yes, tests are not needed"}}], "answer": "a", "explain": {"ar": "لازم نجرب حاجات جديدة.", "en": "We must try new items."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات اختبار الشجرة وإصلاحها.", "en": "Order the steps to test and fix a tree."}, "items": [
+      {"id": "i1", "text": {"ar": "نختار عنصرا جديدا لم تره الشجرة", "en": "Pick a new item the tree has not seen"}},
+      {"id": "i2", "text": {"ar": "نمرره في الشجرة", "en": "Run it down the tree"}},
+      {"id": "i3", "text": {"ar": "نجد الفرع الذي أخطأ فيه", "en": "Find the branch where it went wrong"}},
+      {"id": "i4", "text": {"ar": "نغير السؤال عند هذا الفرع", "en": "Change the question there"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات التأكد من الإصلاح.", "en": "Order the steps to check a fix."}, "items": [
+      {"id": "i1", "text": {"ar": "نغير السؤال الذي فشل", "en": "Change the question that failed"}},
+      {"id": "i2", "text": {"ar": "نمرر العناصر الجديدة والقديمة من جديد", "en": "Run the new and old items again"}},
+      {"id": "i3", "text": {"ar": "نحتفظ بالإصلاح إذا نجح كل شيء", "en": "Keep the fix if everything works"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر أين توقف العنصر الجديد.", "en": "Look at where the new item stopped."},
+    {"ar": "أي سؤال أرسله في الاتجاه الخطأ؟", "en": "Which question sent it the wrong way?"},
+    {"ar": "هيا نفكر ماذا يحدث بعد تغيير سؤال.", "en": "Think about what happens after we change a question."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن اختبار الشجرة؟", "en": "What did you learn about testing a tree?"},
+    {"ar": "إيه الحاجة الجديدة اللي هتجرب شجرتك عليها؟", "en": "What new item will you test your tree on?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "شجرة أسئلة لأشياء الشاطئ", "en": "A beach item tree"},
+  "stem": {"ar": "هيا نبني شجرة أسئلة صغيرة لأشياء الشاطئ.", "en": "Build a small question tree for the beach."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختار 4 أشياء من الشاطئ لنفرق بينها", "en": "Pick 4 beach items to tell apart"}},
+   {"id": "p2", "text": {"ar": "نكتب حتى 3 أسئلة نعم أو لا", "en": "Write up to 3 yes/no questions"}},
+   {"id": "p3", "text": {"ar": "نرسم الشجرة ليكون لكل شيء ورقة", "en": "Draw the tree so each item has a leaf"}},
+   {"id": "p4", "text": {"ar": "نختبرها على شيء جديد ونصلحها", "en": "Test it on a new item and fix it"}}
+  ],
+  "hints": [
+   {"ar": "هيا نبدأ بأشياء تختلف في خاصية سهلة.", "en": "Start with items that differ in an easy feature."},
+   {"ar": "هيا نفكر فيما قد يخطئ مع شيء جديد.", "en": "Think what could go wrong with a new item."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "شجرة التدوير", "en": "The recycling tree"}, "stem": {"ar": "شجرة التدوير تبدأ بسؤال: هل هو شيء؟ نعمل إيه؟", "en": "Our recycling tree starts with 'Is it a thing?' What should we do?"}, "options": [
+    {"id": "a", "text": {"ar": "نتركه لأن أي سؤال يفيد", "en": "Keep it, since any question helps"}},
+    {"id": "b", "text": {"ar": "نغيره إلى: هل هو بلاستيك؟", "en": "Change it to 'Is it plastic?'"}},
+    {"id": "c", "text": {"ar": "نسأله لكل عنصر مرة أخرى", "en": "Ask it again for each item"}}], "answer": "b", "explain": {"ar": "سؤال هل هو بلاستيك بيقسم العناصر.", "en": "'Is it plastic?' splits the items."}},
+  {"id": "x2", "title": {"ar": "وحوش اللعبة", "en": "The game monsters"}, "stem": {"ar": "شجرة اللعبة غلطت مع وحش جديد. نعمل إيه؟", "en": "Our game tree fails on a new monster. What do we do?"}, "options": [
+    {"id": "a", "text": {"ar": "نحذف الوحش الجديد", "en": "Remove the new monster"}},
+    {"id": "b", "text": {"ar": "نقول إن اللعبة بخير", "en": "Say the game is fine anyway"}},
+    {"id": "c", "text": {"ar": "نغير سؤالا ثم نختبر من جديد", "en": "Change a question, then test again"}}], "answer": "c", "explain": {"ar": "نصلح السؤال ونختبر القديم والجديد.", "en": "We fix a question and test old and new."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل هو سلوك جيد عند بناء الشجرة؟", "en": "Is it a good way to build a tree?"},
+  "stem": {"ar": "صنف كل عادة: جيدة للشجرة أم تحتاج إلى إصلاح؟", "en": "Sort each habit: good for trees or needs fixing?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "عادة جيدة", "en": "Good tree habit"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs fixing"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "سؤال إجابته نعم أو لا فقط", "en": "A question with only yes or no answers"}},
+   {"id": "m2", "text": {"ar": "سؤال مثل: ما لون هذا الشيء؟", "en": "A question like 'What colour is it?'"}},
+   {"id": "m3", "text": {"ar": "إيقاف الطريق عند ورقة", "en": "Stopping a path at a leaf"}},
+   {"id": "m4", "text": {"ar": "طرح كل سؤال على كل عنصر حتى بعد وصوله إلى ورقة", "en": "Asking every question even after an item reaches a leaf"}},
+   {"id": "m5", "text": {"ar": "اختبار الشجرة على عناصر جديدة", "en": "Testing the tree on new items"}},
+   {"id": "m6", "text": {"ar": "الثقة بشجرة اختبرت على أمثلتها فقط", "en": "Trusting a tree tested only on its own examples"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل تساعد هذه العادة الشجرة على التقسيم والاختبار؟", "en": "Does it help the tree split and check items?"},
+   {"ar": "هل يفسدها عنصر جديد؟", "en": "Would a new item break it?"}
+  ]
+ }
+}

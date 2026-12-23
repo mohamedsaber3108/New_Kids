@@ -1,0 +1,742 @@
+{
+ "domain": "ai",
+ "level": 8,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L08.s1",
+   "name": {
+    "ar": "يصنّف بأسئلة نعم/لا",
+    "en": "Classify with yes/no questions"
+   },
+   "card": {
+    "skill_id": "ai.L08.s1",
+    "key_idea_en": "A yes/no question splits things into two groups, and asking one question after another can classify things.",
+    "key_idea_ar": "سؤال إجابته آه أو لأ بيقسم الحاجات لمجموعتين، ولما نسأل سؤال ورا التاني نقدر نصنف.",
+    "why_it_matters_en": "Decision trees used in AI work this way, so you can see exactly how the machine decided.",
+    "why_it_matters_ar": "شجرة القرار في الذكاء الاصطناعي بتشتغل كده، فتقدر تشوف الآلة قررت إزاي بالظبط.",
+    "vocabulary": [
+     {
+      "en": "question",
+      "ar": "سؤال"
+     },
+     {
+      "en": "yes",
+      "ar": "آه"
+     },
+     {
+      "en": "no",
+      "ar": "لأ"
+     },
+     {
+      "en": "classify",
+      "ar": "يصنف"
+     },
+     {
+      "en": "group",
+      "ar": "مجموعة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is a cat an animal? Answer yes or no.",
+     "question_ar": "القطة حيوان؟ جاوب آه أو لأ.",
+     "expected": "Yes."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L08.s1.1",
+      "belief_en": "A question like 'What colour is it?' is a yes/no question.",
+      "belief_ar": "سؤال زي \"لونه إيه؟\" إجابته آه أو لأ.",
+      "fix_en": "Try to answer 'What colour?' with yes or no; it does not work. Rewrite as 'Is it red?'"
+     },
+     {
+      "id": "mc.ai.L08.s1.2",
+      "belief_en": "Any yes/no question helps.",
+      "belief_ar": "أي سؤال آه أو لأ بيفيد.",
+      "fix_en": "Ask 'Is it a thing?' for a set of fruits; everyone answers yes, so it splits nothing. Choose a question that splits the group."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Eyad must classify 4 foods into sweet or not sweet: basbousa, ful, konafa, taameya. He uses one question.",
+     "steps_en": [
+      "Ask: 'Does it have sugar or syrup?'",
+      "Basbousa: yes. Konafa: yes.",
+      "Ful: no. Taameya: no.",
+      "Yes group = sweet, no group = not sweet."
+     ],
+     "answer_en": "Sweet: basbousa, konafa. Not sweet: ful, taameya.",
+     "summary_ar": "إياد سأل: فيها سكر أو شربات؟ البسبوسة والكنافة آه، والفول والطعمية لأ."
+    },
+    "concrete_representation": "A gate animation: items walk up to a yes/no question gate and go left or right; the child writes the question on the gate.",
+    "transfer_contexts": [
+     "Guessing a classmate's chosen football player with yes/no questions.",
+     "Sorting recycling at home: 'Is it plastic?'"
+    ],
+    "mastery_evidence": [
+     "Writes a question with only yes/no answers.",
+     "Chooses a question that actually splits the group.",
+     "Classifies 4 to 6 items correctly with one or two questions."
+    ],
+    "accuracy_notes": [
+     "A decision tree asks questions about features; each answer leads to a branch."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L08.s2",
+   "name": {
+    "ar": "يبني شجرة من 3 أسئلة",
+    "en": "Build a 3-question tree"
+   },
+   "card": {
+    "skill_id": "ai.L08.s2",
+    "key_idea_en": "A decision tree asks up to 3 yes/no questions in order; each path from the top to the bottom ends with one answer.",
+    "key_idea_ar": "شجرة القرار بتسأل لحد 3 أسئلة آه أو لأ بالترتيب، وكل طريق من فوق لتحت بيوصل لإجابة واحدة.",
+    "why_it_matters_en": "Building a tree shows how a machine can tell many things apart with a few simple questions.",
+    "why_it_matters_ar": "لما تبني شجرة هتفهم إزاي الآلة تفرق بين حاجات كتير بأسئلة قليلة.",
+    "vocabulary": [
+     {
+      "en": "decision tree",
+      "ar": "شجرة القرار"
+     },
+     {
+      "en": "branch",
+      "ar": "فرع"
+     },
+     {
+      "en": "leaf",
+      "ar": "ورقة"
+     },
+     {
+      "en": "path",
+      "ar": "طريق"
+     },
+     {
+      "en": "order",
+      "ar": "ترتيب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is a tomato red when it is ripe? Yes or no?",
+     "question_ar": "الطماطم لما تستوي بتبقى حمرا؟ آه ولا لأ؟",
+     "expected": "Yes."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L08.s2.1",
+      "belief_en": "Every question must be asked for every item.",
+      "belief_ar": "كل سؤال لازم يتسأل لكل حاجة.",
+      "fix_en": "Trace two paths on a tree: once an item reaches a leaf, the questions stop. Different items can take different paths."
+     },
+     {
+      "id": "mc.ai.L08.s2.2",
+      "belief_en": "The order of questions never matters.",
+      "belief_ar": "ترتيب الأسئلة مش مهم خالص.",
+      "fix_en": "Build two trees for the same items with different first questions; count questions per item. A good first question splits the group well."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Anas builds a tree to name 4 animals: cat, chicken, fish, camel.",
+     "steps_en": [
+      "Question 1: 'Does it live in water?' Yes -> fish. No -> go on.",
+      "Question 2: 'Does it have feathers?' Yes -> chicken. No -> go on.",
+      "Question 3: 'Does it have a hump?' Yes -> camel. No -> cat.",
+      "Check: each animal reaches exactly one leaf."
+     ],
+     "answer_en": "A 3-question tree: water? -> fish; feathers? -> chicken; hump? -> camel, else cat.",
+     "summary_ar": "أنس عمل شجرة من 3 أسئلة: بيعيش في المية؟ عنده ريش؟ عنده سنام؟ وكل حيوان وصل لإجابة واحدة."
+    },
+    "concrete_representation": "A tree-building canvas with question nodes and leaf cards; the child drags question cards into nodes and runs animal tokens down the branches.",
+    "transfer_contexts": [
+     "A tree to pick the right metro line from Cairo stations.",
+     "A tree to sort school supplies into pencil case, bag, or locker."
+    ],
+    "mastery_evidence": [
+     "Builds a tree with at most 3 questions that gives each item one leaf.",
+     "Traces an item's path aloud.",
+     "Explains why one first question is better than another."
+    ],
+    "accuracy_notes": [
+     "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2)."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L08.s3",
+   "name": {
+    "ar": "يختبر الشجرة على عناصر جديدة",
+    "en": "Test a tree on new items"
+   },
+   "card": {
+    "skill_id": "ai.L08.s3",
+    "key_idea_en": "A tree is only good if it works on new items it was not built from, so we test it and fix the questions that fail.",
+    "key_idea_ar": "الشجرة كويسة بس لو نفعت مع حاجات جديدة متبنتش عليها، فبنجربها ونصلح الأسئلة اللي بتغلط.",
+    "why_it_matters_en": "Testing on new items is how we find out if a model really works, not just on what we already know.",
+    "why_it_matters_ar": "التجربة على حاجات جديدة هي اللي بتقول النموذج شغال بجد ولا لأ.",
+    "vocabulary": [
+     {
+      "en": "test",
+      "ar": "يختبر"
+     },
+     {
+      "en": "new item",
+      "ar": "حاجة جديدة"
+     },
+     {
+      "en": "fail",
+      "ar": "يفشل"
+     },
+     {
+      "en": "fix",
+      "ar": "يصلح"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Trace 'fish' on a tree that first asks 'Does it live in water?'",
+     "question_ar": "مشي كلمة سمكة في شجرة أول سؤال فيها: بيعيش في المية؟",
+     "expected": "Yes branch -> fish."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L08.s3.1",
+      "belief_en": "If the tree worked on my examples, it works on everything.",
+      "belief_ar": "لو الشجرة نفعت مع أمثلتي يبقى هتنفع مع كل حاجة.",
+      "fix_en": "Run a new item (duck) through the animal tree: 'lives in water?' yes -> fish. Wrong. New items expose weak questions."
+     },
+     {
+      "id": "mc.ai.L08.s3.2",
+      "belief_en": "When a test fails, the new item is the problem.",
+      "belief_ar": "لو التجربة فشلت يبقى العيب في الحاجة الجديدة.",
+      "fix_en": "Ask what question would have sent the duck correctly; change the tree, not the duck."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Anas's animal tree (water? feathers? hump?) is tested on new animals: duck and dog.",
+     "steps_en": [
+      "Duck: lives in water? Yes -> fish. Wrong.",
+      "Dog: water? no; feathers? no; hump? no -> cat. Wrong.",
+      "Fix: first ask 'Does it have feathers?' so the duck goes to the bird side.",
+      "Add 'Does it meow?' before the cat leaf, with a new leaf for dog."
+     ],
+     "answer_en": "The tree failed on duck and dog; reordering questions and adding one question fixes both.",
+     "summary_ar": "أنس جرب الشجرة على البطة والكلب وغلطت. غير ترتيب الأسئلة وزود سؤال فاتصلحت."
+    },
+    "concrete_representation": "A test bench: new item tokens roll down the child's tree; a red mark appears on the branch where it went wrong, and the node can be edited.",
+    "transfer_contexts": [
+     "Testing a 'healthy snack' tree on new snacks from the school canteen.",
+     "Checking a 'what to wear' tree on a rainy day."
+    ],
+    "mastery_evidence": [
+     "Tests a tree on at least 2 new items.",
+     "Finds the branch where a new item went wrong.",
+     "Changes a question so the tree works on the new items and still works on the old ones."
+    ],
+    "accuracy_notes": [
+     "Testing on unseen items checks generalisation; fixing for new items must not break old ones."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L08.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L08.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A decision tree asks questions about features; each answer leads to a branch."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L08.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A decision tree asks questions about features; each answer leads to a branch."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L08.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A decision tree asks questions about features; each answer leads to a branch."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L08.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A decision tree asks questions about features; each answer leads to a branch."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L08.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L08.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L08.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L08.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L08.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Testing on unseen items checks generalisation; fixing for new items must not break old ones."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L08.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Testing on unseen items checks generalisation; fixing for new items must not break old ones."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L08.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Testing on unseen items checks generalisation; fixing for new items must not break old ones."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L08.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Testing on unseen items checks generalisation; fixing for new items must not break old ones."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L08.s1",
+    "ai.L08.s2",
+    "ai.L08.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "A decision tree asks questions about features; each answer leads to a branch.",
+    "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2).",
+    "Testing on unseen items checks generalisation; fixing for new items must not break old ones."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L08.s1",
+    "ai.L08.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "A decision tree asks questions about features; each answer leads to a branch.",
+    "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L08.s3",
+    "ai.L08.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Testing on unseen items checks generalisation; fixing for new items must not break old ones.",
+    "A decision tree asks questions about features; each answer leads to a branch."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L08.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L08.s1",
+    "ai.L08.s2",
+    "ai.L08.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "A decision tree asks questions about features; each answer leads to a branch.",
+    "With 3 yes/no questions a tree can separate at most 8 groups (2 x 2 x 2).",
+    "Testing on unseen items checks generalisation; fixing for new items must not break old ones."
+   ]
+  }
+ ]
+}

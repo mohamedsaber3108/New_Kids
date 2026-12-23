@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 8,
+ "skills": {
+  "ct.L08.s1": {
+   "intro": {"ar": "السبب هو اللي بيخلي حاجة تحصل. نسأل: ليه حصلت؟", "en": "A cause makes something happen. We ask: why did it happen?"},
+   "worked": {"ar": "الزرعة ورقها بني. محدش سقاها أسبوعين وهي في شمس جامدة.", "en": "The plant has brown leaves. No one watered it for two weeks. It sits in strong sun."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "السبب هو اللي بيخلي حاجة تحصل.", "en": "A cause is what makes something happen."}, "why": {"ar": "هو بييجي قبل النتيجة.", "en": "It comes before the effect."}, "wrong_why": {"ar": "لأن السبب هو ما يحدث بعد ذلك.", "en": "Because a cause is what happens afterwards."}},
+    {"id": "t2", "text": {"ar": "عشان نلاقي السبب نسأل: ليه ده حصل؟", "en": "To find a cause, we ask: why did it happen?"}, "why": {"ar": "السؤال بيوجهنا لما حصل قبله.", "en": "The question points us to what came before."}, "wrong_why": {"ar": "لأن السؤال يخبرنا بالنتيجة فقط.", "en": "Because the question only tells us the result."}},
+    {"id": "t3", "text": {"ar": "السبب لازم يكون مرتبط بالحدث.", "en": "A cause must be connected to the event."}, "why": {"ar": "الترتيب في الوقت مش كفاية.", "en": "Order in time is not enough."}, "wrong_why": {"ar": "لأن أي شيء قبل الحدث مرتبط به.", "en": "Because anything before the event is linked to it."}},
+    {"id": "t4", "text": {"ar": "قلة المية ممكن تكون سبب ورق ناشف.", "en": "No water can be a cause of dry leaves."}, "why": {"ar": "النبات محتاج مية، فهي مرتبطة.", "en": "Plants need water, so it is connected."}, "wrong_why": {"ar": "لأن الورق ينشف دائما في الصيف.", "en": "Because leaves always dry in summer."}},
+    {"id": "t5", "text": {"ar": "الحدث الواحد ممكن يكون له أسباب كتير.", "en": "One event can have many causes."}, "why": {"ar": "التأخير ممكن يكون منبه وزحمة وجزمة ضايعة.", "en": "Being late can be an alarm, traffic and lost shoes."}, "wrong_why": {"ar": "لأن الأسباب تتغير في كل مرة.", "en": "Because causes change every time."}},
+    {"id": "t6", "text": {"ar": "نقدر نجرب سبب محتمل.", "en": "We can test a likely cause."}, "why": {"ar": "نسقي الزرعة ونراقبها أسبوع.", "en": "We water the plant and watch for a week."}, "wrong_why": {"ar": "لأن التجربة تثبت كل الأسباب فورا.", "en": "Because a test proves all causes at once."}},
+    {"id": "f1", "text": {"ar": "أي حاجة حصلت قبلها على طول تبقى السبب.", "en": "Whatever happened just before is the cause."}, "why": {"ar": "لازم تكون مرتبطة، مش بس قبلها.", "en": "It must be connected, not only earlier."}, "wrong_why": {"ar": "لأن الوقت هو الرابط الوحيد.", "en": "Because time is the only link."}},
+    {"id": "f2", "text": {"ar": "كل حاجة ليها سبب واحد بس.", "en": "Every event has only one cause."}, "why": {"ar": "حاجات كتير ممكن تتجمع.", "en": "Many things can add up."}, "wrong_why": {"ar": "لأن السبب الحقيقي هو الأخير فقط.", "en": "Because the real cause is the last one only."}},
+    {"id": "f3", "text": {"ar": "لبس الشراب الأحمر هو سبب فوز الفريق.", "en": "Wearing red socks is the cause of the team win."}, "why": {"ar": "الشراب مالوش علاقة بالفوز.", "en": "Socks have no link to winning."}, "wrong_why": {"ar": "لأن الفريق فاز بعد لبسه.", "en": "Because the team won after wearing them."}},
+    {"id": "f4", "text": {"ar": "السبب بيحصل بعد النتيجة.", "en": "A cause happens after the effect."}, "why": {"ar": "السبب بييجي الأول.", "en": "A cause comes first."}, "wrong_why": {"ar": "لأن النتيجة تسبق السبب أحيانا.", "en": "Because results sometimes come before causes."}},
+    {"id": "f5", "text": {"ar": "نخمن السبب وخلاص.", "en": "We should just guess the cause."}, "why": {"ar": "بندور على اللي قبله ومرتبط بيه.", "en": "We look for what came before and is connected."}, "wrong_why": {"ar": "لأن التخمين أسرع من البحث.", "en": "Because guessing is faster than looking."}},
+    {"id": "f6", "text": {"ar": "السبب دايما حاجة نشوفها.", "en": "A cause is always something we can see."}, "why": {"ar": "فيه أسباب مش بنشوفها دلوقتي.", "en": "Some causes are not visible now."}, "wrong_why": {"ar": "لأن العين ترى كل شيء.", "en": "Because eyes see everything."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "السوق كان فاضي النهارده. أنهي سبب مرتبط؟", "en": "The market was empty today. Which cause is connected?"}, "options": [{"id": "a", "text": {"ar": "بائع وصل متأخرا دقائق.", "en": "A seller came a few minutes late."}}, {"id": "b", "text": {"ar": "أمطرت بشدة طوال الصباح.", "en": "It rained hard all morning."}}, {"id": "c", "text": {"ar": "أمس كان يوم الثلاثاء.", "en": "Yesterday was Tuesday."}}], "answer": "b", "explain": {"ar": "المطر بيمنع الناس من النزول.", "en": "Rain keeps people at home."}},
+    {"id": "c2", "stem": {"ar": "المركب وصل متأخر. أنهي سبب مرتبط؟", "en": "The boat arrived late. Which cause is connected?"}, "options": [{"id": "a", "text": {"ar": "الريح كانت ضد المركب.", "en": "The wind was against the boat."}}, {"id": "b", "text": {"ar": "القبطان لبس حذاء جديدا.", "en": "The captain wore new shoes."}}, {"id": "c", "text": {"ar": "المركب مطلي بلون جديد.", "en": "The boat has a new paint colour."}}], "answer": "a", "explain": {"ar": "الريح المعاكسة بتبطئ المركب.", "en": "A headwind slows a boat."}},
+    {"id": "c3", "stem": {"ar": "أتوبيس الرحلة اتأخر. أنهي سبب نتأكد منه؟", "en": "The trip bus was late. Which cause should we check?"}, "options": [{"id": "a", "text": {"ar": "غسل الأتوبيس أمس.", "en": "The bus was washed yesterday."}}, {"id": "b", "text": {"ar": "السائق يحب الموسيقى.", "en": "The driver likes music."}}, {"id": "c", "text": {"ar": "الطريق كان مزدحما.", "en": "The road was crowded."}}], "answer": "c", "explain": {"ar": "الزحمة سبب مرتبط بالتأخير.", "en": "Crowds link to being late."}},
+    {"id": "c4", "stem": {"ar": "الدجاج باض بيضا أقل. أنهي سبب مرتبط؟", "en": "The hens laid fewer eggs. Which cause is connected?"}, "options": [{"id": "a", "text": {"ar": "كان اليوم هو الأربعاء.", "en": "It was a Wednesday."}}, {"id": "b", "text": {"ar": "الجو كان حارا جدا لأيام.", "en": "It was very hot for days."}}, {"id": "c", "text": {"ar": "تغيير إناء الماء مرة واحدة.", "en": "The water bowl was changed once."}}], "answer": "b", "explain": {"ar": "الحر الشديد بيأثر على الدجاج.", "en": "Strong heat affects hens."}},
+    {"id": "c5", "stem": {"ar": "فريقنا كسب بعد ما لبست شرابا أحمر. إيه الصح؟", "en": "Our team won after I wore red socks. What is true?"}, "options": [{"id": "a", "text": {"ar": "الشراب لا علاقة له بالفوز.", "en": "Socks have no link to winning."}}, {"id": "b", "text": {"ar": "الشراب هو سبب الفوز.", "en": "The socks caused the win."}}, {"id": "c", "text": {"ar": "الشراب والفوز شيء واحد.", "en": "Socks and winning are one thing."}}], "answer": "a", "explain": {"ar": "حصل بعده بس مش مرتبط بيه.", "en": "It came after, but is not linked."}},
+    {"id": "c6", "stem": {"ar": "تلميذ اتأخر: المنبه مرنش، زحمة، جزمة ضايعة. ده بيوري إيه؟", "en": "A pupil was late: alarm failed, traffic, lost shoes. What does it show?"}, "options": [{"id": "a", "text": {"ar": "المنبه وحده هو السبب.", "en": "Only the alarm is a cause."}}, {"id": "b", "text": {"ar": "الزحمة وحدها هي السبب.", "en": "Only traffic is a cause."}}, {"id": "c", "text": {"ar": "أسباب كثيرة قد تجتمع.", "en": "Many causes can add up."}}], "answer": "c", "explain": {"ar": "أسباب كتير ممكن تتجمع مع بعض.", "en": "Many causes can add up together."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات إيجاد السبب.", "en": "Order the steps to find a cause."}, "items": [{"id": "i1", "text": {"ar": "نرى ما حدث.", "en": "See what happened."}}, {"id": "i2", "text": {"ar": "نسأل: لماذا حدث ذلك؟", "en": "Ask: why did it happen?"}}, {"id": "i3", "text": {"ar": "نسجل ما حدث قبله.", "en": "List what came before it."}}, {"id": "i4", "text": {"ar": "نبقي المرتبط منها فقط.", "en": "Keep only the connected ones."}}]},
+    {"id": "q2", "stem": {"ar": "رتب التفكير في الزرعة الجافة.", "en": "Order the thinking about the dry plant."}, "items": [{"id": "i1", "text": {"ar": "أوراق الزرعة بنية.", "en": "The plant has brown leaves."}}, {"id": "i2", "text": {"ar": "لم يسقها أحد لأسبوعين.", "en": "No one watered it for two weeks."}}, {"id": "i3", "text": {"ar": "نسقيها ونضعها في ضوء أخف.", "en": "We water it and move it to softer light."}}, {"id": "i4", "text": {"ar": "نراقبها أسبوعا لنرى التغير.", "en": "We watch for a week to see the change."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى ما حدث قبل الحدث.", "en": "Look at what happened before the event."},
+    {"ar": "اسأل: هل كل دليل مرتبط فعلا؟", "en": "Ask: is each clue really connected?"},
+    {"ar": "جرب فكرتك إن استطعت.", "en": "Test your idea if you can."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الأسباب؟", "en": "What did you learn about causes?"},
+    {"ar": "أنهي مشكلة هتدور على سببها النهارده؟", "en": "Which problem will you look for a cause of today?"}
+   ]
+  },
+  "ct.L08.s2": {
+   "intro": {"ar": "النتيجة هي اللي بيحصل بسبب حاجة.", "en": "An effect is what happens because of something."},
+   "worked": {"ar": "مطر جامد: شوارع اتملت مية، والمرور أبطأ.", "en": "Heavy rain: flooded streets and slower traffic."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "النتيجة هي اللي بيحصل بسبب حاجة.", "en": "An effect is what happens because of something."}, "why": {"ar": "بتيجي بعد السبب.", "en": "It comes after the cause."}, "wrong_why": {"ar": "لأن النتيجة تأتي قبل السبب.", "en": "Because the effect comes before the cause."}},
+    {"id": "t2", "text": {"ar": "عشان نلاقي النتايج نسأل: إيه اللي هيحصل بسبب ده؟", "en": "To find effects, ask: what happens because of this?"}, "why": {"ar": "بنفكر لقدام.", "en": "We think forward."}, "wrong_why": {"ar": "لأن النتائج لا تحتاج إلى تفكير.", "en": "Because effects need no thinking."}},
+    {"id": "t3", "text": {"ar": "المطر الجامد ممكن يغرق شوارع.", "en": "Heavy rain can flood some streets."}, "why": {"ar": "المية مالهاش مكان تروحه.", "en": "The water has nowhere to go."}, "wrong_why": {"ar": "لأن الشوارع دائما منخفضة.", "en": "Because streets are always low."}},
+    {"id": "t4", "text": {"ar": "الفعل الواحد ممكن له نتايج كتير.", "en": "One action can have many effects."}, "why": {"ar": "السهر بيتعبنا وبيقلل تركيزنا.", "en": "Staying up late tires us and lowers focus."}, "wrong_why": {"ar": "لأن النتائج تتكرر كل يوم.", "en": "Because effects repeat every day."}},
+    {"id": "t5", "text": {"ar": "الأفعال الصغيرة ليها نتايج كمان.", "en": "Small actions can have effects too."}, "why": {"ar": "باب التلاجة المفتوح بيدخل هوا دافي.", "en": "An open fridge door lets warm air in."}, "wrong_why": {"ar": "لأن الأبواب تتعطل بسرعة.", "en": "Because doors break quickly."}},
+    {"id": "t6", "text": {"ar": "نربط كل نتيجة بالحدث بكلمة: بسبب ده.", "en": "We link each effect to the event with: because of this."}, "why": {"ar": "بتربط كل نتيجة بالحدث.", "en": "It links each effect to the event."}, "wrong_why": {"ar": "لأن كلمة بسبب تغير النتيجة.", "en": "Because the word because changes the result."}},
+    {"id": "f1", "text": {"ar": "الفعل ليه نتيجة واحدة بس.", "en": "An action has only one effect."}, "why": {"ar": "السهر ليه نتايج كتير.", "en": "Staying up late has many effects."}, "wrong_why": {"ar": "لأن النتيجة الأولى تمنع الباقي.", "en": "Because the first effect stops the others."}},
+    {"id": "f2", "text": {"ar": "الأفعال الكبيرة بس ليها نتايج.", "en": "Only big actions have effects."}, "why": {"ar": "الأفعال الصغيرة ليها نتايج كمان.", "en": "Small actions have effects too."}, "wrong_why": {"ar": "لأن الأفعال الصغيرة لا يلاحظها أحد.", "en": "Because nobody notices small actions."}},
+    {"id": "f3", "text": {"ar": "المطر الجامد بيخلي المرور أسرع.", "en": "Heavy rain makes traffic faster."}, "why": {"ar": "الطرق المبتلة بتبطئ المرور عادة.", "en": "Wet roads usually slow traffic."}, "wrong_why": {"ar": "لأن الطرق تكون فارغة وقت المطر.", "en": "Because roads are empty when it rains."}},
+    {"id": "f4", "text": {"ar": "النتيجة دايما بتحصل قبل سببها.", "en": "An effect always happens before its cause."}, "why": {"ar": "النتيجة بتيجي بعد سببها.", "en": "An effect follows its cause."}, "wrong_why": {"ar": "لأن النتيجة هي التي تسبب الحدث.", "en": "Because the effect creates the event."}},
+    {"id": "f5", "text": {"ar": "منقدرش نتوقع النتايج المحتملة.", "en": "We cannot guess likely effects."}, "why": {"ar": "نقدر نسأل: إيه اللي هيحصل غالبا؟", "en": "We can ask: what will probably happen?"}, "wrong_why": {"ar": "لأن المستقبل لا يمكن توقعه أبدا.", "en": "Because the future can never be predicted."}},
+    {"id": "f6", "text": {"ar": "كل النتايج المحتملة فرصتها زي بعض.", "en": "Every possible effect is equally likely."}, "why": {"ar": "فيه نتايج محتملة وفيه نتايج بعيدة.", "en": "Some effects are likely and others are not."}, "wrong_why": {"ar": "لأن كل شيء يمكن أن يحدث بالقدر نفسه.", "en": "Because anything can happen equally."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "النادي بيتدرب في الحر طول اليوم. أنهي نتيجة محتملة؟", "en": "The club trains in the heat all day. Which effect is likely?"}, "options": [{"id": "a", "text": {"ar": "اللاعبون يجرون أسرع من أي وقت.", "en": "Players run faster than ever."}}, {"id": "b", "text": {"ar": "المباراة تبدأ أبكر بكثير.", "en": "The match starts much earlier."}}, {"id": "c", "text": {"ar": "اللاعبون يتعبون ويعطشون.", "en": "Players feel tired and thirsty."}}], "answer": "c", "explain": {"ar": "الحر بيتعب ويعطش.", "en": "Heat tires and dries people out."}},
+    {"id": "c2", "stem": {"ar": "الفرن فضل شغال طول الليل. أنهي نتيجة محتملة؟", "en": "The oven stayed on all night. Which effect is likely?"}, "options": [{"id": "a", "text": {"ar": "المخبز يصبح حارا جدا.", "en": "The bakery gets very hot."}}, {"id": "b", "text": {"ar": "المحل يصبح باردا جدا.", "en": "The shop gets very cold."}}, {"id": "c", "text": {"ar": "الدقيق يتحول إلى سكر.", "en": "The flour turns into sugar."}}], "answer": "a", "explain": {"ar": "الفرن الشغال بيسخن المكان.", "en": "A working oven heats the room."}},
+    {"id": "c3", "stem": {"ar": "زائر لمس لوحة بإيدين مبلولة. أنهي نتيجة محتملة؟", "en": "A visitor touches a painting with wet hands. Which effect is likely?"}, "options": [{"id": "a", "text": {"ar": "اللوحة تصبح محمية.", "en": "The painting is protected."}}, {"id": "b", "text": {"ar": "اللوحة قد تتضرر.", "en": "The painting may get damaged."}}, {"id": "c", "text": {"ar": "اللوحة تصبح أكبر.", "en": "The painting becomes bigger."}}], "answer": "b", "explain": {"ar": "المية ممكن تضر اللوحة.", "en": "Water can harm a painting."}},
+    {"id": "c4", "stem": {"ar": "سبنا زجاجات المية في الشمس. أنهي نتيجة محتملة؟", "en": "We leave water bottles in the sun. Which effect is likely?"}, "options": [{"id": "a", "text": {"ar": "الماء يبقى باردا كالثلج.", "en": "The water stays ice cold."}}, {"id": "b", "text": {"ar": "الزجاجات تصبح أثقل.", "en": "The bottles become heavier."}}, {"id": "c", "text": {"ar": "الماء يصبح دافئا.", "en": "The water gets warm."}}], "answer": "c", "explain": {"ar": "الشمس بتسخن المية.", "en": "The sun warms the water."}},
+    {"id": "c5", "stem": {"ar": "المطر نزل جامد. أنهي جملة بتقول نتيجة صح؟", "en": "It rained hard. Which sentence shows an effect correctly?"}, "options": [{"id": "a", "text": {"ar": "بسبب المطر، غرقت بعض الشوارع.", "en": "Because of the rain, some streets flooded."}}, {"id": "b", "text": {"ar": "بسبب غرق الشوارع، نزل المطر.", "en": "Because of flooded streets, it rained."}}, {"id": "c", "text": {"ar": "نزل المطر وكان يوم الاثنين.", "en": "It rained, and it was Monday."}}], "answer": "a", "explain": {"ar": "الغرق نتيجة، والمطر هو السبب.", "en": "Flooding is the effect; rain is the cause."}},
+    {"id": "c6", "stem": {"ar": "حد نسي حذاء الكورة. أنهي نتيجة محتملة؟", "en": "Someone forgets their football boots. Which effect is likely?"}, "options": [{"id": "a", "text": {"ar": "يصبح الملعب أصغر.", "en": "The pitch gets smaller."}}, {"id": "b", "text": {"ar": "قد يلعب بحذاء آخر.", "en": "They may wear other shoes."}}, {"id": "c", "text": {"ar": "يفوز الفريق بالكأس.", "en": "The team wins the cup."}}], "answer": "b", "explain": {"ar": "حذاء غير مناسب هو النتيجة الأقرب.", "en": "Wrong shoes is the closest effect."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات إيجاد النتائج.", "en": "Order the steps to find effects."}, "items": [{"id": "i1", "text": {"ar": "نسمي الحدث.", "en": "Name the event."}}, {"id": "i2", "text": {"ar": "نسأل: ماذا سيحدث بسبب هذا؟", "en": "Ask: what happens because of this?"}}, {"id": "i3", "text": {"ar": "نكتب النتائج واحدة واحدة.", "en": "List the effects one by one."}}, {"id": "i4", "text": {"ar": "نشطب النتائج غير المحتملة.", "en": "Cross out the unlikely effects."}}]},
+    {"id": "q2", "stem": {"ar": "رتب ما يحدث بعد المطر. كل خطوة تقود إلى التالية.", "en": "Order what happens after the rain. Each step leads to the next."}, "items": [{"id": "i1", "text": {"ar": "تمطر السماء بغزارة.", "en": "It rains heavily."}}, {"id": "i2", "text": {"ar": "تتجمع المياه في بعض الشوارع.", "en": "Water collects in some streets."}}, {"id": "i3", "text": {"ar": "يصبح المرور أبطأ.", "en": "Traffic moves more slowly."}}, {"id": "i4", "text": {"ar": "يتأخر بعض الطلاب.", "en": "Some students arrive late."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر فيما يأتي بعد الحدث.", "en": "Think about what comes after the event."},
+    {"ar": "اسأل: هل هذه النتيجة محتملة؟", "en": "Ask: is this effect likely?"},
+    {"ar": "اربط كل نتيجة بالحدث بكلمة بسبب.", "en": "Link each effect to the event with because of."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن النتايج؟", "en": "What did you learn about effects?"},
+    {"ar": "أنهي حدث هتفكر في نتايجه النهارده؟", "en": "Which event will you think about the effects of today?"}
+   ]
+  },
+  "ct.L08.s3": {
+   "intro": {"ar": "في السلسلة كل نتيجة بتبقى سبب للي بعدها.", "en": "In a chain, each effect causes the next thing."},
+   "worked": {"ar": "المنبه مرنش، فصحينا متأخر. وبعدين نزلنا متأخر والأتوبيس فاتنا.", "en": "The alarm did not ring, so we woke up late. Then we left late and missed the bus."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "في السلسلة كل نتيجة بتبقى سبب للي بعدها.", "en": "In a chain, each effect causes the next thing."}, "why": {"ar": "الحلقات بتتوصل واحدة واحدة.", "en": "The links connect one by one."}, "wrong_why": {"ar": "لأن كل الحلقات تحدث في وقت واحد.", "en": "Because all links happen at once."}},
+    {"id": "t2", "text": {"ar": "حاجة صغيرة ممكن توصل لنتيجة كبيرة.", "en": "A small event can lead to a big result."}, "why": {"ar": "كل حلقة بتزود اللي بعدها.", "en": "Each link adds to the next one."}, "wrong_why": {"ar": "لأن النتائج الكبيرة تأتي من أسباب كبيرة فقط.", "en": "Because big results come only from big causes."}},
+    {"id": "t3", "text": {"ar": "السلسلة لازم تمشي بترتيب الزمن.", "en": "A chain must follow time order."}, "why": {"ar": "السبب بييجي قبل نتيجته.", "en": "A cause comes before its effect."}, "wrong_why": {"ar": "لأن السلسلة تبدأ دائما بأكبر حدث.", "en": "Because a chain always starts with the biggest event."}},
+    {"id": "t4", "text": {"ar": "زجاجة مية وقعت ممكن توصل لانزلاق.", "en": "A dropped water bottle can lead to a slip."}, "why": {"ar": "المية على الأرض بتخليها زلقة.", "en": "Water on the floor makes it slippery."}, "wrong_why": {"ar": "لأن الزجاجة ثقيلة.", "en": "Because the bottle is heavy."}},
+    {"id": "t5", "text": {"ar": "لو شيلنا حلقة واحدة ممكن نوقف السلسلة.", "en": "Removing one link can stop the chain."}, "why": {"ar": "كده الحلقة اللي بعدها مالهاش سبب.", "en": "Then the next link has no cause."}, "wrong_why": {"ar": "لأن السلسلة تعمل بدون الحلقات.", "en": "Because a chain works without links."}},
+    {"id": "t6", "text": {"ar": "نقدر نكسر السلسلة من أول حلقة.", "en": "We can break a chain at its first link."}, "why": {"ar": "منبهين بيمنعوا الصحيان متأخر.", "en": "Two alarms stop the late wake-up."}, "wrong_why": {"ar": "لأن أول حلقة هي الأسهل دائما.", "en": "Because the first link is always the easiest."}},
+    {"id": "f1", "text": {"ar": "أول سبب عمل آخر نتيجة على طول.", "en": "The first cause directly made the last effect."}, "why": {"ar": "فيه حلقات بينهم.", "en": "There are links in between."}, "wrong_why": {"ar": "لأن الأسباب الأولى هي الأقوى.", "en": "Because first causes are the strongest."}},
+    {"id": "f2", "text": {"ar": "السلسلة ممكن تمشي بأي ترتيب.", "en": "A chain can go in any order."}, "why": {"ar": "كل حلقة محتاجة اللي قبلها.", "en": "Each link needs the one before it."}, "wrong_why": {"ar": "لأن الأحداث لا ترتبط بالوقت.", "en": "Because events do not follow time."}},
+    {"id": "f3", "text": {"ar": "الأتوبيس مشي، فالمنبه مرنش.", "en": "The bus left, so the alarm did not ring."}, "why": {"ar": "المنبه الأول والأتوبيس بعدين.", "en": "The alarm came first, the bus later."}, "wrong_why": {"ar": "لأن الأتوبيس أكبر من المنبه.", "en": "Because the bus is bigger than the alarm."}},
+    {"id": "f4", "text": {"ar": "نشر إشاعة مبيجرحش صاحب.", "en": "Sharing a rumour cannot hurt a friend."}, "why": {"ar": "الإشاعة ممكن توصل لزعل.", "en": "A rumour can lead to hurt feelings."}, "wrong_why": {"ar": "لأن الإشاعة مجرد كلام.", "en": "Because a rumour is only talk."}},
+    {"id": "f5", "text": {"ar": "حلقات السلسلة ملهاش أسباب.", "en": "The links of a chain have no causes."}, "why": {"ar": "كل حلقة سببها اللي قبلها.", "en": "Each link is caused by the one before."}, "wrong_why": {"ar": "لأن الأحداث تقع بالصدفة.", "en": "Because events happen by chance."}},
+    {"id": "f6", "text": {"ar": "عشان نوقف المشكلة نستنى آخر حلقة.", "en": "To stop a problem, wait for the last link."}, "why": {"ar": "بنوقفها بدري عند حلقة أولى.", "en": "We stop it early at an earlier link."}, "wrong_why": {"ar": "لأن آخر حلقة هي الأهم.", "en": "Because the last link is the most important."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الأرض مبلولة، الكوباية وقعت، الكوباية على حرف الطاولة. أول حلقة؟", "en": "Floor wet, glass fell, glass at table edge. First link?"}, "options": [{"id": "a", "text": {"ar": "كوب عند حافة الطاولة.", "en": "A glass at the table edge."}}, {"id": "b", "text": {"ar": "الكوب يسقط.", "en": "The glass falls."}}, {"id": "c", "text": {"ar": "الأرض تبتل.", "en": "The floor gets wet."}}], "answer": "a", "explain": {"ar": "الكوب عند الحافة هو اللي بدأ السلسلة.", "en": "The glass at the edge started the chain."}},
+    {"id": "c2", "stem": {"ar": "كتاب فضل على أرض المكتبة. أنهي حلقة محتملة بعده؟", "en": "A book is left on the library floor. Which link may come next?"}, "options": [{"id": "a", "text": {"ar": "المكتبة تحصل على لافتة جديدة.", "en": "The library gets a new sign."}}, {"id": "b", "text": {"ar": "الرف يصبح أطول.", "en": "The shelf gets taller."}}, {"id": "c", "text": {"ar": "قد يتعثر تلميذ بالكتاب.", "en": "A pupil may trip over it."}}], "answer": "c", "explain": {"ar": "الكتاب على الأرض ممكن يخلي حد يتعثر.", "en": "A book on the floor can trip someone."}},
+    {"id": "c3", "stem": {"ar": "في معرض العلوم: أنهي سلسلة ترتيبها منطقي؟", "en": "At the science fair: which chain has a sensible order?"}, "options": [{"id": "a", "text": {"ar": "ينسكب الماء، ثم تبتل الأرض، ثم ينزلق أحدهم.", "en": "Spill, then wet floor, then slip."}}, {"id": "b", "text": {"ar": "ينزلق أحدهم، ثم ينسكب الماء، ثم تبتل الأرض.", "en": "Slip, then spill, then wet floor."}}, {"id": "c", "text": {"ar": "تبتل الأرض، ثم ينزلق أحدهم، ثم ينسكب الماء.", "en": "Wet floor, then slip, then spill."}}], "answer": "a", "explain": {"ar": "الانسكاب بيبل الأرض، والأرض المبلولة بتخلي حد ينزلق.", "en": "A spill wets the floor, and a wet floor causes slips."}},
+    {"id": "c4", "stem": {"ar": "في العيادة اتسكبت مية على الأرض. إيه أحسن خطوة توقف السلسلة؟", "en": "Water spills in the clinic waiting room. Which step best stops the chain?"}, "options": [{"id": "a", "text": {"ar": "نكمل انتظارنا.", "en": "Keep waiting as we are."}}, {"id": "b", "text": {"ar": "نمسح الأرض فورا.", "en": "Wipe the floor at once."}}, {"id": "c", "text": {"ar": "نغلق غرفة الانتظار.", "en": "Close the waiting room."}}], "answer": "b", "explain": {"ar": "نشيل المية قبل ما حد ينزلق، فالسلسلة بتقف.", "en": "We remove the water before anyone slips, so the chain stops."}},
+    {"id": "c5", "stem": {"ar": "المنبه مرنش، فصحينا متأخر وفاتنا الأتوبيس. أنهي حل أحسن؟", "en": "The alarm failed, so we woke late and missed the bus. Which fix is best?"}, "options": [{"id": "a", "text": {"ar": "نجري إلى الأتوبيس.", "en": "Run to the bus."}}, {"id": "b", "text": {"ar": "نأخذ سيارة أجرة.", "en": "Take a taxi."}}, {"id": "c", "text": {"ar": "نضبط منبهين قبل النوم.", "en": "Set two alarms before bed."}}], "answer": "c", "explain": {"ar": "بنصلح أول حلقة في السلسلة.", "en": "We fix the first link in the chain."}},
+    {"id": "c6", "stem": {"ar": "أنهي جملة فيها حلقة صح؟", "en": "Which sentence has a correct link?"}, "options": [{"id": "a", "text": {"ar": "المنبه لم يرن، فاستيقظنا متأخرين.", "en": "The alarm did not ring, so we woke late."}}, {"id": "b", "text": {"ar": "استيقظنا متأخرين، فالمنبه لم يرن.", "en": "We woke late, so the alarm did not ring."}}, {"id": "c", "text": {"ar": "الأتوبيس ذهب، فاستيقظنا متأخرين.", "en": "The bus left, so we woke late."}}], "answer": "a", "explain": {"ar": "السبب الأول، وبعدين النتيجة.", "en": "The cause comes first, then the effect."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب سلسلة المنبه.", "en": "Order the alarm chain."}, "items": [{"id": "i1", "text": {"ar": "المنبه لم يرن.", "en": "The alarm did not ring."}}, {"id": "i2", "text": {"ar": "استيقظنا متأخرين.", "en": "We woke up late."}}, {"id": "i3", "text": {"ar": "خرجنا من البيت متأخرين.", "en": "We left home late."}}, {"id": "i4", "text": {"ar": "فاتنا الأتوبيس.", "en": "We missed the bus."}}]},
+    {"id": "q2", "stem": {"ar": "رتب سلسلة الإشاعة.", "en": "Order the rumour chain."}, "items": [{"id": "i1", "text": {"ar": "شخص ينشر إشاعة.", "en": "Someone shares a rumour."}}, {"id": "i2", "text": {"ar": "تصل الإشاعة إلى صديق.", "en": "The rumour reaches a friend."}}, {"id": "i3", "text": {"ar": "يتأذى الصديق.", "en": "The friend feels hurt."}}, {"id": "i4", "text": {"ar": "تصبح الصداقة متوترة.", "en": "The friendship becomes tense."}}]}
+   ],
+   "hints": [
+    {"ar": "اسأل: ماذا يجب أن يحدث قبل هذه الحلقة؟", "en": "Ask: what must happen before this link?"},
+    {"ar": "اختبر كل حلقة بكلمة فـ.", "en": "Test each link with the word so."},
+    {"ar": "فكر أين يمكن أن تتوقف السلسلة.", "en": "Think where the chain could stop."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن السلاسل؟", "en": "What did you learn about chains?"},
+    {"ar": "هتتتبع سلسلة إيه النهارده؟", "en": "Which chain will you trace today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "تحقيق على الشاطئ", "en": "Beach Investigation"},
+  "stem": {"ar": "قلعة الرمل وقعت. رتب خطوات التحقيق.", "en": "The sand castle fell. Order the investigation steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "انظر إلى ما حدث: القلعة وقعت.", "en": "See what happened: the castle fell."}},
+   {"id": "p2", "text": {"ar": "اسأل لماذا، وسجل ما حدث قبلها.", "en": "Ask why, and list what came before."}},
+   {"id": "p3", "text": {"ar": "اكتب ما حدث بعد وقوع القلعة.", "en": "Write what happened after the castle fell."}},
+   {"id": "p4", "text": {"ar": "رتب الأسباب والنتائج في سلسلة، وحدد أين توقفها.", "en": "Put causes and effects in one chain and choose where to stop it."}}
+  ],
+  "hints": [
+   {"ar": "كل خطوة تستخدم نتيجة الخطوة التي قبلها.", "en": "Each step uses the result of the one before."},
+   {"ar": "فكر: ماذا أحتاج قبل أن أتتبع السلسلة؟", "en": "Think: what do I need before I trace the chain?"}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "مطبخ البيت", "en": "Family kitchen"}, "stem": {"ar": "سبنا باب التلاجة مفتوح ساعة. أنهي نتيجة محتملة؟", "en": "The fridge door stayed open for an hour. Which effect is likely?"}, "options": [{"id": "a", "text": {"ar": "التلاجة تستهلك كهرباء أقل.", "en": "The fridge uses less power."}}, {"id": "b", "text": {"ar": "الأكل يسخن.", "en": "The food gets warm."}}, {"id": "c", "text": {"ar": "الأكل يتجمد أكثر.", "en": "The food freezes harder."}}], "answer": "b", "explain": {"ar": "الهوا الدافي بيدخل ويسخن الأكل.", "en": "Warm air comes in and warms the food."}},
+  {"id": "x2", "title": {"ar": "استوديو الألعاب", "en": "Game studio"}, "stem": {"ar": "اللعبة بتقف كل مرة بنضغط الزر الجديد. أنهي سبب نفحصه الأول؟", "en": "The game stops every time we press the new button. Which cause do we check first?"}, "options": [{"id": "a", "text": {"ar": "كود الزر الجديد.", "en": "The code of the new button."}}, {"id": "b", "text": {"ar": "لون الشعار.", "en": "The logo colour."}}, {"id": "c", "text": {"ar": "وقت فتح الاستوديو.", "en": "The studio's opening time."}}], "answer": "a", "explain": {"ar": "العطل بيحصل مع الزر نفسه، فهو مرتبط، مش بس قبله.", "en": "The crash happens with the button itself, so it is linked, not just earlier."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: منطقية أم غير منطقية.", "en": "Sort each sentence: sensible or not sensible."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "سبب ونتيجة منطقيان", "en": "Sensible cause and effect"}},
+   {"id": "no", "text": {"ar": "غير منطقي", "en": "Not sensible"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "عدم سقي الزرعة أسبوعين قد يجفف أوراقها.", "en": "No watering for two weeks can dry the leaves."}},
+   {"id": "m2", "text": {"ar": "لبست شرابا أحمر، فربح الفريق.", "en": "I wore red socks, so the team won."}},
+   {"id": "m3", "text": {"ar": "بسبب المطر الغزير، غرقت الشوارع.", "en": "Because of heavy rain, streets flooded."}},
+   {"id": "m4", "text": {"ar": "غرقت الشوارع، فنزل المطر.", "en": "Streets flooded, so it rained."}},
+   {"id": "m5", "text": {"ar": "المنبه عطل، فصحينا متأخرين، ففاتنا الأتوبيس.", "en": "The alarm failed, so we woke late and missed the bus."}},
+   {"id": "m6", "text": {"ar": "الأتوبيس ذهب، فالمنبه لم يرن.", "en": "The bus left, so the alarm did not ring."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "اسأل: هل السبب يأتي أولا ويرتبط بالنتيجة؟", "en": "Ask: does the cause come first and link?"},
+   {"ar": "تأكد من ترتيب الأحداث.", "en": "Check the order of the events."}
+  ]
+ }
+}

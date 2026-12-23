@@ -1,0 +1,755 @@
+{
+ "domain": "code",
+ "level": 8,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L08.s1",
+   "name": {
+    "ar": "يستخدم لو-وإلا",
+    "en": "Use if-else"
+   },
+   "card": {
+    "skill_id": "code.L08.s1",
+    "key_idea_en": "If-else checks a condition: when it is true one part runs, otherwise the else part runs.",
+    "key_idea_ar": "'لو وإلا' بتشوف الشرط: لو صح يشتغل جزء، ولو مش صح يشتغل جزء 'وإلا'.",
+    "why_it_matters_en": "Programs decide what to do in different situations with if-else.",
+    "why_it_matters_ar": "البرامج بتقرر تعمل إيه في كل موقف بـ 'لو وإلا'.",
+    "vocabulary": [
+     {
+      "en": "condition",
+      "ar": "شرط"
+     },
+     {
+      "en": "true",
+      "ar": "صح"
+     },
+     {
+      "en": "false",
+      "ar": "مش صح"
+     },
+     {
+      "en": "else",
+      "ar": "وإلا"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is 'it is night' true or false right now?",
+     "question_ar": "'دلوقتي بالليل' صح ولا مش صح؟",
+     "expected": "Depends on the time; the child answers true or false correctly."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L08.s1.1",
+      "belief_en": "After the if part runs, the else part runs too.",
+      "belief_ar": "بعد ما جزء 'لو' يشتغل، جزء 'وإلا' بيشتغل برضه.",
+      "fix_en": "Put a different sound in each part and trace with two values; only one sound each time."
+     },
+     {
+      "id": "mc.code.L08.s1.2",
+      "belief_en": "Else needs its own condition.",
+      "belief_ar": "'وإلا' محتاجة شرط لوحدها.",
+      "fix_en": "Show that else covers every case where the if-condition is false."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A ride at the amusement park: [if height > 120 then say 'You can ride!' else say 'Try the small train!'].",
+     "steps_en": [
+      "Eyad's height is 135: is 135 > 120? Yes, true. He sees 'You can ride!'.",
+      "Lojain's height is 115: is 115 > 120? No, false. She sees 'Try the small train!'.",
+      "Each child sees one message only."
+     ],
+     "answer_en": "135 → 'You can ride!'; 115 → 'Try the small train!'.",
+     "summary_ar": "إياد طوله 135 فيركب، ولجين 115 فتجرب القطر الصغير."
+    },
+    "concrete_representation": "A cardboard gate with a height line: children walk to one of two signs depending on yes or no.",
+    "transfer_contexts": [
+     "If the fridge has eggs, make an omelette; else, make ful.",
+     "If homework is done, play outside; else, finish homework first."
+    ],
+    "mastery_evidence": [
+     "Predicts which branch runs for given values.",
+     "Builds if-else to handle two cases in a game.",
+     "Explains when the else part runs."
+    ],
+    "accuracy_notes": [
+     "Exactly one branch runs each time.",
+     "Values used in examples are fictional; do not present real ride rules as facts."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "Brennan & Resnick 2012: concept 'conditionals'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L08.s2",
+   "name": {
+    "ar": "يستخدم المقارنات",
+    "en": "Use comparison operators"
+   },
+   "card": {
+    "skill_id": "code.L08.s2",
+    "key_idea_en": "Comparison operators (>, <, =) ask a true-or-false question about two values.",
+    "key_idea_ar": "علامات المقارنة (>، <، =) بتسأل سؤال إجابته صح أو مش صح عن قيمتين.",
+    "why_it_matters_en": "Comparisons are how a program checks scores, ages, time and more.",
+    "why_it_matters_ar": "المقارنة هي اللي بيها البرنامج يشوف النقط والسن والوقت.",
+    "vocabulary": [
+     {
+      "en": "greater than (>)",
+      "ar": "أكبر من"
+     },
+     {
+      "en": "less than (<)",
+      "ar": "أصغر من"
+     },
+     {
+      "en": "equal to (=)",
+      "ar": "يساوي"
+     },
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is bigger, 7 or 12?",
+     "question_ar": "مين أكبر: 7 ولا 12؟",
+     "expected": "12"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L08.s2.1",
+      "belief_en": "5 > 5 is true because they are the same size.",
+      "belief_ar": "5 > 5 صح عشان هما قد بعض.",
+      "fix_en": "Use a number line: 5 is not to the right of 5, so 5 > 5 is false; 5 = 5 is true."
+     },
+     {
+      "id": "mc.code.L08.s2.2",
+      "belief_en": "The arrow side of > points to the bigger number.",
+      "belief_ar": "سن العلامة بيشاور على الرقم الأكبر.",
+      "fix_en": "Use the 'open mouth' picture: the open side faces the bigger number; check with 9 > 4."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Children under 6 enter the zoo for free. Rule: [if age < 6 then 'Free' else 'Ticket'].",
+     "steps_en": [
+      "Age 4: 4 < 6 is true → Free.",
+      "Age 6: 6 < 6 is false → Ticket.",
+      "Age 9: 9 < 6 is false → Ticket."
+     ],
+     "answer_en": "Only age 4 is free; 6 and 9 need tickets.",
+     "summary_ar": "4 أصغر من 6 فمجاني، لكن 6 مش أصغر من 6 فمحتاج تذكرة."
+    },
+    "concrete_representation": "A number line on the floor; the child stands on both numbers and checks which is further right.",
+    "transfer_contexts": [
+     "Checking if there is more than 20 pounds left from pocket money.",
+     "Is the phone battery less than 20?"
+    ],
+    "mastery_evidence": [
+     "Evaluates >, <, = expressions correctly, including equal values.",
+     "Chooses the right operator for a rule written in words.",
+     "Explains the boundary case (e.g. 6 < 6 is false)."
+    ],
+    "accuracy_notes": [
+     "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+     "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-10",
+     "CSTA 2-AP-11",
+     "Brennan & Resnick 2012: concept 'operators'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L08.s3",
+   "name": {
+    "ar": "يجمع الشروط و/أو",
+    "en": "Combine conditions with and/or"
+   },
+   "card": {
+    "skill_id": "code.L08.s3",
+    "key_idea_en": "'and' is true only when both conditions are true; 'or' is true when at least one is true.",
+    "key_idea_ar": "'و' صح بس لو الشرطين صح؛ 'أو' صح لو واحد منهم على الأقل صح.",
+    "why_it_matters_en": "Real rules often need two conditions at once.",
+    "why_it_matters_ar": "قواعد كتير في الحياة محتاجة شرطين مع بعض.",
+    "vocabulary": [
+     {
+      "en": "and",
+      "ar": "و"
+     },
+     {
+      "en": "or",
+      "ar": "أو"
+     },
+     {
+      "en": "both",
+      "ar": "الاتنين"
+     },
+     {
+      "en": "at least one",
+      "ar": "واحد على الأقل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is 8 > 5 true or false?",
+     "question_ar": "8 > 5 صح ولا مش صح؟",
+     "expected": "True"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L08.s3.1",
+      "belief_en": "'or' means only one of them, not both.",
+      "belief_ar": "'أو' يعني واحد بس، مش الاتنين.",
+      "fix_en": "Fill a truth table: when both are true, 'or' is still true."
+     },
+     {
+      "id": "mc.code.L08.s3.2",
+      "belief_en": "Adding 'and' makes a rule easier to pass.",
+      "belief_ar": "لما أزود 'و' الشرط بيبقى أسهل.",
+      "fix_en": "Compare 'homework done' with 'homework done and room tidy': the second passes in fewer cases."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Anas may play football if (homework done) and (it is before sunset).",
+     "steps_en": [
+      "Case 1: homework done = true, before sunset = true → true and true = true. He plays.",
+      "Case 2: homework done = true, before sunset = false → false. He does not.",
+      "Now a door: open if (has card) or (guard says yes). Has card = false, guard says yes = true → true. The door opens."
+     ],
+     "answer_en": "'and' needed both true; 'or' needed just one.",
+     "summary_ar": "مع 'و' لازم الاتنين صح، ومع 'أو' كفاية واحد."
+    },
+    "concrete_representation": "Two light switches wired in a drawing: in series (and) the lamp needs both on; in parallel (or) one is enough.",
+    "transfer_contexts": [
+     "You can enter the pool if you can swim and an adult is there.",
+     "You can pay with cash or with a card."
+    ],
+    "mastery_evidence": [
+     "Completes a 4-row truth table for and / or.",
+     "Picks and or or to match a rule in words.",
+     "Predicts the result of a compound condition in a game."
+    ],
+    "accuracy_notes": [
+     "Logical 'or' is inclusive: true when both are true.",
+     "Use only names from names.json in examples."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-12",
+     "Brennan & Resnick 2012: concept 'operators'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L08.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L08.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L08.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L08.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L08.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L08.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+    "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L08.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+    "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L08.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+    "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L08.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+    "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L08.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Logical 'or' is inclusive: true when both are true.",
+    "Use only names from names.json in examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L08.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Logical 'or' is inclusive: true when both are true.",
+    "Use only names from names.json in examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L08.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Logical 'or' is inclusive: true when both are true.",
+    "Use only names from names.json in examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L08.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Logical 'or' is inclusive: true when both are true.",
+    "Use only names from names.json in examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L08.s1",
+    "code.L08.s2",
+    "code.L08.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts.",
+    "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+    "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one.",
+    "Logical 'or' is inclusive: true when both are true.",
+    "Use only names from names.json in examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L08.s1",
+    "code.L08.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts.",
+    "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+    "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L08.s3",
+    "code.L08.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Logical 'or' is inclusive: true when both are true.",
+    "Use only names from names.json in examples.",
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L08.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L08.s1",
+    "code.L08.s2",
+    "code.L08.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Exactly one branch runs each time.",
+    "Values used in examples are fictional; do not present real ride rules as facts.",
+    "In Scratch-like blocks '=' compares; in text code comparison is '==' (taught later).",
+    "5 > 5 is false; 'at least' needs > with one less, or a ≥ block if the platform has one.",
+    "Logical 'or' is inclusive: true when both are true.",
+    "Use only names from names.json in examples."
+   ]
+  }
+ ]
+}

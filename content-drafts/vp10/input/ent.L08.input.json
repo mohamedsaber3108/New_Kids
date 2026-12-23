@@ -1,0 +1,754 @@
+{
+ "domain": "ent",
+ "level": 8,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L08.s1",
+   "name": {
+    "ar": "مقابلات التعاطف",
+    "en": "Empathy interviews"
+   },
+   "card": {
+    "skill_id": "ent.L08.s1",
+    "key_idea_en": "An empathy interview is a short, respectful conversation to understand someone's experience. Ask about stories and feelings, listen more than you talk, and take notes.",
+    "key_idea_ar": "مقابلة التعاطف دردشة قصيرة باحترام عشان نفهم تجربة حد. اسأل عن مواقف ومشاعر، واسمع أكتر ما تتكلم، واكتب ملاحظات.",
+    "why_it_matters_en": "Interviews reveal hidden needs that observation alone can miss.",
+    "why_it_matters_ar": "المقابلات بتكشف احتياجات مستخبية الملاحظة لوحدها مش بتشوفها.",
+    "vocabulary": [
+     {
+      "en": "interview",
+      "ar": "مقابلة"
+     },
+     {
+      "en": "empathy",
+      "ar": "تعاطف"
+     },
+     {
+      "en": "notes",
+      "ar": "ملاحظات"
+     },
+     {
+      "en": "story",
+      "ar": "موقف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Give an example of an open question.",
+     "question_ar": "اديني مثال لسؤال مفتوح.",
+     "expected": "e.g. Tell me about the last time..."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L08.s1.1",
+      "belief_en": "The interview is to convince them my idea is great.",
+      "belief_ar": "المقابلة عشان أقنعه بفكرتي.",
+      "fix_en": "Do not mention your idea; aim to learn their experience."
+     },
+     {
+      "id": "mc.ent.L08.s1.2",
+      "belief_en": "One interview is enough.",
+      "belief_ar": "مقابلة واحدة كفاية.",
+      "fix_en": "Talk to 3-5 people; patterns appear across people."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Retaj interviews her aunt about buying bread.",
+     "steps_en": [
+      "Ask: 'Tell me about yesterday morning at the bakery.'",
+      "Follow up: 'How did you feel when the queue was long?'",
+      "Note: 'I come at 7 because the bread is fresh; I worry about being late for work.'"
+     ],
+     "answer_en": "Insight: freshness matters as much as speed.",
+     "summary_ar": "ريتاج عرفت من خالتها إن العيش الطازة مهم زي السرعة بالظبط."
+    },
+    "concrete_representation": "Role-play with a script card, then a simple notes sheet (said / did / felt).",
+    "transfer_contexts": [
+     "Interviewing a classmate about homework stress.",
+     "Interviewing a grandparent about phone use."
+    ],
+    "mastery_evidence": [
+     "Asks at least 3 open questions including a follow-up.",
+     "Records what was said, done and felt.",
+     "Finds one insight across interviews."
+    ],
+    "accuracy_notes": [
+     "Interview only known adults/peers with permission; never collect personal data in the app.",
+     "EntreComp: Working with others."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Working with others",
+     "EntreComp 2016: Spotting opportunities"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L08.s2",
+   "name": {
+    "ar": "يعرّف المشكلة",
+    "en": "Define the problem"
+   },
+   "card": {
+    "skill_id": "ent.L08.s2",
+    "key_idea_en": "Define the problem as a user need statement: '[User] needs a way to [need] because [insight].' It keeps the focus on people, not on a favourite solution.",
+    "key_idea_ar": "عرّف المشكلة بجملة احتياج: '[المستخدم] محتاج طريقة [الاحتياج] عشان [الاكتشاف].' دي بتخلينا مركزين على الناس مش على حل بنحبه.",
+    "why_it_matters_en": "A sharp definition leads to solutions that truly help.",
+    "why_it_matters_ar": "التعريف الواضح بيوصل لحلول بتساعد فعلًا.",
+    "vocabulary": [
+     {
+      "en": "define",
+      "ar": "يعرّف"
+     },
+     {
+      "en": "user",
+      "ar": "مستخدم"
+     },
+     {
+      "en": "need",
+      "ar": "احتياج"
+     },
+     {
+      "en": "insight",
+      "ar": "اكتشاف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What did Retaj learn from her aunt?",
+     "question_ar": "ريتاج عرفت إيه من خالتها؟",
+     "expected": "freshness matters as much as speed"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L08.s2.1",
+      "belief_en": "The problem statement can be 'We need an app'.",
+      "belief_ar": "المشكلة: 'محتاجين أبلكيشن'.",
+      "fix_en": "That is a solution; state the human need instead."
+     },
+     {
+      "id": "mc.ent.L08.s2.2",
+      "belief_en": "The broader the statement, the better.",
+      "belief_ar": "كل ما الجملة أوسع أحسن.",
+      "fix_en": "Narrow to a specific user and moment so ideas can be tested."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Write Retaj's need statement.",
+     "steps_en": [
+      "User: working parents who buy bread at 7 am.",
+      "Need: a way to get fresh bread without a long wait.",
+      "Insight: they worry about being late but want fresh bread."
+     ],
+     "answer_en": "'Working parents need a way to get fresh bread quickly because they must reach work on time.'",
+     "summary_ar": "الأهالي اللي بيشتغلوا محتاجين طريقة ياخدوا العيش طازة بسرعة عشان يلحقوا الشغل."
+    },
+    "concrete_representation": "Sentence strips with blanks for user/need/insight, then a written statement.",
+    "transfer_contexts": [
+     "Need statement for pupils who forget homework.",
+     "Need statement for older shoppers paying by phone."
+    ],
+    "mastery_evidence": [
+     "Writes a complete need statement.",
+     "Removes solutions from the statement.",
+     "Links the insight to interview evidence."
+    ],
+    "accuracy_notes": [
+     "EntreComp: Vision, Spotting opportunities.",
+     "Band B: sentence frames with scaffolds."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Vision",
+     "EntreComp 2016: Spotting opportunities"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L08.s3",
+   "name": {
+    "ar": "يولد حلولًا",
+    "en": "Ideate solutions"
+   },
+   "card": {
+    "skill_id": "ent.L08.s3",
+    "key_idea_en": "Ideate means generating many solutions for the need statement, then grouping similar ideas and choosing a few to try, using clear criteria.",
+    "key_idea_ar": "توليد الحلول يعني نطلع حلول كتير لجملة الاحتياج، ونجمع المتشابه، ونختار كام فكرة نجربها بمعايير واضحة.",
+    "why_it_matters_en": "Structured idea generation leads to more creative and usable solutions.",
+    "why_it_matters_ar": "توليد الأفكار المنظم بيوصل لحلول أكتر إبداعًا وقابلة للتنفيذ.",
+    "vocabulary": [
+     {
+      "en": "ideate",
+      "ar": "يولّد أفكار"
+     },
+     {
+      "en": "group",
+      "ar": "يجمّع"
+     },
+     {
+      "en": "criteria",
+      "ar": "معايير"
+     },
+     {
+      "en": "shortlist",
+      "ar": "قائمة مختصرة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Say the need statement about bread.",
+     "question_ar": "قول جملة احتياج العيش.",
+     "expected": "Working parents need a way to get fresh bread quickly..."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L08.s3.1",
+      "belief_en": "Quality comes from thinking of one perfect idea.",
+      "belief_ar": "الجودة من فكرة واحدة كاملة.",
+      "fix_en": "Generate 10+, then group and select."
+     },
+     {
+      "id": "mc.ent.L08.s3.2",
+      "belief_en": "Choose by votes only.",
+      "belief_ar": "أختار بالتصويت بس.",
+      "fix_en": "Use criteria: meets the need, doable, safe, fair; then vote."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ideas for fresh bread quickly.",
+     "steps_en": [
+      "List: pre-order sheet, ready bags by size, second window, delivery by neighbour teens, morning bread subscription.",
+      "Group: ordering ideas / queue ideas / delivery ideas.",
+      "Shortlist by criteria: pre-order sheet and ready bags."
+     ],
+     "answer_en": "5 ideas listed; 2 shortlisted to prototype.",
+     "summary_ar": "طلعنا 5 أفكار وجمعناهم واخترنا ورقة الطلب المسبق والأكياس الجاهزة."
+    },
+    "concrete_representation": "Sticky notes on a wall grouped by colour, then a criteria table with ticks.",
+    "transfer_contexts": [
+     "Solutions for a noisy classroom.",
+     "Solutions for wasted food at home."
+    ],
+    "mastery_evidence": [
+     "Generates at least 8 ideas.",
+     "Groups ideas meaningfully.",
+     "Selects using stated criteria."
+    ],
+    "accuracy_notes": [
+     "EntreComp: Creativity, Valuing ideas.",
+     "Ideas must be safe and legal for children to try in simulation."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Creativity",
+     "EntreComp 2016: Valuing ideas"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L08.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L08.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L08.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L08.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L08.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L08.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Vision, Spotting opportunities.",
+    "Band B: sentence frames with scaffolds."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L08.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Vision, Spotting opportunities.",
+    "Band B: sentence frames with scaffolds."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L08.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Vision, Spotting opportunities.",
+    "Band B: sentence frames with scaffolds."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L08.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "EntreComp: Vision, Spotting opportunities.",
+    "Band B: sentence frames with scaffolds."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L08.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity, Valuing ideas.",
+    "Ideas must be safe and legal for children to try in simulation."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L08.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity, Valuing ideas.",
+    "Ideas must be safe and legal for children to try in simulation."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L08.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity, Valuing ideas.",
+    "Ideas must be safe and legal for children to try in simulation."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L08.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity, Valuing ideas.",
+    "Ideas must be safe and legal for children to try in simulation."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L08.s1",
+    "ent.L08.s2",
+    "ent.L08.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others.",
+    "EntreComp: Vision, Spotting opportunities.",
+    "Band B: sentence frames with scaffolds.",
+    "EntreComp: Creativity, Valuing ideas.",
+    "Ideas must be safe and legal for children to try in simulation."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L08.s1",
+    "ent.L08.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others.",
+    "EntreComp: Vision, Spotting opportunities.",
+    "Band B: sentence frames with scaffolds."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L08.s3",
+    "ent.L08.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "EntreComp: Creativity, Valuing ideas.",
+    "Ideas must be safe and legal for children to try in simulation.",
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L08.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L08.s1",
+    "ent.L08.s2",
+    "ent.L08.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Interview only known adults/peers with permission; never collect personal data in the app.",
+    "EntreComp: Working with others.",
+    "EntreComp: Vision, Spotting opportunities.",
+    "Band B: sentence frames with scaffolds.",
+    "EntreComp: Creativity, Valuing ideas.",
+    "Ideas must be safe and legal for children to try in simulation."
+   ]
+  }
+ ]
+}

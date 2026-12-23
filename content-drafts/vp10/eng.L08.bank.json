@@ -1,0 +1,159 @@
+{
+ "domain": "eng",
+ "level": 8,
+ "skills": {
+  "eng.L08.s1": {
+   "intro": {"ar": "يلا نوصف الأشياء بالصفات!", "en": "Let's describe things with adjectives!"},
+   "worked": {"ar": "زياد بيقول: إت إز إي نويزي ماركت. ذا فروت إز فريش.", "en": "Ziad says: It is a noisy market. The fruit is fresh."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الصفة تصف الاسم.", "en": "An adjective describes a noun."}, "why": {"ar": "بيج وأولد تخبراننا عن البيت.", "en": "Big and old tell us about a house."}, "wrong_why": {"ar": "لأن الصفة تصف الحركة.", "en": "Because an adjective describes the action."}},
+    {"id": "t2", "text": {"ar": "في الإنجليزية تأتي الصفة قبل الاسم.", "en": "In English, the adjective comes before the noun."}, "why": {"ar": "نقول إي بيج هاوس، لا هاوس بيج.", "en": "We say a big house, not a house big."}, "wrong_why": {"ar": "لأن الإنجليزية تتبع ترتيب العربية هنا.", "en": "Because English follows Arabic order here."}},
+    {"id": "t3", "text": {"ar": "نستطيع أن نضع الصفة بعد إز.", "en": "We can also put the adjective after be."}, "why": {"ar": "ذا هاوس إز بيج تضع إز قبل الصفة.", "en": "The house is big puts be before the adjective."}, "wrong_why": {"ar": "لأن إز يجب أن تأتي بعد الصفة.", "en": "Because be must come after the adjective."}},
+    {"id": "t4", "text": {"ar": "الصفة لا تأخذ حرف س أبدا.", "en": "Adjectives never take -s."}, "why": {"ar": "الاسم وحده يأخذ حرف س: بيج هاوسيز.", "en": "Only the noun adds -s: big houses."}, "wrong_why": {"ar": "لأن الصفة يجب أن تطابق الاسم الجمع.", "en": "Because the adjective must match a plural noun."}},
+    {"id": "t5", "text": {"ar": "كلمة نيو هي عكس كلمة أولد في المعنى.", "en": "“New” is the opposite of “old”."}, "why": {"ar": "الشيء الجديد لم يكبر في العمر.", "en": "A new thing is not aged."}, "wrong_why": {"ar": "لأن كلمة نيو عكس كلمة بيج في المعنى.", "en": "Because new is the opposite of big."}},
+    {"id": "t6", "text": {"ar": "في “ذا فروت إز فريش” تأتي الصفة بعد إز.", "en": "In “The fruit is fresh”, the adjective follows is."}, "why": {"ar": "فريش تصف الفاكهة بعد إز.", "en": "Fresh describes the fruit after is."}, "wrong_why": {"ar": "لأن فريش هي الفعل هنا.", "en": "Because fresh is the verb here."}},
+    {"id": "f1", "text": {"ar": "عبارة “إي هاوس بيج” صحيحة.", "en": "“A house big” is correct English."}, "why": {"ar": "الترتيب الإنجليزي: إي بيج هاوس.", "en": "The English order is: a big house."}, "wrong_why": {"ar": "لأن العربية تقولها هكذا، فالإنجليزية كذلك.", "en": "Because Arabic says it that way, so English does too."}},
+    {"id": "f2", "text": {"ar": "نقول “تو بيجس هاوسيز”.", "en": "We say “two bigs houses”."}, "why": {"ar": "الاسم وحده يأخذ حرف س: تو بيج هاوسيز.", "en": "Only the noun adds -s: two big houses."}, "wrong_why": {"ar": "لأن كل كلمة في العبارة يجب أن تكون جمعا.", "en": "Because every word in the group must be plural."}},
+    {"id": "f3", "text": {"ar": "الصفات تصف الأفعال مثل ران وجامب.", "en": "Adjectives describe verbs like run and jump."}, "why": {"ar": "الصفات تصف الأسماء لا الحركات.", "en": "Adjectives describe nouns, not actions."}, "wrong_why": {"ar": "لأن الحركات تحتاج إلى وصف أيضا.", "en": "Because actions need description too."}},
+    {"id": "f4", "text": {"ar": "كلمة أولد تعني شخصا فقط، وليس شيئا.", "en": "“Old” means only a person, never a thing."}, "why": {"ar": "أولد تعني متقدما في العمر للناس وللأشياء.", "en": "Old means aged, for people and things."}, "wrong_why": {"ar": "لأن الأشياء لا تتقدم في العمر.", "en": "Because things do not get older."}},
+    {"id": "f5", "text": {"ar": "في “ذا ماركت إز نويزي” الصفة خطأ بعد إز.", "en": "In “The market is noisy”, the adjective is wrong after is."}, "why": {"ar": "بعد إز تأتي الصفة صحيحة: ذا ماركت إز نويزي.", "en": "After be, an adjective is correct: The market is noisy."}, "wrong_why": {"ar": "لأن الصفات تأتي قبل الاسم فقط.", "en": "Because adjectives only come before nouns."}},
+    {"id": "f6", "text": {"ar": "عبارة “إي بيوتيفل أولد هاوس” فيها ترتيب خطأ.", "en": "“A beautiful old house” has the wrong order."}, "why": {"ar": "الرأي يأتي قبل العمر: بيوتيفل ثم أولد.", "en": "Opinion comes before age: beautiful, then old."}, "wrong_why": {"ar": "لأن العمر يأتي أولا دائما.", "en": "Because age always comes first."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "أنهي عبارة صح؟", "en": "Which phrase is correct?"}, "options": [{"id": "a", "text": {"ar": "إي هاوس بيج", "en": "a house big"}}, {"id": "b", "text": {"ar": "إي بيج هاوس", "en": "a big house"}}, {"id": "c", "text": {"ar": "إي بيجس هاوس", "en": "a bigs house"}}], "answer": "b", "explain": {"ar": "الصفة بتيجي قبل الاسم من غير حرف س.", "en": "The adjective comes before the noun, with no -s."}},
+    {"id": "c2", "stem": {"ar": "في السوق بتوصف المكان. أنهي جملة صح؟", "en": "At the market, you describe the place. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "إت إز إي ماركت نويزي.", "en": "It is a market noisy."}}, {"id": "b", "text": {"ar": "إت إز نويزي إي ماركت.", "en": "It is noisy a market."}}, {"id": "c", "text": {"ar": "إت إز إي نويزي ماركت.", "en": "It is a noisy market."}}], "answer": "c", "explain": {"ar": "الصفة نويزي قبل الاسم ماركت.", "en": "The adjective noisy goes before the noun market."}},
+    {"id": "c3", "stem": {"ar": "في رحلة المدرسة بتوصف الأتوبيس. أنهي جملة صح؟", "en": "On the school trip, you describe the bus. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذا باس إز أولد.", "en": "The bus is old."}}, {"id": "b", "text": {"ar": "ذا باس أولد إز.", "en": "The bus old is."}}, {"id": "c", "text": {"ar": "ذا باس إز أولدز.", "en": "The bus is olds."}}], "answer": "a", "explain": {"ar": "بعد إز بتيجي الصفة من غير حرف س.", "en": "After is, the adjective comes with no -s."}},
+    {"id": "c4", "stem": {"ar": "على النيل، أنهي عبارة صح لبيوت كتير؟", "en": "On the Nile, which phrase is right for many houses?"}, "options": [{"id": "a", "text": {"ar": "تو بيجس هاوسيز", "en": "two bigs houses"}}, {"id": "b", "text": {"ar": "تو بيج هاوسيز", "en": "two big houses"}}, {"id": "c", "text": {"ar": "تو بيج هاوس", "en": "two big house"}}], "answer": "b", "explain": {"ar": "الاسم بس بياخد حرف س.", "en": "Only the noun takes -s."}},
+    {"id": "c5", "stem": {"ar": "في المزرعة بتوصف الحمار. أنهي جملة صح؟", "en": "On the farm, you describe the donkey. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذا دونكي بيج إز.", "en": "The donkey big is."}}, {"id": "b", "text": {"ar": "ذا دونكي إز بيجس.", "en": "The donkey is bigs."}}, {"id": "c", "text": {"ar": "ذا دونكي إز بيج.", "en": "The donkey is big."}}], "answer": "c", "explain": {"ar": "إز ثم الصفة، ومن غير حرف س.", "en": "Is, then the adjective, with no -s."}},
+    {"id": "c6", "stem": {"ar": "في عبارة “إي فريش آبل”، أنهي كلمة هي الصفة؟", "en": "In “a fresh apple”, which word is the adjective?"}, "options": [{"id": "a", "text": {"ar": "فريش", "en": "fresh"}}, {"id": "b", "text": {"ar": "إي فريش", "en": "a fresh"}}, {"id": "c", "text": {"ar": "آبل", "en": "apple"}}], "answer": "a", "explain": {"ar": "فريش بتصف التفاحة.", "en": "Fresh describes the apple."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتصف مكانا.", "en": "Order the steps to describe a place."}, "items": [{"id": "i1", "text": {"ar": "انظر إلى الشيء الذي تريد وصفه، مثل ماركت.", "en": "Look at the thing you want to describe, like a market."}}, {"id": "i2", "text": {"ar": "اختر له صفة، مثل نويزي.", "en": "Pick an adjective for it, like noisy."}}, {"id": "i3", "text": {"ar": "ضع الصفة قبل الاسم.", "en": "Put the adjective before the noun."}}, {"id": "i4", "text": {"ar": "قل الجملة كاملة.", "en": "Say the whole sentence."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأجزاء لتكون جملة.", "en": "Put the parts in order."}, "items": [{"id": "i1", "text": {"ar": "إت إز", "en": "It is"}}, {"id": "i2", "text": {"ar": "إي نويزي", "en": "a noisy"}}, {"id": "i3", "text": {"ar": "ماركت", "en": "market"}}]}
+   ],
+   "hints": [
+    {"ar": "ابحث عن الاسم أولا.", "en": "Look for the noun first."},
+    {"ar": "اسأل: أي كلمة تصفه؟", "en": "Ask: which word describes it?"},
+    {"ar": "انظر أين تقف الصفة.", "en": "Check where the adjective sits."}
+   ],
+   "reflect": [
+    {"ar": "ما الصفة التي تصف غرفتك؟", "en": "Which adjective describes your room?"},
+    {"ar": "أي مكان ستصفه اليوم؟", "en": "Which place will you describe today?"}
+   ]
+  },
+  "eng.L08.s2": {
+   "intro": {"ar": "يلا نقارن بين شيئين!", "en": "Let's compare two things!"},
+   "worked": {"ar": "برج القاهرة أطول من بيتي: ذا كايرو تاور إز تولر ذان ماي هاوس.", "en": "The Cairo Tower is taller than my house."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نستخدم المقارنة بين شيئين.", "en": "We use comparatives to compare two things."}, "why": {"ar": "البرج والبيت شيئان.", "en": "A tower and a house are two things."}, "wrong_why": {"ar": "لأن المقارنة تصف شيئا واحدا فقط.", "en": "Because comparatives describe one thing only."}},
+    {"id": "t2", "text": {"ar": "الصفة القصيرة تأخذ إر: تول تصير تولر.", "en": "Short adjectives add -er: tall becomes taller."}, "why": {"ar": "كلمة تول كلمة قصيرة.", "en": "Tall is a short word."}, "wrong_why": {"ar": "لأن كل صفة تأخذ إر.", "en": "Because every adjective adds -er."}},
+    {"id": "t3", "text": {"ar": "نستخدم ذان بعد صفة المقارنة.", "en": "We use than after a comparative."}, "why": {"ar": "نقول تولر ذان.", "en": "We say taller than."}, "wrong_why": {"ar": "لأن فروم تأتي بعد المقارنة.", "en": "Because from follows a comparative."}},
+    {"id": "t4", "text": {"ar": "الصفة الطويلة تستخدم مور: مور بيوتيفل.", "en": "Long adjectives use more: more beautiful."}, "why": {"ar": "كلمة بيوتيفل كلمة طويلة.", "en": "Beautiful is a long word."}, "wrong_why": {"ar": "لأن الكلمات الطويلة تأخذ إر أيضا.", "en": "Because long words add -er too."}},
+    {"id": "t5", "text": {"ar": "جود تصير بيتر.", "en": "Good becomes better."}, "why": {"ar": "جود كلمة شاذة.", "en": "Good is irregular."}, "wrong_why": {"ar": "لأن جود تتبع قاعدة إر: جودر.", "en": "Because good follows the -er rule: gooder."}},
+    {"id": "t6", "text": {"ar": "بيج تصير بيجر بحرف جي مضاعف.", "en": "Big becomes bigger, with a double g."}, "why": {"ar": "نضاعف الحرف الأخير في بيج.", "en": "We double the last letter in big."}, "wrong_why": {"ar": "لأننا نضيف حرف ر فقط.", "en": "Because we only add -r."}},
+    {"id": "f1", "text": {"ar": "نقول “مور تولر” لنقوي المقارنة.", "en": "“More taller” is a stronger comparison."}, "why": {"ar": "نستخدم واحدة فقط: تولر أو مور بيوتيفل، وليس الاثنتين معا.", "en": "Use one: taller or more beautiful, never both."}, "wrong_why": {"ar": "لأن مور تجعل الصفة أقوى.", "en": "Because more makes the adjective stronger."}},
+    {"id": "f2", "text": {"ar": "نقول “جودر” في المقارنة.", "en": "We say “gooder” for the comparison."}, "why": {"ar": "جود تصير بيتر، وهي شاذة.", "en": "Good becomes better, it is irregular."}, "wrong_why": {"ar": "لأن جود كلمة قصيرة مثل تول.", "en": "Because good is a short word, like tall."}},
+    {"id": "f3", "text": {"ar": "نقول “تولر فروم ماي هاوس”.", "en": "We say “taller from my house”."}, "why": {"ar": "الإنجليزية تستخدم ذان: تولر ذان.", "en": "English uses than: taller than."}, "wrong_why": {"ar": "لأن العربية تستخدم من، فالإنجليزية تستخدم فروم.", "en": "Because Arabic uses one small word, so English uses from."}},
+    {"id": "f4", "text": {"ar": "نكتب “إكسبنسيفر” لمقارنة إكسبنسيف.", "en": "We write “expensiver” for expensive."}, "why": {"ar": "الصفة الطويلة تستخدم مور: مور إكسبنسيف.", "en": "Long adjectives use more: more expensive."}, "wrong_why": {"ar": "لأن إر أسهل في النطق.", "en": "Because -er is easier to say."}},
+    {"id": "f5", "text": {"ar": "لمقارنة هابي نبقي حرف واي كما هو قبل إر.", "en": "To compare happy, we keep the y: happyer."}, "why": {"ar": "حرف واي في هابي يتحول إلى آي قبل إر.", "en": "Happy becomes happier: y changes to i."}, "wrong_why": {"ar": "لأن إضافة إر لا تغير أي حرف.", "en": "Because adding -er never changes a letter."}},
+    {"id": "f6", "text": {"ar": "المقارنة تقارن بين ثلاثة أشياء أو أكثر.", "en": "A comparative compares three or more things."}, "why": {"ar": "المقارنة تقارن بين شيئين.", "en": "A comparative compares two things."}, "wrong_why": {"ar": "لأن مور تعني كثيرا.", "en": "Because more means many."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "بتقارن برج وبيت. أنهي جملة صح؟", "en": "You compare a tower and a house. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذا تاور إز مور تول ذان ذا هاوس.", "en": "The tower is more tall than the house."}}, {"id": "b", "text": {"ar": "ذا تاور إز تولر ذان ذا هاوس.", "en": "The tower is taller than the house."}}, {"id": "c", "text": {"ar": "ذا تاور إز تولر فروم ذا هاوس.", "en": "The tower is taller from the house."}}], "answer": "b", "explain": {"ar": "تول قصيرة، فنقول تولر ذان.", "en": "Tall is short, so we say taller than."}},
+    {"id": "c2", "stem": {"ar": "في المخبز، أنهي مقارنة جود؟", "en": "At the bakery, which is the comparative of good?"}, "options": [{"id": "a", "text": {"ar": "جودر", "en": "gooder"}}, {"id": "b", "text": {"ar": "مور جود", "en": "more good"}}, {"id": "c", "text": {"ar": "بيتر", "en": "better"}}], "answer": "c", "explain": {"ar": "جود بتصير بيتر، دي شاذة.", "en": "Good becomes better, it is irregular."}},
+    {"id": "c3", "stem": {"ar": "في المتحف، أنهي جملة صح؟", "en": "At the museum, which sentence is correct?"}, "options": [{"id": "a", "text": {"ar": "ديس بكتشر إز مور بيوتيفل ذان ذات وان.", "en": "This picture is more beautiful than that one."}}, {"id": "b", "text": {"ar": "ديس بكتشر إز بيوتيفولر ذان ذات وان.", "en": "This picture is beautifuler than that one."}}, {"id": "c", "text": {"ar": "ديس بكتشر إز مور بيوتيفولر ذان ذات وان.", "en": "This picture is more beautifuler than that one."}}], "answer": "a", "explain": {"ar": "بيوتيفل طويلة، فنقول مور بيوتيفل.", "en": "Beautiful is long, so we say more beautiful."}},
+    {"id": "c4", "stem": {"ar": "في معسكر الصحراء النهار حار. أنهي جملة صح؟", "en": "At the desert camp, the day is hot. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذا داي إز هوتر بحرف تي واحد ذان ذا نايت.", "en": "The day is hoter than the night."}}, {"id": "b", "text": {"ar": "ذا داي إز هوتر بحرف تي مضاعف ذان ذا نايت.", "en": "The day is hotter than the night."}}, {"id": "c", "text": {"ar": "ذا داي إز هوتر فروم ذا نايت.", "en": "The day is hotter from the night."}}], "answer": "b", "explain": {"ar": "نضاعف حرف تي: هوتر.", "en": "We double the t: hotter."}},
+    {"id": "c5", "stem": {"ar": "أنهي جملة صح؟", "en": "Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "حقيبتي بيجر فروم تلك الحقيبة.", "en": "My bag is bigger from that bag."}}, {"id": "b", "text": {"ar": "حقيبتي مور بيجر ذان تلك الحقيبة.", "en": "My bag is more bigger than that bag."}}, {"id": "c", "text": {"ar": "حقيبتي بيجر ذان تلك الحقيبة.", "en": "My bag is bigger than that bag."}}], "answer": "c", "explain": {"ar": "بيجر وبعدها ذان.", "en": "Bigger, then than."}},
+    {"id": "c6", "stem": {"ar": "أنهي كلمة هي مقارنة باد؟", "en": "Which word is the comparative of bad?"}, "options": [{"id": "a", "text": {"ar": "ورس", "en": "worse"}}, {"id": "b", "text": {"ar": "بادر", "en": "badder"}}, {"id": "c", "text": {"ar": "مور باد", "en": "more bad"}}], "answer": "a", "explain": {"ar": "باد بتصير ورس، دي شاذة.", "en": "Bad becomes worse, it is irregular."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتقارن شيئين.", "en": "Order the steps to compare two things."}, "items": [{"id": "i1", "text": {"ar": "اختر الشيئين، مثل برج وبيت.", "en": "Pick the two things, like a tower and a house."}}, {"id": "i2", "text": {"ar": "اختر لهما صفة قصيرة، مثل تول.", "en": "Choose a short adjective for them, like tall."}}, {"id": "i3", "text": {"ar": "أضف إر: تولر.", "en": "Add -er: taller."}}, {"id": "i4", "text": {"ar": "أضف ذان والشيء الثاني.", "en": "Add than and the second thing."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأجزاء لتكون جملة.", "en": "Put the parts in order."}, "items": [{"id": "i1", "text": {"ar": "ذا تاور", "en": "The tower"}}, {"id": "i2", "text": {"ar": "إز تولر", "en": "is taller"}}, {"id": "i3", "text": {"ar": "ذان", "en": "than"}}, {"id": "i4", "text": {"ar": "ماي هاوس", "en": "my house"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى طول كلمة الصفة.", "en": "Look at the length of the adjective."},
+    {"ar": "فكر: كلمة قصيرة أم طويلة أم خاصة؟", "en": "Think: short word, long word, or a special word?"},
+    {"ar": "انظر إلى الكلمة الصغيرة بعدها.", "en": "Check the little word after it."}
+   ],
+   "reflect": [
+    {"ar": "ما الشيئان اللذان قارنت بينهما؟", "en": "Which two things did you compare?"},
+    {"ar": "أي مقارنة ستقولها اليوم؟", "en": "Which comparison will you say today?"}
+   ]
+  },
+  "eng.L08.s3": {
+   "intro": {"ar": "يلا نقول إيه الموجود في المكان!", "en": "Let's say what is in a place!"},
+   "worked": {"ar": "بسملة بتقول: ذير إز إي بيكري إن ماي ستريت. ذير آر 2 كافيز.", "en": "Basmala says: There is a bakery in my street. There are 2 cafes."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "نستخدم ذير إز مع شيء واحد.", "en": "We use There is for one thing."}, "why": {"ar": "الشيء الواحد يحتاج إز.", "en": "One thing needs is."}, "wrong_why": {"ar": "لأن إز للأماكن فقط.", "en": "Because is is only for places."}},
+    {"id": "t2", "text": {"ar": "نستخدم ذير آر مع أشياء كثيرة.", "en": "We use There are for many things."}, "why": {"ar": "الأشياء الكثيرة تحتاج آر.", "en": "Many things need are."}, "wrong_why": {"ar": "لأن آر للأشياء الكبيرة فقط.", "en": "Because are is only for big things."}},
+    {"id": "t3", "text": {"ar": "جملة “ذير إز إي بيد إن ماي روم” صحيحة.", "en": "“There is a bed in my room” is correct."}, "why": {"ar": "الإنجليزية تستخدم ذير إز لتقول إن الشيء موجود.", "en": "English uses there is to say something exists."}, "wrong_why": {"ar": "لأن الإنجليزية تقول إن ماي روم هاف إي بيد.", "en": "Because English says in my room have a bed."}},
+    {"id": "t4", "text": {"ar": "جملة “ذير آر 3 تشيرز” صحيحة.", "en": "“There are 3 chairs” is correct."}, "why": {"ar": "3 كراسي أشياء كثيرة، فنستخدم آر.", "en": "3 chairs are many, so we use are."}, "wrong_why": {"ar": "لأن الرقم 3 مفرد.", "en": "Because the number 3 is singular."}},
+    {"id": "t5", "text": {"ar": "نقول “ذير إز سام ميلك”.", "en": "We say “There is some milk.”"}, "why": {"ar": "اللبن لا يعد، فنستخدم إز.", "en": "Milk is uncountable, so we use is."}, "wrong_why": {"ar": "لأن اللبن أشياء كثيرة.", "en": "Because milk is many things."}},
+    {"id": "t6", "text": {"ar": "السؤال هو “إز ذير إي بارك؟”.", "en": "A question is “Is there a park?”"}, "why": {"ar": "إز تأتي قبل ذير.", "en": "Is goes before there."}, "wrong_why": {"ar": "لأن السؤال يحتاج كلمة دو.", "en": "Because the question needs do."}},
+    {"id": "f1", "text": {"ar": "جملة “إن ماي روم هاف إي بيد” صحيحة.", "en": "“In my room have a bed” is correct English."}, "why": {"ar": "نقول ذير إز إي بيد إن ماي روم.", "en": "We say: There is a bed in my room."}, "wrong_why": {"ar": "لأن العربية تقول في غرفتي سرير، فالإنجليزية تستخدم هاف.", "en": "Because Arabic says a bed is in my room, so English uses have."}},
+    {"id": "f2", "text": {"ar": "نقول “ذير إز 3 تشيرز”.", "en": "We say “There is 3 chairs”."}, "why": {"ar": "الأشياء الكثيرة تحتاج آر: ذير آر 3 تشيرز.", "en": "Many things need are: There are 3 chairs."}, "wrong_why": {"ar": "لأن إز صحيحة دائما بعد ذير.", "en": "Because is is always correct after there."}},
+    {"id": "f3", "text": {"ar": "جملة “ذير آر إي بارك” صحيحة.", "en": "“There are a park” is correct."}, "why": {"ar": "شيء واحد يحتاج إز: ذير إز إي بارك.", "en": "One thing needs is: There is a park."}, "wrong_why": {"ar": "لأن البارك مكان كبير.", "en": "Because a park is a big place."}},
+    {"id": "f4", "text": {"ar": "الإجابة القصيرة عن “إز ذير إي بارك؟” هي “ييس، ذير آر”.", "en": "The short answer to “Is there a park?” is “Yes, there are.”"}, "why": {"ar": "شيء واحد: ييس، ذير إز.", "en": "One thing: Yes, there is."}, "wrong_why": {"ar": "لأن ذير آر هي الإجابة القصيرة دائما.", "en": "Because there are is always the short answer."}},
+    {"id": "f5", "text": {"ar": "جملة “إز ذير إيني آبلز؟” صحيحة.", "en": "“Is there any apples?” is correct."}, "why": {"ar": "التفاح كثير: آر ذير إيني آبلز؟", "en": "Apples are many: Are there any apples?"}, "wrong_why": {"ar": "لأن إيني تجعل السؤال مفردا.", "en": "Because any makes the question singular."}},
+    {"id": "f6", "text": {"ar": "ذير آر تستخدم للأشخاص فقط.", "en": "“There are” is only used for people."}, "why": {"ar": "ذير آر تستخدم مع كل الأشياء الكثيرة.", "en": "There are is used for many things of any kind."}, "wrong_why": {"ar": "لأن آر تأتي مع الناس.", "en": "Because are goes with people."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "في الشارع مخبز واحد. أنهي جملة صح؟", "en": "A street has one bakery. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذير آر إي بيكري إن ماي ستريت.", "en": "There are a bakery in my street."}}, {"id": "b", "text": {"ar": "ذير إز إي بيكري إن ماي ستريت.", "en": "There is a bakery in my street."}}, {"id": "c", "text": {"ar": "إن ماي ستريت هاف إي بيكري.", "en": "In my street have a bakery."}}], "answer": "b", "explain": {"ar": "حاجة واحدة بتاخد ذير إز.", "en": "One thing takes there is."}},
+    {"id": "c2", "stem": {"ar": "في الشارع 2 كافيه. أنهي جملة صح؟", "en": "A street has 2 cafes. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذير إز 2 كافيز.", "en": "There is 2 cafes."}}, {"id": "b", "text": {"ar": "إز ذير 2 كافيز.", "en": "Is there 2 cafes."}}, {"id": "c", "text": {"ar": "ذير آر 2 كافيز.", "en": "There are 2 cafes."}}], "answer": "c", "explain": {"ar": "حاجات كتير بتاخد ذير آر.", "en": "Many things take there are."}},
+    {"id": "c3", "stem": {"ar": "في المكتبة بتسأل عن كتاب واحد. أنهي سؤال صح؟", "en": "At the library, you ask about one book. Which question is right?"}, "options": [{"id": "a", "text": {"ar": "إز ذير إي بوك أون ذا تيبل؟", "en": "Is there a book on the table?"}}, {"id": "b", "text": {"ar": "دو ذير إز إي بوك أون ذا تيبل؟", "en": "Do there is a book on the table?"}}, {"id": "c", "text": {"ar": "آر ذير إي بوك أون ذا تيبل؟", "en": "Are there a book on the table?"}}], "answer": "a", "explain": {"ar": "السؤال بيبدأ بـ إز ثم ذير.", "en": "The question starts with is, then there."}},
+    {"id": "c4", "stem": {"ar": "في المترو بتشوف ناس كتير. أنهي جملة صح؟", "en": "In the metro, you see many people. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذير إز ميني بيبل.", "en": "There is many people."}}, {"id": "b", "text": {"ar": "ذير آر ميني بيبل.", "en": "There are many people."}}, {"id": "c", "text": {"ar": "ذير إز إي ميني بيبل.", "en": "There is a many people."}}], "answer": "b", "explain": {"ar": "ناس كتير بتاخد ذير آر.", "en": "Many people take there are."}},
+    {"id": "c5", "stem": {"ar": "في معرض العلوم فيه مياه. أنهي جملة صح؟", "en": "At the science fair, you see some water. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذير إز سام واتر.", "en": "There is some water."}}, {"id": "b", "text": {"ar": "ذير آر سام واتر.", "en": "There are some water."}}, {"id": "c", "text": {"ar": "ذير آر سام واترز.", "en": "There are some waters."}}], "answer": "a", "explain": {"ar": "المياه ما بتتعدش، فبنقول إز.", "en": "Water is uncountable, so we say is."}},
+    {"id": "c6", "stem": {"ar": "في السوق بتسأل عن تفاح كتير. أنهي سؤال صح؟", "en": "At the market, you ask about many apples. Which question is right?"}, "options": [{"id": "a", "text": {"ar": "إز ذير إيني آبلز؟", "en": "Is there any apples?"}}, {"id": "b", "text": {"ar": "إز ذير أن آبلز؟", "en": "Is there an apples?"}}, {"id": "c", "text": {"ar": "آر ذير إيني آبلز؟", "en": "Are there any apples?"}}], "answer": "c", "explain": {"ar": "حاجات كتير بتبدأ بـ آر ذير.", "en": "Many things start with are there."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب الخطوات لتصف شارعك.", "en": "Order the steps to describe your street."}, "items": [{"id": "i1", "text": {"ar": "انظر إلى الأشياء في شارعك.", "en": "Look at the things in your street."}}, {"id": "i2", "text": {"ar": "قل هل كل شيء واحد أم كثير أم لا يعد.", "en": "Say if each thing is one, many, or not countable."}}, {"id": "i3", "text": {"ar": "اختر ذير إز أو ذير آر.", "en": "Choose There is or There are."}}, {"id": "i4", "text": {"ar": "أضف المكان: إن ماي ستريت.", "en": "Add the place: in my street."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأجزاء لتكون جملة.", "en": "Put the parts in order."}, "items": [{"id": "i1", "text": {"ar": "ذير آر", "en": "There are"}}, {"id": "i2", "text": {"ar": "3", "en": "3"}}, {"id": "i3", "text": {"ar": "تشيرز", "en": "chairs"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى الشيء: واحد أم كثير أم لا يعد؟", "en": "Look at the thing first: one, many, or not countable?"},
+    {"ar": "اسأل: هل هي واحدة أم كثيرة؟", "en": "Ask: is it one or many?"},
+    {"ar": "اجعل إز أو آر مناسبة للعدد.", "en": "Match is or are to the number."}
+   ],
+   "reflect": [
+    {"ar": "ماذا يوجد في غرفتك؟", "en": "What is there in your room?"},
+    {"ar": "أي مكان ستصفه بـ ذير إز وذير آر؟", "en": "Which place will you describe with there is and there are?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "بطاقة من الشاطئ", "en": "A beach postcard"},
+  "stem": {"ar": "اكتب بطاقة قصيرة عن الشاطئ.", "en": "Write a short postcard about the beach."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "قل ما على الشاطئ: ذير آر 3 بوتس.", "en": "Say what is at the beach: There are 3 boats."}},
+   {"id": "p2", "text": {"ar": "صف أحد القوارب بصفات: إي سمول أولد بوت.", "en": "Describe one boat with adjectives: a small old boat."}},
+   {"id": "p3", "text": {"ar": "قارن ذلك القارب بقارب آخر: سمولر ذان.", "en": "Compare that boat with another: smaller than."}},
+   {"id": "p4", "text": {"ar": "اقرأ بطاقتك لأحد أصدقائك.", "en": "Read your postcard to a friend."}}
+  ],
+  "hints": [
+   {"ar": "ابدأ بالعدد: واحد أم كثير؟", "en": "Start with the number: one or many?"},
+   {"ar": "تذكر الكلمة الصغيرة بعد المقارنة.", "en": "Remember the little word after the comparison."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "يوم إعادة التدوير", "en": "Recycling day"}, "stem": {"ar": "في يوم التدوير بتقارن بين كيسين. أنهي جملة صح؟", "en": "On recycling day, you compare two bags. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذا بلو باج إز بيجر ذان ذا ريد باج.", "en": "The blue bag is bigger than the red bag."}}, {"id": "b", "text": {"ar": "ذا بلو باج إز مور بيج ذان ذا ريد باج.", "en": "The blue bag is more big than the red bag."}}, {"id": "c", "text": {"ar": "ذا بلو باج إز بيجر فروم ذا ريد باج.", "en": "The blue bag is bigger from the red bag."}}], "answer": "a", "explain": {"ar": "بيج قصيرة، فنقول بيجر ذان.", "en": "Big is short, so we say bigger than."}},
+  {"id": "x2", "title": {"ar": "استوديو الألعاب", "en": "Game studio"}, "stem": {"ar": "في الاستوديو بتوصف الغرفة. أنهي جملة صح؟", "en": "At the game studio, you describe the room. Which sentence is right?"}, "options": [{"id": "a", "text": {"ar": "ذير إز 3 أولد كمبيوترز.", "en": "There is 3 old computers."}}, {"id": "b", "text": {"ar": "ذير آر 3 أولد كمبيوترز.", "en": "There are 3 old computers."}}, {"id": "c", "text": {"ar": "ذير آر 3 أولدز كمبيوترز.", "en": "There are 3 olds computers."}}], "answer": "b", "explain": {"ar": "كمبيوترز كتير بتاخد آر، والصفة من غير حرف س.", "en": "Many computers take are, and the adjective has no -s."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف الجمل الإنجليزية", "en": "Sort the sentences"},
+  "stem": {"ar": "صنف كل جملة: صحيحة أم تحتاج إلى إصلاح؟", "en": "Sort each sentence: correct or needs a fix."},
+  "targets": [{"id": "yes", "text": {"ar": "صحيحة", "en": "Correct"}}, {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs a fix"}}],
+  "items": [
+   {"id": "m1", "text": {"ar": "إت إز إي نويزي ماركت.", "en": "It is a noisy market."}},
+   {"id": "m2", "text": {"ar": "ذا تاور إز مور تولر ذان ذا هاوس.", "en": "The tower is more taller than the house."}},
+   {"id": "m3", "text": {"ar": "ذير آر 2 كافيز إن ماي ستريت.", "en": "There are 2 cafes in my street."}},
+   {"id": "m4", "text": {"ar": "آي سي إي هاوس بيج.", "en": "I see a house big."}},
+   {"id": "m5", "text": {"ar": "ماي باج إز بيجر ذان يور باج.", "en": "My bag is bigger than your bag."}},
+   {"id": "m6", "text": {"ar": "ذير إز 3 تشيرز إن ماي روم.", "en": "There is 3 chairs in my room."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "انظر إلى مكان الصفة وإلى حرف س.", "en": "Check where the adjective sits and any -s."},
+   {"ar": "تأكد من ذان ومن إز وآر مع العدد.", "en": "Check than, and is or are with the number."}
+  ]
+ }
+}
