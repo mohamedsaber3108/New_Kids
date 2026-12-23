@@ -57,8 +57,15 @@ export function grantPeriod(db, order, {id, now = new Date()}) {
   return {startsAt: start.toISOString(), endsAt: end.toISOString()};
 }
 
+/** The demo family of the owner (VP-9): a reserved address that cannot receive mail. It sees every level, so every screen can be tried with payments open. */
+export const DEMO_EMAIL = 'demo-family@usam-kids.invalid';
+export function isDemoFamily(db, guardianId) {
+  return !!guardianId && db.prepare('SELECT email FROM users WHERE id=?').get(guardianId)?.email === DEMO_EMAIL;
+}
+
 /** What a parent's family may do. With payments OFF nothing is limited. */
 export function entitlementOf(db, guardianId, {paymentsEnabled, now = new Date()}) {
+  if (isDemoFamily(db, guardianId)) return {paymentsEnabled: !!paymentsEnabled, mode: 'DEMO', planId: 'FAMILY', endsAt: null, levelsOpen: null, practicePerDay: null, maxChildren: null};
   const cur = currentPlan(db, guardianId, now);
   const plan = getPlan(db, cur.planId) || getPlan(db, 'FREE');
   if (!paymentsEnabled) return {paymentsEnabled: false, mode: 'FREE_ACCESS', planId: cur.planId, endsAt: cur.endsAt, levelsOpen: null, practicePerDay: null, maxChildren: null};

@@ -72,6 +72,17 @@ try {
   ok('the dashboard has no horizontal overflow', await overflow(page));
   if (shots) await page.screenshot({path: shots + '/admin-dashboard-en-1280.png', fullPage: false});
 
+  // ---------- 2b. the demo family card (VP-9): off until the flag is on, then one parent and four children, the password once
+  ok('the demo family card says the flag is off and the button is disabled', /flag off/.test(await page.locator('[data-testid=demo-family]').innerText()) && await page.getByRole('button', {name: 'Make or reset the demo family'}).isDisabled());
+  app.db.prepare("UPDATE feature_flags SET enabled=1 WHERE key='DEMO_FAMILY'").run();
+  await page.reload({waitUntil: 'networkidle'});
+  await page.waitForSelector('[data-testid=demo-family]', {timeout: 15000});
+  await page.getByRole('button', {name: 'Make or reset the demo family'}).click();
+  await page.waitForSelector('[data-testid=demo-password] code', {timeout: 15000});
+  ok('the demo family is made: four children, one in each band', await page.locator('[data-testid=demo-children] li').count() === 4 && new Set(await page.locator('[data-testid=demo-children] strong').allInnerTexts()).size === 4);
+  ok('the one-time password is shown and works for the demo parent', (await page.locator('[data-testid=demo-password] code').innerText()).length >= 20 && (await fetch(base + '/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json', Origin: base}, body: JSON.stringify({email: 'demo-family@usam-kids.invalid', password: await page.locator('[data-testid=demo-password] code').innerText()})})).status === 200);
+  app.db.prepare("UPDATE feature_flags SET enabled=0 WHERE key='DEMO_FAMILY'").run();
+
   // ---------- 3. the preview as a child: any band, nothing saved
   const before = {p: count('SELECT count(*) AS n FROM mission_step_progress'), e: count('SELECT count(*) AS n FROM learning_events'), l: count('SELECT count(*) AS n FROM learners')};
   await page.getByRole('button', {name: 'Preview as a child'}).click();
