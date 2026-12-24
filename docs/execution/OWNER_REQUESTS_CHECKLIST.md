@@ -25,7 +25,7 @@ Verified against the code on 2026-12-23 (main `18623f5` plus the PRs named in ea
 | A4 | Real 404 page and 404 status | DONE | merged #91; `tests/family-device-browser.e2e.mjs`; `docs/execution/evidence/VP-1/not-found-en-1280.png` |
 | A5 | No English labels on Arabic pages, no internal notes on public pages | DONE | merged #98; `tests/copy-lint.test.mjs` (INTERNAL_NOTES and eyebrow rules), `tests/brand-browser.e2e.mjs`; older pages: see A20 |
 | A6 | Try 3 missions per world without an account | DONE | merged #95; `tests/trial-browser.e2e.mjs`; `docs/execution/evidence/VP-2/trial-player-ar-390.png` |
-| A7 | Plans and prices: Free, Child 199/1,990 EGP, Family 299/2,990 EGP | DONE | merged #97; `tests/billing-browser.e2e.mjs`; `docs/execution/evidence/VP-3/pricing-open-en-1280.png`; payments stay closed until A8 |
+| A7 | Plans and prices (first version: Free, Child, Family) | PARTIAL | built in #97 and replaced on 2026-12-24 by the plans of H1; closed by VP-12 and VP-14 |
 | A8 | Card payment through Mastercard Gateway (MPGS), Bank of Alexandria, not Paymob | BLOCKED: O19 | merged #97 behind `PAYMENTS_ENABLED` OFF; `tests/billing.test.mjs` against a gateway stand-in; needs the bank test details typed on the server and one test payment (O19) |
 | A9 | One final logo, the best one | BLOCKED: O20 | merged #98; `docs/execution/evidence/VP-4/logo-sheet-1100.png`, `tests/usam-logo.test.mjs`; the owner must look and accept (O20) |
 | A10 | New fonts, bigger icons, drawn world icons | DONE | merged #98; `tests/brand-browser.e2e.mjs`; `docs/execution/evidence/VP-4/worlds-en-1280.png` |
@@ -122,6 +122,34 @@ Verified against the code on 2026-12-23 (main `18623f5` plus the PRs named in ea
 | E6 | Automatic nightly deploy | BLOCKED: O2 | scripts are on the server; the owner setup steps remain |
 | E7 | Kiro never stops until everything is finished; every report says what is left | PARTIAL | this file is the stop condition; every report starts with the two counts and ends with DEPLOY NOW or NO DEPLOY NEEDED; stays open until every row is DONE (closed by the last PR of VP-10 and T076) |
 | E8 | Disk on the build box (96% full) | BLOCKED: O5 | the owner decides the spend |
+
+## H. Owner orders of 2026-12-24 (upgrade kit v6.1)
+
+Phases, steps and specs are in `docs/execution/v6/`. Row ids use H because G is used by OPEN_GAPS.
+
+| # | Request | Status | Proof / what is missing |
+|---|---|---|---|
+| H1 | New plans Free, Plus, Pro and Max with the prices of 2026-12-24, for each child, with a sibling discount | NOT STARTED | VP-12 |
+| H2 | Admin changes every price, limit and feature of a plan, adds a plan and restores an old version, without a release | NOT STARTED | VP-12 |
+| H3 | The dollar price is the base; Egypt has its own price; every other currency is converted from the dollar | NOT STARTED | VP-13 |
+| H4 | The new plans on the landing page and the pricing page, showing only what works | NOT STARTED | VP-14 |
+| H5 | Seven worlds and one true number on every page; search engines can read the site | NOT STARTED | VP-11 |
+| H6 | Each world plays differently: variety rules for every new level | NOT STARTED | VP-11 |
+| H7 | A real game or project in every level, and the grand project | NOT STARTED | VP-15 |
+| H8 | Better delivery inside a mission: hint ladder, another explanation, mistake cards, teach a grown-up | NOT STARTED | VP-16 |
+| H9 | Assessments, the thinking map and a monthly report worth reading | NOT STARTED | VP-17 |
+| H10 | Azouz manages the journey, explains what he did and follows the permission ladder | NOT STARTED | VP-18 |
+| H11 | Family and growth features: family mission, siblings, book, gifts, pause, referral | NOT STARTED | VP-19 |
+| H12 | Live Azouz with guardrails, no model of our own | BLOCKED: O22 | VP-20; waits for the legal answer, the vault key (O11) and the owner |
+| H13 | Payments through Bank of Alexandria as the last step, with the new plans | BLOCKED: O23 | VP-21; waits for the bank answers, O19 and O21 |
+| H14 | The B2C part | BLOCKED: O24 | the owner will send more files; no work before that |
+| H15 | A finished mission counts everywhere: XP, badges, daily goal, family summary, monthly report | NOT STARTED | VP-11, step 03 |
+| H16 | A child starts at a level that fits their age, also from 11 to 15 | NOT STARTED | VP-11, step 04 |
+| H17 | Clean pages: Arabic names, an empty add-child form, the Azouz button covers nothing | NOT STARTED | VP-11, step 05 |
+| H18 | The mission screen fits a child: calm, touch in place of dropdown lists | NOT STARTED | VP-22, step 07 and 08 |
+| H19 | The reason after every answer | NOT STARTED | VP-22, step 09 |
+| H20 | Pictures drawn from data, and read it to me | NOT STARTED | VP-22, step 10 and 11 |
+| H21 | Levels 1 to 14 repaired with the new recipe, level 1 first | NOT STARTED | VP-23, step 14 and 15 |
 
 ## F. Owner items still open (from OWNER_NEEDED.md)
 
