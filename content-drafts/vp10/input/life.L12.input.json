@@ -1,0 +1,756 @@
+{
+ "domain": "life",
+ "level": 12,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L12.s1",
+   "name": {
+    "ar": "يوازن المقايضات",
+    "en": "Weigh trade-offs"
+   },
+   "card": {
+    "skill_id": "life.L12.s1",
+    "key_idea_en": "Every choice gives me something and costs me something; weighing the pros and cons helps me decide.",
+    "key_idea_ar": "كل اختيار بيديني حاجة وبياخد مني حاجة؛ لما أوزن المميزات والعيوب بقدر أقرر.",
+    "why_it_matters_en": "Seeing the trade-off makes hard choices clearer.",
+    "why_it_matters_ar": "لما أشوف المكسب والتمن، الاختيار الصعب بيبقى أوضح.",
+    "vocabulary": [
+     {
+      "en": "trade-off",
+      "ar": "مقايضة"
+     },
+     {
+      "en": "pro",
+      "ar": "ميزة"
+     },
+     {
+      "en": "con",
+      "ar": "عيب"
+     },
+     {
+      "en": "weigh",
+      "ar": "يوزن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a consequence?",
+     "question_ar": "يعني إيه نتيجة؟",
+     "expected": "Something that happens after a choice."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L12.s1.1",
+      "belief_en": "The option with more pros always wins.",
+      "belief_ar": "الاختيار اللي مميزاته أكتر هو اللي يكسب.",
+      "fix_en": "Some pros and cons matter more; give each a weight (1 to 3)."
+     },
+     {
+      "id": "mc.life.L12.s1.2",
+      "belief_en": "I can have everything without giving anything up.",
+      "belief_ar": "أقدر آخد كل حاجة من غير ما أسيب حاجة.",
+      "fix_en": "When two things are at the same time, choosing one means missing the other; that is the trade-off."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ziad can join football training or drawing class at the club; both are Sunday at 5 pm.",
+     "steps_en": [
+      "Football pros: friends, exercise (weight 3). Cons: tiring after school (weight 1).",
+      "Drawing pros: he loves it, calm (weight 3), a gallery at the end (weight 2). Cons: none of his friends are there (weight 1).",
+      "Football: 3 - 1 = 2. Drawing: 3 + 2 - 1 = 4.",
+      "He chooses drawing and plays football with friends on Fridays."
+     ],
+     "answer_en": "Drawing scores higher for him, and he finds another time for football.",
+     "summary_ar": "زياد وزن المميزات والعيوب واختار الرسم، والكورة يلعبها يوم الجمعة."
+    },
+    "concrete_representation": "A two-pan balance drawing with pros and cons as weights.",
+    "transfer_contexts": [
+     "Spending pocket money on a toy or a trip with friends.",
+     "Choosing which summer activity to join."
+    ],
+    "mastery_evidence": [
+     "Lists pros and cons for 2 options.",
+     "Adds weights and explains them.",
+     "States the trade-off in a sentence."
+    ],
+    "accuracy_notes": [
+     "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+     "Involve parents in decisions about activities and money."
+    ],
+    "source_refs": [
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L12.s2",
+   "name": {
+    "ar": "يراعي الآخرين",
+    "en": "Consider others"
+   },
+   "card": {
+    "skill_id": "life.L12.s2",
+    "key_idea_en": "Before I decide, I think about who else is affected and how they might feel.",
+    "key_idea_ar": "قبل ما أقرر بفكر مين كمان هيتأثر وهيحس بإيه.",
+    "why_it_matters_en": "Caring about others makes decisions fair and keeps relationships strong.",
+    "why_it_matters_ar": "لما أراعي غيري، القرار بيبقى عادل والعلاقات بتفضل قوية.",
+    "vocabulary": [
+     {
+      "en": "others",
+      "ar": "غيري"
+     },
+     {
+      "en": "affect",
+      "ar": "يأثر"
+     },
+     {
+      "en": "perspective",
+      "ar": "وجهة نظر"
+     },
+     {
+      "en": "fair",
+      "ar": "عادل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a trade-off?",
+     "question_ar": "يعني إيه مقايضة؟",
+     "expected": "Gaining one thing means giving up another."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L12.s2.1",
+      "belief_en": "If it is good for me, it is good for everyone.",
+      "belief_ar": "لو كويس ليا يبقى كويس للكل.",
+      "fix_en": "List everyone affected and ask how each one feels."
+     },
+     {
+      "id": "mc.life.L12.s2.2",
+      "belief_en": "I can always know how others feel without asking.",
+      "belief_ar": "أقدر أعرف غيري حاسس بإيه من غير ما أسأل.",
+      "fix_en": "Guess, then ask; people can feel differently than we expect."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Marina plans a birthday party and can invite 10 of the 11 girls in her class group.",
+     "steps_en": [
+      "Who is affected? The one girl not invited, the others, Marina.",
+      "How might the one girl feel? Left out and sad.",
+      "Options: invite all 11, invite a small group outside class, or invite 10.",
+      "She talks to her mum; they invite all 11."
+     ],
+     "answer_en": "Thinking of the girl who would be left out changes the plan.",
+     "summary_ar": "مارينا فكرت في البنت اللي مش هتتعزم، فعزمت الكل مع مامتها."
+    },
+    "concrete_representation": "A 'who's affected' circle map with the decision in the middle and people around it.",
+    "transfer_contexts": [
+     "Choosing music loudly late at night when neighbours sleep.",
+     "Picking teams at break time."
+    ],
+    "mastery_evidence": [
+     "Lists everyone affected by a decision.",
+     "Guesses and checks how others feel.",
+     "Changes a plan to be fairer."
+    ],
+    "accuracy_notes": [
+     "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+     "Use names only from names.json."
+    ],
+    "source_refs": [
+     "CASEL: Social awareness",
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L12.s3",
+   "name": {
+    "ar": "يتأمل النتائج",
+    "en": "Reflect on outcomes"
+   },
+   "card": {
+    "skill_id": "life.L12.s3",
+    "key_idea_en": "After a decision, I reflect: what happened, what went well, and what I would do differently next time.",
+    "key_idea_ar": "بعد ما أقرر بفكر: إيه اللي حصل، إيه اللي كان كويس، وهعمل إيه مختلف المرة الجاية.",
+    "why_it_matters_en": "Reflecting turns every decision into a lesson.",
+    "why_it_matters_ar": "التفكير بعد القرار بيخلي كل قرار درس.",
+    "vocabulary": [
+     {
+      "en": "reflect",
+      "ar": "يفكر بعدين"
+     },
+     {
+      "en": "outcome",
+      "ar": "نتيجة"
+     },
+     {
+      "en": "went well",
+      "ar": "كان كويس"
+     },
+     {
+      "en": "differently",
+      "ar": "بشكل مختلف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Who might be affected by your choice of game at break?",
+     "question_ar": "مين ممكن يتأثر باختيارك للعبة في الفسحة؟",
+     "expected": "Friends who play, and anyone left out."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L12.s3.1",
+      "belief_en": "Reflecting means thinking about what I did wrong only.",
+      "belief_ar": "التفكير بعد القرار يعني أدور على غلطاتي بس.",
+      "fix_en": "Always start with what went well, then one thing to change."
+     },
+     {
+      "id": "mc.life.L12.s3.2",
+      "belief_en": "If the outcome was bad, the decision was bad.",
+      "belief_ar": "لو النتيجة وحشة يبقى القرار كان وحش.",
+      "fix_en": "Sometimes good decisions have unlucky outcomes; look at the thinking, not just the result."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ziad chose drawing class (from his trade-off). After a month he reflects.",
+     "steps_en": [
+      "What happened: he went to 4 classes and finished 2 drawings.",
+      "What went well: he enjoyed it and made a new friend, Bishoy.",
+      "What was hard: he missed his old friends on Sundays.",
+      "Next time: he will check if a friend wants to join with him."
+     ],
+     "answer_en": "He keeps the good parts and plans one change.",
+     "summary_ar": "زياد فكر في اللي حصل واللي كان حلو، وهيعمل حاجة مختلفة المرة الجاية."
+    },
+    "concrete_representation": "A 3-box reflection card: what happened, what went well, next time.",
+    "transfer_contexts": [
+     "After a school trip, thinking about what to pack next time.",
+     "After a family game night, choosing new rules."
+    ],
+    "mastery_evidence": [
+     "Fills a 3-box reflection for a recent decision.",
+     "Names something that went well first.",
+     "Plans one change for next time."
+    ],
+    "accuracy_notes": [
+     "No shaming; reflection is private unless the child chooses to share.",
+     "Separate decision quality from luck."
+    ],
+    "source_refs": [
+     "CASEL: Self-awareness",
+     "CASEL: Responsible decision-making"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L12.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L12.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L12.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L12.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L12.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L12.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L12.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L12.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L12.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L12.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No shaming; reflection is private unless the child chooses to share.",
+    "Separate decision quality from luck."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L12.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No shaming; reflection is private unless the child chooses to share.",
+    "Separate decision quality from luck."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L12.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "No shaming; reflection is private unless the child chooses to share.",
+    "Separate decision quality from luck."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L12.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "No shaming; reflection is private unless the child chooses to share.",
+    "Separate decision quality from luck."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L12.s1",
+    "life.L12.s2",
+    "life.L12.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money.",
+    "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+    "Use names only from names.json.",
+    "No shaming; reflection is private unless the child chooses to share.",
+    "Separate decision quality from luck."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L12.s1",
+    "life.L12.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money.",
+    "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+    "Use names only from names.json."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L12.s3",
+    "life.L12.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nour",
+    "co": "azouz"
+   },
+   "accuracy_notes": [
+    "No shaming; reflection is private unless the child chooses to share.",
+    "Separate decision quality from luck.",
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L12.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L12.s1",
+    "life.L12.s2",
+    "life.L12.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nour",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "The scoring is a thinking tool, not a rule; feelings and family advice count too.",
+    "Involve parents in decisions about activities and money.",
+    "Respect family budgets and decisions; inviting everyone is one option, not a rule.",
+    "Use names only from names.json.",
+    "No shaming; reflection is private unless the child chooses to share.",
+    "Separate decision quality from luck."
+   ]
+  }
+ ]
+}

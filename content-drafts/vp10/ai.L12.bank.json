@@ -1,0 +1,246 @@
+{
+ "domain": "ai",
+ "level": 12,
+ "skills": {
+  "ai.L12.s1": {
+   "intro": {"ar": "أهلا! المشكلة الجيدة للذكاء الاصطناعي حقيقية ومحددة.", "en": "Hi! A good AI problem is real and specific."},
+   "worked": {"ar": "أدهم حول كومة حاجات ضايعة لمهمة واحدة. يصنف الصور لـ 3 أنواع.", "en": "Adham turned a pile of lost items into one task. Sort photos into 3 types."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المشكلة الجيدة للذكاء الاصطناعي حقيقية ومحددة.", "en": "A good AI problem is real and specific."}, "why": {"ar": "المهمة الواضحة أسهل في البناء والاختبار.", "en": "A clear task is easier to build and test."}, "wrong_why": {"ar": "لأن الأهداف الكبيرة تحتاج حواسيب أكبر.", "en": "Because big goals need bigger computers."}},
+    {"id": "t2", "text": {"ar": "يجب أن تساعد الأنماط في البيانات.", "en": "Patterns in data should be able to help."}, "why": {"ar": "الذكاء الاصطناعي يتعلم من أمثلة كثيرة.", "en": "AI learns from many examples."}, "wrong_why": {"ar": "لأن البيانات تجعل الذكاء واثقا.", "en": "Because data makes the AI feel sure."}},
+    {"id": "t3", "text": {"ar": "يجب أن يستطيع إنسان اكتشاف الأخطاء.", "en": "A person should be able to catch mistakes."}, "why": {"ar": "قد يصنف المساعد شيئا بالخطأ.", "en": "The helper may sort something wrongly."}, "wrong_why": {"ar": "لأن الناس أسرع من الحواسيب.", "en": "Because people are faster than computers."}},
+    {"id": "t4", "text": {"ar": "تصنيف صور الأشياء المفقودة لـ 3 أنواع مهمة جيدة.", "en": "Sorting lost-item photos into 3 types is a good task."}, "why": {"ar": "نستطيع التقاط صور كثيرة والمدرس يراجع.", "en": "We can take many photos and a teacher can check."}, "wrong_why": {"ar": "لأن الصور سهلة على الهواتف.", "en": "Because photos are easy to take on phones."}},
+    {"id": "t5", "text": {"ar": "ليست كل مشكلة تحتاج ذكاء اصطناعيا.", "en": "Not every problem needs AI."}, "why": {"ar": "قاعدة بسيطة أو إنسان قد يكون أفضل.", "en": "A simple rule or a person may be better."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي يعمل في مشاكل المدرسة فقط.", "en": "Because AI only works on school problems."}},
+    {"id": "t6", "text": {"ar": "هدف مثل تحسين المدرسة غامض جدا.", "en": "A goal like 'make school better' is too vague."}, "why": {"ar": "يجب أن يصبح مهمة محددة واحدة.", "en": "It needs to become one specific task."}, "wrong_why": {"ar": "لأن مشاكل المدرسة صغيرة جدا.", "en": "Because school problems are too small."}},
+    {"id": "f1", "text": {"ar": "الذكاء الاصطناعي يساعد في أي مشكلة.", "en": "AI can help with any problem."}, "why": {"ar": "بعض الأعمال ليست عملا للذكاء الاصطناعي.", "en": "Some jobs are not an AI job."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي يتعلم كل شيء بسرعة.", "en": "Because AI learns everything quickly."}},
+    {"id": "f2", "text": {"ar": "الهدف الكبير الغامض مشكلة جيدة للذكاء الاصطناعي.", "en": "A big vague goal is a good AI problem."}, "why": {"ar": "المهمة المحددة تعمل أفضل.", "en": "A specific task works better."}, "wrong_why": {"ar": "لأن الأهداف الكبيرة تظهر الطموح.", "en": "Because big goals show ambition."}},
+    {"id": "f3", "text": {"ar": "تحديد الصديق الجيد عمل مناسب للذكاء الاصطناعي.", "en": "Deciding who is a good friend is a good AI job."}, "why": {"ar": "لا يجوز أن يحكم الذكاء الاصطناعي على قيمة الناس.", "en": "AI should not judge people's worth."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي يعرف الناس من البيانات.", "en": "Because AI knows people from data."}},
+    {"id": "f4", "text": {"ar": "لا أحد يحتاج أن يراجع أخطاء الذكاء الاصطناعي.", "en": "No one needs to check the AI's mistakes."}, "why": {"ar": "يجب أن يكتشف إنسان الأخطاء.", "en": "A person should catch errors."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي نادرا ما يخطئ.", "en": "Because AI rarely makes mistakes."}},
+    {"id": "f5", "text": {"ar": "المساعد لا يحتاج بيانات ليتعلم الأنماط.", "en": "A helper needs no data to learn patterns."}, "why": {"ar": "هو يتعلم من أمثلة في البيانات.", "en": "It learns from examples in data."}, "wrong_why": {"ar": "لأن الأنماط مبنية فيه.", "en": "Because patterns are built in."}},
+    {"id": "f6", "text": {"ar": "القاعدة البسيطة أسوأ دائما من الذكاء الاصطناعي.", "en": "A simple rule is always worse than AI."}, "why": {"ar": "أحيانا تكون القاعدة أو الإنسان أفضل.", "en": "Sometimes a rule or a person is better."}, "wrong_why": {"ar": "لأن الذكاء الاصطناعي هو الأداة الأحدث.", "en": "Because AI is the newest tool."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "فلاح عايز مساعدة في تمييز الطماطم الناضجة من الخضراء في الصور. هل ده مناسب؟", "en": "A farmer wants help telling ripe tomatoes from green ones in photos. Is it a good AI task?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، المزارع لا تستخدم الذكاء الاصطناعي", "en": "No, farms cannot use AI"}},
+      {"id": "b", "text": {"ar": "نعم، محددة ولها بيانات صور", "en": "Yes, it is specific and has photo data"}},
+      {"id": "c", "text": {"ar": "لا، الطماطم صغيرة في الصور", "en": "No, tomatoes are too small in photos"}}], "answer": "b", "explain": {"ar": "مهمة محددة وفيها صور كتير.", "en": "It is a specific task with many photos."}},
+    {"id": "c2", "stem": {"ar": "أنهي هدف محدد كفاية للذكاء الاصطناعي؟", "en": "Which goal is specific enough for AI?"}, "options": [
+      {"id": "a", "text": {"ar": "نجعل المتحف أفضل", "en": "Make the museum better"}},
+      {"id": "b", "text": {"ar": "نكون مرشدا رائعا", "en": "Be a great guide"}},
+      {"id": "c", "text": {"ar": "نصنف صور الزوار للتماثيل والأواني", "en": "Sort visitor photos of statues and vases"}}], "answer": "c", "explain": {"ar": "ده مهمة واحدة واضحة.", "en": "This is one clear task."}},
+    {"id": "c3", "stem": {"ar": "أنهي عمل لا نعطيه لذكاء اصطناعي؟", "en": "Which job should not be given to an AI?"}, "options": [
+      {"id": "a", "text": {"ar": "تحديد أي طفل هو شخص جيد", "en": "Deciding which child is a good person"}},
+      {"id": "b", "text": {"ar": "عد الكرات من كل لون في الصور", "en": "Counting balls of each colour in photos"}},
+      {"id": "c", "text": {"ar": "تصنيف صور الزي حسب لون الفريق", "en": "Sorting kit photos by team colour"}}], "answer": "a", "explain": {"ar": "الذكاء الاصطناعي ميحكمش على قيمة الناس.", "en": "AI should not judge people's worth."}},
+    {"id": "c4", "stem": {"ar": "المخيم عايز برنامج ذكاء اصطناعي يصنف صور أدوات المخيم المفقودة. مين يلحق الأخطاء؟", "en": "A camp wants an AI to sort photos of lost camp items. Who should catch mistakes?"}, "options": [
+      {"id": "a", "text": {"ar": "لا أحد", "en": "Nobody"}},
+      {"id": "b", "text": {"ar": "قائد المخيم", "en": "A camp leader"}},
+      {"id": "c", "text": {"ar": "الذكاء الاصطناعي نفسه", "en": "The AI itself"}}], "answer": "b", "explain": {"ar": "لازم إنسان يراجع الأخطاء.", "en": "A person must check the mistakes."}},
+    {"id": "c5", "stem": {"ar": "إيه اللي يخلي الهدف محددا؟", "en": "What makes a goal specific?"}, "options": [
+      {"id": "a", "text": {"ar": "أنه كبير ومثير", "en": "It is big and exciting"}},
+      {"id": "b", "text": {"ar": "أن فيه أجزاء كثيرة معا", "en": "It has many parts at once"}},
+      {"id": "c", "text": {"ar": "أنه مهمة واحدة واضحة", "en": "It is one clear task"}}], "answer": "c", "explain": {"ar": "المحدد هو مهمة واحدة واضحة.", "en": "Specific means one clear task."}},
+    {"id": "c6", "stem": {"ar": "حد من صحابنا بيقول الذكاء الاصطناعي يحل كل مشاكل المزرعة. نقول إيه؟", "en": "A friend says AI can fix every farm problem. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، ليست كل مشكلة تحتاجه", "en": "No, not every problem needs AI"}},
+      {"id": "b", "text": {"ar": "نعم، يحل كل شيء", "en": "Yes, AI fixes everything"}},
+      {"id": "c", "text": {"ar": "نعم، للمزارع الكبيرة فقط", "en": "Yes, but only big farms"}}], "answer": "a", "explain": {"ar": "أحيانا قاعدة أو إنسان أحسن.", "en": "Sometimes a rule or a person is better."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات قمع المشكلة كما في مثال أدهم.", "en": "Order the problem funnel steps, as in Adham's example."}, "items": [
+      {"id": "i1", "text": {"ar": "نبدأ بمشكلة حقيقية", "en": "Start with a real problem"}},
+      {"id": "i2", "text": {"ar": "نجعلها مهمة محددة", "en": "Make it one specific task"}},
+      {"id": "i3", "text": {"ar": "نتأكد أننا نستطيع جمع بيانات", "en": "Check we can get data"}},
+      {"id": "i4", "text": {"ar": "ثم نقرر من يلحق أخطاءه", "en": "Then decide who catches its mistakes"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات تحويل هدف غامض لمهمة.", "en": "Order the steps to turn a vague goal into a task."}, "items": [
+      {"id": "i1", "text": {"ar": "نبدأ بهدف غامض مثل تحسين المدرسة", "en": "Start with a vague goal like 'make school better'"}},
+      {"id": "i2", "text": {"ar": "نجد مشكلة حقيقية، مثل الأشياء المفقودة", "en": "Find one real problem, like lost items"}},
+      {"id": "i3", "text": {"ar": "نختار مهمة: تصنيف صور الأشياء المفقودة", "en": "Choose one task: sort lost-item photos"}},
+      {"id": "i4", "text": {"ar": "نحدد الأنواع: زجاجة وجاكيت وشنطة", "en": "Pick the types: bottle, jacket, bag"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر ماذا سيفعل المساعد فعلا.", "en": "Look at what the helper would actually do."},
+    {"ar": "هيا نفكر في البيانات التي نستطيع جمعها.", "en": "Think about the data we could collect."},
+    {"ar": "هيا نفكر من ينظر في النتائج.", "en": "Think about who looks at the results."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن اختيار المشكلة؟", "en": "What did you learn about choosing a problem?"},
+    {"ar": "هتحول أنهي هدف كبير لمهمة محددة؟", "en": "Which big goal will you turn into a specific task?"}
+   ]
+  },
+  "ai.L12.s2": {
+   "intro": {"ar": "أهلا! نصمم المدخلات والمخرجات قبل ما نبني.", "en": "Hi! Design the inputs and outputs first."},
+   "worked": {"ar": "أدهم اختار المدخل: صورة واحدة واضحة. المخرج: زجاجة أو جاكيت أو شنطة أو مش متأكد.", "en": "Adham chose input: one clear photo. Output: bottle, jacket, bag or not sure."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "المدخل هو ما يدخل إلى المساعد.", "en": "An input is what goes into the helper."}, "why": {"ar": "عند أدهم هو صورة واحدة لشيء واحد.", "en": "For Adham it is one photo of one item."}, "wrong_why": {"ar": "لأن المساعد يقرره لاحقا.", "en": "Because the helper decides it later."}},
+    {"id": "t2", "text": {"ar": "المخرج هو ما يخرج من المساعد.", "en": "An output is what comes out of the helper."}, "why": {"ar": "هو تصنيف مثل زجاجة أو جاكيت.", "en": "It is a label like bottle or jacket."}, "wrong_why": {"ar": "لأن المخرجات أرقام دائما.", "en": "Because outputs are always numbers."}},
+    {"id": "t3", "text": {"ar": "نصمم المدخلات والمخرجات قبل البناء.", "en": "We design inputs and outputs before building."}, "why": {"ar": "عندها يسهل اختبار المساعد.", "en": "Then the helper is easy to test."}, "wrong_why": {"ar": "لأن أداة البناء تحتاجها أولا.", "en": "Because the building tool needs it first."}},
+    {"id": "t4", "text": {"ar": "شروط المدخل قد تكون: صورة واضحة، شيء واحد، إضاءة جيدة.", "en": "Input rules can say: clear photo, one item, good light."}, "why": {"ar": "الصور المظلمة والمهزوزة تربك المساعد.", "en": "Dark, blurry photos confuse the helper."}, "wrong_why": {"ar": "لأن الشروط تجعل الصور أكبر.", "en": "Because rules make photos bigger."}},
+    {"id": "t5", "text": {"ar": "المخرجات تأتي من قائمة مغلقة من الخيارات.", "en": "Outputs come from a closed list of choices."}, "why": {"ar": "المساعد يعطي تصنيفا واحدا مسموحا فقط.", "en": "The helper gives only one allowed label."}, "wrong_why": {"ar": "لأن المساعد يختار أي كلمة يحبها.", "en": "Because the helper picks any word it likes."}},
+    {"id": "t6", "text": {"ar": "مخرج غير متأكد تصميم جيد.", "en": "A 'not sure' output is good design."}, "why": {"ar": "يستطيع إنسان معالجة الحالات غير الواضحة.", "en": "A person can handle unclear cases."}, "wrong_why": {"ar": "لأنه يجعل المساعد أسرع.", "en": "Because it makes the helper faster."}},
+    {"id": "f1", "text": {"ar": "المخرج قد يكون أي شيء يريده المساعد.", "en": "The output can be anything the helper wants."}, "why": {"ar": "المسموح فقط التصنيفات في القائمة.", "en": "Only labels on the list are allowed."}, "wrong_why": {"ar": "لأن المساعدين مبدعون.", "en": "Because helpers are creative."}},
+    {"id": "f2", "text": {"ar": "المدخلات لا تحتاج شروطا.", "en": "Inputs do not need rules."}, "why": {"ar": "صورة مظلمة ومهزوزة قد تعطل المساعد.", "en": "A dark, blurry photo can break the helper."}, "wrong_why": {"ar": "لأن المساعدين يقبلون كل صورة.", "en": "Because helpers accept every photo."}},
+    {"id": "f3", "text": {"ar": "المساعد لا يحتاج أبدا إلى مخرج غير متأكد.", "en": "A helper never needs a 'not sure' output."}, "why": {"ar": "الحالات غير الواضحة تحتاج إنسانا.", "en": "Unclear cases need a person."}, "wrong_why": {"ar": "لأن المساعد واثق دائما.", "en": "Because the helper is always sure."}},
+    {"id": "f4", "text": {"ar": "نصمم المدخلات والمخرجات بعد بناء المساعد.", "en": "We design inputs and outputs after the helper is built."}, "why": {"ar": "نصممها قبل البناء.", "en": "We design them before building."}, "wrong_why": {"ar": "لأن الاختبارات تبين ما نصممه.", "en": "Because tests show what to design."}},
+    {"id": "f5", "text": {"ar": "صورة فيها ثلاثة أشياء مدخل جيد لمساعد الأشياء المفقودة.", "en": "A photo with three items in it is a good input for the helper."}, "why": {"ar": "المدخل صورة واحدة لشيء واحد.", "en": "One photo of one item is the input."}, "wrong_why": {"ar": "لأن الأشياء الأكثر في الصورة تعطي معلومات أكثر.", "en": "Because more items in a photo give more information."}},
+    {"id": "f6", "text": {"ar": "قائمة المخرجات تبقى مفتوحة لأي كلمة جديدة.", "en": "The output list should stay open for any new word."}, "why": {"ar": "القائمة المغلقة أسهل في الاختبار.", "en": "A closed list is easier to test."}, "wrong_why": {"ar": "لأن الكلمات الجديدة تجعله أذكى.", "en": "Because new words make the helper smarter."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "مساعد المترو بياخد محطة بداية ومحطة نهاية. إيه مخرج جيد؟", "en": "A metro helper gets a start station and an end station. What is a good output?"}, "options": [
+      {"id": "a", "text": {"ar": "صورة القطار", "en": "A picture of the train"}},
+      {"id": "b", "text": {"ar": "تاريخ المحطة", "en": "The station's history"}},
+      {"id": "c", "text": {"ar": "الخط وعدد المحطات", "en": "The line and number of stops"}}], "answer": "c", "explain": {"ar": "المخرج المفيد هو الخط وعدد المحطات.", "en": "A useful output is the line and number of stops."}},
+    {"id": "c2", "stem": {"ar": "مساعد الكتب يصنف الصور إلى كوميكس أو قصص أو علوم. أنهي واحد مخرج؟", "en": "Our helper sorts book photos into comics, stories or science. Which is an output?"}, "options": [
+      {"id": "a", "text": {"ar": "علوم", "en": "Science"}},
+      {"id": "b", "text": {"ar": "صورة لرف الكتب", "en": "A photo of a library shelf"}},
+      {"id": "c", "text": {"ar": "إضاءة الصورة", "en": "The photo's light"}}], "answer": "a", "explain": {"ar": "علوم تصنيف من القائمة.", "en": "'Science' is a label from the list."}},
+    {"id": "c3", "stem": {"ar": "أنهي شرط للمدخل يفيد مساعد الأشياء المفقودة؟", "en": "Which input rule helps the lost-items helper?"}, "options": [
+      {"id": "a", "text": {"ar": "أي صورة حتى المهزوزة", "en": "Any photo, even blurry"}},
+      {"id": "b", "text": {"ar": "صورة واضحة لشيء واحد", "en": "One clear photo of one item"}},
+      {"id": "c", "text": {"ar": "صورة فيها أشياء كثيرة", "en": "A photo with many items"}}], "answer": "b", "explain": {"ar": "صورة واضحة لشيء واحد أحسن.", "en": "One clear photo of one item works best."}},
+    {"id": "c4", "stem": {"ar": "المساعد مش قادر يعرف الإجابة من الصورة. يدي إيه؟", "en": "A helper cannot tell the answer from the photo. What should it give?"}, "options": [
+      {"id": "a", "text": {"ar": "تخمينا حتى لو لم يتأكد", "en": "A guess, even if unsure"}},
+      {"id": "b", "text": {"ar": "تصنيفا عشوائيا من القائمة", "en": "A random label from the list"}},
+      {"id": "c", "text": {"ar": "غير متأكد، وإنسان يراجع", "en": "Not sure; a person checks"}}], "answer": "c", "explain": {"ar": "مش متأكد بيخلي إنسان يراجع.", "en": "'Not sure' lets a person check."}},
+    {"id": "c5", "stem": {"ar": "المساعد قال شمسية. المسموح: زجاجة وجاكيت وشنطة وغير متأكد. إيه المشكلة؟", "en": "The helper says 'umbrella'. Allowed: bottle, jacket, bag, not sure. What is wrong?"}, "options": [
+      {"id": "a", "text": {"ar": "المخرج ليس في القائمة المسموحة", "en": "The output is not on the allowed list"}},
+      {"id": "b", "text": {"ar": "الصورة واضحة جدا", "en": "The photo is too clear"}},
+      {"id": "c", "text": {"ar": "المساعد أعطى تصنيفا واحدا فقط", "en": "The helper gave only one label"}}], "answer": "a", "explain": {"ar": "المخرج لازم يكون من القائمة.", "en": "An output must be from the list."}},
+    {"id": "c6", "stem": {"ar": "مساعد الواجب بياخد المواد ومواعيد التسليم. إيه مخرج جيد؟", "en": "A homework helper takes subjects and due dates. What is a good output?"}, "options": [
+      {"id": "a", "text": {"ar": "معلومة عشوائية", "en": "A random fact"}},
+      {"id": "b", "text": {"ar": "خطة للأسبوع", "en": "A plan for the week"}},
+      {"id": "c", "text": {"ar": "صورة المعلم", "en": "A photo of the teacher"}}], "answer": "b", "explain": {"ar": "الخطة هي المخرج المفيد.", "en": "A plan is the useful output."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب خطوات تصميم مساعد أدهم.", "en": "Order the steps to design Adham's helper."}, "items": [
+      {"id": "i1", "text": {"ar": "نقرر المدخل وشرطه: صورة واحدة واضحة، إضاءة جيدة", "en": "Decide the input and its rule: one clear photo, good light"}},
+      {"id": "i2", "text": {"ar": "نكتب المخرجات المسموحة، ومنها غير متأكد", "en": "List the allowed outputs, including 'not sure'"}},
+      {"id": "i3", "text": {"ar": "نضيف ملاحظة للمدرس عن الصندوق", "en": "Add a note telling the teacher which box"}},
+      {"id": "i4", "text": {"ar": "نختبر بـ 3 صور", "en": "Test with 3 photos"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات اختبار التصميم.", "en": "Order the steps to test the design."}, "items": [
+      {"id": "i1", "text": {"ar": "نلتقط صورة اختبار", "en": "Take a test photo"}},
+      {"id": "i2", "text": {"ar": "نمررها على المساعد", "en": "Run it through the helper"}},
+      {"id": "i3", "text": {"ar": "نقرأ المخرج", "en": "Read the output"}},
+      {"id": "i4", "text": {"ar": "نتأكد أنه تصنيف مسموح", "en": "Check it is an allowed label"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر ماذا يدخل وماذا يخرج.", "en": "Look at what goes in and what comes out."},
+    {"ar": "هيا نفكر في الإجابات التي يسمح بها المساعد.", "en": "Think about which replies the helper may give."},
+    {"ar": "هيا نفكر في الحالات غير الواضحة.", "en": "Think about the unclear cases."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن المدخلات والمخرجات؟", "en": "What did you learn about inputs and outputs?"},
+    {"ar": "هتصمم مساعدا بأنهي مدخل ومخرج؟", "en": "Which input and output will you design?"}
+   ]
+  },
+  "ai.L12.s3": {
+   "intro": {"ar": "أهلا! قول بصراحة إيه اللي مساعدك يقدر وما يقدرش عليه.", "en": "Hi! Say honestly what your helper can and cannot do."},
+   "worked": {"ar": "مساعد أدهم جاب 8 صح من 10. لخبط بين الشنط والجواكت الغامقة.", "en": "Adham's helper got 8 of 10 right. It mixed up dark bags and jackets."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الملخص الصادق يقول ما يستطيع المساعد فعله.", "en": "An honest summary says what the helper can do."}, "why": {"ar": "عندها يعرف الناس كيف يستخدمونه.", "en": "People then know how to use it."}, "wrong_why": {"ar": "لأن الملخصات الصادقة أقصر.", "en": "Because honest summaries are shorter."}},
+    {"id": "t2", "text": {"ar": "الملخص الصادق يقول أيضا ما يخطئ فيه المساعد.", "en": "It also says what the helper gets wrong."}, "why": {"ar": "مساعد أدهم لخبط بين الشنط والجواكت الغامقة.", "en": "Adham's helper mixed up dark bags and jackets."}, "wrong_why": {"ar": "لأن الأخطاء هي أهم شيء.", "en": "Because mistakes are the main point."}},
+    {"id": "t3", "text": {"ar": "هو يقول من الذي يراجع النتائج.", "en": "It says who should check the results."}, "why": {"ar": "المدرس يراجع كل تصنيف.", "en": "The teacher checks every label."}, "wrong_why": {"ar": "لأن المساعد يراجع نفسه.", "en": "Because the helper checks itself."}},
+    {"id": "t4", "text": {"ar": "نذكر الدقة مع عدد صور الاختبار.", "en": "We report accuracy with the number of test photos."}, "why": {"ar": "80% على 10 صور أوضح من 80% وحدها.", "en": "80% on 10 photos is clearer than 80%."}, "wrong_why": {"ar": "لأن الأرقام الأكبر تبدو أفضل.", "en": "Because bigger numbers sound better."}},
+    {"id": "t5", "text": {"ar": "الحالات التي لم تختبر حدود أيضا.", "en": "Untested cases are limits too."}, "why": {"ar": "الشماسي لم تختبر أبدا.", "en": "Umbrellas were never tested."}, "wrong_why": {"ar": "لأن الحالات غير المختبرة سهلة دائما.", "en": "Because untested cases are always easy."}},
+    {"id": "t6", "text": {"ar": "الحدود الصادقة تجعل الناس يثقون بنا.", "en": "Honest limits help people trust us."}, "why": {"ar": "يستطيعون استخدام المساعد بأمان.", "en": "They can use the helper safely."}, "wrong_why": {"ar": "لأن الحدود تقوي المساعد.", "en": "Because limits make the helper stronger."}},
+    {"id": "f1", "text": {"ar": "عرض الحدود يجعل المشروع يبدو سيئا.", "en": "Showing limits makes the project look bad."}, "why": {"ar": "الناس يثقون بالمشروع الصادق أكثر.", "en": "People trust honest projects more."}, "wrong_why": {"ar": "لأن الحدود هي الأخطاء.", "en": "Because limits are mistakes."}},
+    {"id": "f2", "text": {"ar": "إذا نفع في تجربتي فليس له حدود.", "en": "If it worked in my test, it has no limits."}, "why": {"ar": "الحالات غير المختبرة حدود أيضا.", "en": "Untested cases are limits too."}, "wrong_why": {"ar": "لأن التجارب تغطي كل حالة.", "en": "Because tests cover every case."}},
+    {"id": "f3", "text": {"ar": "من الصادق أن نقول 80% دون أن نقول كم صورة.", "en": "It is honest to say '80%' without saying how many photos."}, "why": {"ar": "نذكر حجم الاختبار أيضا.", "en": "We report the test size too."}, "wrong_why": {"ar": "لأن 80% هي نفسها دائما.", "en": "Because 80% is always the same."}},
+    {"id": "f4", "text": {"ar": "لا بأس أن نخفي أخطاء المساعد المعروفة.", "en": "It is fine to hide the helper's known mistakes."}, "why": {"ar": "الناس يحتاجون أن يعرفوها.", "en": "People need to know them."}, "wrong_why": {"ar": "لأن الأخطاء سر المساعد.", "en": "Because mistakes are the helper's secret."}},
+    {"id": "f5", "text": {"ar": "المدرس لا يجب أن يراجع التصنيفات.", "en": "A teacher should not check the labels."}, "why": {"ar": "يجب أن يراجع إنسان.", "en": "A person should check."}, "wrong_why": {"ar": "لأن تصنيفات الذكاء الاصطناعي نهائية.", "en": "Because AI labels are final."}},
+    {"id": "f6", "text": {"ar": "8 من 10 تعني أنه صحيح دائما.", "en": "8 of 10 means it is always right."}, "why": {"ar": "8 من 10 هي 80%، فأخطأ منها 2.", "en": "8 of 10 is 80%, so 2 were wrong."}, "wrong_why": {"ar": "لأن 80% قريبة من 100%.", "en": "Because 80% is nearly 100%."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "مساعد الأصداف جاب 9 صح من 10 صور اختبار. الدقة كام؟", "en": "Our shell helper got 9 of 10 test photos right. What is the accuracy?"}, "options": [
+      {"id": "a", "text": {"ar": "80%", "en": "80%"}},
+      {"id": "b", "text": {"ar": "90%", "en": "90%"}},
+      {"id": "c", "text": {"ar": "9%", "en": "9%"}}], "answer": "b", "explain": {"ar": "9 مقسومة على 10 تساوي 90%.", "en": "9 divided by 10 makes 90%."}},
+    {"id": "c2", "stem": {"ar": "أنهي جملة أكتر صدقا؟", "en": "Which is the most honest line?"}, "options": [
+      {"id": "a", "text": {"ar": "مساعدنا لا يخطئ أبدا", "en": "Our helper never makes any mistakes"}},
+      {"id": "b", "text": {"ar": "نفع في تجربتنا فليس له حدود", "en": "It worked in our test, so it has no limits"}},
+      {"id": "c", "text": {"ar": "80% على 10 صور، ويخلط بين الشنط الغامقة", "en": "80% on 10 photos; mixes up dark bags"}}], "answer": "c", "explain": {"ar": "فيها النتيجة وحجم الاختبار والغلطة.", "en": "It has the result, the test size and a mistake."}},
+    {"id": "c3", "stem": {"ar": "المساعد لم يجرب على الشماسي. نقول إيه؟", "en": "Our helper was never tested on umbrellas. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "لم يختبر على الشماسي", "en": "It has not been tested on umbrellas"}},
+      {"id": "b", "text": {"ar": "يعمل مع كل الأشياء", "en": "It works on all items"}},
+      {"id": "c", "text": {"ar": "الشماسي لا تهم", "en": "Umbrellas do not matter"}}], "answer": "a", "explain": {"ar": "الحالة اللي متجربتش حد للمساعد.", "en": "An untested case is a limit."}},
+    {"id": "c4", "stem": {"ar": "مساعد النباتات بيلخبط بين ورقتين. ليه نقول للناس؟", "en": "Our plant helper confuses two leaves. Why tell people?"}, "options": [
+      {"id": "a", "text": {"ar": "لنخفي عملنا", "en": "To hide our work"}},
+      {"id": "b", "text": {"ar": "ليستخدموه بأمان", "en": "So they use it safely"}},
+      {"id": "c", "text": {"ar": "ليتوقفوا عن المحاولة", "en": "So they stop trying"}}], "answer": "b", "explain": {"ar": "الصراحة بتخلي الاستخدام آمن.", "en": "Honesty keeps use safe."}},
+    {"id": "c5", "stem": {"ar": "إيه اللي ينتمي لملخص صادق؟", "en": "Which belongs in an honest summary?"}, "options": [
+      {"id": "a", "text": {"ar": "أفضل نتيجة فقط", "en": "Only the best result"}},
+      {"id": "b", "text": {"ar": "الأجزاء السعيدة فقط", "en": "Only the happy parts"}},
+      {"id": "c", "text": {"ar": "النتائج والأخطاء ومن يراجع", "en": "Results, mistakes and who checks"}}], "answer": "c", "explain": {"ar": "الملخص الصادق فيه كل ده.", "en": "An honest summary has all of these."}},
+    {"id": "c6", "stem": {"ar": "حد من صحابنا بيقول عرض الحدود يخلي مساعدنا وحش. نقول إيه؟", "en": "A friend says showing limits makes our helper look bad. What do we say?"}, "options": [
+      {"id": "a", "text": {"ar": "لا، الحدود الصادقة تبني الثقة", "en": "No, honest limits build trust"}},
+      {"id": "b", "text": {"ar": "نعم، نخفيها", "en": "Yes, hide them"}},
+      {"id": "c", "text": {"ar": "نعم، نعرضها للمدرس فقط", "en": "Yes, show them only to the teacher"}}], "answer": "a", "explain": {"ar": "الناس بتثق في المشروع الصادق.", "en": "People trust an honest project."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "هيا نرتب كيف وجد أدهم الدقة.", "en": "Order how Adham finds his accuracy."}, "items": [
+      {"id": "i1", "text": {"ar": "نختبر المساعد على صور جديدة", "en": "Test the helper on new photos"}},
+      {"id": "i2", "text": {"ar": "نعد الإجابات الصحيحة", "en": "Count the right answers"}},
+      {"id": "i3", "text": {"ar": "نحسب الدقة: 8 من 10 هي 80%", "en": "Work out the accuracy: 8 of 10 is 80%"}},
+      {"id": "i4", "text": {"ar": "نكتب النتيجة مع حجم الاختبار على البطاقة", "en": "Write the result with the test size on the card"}}]},
+    {"id": "q2", "stem": {"ar": "هيا نرتب خطوات معرفة حدود المساعد.", "en": "Order the steps to find the helper's limits."}, "items": [
+      {"id": "i1", "text": {"ar": "نختبر على صور جديدة", "en": "Test on new photos"}},
+      {"id": "i2", "text": {"ar": "نفحص كل إجابة: صحيحة أم خاطئة", "en": "Check each answer: right or wrong"}},
+      {"id": "i3", "text": {"ar": "نبحث عما يجمع الصور الخاطئة، مثل الشنط الغامقة", "en": "Find what the wrong ones have in common, like dark bags"}},
+      {"id": "i4", "text": {"ar": "نكتب الحدود على اللوحة", "en": "Write the limits on the poster"}}]}
+   ],
+   "hints": [
+    {"ar": "هيا ننظر إلى النتائج وحجم الاختبار.", "en": "Look at the results and the test size."},
+    {"ar": "هيا نفكر فيما لم نجربه أبدا.", "en": "Think about what we never tried."},
+    {"ar": "هيا نفكر من ينظر في المخرجات.", "en": "Think about who should look at the outputs."}
+   ],
+   "reflect": [
+    {"ar": "إيه اللي اتعلمته عن عرض الحدود؟", "en": "What did you learn about showing limits?"},
+    {"ar": "هتقول إيه من حدود مساعدك للناس؟", "en": "Which limits of your helper will you tell people?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "مساعد صغير وبطاقة صادقة", "en": "A mini helper and honest card"},
+  "stem": {"ar": "هيا نخطط مساعدا يصنف صور لافتات الحيوانات وبطاقة صادقة.", "en": "Plan a helper that sorts animal-sign photos, and an honest card."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "نختار مهمة حقيقية ومحددة", "en": "Pick one real, specific task"}},
+   {"id": "p2", "text": {"ar": "نصمم شروط المدخل والمخرجات المسموحة", "en": "Design the input rules and allowed outputs"}},
+   {"id": "p3", "text": {"ar": "نختبر بصور جديدة ونحسب الدقة", "en": "Test on new photos and count accuracy"}},
+   {"id": "p4", "text": {"ar": "نكتب بطاقة صادقة بالنتائج والأخطاء ومن يراجع", "en": "Write an honest card: results, mistakes, who checks"}}
+  ],
+  "hints": [
+   {"ar": "هيا ننظر ما نستطيع اختباره بالصور.", "en": "Look at what we could test with photos."},
+   {"ar": "هيا نفكر فيما نخفيه لو لم نكن صادقين.", "en": "Think what we would hide if we were not honest."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "ملابس حملة الخير", "en": "The charity clothes"}, "stem": {"ar": "حملة الخير عايزة ذكاء اصطناعيا يصنف الملابس المتبرع بها من الصور. إيه التصميم الجيد؟", "en": "A charity wants an AI to sort donated clothes from photos. What is a good design?"}, "options": [
+    {"id": "a", "text": {"ar": "أي صورة من أي مكان، وأي مخرج يريده", "en": "Any photo from anywhere; any output it likes"}},
+    {"id": "b", "text": {"ar": "صورة واضحة واحدة، والمخرج قميص أو معطف أو حذاء أو غير متأكد", "en": "One clear photo; output shirt, coat, shoes or not sure"}},
+    {"id": "c", "text": {"ar": "صور كثيرة معا، والمخرج قصة طويلة عنها", "en": "Many photos at once; output a long story about them"}}], "answer": "b", "explain": {"ar": "مدخل واضح ومخرجات محددة فيها غير متأكد.", "en": "A clear input and a closed output list with 'not sure'."}},
+  {"id": "x2", "title": {"ar": "مساعد اليوم الرياضي", "en": "The sports day helper"}, "stem": {"ar": "مساعد اليوم الرياضي جاب 70% في 10 صور. نقول للفصل إيه؟", "en": "Our sports-day helper got 70% on 10 photos. What do we tell the class?"}, "options": [
+    {"id": "a", "text": {"ar": "هو دقيق جدا ولا يحتاج مراجعة", "en": "It is very exact and needs no checking"}},
+    {"id": "b", "text": {"ar": "هو يعمل مع كل الرياضات وكل الأشياء", "en": "It works for all sports and all items"}},
+    {"id": "c", "text": {"ar": "70% في 10 صور وله حدود والمدرس يراجع", "en": "70% on 10 photos, it has limits, a teacher checks"}}], "answer": "c", "explain": {"ar": "نقول النتيجة والحدود ومين بيراجع.", "en": "We tell the result, limits and who checks."}}
+ ],
+ "simulation": {
+  "title": {"ar": "هل هي ممارسة جيدة؟", "en": "Is it good practice?"},
+  "stem": {"ar": "صنف كل عادة: ممارسة جيدة أم تحتاج إلى إصلاح؟", "en": "Sort each habit: good practice or needs fixing?"},
+  "targets": [
+   {"id": "yes", "text": {"ar": "ممارسة جيدة", "en": "Good practice"}},
+   {"id": "no", "text": {"ar": "تحتاج إلى إصلاح", "en": "Needs fixing"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "اختيار مهمة محددة واحدة", "en": "Choosing one specific task"}},
+   {"id": "m2", "text": {"ar": "اختيار هدف كبير غامض", "en": "Choosing a big vague goal"}},
+   {"id": "m3", "text": {"ar": "قائمة مغلقة من المخرجات فيها غير متأكد", "en": "A closed output list with 'not sure'"}},
+   {"id": "m4", "text": {"ar": "السماح بأي مخرج", "en": "Allowing any output"}},
+   {"id": "m5", "text": {"ar": "ذكر الدقة مع حجم الاختبار", "en": "Reporting accuracy with test size"}},
+   {"id": "m6", "text": {"ar": "إخفاء أخطاء المساعد", "en": "Hiding the helper's mistakes"}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "هل يجعل هذا المساعد أوضح وأصدق؟", "en": "Does this make the helper clearer and more honest?"},
+   {"ar": "هل يخفي هذا شيئا؟", "en": "Would this hide something?"}
+  ]
+ }
+}

@@ -1,0 +1,760 @@
+{
+ "domain": "code",
+ "level": 12,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L12.s1",
+   "name": {
+    "ar": "يكتب وثيقة تصميم",
+    "en": "Write a design doc"
+   },
+   "card": {
+    "skill_id": "code.L12.s1",
+    "key_idea_en": "A design document is a short plan for a game: goal, player, controls, rules, win and end.",
+    "key_idea_ar": "وثيقة التصميم خطة قصيرة للعبة: الهدف واللاعب والتحكم والقواعد والفوز والنهاية.",
+    "why_it_matters_en": "A clear plan helps a team build the same game and finish on time.",
+    "why_it_matters_ar": "الخطة الواضحة بتخلي الفريق يبني نفس اللعبة ويخلص في الوقت.",
+    "vocabulary": [
+     {
+      "en": "design document",
+      "ar": "وثيقة تصميم"
+     },
+     {
+      "en": "goal",
+      "ar": "هدف"
+     },
+     {
+      "en": "controls",
+      "ar": "التحكم"
+     },
+     {
+      "en": "rules",
+      "ar": "قواعد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What makes a game end?",
+     "question_ar": "إيه اللي بيخلي اللعبة تخلص؟",
+     "expected": "A win check or a game-over check."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L12.s1.1",
+      "belief_en": "A design document must be long and perfect before I start.",
+      "belief_ar": "وثيقة التصميم لازم تبقى طويلة ومظبوطة قبل ما أبدأ.",
+      "fix_en": "Use a one-page template with 6 boxes and update it as you build."
+     },
+     {
+      "id": "mc.code.L12.s1.2",
+      "belief_en": "Graphics are the most important part of the plan.",
+      "belief_ar": "الرسومات أهم حاجة في الخطة.",
+      "fix_en": "Ask: 'Can someone play it with simple shapes?' Rules and controls come first."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Carol plans 'Felucca Catch' on one page.",
+     "steps_en": [
+      "Goal: catch falling fish with the felucca.",
+      "Player: a felucca that moves left and right with the arrow keys.",
+      "Rules: fish +1 score; plastic bottle -1 life; 3 lives at start.",
+      "Win: score 15 or more. End: lives = 0.",
+      "Must-have first: moving felucca, falling fish, score."
+     ],
+     "answer_en": "A one-page plan with goal, controls, rules, win and end.",
+     "summary_ar": "كارول كتبت صفحة فيها الهدف والتحكم والقواعد والفوز والنهاية."
+    },
+    "concrete_representation": "A one-page sheet with 6 labelled boxes the child fills with words or drawings.",
+    "transfer_contexts": [
+     "Planning a class trip to the Egyptian Museum on one page.",
+     "Rules for a street football match with friends."
+    ],
+    "mastery_evidence": [
+     "Fills all 6 boxes of a design doc for their game.",
+     "Separates must-have features from extras.",
+     "Updates the doc after a change and says why."
+    ],
+    "accuracy_notes": [
+     "The doc is a living plan and may change after playtests.",
+     "Keep it to one page at band B."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-13",
+     "CSTA 2-AP-18"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L12.s2",
+   "name": {
+    "ar": "يبني لعبة قابلة للعب",
+    "en": "Build a playable game"
+   },
+   "card": {
+    "skill_id": "code.L12.s2",
+    "key_idea_en": "I build the smallest playable version first, test it, then add one feature at a time.",
+    "key_idea_ar": "أبني أصغر نسخة تنلعب الأول، أجربها، وبعدين أزود حاجة حاجة.",
+    "why_it_matters_en": "A small working game is better than a big game that does not run.",
+    "why_it_matters_ar": "لعبة صغيرة شغالة أحسن من لعبة كبيرة مش شغالة.",
+    "vocabulary": [
+     {
+      "en": "playable",
+      "ar": "تنلعب"
+     },
+     {
+      "en": "feature",
+      "ar": "ميزة"
+     },
+     {
+      "en": "version",
+      "ar": "نسخة"
+     },
+     {
+      "en": "test",
+      "ar": "يجرب"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What are the must-have features in your design doc?",
+     "question_ar": "إيه الحاجات الأساسية في وثيقة التصميم بتاعتك؟",
+     "expected": "The child names 2 to 3 core features."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L12.s2.1",
+      "belief_en": "I should finish all the art and sounds before the game works.",
+      "belief_ar": "لازم أخلص كل الرسومات والأصوات قبل ما اللعبة تشتغل.",
+      "fix_en": "Build with plain shapes first; show it is playable in 10 minutes."
+     },
+     {
+      "id": "mc.code.L12.s2.2",
+      "belief_en": "Adding many features at once is faster.",
+      "belief_ar": "لو زودت حاجات كتير مرة واحدة هخلص أسرع.",
+      "fix_en": "Add one feature, test, save. When something breaks you know which change did it."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Mirna builds 'Felucca Catch' from her design doc.",
+     "steps_en": [
+      "Version 1: felucca moves with arrows. Test: works. Save.",
+      "Version 2: one fish falls from the top. Test: works. Save.",
+      "Version 3: catching adds +1 score. Test: score goes up. Save.",
+      "Version 4: plastic bottle removes a life. Test: a bug, lives go below 0. Fix: stop at 0. Save."
+     ],
+     "answer_en": "Four small versions, each tested and saved before the next.",
+     "summary_ar": "ميرنا بنت 4 نسخ صغيرة، وكل نسخة جربتها قبل اللي بعدها."
+    },
+    "concrete_representation": "A ladder drawing: each rung is one tested feature; never climb two rungs at once.",
+    "transfer_contexts": [
+     "Cooking: make the rice first, then add the sauce, then the topping.",
+     "Building a sandcastle: base first, then towers."
+    ],
+    "mastery_evidence": [
+     "Has a playable core loop before adding extras.",
+     "Tests and saves after each feature.",
+     "Can say which change caused a bug."
+    ],
+    "accuracy_notes": [
+     "Saving versions lets a child go back if a change breaks the game.",
+     "Keep the build scope to the design doc's must-haves first."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-13",
+     "CSTA 2-AP-17",
+     "Brennan & Resnick 2012: practice 'experimenting and iterating'"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L12.s3",
+   "name": {
+    "ar": "يختبر ويحسّن",
+    "en": "Playtest and iterate"
+   },
+   "card": {
+    "skill_id": "code.L12.s3",
+    "key_idea_en": "In a playtest I watch others play without helping, note problems, and change one thing at a time.",
+    "key_idea_ar": "في تجربة اللعب بتفرج على غيري وهو بيلعب من غير ما أساعده، أكتب المشاكل، وأغير حاجة واحدة كل مرة.",
+    "why_it_matters_en": "Players show problems that the maker cannot see.",
+    "why_it_matters_ar": "اللاعبين بيكشفوا مشاكل صاحب اللعبة مش شايفها.",
+    "vocabulary": [
+     {
+      "en": "playtest",
+      "ar": "تجربة لعب"
+     },
+     {
+      "en": "feedback",
+      "ar": "رأي"
+     },
+     {
+      "en": "improve",
+      "ar": "يحسّن"
+     },
+     {
+      "en": "observe",
+      "ar": "يلاحظ"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What should you do after adding a feature?",
+     "question_ar": "تعمل إيه بعد ما تزود ميزة؟",
+     "expected": "Test it and save."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L12.s3.1",
+      "belief_en": "If players struggle, they are playing it wrong.",
+      "belief_ar": "لو اللاعب اتلخبط يبقى هو اللي بيلعب غلط.",
+      "fix_en": "Watch 3 players: if 2 get stuck at the same place, the design needs a change."
+     },
+     {
+      "id": "mc.code.L12.s3.2",
+      "belief_en": "Feedback about my game is about me as a person.",
+      "belief_ar": "الرأي في لعبتي يعني رأي فيا أنا.",
+      "fix_en": "Use the sentence 'The game ... ' when giving and writing feedback; focus on the game."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Marina watches 3 friends play her game.",
+     "steps_en": [
+      "She stays quiet and writes notes.",
+      "2 of 3 friends lose all lives in 10 seconds: fish fall too fast.",
+      "She changes one thing: fall speed from 8 to 5.",
+      "Next playtest: friends play about 1 minute and ask to play again."
+     ],
+     "answer_en": "One change based on what she saw made the game fairer.",
+     "summary_ar": "مارينا لاحظت المشكلة وغيرت حاجة واحدة واللعبة بقت أحسن."
+    },
+    "concrete_representation": "A playtest sheet with columns: what happened, where, how many players.",
+    "transfer_contexts": [
+     "Trying a new card game with cousins and changing a rule.",
+     "Asking family to taste a new sandwich recipe."
+    ],
+    "mastery_evidence": [
+     "Runs a playtest without giving hints.",
+     "Lists at least 2 observed problems.",
+     "Makes one change and retests."
+    ],
+    "accuracy_notes": [
+     "Feedback is about the game, never about the person; no shaming.",
+     "Players' names in notes must come from names.json in generated examples."
+    ],
+    "source_refs": [
+     "CSTA 1B-AP-13",
+     "CSTA 2-AP-15",
+     "Brennan & Resnick 2012: practice 'experimenting and iterating'"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L12.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L12.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L12.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L12.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L12.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L12.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Saving versions lets a child go back if a change breaks the game.",
+    "Keep the build scope to the design doc's must-haves first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L12.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Saving versions lets a child go back if a change breaks the game.",
+    "Keep the build scope to the design doc's must-haves first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L12.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Saving versions lets a child go back if a change breaks the game.",
+    "Keep the build scope to the design doc's must-haves first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L12.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Saving versions lets a child go back if a change breaks the game.",
+    "Keep the build scope to the design doc's must-haves first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L12.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Feedback is about the game, never about the person; no shaming.",
+    "Players' names in notes must come from names.json in generated examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L12.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Feedback is about the game, never about the person; no shaming.",
+    "Players' names in notes must come from names.json in generated examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L12.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Feedback is about the game, never about the person; no shaming.",
+    "Players' names in notes must come from names.json in generated examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L12.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Feedback is about the game, never about the person; no shaming.",
+    "Players' names in notes must come from names.json in generated examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L12.s1",
+    "code.L12.s2",
+    "code.L12.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B.",
+    "Saving versions lets a child go back if a change breaks the game.",
+    "Keep the build scope to the design doc's must-haves first.",
+    "Feedback is about the game, never about the person; no shaming.",
+    "Players' names in notes must come from names.json in generated examples."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L12.s1",
+    "code.L12.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B.",
+    "Saving versions lets a child go back if a change breaks the game.",
+    "Keep the build scope to the design doc's must-haves first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L12.s3",
+    "code.L12.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Feedback is about the game, never about the person; no shaming.",
+    "Players' names in notes must come from names.json in generated examples.",
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L12.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L12.s1",
+    "code.L12.s2",
+    "code.L12.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "The doc is a living plan and may change after playtests.",
+    "Keep it to one page at band B.",
+    "Saving versions lets a child go back if a change breaks the game.",
+    "Keep the build scope to the design doc's must-haves first.",
+    "Feedback is about the game, never about the person; no shaming.",
+    "Players' names in notes must come from names.json in generated examples."
+   ]
+  }
+ ]
+}

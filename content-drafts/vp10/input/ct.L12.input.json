@@ -1,0 +1,740 @@
+{
+ "domain": "ct",
+ "level": 12,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L12.s1",
+   "name": {
+    "ar": "يجمع الأدلة",
+    "en": "Collect clues"
+   },
+   "card": {
+    "skill_id": "ct.L12.s1",
+    "key_idea_en": "A detective collects clues by observing and writing down facts exactly, including where and when, before deciding anything.",
+    "key_idea_ar": "المحقق بيجمع الأدلة عن طريق الملاحظة وكتابة الحقايق بالظبط، ومعاها المكان والوقت، قبل ما يقرر أي حاجة.",
+    "why_it_matters_en": "Good conclusions need good clues; missing or mixed clues lead to wrong answers.",
+    "why_it_matters_ar": "الاستنتاج الكويس محتاج أدلة كويسة، والأدلة الناقصة أو المتلخبطة بتودي لإجابة غلط.",
+    "vocabulary": [
+     {
+      "en": "clue",
+      "ar": "دليل"
+     },
+     {
+      "en": "observe",
+      "ar": "يلاحظ"
+     },
+     {
+      "en": "record",
+      "ar": "يسجل"
+     },
+     {
+      "en": "fact",
+      "ar": "حقيقة"
+     },
+     {
+      "en": "witness",
+      "ar": "شاهد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which strategy would you use if you know the end of a problem?",
+     "question_ar": "أنهي طريقة تستخدمها لو عارف آخر المسألة؟",
+     "expected": "Work backwards."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L12.s1.1",
+      "belief_en": "A clue is anything someone says.",
+      "belief_ar": "الدليل أي حاجة حد يقولها.",
+      "fix_en": "Separate what was seen ('I saw crumbs on the desk') from what was guessed ('Ali ate it')."
+     },
+     {
+      "id": "mc.ct.L12.s1.2",
+      "belief_en": "Deciding early saves time.",
+      "belief_ar": "لو قررت بدري هوفر وقت.",
+      "fix_en": "Show how deciding early makes you ignore clues that do not fit."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The class basbousa tray is empty at 11:00. Collect clues.",
+     "steps_en": [
+      "Observe: crumbs on the window sill; the window is open.",
+      "Record a witness: Marwan says he saw a cat on the sill at 10:45.",
+      "Record times: the tray was full at 10:30 (teacher's note).",
+      "List clues without deciding: crumbs on sill, open window, cat seen at 10:45, tray full at 10:30."
+     ],
+     "answer_en": "4 recorded clues with times and places, no conclusion yet.",
+     "summary_ar": "سجلنا 4 أدلة: فتافيت على الشباك، والشباك مفتوح، ومروان شاف قطة الساعة 10:45، والصينية كانت مليانة 10:30."
+    },
+    "concrete_representation": "A detective notebook with columns (clue, where, when, who saw it, seen or guessed) and a scene image to search.",
+    "transfer_contexts": [
+     "Finding out why the class plant fell over.",
+     "Finding a missing football in the club."
+    ],
+    "mastery_evidence": [
+     "Records clues with place and time.",
+     "Labels each as seen or guessed.",
+     "Waits to conclude until clues are collected."
+    ],
+    "accuracy_notes": [
+     "Avoid blaming real classmates; use invented cases with harmless outcomes."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L12.s2",
+   "name": {
+    "ar": "يكوّن فرضيات",
+    "en": "Form hypotheses"
+   },
+   "card": {
+    "skill_id": "ct.L12.s2",
+    "key_idea_en": "A hypothesis is a possible explanation that fits the clues; good detectives list more than one and plan how to test each.",
+    "key_idea_ar": "الفرضية تفسير محتمل بيتماشى مع الأدلة، والمحقق الشاطر بيكتب أكتر من فرضية وبيخطط يختبر كل واحدة إزاي.",
+    "why_it_matters_en": "Listing several hypotheses stops you from jumping to the first idea.",
+    "why_it_matters_ar": "لما تكتب كذا فرضية مش هتنط لأول فكرة.",
+    "vocabulary": [
+     {
+      "en": "hypothesis",
+      "ar": "فرضية"
+     },
+     {
+      "en": "explain",
+      "ar": "يفسر"
+     },
+     {
+      "en": "fit",
+      "ar": "يتماشى"
+     },
+     {
+      "en": "test",
+      "ar": "يختبر"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is the difference between a clue you saw and a guess?",
+     "question_ar": "إيه الفرق بين دليل شفته وتخمين؟",
+     "expected": "A seen clue is observed; a guess is an idea not yet checked."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L12.s2.1",
+      "belief_en": "A hypothesis is the answer.",
+      "belief_ar": "الفرضية هي الإجابة.",
+      "fix_en": "Label hypotheses as 'maybe'; they become conclusions only after testing."
+     },
+     {
+      "id": "mc.ct.L12.s2.2",
+      "belief_en": "My first hypothesis is the best one.",
+      "belief_ar": "أول فرضية جت في دماغي هي الأحسن.",
+      "fix_en": "Require at least 2 hypotheses that fit the clues before testing."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Clues: crumbs on the sill, open window, cat seen at 10:45, tray full at 10:30. List hypotheses.",
+     "steps_en": [
+      "H1: the cat came in through the window and ate the basbousa.",
+      "H2: a student ate it and left crumbs by the window.",
+      "Check fit: both fit the crumbs; H1 also fits the cat sighting.",
+      "Test plans: H1 - check for paw prints or a cat near the window tomorrow; H2 - ask who was in class between 10:30 and 11:00."
+     ],
+     "answer_en": "Two hypotheses, each with a test plan.",
+     "summary_ar": "كتبنا فرضيتين: القطة أو طالب، ولكل واحدة طريقة نختبرها."
+    },
+    "concrete_representation": "Hypothesis cards that clip onto a clue board; each card shows which clues it fits (green) or does not (grey), plus a test-plan slot.",
+    "transfer_contexts": [
+     "Why the bike tyre is flat.",
+     "Why the WhatsApp group went quiet."
+    ],
+    "mastery_evidence": [
+     "Writes at least 2 hypotheses that fit the clues.",
+     "Shows which clues each fits.",
+     "Plans a test for each."
+    ],
+    "accuracy_notes": [
+     "A hypothesis must be testable."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L12.s3",
+   "name": {
+    "ar": "يستنتج بالأدلة",
+    "en": "Conclude with evidence"
+   },
+   "card": {
+    "skill_id": "ct.L12.s3",
+    "key_idea_en": "A conclusion is the explanation that fits all the clues and survives the tests; say how sure you are and what evidence supports it.",
+    "key_idea_ar": "الاستنتاج هو التفسير اللي بيتماشى مع كل الأدلة وبيعدي الاختبارات؛ وقول إنت متأكد قد إيه وإيه الدليل.",
+    "why_it_matters_en": "Evidence-based conclusions are fair to people and convincing to others.",
+    "why_it_matters_ar": "الاستنتاج بالأدلة عادل مع الناس وبيقنع غيرك.",
+    "vocabulary": [
+     {
+      "en": "conclude",
+      "ar": "يستنتج"
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل"
+     },
+     {
+      "en": "sure",
+      "ar": "متأكد"
+     },
+     {
+      "en": "probably",
+      "ar": "غالبا"
+     },
+     {
+      "en": "rule out",
+      "ar": "يستبعد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a hypothesis?",
+     "question_ar": "يعني إيه فرضية؟",
+     "expected": "A possible explanation that fits the clues and can be tested."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L12.s3.1",
+      "belief_en": "If a hypothesis fits one clue, it is proven.",
+      "belief_ar": "لو الفرضية ماشية مع دليل واحد يبقى اتثبتت.",
+      "fix_en": "Check it against every clue; one clue that does not fit rules it out."
+     },
+     {
+      "id": "mc.ct.L12.s3.2",
+      "belief_en": "A conclusion must be 100% sure.",
+      "belief_ar": "الاستنتاج لازم يبقى أكيد 100%.",
+      "fix_en": "Use 'probably' when evidence is strong but not complete."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Tests: paw prints on the sill; the class was at assembly from 10:30 to 11:00 with the door locked.",
+     "steps_en": [
+      "H2 (a student): the class was at assembly and the door was locked -> ruled out.",
+      "H1 (the cat): fits crumbs, open window, cat seen at 10:45, paw prints.",
+      "Conclusion: the cat probably ate the basbousa.",
+      "Evidence: paw prints, cat sighting, open window, locked door."
+     ],
+     "answer_en": "The cat probably ate it; the student hypothesis is ruled out by the locked door and assembly.",
+     "summary_ar": "استبعدنا الطالب عشان الباب كان مقفول والفصل في الطابور، واستنتجنا إن القطة غالبا هي اللي أكلت البسبوسة."
+    },
+    "concrete_representation": "A case board: hypotheses are tested against each clue with check/cross marks; the surviving one moves to a 'conclusion' frame with a sureness meter.",
+    "transfer_contexts": [
+     "Concluding why a plant died after testing water and light.",
+     "Concluding which bus route is fastest after a week of timing."
+    ],
+    "mastery_evidence": [
+     "Rules out a hypothesis with a clue that does not fit.",
+     "States a conclusion with its evidence.",
+     "Uses a sureness word (probably, certainly)."
+    ],
+    "accuracy_notes": [
+     "Do not model blaming without evidence."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L12.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L12.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid blaming real classmates; use invented cases with harmless outcomes."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L12.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid blaming real classmates; use invented cases with harmless outcomes."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L12.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Avoid blaming real classmates; use invented cases with harmless outcomes."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L12.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Avoid blaming real classmates; use invented cases with harmless outcomes."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L12.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A hypothesis must be testable."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L12.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A hypothesis must be testable."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L12.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A hypothesis must be testable."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L12.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A hypothesis must be testable."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L12.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not model blaming without evidence."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L12.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not model blaming without evidence."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L12.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not model blaming without evidence."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L12.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not model blaming without evidence."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L12.s1",
+    "ct.L12.s2",
+    "ct.L12.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Avoid blaming real classmates; use invented cases with harmless outcomes.",
+    "A hypothesis must be testable.",
+    "Do not model blaming without evidence."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L12.s1",
+    "ct.L12.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Avoid blaming real classmates; use invented cases with harmless outcomes.",
+    "A hypothesis must be testable."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L12.s3",
+    "ct.L12.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Do not model blaming without evidence.",
+    "Avoid blaming real classmates; use invented cases with harmless outcomes."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L12.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L12.s1",
+    "ct.L12.s2",
+    "ct.L12.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Avoid blaming real classmates; use invented cases with harmless outcomes.",
+    "A hypothesis must be testable.",
+    "Do not model blaming without evidence."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,767 @@
+{
+ "domain": "math",
+ "level": 12,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L12.s1",
+   "name": {
+    "ar": "مسائل متعددة الخطوات",
+    "en": "Multi-step problems"
+   },
+   "card": {
+    "skill_id": "math.L12.s1",
+    "key_idea_en": "A multi-step problem needs a plan: find what is asked, solve the hidden in-between question first, then the final question, then check.",
+    "key_idea_ar": "المسألة متعددة الخطوات محتاجة خطة: اعرف المطلوب، حل السؤال المستخبي الأول، وبعدين السؤال الأخير، وراجع.",
+    "why_it_matters_en": "Real problems rarely need just one operation.",
+    "why_it_matters_ar": "المشاكل الحقيقية نادرًا ما تتحل بعملية واحدة.",
+    "vocabulary": [
+     {
+      "en": "step",
+      "ar": "خطوة"
+     },
+     {
+      "en": "plan",
+      "ar": "خطة"
+     },
+     {
+      "en": "hidden question",
+      "ar": "السؤال المستخبي"
+     },
+     {
+      "en": "check",
+      "ar": "يراجع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 3 × 15?",
+     "question_ar": "3 × 15 = كام؟",
+     "expected": "45"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L12.s1.1",
+      "belief_en": "Use the numbers in the order they appear.",
+      "belief_ar": "أستخدم الأرقام بنفس ترتيبها في المسألة.",
+      "fix_en": "Make a plan first: what do I need before I can answer the question?"
+     },
+     {
+      "id": "mc.math.L12.s1.2",
+      "belief_en": "The first answer you get is the final answer.",
+      "belief_ar": "أول ناتج هو الإجابة.",
+      "fix_en": "Underline the question; check that your last step answers it."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Youssef buys 3 notebooks at 15 pounds each and one pen for 10 pounds. He pays 100 pounds. What is his change?",
+     "steps_en": [
+      "Notebooks: 3 × 15 = 45.",
+      "Total: 45 + 10 = 55.",
+      "Change: 100 - 55 = 45. Check: 55 + 45 = 100."
+     ],
+     "answer_en": "45 pounds.",
+     "summary_ar": "يوسف اشترى 3 كشاكيل بـ 45 وقلم بـ 10، يعني 55. الباقي من 100 = 45 جنيه."
+    },
+    "concrete_representation": "Act the shopping with play money, then a step chart, then the written steps.",
+    "transfer_contexts": [
+     "Planning snacks for a class party within a budget.",
+     "Total minutes of a trip with two metro rides and a walk."
+    ],
+    "mastery_evidence": [
+     "Solves 2- and 3-step problems in 4 of 5 attempts.",
+     "Writes the plan (hidden question) before calculating.",
+     "Checks the answer against the question."
+    ],
+    "accuracy_notes": [
+     "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+     "Notebook prices around 15 pounds are realistic for 2026 basic notebooks."
+    ],
+    "source_refs": [
+     "CCSS 4.OA.A.3",
+     "England NC Year 5 Addition and subtraction (multi-step)",
+     "Polya, How to Solve It (1945): understand, plan, carry out, look back",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L12.s2",
+   "name": {
+    "ar": "نماذج الأشرطة",
+    "en": "Bar models"
+   },
+   "card": {
+    "skill_id": "math.L12.s2",
+    "key_idea_en": "A bar model draws quantities as bars so the relationships are visible. Equal units let you solve 'part-whole' and 'times as many' problems.",
+    "key_idea_ar": "نموذج الشريط بيرسم الكميات كشرايط عشان العلاقة تبان. لما نقسم لوحدات متساوية نحل مسائل الجزء والكل و'الضعف'.",
+    "why_it_matters_en": "Bar models turn hard word problems into pictures you can reason about.",
+    "why_it_matters_ar": "نموذج الشريط بيحول المسائل الصعبة لصورة سهل نفكر فيها.",
+    "vocabulary": [
+     {
+      "en": "bar model",
+      "ar": "نموذج الشريط"
+     },
+     {
+      "en": "unit",
+      "ar": "وحدة"
+     },
+     {
+      "en": "twice",
+      "ar": "ضعف"
+     },
+     {
+      "en": "part",
+      "ar": "جزء"
+     },
+     {
+      "en": "whole",
+      "ar": "الكل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 60 ÷ 3?",
+     "question_ar": "60 ÷ 3 = كام؟",
+     "expected": "20"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L12.s2.1",
+      "belief_en": "'Twice as much' means split the total into 2 equal parts.",
+      "belief_ar": "'الضعف' يعني أقسم على 2.",
+      "fix_en": "Draw Karim's bar as 1 unit and Farida's as 2 units: 3 equal units in all."
+     },
+     {
+      "id": "mc.math.L12.s2.2",
+      "belief_en": "Bars can be any length; size does not matter.",
+      "belief_ar": "طول الشريط مش مهم.",
+      "fix_en": "Draw equal quantities as equal lengths; the picture must match the story."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Farida and Karim share 60 pounds. Farida gets twice as much as Karim. How much does each get?",
+     "steps_en": [
+      "Karim: 1 unit; Farida: 2 units; total 3 units.",
+      "3 units = 60, so 1 unit = 60 ÷ 3 = 20.",
+      "Karim = 20; Farida = 2 × 20 = 40. Check: 20 + 40 = 60."
+     ],
+     "answer_en": "Karim 20 pounds, Farida 40 pounds.",
+     "summary_ar": "فريدة وكريم قسموا 60 جنيه وفريدة خدت الضعف: 3 وحدات، كل وحدة 20، يبقى كريم 20 وفريدة 40."
+    },
+    "concrete_representation": "Paper strips cut into equal units, then drawn bars with braces, then the equations.",
+    "transfer_contexts": [
+     "Sharing Eid money between siblings by an agreed ratio.",
+     "Comparing distances when one route is 3 times another."
+    ],
+    "mastery_evidence": [
+     "Draws a correct bar model before calculating.",
+     "Solves part-whole and comparison problems with units.",
+     "Explains the unit value."
+    ],
+    "accuracy_notes": [
+     "20 + 40 = 60; 40 = 2 × 20.",
+     "Bar modelling is a hallmark of Singapore Primary Mathematics."
+    ],
+    "source_refs": [
+     "CCSS 4.OA.A.2",
+     "CCSS 4.OA.A.3",
+     "Singapore MOE Primary Mathematics Syllabus (model drawing)",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L12.s3",
+   "name": {
+    "ar": "يتحقق من المعقولية",
+    "en": "Check reasonableness"
+   },
+   "card": {
+    "skill_id": "math.L12.s3",
+    "key_idea_en": "Always ask 'Does my answer make sense?' Compare with an estimate, use the inverse operation, and check the units and size against the real situation.",
+    "key_idea_ar": "دايمًا اسأل: 'الإجابة دي معقولة؟' قارنها بالتقدير، واستخدم العملية العكسية، وراجع الوحدة والحجم مع الواقع.",
+    "why_it_matters_en": "Checking catches typing and calculator mistakes before they cost money or time.",
+    "why_it_matters_ar": "المراجعة بتمسك غلط الكتابة والآلة الحاسبة قبل ما يكلفنا فلوس أو وقت.",
+    "vocabulary": [
+     {
+      "en": "reasonable",
+      "ar": "معقول"
+     },
+     {
+      "en": "estimate",
+      "ar": "تقدير"
+     },
+     {
+      "en": "inverse operation",
+      "ar": "العملية العكسية"
+     },
+     {
+      "en": "check",
+      "ar": "يراجع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Round 198 to the nearest hundred.",
+     "question_ar": "قرّب 198 لأقرب مية.",
+     "expected": "200"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L12.s3.1",
+      "belief_en": "If the calculator says it, it must be right.",
+      "belief_ar": "لو الآلة الحاسبة قالت كده يبقى صح.",
+      "fix_en": "Estimate 198 × 5 ≈ 1,000; a screen showing 9,900 means a key was pressed wrong."
+     },
+     {
+      "id": "mc.math.L12.s3.2",
+      "belief_en": "Checking means doing the same calculation again the same way.",
+      "belief_ar": "المراجعة يعني أعيد نفس الحسبة.",
+      "fix_en": "Check with a different route: inverse operation or estimate."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Adham's calculator shows 198 × 5 = 9,900. Is that reasonable?",
+     "steps_en": [
+      "Estimate: 200 × 5 = 1,000.",
+      "9,900 is about 10 times too big.",
+      "Recalculate: 198 × 5 = 990; check 990 ÷ 5 = 198."
+     ],
+     "answer_en": "No; the correct product is 990.",
+     "summary_ar": "أدهم لقى 198 × 5 = 9,900، لكن التقدير 1,000، والمظبوط 990."
+    },
+    "concrete_representation": "Price tags and a real calculator, then estimate-vs-exact tables, then inverse-operation checks.",
+    "transfer_contexts": [
+     "Checking a shop receipt total.",
+     "Checking that a 3-hour trip at 60 km/h is about 180 km, not 18 km."
+    ],
+    "mastery_evidence": [
+     "Rejects unreasonable answers with a reason.",
+     "Uses estimates and inverse operations to check.",
+     "Checks units fit the context."
+    ],
+    "accuracy_notes": [
+     "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+     "Use 'estimate' = تقدير."
+    ],
+    "source_refs": [
+     "CCSS 4.OA.A.3",
+     "CCSS MP.1",
+     "England NC Year 4-6: use estimation to check answers",
+     "Egyptian MoE Mathematics, primary grades 4-5",
+     "Singapore Primary Mathematics CPA approach"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L12.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L12.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L12.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L12.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L12.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L12.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20 + 40 = 60; 40 = 2 × 20.",
+    "Bar modelling is a hallmark of Singapore Primary Mathematics."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L12.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20 + 40 = 60; 40 = 2 × 20.",
+    "Bar modelling is a hallmark of Singapore Primary Mathematics."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L12.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20 + 40 = 60; 40 = 2 × 20.",
+    "Bar modelling is a hallmark of Singapore Primary Mathematics."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L12.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "20 + 40 = 60; 40 = 2 × 20.",
+    "Bar modelling is a hallmark of Singapore Primary Mathematics."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L12.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+    "Use 'estimate' = تقدير."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L12.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+    "Use 'estimate' = تقدير."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L12.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+    "Use 'estimate' = تقدير."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L12.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+    "Use 'estimate' = تقدير."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L12.s1",
+    "math.L12.s2",
+    "math.L12.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks.",
+    "20 + 40 = 60; 40 = 2 × 20.",
+    "Bar modelling is a hallmark of Singapore Primary Mathematics.",
+    "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+    "Use 'estimate' = تقدير."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L12.s1",
+    "math.L12.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks.",
+    "20 + 40 = 60; 40 = 2 × 20.",
+    "Bar modelling is a hallmark of Singapore Primary Mathematics."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L12.s3",
+    "math.L12.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+    "Use 'estimate' = تقدير.",
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L12.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L12.s1",
+    "math.L12.s2",
+    "math.L12.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "3 × 15 = 45; 45 + 10 = 55; 100 - 55 = 45.",
+    "Notebook prices around 15 pounds are realistic for 2026 basic notebooks.",
+    "20 + 40 = 60; 40 = 2 × 20.",
+    "Bar modelling is a hallmark of Singapore Primary Mathematics.",
+    "198 × 5 = 990; 990 ÷ 5 = 198; 3 × 60 = 180.",
+    "Use 'estimate' = تقدير."
+   ]
+  }
+ ]
+}

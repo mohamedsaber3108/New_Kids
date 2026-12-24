@@ -1,0 +1,763 @@
+{
+ "domain": "ent",
+ "level": 12,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L12.s1",
+   "name": {
+    "ar": "يدير أسبوع سوق",
+    "en": "Run a sim market week"
+   },
+   "card": {
+    "skill_id": "ent.L12.s1",
+    "key_idea_en": "Running a market week in simulation means planning stock, recording daily sales and money, and adjusting each day based on the numbers.",
+    "key_idea_ar": "إدارة أسبوع سوق في المحاكاة يعني نخطط للبضاعة، ونسجل البيع والفلوس كل يوم، ونعدّل كل يوم على حسب الأرقام.",
+    "why_it_matters_en": "Records turn guesses into informed decisions.",
+    "why_it_matters_ar": "التسجيل بيحوّل التوقعات لقرارات مبنية على معلومات.",
+    "vocabulary": [
+     {
+      "en": "stock",
+      "ar": "بضاعة"
+     },
+     {
+      "en": "sales record",
+      "ar": "سجل البيع"
+     },
+     {
+      "en": "adjust",
+      "ar": "يعدّل"
+     },
+     {
+      "en": "daily",
+      "ar": "يومي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 8 + 12 + 10 + 6 + 9?",
+     "question_ar": "8 + 12 + 10 + 6 + 9 = كام؟",
+     "expected": "45"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L12.s1.1",
+      "belief_en": "You can remember sales without writing them.",
+      "belief_ar": "أقدر أفتكر البيع من غير ما أكتب.",
+      "fix_en": "By Friday memory fails; a daily table shows patterns."
+     },
+     {
+      "id": "mc.ent.L12.s1.2",
+      "belief_en": "Same plan every day.",
+      "belief_ar": "نفس الخطة كل يوم.",
+      "fix_en": "Use yesterday's numbers to adjust today's stock."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A sim stand starts the week with 50 cups of stock. Sales Mon-Fri: 8, 12, 10, 6, 9 at 10 pounds each.",
+     "steps_en": [
+      "Total sold: 8 + 12 + 10 + 6 + 9 = 45.",
+      "Left: 50 − 45 = 5 cups.",
+      "Revenue: 45 × 10 = 450. Tuesday was best; Thursday was slowest — ask why."
+     ],
+     "answer_en": "45 sold, 5 left, revenue 450.",
+     "summary_ar": "بعنا 45 كوباية في الأسبوع وفضل 5، والإيراد 450 جنيه محاكاة."
+    },
+    "concrete_representation": "A sim market board with daily sales tokens, then a table, then a simple bar chart.",
+    "transfer_contexts": [
+     "Running a sim class library loan week.",
+     "Tracking a sim recycling collection."
+    ],
+    "mastery_evidence": [
+     "Keeps a daily sales and money record.",
+     "Calculates totals and leftovers.",
+     "Makes one adjustment based on data."
+    ],
+    "accuracy_notes": [
+     "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+     "EntreComp: Planning and management."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Planning and management",
+     "OECD PISA 2022 Financial Literacy: Planning and managing finances"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L12.s2",
+   "name": {
+    "ar": "يقرر مع المقايضات",
+    "en": "Decide under trade-offs"
+   },
+   "card": {
+    "skill_id": "ent.L12.s2",
+    "key_idea_en": "Every choice has a trade-off: choosing one option means giving up another. The opportunity cost is the value of the best option you gave up.",
+    "key_idea_ar": "كل اختيار فيه مقايضة: لما نختار حاجة بنسيب حاجة تانية. تكلفة الفرصة هي قيمة أحسن اختيار سبناه.",
+    "why_it_matters_en": "Seeing trade-offs leads to better choices with limited money and time.",
+    "why_it_matters_ar": "شوفة المقايضات بتخلينا نختار أحسن لما الفلوس والوقت محدودين.",
+    "vocabulary": [
+     {
+      "en": "trade-off",
+      "ar": "مقايضة"
+     },
+     {
+      "en": "opportunity cost",
+      "ar": "تكلفة الفرصة"
+     },
+     {
+      "en": "choice",
+      "ar": "اختيار"
+     },
+     {
+      "en": "limited",
+      "ar": "محدود"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "With 100 sim pounds, can you buy two things at 80 each?",
+     "question_ar": "معاك 100، تقدر تشتري حاجتين كل واحدة بـ 80؟",
+     "expected": "no"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L12.s2.1",
+      "belief_en": "If something is free, there is no cost.",
+      "belief_ar": "لو ببلاش يبقى ملوش تكلفة.",
+      "fix_en": "Time is a cost too: a free event may use the time for studying."
+     },
+     {
+      "id": "mc.ent.L12.s2.2",
+      "belief_en": "Opportunity cost is the price of what you bought.",
+      "belief_ar": "تكلفة الفرصة هي سعر اللي اشتريته.",
+      "fix_en": "It is the value of the next-best option you did not choose."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Ziad's sim stand has 100 pounds: buy a bigger sign (100) or more oranges for 2 days (100).",
+     "steps_en": [
+      "Option A: sign may attract more customers later.",
+      "Option B: oranges allow selling 2 more days now.",
+      "If he chooses oranges, the opportunity cost is the sign's extra customers."
+     ],
+     "answer_en": "A reasoned choice naming what is given up.",
+     "summary_ar": "زياد لو اختار البرتقال، تكلفة الفرصة هي الزباين الزيادة اللي كانت هتيجي من اليافطة."
+    },
+    "concrete_representation": "Two option cards and one token to place, then a pros/cons table.",
+    "transfer_contexts": [
+     "Choosing between a school trip and a new bag with saved sim money.",
+     "Choosing between playing and finishing a project."
+    ],
+    "mastery_evidence": [
+     "Names the trade-off in a decision.",
+     "Identifies the opportunity cost.",
+     "Justifies the choice with reasons."
+    ],
+    "accuracy_notes": [
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+     "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy."
+    ],
+    "source_refs": [
+     "OECD PISA 2022 Financial Literacy: Planning and managing finances",
+     "EntreComp 2016: Coping with uncertainty, ambiguity and risk"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L12.s3",
+   "name": {
+    "ar": "يتأمل الفشل",
+    "en": "Reflect on failure"
+   },
+   "card": {
+    "skill_id": "ent.L12.s3",
+    "key_idea_en": "When something does not work, reflect: What happened? Why? What will I do differently? Mistakes are information that helps the next try.",
+    "key_idea_ar": "لما حاجة متنفعش، فكّر: إيه اللي حصل؟ ليه؟ هعمل إيه مختلف؟ الأخطاء معلومات بتساعد في المحاولة الجاية.",
+    "why_it_matters_en": "Reflecting on setbacks builds resilience and better plans.",
+    "why_it_matters_ar": "التفكير في العثرات بيبني الصمود وخطط أحسن.",
+    "vocabulary": [
+     {
+      "en": "reflect",
+      "ar": "يتأمل"
+     },
+     {
+      "en": "mistake",
+      "ar": "غلطة"
+     },
+     {
+      "en": "learn",
+      "ar": "يتعلم"
+     },
+     {
+      "en": "next time",
+      "ar": "المرة الجاية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What happened on the slowest day of the sim week?",
+     "question_ar": "إيه اللي حصل في أبطأ يوم في الأسبوع؟",
+     "expected": "Thursday sold only 6 cups"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L12.s3.1",
+      "belief_en": "A setback means I am bad at business.",
+      "belief_ar": "العثرة يعني أنا مش شاطر.",
+      "fix_en": "Separate the event from the person: 'The plan had a gap', not 'I am useless'."
+     },
+     {
+      "id": "mc.ent.L12.s3.2",
+      "belief_en": "Blame others or bad luck only.",
+      "belief_ar": "ألوم الناس أو الحظ بس.",
+      "fix_en": "Look for causes you can change (place, timing, price)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The sim stand sold only 6 cups on Thursday.",
+     "steps_en": [
+      "What happened? Few customers passed.",
+      "Why? A school event moved pupils to the other gate.",
+      "Next time? Check the school calendar and move the stand."
+     ],
+     "answer_en": "Lesson: check events before choosing the location.",
+     "summary_ar": "يوم الخميس بعنا 6 بس عشان الطلبة خرجوا من البوابة التانية، المرة الجاية نشوف جدول المدرسة."
+    },
+    "concrete_representation": "A 3-step reflection card (what / why / next) with picture prompts.",
+    "transfer_contexts": [
+     "Reflecting on a lost class match.",
+     "Reflecting on a project that ran out of time."
+    ],
+    "mastery_evidence": [
+     "Completes a what/why/next reflection.",
+     "Names a cause they can control.",
+     "Plans one concrete change."
+    ],
+    "accuracy_notes": [
+     "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+     "EntreComp: Learning through experience, Motivation and perseverance."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Learning through experience",
+     "EntreComp 2016: Motivation and perseverance"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L12.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L12.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L12.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L12.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L12.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L12.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L12.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L12.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L12.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L12.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L12.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L12.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L12.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L12.s1",
+    "ent.L12.s2",
+    "ent.L12.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy.",
+    "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L12.s1",
+    "ent.L12.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L12.s3",
+    "ent.L12.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "mira"
+   },
+   "accuracy_notes": [
+    "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+    "EntreComp: Learning through experience, Motivation and perseverance.",
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L12.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L12.s1",
+    "ent.L12.s2",
+    "ent.L12.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "8+12+10+6+9 = 45; 50 − 45 = 5; 45 × 10 = 450.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Planning and management.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases.",
+    "EntreComp: Coping with uncertainty, ambiguity and risk; Financial and economic literacy.",
+    "Never label the child (see banned_ar in copy_lexicon.json); describe events, not the person.",
+    "EntreComp: Learning through experience, Motivation and perseverance."
+   ]
+  }
+ ]
+}

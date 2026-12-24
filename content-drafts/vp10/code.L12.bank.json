@@ -1,0 +1,1733 @@
+{
+  "domain": "code",
+  "level": 12,
+  "skills": {
+    "code.L12.s1": {
+      "intro": {
+        "ar": "وثيقة التصميم خطة قصيرة للعبة.",
+        "en": "A design document is a short plan for a game."
+      },
+      "worked": {
+        "ar": "كارول خططت لعبة صيد الأسماك بالفلوكة في صفحة واحدة. فيها الهدف والتحكم والقواعد والفوز والنهاية.",
+        "en": "Carol plans Felucca Catch on one page. It has goal, controls, rules, win, and end."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "وثيقة التصميم خطة قصيرة للعبة.",
+            "en": "A design document is a short plan for a game."
+          },
+          "why": {
+            "ar": "تذكر الهدف والتحكم والقواعد والفوز والنهاية.",
+            "en": "It lists goal, controls, rules, win, and end."
+          },
+          "wrong_why": {
+            "ar": "لأنها هي اللعبة الجاهزة نفسها.",
+            "en": "Because it is the finished game."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "وثيقة التصميم تساعد الفريق على بناء اللعبة نفسها.",
+            "en": "A design document helps a team build the same game."
+          },
+          "why": {
+            "ar": "الجميع يقرأ الخطة نفسها.",
+            "en": "Everyone reads the same plan."
+          },
+          "wrong_why": {
+            "ar": "لأن كل شخص يضع قواعده الخاصة.",
+            "en": "Because each person plans their own rules."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "هدف كارول هو التقاط الأسماك الساقطة.",
+            "en": "Carol's goal is to catch falling fish."
+          },
+          "why": {
+            "ar": "الفلوكة تتحرك تحت الأسماك.",
+            "en": "The felucca moves under the fish."
+          },
+          "wrong_why": {
+            "ar": "لأن الهدف هو تجنب كل الأسماك.",
+            "en": "Because the goal is to avoid all fish."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "في خطة كارول، السمكة تزود 1 للنقاط.",
+            "en": "In Carol's plan, a fish adds 1 to the score."
+          },
+          "why": {
+            "ar": "التقاط الأسماك هو طريق اللاعب لنقاطه.",
+            "en": "Catching fish is how the player scores."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسماك تأخذ الأرواح.",
+            "en": "Because fish take away lives."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "في خطة كارول، زجاجة البلاستيك تأخذ 1 روح.",
+            "en": "In Carol's plan, a plastic bottle takes 1 life."
+          },
+          "why": {
+            "ar": "الزجاجات هي ما يجب تجنبه.",
+            "en": "Bottles are the thing to avoid."
+          },
+          "wrong_why": {
+            "ar": "لأن الزجاجة تضيف نقطة.",
+            "en": "Because a bottle adds a point."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "يمكن أن تتغير الوثيقة بعد تجربة اللعب.",
+            "en": "A doc can change after a playtest."
+          },
+          "why": {
+            "ar": "هي خطة حية.",
+            "en": "It is a living plan."
+          },
+          "wrong_why": {
+            "ar": "لأن الوثيقة الأولى يجب أن تبقى إلى الأبد.",
+            "en": "Because the first doc must stay forever."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "وثيقة التصميم يجب أن تكون طويلة ومثالية قبل البدء.",
+            "en": "A design document must be long and perfect before starting."
+          },
+          "why": {
+            "ar": "صفحة واحدة بـ 6 مربعات تكفي.",
+            "en": "One page with 6 boxes is enough."
+          },
+          "wrong_why": {
+            "ar": "لأن الوثيقة المثالية تمنع كل خطأ.",
+            "en": "Because a perfect doc prevents every bug."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الرسومات أهم جزء في الخطة.",
+            "en": "Graphics are the most important part of the plan."
+          },
+          "why": {
+            "ar": "القواعد والتحكم يأتيان أولا.",
+            "en": "Rules and controls come first."
+          },
+          "wrong_why": {
+            "ar": "لأن اللاعبين ينظرون إلى الصور فقط.",
+            "en": "Because players only look at pictures."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "لاعب كارول يفوز عندما تصل نقاطه إلى 5 أو أكثر.",
+            "en": "Carol's player wins with a score of 5 or more."
+          },
+          "why": {
+            "ar": "الفوز يحتاج 15 أو أكثر.",
+            "en": "The win needs 15 or more."
+          },
+          "wrong_why": {
+            "ar": "لأن 5 هو عدد الأسماك.",
+            "en": "Because 5 is the number of fish."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "تنتهي لعبة كارول عندما تصل النقاط إلى 0.",
+            "en": "Carol's game ends when the score reaches 0."
+          },
+          "why": {
+            "ar": "تنتهي عندما تصل الأرواح إلى 0.",
+            "en": "It ends when lives reach 0."
+          },
+          "wrong_why": {
+            "ar": "لأن 0 هي نقاط البداية.",
+            "en": "Because 0 is the starting score."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "قائمة الأساسيات يجب أن تحمل كل الأفكار معا.",
+            "en": "The must-have list should hold every idea at once."
+          },
+          "why": {
+            "ar": "تحمل فقط ما تحتاجه اللعبة لتعمل.",
+            "en": "It holds only what the game needs to work."
+          },
+          "wrong_why": {
+            "ar": "لأن الميزات الأكثر تصنع دائما لعبة أفضل.",
+            "en": "Because more features always make a better game."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "فلوكة كارول تتحرك للأعلى والأسفل بالأسهم.",
+            "en": "Carol's felucca moves up and down with the arrows."
+          },
+          "why": {
+            "ar": "تتحرك لليسار واليمين.",
+            "en": "It moves left and right."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسماك تسقط من أعلى فالأعلى والأسفل مهمان.",
+            "en": "Because fish fall from the top, so up and down matters."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "أي مربع في وثيقة التصميم يقول كيف يتحرك اللاعب؟",
+            "en": "Which box of the design doc says how the player moves?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الفوز",
+                "en": "Win"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "التحكم",
+                "en": "Controls"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النهاية",
+                "en": "The end"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "التحكم يقول أي أزرار نستخدم.",
+            "en": "Controls say which keys we use."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في لعبة كارول، النقاط 15 أو أكثر. إيه ده؟",
+            "en": "In Carol's game, score 15 or more. What is that?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قاعدة النهاية",
+                "en": "The end rule"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الهدف",
+                "en": "The goal"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قاعدة الفوز",
+                "en": "The win rule"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "بلوغ 15 هو ما يعطي الفوز.",
+            "en": "Reaching 15 is what gives the win."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في لعبة كارول 3 أرواح. الزجاجة تأخذ 1. متى تنتهي اللعبة؟",
+            "en": "Carol's game has 3 lives. A bottle takes 1. When does the game end?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "عندما تصل الأرواح إلى 0",
+                "en": "When lives reach 0"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "عندما تصل النقاط إلى 3",
+                "en": "When score reaches 3"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "عندما تسقط سمكة",
+                "en": "When a fish falls"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "النهاية هي نفاد الأرواح.",
+            "en": "The end is running out of lives."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "إيه الميزة الأساسية الأولى في لعبة الفلوكة؟",
+            "en": "Which feature is must-have first for Felucca Catch?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "بريق الأسماك",
+                "en": "Fish sparkle effects"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "فلوكة تتحرك",
+                "en": "A moving felucca"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "مؤثرات صوتية",
+                "en": "Sound effects"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "من دون حركة لا توجد لعبة.",
+            "en": "Without movement there is no game."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "إيه الحجم المناسب لوثيقة التصميم؟",
+            "en": "What is a good size for a design doc?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "عشر صفحات طويلة",
+                "en": "Ten long pages"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لا وثيقة، نبدأ فقط",
+                "en": "No doc, just start"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "صفحة واحدة بـ 6 مربعات",
+                "en": "One page with 6 boxes"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "صفحة قصيرة تكفي لتبدأ.",
+            "en": "A short page is enough to start."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "إيه السؤال اللي نسأله قبل الرسومات؟",
+            "en": "What do we ask before the art?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "هل يستطيع أحد اللعب بأشكال بسيطة؟",
+                "en": "Can someone play it with simple shapes?"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "هل الرسومات مثالية؟",
+                "en": "Is the art perfect?"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "هل كل الأصوات جاهزة؟",
+                "en": "Are all sounds ready?"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "اللعبة تعمل بالأشكال أولا.",
+            "en": "A game works with shapes first."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات كتابة وثيقة التصميم.",
+            "en": "Order the steps to write a design doc."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اكتب هدف اللعبة.",
+                "en": "Write the goal of the game."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "صف اللاعب وأزرار التحكم التي يستخدمها.",
+                "en": "Describe the player and the controls."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أضف القواعد مستخدما التحكم الذي كتبته.",
+                "en": "Add rules using the controls you wrote."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "حدد الفوز والنهاية من القواعد.",
+                "en": "Set win and end from the rules."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب كيف تختار الأساسيات.",
+            "en": "Order how to pick the must-haves."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اكتب كل أفكار اللعبة.",
+                "en": "List all ideas for the game."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "علم ما تحتاجه اللعبة لتصبح قابلة للعب.",
+                "en": "Mark what the game needs to be playable."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "ابن هذه أولا، وأجل الإضافات.",
+                "en": "Build those first; save extras for later."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يحتاج الفريق إلى مشاركته.",
+          "en": "Think about what a team needs to share."
+        },
+        {
+          "ar": "فكر فيما يستطيع اللاعب فعله أولا.",
+          "en": "Think about what a player can do first."
+        },
+        {
+          "ar": "فكر في حجم الخطة الذي يفيد.",
+          "en": "Think about how big a plan should be to help."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي لعبة ستخطط لها بعد ذلك؟",
+          "en": "Which game would you plan next?"
+        },
+        {
+          "ar": "أي مربع هو الأصعب عليك؟",
+          "en": "Which box is hardest for you?"
+        }
+      ]
+    },
+    "code.L12.s2": {
+      "intro": {
+        "ar": "نبني أصغر لعبة تنلعب أولا.",
+        "en": "Build the smallest playable game first."
+      },
+      "worked": {
+        "ar": "ميرنا بنت لعبة صيد الأسماك بالفلوكة في 4 نسخ صغيرة. كل نسخة اتجربت واتحفظت.",
+        "en": "Mirna builds Felucca Catch in 4 small versions. Each is tested and saved."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "أبني أصغر نسخة قابلة للعب أولا.",
+            "en": "I build the smallest playable version first."
+          },
+          "why": {
+            "ar": "هكذا أستطيع تجربتها فورا.",
+            "en": "Then I can test it right away."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخة الأولى يجب أن تكون مثالية.",
+            "en": "Because the first version must be perfect."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "بعد كل ميزة أجرب وأحفظ.",
+            "en": "After each feature, I test and save."
+          },
+          "why": {
+            "ar": "هكذا أرجع إذا انكسر شيء.",
+            "en": "Then I can go back if something breaks."
+          },
+          "wrong_why": {
+            "ar": "لأن الحفظ يجعل الميزة تعمل.",
+            "en": "Because saving makes the feature work."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "النسخة 1 عند ميرنا تحرك الفلوكة بالأسهم.",
+            "en": "Mirna's version 1 lets the felucca move with arrows."
+          },
+          "why": {
+            "ar": "هي قلب اللعبة.",
+            "en": "It is the core of the game."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسماك تأتي قبل الفلوكة.",
+            "en": "Because fish come before the felucca."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "في النسخة 3، التقاط سمكة يزود 1 للنقاط.",
+            "en": "In version 3, catching a fish adds 1 to the score."
+          },
+          "why": {
+            "ar": "جربت ميرنا ذلك فارتفعت النقاط.",
+            "en": "Mirna tested it and the score went up."
+          },
+          "wrong_why": {
+            "ar": "لأن النسخة 3 هي التي تضيف الزجاجة.",
+            "en": "Because version 3 adds the bottle."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "النسخة 4 وجدت خطأ: الأرواح نزلت تحت 0.",
+            "en": "Version 4 found a bug: lives went below 0."
+          },
+          "why": {
+            "ar": "الإصلاح يوقف الأرواح عند 0.",
+            "en": "The fix stops lives at 0."
+          },
+          "wrong_why": {
+            "ar": "لأن الخطأ جاء من الأسماك.",
+            "en": "Because the bug came from the fish."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "إضافة ميزة واحدة في كل مرة تبين أي تغيير كسر اللعبة.",
+            "en": "Adding one feature at a time shows which change broke the game."
+          },
+          "why": {
+            "ar": "أبدأ بفحص آخر تغيير.",
+            "en": "I can start by checking the last change."
+          },
+          "wrong_why": {
+            "ar": "لأن التغييرات الصغيرة لا تسبب أخطاء.",
+            "en": "Because small changes never cause bugs."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "يجب أن أنهي كل الرسومات والأصوات قبل أن تعمل اللعبة.",
+            "en": "I should finish all art and sounds before the game works."
+          },
+          "why": {
+            "ar": "الأشكال البسيطة تجعلها قابلة للعب أولا.",
+            "en": "Plain shapes can make it playable first."
+          },
+          "wrong_why": {
+            "ar": "لأن الرسومات تقرر هل تعمل اللعبة.",
+            "en": "Because art decides whether a game works."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "إضافة ميزات كثيرة معا أسرع.",
+            "en": "Adding many features at once is faster."
+          },
+          "why": {
+            "ar": "عندما تنكسر لن أعرف أي تغيير فعل ذلك.",
+            "en": "When it breaks, I will not know which change did it."
+          },
+          "wrong_why": {
+            "ar": "لأن التجربة تأخذ وقتا أقل بعد ذلك.",
+            "en": "Because testing takes less time later."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "نسخة ميرنا الأولى فيها أسماك ونقاط.",
+            "en": "Mirna's first version has fish and score."
+          },
+          "why": {
+            "ar": "النسخة 1 فيها الفلوكة المتحركة فقط.",
+            "en": "Version 1 has only the moving felucca."
+          },
+          "wrong_why": {
+            "ar": "لأن النقاط هي أبسط جزء.",
+            "en": "Because the score is the most basic part."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "ميرنا تجرب في النهاية فقط.",
+            "en": "Mirna tests only at the end."
+          },
+          "why": {
+            "ar": "كل نسخة تجرب قبل التي بعدها.",
+            "en": "Each version is tested before the next."
+          },
+          "wrong_why": {
+            "ar": "لأن التجربة المبكرة تضيع الوقت.",
+            "en": "Because testing early wastes time."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الميزات الأكثر تجعل اللعبة أفضل من لعبة صغيرة شغالة.",
+            "en": "More features make a game better than a small working one."
+          },
+          "why": {
+            "ar": "اللعبة الصغيرة الشغالة أفضل.",
+            "en": "A small working game is better."
+          },
+          "wrong_why": {
+            "ar": "لأن الميزات أهم من إمكانية اللعب.",
+            "en": "Because features matter more than playing."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "لا حاجة للحفظ إذا كانت اللعبة تعمل.",
+            "en": "Saving is not needed if the game works."
+          },
+          "why": {
+            "ar": "النسخة المحفوظة ترجعني بعد أي كسر.",
+            "en": "A saved version lets me go back after a break."
+          },
+          "wrong_why": {
+            "ar": "لأن اللعبة تحفظ نفسها.",
+            "en": "Because the game saves itself."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "هتعمل لعبة التقاط. إيه اللي تبنيه أولا؟",
+            "en": "You plan a catch game. What do you build first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كل الرسومات",
+                "en": "All the art"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لاعب يتحرك",
+                "en": "A player that moves"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كل الأصوات",
+                "en": "All the sounds"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "اللاعب المتحرك هو أساس اللعبة.",
+            "en": "A moving player is the base of the game."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "النسخة 2 أضافت سمكة واحدة. إيه اللي نعمله قبل إضافة أكثر؟",
+            "en": "Version 2 added one fish. What do we do before adding more?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نضيف 3 ميزات أخرى",
+                "en": "Add 3 more features"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نبدأ الرسومات",
+                "en": "Start the art"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نجرب ونحفظ",
+                "en": "Test it and save"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الاختبار والحفظ قبل أي إضافة.",
+            "en": "Test and save before any addition."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "ميزة جديدة كسرت اللعبة. أضفنا ميزة واحدة فقط. نفحص إيه الأول؟",
+            "en": "A new feature broke the game. We added one feature only. What do we check first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الميزة التي أضفناها للتو",
+                "en": "The feature we just added"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "كل الميزات السابقة",
+                "en": "All earlier features"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الرسومات",
+                "en": "The art"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "التغيير الأخير هو المشتبه الأول.",
+            "en": "The last change is the first suspect."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "الأرواح نزلت تحت 0 في النسخة 4. أي إصلاح أفضل؟",
+            "en": "Lives go below 0 in version 4. What fix is best?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نضيف زجاجات أكثر",
+                "en": "Add more bottles"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نوقف الأرواح عند 0",
+                "en": "Stop lives at 0"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نحذف النقاط",
+                "en": "Remove the score"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الأرواح لا تنزل تحت 0.",
+            "en": "Lives never go below 0."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أضفنا 5 ميزات معا وانكسرت اللعبة. إيه المشكلة؟",
+            "en": "We added 5 features at once and it broke. What is the problem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "5 ميزات عدد قليل",
+                "en": "5 is too few"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "اللعبة تحتاج رسومات أكثر",
+                "en": "The game needs more art"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا نعرف أي تغيير كسرها",
+                "en": "You cannot tell which change broke it"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "تغييرات كثيرة معا تخفي السبب.",
+            "en": "Many changes at once hide the cause."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "ليه نحفظ بعد كل ميزة مجربة؟",
+            "en": "Why save after each tested feature?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لنرجع إذا كسر تغيير اللعبة",
+                "en": "To go back if a change breaks the game"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لتصير اللعبة أطول",
+                "en": "To make the game longer"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لنتخطى التجربة",
+                "en": "To skip testing"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "النسخة المحفوظة تنقذ عملك.",
+            "en": "A saved version rescues your work."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب نسخ ميرنا الـ 4.",
+            "en": "Order Mirna's 4 versions."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "النسخة 1: الفلوكة تتحرك بالأسهم.",
+                "en": "Version 1: the felucca moves with arrows."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "النسخة 2: سمكة واحدة تسقط من أعلى.",
+                "en": "Version 2: one fish falls from the top."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "النسخة 3: التقاط السمكة يزود 1 للنقاط.",
+                "en": "Version 3: catching a fish adds 1 to the score."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "النسخة 4: الزجاجة تأخذ 1 روح.",
+                "en": "Version 4: a bottle takes 1 life."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب دورة إضافة ميزة.",
+            "en": "Order the loop for adding a feature."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أضف ميزة واحدة.",
+                "en": "Add one feature."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "جرب اللعبة.",
+                "en": "Test the game."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أصلح أي خطأ تجده.",
+                "en": "Fix any bug you find."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "احفظ النسخة.",
+                "en": "Save the version."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يجعل اللعبة قابلة للعب.",
+          "en": "Think about what makes a game playable."
+        },
+        {
+          "ar": "فكر كيف تعرف أي تغيير كسر اللعبة.",
+          "en": "Think about how to find which change broke it."
+        },
+        {
+          "ar": "فكر فيما يعلمه السلم عن الخطوات.",
+          "en": "Think about what a ladder teaches about steps."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ما أصغر نسخة من لعبتك؟",
+          "en": "What is the smallest version of your game?"
+        },
+        {
+          "ar": "أي ميزة ستضيفها بعد ذلك؟",
+          "en": "Which feature will you add next?"
+        }
+      ]
+    },
+    "code.L12.s3": {
+      "intro": {
+        "ar": "في تجربة اللعب أتفرج ولا أساعد.",
+        "en": "In a playtest, I watch and do not help."
+      },
+      "worked": {
+        "ar": "مارينا تتفرج على 3 أصدقاء. 2 من 3 خسروا كل الأرواح في 10 ثواني.",
+        "en": "Marina watches 3 friends play. 2 of 3 lose all lives in 10 seconds."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "في تجربة اللعب أراقب الآخرين دون مساعدة.",
+            "en": "In a playtest, I watch others play without helping."
+          },
+          "why": {
+            "ar": "المساعدة تخفي المشاكل الحقيقية.",
+            "en": "Helping would hide the real problems."
+          },
+          "wrong_why": {
+            "ar": "لأن اللاعبين يتعلمون أفضل بالتلميحات.",
+            "en": "Because players learn better with hints."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "اللاعبون يكشفون مشاكل لا يراها صاحب اللعبة.",
+            "en": "Players show problems the maker cannot see."
+          },
+          "why": {
+            "ar": "صاحب اللعبة يعرف مسبقا كيف تعمل.",
+            "en": "The maker already knows how the game works."
+          },
+          "wrong_why": {
+            "ar": "لأن اللاعبين أفضل في البرمجة.",
+            "en": "Because players are better at coding."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "لو علق 2 من 3 لاعبين في مكان واحد، نغير التصميم.",
+            "en": "If 2 of 3 players get stuck at one place, change the design."
+          },
+          "why": {
+            "ar": "المشكلة في اللعبة وليست في اللاعبين.",
+            "en": "The problem is in the game, not the players."
+          },
+          "wrong_why": {
+            "ar": "لأن 2 من اللاعبين دائما سيئو الحظ.",
+            "en": "Because 2 players are always unlucky."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "غيرت مارينا شيئا واحدا: سرعة السقوط.",
+            "en": "Marina changed one thing: the fall speed."
+          },
+          "why": {
+            "ar": "هكذا يسهل رؤية أثر التغيير.",
+            "en": "Then the effect is easy to see."
+          },
+          "wrong_why": {
+            "ar": "لأن تغيير أشياء كثيرة ممنوع.",
+            "en": "Because changing many things is not allowed."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "الرأي عن اللعبة، وليس عن صاحبها.",
+            "en": "Feedback is about the game, not about the maker."
+          },
+          "why": {
+            "ar": "اللعبة تتغير، فيفيدها الرأي.",
+            "en": "The game can change, so the feedback helps."
+          },
+          "wrong_why": {
+            "ar": "لأن صاحب اللعبة لا يحتاج إلى رأي أبدا.",
+            "en": "Because the maker never needs feedback."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "بعد التغيير لعب الأصدقاء حوالي 1 دقيقة.",
+            "en": "After the change, friends played about 1 minute."
+          },
+          "why": {
+            "ar": "صارت اللعبة أعدل.",
+            "en": "The game became fairer."
+          },
+          "wrong_why": {
+            "ar": "لأن السرعة صارت 8.",
+            "en": "Because the speed changed to 8."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "إذا تعثر اللاعبون فهم يلعبون بطريقة خاطئة.",
+            "en": "If players struggle, they are playing it wrong."
+          },
+          "why": {
+            "ar": "لو علق 2 من 3 فاللعبة تحتاج تغييرا.",
+            "en": "If 2 of 3 get stuck, the game needs a change."
+          },
+          "wrong_why": {
+            "ar": "لأن اللاعبين يجب أن يقرؤوا الوثيقة أولا.",
+            "en": "Because players should read the doc first."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الرأي عن لعبتي هو رأي عني أنا.",
+            "en": "Feedback about my game is feedback about me."
+          },
+          "why": {
+            "ar": "الرأي عن اللعبة.",
+            "en": "Feedback is about the game."
+          },
+          "wrong_why": {
+            "ar": "لأنني صنعت كل جزء في اللعبة.",
+            "en": "Because I made every part of the game."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "في تجربة مارينا، فاز الأصدقاء الـ 3 بسهولة.",
+            "en": "In Marina's playtest, all 3 friends won easily."
+          },
+          "why": {
+            "ar": "2 من 3 خسروا كل الأرواح في 10 ثواني.",
+            "en": "2 of 3 lost all lives in 10 seconds."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسماك كانت بطيئة.",
+            "en": "Because the fish were slow."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "غيرت مارينا سرعة السقوط من 5 إلى 8.",
+            "en": "Marina changed the fall speed from 5 to 8."
+          },
+          "why": {
+            "ar": "نزلت السرعة من 8 إلى 5.",
+            "en": "The speed went from 8 down to 5."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسرع دائما أعدل.",
+            "en": "Because faster is always fairer."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "أثناء التجربة يجب أن يشرح صاحب اللعبة كل حركة.",
+            "en": "During a playtest, the maker should explain every move."
+          },
+          "why": {
+            "ar": "الشرح يخفي ما يفعله اللاعبون فعلا.",
+            "en": "Explaining hides what players really do."
+          },
+          "wrong_why": {
+            "ar": "لأن اللاعبين لا يتعلمون وحدهم.",
+            "en": "Because players cannot learn alone."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "بعد التجربة نغير 5 أشياء معا.",
+            "en": "After a playtest, change 5 things at once."
+          },
+          "why": {
+            "ar": "تغيير واحد في كل مرة يبين ما ساعد.",
+            "en": "One change at a time shows what helped."
+          },
+          "wrong_why": {
+            "ar": "لأن 5 تغييرات تصلح أخطاء أكثر.",
+            "en": "Because 5 changes fix more bugs."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "صديق علق في اللعبة. إيه اللي يعمله صاحب اللعبة في التجربة؟",
+            "en": "A friend gets stuck. What does the maker do in a playtest?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يقول للصديق ما يضغط",
+                "en": "Tell the friend what to press"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يبقى هادئا ويكتب ملاحظات",
+                "en": "Stay quiet and take notes"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يأخذ لوحة المفاتيح",
+                "en": "Take over the keyboard"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الملاحظة تكشف المشكلة الحقيقية.",
+            "en": "Watching shows the real problem."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "2 من 3 لاعبين خسروا كل الأرواح في 10 ثواني. معنى ده إيه؟",
+            "en": "2 of 3 players lose all lives in 10 seconds. What does it mean?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "اللاعبون لا يحاولون",
+                "en": "The players are not trying"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "اللاعبون يحتاجون تلميحات أكثر",
+                "en": "The players need more hints"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "اللعبة صعبة جدا في البداية",
+                "en": "The game is too hard at the start"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "لاعبان من ثلاثة خسرا مبكرا، فالمشكلة في اللعبة.",
+            "en": "Two of three lost early, so the problem is the game."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "الرأي يقول: اللعبة سريعة جدا. هو عن مين؟",
+            "en": "Feedback says: the game is too fast. Who is it about?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "عن اللعبة",
+                "en": "The game"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "عن صاحب اللعبة",
+                "en": "The maker"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "عن اللاعبين",
+                "en": "The players"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الرأي عن اللعبة نفسها.",
+            "en": "Feedback is about the game itself."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "سرعة سقوط الأسماك 8 و2 من 3 لاعبين يخسرون مبكرا. أي تغيير جيد؟",
+            "en": "Fish speed is 8 and 2 of 3 friends lose early. Which change is good?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تغيير السرعة والرسومات والقواعد معا",
+                "en": "Change speed, art, and rules together"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "إبطاء الأسماك من 8 إلى 5",
+                "en": "Slow the fish from 8 to 5"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "حذف اللعبة كلها",
+                "en": "Delete the whole game"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "تغيير واحد يبين ما ساعد.",
+            "en": "One change shows what helped."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "بعد التغيير، إيه الخطوة التالية؟",
+            "en": "After the change, what is the next step?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نتوقف إلى الأبد",
+                "en": "Stop forever"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نضيف عشر ميزات",
+                "en": "Add ten features"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نجرب اللعب مرة أخرى",
+                "en": "Playtest again"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "التجربة الجديدة تثبت أن التغيير نفع.",
+            "en": "A new playtest shows the change worked."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "أي جملة تعطي رأيا عن اللعبة؟",
+            "en": "Which sentence gives feedback about the game?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "في اللعبة أسماك تسقط بمعدل كبير جدا",
+                "en": "The game has fish that fall too fast"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أنت جعلت الأسماك أسرع من اللازم",
+                "en": "You made the fish too fast"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أنت نسيت التجربة مرة أخرى",
+                "en": "You forgot to test it again"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الرأي الجيد يتكلم عن اللعبة.",
+            "en": "Good feedback talks about the game."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات تجربة اللعب.",
+            "en": "Order the steps of a playtest."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "راقب بهدوء بينما يلعب الأصدقاء.",
+                "en": "Watch quietly while friends play."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "بعد أن ينتهوا، اكتب ملاحظات عن المكان الذي علقوا فيه.",
+                "en": "After they finish, write notes on where they got stuck."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "اختر مشكلة واحدة رآها معظم اللاعبين.",
+                "en": "Pick one problem seen by most players."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "غير شيئا واحدا وجرب مرة أخرى.",
+                "en": "Change one thing and playtest again."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب إصلاح مارينا.",
+            "en": "Order Marina's fix."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "مارينا تتفرج على 3 أصدقاء.",
+                "en": "Marina watches 3 friends play."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "2 من 3 يخسرون كل الأرواح في 10 ثواني.",
+                "en": "2 of 3 lose all lives in 10 seconds."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تغير مارينا سرعة السقوط من 8 إلى 5.",
+                "en": "Marina changes the fall speed from 8 to 5."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "الأصدقاء يلعبون حوالي 1 دقيقة.",
+                "en": "Friends play for about 1 minute."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يفعله صاحب اللعبة بينما يلعب الأصدقاء.",
+          "en": "Think about what the maker does while friends play."
+        },
+        {
+          "ar": "فكر في فائدة الرأي.",
+          "en": "Think about what feedback is for."
+        },
+        {
+          "ar": "فكر كيف تعرف ما الذي ساعد.",
+          "en": "Think about how to know what helped."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا لاحظت من تجربة اللعب اليوم؟",
+          "en": "What did you notice from a playtest today?"
+        },
+        {
+          "ar": "أي شيء واحد ستغيره في لعبتك؟",
+          "en": "Which one thing would you change in your game?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "لعبة حديقة الحيوان",
+      "en": "Animal park game"
+    },
+    "stem": {
+      "ar": "اصنع لعبة حديقة: خطط وابن ثم جرب اللعب.",
+      "en": "Make a zoo game: plan it, build it, then playtest."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اكتب خطة من صفحة فيها الهدف والتحكم والقواعد.",
+          "en": "Write a one-page plan with goal, controls, and rules."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "ابن النسخة 1: اللاعب يتحرك.",
+          "en": "Build version 1: the player moves."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "أضف ميزة واحدة، جرب، واحفظ.",
+          "en": "Add one feature, test, and save."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "جرب اللعب مع أصدقاء ثم غير شيئا واحدا.",
+          "en": "Playtest with friends, then change one thing."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر فيما تفعله قبل أن تبني.",
+        "en": "Think about what to do before building."
+      },
+      {
+        "ar": "فكر فيما تفعله بعد أن تعمل الميزة.",
+        "en": "Think about what to do after a feature works."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "حملة خير",
+        "en": "Charity drive"
+      },
+      "stem": {
+        "ar": "فريق يخطط لعبة لحملة الخير. أحدهم يريد إنهاء الرسومات أولا. إيه الأفضل؟",
+        "en": "A team plans a charity game. One wants to finish all the art first. What is better?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "إنهاء كل الرسومات أولا",
+            "en": "Finish all the art first"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "تخطي الخطة",
+            "en": "Skip the plan"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "بناء نسخة تنلعب بأشكال بسيطة أولا",
+            "en": "Build a playable version with simple shapes first"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "اللعبة الشغالة الصغيرة تسبق الرسومات.",
+        "en": "A small working game comes before the art."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "اليوم الرياضي",
+        "en": "Sports day"
+      },
+      "stem": {
+        "ar": "في تجربة لعب، كل الأصدقاء يخسرون في المكان نفسه. إيه الأفضل؟",
+        "en": "In a playtest, all friends lose at the same place. What is better?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نغير شيئا واحدا ونجرب مرة أخرى",
+            "en": "Change one thing and playtest again"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نطلب منهم التدرب أكثر",
+            "en": "Ask them to practice more"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نتجاهل الملاحظات",
+            "en": "Ignore the notes"
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "المشكلة في اللعبة، فنغير شيئا ونجرب.",
+        "en": "The game has the problem, so change and retest."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "رامي يراجع خطة لعبة. صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Rami checks a game plan. Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "وثيقة التصميم خطة قصيرة",
+          "en": "A design doc is a short plan"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "الرسومات أهم جزء في الخطة",
+          "en": "Graphics are the most important part of the plan"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "نجرب ونحفظ بعد كل ميزة",
+          "en": "Test and save after each feature"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "إضافة ميزات كثيرة معا أسرع",
+          "en": "Adding many features at once is faster"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "تجربة اللعب تعني المراقبة دون مساعدة",
+          "en": "A playtest means watching without helping"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "إذا تعثر اللاعبون فهم يخطئون في اللعب",
+          "en": "If players struggle, they play it wrong"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: هل يوافق هذا ما تعلمناه؟",
+        "en": "Think: does the card or the plan say this?"
+      },
+      {
+        "ar": "فكر: من يجب أن يتغير، اللاعب أم اللعبة؟",
+        "en": "Think: who should change, the player or the game?"
+      }
+    ]
+  }
+}

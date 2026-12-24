@@ -1,0 +1,1740 @@
+{
+ "domain": "ent",
+ "level": 12,
+ "skills": {
+  "ent.L12.s1": {
+   "intro": {
+    "ar": "يلا ندير أسبوع سوق ونسجل كل يوم!",
+    "en": "Let's run a market week and keep daily records!"
+   },
+   "worked": {
+    "ar": "بعنا 8 و12 و10 و6 و9 كوباية: بعنا 45 وفضل 5.",
+    "en": "We sold 8, 12, 10, 6 and 9 cups: 45 sold, 5 left."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نخطط للبضاعة قبل أسبوع السوق.",
+      "en": "We plan the stock before the market week."
+     },
+     "why": {
+      "ar": "نحتاج أشياء تكفي أيام الأسبوع.",
+      "en": "We need enough items for the days."
+     },
+     "wrong_why": {
+      "ar": "لأن الزبائن هم من يختارون البضاعة.",
+      "en": "Because the customers choose the stock."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نسجل البيع والنقود كل يوم.",
+      "en": "We record sales and money every day."
+     },
+     "why": {
+      "ar": "الجدول اليومي يبين الأنماط.",
+      "en": "A daily table shows patterns."
+     },
+     "wrong_why": {
+      "ar": "لأن الكتابة ترفع المبيعات.",
+      "en": "Because writing makes sales go up."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نعدل كل يوم حسب الأرقام.",
+      "en": "We adjust each day using the numbers."
+     },
+     "why": {
+      "ar": "أرقام أمس تساعد في تخطيط بضاعة اليوم.",
+      "en": "Yesterday's numbers help plan today's stock."
+     },
+     "wrong_why": {
+      "ar": "لأن تغيير الخطة كل ساعة هو الأفضل.",
+      "en": "Because changing the plan every hour is best."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "8 و12 و10 و6 و9 كوباية تعطي 45 مباعة.",
+      "en": "8, 12, 10, 6 and 9 cups make 45 sold."
+     },
+     "why": {
+      "ar": "مجموع الأيام الخمسة هو 45.",
+      "en": "The sum of all five days is 45."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع أفضل الأيام فقط.",
+      "en": "Because we add only the best days."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "50 كوباية ناقص 45 مباعة يترك 5.",
+      "en": "50 cups minus 45 sold leaves 5 cups."
+     },
+     "why": {
+      "ar": "5 كبايات لم تبع.",
+      "en": "5 cups are not sold."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 ناقص 45 يساوي 15.",
+      "en": "Because 50 minus 45 is 15."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "45 كوباية بـ 10 جنيه تعطي إيرادا 450.",
+      "en": "45 cups at 10 pounds give revenue 450."
+     },
+     "why": {
+      "ar": "45 في 10 يساوي 450.",
+      "en": "45 times 10 is 450."
+     },
+     "wrong_why": {
+      "ar": "لأن 45 زائد 10 يساوي 450.",
+      "en": "Because 45 plus 10 is 450."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "نتذكر البيع بدون أن نكتبه.",
+      "en": "We can remember sales without writing them."
+     },
+     "why": {
+      "ar": "الذاكرة تضعف والجدول يبين الأنماط.",
+      "en": "Memory fails and a table shows patterns."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسبوع قصير.",
+      "en": "Because the week is short."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نستعمل الخطة نفسها كل يوم.",
+      "en": "We use the same plan every day."
+     },
+     "why": {
+      "ar": "نستعمل أرقام أمس لنعدل.",
+      "en": "We use yesterday's numbers to adjust."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطط لا يمكن تغييرها.",
+      "en": "Because plans cannot be changed."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الخميس كان أفضل يوم.",
+      "en": "Thursday was the best day."
+     },
+     "why": {
+      "ar": "الثلاثاء باع 12 والخميس باع 6 فقط.",
+      "en": "Tuesday sold 12; Thursday sold only 6."
+     },
+     "wrong_why": {
+      "ar": "لأن الخميس قريب من نهاية الأسبوع.",
+      "en": "Because Thursday is near the weekend."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "بقيت 45 كوباية في الآخر.",
+      "en": "45 cups were left at the end."
+     },
+     "why": {
+      "ar": "بيعت 45 وبقيت 5.",
+      "en": "45 were sold and 5 were left."
+     },
+     "wrong_why": {
+      "ar": "لأن 45 هو أكبر رقم.",
+      "en": "Because 45 is the biggest number."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "إيراد 45 كوباية بـ 10 هو 55.",
+      "en": "Revenue for 45 cups at 10 is 55."
+     },
+     "why": {
+      "ar": "45 في 10 يساوي 450.",
+      "en": "45 times 10 is 450."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع السعر وعدد الكبايات.",
+      "en": "Because we add price and cups."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "اليوم البطيء لا يحتاج سؤالا.",
+      "en": "A slow day needs no question."
+     },
+     "why": {
+      "ar": "نسأل لماذا كان اليوم بطيئا.",
+      "en": "We ask why a day was slow."
+     },
+     "wrong_why": {
+      "ar": "لأن الأيام البطيئة حظ سيئ.",
+      "en": "Because slow days are bad luck."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في مزرعة القرية: البضاعة 50 برطمانا. بعنا 7 و9 و11 و8 و5. كام فضل؟",
+      "en": "Stock 50 jars. Sold 7, 9, 11, 8, 5. How many are left?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "40",
+        "en": "40"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "10",
+        "en": "10"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "90",
+        "en": "90"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "7 + 9 + 11 + 8 + 5 = 40، و50 - 40 = 10.",
+      "en": "7 + 9 + 11 + 8 + 5 = 40, and 50 - 40 = 10."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في المتحف، المبيعات من الاثنين للجمعة: 6 و14 و9 و7 و9. أنهي يوم الأفضل؟",
+      "en": "Sales Monday to Friday: 6, 14, 9, 7, 9. Which day was best?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الاثنين",
+        "en": "Monday"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الجمعة",
+        "en": "Friday"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الثلاثاء",
+        "en": "Tuesday"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الثلاثاء باع 14، وهو الأكبر.",
+      "en": "Tuesday sold 14, the biggest number."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في نادي الكورة، الوشاح بـ 10 وبعنا 30. الإيراد كام؟",
+      "en": "A scarf sells for 10. We sold 30. What is the revenue?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "300",
+        "en": "300"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "40",
+        "en": "40"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3000",
+        "en": "3000"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "30 في 10 يساوي 300.",
+      "en": "30 times 10 is 300."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في مخيم الصحراء، مبيعات الخميس قليلة. إيه الخطوة الأحسن؟",
+      "en": "Thursday sales were low. What is the best next step?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نتجاهل الأمر ونبقي الخطة نفسها",
+        "en": "Ignore it and keep the same plan"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نسأل لماذا ثم نعدل البضاعة",
+        "en": "Ask why, then adjust the stock"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نغلق الكشك بقية الأسبوع",
+        "en": "Close the stand for the week"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "بنسأل ونعدل على حسب الأرقام.",
+      "en": "We ask and adjust using the numbers."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "ليه بنكتب البيع كل يوم؟",
+      "en": "Why do we write sales each day?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لنرى الأنماط ونعدل",
+        "en": "To see patterns and adjust"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لنجعل السوق أكبر",
+        "en": "To make the market bigger"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لنبدو مشغولين",
+        "en": "To look busy"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الأرقام بتوري الأنماط.",
+      "en": "Numbers show the patterns."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "اليوم 1 بعنا 8 واليوم 2 بعنا 12. المجموع بعد 2 يوم كام؟",
+      "en": "Day 1 sold 8. Day 2 sold 12. What is the total after 2 days?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "4",
+        "en": "4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "96",
+        "en": "96"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "8 + 12 = 20.",
+      "en": "8 + 12 = 20."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات أسبوع السوق.",
+      "en": "Order the steps of a market week."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نخطط للبضاعة",
+        "en": "We plan the stock"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نبيع ونسجل البيع كل يوم",
+        "en": "We sell and record sales each day"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نفحص الأرقام",
+        "en": "We check the numbers"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نعدل بضاعة اليوم التالي",
+        "en": "We adjust the next day's stock"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب حساب أسبوع الكشك من الجدول إلى المقارنة",
+      "en": "Order the stand's week calculation, from table to comparison"
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب مبيعات كل يوم في جدول",
+        "en": "We write each day's sales in a table"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع الأيام الخمسة: 45 كوباية",
+        "en": "We add the five days: 45 cups"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نطرح 45 من 50: فضل 5",
+        "en": "We take 45 from 50: 5 are left"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقارن الأيام: الثلاثاء الأفضل والخميس الأبطأ",
+        "en": "We compare the days: Tuesday best, Thursday slowest"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "أي الأرقام كتبناها؟",
+     "en": "Which numbers did we write down?"
+    },
+    {
+     "ar": "ماذا أظهرت أرقام أمس؟",
+     "en": "What did yesterday's numbers show?"
+    },
+    {
+     "ar": "كم كانت البضاعة في أول الأسبوع؟",
+     "en": "How much stock was there at the start?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه الأرقام اللي سجلتها النهارده؟",
+     "en": "Which numbers did you record today?"
+    },
+    {
+     "ar": "إيه اللي هتعدله بعد أرقام امبارح؟",
+     "en": "What will you adjust after yesterday's numbers?"
+    }
+   ]
+  },
+  "ent.L12.s2": {
+   "intro": {
+    "ar": "يلا نختار بحرص ونعرف إيه اللي بنتنازل عنه!",
+    "en": "Let's choose carefully and see what we give up!"
+   },
+   "worked": {
+    "ar": "زياد معاه 100: لافتة أو برتقال. لو اختار البرتقال يتنازل عن زباين اللافتة.",
+    "en": "Ziad has 100: a sign or oranges. Choosing oranges gives up the sign's customers."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "كل اختيار فيه مقايضة.",
+      "en": "Every choice has a trade-off."
+     },
+     "why": {
+      "ar": "اختيار خيار يعني التخلي عن آخر.",
+      "en": "Choosing one option means giving up another."
+     },
+     "wrong_why": {
+      "ar": "لأننا نستطيع دائما أن نختار كل شيء.",
+      "en": "Because we can always choose everything."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "تكلفة الفرصة هي أفضل خيار تخلينا عنه.",
+      "en": "Opportunity cost is the best option we give up."
+     },
+     "why": {
+      "ar": "هي قيمة الاختيار الثاني الأفضل.",
+      "en": "It is the value of the next-best choice."
+     },
+     "wrong_why": {
+      "ar": "لأنها سعر ما نشتريه.",
+      "en": "Because it is the price of what we buy."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "الوقت تكلفة أيضا.",
+      "en": "Time is a cost too."
+     },
+     "why": {
+      "ar": "حدث مجاني قد يأخذ وقت المذاكرة.",
+      "en": "A free event may use time for studying."
+     },
+     "wrong_why": {
+      "ar": "لأن الأشياء المجانية بلا قيمة.",
+      "en": "Because free things have no value."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "النقود أو الوقت المحدود يجبراننا على الاختيار.",
+      "en": "Limited money or time means we must choose."
+     },
+     "why": {
+      "ar": "لا نستطيع أن نفعل كل شيء.",
+      "en": "We cannot do everything."
+     },
+     "wrong_why": {
+      "ar": "لأن الاختيار للمحلات الكبيرة فقط.",
+      "en": "Because choosing is only for big shops."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "ذكر ما نتنازل عنه يساعدنا على الاختيار.",
+      "en": "Naming what we give up helps us choose."
+     },
+     "why": {
+      "ar": "نرى التكلفة الحقيقية للاختيار.",
+      "en": "We see the real cost of the choice."
+     },
+     "wrong_why": {
+      "ar": "لأنه يجعل الاختيار أسرع.",
+      "en": "Because it makes the choice faster."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الاختيار المدروس يذكر أسبابا.",
+      "en": "A reasoned choice gives reasons."
+     },
+     "why": {
+      "ar": "الأسباب تبين لماذا خيار أفضل.",
+      "en": "Reasons show why one option is better."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسباب تجعل الخيار أرخص.",
+      "en": "Because reasons make the option cheaper."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "لو كان الشيء مجانا فلا تكلفة له.",
+      "en": "If something is free, there is no cost."
+     },
+     "why": {
+      "ar": "الوقت تكلفة أيضا.",
+      "en": "Time is a cost too."
+     },
+     "wrong_why": {
+      "ar": "لأن المجاني يعني أننا لا نتخلى عن شيء.",
+      "en": "Because free means nothing is given up."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "تكلفة الفرصة هي سعر ما اشتريناه.",
+      "en": "Opportunity cost is the price of what you bought."
+     },
+     "why": {
+      "ar": "هي قيمة أفضل خيار لم نختره.",
+      "en": "It is the value of the best option we did not choose."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر هو التكلفة الأساسية.",
+      "en": "Because price is the main cost."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "بـ 100 نشتري شيئين بـ 80 لكل واحد.",
+      "en": "With 100 we can buy two things at 80 each."
+     },
+     "why": {
+      "ar": "80 زائد 80 يساوي 160، أكثر من 100.",
+      "en": "80 plus 80 is 160, more than 100."
+     },
+     "wrong_why": {
+      "ar": "لأن كل شيء أقل من 100.",
+      "en": "Because each item costs less than 100."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "اختيار البرتقال لا يكلف شيئا.",
+      "en": "Choosing the oranges costs nothing."
+     },
+     "why": {
+      "ar": "نتنازل عن زباين اللافتة الزيادة.",
+      "en": "We give up the sign's extra customers."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحصل على برتقال في المقابل.",
+      "en": "Because we get oranges in return."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "التفكير فيما نتنازل عنه مضيعة للوقت.",
+      "en": "Thinking about what we give up wastes time."
+     },
+     "why": {
+      "ar": "ذكر المقايضة يساعد على اختيار جيد.",
+      "en": "Naming the trade-off helps us choose well."
+     },
+     "wrong_why": {
+      "ar": "لأن التفكير يبطئ الاختيار.",
+      "en": "Because thinking slows the choice."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "تكلفة الفرصة هي أسوأ خيار تخلينا عنه.",
+      "en": "Opportunity cost is the worst option we gave up."
+     },
+     "why": {
+      "ar": "هي أفضل خيار تخلينا عنه.",
+      "en": "It is the best option we gave up."
+     },
+     "wrong_why": {
+      "ar": "لأن الخيارات السيئة تكلف أكثر.",
+      "en": "Because bad options cost the most."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في المترو: نختار بين تذاكر أو وجبات خفيفة، 100 لكل منهما. نختار التذاكر. نتنازل عن إيه؟",
+      "en": "Tickets or snacks, 100 each. We pick tickets. What do we give up?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الوجبات الخفيفة",
+        "en": "The snacks"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "التذاكر",
+        "en": "The tickets"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا شيء",
+        "en": "Nothing"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نتنازل عن الاختيار اللي ما اخترناهوش.",
+      "en": "We give up the option we did not pick."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في مكتبة المدرسة، اخترنا نلعب بدل ما نخلص اللوحة. نتنازل عن إيه؟",
+      "en": "We choose to play instead of finishing the poster. What do we give up?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "وقت اللعب نفسه",
+        "en": "The playing"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "وقت إنهاء اللوحة",
+        "en": "The time to finish the poster"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لا شيء لأن اللعب مجاني",
+        "en": "Nothing, because play is free"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الوقت تكلفة.",
+      "en": "Time is a cost."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في معرض العلوم، إيه تكلفة الفرصة لاختيار البرتقال بدل اللافتة؟",
+      "en": "At the science fair, what is the opportunity cost of choosing oranges over a sign?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ثمن البرتقال الذي سندفعه",
+        "en": "The price we pay for the oranges"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "يومان إضافيان نبيع فيهما البرتقال",
+        "en": "Two extra days to sell oranges"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الزبائن الزيادة التي كانت ستجلبها اللافتة",
+        "en": "The extra customers the sign could bring"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "هي قيمة الخيار اللي سبناه.",
+      "en": "It is the value of the option we left."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في العيادة، حدث مجاني ياخد ساعة المذاكرة. هل له تكلفة؟",
+      "en": "A free event takes the hour we need for study. Does it have any cost?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لا، لأنه لا يكلف نقودا",
+        "en": "No, because it costs no money"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا، المجاني يعني بلا تكلفة",
+        "en": "No, free means no cost"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، الساعة تكلفة",
+        "en": "Yes, the hour is a cost"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الساعة اللي هنقضيها تكلفة.",
+      "en": "The hour we spend is a cost."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "معانا 100 ونريد شيئين بـ 80 لكل واحد. إيه الصح؟",
+      "en": "We have 100 and want two things at 80 each. What is true?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نشتري الاثنين",
+        "en": "We can buy both"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لازم نختار واحدا",
+        "en": "We must choose one"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الاثنان مجانا",
+        "en": "Both are free"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "160 أكثر من 100.",
+      "en": "160 is more than 100."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الاختيار المدروس فيه إيه؟",
+      "en": "What does a reasoned choice include?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "سبب وما نتنازل عنه",
+        "en": "A reason and what we give up"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "أرخص خيار فقط",
+        "en": "Only the cheapest option"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ما يحبه الأصدقاء فقط",
+        "en": "Only what friends like"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "السبب والتنازل بيخلوا الاختيار واضح.",
+      "en": "A reason and a trade-off make the choice clear."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات اتخاذ قرار.",
+      "en": "Order the steps of a decision."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نسمي الخيارين",
+        "en": "We name the two options"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقول ما يعطيه كل خيار",
+        "en": "We say what each option gives"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نسمي ما سنتنازل عنه مع كل خيار",
+        "en": "We name what we would give up with each option"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نختار واحدا مع سبب",
+        "en": "We choose one with a reason"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب قرار زياد.",
+      "en": "Order Ziad's decision."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "زياد معه 100 جنيه",
+        "en": "Ziad has 100 pounds"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "يستطيع شراء لافتة أو برتقال، 100 لكل منهما",
+        "en": "He can buy a sign or oranges, 100 each"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "يختار البرتقال",
+        "en": "He chooses the oranges"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "يتنازل عن زبائن اللافتة الزيادة",
+        "en": "He gives up the sign's extra customers"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ما الخياران المتاحان أمامنا؟",
+     "en": "What are the two options?"
+    },
+    {
+     "ar": "ماذا نخسر عندما نختار هذا؟",
+     "en": "What do we lose by choosing this?"
+    },
+    {
+     "ar": "ما الذي نخسره غير النقود؟",
+     "en": "What else could we lose besides money?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه الاختيار اللي اتنازلت فيه عن حاجة؟",
+     "en": "Which choice made you give something up?"
+    },
+    {
+     "ar": "إيه اللي هتسميه تكلفة الفرصة؟",
+     "en": "What would you call your opportunity cost?"
+    }
+   ]
+  },
+  "ent.L12.s3": {
+   "intro": {
+    "ar": "يلا نتعلم من اللي ما نفعش!",
+    "en": "Let's learn from what did not work!"
+   },
+   "worked": {
+    "ar": "الخميس بعنا 6 بس. الطلبة خرجوا من البوابة التانية. المرة الجاية نشوف الجدول.",
+    "en": "Thursday sold only 6. Pupils used the other gate. Next time, check the calendar."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "لما تفشل خطة نسأل ماذا حدث.",
+      "en": "When a plan fails, we ask what happened."
+     },
+     "why": {
+      "ar": "نبدأ بالحقائق.",
+      "en": "We start with facts."
+     },
+     "wrong_why": {
+      "ar": "لأن البحث عن اللوم يأتي أولا.",
+      "en": "Because looking for blame comes first."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نسأل لماذا حدث ذلك.",
+      "en": "We ask why it happened."
+     },
+     "why": {
+      "ar": "الأسباب تبين ما نستطيع تغييره.",
+      "en": "Causes show what we can change."
+     },
+     "wrong_why": {
+      "ar": "لأن سؤال لماذا للكبار فقط.",
+      "en": "Because why is only for adults."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نسأل ماذا سنفعل بشكل مختلف.",
+      "en": "We ask what we will do differently."
+     },
+     "why": {
+      "ar": "هذا يعطينا خطة للمرة القادمة.",
+      "en": "This gives us a plan for next time."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطة نفسها تنجح دائما.",
+      "en": "Because the same plan always works."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الغلطة معلومة تفيد المحاولة التالية.",
+      "en": "A mistake is information for the next try."
+     },
+     "why": {
+      "ar": "هي تبين ما يجب تغييره.",
+      "en": "It shows what to change."
+     },
+     "wrong_why": {
+      "ar": "لأن الغلطات نادرة.",
+      "en": "Because mistakes are rare."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نصف الحدث ولا نصف الشخص.",
+      "en": "We describe the event, not the person."
+     },
+     "why": {
+      "ar": "الخطة كان فيها ثغرة.",
+      "en": "The plan had a gap."
+     },
+     "wrong_why": {
+      "ar": "لأن الناس لا يخطئون أبدا.",
+      "en": "Because people never make mistakes."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نبحث عن أسباب نستطيع تغييرها مثل المكان والوقت والسعر.",
+      "en": "We look for causes we can change, like place, timing or price."
+     },
+     "why": {
+      "ar": "لا نستطيع تغيير الحظ.",
+      "en": "We cannot change luck."
+     },
+     "wrong_why": {
+      "ar": "لأن الحظ هو السبب الأساسي.",
+      "en": "Because luck is the main cause."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "العثرة تعني أنني لا أصلح للتجارة.",
+      "en": "A setback means I am no good at business."
+     },
+     "why": {
+      "ar": "الخطة كان فيها ثغرة فنصلح الخطة.",
+      "en": "The plan had a gap; we fix the plan."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطة فيها أخطاء كثيرة.",
+      "en": "Because the plan has many mistakes."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نلوم الناس أو الحظ السيئ فقط.",
+      "en": "We should blame others or bad luck only."
+     },
+     "why": {
+      "ar": "نبحث عن أسباب نستطيع تغييرها.",
+      "en": "We look for causes we can change."
+     },
+     "wrong_why": {
+      "ar": "لأن الآخرين سبب أغلب المشاكل.",
+      "en": "Because others cause most problems."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الخميس باع 6 فقط لأن الناس لا يحبون كوباياتنا.",
+      "en": "Thursday sold only 6 because people do not like our cups."
+     },
+     "why": {
+      "ar": "الطلبة استعملوا البوابة الأخرى.",
+      "en": "Pupils used the other gate."
+     },
+     "wrong_why": {
+      "ar": "لأن الكوباية كانت باردة.",
+      "en": "Because the cup was cold."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "الأفضل أن نتجاهل الغلطة وننساها.",
+      "en": "It is better to ignore the mistake and forget it."
+     },
+     "why": {
+      "ar": "نشاركها لنتعلم منها.",
+      "en": "We share it so we can learn."
+     },
+     "wrong_why": {
+      "ar": "لأن الغلطات تضيع الزبائن.",
+      "en": "Because mistakes lose customers."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "لا نحتاج خطوة تالية بعد التأمل.",
+      "en": "We do not need a next step after reflecting."
+     },
+     "why": {
+      "ar": "نخطط تغييرا واحدا محددا.",
+      "en": "We plan one concrete change."
+     },
+     "wrong_why": {
+      "ar": "لأن فهم ما حدث وحده يكفي.",
+      "en": "Because understanding is enough."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "التأمل يعني أن نعتذر مرات كثيرة.",
+      "en": "Reflection means saying sorry many times."
+     },
+     "why": {
+      "ar": "التأمل هو ماذا حدث ولماذا وماذا بعد.",
+      "en": "Reflection is what, why and what next."
+     },
+     "wrong_why": {
+      "ar": "لأن الاعتذار يصلح الخطة.",
+      "en": "Because sorry fixes the plan."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "على الشاطئ، بعنا كوبايات قليلة. إيه السبب؟",
+      "en": "At the beach we sold few cups. What is the why?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الكشك بعيد عن الزبائن",
+        "en": "The stand is far from customers"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نحن ضعفاء في التجارة وفي البيع",
+        "en": "We are bad at business and selling"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "البحر ممل بالنسبة للزبائن",
+        "en": "The sea is boring for customers"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المكان يمكن تغييره.",
+      "en": "The place can be changed."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في استوديو الألعاب، أنهي جملة بتوصف الحدث مش الشخص؟",
+      "en": "Which sentence describes the event, not the person?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أنا لا أصلح للألعاب",
+        "en": "I am useless at games"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الاختبار كان فيه ثغرة في المستوى 3",
+        "en": "The test had a gap in level 3"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أصدقائي أفسدوا كل شيء",
+        "en": "My friends ruined everything"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "بنوصف الحدث مش الشخص.",
+      "en": "We describe the event, not the person."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "اختبار الروبوت فشل لأن البطارية ضعيفة. إيه الخطوة للمرة الجاية؟",
+      "en": "A robot test failed from a weak battery. What do we do next time?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نلوم الروبوت على الفشل",
+        "en": "Blame the robot for the failure"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا نختبر الروبوت أبدا مرة ثانية",
+        "en": "Never test the robot again"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نفحص البطارية قبل الاختبار",
+        "en": "Check the battery before testing"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "ده تغيير محدد نقدر نعمله.",
+      "en": "That is a concrete change we can make."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "بيع المشتل بطيء. أنهي سبب نقدر نغيره؟",
+      "en": "Our plant sale was slow. Which cause can we change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المكان الذي يقف فيه كشكنا",
+        "en": "The place of our stall"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الطقس في ذلك اليوم",
+        "en": "The weather that day"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الحظ السيئ",
+        "en": "Bad luck"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المكان شيء نقدر نغيره بسهولة.",
+      "en": "The place is something we can change."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "إيه أسئلة التأمل الثلاثة؟",
+      "en": "What are the three reflection questions?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "من ومتى وكم",
+        "en": "Who, when, how much"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ماذا حدث ولماذا وماذا بعد",
+        "en": "What happened, why, what next"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "فوز وخسارة وتوقف",
+        "en": "Win, lose, stop"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "ماذا حدث، ولماذا، وماذا بعد.",
+      "en": "What happened, why, and what next."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "حد قال: فشلت يعني أنا لا أصلح للتجارة. إيه الرد اللي يساعد؟",
+      "en": "Someone says: I failed, so I am no good at business. What helps?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، لا تحاول مرة ثانية",
+        "en": "Yes, do not try again"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "معك حق، نحن لا نصلح للتجارة",
+        "en": "You are right, we are no good at business"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الخطة كان فيها ثغرة، فلنصلح الخطة",
+        "en": "The plan had a gap; let's fix the plan"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "بنفصل الحدث عن الشخص.",
+      "en": "We separate the event from the person."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات التأمل.",
+      "en": "Order the steps of reflection."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقول ماذا حدث",
+        "en": "We say what happened"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجد لماذا حدث",
+        "en": "We find why it happened"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقرر ماذا نفعل بشكل مختلف",
+        "en": "We decide what to do differently"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نجرب ذلك في المرة القادمة",
+        "en": "We try it next time"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب بطاقة التأمل: ماذا حدث، لماذا، ماذا بعد",
+      "en": "Order the reflection card: what happened, why, what next"
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "الخميس بعنا 6 كبايات فقط",
+        "en": "Thursday sold only 6 cups"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "ناس قليلون مروا بالكشك",
+        "en": "Few customers passed the stand"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نشاط مدرسي نقل الطلبة إلى البوابة الأخرى",
+        "en": "A school event moved pupils to the other gate"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "المرة القادمة نفحص الجدول ونحرك الكشك",
+        "en": "Next time we check the calendar and move the stand"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا حدث بالضبط؟",
+     "en": "What exactly happened?"
+    },
+    {
+     "ar": "أي الأسباب نستطيع تغييرها؟",
+     "en": "Which causes could we change?"
+    },
+    {
+     "ar": "ما الشيء الواحد الذي سنفعله بشكل مختلف؟",
+     "en": "What one thing will we do differently?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "إيه اللي ما نفعش النهارده؟",
+     "en": "What did not work today?"
+    },
+    {
+     "ar": "هتعمل إيه مختلف المرة الجاية؟",
+     "en": "What will you do differently next time?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "خطة أسبوع كشك في حديقة الحيوان",
+   "en": "A stand week plan at the zoo"
+  },
+  "stem": {
+   "ar": "رتب خطوات الأسبوع من البداية إلى النهاية.",
+   "en": "Order the steps from start to end of the week."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نخطط البضاعة للأسبوع",
+     "en": "Plan the stock for the week"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نسجل البيع والنقود كل يوم",
+     "en": "Record sales and money each day"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نستخدم الأرقام لنختار تعديلا ونذكر ما نتنازل عنه",
+     "en": "Use the numbers to choose a change and name what we give up"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نتأمل ثم نعرض الخطة: ماذا حدث، لماذا، ماذا بعد",
+     "en": "Reflect, then present the plan: what happened, why, what next"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا نحتاج قبل أن نسجل؟",
+    "en": "What do we need before we record?"
+   },
+   {
+    "ar": "أي خطوة تحتاج أرقام الأسبوع كله؟",
+    "en": "Which step needs the whole week's numbers?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "حملة خير",
+    "en": "Charity drive"
+   },
+   "stem": {
+    "ar": "في حملة الخير، 100 للافتة أو لبضاعة يومين. اخترنا البضاعة. نتنازل عن إيه؟",
+    "en": "100 for a sign or two days of stock. We pick the stock. What do we give up?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "زبائن اللافتة الزيادة",
+      "en": "The sign's extra customers"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "سعر البضاعة",
+      "en": "The price of the stock"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "لا شيء على الإطلاق",
+      "en": "Nothing at all"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "تكلفة الفرصة هي الخيار اللي سبناه.",
+    "en": "Opportunity cost is the option we left."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "يوم رياضي",
+    "en": "Sports day"
+   },
+   "stem": {
+    "ar": "في اليوم الرياضي بعنا 5 فقط، وأمس 12. نعمل إيه أولا؟",
+    "en": "On sports day we sold only 5; yesterday 12. What first?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نقول إننا ضعفاء في البيع",
+      "en": "Say we are bad at selling"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نسأل لماذا ونكتب سببا نستطيع تغييره",
+      "en": "Ask why and note a cause we can change"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نلوم الحظ السيئ فقط",
+      "en": "Blame bad luck only"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "بنسأل لماذا ونغير اللي نقدر عليه.",
+    "en": "We ask why and change what we can."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات أسبوع السوق",
+   "en": "Market week habits"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: تفيد الكشك أو تضره.",
+   "en": "Sort the actions: helps the stand or hurts it."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "تفيد الكشك",
+     "en": "Helps the stand"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "تضر الكشك",
+     "en": "Hurts the stand"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نكتب البيع كل يوم",
+     "en": "Writing sales every day"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نستعمل الخطة نفسها طوال الأسبوع",
+     "en": "Using the same plan all week"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نذكر ما نتنازل عنه",
+     "en": "Naming what we give up"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نظن أن المجاني بلا تكلفة",
+     "en": "Thinking free means no cost"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نسأل ماذا حدث ولماذا وماذا بعد",
+     "en": "Asking what happened, why, what next"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نقول إن العثرة تعني أننا ضعفاء",
+     "en": "Saying a setback means we are bad"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل هذا يعطينا معلومة نتعلم منها؟",
+    "en": "Does this give us information to learn from?"
+   },
+   {
+    "ar": "لنفكر ماذا يحدث في اليوم التالي.",
+    "en": "Let's think what happens the next day."
+   }
+  ]
+ }
+}
