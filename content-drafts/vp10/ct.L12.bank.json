@@ -1,0 +1,162 @@
+{
+ "domain": "ct",
+ "level": 12,
+ "skills": {
+  "ct.L12.s1": {
+   "intro": {"ar": "نجمع الأدلة ونسجلها بالظبط قبل ما نقرر.", "en": "We collect clues and write them exactly before we decide."},
+   "worked": {"ar": "الصينية فاضية الساعة 11:00. فتافيت على الشباك. قطة اتشافت 10:45.", "en": "The tray is empty at 11:00. Crumbs are on the sill. A cat was seen at 10:45."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الدليل حاجة بنلاحظها أو بنسجلها.", "en": "A clue is something we observe or record."}, "why": {"ar": "بنكتبه بالظبط.", "en": "We write it exactly."}, "wrong_why": {"ar": "لأن الدليل هو أي كلام يقوله حد.", "en": "Because a clue is anything someone says."}},
+    {"id": "t2", "text": {"ar": "بنكتب مكان وزمان الدليل.", "en": "We write where and when a clue happened."}, "why": {"ar": "التفاصيل بتساعدنا نقارن الأدلة.", "en": "Details help us compare clues."}, "wrong_why": {"ar": "لأن الوقت هو الأهم فقط.", "en": "Because only the time matters."}},
+    {"id": "t3", "text": {"ar": "بنفصل اللي شفناه عن اللي خمناه.", "en": "We keep what we saw apart from what we guess."}, "why": {"ar": "التخمين مش دليل.", "en": "A guess is not a clue."}, "wrong_why": {"ar": "لأن التخمين أحسن من الملاحظة.", "en": "Because a guess is better than seeing."}},
+    {"id": "t4", "text": {"ar": "الفتافيت على الحافة دليل.", "en": "Crumbs on the sill are a clue."}, "why": {"ar": "نقدر نشوفها.", "en": "We can see them."}, "wrong_why": {"ar": "لأن الفتافيت تعني أن طالبا أكل.", "en": "Because crumbs mean a student ate it."}},
+    {"id": "t5", "text": {"ar": "كلام الشاهد دليل نسجله.", "en": "A witness statement is a clue we record."}, "why": {"ar": "بنكتب مين قاله وإمتى.", "en": "We write who said it and when."}, "wrong_why": {"ar": "لأن الشاهد دائما صادق.", "en": "Because a witness is always right."}},
+    {"id": "t6", "text": {"ar": "بنكتب الأدلة قبل ما نقرر.", "en": "We list the clues before we decide."}, "why": {"ar": "القرار بدري ممكن يخبي أدلة مش مناسبة.", "en": "Deciding early can hide clues that do not fit."}, "wrong_why": {"ar": "لأن القرار المبكر يوفر الوقت.", "en": "Because deciding early saves time."}},
+    {"id": "f1", "text": {"ar": "الدليل أي كلام حد بيقوله.", "en": "A clue is anything someone says."}, "why": {"ar": "الدليل بيتشاف أو بيتقاس أو بيتسجل.", "en": "A clue is seen, measured or recorded."}, "wrong_why": {"ar": "لأن كل كلام مهم.", "en": "Because every word matters."}},
+    {"id": "f2", "text": {"ar": "«القطة أكلت البسبوسة» دليل شفناه.", "en": "\"The cat ate the basbousa\" is a clue we saw."}, "why": {"ar": "ده تخمين، إحنا شفنا قطة بس.", "en": "That is a guess; we only saw a cat."}, "wrong_why": {"ar": "لأن القطة كانت قريبة.", "en": "Because the cat was near."}},
+    {"id": "f3", "text": {"ar": "القرار بدري بيوفر وقت.", "en": "Deciding early saves time."}, "why": {"ar": "ممكن يخلينا نتجاهل أدلة مش مناسبة.", "en": "It can make us ignore clues that do not fit."}, "wrong_why": {"ar": "لأن الأدلة قليلة دائما.", "en": "Because clues are always few."}},
+    {"id": "f4", "text": {"ar": "مش لازم نكتب الوقت.", "en": "We do not need to write the time."}, "why": {"ar": "الأوقات بتساعدنا نقارن الأدلة.", "en": "Times help us compare clues."}, "wrong_why": {"ar": "لأن الأحداث لا ترتبط بالوقت.", "en": "Because events are not linked to time."}},
+    {"id": "f5", "text": {"ar": "نشيل الأدلة اللي مش مناسبة.", "en": "We should throw away clues that do not fit."}, "why": {"ar": "كل دليل بيفضل في القايمة.", "en": "Every clue stays on the list."}, "wrong_why": {"ar": "لأن الأدلة غير المناسبة خاطئة.", "en": "Because unfitting clues are wrong."}},
+    {"id": "f6", "text": {"ar": "دليل واحد كفاية نعرف اللي حصل.", "en": "One clue is enough to know what happened."}, "why": {"ar": "بنجمع أدلة كتير الأول.", "en": "We collect several clues first."}, "wrong_why": {"ar": "لأن أقوى دليل يكفي دائما.", "en": "Because the strongest clue is always enough."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "البيض اختفى من المزرعة الساعة 7:00. أنهي جملة دليل مسجل؟", "en": "The farm eggs vanished at 7:00. Which sentence is a recorded clue?"}, "options": [{"id": "a", "text": {"ar": "ثعلب أخذها.", "en": "A fox took them."}}, {"id": "b", "text": {"ar": "ريش عند البوابة الساعة 6:30.", "en": "Feathers by the gate at 6:30."}}, {"id": "c", "text": {"ar": "أهمل أحدهم البيض.", "en": "Someone forgot the eggs."}}], "answer": "b", "explain": {"ar": "الريش بنشوفه ونسجل مكانه ووقته.", "en": "We can see feathers and record place and time."}},
+    {"id": "c2", "stem": {"ar": "مزهرية اتحركت في المتحف. أنهي جملة دليل مش تخمين؟", "en": "A vase moved in the museum. Which sentence is a clue, not a guess?"}, "options": [{"id": "a", "text": {"ar": "حرك أحد الحراس المزهرية.", "en": "A guard moved the vase."}}, {"id": "b", "text": {"ar": "أحدهم مهمل.", "en": "Someone is careless."}}, {"id": "c", "text": {"ar": "علامة مبللة على الرف الساعة 9:00.", "en": "A wet mark on the shelf at 9:00."}}], "answer": "c", "explain": {"ar": "العلامة بنشوفها ونعرف وقتها.", "en": "We can see the mark and know its time."}},
+    {"id": "c3", "stem": {"ar": "كورة النادي اختفت. أنهي ملاحظة أحسن؟", "en": "The club ball is missing. Which note is best?"}, "options": [{"id": "a", "text": {"ar": "شوهدت قرب البوابة 5:10.", "en": "Seen near the gate at 5:10."}}, {"id": "b", "text": {"ar": "سرقها لص.", "en": "A thief took it."}}, {"id": "c", "text": {"ar": "ربما ضاعت.", "en": "It is probably lost."}}], "answer": "a", "explain": {"ar": "فيها مكان ووقت.", "en": "It has a place and a time."}},
+    {"id": "c4", "stem": {"ar": "فانوس المخيم انطفأ. أنهي جملة ملاحظة؟", "en": "The camp lantern went out. Which sentence is an observation?"}, "options": [{"id": "a", "text": {"ar": "أطفأه أحدهم.", "en": "Someone blew it out."}}, {"id": "b", "text": {"ar": "الزيت فارغ الساعة 8:15.", "en": "The oil is empty at 8:15."}}, {"id": "c", "text": {"ar": "الفانوس سيئ.", "en": "It is a bad lantern."}}], "answer": "b", "explain": {"ar": "الزيت الفارغ نقدر نشوفه.", "en": "We can see that the oil is empty."}},
+    {"id": "c5", "stem": {"ar": "صينية البسبوسة فاضية. أنهي جملة تخمين، مش دليل؟", "en": "The basbousa tray is empty. Which sentence is a guess, not a clue?"}, "options": [{"id": "a", "text": {"ar": "الفتافيت على الحافة.", "en": "Crumbs are on the sill."}}, {"id": "b", "text": {"ar": "شوهدت قطة 10:45.", "en": "A cat was seen at 10:45."}}, {"id": "c", "text": {"ar": "الطالب أكل البسبوسة.", "en": "The student ate the basbousa."}}], "answer": "c", "explain": {"ar": "محدش شاف ده، فهو تخمين.", "en": "Nobody saw that, so it is a guess."}},
+    {"id": "c6", "stem": {"ar": "نعمل إيه قبل ما نقرر؟", "en": "What do we do before we decide?"}, "options": [{"id": "a", "text": {"ar": "نكتب كل الأدلة أولا.", "en": "List all the clues first."}}, {"id": "b", "text": {"ar": "نختار أول فكرة.", "en": "Pick the first idea."}}, {"id": "c", "text": {"ar": "نسأل شخصا واحدا فقط.", "en": "Ask only one person."}}], "answer": "a", "explain": {"ar": "القرار بعد كل الأدلة.", "en": "We decide after all the clues."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات جمع الأدلة.", "en": "Order the steps to collect clues."}, "items": [{"id": "i1", "text": {"ar": "ننظر إلى المكان بدقة.", "en": "Look carefully at the scene."}}, {"id": "i2", "text": {"ar": "نكتب كل دليل مع مكانه ووقته.", "en": "Write each clue with place and time."}}, {"id": "i3", "text": {"ar": "نقرأ القائمة كلها قبل أن نقرر.", "en": "Read the full list before deciding."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الأدلة حسب الوقت.", "en": "Order the clues by time."}, "items": [{"id": "i1", "text": {"ar": "10:30: الصينية مليئة.", "en": "10:30: the tray is full."}}, {"id": "i2", "text": {"ar": "10:45: شوهدت قطة على الحافة.", "en": "10:45: a cat is seen on the sill."}}, {"id": "i3", "text": {"ar": "11:00: الصينية فارغة.", "en": "11:00: the tray is empty."}}]}
+   ],
+   "hints": [
+    {"ar": "انظر قبل أن تخمن.", "en": "Look before you guess."},
+    {"ar": "اسأل: هل رأينا هذا أم ظننا؟", "en": "Ask: did we see it, or did we think it?"},
+    {"ar": "اكتب المكان والوقت.", "en": "Write the place and the time."}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن جمع الأدلة؟", "en": "What did you learn about collecting clues?"},
+    {"ar": "أنهي لغز هتجمع أدلته النهارده؟", "en": "Which mystery will you collect clues for today?"}
+   ]
+  },
+  "ct.L12.s2": {
+   "intro": {"ar": "الفرضية تفسير ممكن بيتماشى مع الأدلة.", "en": "A hypothesis is a possible explanation that fits the clues."},
+   "worked": {"ar": "الأدلة: فتافيت، شباك مفتوح، قطة 10:45. ربما القطة. ربما طالب.", "en": "Clues: crumbs, open window, a cat at 10:45. Maybe the cat. Maybe a student."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الفرضية هي تفسير ممكن لما حدث.", "en": "A hypothesis is a possible explanation."}, "why": {"ar": "لازم تتماشى مع الأدلة.", "en": "It must fit the clues."}, "wrong_why": {"ar": "لأن الفرضية هي الجواب النهائي.", "en": "Because a hypothesis is the final answer."}},
+    {"id": "t2", "text": {"ar": "بنكتب أكتر من فرضية.", "en": "We write more than one hypothesis."}, "why": {"ar": "أول فكرة ممكن متبقاش الأحسن.", "en": "The first idea may not be the best."}, "wrong_why": {"ar": "لأن الفرضية الواحدة تكفي.", "en": "Because one hypothesis is enough."}},
+    {"id": "t3", "text": {"ar": "كل فرضية محتاجة خطة اختبار.", "en": "Each hypothesis needs a test plan."}, "why": {"ar": "لازم نقدر نختبرها.", "en": "We must be able to test it."}, "wrong_why": {"ar": "لأن الاختبار يثبت كل الفرضيات.", "en": "Because a test proves all hypotheses."}},
+    {"id": "t4", "text": {"ar": "بنكتب جنب الفرضية كلمة ربما.", "en": "We label a hypothesis with maybe."}, "why": {"ar": "لسه مش نتيجة نهائية ثابتة.", "en": "It is not a conclusion yet."}, "wrong_why": {"ar": "لأن كلمة ربما تعني أنها خاطئة.", "en": "Because maybe means it is wrong."}},
+    {"id": "t5", "text": {"ar": "الفرضية لازم تتماشى مع الأدلة اللي عندنا.", "en": "A hypothesis should fit the clues we have."}, "why": {"ar": "الفرضية اللي بتتجاهل الأدلة تبقى ضعيفة.", "en": "A hypothesis that ignores clues is weak."}, "wrong_why": {"ar": "لأن الأدلة تتغير حسب الفرضية.", "en": "Because clues change to fit the hypothesis."}},
+    {"id": "t6", "text": {"ar": "عشان نختبر فرضية القطة نبحث عن آثار أقدام.", "en": "To test the cat idea, we look for paw prints."}, "why": {"ar": "آثار الأقدام تتماشى مع قطة.", "en": "Paw prints would fit a cat."}, "wrong_why": {"ar": "لأن القطط تترك آثارا في كل مكان.", "en": "Because cats leave prints everywhere."}},
+    {"id": "f1", "text": {"ar": "الفرضية هي الجواب.", "en": "A hypothesis is the answer."}, "why": {"ar": "بتبقى نتيجة بعد الاختبار بس.", "en": "It becomes a conclusion only after testing."}, "wrong_why": {"ar": "لأن الفرضية صحيحة دائما.", "en": "Because a hypothesis is always right."}},
+    {"id": "f2", "text": {"ar": "أول فرضية عندي هي الأحسن.", "en": "My first hypothesis is the best one."}, "why": {"ar": "نحتاج 2 على الأقل تتماشى مع الأدلة.", "en": "We need at least 2 that fit the clues."}, "wrong_why": {"ar": "لأن الفكرة الأولى مبنية على الحدس.", "en": "Because the first idea comes from instinct."}},
+    {"id": "f3", "text": {"ar": "مش محتاجين اختبار للفرضية.", "en": "We need no test for a hypothesis."}, "why": {"ar": "الفرضية لازم تقبل الاختبار.", "en": "A hypothesis must be testable."}, "wrong_why": {"ar": "لأن الفرضية الجيدة واضحة.", "en": "Because a good hypothesis is obvious."}},
+    {"id": "f4", "text": {"ar": "فرضية يخالفها دليل واحد مقبولة.", "en": "A hypothesis that a clue contradicts is fine."}, "why": {"ar": "لازم ما يخالفها أي دليل.", "en": "No clue should contradict it."}, "wrong_why": {"ar": "لأن دليلا واحدا لا يهم.", "en": "Because one clue does not matter."}},
+    {"id": "f5", "text": {"ar": "بنختار الفرضية اللي بتعجبنا أكتر.", "en": "We pick the hypothesis we like most."}, "why": {"ar": "بنختار بالأدلة والاختبار.", "en": "We pick by clues and tests."}, "wrong_why": {"ar": "لأن الإعجاب دليل.", "en": "Because liking is a clue."}},
+    {"id": "f6", "text": {"ar": "فرضيتين مينفعش الاتنين يتماشوا مع الأدلة.", "en": "Two hypotheses cannot both fit the clues."}, "why": {"ar": "ممكن كذا فرضية تتماشى لحد الاختبار.", "en": "Several can fit until we test."}, "wrong_why": {"ar": "لأن الأدلة تقبل تفسيرا واحدا فقط.", "en": "Because clues allow only one explanation."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "الأتوبيس اتأخر. فيه مطر وزحمة في الموقف الساعة 8:00. أنهي جملة فرضية؟", "en": "The bus was late. There was rain and a crowded stop at 8:00. Which is a hypothesis?"}, "options": [{"id": "a", "text": {"ar": "الأتوبيس هو الأسوأ.", "en": "The bus is the worst."}}, {"id": "b", "text": {"ar": "الأتوبيس يتأخر دائما.", "en": "Buses are always late."}}, {"id": "c", "text": {"ar": "المطر أبطأ الأتوبيس.", "en": "Rain slowed the bus."}}], "answer": "c", "explain": {"ar": "ده تفسير بيتماشى مع الأدلة.", "en": "This explains the clues."}},
+    {"id": "c2", "stem": {"ar": "كتاب اختفى. كان على الرف 9:00 وعربة اتحركت 9:30. أنهي فرضية تتماشى مع الاتنين؟", "en": "A book is missing. It was on the shelf at 9:00; a cart moved at 9:30. Which hypothesis fits both?"}, "options": [{"id": "a", "text": {"ar": "انتقل الكتاب مع العربة إلى رف آخر.", "en": "The book moved with the cart to another shelf."}}, {"id": "b", "text": {"ar": "لم يكن الكتاب على الرف.", "en": "The book was never on the shelf."}}, {"id": "c", "text": {"ar": "كان الرف فارغا الساعة 9:00.", "en": "The shelf was empty at 9:00."}}], "answer": "a", "explain": {"ar": "التانيين بيخالفوا الأدلة.", "en": "The other two go against the clues."}},
+    {"id": "c3", "stem": {"ar": "نموذج نبات وقع في معرض العلوم. فرضيتنا: الطاولة اتهزت. أنهي اختبار يفيد؟", "en": "A plant model fell at the science fair. Our idea: the table shook. Which test helps?"}, "options": [{"id": "a", "text": {"ar": "نطلي الطاولة.", "en": "Paint the table."}}, {"id": "b", "text": {"ar": "نسأل هل اصطدم أحد بالطاولة.", "en": "Ask if anyone bumped the table."}}, {"id": "c", "text": {"ar": "نعد النباتات.", "en": "Count the plants."}}], "answer": "b", "explain": {"ar": "السؤال بيختبر فرضية الهزة.", "en": "Asking tests the shaking idea."}},
+    {"id": "c4", "stem": {"ar": "كومة مجلات وقعت. الفكرتان: مروحة هبت، أو طفل خبطها. أنهي خطوة تساعد؟", "en": "A pile of magazines fell. Ideas: a fan blew it, or a child bumped it. Which step helps?"}, "options": [{"id": "a", "text": {"ar": "نختار الفكرة الألطف.", "en": "Pick the nicer idea."}}, {"id": "b", "text": {"ar": "نقرر فورا.", "en": "Decide at once."}}, {"id": "c", "text": {"ar": "نطفئ المروحة ونراقب.", "en": "Switch the fan off and watch."}}], "answer": "c", "explain": {"ar": "التجربة بتختبر الفكرتين.", "en": "A trial tests the two ideas."}},
+    {"id": "c5", "stem": {"ar": "إيه معنى كلمة ربما جنب الفرضية؟", "en": "What does maybe mean next to a hypothesis?"}, "options": [{"id": "a", "text": {"ar": "لم تثبت بعد.", "en": "It is not proven yet."}}, {"id": "b", "text": {"ar": "إنها خاطئة.", "en": "It is wrong."}}, {"id": "c", "text": {"ar": "إنها الجواب النهائي.", "en": "It is the final answer."}}], "answer": "a", "explain": {"ar": "لسه محتاجة اختبار.", "en": "It still needs a test."}},
+    {"id": "c6", "stem": {"ar": "كام فرضية نكتب قبل الاختبار؟", "en": "How many hypotheses do we write before testing?"}, "options": [{"id": "a", "text": {"ar": "فرضية واحدة تكفي.", "en": "One is enough."}}, {"id": "b", "text": {"ar": "2 على الأقل تتماشى مع الأدلة.", "en": "At least 2 that fit the clues."}}, {"id": "c", "text": {"ar": "واحدة، ثم نكتب أخرى بعد الاختبار.", "en": "One, then write more after the test."}}], "answer": "b", "explain": {"ar": "أول فكرة مش دايما الأحسن.", "en": "The first idea is not always the best."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات تكوين الفرضيات.", "en": "Order the steps to form hypotheses."}, "items": [{"id": "i1", "text": {"ar": "نكتب الأدلة.", "en": "List the clues."}}, {"id": "i2", "text": {"ar": "نكتب 2 أو أكثر من التفسيرات.", "en": "Write 2 or more explanations."}}, {"id": "i3", "text": {"ar": "نتأكد أن كل تفسير يتماشى مع الأدلة.", "en": "Check each one fits the clues."}}, {"id": "i4", "text": {"ar": "نخطط اختبارا لكل واحد.", "en": "Plan a test for each."}}]},
+    {"id": "q2", "stem": {"ar": "رتب فرضية القطة.", "en": "Order the cat hypothesis."}, "items": [{"id": "i1", "text": {"ar": "الدليل: فتافيت على الحافة.", "en": "Clue: crumbs on the sill."}}, {"id": "i2", "text": {"ar": "ربما: دخلت قطة من الشباك.", "en": "Maybe: a cat came in the window."}}, {"id": "i3", "text": {"ar": "الاختبار: نبحث عن آثار أقدام.", "en": "Test: look for paw prints."}}]}
+   ],
+   "hints": [
+    {"ar": "اذكر ما تقوله الأدلة أولا.", "en": "State what the clues say first."},
+    {"ar": "اسأل: ماذا يمكن أن يفسر هذا أيضا؟", "en": "Ask: what else could explain this?"},
+    {"ar": "اسأل: كيف نستطيع اختباره؟", "en": "Ask: how could we test it?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الفرضيات؟", "en": "What did you learn about hypotheses?"},
+    {"ar": "أنهي مشكلة هتكتب لها فرضيتين النهارده؟", "en": "Which problem will you write two hypotheses for today?"}
+   ]
+  },
+  "ct.L12.s3": {
+   "intro": {"ar": "الاستنتاج هو التفسير اللي بيتماشى مع كل الأدلة وبينجح في الاختبار.", "en": "A conclusion fits all the clues and passes the tests."},
+   "worked": {"ar": "فرضية الطالب اتستبعدت. والقطة غالبا هي اللي أكلتها.", "en": "The student idea is ruled out. The cat probably ate it."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الاستنتاج بيتماشى مع كل الأدلة.", "en": "A conclusion fits all the clues."}, "why": {"ar": "دليل واحد مش مناسب بيستبعده.", "en": "One clue that does not fit rules it out."}, "wrong_why": {"ar": "لأن دليلا واحدا يكفي دائما.", "en": "Because one clue is always enough."}},
+    {"id": "t2", "text": {"ar": "نقدر نقول غالبا لما الدليل قوي.", "en": "We can say probably when evidence is strong."}, "why": {"ar": "الدليل القوي مش دايما كامل.", "en": "Strong evidence is not always complete."}, "wrong_why": {"ar": "لأن كلمة غالبا تعني أننا نخمن.", "en": "Because probably means we guess."}},
+    {"id": "t3", "text": {"ar": "الباب المقفول والطابور بيستبعدوا فكرة الطالب.", "en": "A locked door and assembly rule out the student idea."}, "why": {"ar": "الفصل مكانش ممكن يكون هناك.", "en": "The class could not have been there."}, "wrong_why": {"ar": "لأن الأبواب المقفولة تثبت الحقيقة.", "en": "Because locked doors prove the truth."}},
+    {"id": "t4", "text": {"ar": "آثار الأقدام بتدعم فكرة القطة.", "en": "Paw prints support the cat idea."}, "why": {"ar": "بتتماشى مع قطة.", "en": "They fit a cat."}, "wrong_why": {"ar": "لأن الآثار تثبت كل شيء.", "en": "Because prints prove everything."}},
+    {"id": "t5", "text": {"ar": "بنقول الأدلة اللي بتدعم الاستنتاج.", "en": "We say what evidence supports the conclusion."}, "why": {"ar": "غيرنا يقدر يتأكد منه.", "en": "Others can check it."}, "wrong_why": {"ar": "لأن الأدلة تجعل الاستنتاج مؤكدا.", "en": "Because evidence makes it certain."}},
+    {"id": "t6", "text": {"ar": "بنختبر الاستنتاج على كل دليل.", "en": "We test a conclusion against every clue."}, "why": {"ar": "كده بنكتشف الأخطاء.", "en": "That is how we find mistakes."}, "wrong_why": {"ar": "لأن الأدلة الأولى فقط تهم.", "en": "Because only the first clues matter."}},
+    {"id": "f1", "text": {"ar": "لو فرضية اتماشت مع دليل واحد تبقى اتثبتت.", "en": "If a hypothesis fits one clue, it is proven."}, "why": {"ar": "بنفحص كل الأدلة.", "en": "We check every clue."}, "wrong_why": {"ar": "لأن الدليل الأول هو الأهم.", "en": "Because the first clue is the most important."}},
+    {"id": "f2", "text": {"ar": "الاستنتاج لازم يكون متأكد 100%.", "en": "A conclusion must be 100% sure."}, "why": {"ar": "بنقول غالبا لما الأدلة مش كاملة.", "en": "We say probably when the evidence is not complete."}, "wrong_why": {"ar": "لأن الاستنتاج بدون تأكد ضعيف.", "en": "Because a conclusion without certainty is weak."}},
+    {"id": "f3", "text": {"ar": "بنفضل على فرضية فشلت في الاختبار.", "en": "We keep a hypothesis that fails a test."}, "why": {"ar": "الاختبار اللي ما نجحش بيستبعدها.", "en": "A failed test rules it out."}, "wrong_why": {"ar": "لأن الفرضية تحتاج فرصة ثانية.", "en": "Because a hypothesis needs a second chance."}},
+    {"id": "f4", "text": {"ar": "نقول اسم حد من غير دليل.", "en": "We name someone without evidence."}, "why": {"ar": "مبنلومش حد من غير دليل.", "en": "We never blame without evidence."}, "wrong_why": {"ar": "لأن الشك يكفي.", "en": "Because suspicion is enough."}},
+    {"id": "f5", "text": {"ar": "رؤية قطة لوحدها بتثبت إنها أكلت.", "en": "A cat sighting alone proves the cat ate it."}, "why": {"ar": "كمان محتاجين آثار والشباك المفتوح.", "en": "We also need prints and the open window."}, "wrong_why": {"ar": "لأن القطة كانت قريبة من الصينية.", "en": "Because the cat was near the tray."}},
+    {"id": "f6", "text": {"ar": "نتجاهل الاختبارات اللي مش بتوافقنا.", "en": "We ignore tests that disagree with us."}, "why": {"ar": "الاختبار ممكن يغير الاستنتاج.", "en": "A test can change the conclusion."}, "wrong_why": {"ar": "لأن الاختبار الأول دائما أدق.", "en": "Because the first test is always best."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "قلعة رمل وقعت الساعة 3:00. المد كان عاليا. كورة جافة كانت بعيدة عنها. أنهي استنتاج؟", "en": "A sand castle fell at 3:00. The tide was high. A dry ball lay far away. Which conclusion fits?"}, "options": [{"id": "a", "text": {"ar": "الكورة غالبا ضربتها.", "en": "The ball probably hit it."}}, {"id": "b", "text": {"ar": "الموج أسقطها.", "en": "The waves knocked it down."}}, {"id": "c", "text": {"ar": "لا أحد يعرف.", "en": "Nobody can know."}}], "answer": "b", "explain": {"ar": "الكورة الجافة البعيدة بتستبعد فكرة الضرب.", "en": "The dry, far ball rules out the hit."}},
+    {"id": "c2", "stem": {"ar": "لعبة بتقف على كل تليفون. كانت الفكرة تليفون واحد بطيء. إيه اللي بيستبعده الاختبار؟", "en": "A game crashes on every phone. The idea was one slow phone. What does the test rule out?"}, "options": [{"id": "a", "text": {"ar": "تليفون واحد بطيء كسبب.", "en": "One slow phone as the cause."}}, {"id": "b", "text": {"ar": "خطأ في اللعبة.", "en": "A bug in the game."}}, {"id": "c", "text": {"ar": "لا شيء على الإطلاق.", "en": "Nothing at all."}}], "answer": "a", "explain": {"ar": "لو بتقف على كل التليفونات، مش تليفون واحد.", "en": "If it crashes on all phones, it is not one phone."}},
+    {"id": "c3", "stem": {"ar": "ذراع روبوت وقف. بطارية جديدة مغيرتش حاجة. شد الكابل صلحه. إيه الاستنتاج؟", "en": "A robot arm stops. A new battery changes nothing. A tightened cable fixes it. What is the conclusion?"}, "options": [{"id": "a", "text": {"ar": "البطارية غالبا كانت السبب.", "en": "The battery was probably the cause."}}, {"id": "b", "text": {"ar": "الروبوتات تقف دائما.", "en": "Robots always stop."}}, {"id": "c", "text": {"ar": "الكابل المرتخي كان السبب، وشده أصلحه.", "en": "The loose cable was the cause: tightening fixed it."}}], "answer": "c", "explain": {"ar": "البطارية اتستبعدت والكابل نجح.", "en": "The battery is ruled out and the cable worked."}},
+    {"id": "c4", "stem": {"ar": "نبتة ذبلت. اختبرنا: فيها مية كفاية، لكن فضلت في شمس قوية طول اليوم. أنهي استنتاج بيتماشى؟", "en": "A plant wilted. Tests: it had enough water, but sat in strong sun all day. Which conclusion fits?"}, "options": [{"id": "a", "text": {"ar": "قلة الماء غالبا كانت السبب.", "en": "Too little water was probably the cause."}}, {"id": "b", "text": {"ar": "الشمس القوية سببتها، والماء كان كافيا.", "en": "Strong sun caused it: the water was enough."}}, {"id": "c", "text": {"ar": "لون الإصيص سببها.", "en": "The pot colour caused it."}}], "answer": "b", "explain": {"ar": "الماء استبعد، والشمس القوية تتماشى مع الأدلة.", "en": "Water is ruled out and the sun fits."}},
+    {"id": "c5", "stem": {"ar": "عندنا دليل قوي بس مش كامل. نقول إيه؟", "en": "We have strong but incomplete evidence. What do we say?"}, "options": [{"id": "a", "text": {"ar": "نقول غالبا.", "en": "Say probably."}}, {"id": "b", "text": {"ar": "نقول متأكد 100%.", "en": "Say 100% sure."}}, {"id": "c", "text": {"ar": "لا نقول شيئا.", "en": "Say nothing."}}], "answer": "a", "explain": {"ar": "كلمة غالبا صادقة مع الأدلة.", "en": "Probably is honest about the evidence."}},
+    {"id": "c6", "stem": {"ar": "دليل واحد مش متماشي مع فرضية. نعمل إيه؟", "en": "One clue does not fit a hypothesis. What do we do?"}, "options": [{"id": "a", "text": {"ar": "نبقيها كما هي.", "en": "Keep it anyway."}}, {"id": "b", "text": {"ar": "نتجاهل الدليل.", "en": "Ignore the clue."}}, {"id": "c", "text": {"ar": "نستبعد الفرضية.", "en": "Rule the hypothesis out."}}], "answer": "c", "explain": {"ar": "دليل واحد مش مناسب بيستبعدها.", "en": "One clue that does not fit rules it out."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب خطوات الوصول لاستنتاج.", "en": "Order the steps to a conclusion."}, "items": [{"id": "i1", "text": {"ar": "نكتب الفرضيات.", "en": "List the hypotheses."}}, {"id": "i2", "text": {"ar": "نجري الاختبارات.", "en": "Do the tests."}}, {"id": "i3", "text": {"ar": "نستبعد الفرضيات التي فشلت.", "en": "Rule out hypotheses that fail."}}, {"id": "i4", "text": {"ar": "نقول الاستنتاج وأدلته.", "en": "State the conclusion and its evidence."}}]},
+    {"id": "q2", "stem": {"ar": "رتب استنتاج لغز البسبوسة.", "en": "Order the basbousa conclusion."}, "items": [{"id": "i1", "text": {"ar": "الاختبار: الفصل كان في الطابور والباب مقفول.", "en": "Test: the class was at assembly, door locked."}}, {"id": "i2", "text": {"ar": "إذن فكرة الطالب مستبعدة.", "en": "So the student idea is ruled out."}}, {"id": "i3", "text": {"ar": "الفكرة الباقية هي القطة، وهي تتماشى مع كل الأدلة.", "en": "The idea left is the cat, and it fits all the clues."}}, {"id": "i4", "text": {"ar": "الاستنتاج: القطة غالبا أكلتها.", "en": "Conclusion: the cat probably ate it."}}]}
+   ],
+   "hints": [
+    {"ar": "قارن كل فكرة بكل دليل.", "en": "Compare each idea with every clue."},
+    {"ar": "اسأل: أي فكرة يستبعدها الاختبار؟", "en": "Ask: which idea does a test rule out?"},
+    {"ar": "اسأل: ما قوة الأدلة؟", "en": "Ask: how strong is the evidence?"}
+   ],
+   "reflect": [
+    {"ar": "اتعلمت إيه عن الاستنتاج بالأدلة؟", "en": "What did you learn about concluding with evidence?"},
+    {"ar": "أنهي فكرة هتستبعدها بالاختبار النهارده؟", "en": "Which idea will you rule out with a test today?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "تحقيق في حديقة الحيوان", "en": "Zoo Investigation"},
+  "stem": {"ar": "دلو الطعام في الحديقة فاضي الساعة 9:00. رتب خطوات التحقيق.", "en": "A zoo food bucket is empty at 9:00. Order the investigation steps."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "اجمع الأدلة بمكانها ووقتها.", "en": "Collect clues with place and time."}},
+   {"id": "p2", "text": {"ar": "اكتب فرضيتين تتماشيان مع الأدلة.", "en": "Write two hypotheses that fit the clues."}},
+   {"id": "p3", "text": {"ar": "اختبر كل فرضية.", "en": "Test each hypothesis."}},
+   {"id": "p4", "text": {"ar": "استنتج بالأدلة وقل غالبا إن لزم.", "en": "Conclude with evidence and say probably if needed."}}
+  ],
+  "hints": [
+   {"ar": "كل خطوة تستخدم الخطوة التي قبلها.", "en": "Each step uses the one before it."},
+   {"ar": "فكر ماذا تحتاج قبل أن تختبر.", "en": "Think what you need before you test."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "حملة خير", "en": "Charity drive"}, "stem": {"ar": "صندوق تبرعات الكتب كان جنب الباب الساعة 4:00. الساعة 5:00 بقى على الطاولة. الفكرة: حد حركه. أنهي اختبار يفيد؟", "en": "Book box: by the door at 4:00, on the table at 5:00. Idea: someone moved it. Which test helps?"}, "options": [{"id": "a", "text": {"ar": "نسأل من كان قرب الصندوق بين 4:00 و5:00.", "en": "Ask who was near the box from 4:00 to 5:00."}}, {"id": "b", "text": {"ar": "نزن الطاولة.", "en": "Weigh the table."}}, {"id": "c", "text": {"ar": "نعد القمصان المتبرع بها.", "en": "Count the donated shirts."}}], "answer": "a", "explain": {"ar": "السؤال بيختبر فكرة النقل.", "en": "Asking tests the moving idea."}},
+  {"id": "x2", "title": {"ar": "يوم رياضي", "en": "Sports day"}, "stem": {"ar": "الأقماع اتبعثرت الساعة 10:00. الريح كانت قوية ومحدش كان في الملعب. أنهي استنتاج أحسن؟", "en": "Cones were scattered at 10:00. The wind was strong, and no one was on the field. Best conclusion?"}, "options": [{"id": "a", "text": {"ar": "الناس غالبا ركلوها.", "en": "People probably kicked them."}}, {"id": "b", "text": {"ar": "الريح بعثرتها.", "en": "The wind scattered them."}}, {"id": "c", "text": {"ar": "الأقماع تتحرك وحدها.", "en": "Cones move by themselves."}}], "answer": "b", "explain": {"ar": "الريح قوية ومحدش في الملعب.", "en": "The wind was strong and nobody was there."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صنف خطوات المحقق", "en": "Sort the detective steps"},
+  "stem": {"ar": "صنف كل خطوة: خطوة محقق جيدة أم ضعيفة.", "en": "Sort each step: good detective step or weak step."},
+  "targets": [
+   {"id": "yes", "text": {"ar": "خطوة محقق جيدة", "en": "Good detective step"}},
+   {"id": "no", "text": {"ar": "خطوة ضعيفة", "en": "Weak step"}}
+  ],
+  "items": [
+   {"id": "m1", "text": {"ar": "نكتب دليلا مع مكانه ووقته.", "en": "Write a clue with its place and time."}},
+   {"id": "m2", "text": {"ar": "نختار أول فكرة دون اختبار.", "en": "Pick the first idea without a test."}},
+   {"id": "m3", "text": {"ar": "نقرر قبل أن نكتب الأدلة.", "en": "Decide before listing the clues."}},
+   {"id": "m4", "text": {"ar": "نكتب فكرتين تتماشيان مع الأدلة.", "en": "Write two ideas that fit the clues."}},
+   {"id": "m5", "text": {"ar": "نبقي فكرة يخالفها دليل.", "en": "Keep an idea that a clue contradicts."}},
+   {"id": "m6", "text": {"ar": "نقول غالبا حين يكون الدليل قويا.", "en": "Say probably when evidence is strong."}}
+  ],
+  "bins": {"yes": ["m1", "m4", "m6"], "no": ["m2", "m3", "m5"]},
+  "hints": [
+   {"ar": "اسأل: هل تستخدم الخطوة الأدلة والاختبار؟", "en": "Ask: does this step use clues and tests?"},
+   {"ar": "اسأل: هل قد تجعلنا الخطوة نفوت دليلا؟", "en": "Ask: could this step make us miss a clue?"}
+  ]
+ }
+}

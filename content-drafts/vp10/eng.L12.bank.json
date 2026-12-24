@@ -1,0 +1,159 @@
+{
+ "domain": "eng",
+ "level": 12,
+ "skills": {
+  "eng.L12.s1": {
+   "intro": {"ar": "يلا نبني فقرة من الجمل!", "en": "Let's build a paragraph from sentences!"},
+   "worked": {"ar": "شم النسيم عيد ربيع في مصر. العائلات بتروح الحدائق.", "en": "Sham El-Nessim is a spring holiday in Egypt. Families go to parks."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الفقرة مجموعة جمل عن فكرة واحدة.", "en": "A paragraph is a group of sentences about one idea."}, "why": {"ar": "الفقرة الواحدة تحكي فكرة رئيسية واحدة.", "en": "One paragraph tells one main idea."}, "wrong_why": {"ar": "لأن الفقرة فيها أفكار كثيرة مختلفة.", "en": "Because a paragraph has many different ideas."}},
+    {"id": "t2", "text": {"ar": "جملة الموضوع تأتي أولا.", "en": "The topic sentence comes first."}, "why": {"ar": "هي تقول فكرة الفقرة.", "en": "It tells the idea of the paragraph."}, "wrong_why": {"ar": "لأنها تختم الفقرة.", "en": "Because it closes the paragraph."}},
+    {"id": "t3", "text": {"ar": "الجمل المساندة تعطي تفاصيل عن الفكرة.", "en": "Supporting sentences give details about the idea."}, "why": {"ar": "هي تشرح جملة الموضوع.", "en": "They explain the topic sentence."}, "wrong_why": {"ar": "لأنها تبدأ فكرة جديدة.", "en": "Because they start a new idea."}},
+    {"id": "t4", "text": {"ar": "جملة الختام تنهي الفقرة.", "en": "A closing sentence ends the paragraph."}, "why": {"ar": "هي تنهي الفكرة.", "en": "It finishes the idea."}, "wrong_why": {"ar": "لأنها تبدأ التفاصيل.", "en": "Because it starts the details."}},
+    {"id": "t5", "text": {"ar": "الفكرة الجديدة تبدأ فقرة جديدة.", "en": "A new idea starts a new paragraph."}, "why": {"ar": "الفقرة الواحدة تحمل فكرة رئيسية واحدة.", "en": "One paragraph holds one main idea."}, "wrong_why": {"ar": "لأن كل جملة تحتاج فقرتها الخاصة.", "en": "Because every sentence needs its own paragraph."}},
+    {"id": "t6", "text": {"ar": "جملة “هم يأكلون الفسيخ” تأتي بعد “العائلات تذهب إلى الحدائق”.", "en": "“They eat fesikh” comes after “Families go to parks.”"}, "why": {"ar": "كلمة هم تعود على العائلات.", "en": "They points back to families."}, "wrong_why": {"ar": "لأن هم هي جملة الموضوع.", "en": "Because they is the topic sentence."}},
+    {"id": "f1", "text": {"ar": "أي ترتيب للجمل يصنع فقرة.", "en": "Any order of sentences makes a paragraph."}, "why": {"ar": "جملة الموضوع أولا ثم التفاصيل بترتيب منطقي.", "en": "The topic sentence comes first, then details in a logical order."}, "wrong_why": {"ar": "لأن كل الجمل لها الوظيفة نفسها.", "en": "Because all sentences have the same job."}},
+    {"id": "f2", "text": {"ar": "الفقرة الواحدة تستطيع أن تتحدث عن أفكار كثيرة مختلفة.", "en": "A paragraph can talk about many different ideas."}, "why": {"ar": "فقرة واحدة، فكرة رئيسية واحدة.", "en": "One paragraph, one main idea."}, "wrong_why": {"ar": "لأن الفقرات الأطول تحتاج أفكارا أكثر.", "en": "Because longer paragraphs need more ideas."}},
+    {"id": "f3", "text": {"ar": "جملة الختام تأتي قبل جملة الموضوع.", "en": "The closing sentence comes before the topic sentence."}, "why": {"ar": "جملة الختام تأتي في النهاية.", "en": "The closing sentence comes last."}, "wrong_why": {"ar": "لأنها تلخص الفكرة أولا.", "en": "Because it sums up the idea first."}},
+    {"id": "f4", "text": {"ar": "جملة “إنه يوم سعيد للجميع” هي جملة الموضوع لفقرة شم النسيم.", "en": "“It is a happy day for everyone” is the topic sentence of the Sham El-Nessim paragraph."}, "why": {"ar": "هي جملة ختام، وجملة الموضوع تقدم العيد.", "en": "It is the closing; the topic sentence introduces the holiday."}, "wrong_why": {"ar": "لأنها أكثر جملة فيها سعادة في الفقرة.", "en": "Because it is the happiest sentence."}},
+    {"id": "f5", "text": {"ar": "جملة “هم يأكلون الفسيخ” تستطيع أن تأتي أولا في الفقرة.", "en": "“They eat fesikh” can come first in the paragraph."}, "why": {"ar": "كلمة هم تحتاج العائلات أولا.", "en": "They needs families first."}, "wrong_why": {"ar": "لأن الأكل هو الفكرة الرئيسية.", "en": "Because the food is the main idea."}},
+    {"id": "f6", "text": {"ar": "الفقرة تحتاج جملة موضوع إذا كانت طويلة فقط.", "en": "A paragraph needs a topic sentence only when it is long."}, "why": {"ar": "كل فقرة فيها جملة موضوع، طويلة كانت أو قصيرة.", "en": "Every paragraph has one, long or short."}, "wrong_why": {"ar": "لأن الفقرة القصيرة لا تحتاج فكرة.", "en": "Because a short paragraph needs no idea."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "فقرة عن مزرعة في قرية. أنهي جملة هي جملة الموضوع؟", "en": "A paragraph is about a village farm. Which sentence is the topic sentence?"}, "options": [{"id": "a", "text": {"ar": "المزارعون يطعمون الحيوانات.", "en": "Farmers feed the animals."}}, {"id": "b", "text": {"ar": "المزرعة في القرية مكان مليء بالعمل.", "en": "A village farm is a busy place."}}, {"id": "c", "text": {"ar": "إنه مكان جيد للعمل.", "en": "It is a good place to work."}}], "answer": "b", "explain": {"ar": "الجملة دي بتقول فكرة الفقرة كلها.", "en": "This sentence tells the idea of the whole paragraph."}},
+    {"id": "c2", "stem": {"ar": "أنهي جملة تقفل فقرة عن المتحف؟", "en": "Which sentence closes a paragraph about a museum?"}, "options": [{"id": "a", "text": {"ar": "الزوار ينظرون إلى تماثيل قديمة.", "en": "Visitors look at old statues."}}, {"id": "b", "text": {"ar": "المتحف يحفظ أشياء قديمة.", "en": "A museum keeps old things."}}, {"id": "c", "text": {"ar": "إنه مكان رائع للتعلم.", "en": "It is a great place to learn."}}], "answer": "c", "explain": {"ar": "الجملة دي بتلخص الفكرة وتنهيها.", "en": "This sentence sums up the idea and ends it."}},
+    {"id": "c3", "stem": {"ar": "أنهي ترتيب بيعمل فقرة كويسة؟", "en": "Which order makes a good paragraph?"}, "options": [{"id": "a", "text": {"ar": "جملة الموضوع، التفاصيل، الختام", "en": "Topic sentence, details, closing"}}, {"id": "b", "text": {"ar": "التفاصيل، الختام، جملة الموضوع", "en": "Details, closing, topic sentence"}}, {"id": "c", "text": {"ar": "الختام، جملة الموضوع، التفاصيل", "en": "Closing, topic sentence, details"}}], "answer": "a", "explain": {"ar": "جملة الموضوع أولا وبعدها التفاصيل وفي الآخر الختام.", "en": "Topic first, then details, closing last."}},
+    {"id": "c4", "stem": {"ar": "فقرة عن نادي كرة القدم. أنهي جملة مش مكانها؟", "en": "A paragraph is about a football club. Which sentence does not belong?"}, "options": [{"id": "a", "text": {"ar": "الفريق يتدرب يوم الاثنين.", "en": "The team trains on Monday."}}, {"id": "b", "text": {"ar": "الجمال تمشي في الصحراء.", "en": "Camels walk in the desert."}}, {"id": "c", "text": {"ar": "النادي عنده مدرب جديد.", "en": "The club has a new coach."}}], "answer": "b", "explain": {"ar": "الجملة دي عن فكرة تانية.", "en": "This sentence is about a different idea."}},
+    {"id": "c5", "stem": {"ar": "جملة الموضوع: مخيم الصحراء مكان هادئ. أنهي جملة تدعمها؟", "en": "Topic: The desert camp is a quiet place. Which sentence supports it?"}, "options": [{"id": "a", "text": {"ar": "ننام تحت النجوم.", "en": "We sleep under the stars."}}, {"id": "b", "text": {"ar": "السيارات صاخبة في المدينة.", "en": "Cars are noisy in the city."}}, {"id": "c", "text": {"ar": "نور تحب القراءة في البيت.", "en": "Nour likes to read at home."}}], "answer": "a", "explain": {"ar": "الجملة دي بتدي تفصيلة عن الهدوء.", "en": "This sentence gives a detail about the quiet."}},
+    {"id": "c6", "stem": {"ar": "فقرة عن الحيوانات في حديقة الحيوان. أنهي جملة محتاجة فقرة جديدة؟", "en": "A paragraph is about animals at the zoo. Which sentence needs a new paragraph?"}, "options": [{"id": "a", "text": {"ar": "القرود تلعب طول اليوم.", "en": "The monkeys play all day."}}, {"id": "b", "text": {"ar": "الفيلة تشرب الماء.", "en": "The elephants drink water."}}, {"id": "c", "text": {"ar": "شباك التذاكر يفتح الساعة 9.", "en": "The ticket office opens at 9."}}], "answer": "c", "explain": {"ar": "الجملة دي بتبدأ فكرة جديدة.", "en": "This sentence starts a new idea."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب أجزاء الفقرة.", "en": "Order the parts of a paragraph."}, "items": [{"id": "i1", "text": {"ar": "جملة الموضوع", "en": "Topic sentence"}}, {"id": "i2", "text": {"ar": "الجمل المساندة", "en": "Supporting sentences"}}, {"id": "i3", "text": {"ar": "جملة الختام", "en": "Closing sentence"}}]},
+    {"id": "q2", "stem": {"ar": "رتب جمل فقرة شم النسيم بحسب ترتيب الفقرة.", "en": "Order the sentences of the Sham El-Nessim paragraph."}, "items": [{"id": "i1", "text": {"ar": "شم النسيم عيد ربيع في مصر.", "en": "Sham El-Nessim is a spring holiday in Egypt."}}, {"id": "i2", "text": {"ar": "العائلات تذهب إلى الحدائق.", "en": "Families go to parks."}}, {"id": "i3", "text": {"ar": "هم يأكلون الفسيخ والبيض الملون.", "en": "They eat fesikh and coloured eggs."}}, {"id": "i4", "text": {"ar": "إنه يوم سعيد للجميع.", "en": "It is a happy day for everyone."}}]}
+   ],
+   "hints": [
+    {"ar": "ابحث عن الجملة التي تقول الفكرة الكبيرة.", "en": "Look for the sentence that tells the big idea."},
+    {"ar": "اسأل: هل تنتمي هذه الجملة إلى الفكرة؟", "en": "Ask: does this sentence belong with the idea?"},
+    {"ar": "انظر أي جملة تنهي الفكرة.", "en": "Check which sentence ends the idea."}
+   ],
+   "reflect": [
+    {"ar": "ما الفكرة التي كتبت عنها فقرتك؟", "en": "Which idea did your paragraph write about?"},
+    {"ar": "عن أي فكرة ستكتب فقرة اليوم؟", "en": "Which idea will you write a paragraph about today?"}
+   ]
+  },
+  "eng.L12.s2": {
+   "intro": {"ar": "يلا نصلح الحروف الكبيرة وعلامات الترقيم!", "en": "Let's fix capitals and punctuation!"},
+   "worked": {"ar": "نصلح الجملة: نكبر أول حرف في الجملة والأسماء، ونقفل بنقطة.", "en": "Fix it: capitals for the first word and names, and a full stop."},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الجملة تبدأ بحرف كبير.", "en": "A sentence starts with a capital letter."}, "why": {"ar": "الحرف الكبير يبين أين تبدأ الجملة.", "en": "The capital shows where a sentence begins."}, "wrong_why": {"ar": "لأن الحروف الكبيرة للزينة.", "en": "Because capitals are decoration."}},
+    {"id": "t2", "text": {"ar": "كلمة آي تكتب بحرف كبير دائما.", "en": "The word I is always a capital."}, "why": {"ar": "حتى في وسط الجملة.", "en": "Even in the middle of a sentence."}, "wrong_why": {"ar": "لأنها كبيرة في أول الجملة فقط.", "en": "Because it is capital only at the start."}},
+    {"id": "t3", "text": {"ar": "أسماء الناس والأماكن تأخذ حروفا كبيرة.", "en": "Names of people and places take capitals."}, "why": {"ar": "نور والقاهرة اسمان.", "en": "Nour and Cairo are names."}, "wrong_why": {"ar": "لأن الأسماء ليست خاصة في الإنجليزية.", "en": "Because names are not special in English."}},
+    {"id": "t4", "text": {"ar": "أيام الأسبوع والشهور تأخذ حروفا كبيرة.", "en": "Days and months take capitals."}, "why": {"ar": "فرايداي ومي اسمان.", "en": "Friday and May are names."}, "wrong_why": {"ar": "لأن الأيام كلمات عادية.", "en": "Because days are common words."}},
+    {"id": "t5", "text": {"ar": "أسماء الفصول مثل سبرينج وسامر لا تأخذ حروفا كبيرة.", "en": "Seasons like spring and summer do not take capitals."}, "why": {"ar": "الفصول ليست أسماء خاصة.", "en": "Seasons are not special names."}, "wrong_why": {"ar": "لأن كل كلمة وقت تأخذ حرفا كبيرا.", "en": "Because every time word takes a capital."}},
+    {"id": "t6", "text": {"ar": "السؤال ينتهي بعلامة استفهام.", "en": "A question ends with a question mark."}, "why": {"ar": "الإنجليزية تستخدم علامة استفهام للأسئلة.", "en": "English uses a question mark for questions."}, "wrong_why": {"ar": "لأن الأسئلة تنتهي بنقطة.", "en": "Because questions end with a full stop."}},
+    {"id": "f1", "text": {"ar": "الحروف الكبيرة في الإنجليزية للزينة فقط.", "en": "Capitals are just decoration in English."}, "why": {"ar": "هي تبين بداية الجملة والأسماء.", "en": "They mark sentence starts and names."}, "wrong_why": {"ar": "لأن العربية ليس فيها حروف كبيرة.", "en": "Because Arabic has no capitals."}},
+    {"id": "f2", "text": {"ar": "نستخدم علامة الاستفهام العربية في النص الإنجليزي.", "en": "We use the Arabic question mark in English text."}, "why": {"ar": "الإنجليزية تستخدم علامة استفهام باتجاه معاكس.", "en": "English uses a question mark facing the other way."}, "wrong_why": {"ar": "لأن العلامتين لهما المعنى نفسه.", "en": "Because both marks mean the same."}},
+    {"id": "f3", "text": {"ar": "كلمتا إنجليش وإيجيبت لا تحتاجان حرفا كبيرا.", "en": "The words english and egypt need no capitals."}, "why": {"ar": "اللغات والدول تأخذ حروفا كبيرة.", "en": "Languages and countries take capitals."}, "wrong_why": {"ar": "لأنهما ليستا اسمي شخصين.", "en": "Because they are not names of people."}},
+    {"id": "f4", "text": {"ar": "كلمة سامر تكتب بحرف كبير في وسط الجملة.", "en": "Summer is written with a capital in the middle of a sentence."}, "why": {"ar": "الفصول لا تكتب بحرف كبير.", "en": "Seasons are not capitalised."}, "wrong_why": {"ar": "لأن الصيف وقت خاص.", "en": "Because summer is a special time."}},
+    {"id": "f5", "text": {"ar": "الجملة تستطيع أن تنتهي بلا علامة ترقيم.", "en": "A sentence can end without any punctuation."}, "why": {"ar": "تنتهي بنقطة أو علامة استفهام أو علامة تعجب.", "en": "It ends with a full stop, a question mark or an exclamation mark."}, "wrong_why": {"ar": "لأن الحرف الكبير التالي يبين النهاية.", "en": "Because the next capital shows the end."}},
+    {"id": "f6", "text": {"ar": "نستخدم علامة التعجب في كل سؤال.", "en": "We use an exclamation mark for every question."}, "why": {"ar": "علامة التعجب للمشاعر القوية، وعلامة الاستفهام للأسئلة.", "en": "An exclamation mark shows strong feeling, a question mark is for questions."}, "wrong_why": {"ar": "لأن العلامتين متشابهتان.", "en": "Because both marks look alike."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "نصلح الجملة: ماي فريند لايفز إن كايرو. أنهي حروف كبيرة تحتاجها؟", "en": "Fix: my friend lives in cairo. Which capitals does it need?"}, "options": [{"id": "a", "text": {"ar": "الكلمة الأولى فقط", "en": "The first word only"}}, {"id": "b", "text": {"ar": "الكلمة الأولى واسم القاهرة", "en": "The first word and Cairo"}}, {"id": "c", "text": {"ar": "كل الكلمات", "en": "Every word"}}], "answer": "b", "explain": {"ar": "الكلمة الأولى واسم المدينة بحرف كبير.", "en": "The first word and the city name take capitals."}},
+    {"id": "c2", "stem": {"ar": "أنهي علامة بتقفل السؤال؟", "en": "Which mark ends a question?"}, "options": [{"id": "a", "text": {"ar": "علامة النقطة", "en": "A full stop"}}, {"id": "b", "text": {"ar": "علامة تعجب", "en": "An exclamation mark"}}, {"id": "c", "text": {"ar": "علامة استفهام", "en": "A question mark"}}], "answer": "c", "explain": {"ar": "الأسئلة بتنتهي بعلامة استفهام.", "en": "Questions end with a question mark."}},
+    {"id": "c3", "stem": {"ar": "أنهي كلمة محتاجة حرفا كبيرا؟", "en": "Which word needs a capital letter?"}, "options": [{"id": "a", "text": {"ar": "فرايداي", "en": "friday"}}, {"id": "b", "text": {"ar": "سبرينج", "en": "spring"}}, {"id": "c", "text": {"ar": "فوتبول", "en": "football"}}], "answer": "a", "explain": {"ar": "أيام الأسبوع بتاخد حرفا كبيرا.", "en": "Days of the week take a capital."}},
+    {"id": "c4", "stem": {"ar": "صديقي سبيكس إنجليش. أنهي كلمة ينقصها حرف كبير؟", "en": "My friend speaks english. Which word is missing a capital?"}, "options": [{"id": "a", "text": {"ar": "سبيكس", "en": "speaks"}}, {"id": "b", "text": {"ar": "فريند", "en": "friend"}}, {"id": "c", "text": {"ar": "إنجليش", "en": "english"}}], "answer": "c", "explain": {"ar": "اللغات بتاخد حرفا كبيرا.", "en": "Languages take a capital."}},
+    {"id": "c5", "stem": {"ar": "أنهي علامة بتبين إحساسا قويا زي الدهشة؟", "en": "Which mark shows strong feeling, like surprise?"}, "options": [{"id": "a", "text": {"ar": "فاصلة", "en": "A comma"}}, {"id": "b", "text": {"ar": "علامة تعجب", "en": "An exclamation mark"}}, {"id": "c", "text": {"ar": "علامة النقطة", "en": "A full stop"}}], "answer": "b", "explain": {"ar": "علامة التعجب للإحساس القوي.", "en": "An exclamation mark is for strong feeling."}},
+    {"id": "c6", "stem": {"ar": "أنهي علامة لا تناسب نصا إنجليزيا؟", "en": "Which mark does not belong in an English text?"}, "options": [{"id": "a", "text": {"ar": "علامة الاستفهام العربية", "en": "The Arabic question mark"}}, {"id": "b", "text": {"ar": "الفاصلة الإنجليزية", "en": "The English comma"}}, {"id": "c", "text": {"ar": "علامة النقطة", "en": "The full stop"}}], "answer": "a", "explain": {"ar": "الإنجليزية بتستخدم علامة استفهام باتجاه معاكس.", "en": "English uses a question mark facing the other way."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "أصلح الجملة من أولها إلى آخرها.", "en": "Fix a sentence from the start to the end."}, "items": [{"id": "i1", "text": {"ar": "حرف كبير في أول الجملة.", "en": "A capital at the start of the sentence."}}, {"id": "i2", "text": {"ar": "حروف كبيرة للأسماء.", "en": "Capitals on names."}}, {"id": "i3", "text": {"ar": "نقطة أو علامة استفهام في الآخر.", "en": "A full stop or a question mark at the end."}}]},
+    {"id": "q2", "stem": {"ar": "رتب الكلمات لتكون سؤالا.", "en": "Put the words in order to make a question."}, "items": [{"id": "i1", "text": {"ar": "دوز", "en": "Does"}}, {"id": "i2", "text": {"ar": "هي", "en": "she"}}, {"id": "i3", "text": {"ar": "لايك فوتبول", "en": "like football"}}]}
+   ],
+   "hints": [
+    {"ar": "انظر إلى أول كلمة في الجملة.", "en": "Look at the first word of the sentence."},
+    {"ar": "ابحث عن أسماء الناس والأماكن.", "en": "Look for names of people and places."},
+    {"ar": "تأكد كيف تنتهي الجملة.", "en": "Check how the sentence ends."}
+   ],
+   "reflect": [
+    {"ar": "أي قاعدة للحروف الكبيرة تذكرتها اليوم؟", "en": "Which capital rule did you remember today?"},
+    {"ar": "أي جملة ستصلحها اليوم؟", "en": "Which sentence will you fix today?"}
+   ]
+  },
+  "eng.L12.s3": {
+   "intro": {"ar": "يلا نكتب كارت بوستال لصديق!", "en": "Let's write a postcard to a friend!"},
+   "worked": {"ar": "ديار مارينا، أنا في الإسكندرية. البحر جميل. لاف، جودي", "en": "Dear Marina, I am in Alexandria. The sea is beautiful. Love, Judy"},
+   "statements": [
+    {"id": "t1", "text": {"ar": "الكارت فيه تحية ورسالة وختام واسمك.", "en": "A postcard has a greeting, a message, a closing and your name."}, "why": {"ar": "هذه الأجزاء تجعل الكارت واضحا.", "en": "These parts make the card clear."}, "wrong_why": {"ar": "لأن الكارت يحتاج إلى رسالة فقط.", "en": "Because a postcard needs only a message."}},
+    {"id": "t2", "text": {"ar": "التحية قد تكون ديار مارينا أو هاي مارينا.", "en": "A greeting can be “Dear Marina” or “Hi Marina”."}, "why": {"ar": "ديار مؤدبة وهاي ودودة.", "en": "Dear is polite and Hi is friendly."}, "wrong_why": {"ar": "لأن التحية غير مطلوبة.", "en": "Because greetings are not needed."}},
+    {"id": "t3", "text": {"ar": "لصديق نكتب هاي في البداية ولاف في النهاية.", "en": "To a friend, we write “Hi” and “Love”."}, "why": {"ar": "الأصدقاء يستخدمون أسلوبا ودودا.", "en": "Friends use a friendly style."}, "wrong_why": {"ar": "لأننا نكتب لكل الناس بالطريقة نفسها.", "en": "Because we write to everyone the same way."}},
+    {"id": "t4", "text": {"ar": "لمعلمة نكتب ديار مس سلمى في البداية وبست ويشز في النهاية.", "en": "To a teacher, we write “Dear Ms Salma” and “Best wishes”."}, "why": {"ar": "المعلمة تستحق أسلوبا أكثر أدبا.", "en": "A teacher gets a more polite style."}, "wrong_why": {"ar": "لأن المعلمة تأخذ أسلوب الصديق.", "en": "Because a teacher gets a friend's style."}},
+    {"id": "t5", "text": {"ar": "البريد الإلكتروني فيه أيضا سطر الموضوع.", "en": "An email also has a subject line."}, "why": {"ar": "هو يقول موضوع الرسالة.", "en": "It tells what the email is about."}, "wrong_why": {"ar": "لأن سطر الموضوع يحل محل التحية.", "en": "Because a subject line replaces the greeting."}},
+    {"id": "t6", "text": {"ar": "لا نكتب عنواننا ورقم هاتفنا لشخص جديد.", "en": "We do not write our address and phone number to someone new."}, "why": {"ar": "التفاصيل الشخصية قد لا تكون آمنة.", "en": "Personal details can be unsafe to share."}, "wrong_why": {"ar": "لأن العناوين تطول الرسالة.", "en": "Because addresses make the message too long."}},
+    {"id": "f1", "text": {"ar": "الرسالة بلا تحية أو اسم مقبولة.", "en": "A message is fine without a greeting or name."}, "why": {"ar": "كل كارت فيه تحية وختام باسمك.", "en": "Every card has a greeting and a closing with your name."}, "wrong_why": {"ar": "لأن القارئ يعرف من كتبها.", "en": "Because the reader knows who wrote it."}},
+    {"id": "f2", "text": {"ar": "نكتب بالطريقة نفسها للصديق وللمعلم.", "en": "We write the same way to a friend and to a teacher."}, "why": {"ar": "الصديق: هاي ولاف. المعلم: ديار وبست ويشز.", "en": "Friend: Hi and Love. Teacher: Dear and Best wishes."}, "wrong_why": {"ar": "لأن كل القراء يحبون الأسلوب نفسه.", "en": "Because all readers like the same style."}},
+    {"id": "f3", "text": {"ar": "كلمة لاف ختام جيد للمعلم.", "en": "“Love” is a good closing for a teacher."}, "why": {"ar": "نستخدم بست ويشز مع المعلم.", "en": "Use Best wishes with a teacher."}, "wrong_why": {"ar": "لأن لاف مؤدبة في كل الحالات.", "en": "Because Love is polite in every case."}},
+    {"id": "f4", "text": {"ar": "الختام يأتي قبل الرسالة.", "en": "The closing comes before the message."}, "why": {"ar": "الختام يأتي بعد الرسالة.", "en": "The closing comes after the message."}, "wrong_why": {"ar": "لأنه يحيي القارئ.", "en": "Because it greets the reader."}},
+    {"id": "f5", "text": {"ar": "الكارت يحتاج رسالة طويلة بفقرات كثيرة.", "en": "A postcard needs a long message with many paragraphs."}, "why": {"ar": "رسالة قصيرة تكفي.", "en": "A short message is enough."}, "wrong_why": {"ar": "لأن الكروت الطويلة أكثر أدبا.", "en": "Because long cards are more polite."}},
+    {"id": "f6", "text": {"ar": "التحية تأتي في آخر الكارت.", "en": "A greeting goes at the end of a card."}, "why": {"ar": "الكارت يبدأ بالتحية.", "en": "The greeting starts the card."}, "wrong_why": {"ar": "لأن الختام تحية أيضا.", "en": "Because the closing is also a greeting."}}
+   ],
+   "scenarios": [
+    {"id": "c1", "stem": {"ar": "على الشاطئ، أنهي جزء هو تحية لقريبتك مارينا؟", "en": "At the beach, which part is the greeting for your cousin Marina?"}, "options": [{"id": "a", "text": {"ar": "ديار مارينا،", "en": "Dear Marina,"}}, {"id": "b", "text": {"ar": "بست ويشز،", "en": "Best wishes,"}}, {"id": "c", "text": {"ar": "سي يو سون!", "en": "See you soon!"}}], "answer": "a", "explain": {"ar": "التحية تبدأ الكارت. بست ويشز وسي يو سون تأتي في الآخر.", "en": "A greeting starts the card. Best wishes and See you soon! come at the end."}},
+    {"id": "c2", "stem": {"ar": "بتكتب إيميل لمعلمتك مس سلمى. أنهي ختام أحسن؟", "en": "You write an email to your teacher, Ms Salma. Which closing is best?"}, "options": [{"id": "a", "text": {"ar": "لاف،", "en": "Love,"}}, {"id": "b", "text": {"ar": "بست ويشز،", "en": "Best wishes,"}}, {"id": "c", "text": {"ar": "هاي،", "en": "Hi,"}}], "answer": "b", "explain": {"ar": "للمعلمة بنقول بست ويشز.", "en": "To a teacher we say Best wishes."}},
+    {"id": "c3", "stem": {"ar": "أنهي جزء بيقول الإيميل عن إيه؟", "en": "Which part tells what an email is about?"}, "options": [{"id": "a", "text": {"ar": "التحية", "en": "The greeting"}}, {"id": "b", "text": {"ar": "الختام", "en": "The closing"}}, {"id": "c", "text": {"ar": "سطر الموضوع", "en": "The subject line"}}], "answer": "c", "explain": {"ar": "سطر الموضوع بيقول الإيميل عن إيه.", "en": "The subject line tells what the email is about."}},
+    {"id": "c4", "stem": {"ar": "في استوديو الألعاب، أنهي ترتيب صح للكارت؟", "en": "In the game studio, which order is right for a postcard?"}, "options": [{"id": "a", "text": {"ar": "الرسالة، التحية، الاسم، الختام", "en": "Message, greeting, name, closing"}}, {"id": "b", "text": {"ar": "التحية، الرسالة، الختام، الاسم", "en": "Greeting, message, closing, name"}}, {"id": "c", "text": {"ar": "الختام، الرسالة، التحية، الاسم", "en": "Closing, message, greeting, name"}}], "answer": "b", "explain": {"ar": "التحية أولا والاسم في الآخر.", "en": "Greeting first and the name last."}},
+    {"id": "c5", "stem": {"ar": "في رسالة لصديق جديد، أنهي معلومة آمنة للمشاركة؟", "en": "Writing to a new friend, which detail is safe to share?"}, "options": [{"id": "a", "text": {"ar": "عنوان بيتك", "en": "Your home address"}}, {"id": "b", "text": {"ar": "رقم هاتفك", "en": "Your phone number"}}, {"id": "c", "text": {"ar": "روبوتك المفضل", "en": "Your favourite robot"}}], "answer": "c", "explain": {"ar": "التفاصيل الشخصية بتفضل خاصة.", "en": "Personal details stay private."}},
+    {"id": "c6", "stem": {"ar": "في مشتل النباتات، أنهي رسالة مؤدبة لمعلمتك؟", "en": "In the plant nursery, which message is polite for your teacher?"}, "options": [{"id": "a", "text": {"ar": "هاي مس سلمى، أنا في المشتل. لاف، جودي", "en": "Hi Ms Salma, I am in the nursery. Love, Judy"}}, {"id": "b", "text": {"ar": "ديار مس سلمى، أنا في المشتل. بست ويشز، جودي", "en": "Dear Ms Salma, I am in the nursery. Best wishes, Judy"}}, {"id": "c", "text": {"ar": "أنا في المشتل. شكرا، جودي", "en": "I am in the nursery. Thank you, Judy"}}], "answer": "b", "explain": {"ar": "فيها تحية مؤدبة وختام واسم.", "en": "It has a polite greeting, a closing and a name."}}
+   ],
+   "sequences": [
+    {"id": "q1", "stem": {"ar": "رتب أجزاء الكارت.", "en": "Order the parts of a postcard."}, "items": [{"id": "i1", "text": {"ar": "التحية: ديار مارينا،", "en": "Greeting: Dear Marina,"}}, {"id": "i2", "text": {"ar": "الرسالة: أنا في الإسكندرية.", "en": "Message: I am in Alexandria."}}, {"id": "i3", "text": {"ar": "الختام: لاف،", "en": "Closing: Love,"}}, {"id": "i4", "text": {"ar": "اسمك: جودي", "en": "Your name: Judy"}}]},
+    {"id": "q2", "stem": {"ar": "رتب خطوات كتابة الكارت.", "en": "Order the steps to write a postcard."}, "items": [{"id": "i1", "text": {"ar": "قرر لمن تكتب.", "en": "Decide who you write to."}}, {"id": "i2", "text": {"ar": "اختر التحية المناسبة للقارئ وضعها في الأول.", "en": "Choose the greeting for that reader and put it first."}}, {"id": "i3", "text": {"ar": "اكتب رسالة قصيرة.", "en": "Write a short message."}}, {"id": "i4", "text": {"ar": "أضف ختاما واسمك.", "en": "Add a closing and your name."}}]}
+   ],
+   "hints": [
+    {"ar": "فكر فيمن سيقرأ الكارت.", "en": "Think about who will read it."},
+    {"ar": "اختر الأسلوب الذي يناسب هذا القارئ.", "en": "Choose the style that fits that reader."},
+    {"ar": "تأكد أن كل جزء موجود.", "en": "Check that every part is there."}
+   ],
+   "reflect": [
+    {"ar": "لمن تحب أن تكتب كارتا؟", "en": "Who would you like to write a postcard to?"},
+    {"ar": "أي ختام ستستخدمه لصديقك؟", "en": "Which closing will you use for your friend?"}
+   ]
+  }
+ },
+ "project": {
+  "title": {"ar": "كارت من حديقة الحيوان", "en": "A zoo postcard"},
+  "stem": {"ar": "اكتب كارتا قصيرا من حديقة الحيوان.", "en": "Write a short postcard from the zoo."},
+  "steps": [
+   {"id": "p1", "text": {"ar": "ارسم صورة من الحديقة وقرر لمن تكتب.", "en": "Draw a zoo picture and decide who you write to."}},
+   {"id": "p2", "text": {"ar": "اكتب تحية وجملة موضوع عن صورتك.", "en": "Write a greeting and a topic sentence about your picture."}},
+   {"id": "p3", "text": {"ar": "أضف جملتين مساندتين وجملة أخيرة، أو حوارا قصيرا بين حيوانين.", "en": "Add two supporting sentences and a last sentence, or a short talk between two animals."}},
+   {"id": "p4", "text": {"ar": "أضف الختام واسمك، ثم راجع الحروف الكبيرة والترقيم.", "en": "Add your closing and your name, then check capitals and punctuation."}}
+  ],
+  "hints": [
+   {"ar": "اختر أسلوب التحية المناسب للقارئ.", "en": "Pick a greeting that fits the reader."},
+   {"ar": "اقرأ الكارت من أوله إلى آخره.", "en": "Read the card from top to bottom."}
+  ]
+ },
+ "situations": [
+  {"id": "x1", "title": {"ar": "حملة خير", "en": "Charity drive"}, "stem": {"ar": "في حملة الخير، نصلح الجملة: وي هلب نور توداي. أنهي إصلاح صح؟", "en": "At the charity drive, fix: we help nour today. Which fix is right?"}, "options": [{"id": "a", "text": {"ar": "نبدأ الجملة بحرف صغير", "en": "Start the sentence with a small letter"}}, {"id": "b", "text": {"ar": "نكتب اسم نور بحرف صغير", "en": "Write the name Nour with a small letter"}}, {"id": "c", "text": {"ar": "حرف كبير في أول الجملة وفي اسم نور", "en": "Capital at the start and on the name Nour"}}], "answer": "c", "explain": {"ar": "بداية الجملة والأسماء بتاخد حرفا كبيرا. الكلمات العادية بتفضل صغيرة.", "en": "The start of a sentence and names take capitals. Common words stay small."}},
+  {"id": "x2", "title": {"ar": "اليوم الرياضي", "en": "Sports day"}, "stem": {"ar": "بتكتب كارتا لصديقك عن اليوم الرياضي. أنهي جملة موضوع أحسن؟", "en": "You write your friend a postcard about sports day. Which is the best topic sentence?"}, "options": [{"id": "a", "text": {"ar": "اليوم الرياضي يوم ممتع في المدرسة.", "en": "Sports day is a fun day at school."}}, {"id": "b", "text": {"ar": "أنا أكلت ساندويتش.", "en": "I ate a sandwich."}}, {"id": "c", "text": {"ar": "سي يو سون!", "en": "See you soon!"}}], "answer": "a", "explain": {"ar": "الجملة دي بتقول فكرة الكارت.", "en": "This sentence tells the idea of the card."}}
+ ],
+ "simulation": {
+  "title": {"ar": "صواب أم خطأ في القواعد", "en": "True or false rules"},
+  "stem": {"ar": "صنف كل قاعدة: صحيحة أم خاطئة؟", "en": "Sort each rule: true or false."},
+  "targets": [{"id": "yes", "text": {"ar": "صحيحة", "en": "True"}}, {"id": "no", "text": {"ar": "خاطئة", "en": "False"}}],
+  "items": [
+   {"id": "m1", "text": {"ar": "جملة الموضوع تأتي أولا في الفقرة.", "en": "A topic sentence comes first in a paragraph."}},
+   {"id": "m2", "text": {"ar": "الفقرة الواحدة فيها أفكار رئيسية كثيرة.", "en": "One paragraph has many main ideas."}},
+   {"id": "m3", "text": {"ar": "كلمة آي تكتب بحرف كبير دائما.", "en": "The word I is always a capital."}},
+   {"id": "m4", "text": {"ar": "الإنجليزية تستخدم علامة الاستفهام العربية.", "en": "English uses the Arabic question mark."}},
+   {"id": "m5", "text": {"ar": "الكارت فيه تحية وختام.", "en": "A postcard has a greeting and a closing."}},
+   {"id": "m6", "text": {"ar": "نكتب بالطريقة نفسها للصديق وللمعلم.", "en": "We write the same way to a friend and a teacher."}}
+  ],
+  "bins": {"yes": ["m1", "m3", "m5"], "no": ["m2", "m4", "m6"]},
+  "hints": [
+   {"ar": "تأكد من ترتيب الجمل وعدد الأفكار.", "en": "Check the sentence order and the number of ideas."},
+   {"ar": "تأكد من الحروف الكبيرة وعلامات الترقيم والأسلوب.", "en": "Check capitals, punctuation and style."}
+  ]
+ }
+}

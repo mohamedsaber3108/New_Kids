@@ -1,0 +1,1733 @@
+{
+ "domain": "math",
+ "level": 12,
+ "skills": {
+  "math.L12.s1": {
+   "intro": {
+    "ar": "يلا نخطط لحل المسائل متعددة الخطوات في مزرعة القرية!",
+    "en": "Let's plan multi-step problems on the village farm!"
+   },
+   "worked": {
+    "ar": "يوسف اشترى 3 كشاكيل بسعر 15 جنيها وقلما بسعر 10 جنيهات. دفع 100 والباقي 45.",
+    "en": "Youssef buys 3 notebooks at 15 pounds and a 10 pound pen. He pays 100. His change is 45."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "المسألة متعددة الخطوات تحتاج خطة أولا.",
+      "en": "A multi-step problem needs a plan first."
+     },
+     "why": {
+      "ar": "نعرف أولا ماذا يطلب السؤال.",
+      "en": "We find what the question asks for."
+     },
+     "wrong_why": {
+      "ar": "لأننا نبدأ بأول عددين فقط.",
+      "en": "Because we start with the first two numbers."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نحل السؤال المستخبي قبل السؤال الأخير.",
+      "en": "We solve the hidden question before the final question."
+     },
+     "why": {
+      "ar": "الخطوة الأخيرة تحتاج ناتج الخطوة المستخبية.",
+      "en": "The last step needs the hidden answer."
+     },
+     "wrong_why": {
+      "ar": "لأن ترتيب الأعداد هو الذي يقرر.",
+      "en": "Because the order of the numbers decides."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "3 كشاكيل بسعر 15 جنيها تكلف 45 جنيها.",
+      "en": "3 notebooks at 15 pounds cost 45 pounds."
+     },
+     "why": {
+      "ar": "3 × 15 = 45.",
+      "en": "3 × 15 = 45."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 + 15 هو الثمن.",
+      "en": "Because 3 + 15 is the cost."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "3 كشاكيل بسعر 15 وقلم بسعر 10 يكلفون 55 جنيها.",
+      "en": "3 notebooks at 15 and a 10 pound pen cost 55 pounds."
+     },
+     "why": {
+      "ar": "45 + 10 = 55.",
+      "en": "45 + 10 = 55."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 3 + 15 + 10.",
+      "en": "Because we add 3 + 15 + 10."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نراجع بجمع الباقي مع الإجمالي.",
+      "en": "We check by adding the change to the total."
+     },
+     "why": {
+      "ar": "55 + 45 = 100.",
+      "en": "55 + 45 = 100."
+     },
+     "wrong_why": {
+      "ar": "لأن الباقي يساوي 100 دائما.",
+      "en": "Because the change is always 100."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الخطوة الأخيرة يجب أن تجيب عن السؤال.",
+      "en": "The last step must answer the question."
+     },
+     "why": {
+      "ar": "نضع خطا تحت السؤال لنتأكد.",
+      "en": "We underline the question to check."
+     },
+     "wrong_why": {
+      "ar": "لأن أول ناتج هو الإجابة.",
+      "en": "Because the first answer is the final answer."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "نستخدم الأعداد بترتيب ظهورها.",
+      "en": "We use the numbers in the order they appear."
+     },
+     "why": {
+      "ar": "نسأل أولا ماذا نحتاج قبل الإجابة.",
+      "en": "We first ask what we need before answering."
+     },
+     "wrong_why": {
+      "ar": "لأن الحكاية تذكرها بالترتيب.",
+      "en": "Because the story lists them in order."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "أول ناتج نجده هو الإجابة الأخيرة.",
+      "en": "The first answer we find is the final answer."
+     },
+     "why": {
+      "ar": "نتأكد أن الخطوة الأخيرة تجيب عن السؤال.",
+      "en": "Check that the last step answers the question."
+     },
+     "wrong_why": {
+      "ar": "لأن أول ناتج يستخدم أعدادا أكثر.",
+      "en": "Because the first answer uses the most numbers."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "في حكاية الكشاكيل الباقي هو 55 جنيها.",
+      "en": "In the notebook story the change is 55 pounds."
+     },
+     "why": {
+      "ar": "55 هو الإجمالي، والباقي 100 - 55 = 45.",
+      "en": "55 is the total; the change is 100 - 55 = 45."
+     },
+     "wrong_why": {
+      "ar": "لأن 55 أكبر عدد وجدناه.",
+      "en": "Because 55 is the biggest number we found."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "3 كشاكيل بسعر 15 وقلم بسعر 10 يكلفون 28 جنيها.",
+      "en": "3 notebooks at 15 and a 10 pound pen cost 28 pounds."
+     },
+     "why": {
+      "ar": "3 × 15 = 45، و45 + 10 = 55.",
+      "en": "3 × 15 = 45, and 45 + 10 = 55."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 + 15 + 10 = 28.",
+      "en": "Because 3 + 15 + 10 = 28."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "المسألة متعددة الخطوات لا تحتاج خطة إذا كانت أعدادها صغيرة.",
+      "en": "A multi-step problem needs no plan if numbers are small."
+     },
+     "why": {
+      "ar": "حتى مع الأعداد الصغيرة نسأل ما السؤال المستخبي أولا.",
+      "en": "Even with small numbers we ask the hidden question first."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعداد الصغيرة سهلة.",
+      "en": "Because small numbers are easy."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "المراجعة تعني إعادة الحساب نفسه.",
+      "en": "Checking means repeating the same calculation."
+     },
+     "why": {
+      "ar": "نراجع بطريقة مختلفة مثل الجمع للتأكد من الطرح.",
+      "en": "We check a different way, such as adding back."
+     },
+     "wrong_why": {
+      "ar": "لأن الخطوات نفسها هي الأسرع.",
+      "en": "Because the same steps are the fastest."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "يوسف اشترى 3 كشاكيل بسعر 15 جنيها. واشترى قلما بسعر 10. كام الإجمالي؟",
+      "en": "Youssef buys 3 notebooks at 15 pounds. He also buys a 10 pound pen. Total?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "28 جنيها",
+        "en": "28 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "55 جنيها",
+        "en": "55 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "45 جنيها",
+        "en": "45 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "3 × 15 = 45، ثم 45 + 10 = 55.",
+      "en": "3 × 15 = 45, then 45 + 10 = 55."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "الإجمالي 55 جنيها. يوسف دفع 100. كام الباقي؟",
+      "en": "The total is 55 pounds. Youssef pays 100. What is the change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "55 جنيها",
+        "en": "55 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "155 جنيها",
+        "en": "155 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "45 جنيها",
+        "en": "45 pounds"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "100 - 55 = 45.",
+      "en": "100 - 55 = 45."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "منى اشترت 4 أقلام بسعر 5 جنيهات للقلم ودفعت 50. ماذا نحسب أولا؟",
+      "en": "Mona buys 4 pens at 5 pounds each and pays 50. What do we find first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ثمن الأقلام كلها",
+        "en": "The total cost of the pens"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الباقي",
+        "en": "The change"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "50 ناقص 5",
+        "en": "50 minus 5"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نحتاج ثمن الأقلام قبل أن نعرف الباقي.",
+      "en": "We need the cost before we know the change."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "منى اشترت 3 أقلام بسعر 4 جنيهات للقلم ودفعت 20. كام الباقي؟",
+      "en": "Mona buys 3 pens at 4 pounds each and pays 20. What is her change?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "12 جنيها",
+        "en": "12 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8 جنيهات",
+        "en": "8 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "32 جنيها",
+        "en": "32 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "3 × 4 = 12، ثم 20 - 12 = 8.",
+      "en": "3 × 4 = 12, then 20 - 12 = 8."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "في مزرعة 5 صفوف في كل صف 6 شجرات، وقطعوا 8. أي خطة مناسبة؟",
+      "en": "A farm has 5 rows of 6 trees, and 8 are cut. Which plan fits?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نجمع 5 و6 ثم نطرح 8",
+        "en": "Add 5 and 6, then subtract 8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نطرح 8 من 5 ثم نضرب في 6",
+        "en": "Subtract 8 from 5, then multiply by 6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نضرب 5 × 6 ثم نطرح 8",
+        "en": "Multiply 5 × 6, then subtract 8"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "5 × 6 = 30، ثم 30 - 8 = 22.",
+      "en": "5 × 6 = 30, then 30 - 8 = 22."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "2 كيلو طماطم بسعر 12 جنيها للكيلو. و1 كيلو بصل بسعر 9. كام الإجمالي؟",
+      "en": "2 kg of tomatoes cost 12 pounds per kg. 1 kg of onions costs 9. Total?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "33 جنيها",
+        "en": "33 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "21 جنيها",
+        "en": "21 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "42 جنيها",
+        "en": "42 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "2 × 12 = 24، ثم 24 + 9 = 33.",
+      "en": "2 × 12 = 24, then 24 + 9 = 33."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "لنرتب خطوات إيجاد باقي يوسف.",
+      "en": "Order the steps to find Youssef's change."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ثمن 3 كشاكيل: 3 × 15 = 45.",
+        "en": "Cost of 3 notebooks: 3 × 15 = 45."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضيف القلم: 45 + 10 = 55.",
+        "en": "Add the pen: 45 + 10 = 55."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نطرح من 100: 100 - 55 = 45.",
+        "en": "Subtract from 100: 100 - 55 = 45."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نراجع: 55 + 45 = 100.",
+        "en": "Check: 55 + 45 = 100."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "لنرتب خطوات حساب 2 كيلو طماطم و1 كيلو بصل.",
+      "en": "Order the steps for 2 kg of tomatoes and 1 kg of onions."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "ثمن الطماطم: 2 × 12 = 24.",
+        "en": "Cost of tomatoes: 2 × 12 = 24."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضيف البصل: 24 + 9 = 33.",
+        "en": "Add the onions: 24 + 9 = 33."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نراجع: 33 - 9 = 24 و24 ÷ 2 = 12.",
+        "en": "Check: 33 - 9 = 24 and 24 ÷ 2 = 12."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "بعد المراجعة نكتب الإجابة: الإجمالي 33 جنيها.",
+        "en": "After checking, write the answer: the total is 33 pounds."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنفكر ماذا يطلب السؤال.",
+     "en": "Think about what the question asks."
+    },
+    {
+     "ar": "لنسأل: ماذا أحتاج أولا؟",
+     "en": "Ask: what do I need first?"
+    },
+    {
+     "ar": "لنتأكد أن الخطوة الأخيرة تجيب عن السؤال.",
+     "en": "Check that the last step answers the question."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما أهم فكرة عن الخطة اليوم؟",
+     "en": "What is the main idea about plans today?"
+    },
+    {
+     "ar": "أي مسألة ستخطط لها اليوم؟",
+     "en": "Which problem will you plan today?"
+    }
+   ]
+  },
+  "math.L12.s2": {
+   "intro": {
+    "ar": "يلا نرسم نماذج الأشرطة في مترو المدينة!",
+    "en": "Let's draw bar models in the city metro!"
+   },
+   "worked": {
+    "ar": "فريدة وكريم يتقاسمان 60 جنيها. فريدة تأخذ الضعف. كريم 20 وفريدة 40.",
+    "en": "Farida and Karim share 60 pounds. Farida gets twice as much. Karim gets 20, Farida 40."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نموذج الشريط يرسم الكميات بأشرطة.",
+      "en": "A bar model draws quantities as bars."
+     },
+     "why": {
+      "ar": "الكميات المتساوية لها أطوال متساوية.",
+      "en": "Equal quantities have equal lengths."
+     },
+     "wrong_why": {
+      "ar": "لأن الأشرطة يمكن أن تكون بأي طول.",
+      "en": "Because bars can have any length."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "فريدة تأخذ ضعف كريم، فالمجموع 3 وحدات متساوية.",
+      "en": "Farida gets twice Karim's share, so there are 3 equal units."
+     },
+     "why": {
+      "ar": "كريم وحدة 1 وفريدة وحدتان 2.",
+      "en": "Karim has 1 unit and Farida has 2 units."
+     },
+     "wrong_why": {
+      "ar": "لأن المجموع ينقسم إلى 2 من الأجزاء المتساوية.",
+      "en": "Because the total splits into 2 equal parts."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "في مسألة 60 جنيها الوحدة 1 تساوي 20 جنيها.",
+      "en": "In the 60 pound problem, 1 unit is 20 pounds."
+     },
+     "why": {
+      "ar": "60 ÷ 3 = 20.",
+      "en": "60 ÷ 3 = 20."
+     },
+     "wrong_why": {
+      "ar": "لأن 60 ÷ 2 = 30.",
+      "en": "Because 60 ÷ 2 = 30."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "فريدة تأخذ 40 جنيها.",
+      "en": "Farida gets 40 pounds."
+     },
+     "why": {
+      "ar": "2 × 20 = 40.",
+      "en": "2 × 20 = 40."
+     },
+     "wrong_why": {
+      "ar": "لأن فريدة تأخذ نصف 60.",
+      "en": "Because Farida gets half of the 60."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "نصيب كريم 20 ونصيب فريدة 40 يصنعان 60.",
+      "en": "Karim's 20 and Farida's 40 make 60."
+     },
+     "why": {
+      "ar": "20 + 40 = 60.",
+      "en": "20 + 40 = 60."
+     },
+     "wrong_why": {
+      "ar": "لأننا نراجع بقسمة 60 على 2.",
+      "en": "Because we check by dividing 60 by 2."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الكميات المتساوية تأخذ أشرطة بطول واحد.",
+      "en": "Bars for equal quantities must have equal lengths."
+     },
+     "why": {
+      "ar": "يجب أن تطابق الصورة الحكاية.",
+      "en": "The picture must match the story."
+     },
+     "wrong_why": {
+      "ar": "لأن الشريط الأطول أفضل دائما.",
+      "en": "Because a longer bar is always better."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "الضعف يعني أن نقسم المجموع على 2.",
+      "en": "Twice as much means divide the total by 2."
+     },
+     "why": {
+      "ar": "الضعف 2 وحدة بجانب 1 وحدة: 3 وحدات.",
+      "en": "Twice means 2 units next to 1 unit: 3 units in all."
+     },
+     "wrong_why": {
+      "ar": "لأن كلمة الضعف فيها معنى الاثنين.",
+      "en": "Because the word twice has the word two."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "كريم يأخذ 40 جنيها.",
+      "en": "Karim gets 40 pounds."
+     },
+     "why": {
+      "ar": "كريم يأخذ 1 وحدة: 20 جنيها.",
+      "en": "Karim gets 1 unit: 20 pounds."
+     },
+     "wrong_why": {
+      "ar": "لأن 40 هو النصيب الأكبر.",
+      "en": "Because 40 is the biggest share."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الوحدة 1 تساوي 30 جنيها.",
+      "en": "1 unit is 30 pounds."
+     },
+     "why": {
+      "ar": "60 ÷ 3 = 20 وليس 30.",
+      "en": "60 ÷ 3 = 20, not 30."
+     },
+     "wrong_why": {
+      "ar": "لأن 30 هو نصف 60.",
+      "en": "Because 30 is half of 60."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "طول الشريط غير مهم.",
+      "en": "Bar length does not matter."
+     },
+     "why": {
+      "ar": "يجب أن تطابق الصورة الحكاية.",
+      "en": "The picture must match the story."
+     },
+     "wrong_why": {
+      "ar": "لأن الأشرطة للزينة فقط.",
+      "en": "Because bars are only decoration."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "لكريم 1 وحدة ولفريدة 2 وحدة، فالمجموع 2 وحدة.",
+      "en": "Karim has 1 unit, Farida 2 units, so the total is 2 units."
+     },
+     "why": {
+      "ar": "1 + 2 = 3 وحدات.",
+      "en": "1 unit + 2 units = 3 units."
+     },
+     "wrong_why": {
+      "ar": "لأننا نعد الشريط الأطول فقط.",
+      "en": "Because we count only the longer bar."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نصيب فريدة 40 هو ثلاثة أمثال نصيب كريم 20.",
+      "en": "Farida's 40 is three times Karim's 20."
+     },
+     "why": {
+      "ar": "40 هو ضعف 20.",
+      "en": "40 is twice 20."
+     },
+     "wrong_why": {
+      "ar": "لأن المجموع فيه 3 وحدات.",
+      "en": "Because there are 3 units in all."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "علي وسارة يتقاسمان 90 جنيها. سارة تأخذ ضعف علي. كام يأخذ علي؟",
+      "en": "Ali and Sara share 90 pounds. Sara gets twice as much as Ali. How much does Ali get?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "45 جنيها",
+        "en": "45 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "30 جنيها",
+        "en": "30 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "60 جنيها",
+        "en": "60 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "3 وحدات = 90، إذن 1 وحدة = 30.",
+      "en": "3 units = 90, so 1 unit = 30."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "علي وسارة يتقاسمان مبلغا. نصيب علي وحدة 1، وسارة تأخذ ضعفه. كام وحدة لسارة؟",
+      "en": "Ali and Sara share money. Ali's share is 1 unit; Sara gets twice as much. How many units for Sara?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "1 وحدة",
+        "en": "1 unit"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "3 وحدات",
+        "en": "3 units"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "وحدتان 2",
+        "en": "2 units"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "سارة تأخذ ضعف علي، أي 2 وحدة.",
+      "en": "Sara gets twice Ali, so 2 units."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "علي وسارة يتقاسمان مبلغا. سارة تأخذ ضعف نصيب علي. علي أخذ 25 جنيها. كام أخذت سارة؟",
+      "en": "Ali and Sara share money. Sara gets twice Ali's share. Ali gets 25 pounds. How much does Sara get?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "50 جنيها",
+        "en": "50 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "75 جنيها",
+        "en": "75 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "25 جنيها",
+        "en": "25 pounds"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "2 × 25 = 50.",
+      "en": "2 × 25 = 50."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "شريط دينا 3 وحدات وشريط هادي 1 وحدة. معا 48 جنيها. كام مع هادي؟",
+      "en": "Dina's bar is 3 units and Hadi's is 1 unit. Together 48 pounds. How much does Hadi have?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "16 جنيها",
+        "en": "16 pounds"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "12 جنيها",
+        "en": "12 pounds"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "36 جنيها",
+        "en": "36 pounds"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "4 وحدات = 48، إذن 1 وحدة = 12.",
+      "en": "4 units = 48, so 1 unit = 12."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "نور معها 3 أمثال ستيكرات آدم. أي نموذج شريط يناسب؟",
+      "en": "Nour has 3 times as many stickers as Adam. Which bar model fits?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "آدم 3 وحدات، ونور وحدة 1",
+        "en": "Adam: 3 units; Nour: 1 unit"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "آدم وحدة 1، ونور وحدة 1",
+        "en": "Adam: 1 unit; Nour: 1 unit"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "آدم وحدة 1، ونور 3 وحدات",
+        "en": "Adam: 1 unit; Nour: 3 units"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "شريط نور 3 أمثال شريط آدم.",
+      "en": "Nour's bar is 3 times Adam's bar."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "الحبل الأحمر 3 أمثال الأزرق. معا 40 سم. كام طول الأزرق؟",
+      "en": "The red rope is 3 times the blue. Together they are 40 cm. Blue length?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10 سم",
+        "en": "10 cm"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "13 سم",
+        "en": "13 cm"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "30 سم",
+        "en": "30 cm"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "4 وحدات = 40، إذن 1 وحدة = 10.",
+      "en": "4 units = 40, so 1 unit = 10."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "لنرتب خطوات تقسيم 60 جنيها بين فريدة وكريم.",
+      "en": "Order the steps to share 60 pounds between Farida and Karim."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نرسم شريط كريم وحدة 1 وشريط فريدة 2.",
+        "en": "Draw Karim's bar as 1 unit and Farida's as 2."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد الوحدات كلها: 3.",
+        "en": "Count the units in all: 3."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقسم: 60 ÷ 3 = 20 جنيها لكل 1 وحدة.",
+        "en": "Divide: 60 ÷ 3 = 20 pounds for 1 unit."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نصيب فريدة: 2 × 20 = 40.",
+        "en": "Farida's share: 2 × 20 = 40."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "لنرتب خطوات مراجعة: كريم 20 وفريدة 40.",
+      "en": "Order the steps to check: Karim 20 and Farida 40."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب النصيبين: كريم 20 وفريدة 40.",
+        "en": "Write the shares: Karim 20 and Farida 40."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمعهما: 20 + 40 = 60.",
+        "en": "Add them: 20 + 40 = 60."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن مع المجموع 60: يتطابقان.",
+        "en": "Compare with the total 60: they match."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنرسم صورة للحكاية.",
+     "en": "Draw a picture of the story."
+    },
+    {
+     "ar": "لنفكر أي كمية لها وحدة واحدة.",
+     "en": "Think which quantity gets one unit."
+    },
+    {
+     "ar": "لنعد كل الوحدات المتساوية.",
+     "en": "Count all the equal units."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما أهم فكرة عن نماذج الأشرطة اليوم؟",
+     "en": "What is the main idea about bar models today?"
+    },
+    {
+     "ar": "أي مسألة سترسمها اليوم؟",
+     "en": "Which problem will you draw today?"
+    }
+   ]
+  },
+  "math.L12.s3": {
+   "intro": {
+    "ar": "يلا نتأكد أن إجاباتنا معقولة في مصيف على البحر!",
+    "en": "Let's check that our answers make sense at the beach!"
+   },
+   "worked": {
+    "ar": "آلة أدهم الحاسبة كتبت 198 × 5 = 9,900. التقدير 200 × 5 = 1,000. والمظبوط 990.",
+    "en": "Adham's calculator shows 198 × 5 = 9,900. Estimate: 200 × 5 = 1,000. Right answer: 990."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "يجب أن نسأل: هل إجابتي معقولة؟",
+      "en": "We should ask: does my answer make sense?"
+     },
+     "why": {
+      "ar": "التقدير يخبرنا بحجم الإجابة.",
+      "en": "An estimate tells us the size of the answer."
+     },
+     "wrong_why": {
+      "ar": "لأن الإجابات معقولة دائما.",
+      "en": "Because answers always make sense."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "198 × 5 يساوي تقريبا 1,000.",
+      "en": "198 × 5 is about 1,000."
+     },
+     "why": {
+      "ar": "200 × 5 = 1,000.",
+      "en": "200 × 5 = 1,000."
+     },
+     "wrong_why": {
+      "ar": "لأن 198 قريب من 100.",
+      "en": "Because 198 is close to 100."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "198 × 5 = 990.",
+      "en": "198 × 5 = 990."
+     },
+     "why": {
+      "ar": "990 ÷ 5 = 198.",
+      "en": "990 ÷ 5 = 198."
+     },
+     "wrong_why": {
+      "ar": "لأن الآلة الحاسبة قالت 9,900.",
+      "en": "Because the calculator said 9,900."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الناتج 9,900 في مسألة 198 × 5 غير معقول.",
+      "en": "An answer of 9,900 for 198 × 5 is not reasonable."
+     },
+     "why": {
+      "ar": "هو أكبر من التقدير بنحو 10 مرات.",
+      "en": "It is about 10 times the estimate."
+     },
+     "wrong_why": {
+      "ar": "لأن الآلة الحاسبة صحيحة دائما.",
+      "en": "Because the calculator is always right."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "القسمة تراجع الضرب.",
+      "en": "Division can check multiplication."
+     },
+     "why": {
+      "ar": "990 ÷ 5 = 198، وهو العدد الذي بدأنا به.",
+      "en": "990 ÷ 5 = 198, the number we started with."
+     },
+     "wrong_why": {
+      "ar": "لأن القسمة تكرر الخطوات نفسها.",
+      "en": "Because division repeats the same steps."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "3 × 60 = 180.",
+      "en": "3 × 60 = 180."
+     },
+     "why": {
+      "ar": "180 ÷ 3 = 60.",
+      "en": "180 ÷ 3 = 60."
+     },
+     "wrong_why": {
+      "ar": "لأن الآلة الحاسبة كتبت 180.",
+      "en": "Because the calculator showed 180."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "إذا كتبت الآلة الحاسبة الناتج فهو صحيح.",
+      "en": "If the calculator shows it, it must be right."
+     },
+     "why": {
+      "ar": "قد نضغط زرا خطأ، فنقدر للتأكد.",
+      "en": "A key may be pressed wrong; estimate to check."
+     },
+     "wrong_why": {
+      "ar": "لأن الآلات الحاسبة لا تخطئ أبدا.",
+      "en": "Because calculators never make mistakes."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "198 × 5 = 9,900.",
+      "en": "198 × 5 = 9,900."
+     },
+     "why": {
+      "ar": "198 × 5 = 990.",
+      "en": "198 × 5 = 990."
+     },
+     "wrong_why": {
+      "ar": "لأن الشاشة أظهرت ذلك.",
+      "en": "Because the screen showed it."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "المراجعة تعني إعادة الحساب نفسه.",
+      "en": "Checking means doing the same calculation again."
+     },
+     "why": {
+      "ar": "نراجع بطريقة مختلفة مثل العملية العكسية.",
+      "en": "We check a different way, like the inverse operation."
+     },
+     "wrong_why": {
+      "ar": "لأن الحساب نفسه هو الأسرع.",
+      "en": "Because the same calculation is the fastest."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "يجب أن يساوي التقدير الإجابة المظبوطة.",
+      "en": "An estimate must equal the exact answer."
+     },
+     "why": {
+      "ar": "التقدير قريب وليس مظبوطا.",
+      "en": "An estimate is close, not exact."
+     },
+     "wrong_why": {
+      "ar": "لأن التقدير يستخدم الأعداد نفسها.",
+      "en": "Because an estimate uses the same numbers."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "990 ÷ 5 = 99.",
+      "en": "990 ÷ 5 = 99."
+     },
+     "why": {
+      "ar": "5 × 198 = 990، فالقسمة 990 ÷ 5 تعطي 198.",
+      "en": "5 × 198 = 990, so 990 ÷ 5 = 198."
+     },
+     "wrong_why": {
+      "ar": "لأن 990 ÷ 10 = 99.",
+      "en": "Because 990 ÷ 10 = 99."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "لا نحتاج أن نراجع الوحدات.",
+      "en": "We do not need to check the units."
+     },
+     "why": {
+      "ar": "الوحدات تبين هل الإجابة تناسب الموقف.",
+      "en": "The units tell us if the answer fits the situation."
+     },
+     "wrong_why": {
+      "ar": "لأن الوحدات للزينة فقط.",
+      "en": "Because units are only decoration."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "آلة حاسبة كتبت 49 × 6 = 2,940. هل هذا معقول؟",
+      "en": "A calculator shows 49 × 6 = 2,940. Is that reasonable?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نعم، لأن 6 × 49 قريب من 300",
+        "en": "Yes, because 6 × 49 is close to 300"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لا، 2,940 أكبر بكثير من التقدير 300",
+        "en": "No, 2,940 is much bigger than the estimate 300"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نعم، لأن الآلة قالته",
+        "en": "Yes, because a calculator said it"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "50 × 6 = 300، و2,940 أكبر منه بنحو 10 مرات.",
+      "en": "50 × 6 = 300, and 2,940 is about 10 times more."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "ما التقدير الجيد لمسألة 198 × 5؟",
+      "en": "What is a good estimate for 198 × 5?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "حوالي 100",
+        "en": "About 100"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حوالي 10,000",
+        "en": "About 10,000"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "حوالي 1,000",
+        "en": "About 1,000"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "200 × 5 = 1,000.",
+      "en": "200 × 5 = 1,000."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "أي عملية تراجع 990 ÷ 5 = 198؟",
+      "en": "Which operation checks 990 ÷ 5 = 198?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "198 × 5 = 990",
+        "en": "198 × 5 = 990"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "990 + 5",
+        "en": "990 + 5"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "198 + 5",
+        "en": "198 + 5"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الضرب عكس القسمة ويعيد 990.",
+      "en": "Multiplying is the inverse and returns 990."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "فاتورة 148 و52 جنيها. الشاشة كتبت 2,000. ما الخطأ؟",
+      "en": "A bill: 148 and 52 pounds. The screen says 2,000. What is wrong?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الإجمالي صغير جدا",
+        "en": "The total is too small"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الإجمالي كبير جدا",
+        "en": "The total is too big"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الإجمالي صحيح",
+        "en": "The total is right"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "150 + 50 = 200، و2,000 أكبر 10 مرات.",
+      "en": "150 + 50 = 200, and 2,000 is 10 times more."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "في فصل 28 تلميذا مع كل واحد 3 أقلام. أي إجابة معقولة؟",
+      "en": "A class has 28 pupils with 3 pens each. Which answer is reasonable?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "8",
+        "en": "8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "840",
+        "en": "840"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "84",
+        "en": "84"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "30 × 3 = 90، و84 قريب منه.",
+      "en": "30 × 3 = 90, and 84 is close."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي طريقة أفضل لمراجعة 180 ÷ 3 = 60؟",
+      "en": "Which is a better check of 180 ÷ 3 = 60?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نضرب 60 × 3",
+        "en": "Multiply 60 × 3"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "نقسم 180 على 3 مرة أخرى",
+        "en": "Divide 180 by 3 again"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نجمع 180 و3",
+        "en": "Add 180 and 3"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الضرب عكس القسمة ويعيد 180.",
+      "en": "Multiplying is the inverse and returns 180."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "لنرتب خطوات اختبار 198 × 5 = 9,900.",
+      "en": "Order the steps to test 198 × 5 = 9,900."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقدر: 200 × 5 = 1,000.",
+        "en": "Estimate: 200 × 5 = 1,000."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقارن 9,900 مع 1,000: أكبر بنحو 10 مرات.",
+        "en": "Compare 9,900 with 1,000: about 10 times bigger."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نحكم: 9,900 غير معقول.",
+        "en": "Decide: 9,900 is not reasonable."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نعيد الحساب: 198 × 5 = 990، ونراجع: 990 ÷ 5 = 198.",
+        "en": "Recalculate: 198 × 5 = 990, and check: 990 ÷ 5 = 198."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "لنرتب خطوات اختبار مجموع فاتورة.",
+      "en": "Order the steps to test a bill total."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرب الأسعار: 148 إلى 150 و52 إلى 50.",
+        "en": "Round the prices: 148 to 150 and 52 to 50."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نجمع المقربين: 150 + 50 = 200.",
+        "en": "Add the rounded prices: 150 + 50 = 200."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن 200 مع 2,000 على الشاشة.",
+        "en": "Compare 200 with 2,000 on the screen."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "الشاشة أكبر 10 مرات، فنراجع الأزرار.",
+        "en": "The screen is 10 times too big, so check the keys."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنفكر في حجم الإجابة أولا.",
+     "en": "Think about the size of the answer first."
+    },
+    {
+     "ar": "لنفكر في طريقة مختلفة للمراجعة.",
+     "en": "Think of a different way to check."
+    },
+    {
+     "ar": "لنقارن إجابتنا بإجابة تقريبية.",
+     "en": "Compare your answer with a rough one."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما أهم فكرة عن المعقولية اليوم؟",
+     "en": "What is the main idea about reasonableness today?"
+    },
+    {
+     "ar": "ماذا ستراجع اليوم؟",
+     "en": "What will you check today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "حديقة الحيوان",
+   "en": "The zoo trip"
+  },
+  "stem": {
+   "ar": "4 تذاكر بسعر 15 جنيها من 100. سارة وآدم يتقاسمان الباقي، وسارة تأخذ 3 أمثال آدم. كام لكل منهما؟",
+   "en": "4 tickets at 15 pounds from 100. Sara and Adam share the rest; Sara gets 3 times Adam. Each gets?"
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "التذاكر: 4 × 15 = 60 جنيها.",
+     "en": "Tickets: 4 × 15 = 60 pounds."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "الباقي من المال: 100 - 60 = 40 جنيها.",
+     "en": "Money left: 100 - 60 = 40 pounds."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نقسم 40: لسارة 3 وحدات ولآدم 1 وحدة، و1 وحدة = 10.",
+     "en": "Share 40: Sara 3 units, Adam 1 unit; 1 unit = 10."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نراجع: 10 + 30 = 40، فالنصيبان معقولان.",
+     "en": "Check: 10 + 30 = 40, so the shares make sense."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "لنفكر ماذا نعرف وماذا نريد أن نعرف.",
+    "en": "Think what we know and what we want to find."
+   },
+   {
+    "ar": "لنسأل: أي خطوة تحتاج ناتج التي قبلها؟",
+    "en": "Ask: which step needs the result of the one before?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "حملة خير",
+    "en": "Charity drive"
+   },
+   "stem": {
+    "ar": "الفريق الأول يجمع ضعف الفريق الثاني. معا يجمعان 120 جنيها. كام جمع الفريق الثاني؟",
+    "en": "Team A collects twice as much as Team B. Together they collect 120 pounds. How much did Team B collect?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "40 جنيها",
+      "en": "40 pounds"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "60 جنيها",
+      "en": "60 pounds"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "80 جنيها",
+      "en": "80 pounds"
+     }
+    }
+   ],
+   "answer": "a",
+   "explain": {
+    "ar": "3 وحدات = 120، إذن 1 وحدة = 40.",
+    "en": "3 units = 120, so 1 unit = 40."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "يوم رياضي",
+    "en": "Sports day"
+   },
+   "stem": {
+    "ar": "التذكرة 25 جنيها. فريق اشترى 12. الشاشة كتبت 3,000. ما أفضل خطوة تالية؟",
+    "en": "Tickets cost 25 pounds each. A team buys 12. The screen shows 3,000. What is the best next step?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نقبله لأن الشاشة لا تخطئ",
+      "en": "Accept it, the screen cannot be wrong"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نجمع 12 و25 ونقارن",
+      "en": "Add 12 and 25 and compare"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نحسب 12 × 25 = 300 ثم نقارن مع الشاشة",
+      "en": "Work out 12 × 25 = 300, then compare with the screen"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "12 × 25 = 300 بعيد عن 3,000، فنراجع.",
+    "en": "12 × 25 = 300 is far from 3,000, so we check."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "لنصنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "3 × 15 + 10 = 55.",
+     "en": "3 × 15 + 10 = 55."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "إذا أخذت فريدة ضعف كريم، فكريم يأخذ نصف المجموع.",
+     "en": "If Farida gets twice Karim, Karim gets half the total."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "198 × 5 يساوي تقريبا 1,000.",
+     "en": "198 × 5 is about 1,000."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "أول ناتج نجده هو الإجابة الأخيرة دائما.",
+     "en": "The first answer we find is always the final answer."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "إذا كانت 1 وحدة 20، فإن 2 وحدة تساوي 40.",
+     "en": "If 1 unit is 20, then 2 units are 40."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "ناتج الآلة الحاسبة لا يحتاج مراجعة أبدا.",
+     "en": "A calculator answer never needs checking."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "لنختبر كل جملة بخطة أو بشريط أو بتقدير.",
+    "en": "Test each sentence with a plan, a bar or an estimate."
+   },
+   {
+    "ar": "لنصنف أولا الجمل التي نعرف إجابتها.",
+    "en": "Sort the sentences you already know first."
+   }
+  ]
+ }
+}

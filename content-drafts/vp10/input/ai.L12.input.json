@@ -1,0 +1,752 @@
+{
+ "domain": "ai",
+ "level": 12,
+ "band": "B",
+ "ages": "9-10",
+ "registers": {
+  "say": "ar-EG",
+  "prompt": "ar-EG",
+  "options": "simple-MSA",
+  "hints": "simple-MSA",
+  "feedback": "ar-EG",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 12,
+  "max_say_words": 20,
+  "max_prompt_words": 20,
+  "offlist_word_share_max": 0.08,
+  "word_list": "09_DATA/wordlists/ar_B.txt + en_B.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L12.s1",
+   "name": {
+    "ar": "يحدد مشكلة يساعد فيها الذكاء",
+    "en": "Define a problem AI can help with"
+   },
+   "card": {
+    "skill_id": "ai.L12.s1",
+    "key_idea_en": "A good AI problem is a real, specific task where patterns in data can help, and where a mistake can be caught by a person.",
+    "key_idea_ar": "المشكلة المناسبة للذكاء الاصطناعي حقيقية ومحددة، والأنماط في البيانات تقدر تساعد فيها، وأي غلطة يقدر إنسان يلحقها.",
+    "why_it_matters_en": "Choosing the right problem avoids building something useless or unsafe.",
+    "why_it_matters_ar": "لما تختار المشكلة الصح مش هتعمل حاجة ملهاش لازمة أو مش آمنة.",
+    "vocabulary": [
+     {
+      "en": "problem",
+      "ar": "مشكلة"
+     },
+     {
+      "en": "task",
+      "ar": "مهمة"
+     },
+     {
+      "en": "specific",
+      "ar": "محدد"
+     },
+     {
+      "en": "helper",
+      "ar": "مساعد"
+     },
+     {
+      "en": "data",
+      "ar": "بيانات"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one thing a 2-class image model can do.",
+     "question_ar": "قول حاجة نموذج صور بفئتين يقدر يعملها.",
+     "expected": "Tell two kinds of things apart, e.g. empty vs full plate."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L12.s1.1",
+      "belief_en": "AI can solve any problem.",
+      "belief_ar": "الذكاء الاصطناعي يقدر يحل أي مشكلة.",
+      "fix_en": "Sort problems into 'AI could help' (sorting recycling photos) and 'not an AI job' (deciding who is a good friend); talk about why."
+     },
+     {
+      "id": "mc.ai.L12.s1.2",
+      "belief_en": "A big vague goal is a good problem.",
+      "belief_ar": "هدف كبير ومش واضح يبقى مشكلة كويسة.",
+      "fix_en": "Turn 'make school better' into 'sort lost-and-found photos into bottles, jackets, pencil cases'."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Adham's class has a big pile of lost items. Is an AI helper a good idea, and for what exactly?",
+     "steps_en": [
+      "State the real problem: finding owners of lost items takes a long time.",
+      "Make it specific: sort photos of lost items into bottle, jacket, bag.",
+      "Check data: we can take many photos of each type.",
+      "Check safety: if it sorts wrong, a teacher sees it and fixes it."
+     ],
+     "answer_en": "Good AI problem: sort lost-item photos into 3 types, with a teacher checking.",
+     "summary_ar": "أدهم حول المشكلة لمهمة محددة: يصنف صور الحاجات الضايعة لـ 3 أنواع، والمدرس يراجع."
+    },
+    "concrete_representation": "A problem-shaping funnel: the child drops a big goal card in the top and answers 4 prompts (real? specific? data? who catches mistakes?) to get a task card out the bottom.",
+    "transfer_contexts": [
+     "Helping a koshary shop count how many plates of each size are sold.",
+     "Helping the class plant corner tell dry soil from wet soil from photos."
+    ],
+    "mastery_evidence": [
+     "Narrows a vague goal into one specific task.",
+     "Says what data would be needed.",
+     "Names who checks the AI's mistakes."
+    ],
+    "accuracy_notes": [
+     "Not every problem needs AI; a simple rule or a person may be better.",
+     "Avoid problems that judge people's worth or character."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L12.s2",
+   "name": {
+    "ar": "يصمم المدخلات والمخرجات",
+    "en": "Design inputs and outputs"
+   },
+   "card": {
+    "skill_id": "ai.L12.s2",
+    "key_idea_en": "Every AI helper has inputs (what goes in) and outputs (what comes out), and you design both before building.",
+    "key_idea_ar": "كل مساعد ذكي ليه مدخلات (اللي بيدخل) ومخرجات (اللي بيطلع)، ولازم تصممهم قبل ما تبني.",
+    "why_it_matters_en": "Clear inputs and outputs make the helper easy to test and easy to use.",
+    "why_it_matters_ar": "المدخلات والمخرجات الواضحة بتخلي المساعد سهل تختبره وتستخدمه.",
+    "vocabulary": [
+     {
+      "en": "input",
+      "ar": "مدخل"
+     },
+     {
+      "en": "output",
+      "ar": "مخرج"
+     },
+     {
+      "en": "design",
+      "ar": "يصمم"
+     },
+     {
+      "en": "user",
+      "ar": "مستخدم"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What specific task did you pick for an AI helper?",
+     "question_ar": "إيه المهمة المحددة اللي اخترتها للمساعد الذكي؟",
+     "expected": "A specific task, e.g. sorting lost-item photos into 3 types."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L12.s2.1",
+      "belief_en": "The output can be anything the helper wants.",
+      "belief_ar": "المخرج ممكن يكون أي حاجة المساعد عايزها.",
+      "fix_en": "List the allowed outputs (bottle, jacket, bag, 'not sure'); the helper only gives one of these."
+     },
+     {
+      "id": "mc.ai.L12.s2.2",
+      "belief_en": "Inputs do not need rules.",
+      "belief_ar": "المدخلات مش محتاجة شروط.",
+      "fix_en": "Try a dark, blurry photo; write input rules (clear photo, one item, good light)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Adham designs his lost-items helper.",
+     "steps_en": [
+      "Input: one photo of one lost item, taken in good light.",
+      "Output: one label from bottle, jacket, bag, or 'not sure'.",
+      "Extra output: a note telling the teacher which box to put it in.",
+      "Test: try 3 photos and check each output is one of the allowed labels."
+     ],
+     "answer_en": "Input = one clear photo; output = bottle / jacket / bag / not sure, plus the box to use.",
+     "summary_ar": "أدهم حدد: المدخل صورة واضحة لحاجة واحدة، والمخرج واحد من: زجاجة، جاكيت، شنطة، أو مش متأكد."
+    },
+    "concrete_representation": "An input-machine-output diagram with slots: the child drags example inputs into the left slot and writes allowed outputs on cards on the right.",
+    "transfer_contexts": [
+     "A metro helper: input = start and end station, output = line and number of stops.",
+     "A homework planner: input = subjects and due dates, output = a plan for the week."
+    ],
+    "mastery_evidence": [
+     "Writes the input with at least one rule.",
+     "Lists a closed set of outputs, including 'not sure'.",
+     "Checks a test case against the design."
+    ],
+    "accuracy_notes": [
+     "Including a 'not sure' output is good design; it lets a person handle unclear cases."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "AI4K12 Big Idea 4 (Natural Interaction)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L12.s3",
+   "name": {
+    "ar": "يعرض الحدود بصدق",
+    "en": "Present limits honestly"
+   },
+   "card": {
+    "skill_id": "ai.L12.s3",
+    "key_idea_en": "When you present an AI helper, honestly say what it can do, what it gets wrong, and who should check it.",
+    "key_idea_ar": "لما تعرض مساعدك الذكي، قول بصراحة يقدر يعمل إيه، وبيغلط في إيه، ومين لازم يراجعه.",
+    "why_it_matters_en": "Honest limits help people use the helper safely and trust you.",
+    "why_it_matters_ar": "لما تقول الحدود بصدق، الناس هتستخدمه بأمان وهتثق فيك.",
+    "vocabulary": [
+     {
+      "en": "limit",
+      "ar": "حد"
+     },
+     {
+      "en": "honest",
+      "ar": "صادق"
+     },
+     {
+      "en": "mistake",
+      "ar": "غلطة"
+     },
+     {
+      "en": "present",
+      "ar": "يعرض"
+     },
+     {
+      "en": "accuracy",
+      "ar": "الدقة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does 80% accuracy mean on 10 test photos?",
+     "question_ar": "يعني إيه دقة 80% في 10 صور اختبار؟",
+     "expected": "8 right and 2 wrong."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L12.s3.1",
+      "belief_en": "Showing limits makes my project look bad.",
+      "belief_ar": "لو قلت الحدود مشروعي هيبان وحش.",
+      "fix_en": "Compare two pitches; ask the class which one they would trust. Honest limits build trust."
+     },
+     {
+      "id": "mc.ai.L12.s3.2",
+      "belief_en": "If it worked in my test, it has no limits.",
+      "belief_ar": "لو نفع في تجربتي يبقى ملوش حدود.",
+      "fix_en": "Ask what was not tested (night photos, new item types); untested cases are limits too."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Adham's lost-items helper scored 8 of 10 on test photos. It mixed up dark bags and jackets.",
+     "steps_en": [
+      "What it does: sorts photos into bottle, jacket, bag.",
+      "Result: 8 of 10 right on new photos (80%).",
+      "Known mistakes: dark bags and jackets; not tested on umbrellas.",
+      "Who checks: the teacher checks every label before returning items."
+     ],
+     "answer_en": "Honest summary: 80% on 10 test photos, confuses dark bags and jackets, untested on umbrellas, teacher checks every label.",
+     "summary_ar": "أدهم قال بصراحة: الدقة 80% في 10 صور، بيلخبط بين الشنط والجواكت الغامقة، ومتجربش على الشماسي، والمدرس بيراجع."
+    },
+    "concrete_representation": "A 3-box poster template, 'It can / It gets wrong / Who checks', that the child fills with results from their own test board.",
+    "transfer_contexts": [
+     "Telling the family the limits of a translation app before using it with tourists.",
+     "Telling your team what a match-predictor game cannot know."
+    ],
+    "mastery_evidence": [
+     "States the accuracy with the number of test examples.",
+     "Names at least one real mistake and one untested case.",
+     "Names a person who checks the outputs."
+    ],
+    "accuracy_notes": [
+     "Never overstate results; report the exact test size with the accuracy."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 5 (Societal Impact)",
+     "UNESCO AI Competency Framework for Students (2024)",
+     "Mitchell et al. 2019 (Model Cards for Model Reporting)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L12.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L12.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L12.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L12.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L12.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "desert camp",
+    "ar": "مخيم الصحراء"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L12.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Including a 'not sure' output is good design; it lets a person handle unclear cases."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L12.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "school library",
+    "ar": "مكتبة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Including a 'not sure' output is good design; it lets a person handle unclear cases."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L12.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Including a 'not sure' output is good design; it lets a person handle unclear cases."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L12.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Including a 'not sure' output is good design; it lets a person handle unclear cases."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L12.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never overstate results; report the exact test size with the accuracy."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L12.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never overstate results; report the exact test size with the accuracy."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L12.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Never overstate results; report the exact test size with the accuracy."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L12.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     8,
+     12
+    ],
+    "max_choices": 4,
+    "max_instruction_words": 20,
+    "free_text": "short sentences",
+    "timers": "forbidden",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Never overstate results; report the exact test size with the accuracy."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L12.s1",
+    "ai.L12.s2",
+    "ai.L12.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "azouz"
+   },
+   "constraints": {
+    "minutes": [
+     16,
+     36
+    ]
+   },
+   "accuracy_notes": [
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character.",
+    "Including a 'not sure' output is good design; it lets a person handle unclear cases.",
+    "Never overstate results; report the exact test size with the accuracy."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L12.s1",
+    "ai.L12.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character.",
+    "Including a 'not sure' output is good design; it lets a person handle unclear cases."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L12.s3",
+    "ai.L12.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Never overstate results; report the exact test size with the accuracy.",
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L12.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L12.s1",
+    "ai.L12.s2",
+    "ai.L12.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Not every problem needs AI; a simple rule or a person may be better.",
+    "Avoid problems that judge people's worth or character.",
+    "Including a 'not sure' output is good design; it lets a person handle unclear cases.",
+    "Never overstate results; report the exact test size with the accuracy."
+   ]
+  }
+ ]
+}
