@@ -1,0 +1,1740 @@
+{
+ "domain": "math",
+ "level": 14,
+ "skills": {
+  "math.L14.s1": {
+   "intro": {
+    "ar": "لنستكشف الأعداد التي تحت الصفر على ميزان الحرارة!",
+    "en": "Let's explore numbers below zero on a thermometer!"
+   },
+   "worked": {
+    "ar": "ليلا في سانت كاترين الحرارة -3 درجة، وفي القاهرة 9 درجات. سانت كاترين أبرد بفارق 3 + 9 = 12 درجة.",
+    "en": "At night in Saint Catherine it is -3 degrees, and in Cairo it is 9 degrees. Saint Catherine is colder by 3 + 9 = 12 degrees."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الأعداد السالبة أصغر من الصفر.",
+      "en": "Negative numbers are less than zero."
+     },
+     "why": {
+      "ar": "تقع يسار 0 على خط الأعداد.",
+      "en": "They sit to the left of 0 on the number line."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعداد السالبة غير حقيقية.",
+      "en": "Because negative numbers are not real."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "العدد -5 أصغر من -2.",
+      "en": "-5 is less than -2."
+     },
+     "why": {
+      "ar": "العدد -5 أبعد إلى اليسار على خط الأعداد.",
+      "en": "-5 is further left on the number line."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 أكبر من 2.",
+      "en": "Because 5 is bigger than 2."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "درجة حرارة -5 أبرد من درجة -2.",
+      "en": "A temperature of -5 degrees is colder than -2 degrees."
+     },
+     "why": {
+      "ar": "العدد -5 أقل من -2.",
+      "en": "-5 is lower than -2."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد -5 فيه الرقم الأكبر.",
+      "en": "Because -5 has the bigger number."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "المعكوس الجمعي للعدد 4 هو -4.",
+      "en": "The opposite of 4 is -4."
+     },
+     "why": {
+      "ar": "هما على البعد نفسه من 0 لكن في جهتين متقابلتين.",
+      "en": "They are the same distance from 0, on opposite sides."
+     },
+     "wrong_why": {
+      "ar": "لأن المعكوسين يقعان في جهة واحدة من 0.",
+      "en": "Because opposite numbers are on the same side of 0."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "العدد -3 أصغر من 9.",
+      "en": "-3 is less than 9."
+     },
+     "why": {
+      "ar": "كل عدد سالب أصغر من كل عدد موجب.",
+      "en": "Every negative number is less than every positive number."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد 3 أصغر من 9.",
+      "en": "Because the number 3 is smaller than 9."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "يمكن أن يظهر المصعد -1 و-2 للطوابق تحت الأرض.",
+      "en": "A lift can show -1 and -2 for underground floors."
+     },
+     "why": {
+      "ar": "الأعداد السالبة تصف ما تحت مستوى الصفر.",
+      "en": "Negative numbers describe things below zero level."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعداد السالبة لا يمكن عرضها.",
+      "en": "Because negative numbers cannot be shown."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "العدد -5 أكبر من -2.",
+      "en": "-5 is greater than -2."
+     },
+     "why": {
+      "ar": "العدد -5 أبعد إلى اليسار، فهو أصغر.",
+      "en": "-5 is further left, so it is smaller."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 أكبر من 2.",
+      "en": "Because 5 is bigger than 2."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "الأعداد السالبة ليست أعدادا حقيقية.",
+      "en": "Negative numbers are not real numbers."
+     },
+     "why": {
+      "ar": "نستخدمها للحرارة تحت الصفر والطوابق تحت الأرض.",
+      "en": "We use them for cold temperatures and floors below ground."
+     },
+     "wrong_why": {
+      "ar": "لأننا لا نستطيع عدها.",
+      "en": "Because we cannot count them."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "العدد -3 أكبر من 9.",
+      "en": "-3 is greater than 9."
+     },
+     "why": {
+      "ar": "الأعداد السالبة أصغر من الموجبة.",
+      "en": "Negative numbers are less than positive numbers."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد -3 معه إشارة والعدد 9 بدونها.",
+      "en": "Because -3 has a sign and 9 does not."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "درجة حرارة -3 أدفأ من درجة 0.",
+      "en": "A temperature of -3 degrees is warmer than 0 degrees."
+     },
+     "why": {
+      "ar": "العدد -3 يسار 0، فهو أبرد.",
+      "en": "-3 is left of 0, so it is colder."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد 3 أكبر من 0.",
+      "en": "Because 3 is more than 0."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "من -3 إلى 9 يوجد فارق 6 درجات.",
+      "en": "From -3 to 9 is 6 degrees."
+     },
+     "why": {
+      "ar": "من -3 إلى 0 هو 3 ومن 0 إلى 9 هو 9، فالفارق 12.",
+      "en": "From -3 to 0 is 3 and from 0 to 9 is 9: 12."
+     },
+     "wrong_why": {
+      "ar": "لأن 9 - 3 = 6.",
+      "en": "Because 9 - 3 = 6."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "المعكوس الجمعي للعدد -4 هو 1/4.",
+      "en": "The opposite of -4 is 1/4."
+     },
+     "why": {
+      "ar": "المعكوس الجمعي للعدد -4 هو 4، على البعد نفسه من 0.",
+      "en": "The opposite of -4 is 4, the same distance from 0."
+     },
+     "wrong_why": {
+      "ar": "لأن المعكوس يعني قلب العدد.",
+      "en": "Because opposite means upside down."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "أي درجة أبرد: -7 أم -4؟",
+      "en": "Which is colder: -7 degrees or -4 degrees?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "-4 درجة",
+        "en": "-4 degrees"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "-7 درجة",
+        "en": "-7 degrees"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "هما متساويتان",
+        "en": "They are the same"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "العدد -7 أبعد إلى اليسار من -4.",
+      "en": "-7 is further left than -4."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "أي عدد هو الأصغر؟",
+      "en": "Which number is the smallest?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "-1",
+        "en": "-1"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0",
+        "en": "0"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "-6",
+        "en": "-6"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "العدد -6 هو الأبعد إلى اليسار.",
+      "en": "-6 is the furthest to the left."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "سانت كاترين -3 درجة والقاهرة 9 درجات. بكم درجة سانت كاترين أبرد؟",
+      "en": "Saint Catherine is -3 degrees and Cairo is 9 degrees. How many degrees colder is Saint Catherine?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "12 درجة",
+        "en": "12 degrees"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6 درجات",
+        "en": "6 degrees"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3 درجات",
+        "en": "3 degrees"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "3 + 9 = 12.",
+      "en": "3 + 9 = 12."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "ما المعكوس الجمعي للعدد 7؟",
+      "en": "What is the opposite of 7?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "7",
+        "en": "7"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "-7",
+        "en": "-7"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1/7",
+        "en": "1/7"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "المعكوس الجمعي للعدد 7 هو -7، على البعد نفسه من 0.",
+      "en": "The opposite of 7 is -7, the same distance from 0."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي مقارنة صحيحة؟",
+      "en": "Which comparison is true?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "-3 < -7",
+        "en": "-3 < -7"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "0 < -1",
+        "en": "0 < -1"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "-8 < -1",
+        "en": "-8 < -1"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "العدد -8 يقع يسار -1.",
+      "en": "-8 is to the left of -1."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "مصعد ينزل من الطابق 2 إلى الطابق -1. كم طابقا نزل؟",
+      "en": "A lift goes from floor 2 to floor -1. How many floors does it go down?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3 طوابق",
+        "en": "3 floors"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "1 طابق",
+        "en": "1 floor"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "طابقان",
+        "en": "two floors"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "من 2 إلى 0 هو طابقان، ومن 0 إلى -1 هو طابق واحد: 3 طوابق.",
+      "en": "From 2 to 0 is two floors, and from 0 to -1 is one floor: 3 floors."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات معرفة بكم -3 أبرد من 9.",
+      "en": "Order the steps to find how much colder -3 is than 9."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نضع -3 و9 على خط الأعداد.",
+        "en": "Place -3 and 9 on a number line."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعد الجزأين: من -3 إلى 0 هو 3، ومن 0 إلى 9 هو 9.",
+        "en": "Count the two parts: -3 to 0 is 3, and 0 to 9 is 9."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجمع الجزأين: 3 + 9 = 12.",
+        "en": "Add the parts: 3 + 9 = 12."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "إذن -3 أبرد بمقدار 12 درجة من 9.",
+        "en": "So -3 is 12 degrees colder than 9."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات مقارنة -5 و-2.",
+      "en": "Order the steps to compare -5 and -2."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نضع العددين على خط الأعداد.",
+        "en": "Place both numbers on a number line."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نبحث عن العدد الأبعد إلى اليسار.",
+        "en": "Find the number that is further left."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "هذا العدد هو الأصغر: -5.",
+        "en": "That number is the smaller one: -5."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "إذن -5 أصغر من -2.",
+        "en": "So -5 is less than -2."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنتخيل ميزان حرارة.",
+     "en": "Picture a thermometer."
+    },
+    {
+     "ar": "لنفكر أي عدد أبعد إلى اليسار.",
+     "en": "Think about which number is further left."
+    },
+    {
+     "ar": "لنتذكر أن الأعداد تكبر نحو اليمين.",
+     "en": "Remember numbers get bigger to the right."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما أهم فكرة عن الأعداد السالبة اليوم؟",
+     "en": "What is the main idea about negative numbers today?"
+    },
+    {
+     "ar": "أين سترى عددا سالبا اليوم؟",
+     "en": "Where will you see a negative number today?"
+    }
+   ]
+  },
+  "math.L14.s2": {
+   "intro": {
+    "ar": "لنجمع ونطرح الأعداد السالبة على خط الأعداد!",
+    "en": "Let's add and subtract negative numbers on the number line!"
+   },
+   "worked": {
+    "ar": "الحرارة -3 درجة. ترتفع 5 درجات فتصبح 2، ثم تنخفض 6 درجات فتصبح -4.",
+    "en": "The temperature is -3 degrees. It rises 5 degrees to 2, then falls 6 degrees to -4."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "جمع عدد موجب يحركنا إلى اليمين.",
+      "en": "Adding a positive number moves right on the number line."
+     },
+     "why": {
+      "ar": "العدد يصبح أكبر.",
+      "en": "The number gets bigger."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع يصغر العدد.",
+      "en": "Because adding makes the number smaller."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "-3 + 5 = 2.",
+      "en": "-3 + 5 = 2."
+     },
+     "why": {
+      "ar": "نبدأ من -3 ونتحرك 5 إلى اليمين.",
+      "en": "Start at -3 and move 5 to the right."
+     },
+     "wrong_why": {
+      "ar": "لأن 3 + 5 = 8 فتبقى الإشارة سالبة.",
+      "en": "Because 3 + 5 = 8, so the sign stays negative."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "2 - 6 = -4.",
+      "en": "2 - 6 = -4."
+     },
+     "why": {
+      "ar": "نبدأ من 2 ونتحرك 6 إلى اليسار.",
+      "en": "Start at 2 and move 6 to the left."
+     },
+     "wrong_why": {
+      "ar": "لأننا لا نستطيع النزول تحت الصفر.",
+      "en": "Because we cannot go below zero."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "طرح عدد موجب يحركنا إلى اليسار.",
+      "en": "Subtracting a positive number moves left."
+     },
+     "why": {
+      "ar": "العدد يصبح أصغر.",
+      "en": "The number gets smaller."
+     },
+     "wrong_why": {
+      "ar": "لأن الطرح يحركنا إلى اليمين.",
+      "en": "Because subtracting moves right."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "-4 - (-3) = -1.",
+      "en": "-4 - (-3) = -1."
+     },
+     "why": {
+      "ar": "طرح -3 يساوي جمع 3: -4 + 3.",
+      "en": "Subtracting -3 is the same as adding 3: -4 + 3."
+     },
+     "wrong_why": {
+      "ar": "لأن الطرح يصغر العدد دائما.",
+      "en": "Because subtracting always makes a number smaller."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "طرح عدد سالب يعطي الناتج نفسه الذي نحصل عليه بجمع معكوسه.",
+      "en": "Subtracting a negative number is the same as adding its opposite."
+     },
+     "why": {
+      "ar": "مثلا 5 - (-2) = 5 + 2 = 7.",
+      "en": "For example, 5 - (-2) = 5 + 2 = 7."
+     },
+     "wrong_why": {
+      "ar": "لأن علامتي الطرح تصغران العدد.",
+      "en": "Because two minus signs make the number smaller."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "-3 + 5 = -8.",
+      "en": "-3 + 5 = -8."
+     },
+     "why": {
+      "ar": "نبدأ من -3 ونتحرك 5 يمينا فنصل إلى 2.",
+      "en": "Start at -3, move 5 right: 2."
+     },
+     "wrong_why": {
+      "ar": "لأننا نضم العددين معا.",
+      "en": "Because we join the numbers."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "الطرح يصغر العدد دائما.",
+      "en": "Subtracting always makes a number smaller."
+     },
+     "why": {
+      "ar": "-4 - (-3) = -1 وهو أكبر من -4.",
+      "en": "-4 - (-3) = -1, which is bigger than -4."
+     },
+     "wrong_why": {
+      "ar": "لأن الطرح يعني إنقاص شيء.",
+      "en": "Because subtracting means taking away."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "2 - 6 = 4.",
+      "en": "2 - 6 = 4."
+     },
+     "why": {
+      "ar": "التحرك 6 يسارا من 2 يعطي -4.",
+      "en": "Moving 6 left from 2 gives -4."
+     },
+     "wrong_why": {
+      "ar": "لأن 6 - 2 = 4.",
+      "en": "Because 6 - 2 = 4."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "-4 - (-3) = -7.",
+      "en": "-4 - (-3) = -7."
+     },
+     "why": {
+      "ar": "طرح -3 يعني جمع 3، فالناتج -1.",
+      "en": "Subtracting -3 means adding 3: -1."
+     },
+     "wrong_why": {
+      "ar": "لأن -4 - 3 = -7.",
+      "en": "Because -4 - 3 = -7."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "جمع عدد موجب يحركنا إلى اليسار.",
+      "en": "Adding a positive number moves left."
+     },
+     "why": {
+      "ar": "الجمع يحركنا إلى اليمين على خط الأعداد.",
+      "en": "Adding moves right on the number line."
+     },
+     "wrong_why": {
+      "ar": "لأن الأعداد السالبة على اليسار.",
+      "en": "Because negative numbers are on the left."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "5 - (-2) = 3.",
+      "en": "5 - (-2) = 3."
+     },
+     "why": {
+      "ar": "الصحيح: 5 - (-2) = 5 + 2 = 7.",
+      "en": "Correct: 5 - (-2) = 5 + 2 = 7."
+     },
+     "wrong_why": {
+      "ar": "لأن 5 - 2 = 3.",
+      "en": "Because 5 - 2 = 3."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "الحرارة -3 درجة وترتفع 5 درجات. كم تصبح؟",
+      "en": "The temperature is -3 degrees and rises 5 degrees. What is it now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "-8",
+        "en": "-8"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "8",
+        "en": "8"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "2",
+        "en": "2"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "-3 + 5 = 2.",
+      "en": "-3 + 5 = 2."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "الحرارة 2 درجة وتنخفض 6 درجات. كم تصبح؟",
+      "en": "The temperature is 2 degrees and falls 6 degrees. What is it now?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "-4",
+        "en": "-4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4",
+        "en": "4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "8",
+        "en": "8"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "2 - 6 = -4.",
+      "en": "2 - 6 = -4."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "كم يساوي -4 - (-3)؟",
+      "en": "What is -4 - (-3)?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "-7",
+        "en": "-7"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "-1",
+        "en": "-1"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "7",
+        "en": "7"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "-4 + 3 = -1.",
+      "en": "-4 + 3 = -1."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "كم يساوي 5 - (-2)؟",
+      "en": "What is 5 - (-2)?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "3",
+        "en": "3"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "-7",
+        "en": "-7"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "7",
+        "en": "7"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "5 + 2 = 7.",
+      "en": "5 + 2 = 7."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "غواص عند -8 متر (تحت سطح البحر) ويصعد 3 أمتار. أين يصبح؟",
+      "en": "A diver is at -8 metres (below the sea surface) and rises 3 metres. Where is the diver?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "-5 متر",
+        "en": "-5 metres"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "-11 متر",
+        "en": "-11 metres"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "5 أمتار",
+        "en": "5 metres"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "-8 + 3 = -5.",
+      "en": "-8 + 3 = -5."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "رصيد ينتقل من -10 إلى -4. بكم ارتفع؟",
+      "en": "A balance moves from -10 to -4. How much did it go up?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "14",
+        "en": "14"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "6",
+        "en": "6"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "-6",
+        "en": "-6"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "من -10 إلى -4 تحرك 6 إلى اليمين.",
+      "en": "From -10 to -4 is 6 to the right."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات حساب -3 + 5 - 6.",
+      "en": "Order the steps to find -3 + 5 - 6."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نبدأ من -3 على خط الأعداد.",
+        "en": "Start at -3 on the number line."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نتحرك 5 يمينا: -3 + 5 = 2.",
+        "en": "Move 5 right: -3 + 5 = 2."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نتحرك 6 يسارا: 2 - 6 = -4.",
+        "en": "Move 6 left: 2 - 6 = -4."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "الناتج النهائي هو -4.",
+        "en": "The final answer is -4."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات حساب -4 - (-3).",
+      "en": "Order the steps to find -4 - (-3)."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعيد كتابة طرح -3 على أنه جمع 3.",
+        "en": "Rewrite subtracting -3 as adding 3."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "صار لدينا -4 + 3.",
+        "en": "Now we have -4 + 3."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نبدأ من -4 ونتحرك 3 يمينا.",
+        "en": "Start at -4 and move 3 right."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "الناتج هو -1.",
+        "en": "The answer is -1."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنتخيل خط الأعداد.",
+     "en": "Picture a number line."
+    },
+    {
+     "ar": "لنسأل: هل نتحرك يمينا أم يسارا؟",
+     "en": "Ask: do we move left or right?"
+    },
+    {
+     "ar": "لنتذكر ماذا يفعل طرح عدد سالب.",
+     "en": "Remember what subtracting a negative does."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما أهم فكرة عن الجمع والطرح اليوم؟",
+     "en": "What is the main idea about adding and subtracting today?"
+    },
+    {
+     "ar": "أي عملية سترسمها على خط الأعداد اليوم؟",
+     "en": "Which calculation will you draw on a number line today?"
+    }
+   ]
+  },
+  "math.L14.s3": {
+   "intro": {
+    "ar": "لنتعلم ترتيب العمليات على مركب النيل!",
+    "en": "Let's learn the order of operations on the Nile boat!"
+   },
+   "worked": {
+    "ar": "احسب 20 - 12 ÷ 4 + 2. القسمة أولا: 12 ÷ 4 = 3. ثم 20 - 3 + 2 = 19.",
+    "en": "Evaluate 20 - 12 ÷ 4 + 2. Division first: 12 ÷ 4 = 3. Then 20 - 3 + 2 = 19."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نحسب الأقواس أولا.",
+      "en": "Brackets are calculated first."
+     },
+     "why": {
+      "ar": "هي تبين أي جزء نبدأ به.",
+      "en": "They show which part to do first."
+     },
+     "wrong_why": {
+      "ar": "لأن الأقواس تأتي في الآخر.",
+      "en": "Because they come last."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نحسب الضرب والقسمة أولا قبل أن نحسب الجمع والطرح.",
+      "en": "Multiplication and division come before addition and subtraction."
+     },
+     "why": {
+      "ar": "لهما رتبة أعلى.",
+      "en": "They have higher rank."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحسب من اليسار لليمين دائما.",
+      "en": "Because we always go left to right."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "8 + 4 × 3 = 20.",
+      "en": "8 + 4 × 3 = 20."
+     },
+     "why": {
+      "ar": "أولا 4 × 3 = 12، ثم 8 + 12 = 20.",
+      "en": "First 4 × 3 = 12, then 8 + 12 = 20."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحسب من اليسار لليمين بدقة.",
+      "en": "Because we work strictly left to right."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "20 - 3 + 2 = 19.",
+      "en": "20 - 3 + 2 = 19."
+     },
+     "why": {
+      "ar": "نجمع ونطرح من اليسار لليمين: 17 + 2.",
+      "en": "Add and subtract from left to right: 17 + 2."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع قبل أن نطرح.",
+      "en": "Because we add before subtracting."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الناتج: 6 + (4 - 1) × 2 = 12.",
+      "en": "Result: 6 + (4 - 1) × 2 = 12."
+     },
+     "why": {
+      "ar": "الأقواس أولا: 4 - 1 = 3. ثم 3 × 2 = 6، و6 + 6 = 12.",
+      "en": "Brackets first: 4 - 1 = 3. Then 3 × 2 = 6, and 6 + 6 = 12."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 6 + 4 أولا.",
+      "en": "Because we add 6 + 4 first."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "2 × 25 + 15 = 65.",
+      "en": "2 × 25 + 15 = 65."
+     },
+     "why": {
+      "ar": "أولا 2 × 25 = 50، ثم 50 + 15 = 65.",
+      "en": "2 × 25 = 50 first, then 50 + 15 = 65."
+     },
+     "wrong_why": {
+      "ar": "لأن 25 + 15 = 40 يأتي أولا.",
+      "en": "Because 25 + 15 = 40 comes first."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "8 + 4 × 3 = 36.",
+      "en": "8 + 4 × 3 = 36."
+     },
+     "why": {
+      "ar": "الضرب أولا: 4 × 3 = 12، ثم 8 + 12 = 20.",
+      "en": "Multiplication first: 4 × 3 = 12, then 8 + 12 = 20."
+     },
+     "wrong_why": {
+      "ar": "لأننا نحسب من اليسار لليمين بدقة.",
+      "en": "Because we work strictly left to right."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "20 - 3 + 2 = 15.",
+      "en": "20 - 3 + 2 = 15."
+     },
+     "why": {
+      "ar": "من اليسار لليمين: 20 - 3 = 17، ثم 17 + 2 = 19.",
+      "en": "Left to right: 20 - 3 = 17, then 17 + 2 = 19."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع 3 + 2 أولا.",
+      "en": "Because we add 3 + 2 first."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "نجمع دائما قبل أن نطرح.",
+      "en": "We always add before we subtract."
+     },
+     "why": {
+      "ar": "للجمع والطرح الرتبة نفسها.",
+      "en": "Addition and subtraction have equal rank."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع يذكر قبل الطرح.",
+      "en": "Because adding is named before subtracting."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "نحسب الأقواس أخيرا.",
+      "en": "Brackets are calculated last."
+     },
+     "why": {
+      "ar": "الأقواس تأتي أولا.",
+      "en": "Brackets come first."
+     },
+     "wrong_why": {
+      "ar": "لأن الأقواس آخر ما نراه.",
+      "en": "Because brackets are the last thing we see."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "2 × 25 + 15 = 80.",
+      "en": "2 × 25 + 15 = 80."
+     },
+     "why": {
+      "ar": "2 × 25 = 50، فالناتج 50 + 15 = 65.",
+      "en": "2 × 25 = 50, so 50 + 15 = 65."
+     },
+     "wrong_why": {
+      "ar": "لأن 25 + 15 = 40 ثم 2 × 40 = 80.",
+      "en": "Because 25 + 15 = 40 and 2 × 40 = 80."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "في 20 - 12 ÷ 4 + 2 نطرح 12 أولا.",
+      "en": "In 20 - 12 ÷ 4 + 2, we subtract 12 first."
+     },
+     "why": {
+      "ar": "القسمة قبل الطرح: 12 ÷ 4.",
+      "en": "Division comes before subtraction: 12 ÷ 4."
+     },
+     "wrong_why": {
+      "ar": "لأن 20 - 12 يأتي أولا من اليسار.",
+      "en": "Because 20 - 12 comes first from the left."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "كم يساوي 8 + 4 × 3؟",
+      "en": "What is 8 + 4 × 3?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "36",
+        "en": "36"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "4 × 3 = 12، ثم 8 + 12 = 20.",
+      "en": "4 × 3 = 12, then 8 + 12 = 20."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "كم يساوي 20 - 3 + 2؟",
+      "en": "What is 20 - 3 + 2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "19",
+        "en": "19"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "21",
+        "en": "21"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "20 - 3 = 17، ثم 17 + 2 = 19.",
+      "en": "20 - 3 = 17, then 17 + 2 = 19."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "كم يساوي 2 × 25 + 15؟",
+      "en": "What is 2 × 25 + 15?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "80",
+        "en": "80"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "50",
+        "en": "50"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "65",
+        "en": "65"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "2 × 25 = 50، ثم 50 + 15 = 65.",
+      "en": "2 × 25 = 50, then 50 + 15 = 65."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "كم يساوي 20 - 12 ÷ 4 + 2؟",
+      "en": "What is 20 - 12 ÷ 4 + 2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "19",
+        "en": "19"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4",
+        "en": "4"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "18",
+        "en": "18"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "12 ÷ 4 = 3، ثم 20 - 3 + 2 = 19.",
+      "en": "12 ÷ 4 = 3, then 20 - 3 + 2 = 19."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "ماذا نحسب أولا في 6 + (4 - 1) × 2؟",
+      "en": "What do we calculate first in 6 + (4 - 1) × 2?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "6 + 4",
+        "en": "6 + 4"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "4 - 1",
+        "en": "4 - 1"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "1 × 2",
+        "en": "1 × 2"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الأقواس أولا: 4 - 1 = 3.",
+      "en": "Brackets first: 4 - 1 = 3."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "كم يساوي (8 + 4) × 3؟",
+      "en": "What is (8 + 4) × 3?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "20",
+        "en": "20"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "15",
+        "en": "15"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "36",
+        "en": "36"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الأقواس أولا: 12، ثم 12 × 3 = 36.",
+      "en": "Brackets first: 12, then 12 × 3 = 36."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات حساب 20 - 12 ÷ 4 + 2.",
+      "en": "Order the steps to evaluate 20 - 12 ÷ 4 + 2."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نحسب القسمة: 12 ÷ 4 = 3.",
+        "en": "Do the division first: 12 ÷ 4 = 3."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعيد كتابة المقدار: 20 - 3 + 2.",
+        "en": "Rewrite the expression: 20 - 3 + 2."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نطرح من اليسار: 20 - 3 = 17.",
+        "en": "Subtract from the left: 20 - 3 = 17."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نجمع: 17 + 2 = 19.",
+        "en": "Add: 17 + 2 = 19."
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات حساب 2 × 25 + 15.",
+      "en": "Order the steps to evaluate 2 × 25 + 15."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نضرب أولا: 2 × 25 = 50.",
+        "en": "Multiply first: 2 × 25 = 50."
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعيد كتابة المقدار: 50 + 15.",
+        "en": "Rewrite the expression: 50 + 15."
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجمع: 50 + 15 = 65.",
+        "en": "Add: 50 + 15 = 65."
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "إذن 2 × 25 + 15 = 65.",
+        "en": "So 2 × 25 + 15 = 65."
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "لنفكر أي عملية رتبتها أعلى.",
+     "en": "Think about which operation has the higher rank."
+    },
+    {
+     "ar": "لنتذكر أن الرتب المتساوية تحسب من اليسار لليمين.",
+     "en": "Remember equal ranks go from left to right."
+    },
+    {
+     "ar": "لنعيد كتابة المقدار بعد كل خطوة.",
+     "en": "Rewrite the expression after each step."
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما أهم فكرة عن ترتيب العمليات اليوم؟",
+     "en": "What is the main idea about the order of operations today?"
+    },
+    {
+     "ar": "أي مقدار ستحسبه اليوم؟",
+     "en": "Which expression will you calculate today?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "ورشة الروبوت",
+   "en": "The robot workshop"
+  },
+  "stem": {
+   "ar": "مستشعر روبوت يقرأ -3 درجة، يرتفع 5 درجات ثم ينخفض 6 درجات. السخان يستهلك 2 + 3 × (الدرجات تحت الصفر) وحدة. كم وحدة؟",
+   "en": "A robot sensor reads -3 degrees. It rises 5 degrees, then falls 6 degrees. The heater uses 2 + 3 × (degrees below zero) units. How many units?"
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "يرتفع المستشعر 5: -3 + 5 = 2.",
+     "en": "The sensor rises 5: -3 + 5 = 2."
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "ثم ينخفض 6: 2 - 6 = -4.",
+     "en": "Then it falls 6: 2 - 6 = -4."
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "الدرجات تحت الصفر 4، فالمقدار 2 + 3 × 4.",
+     "en": "Degrees below zero: 4, so the expression is 2 + 3 × 4."
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "الضرب أولا: 3 × 4 = 12، ثم 2 + 12 = 14.",
+     "en": "Multiply first: 3 × 4 = 12, then 2 + 12 = 14."
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "لنتتبع درجة الحرارة خطوة خطوة.",
+    "en": "Follow the temperature step by step."
+   },
+   {
+    "ar": "لنسأل: أي خطوة تحتاج ناتج التي قبلها؟",
+    "en": "Ask: which step needs the result of the one before?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "زيارة المتحف",
+    "en": "Museum visit"
+   },
+   "stem": {
+    "ar": "مصعد المتحف في الطابق -2 ويصعد 5 طوابق. في أي طابق يصبح؟",
+    "en": "A museum lift is at floor -2 and goes up 5 floors. Which floor is it on?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "-7",
+      "en": "-7"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "3",
+      "en": "3"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "7",
+      "en": "7"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "-2 + 5 = 3.",
+    "en": "-2 + 5 = 3."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "مترو المدينة",
+    "en": "City metro"
+   },
+   "stem": {
+    "ar": "تكلفة رحلة المترو 10 جنيهات للبداية و2 جنيه لكل محطة من 5 محطات. كم التكلفة؟",
+    "en": "A metro trip costs 10 pounds to start plus 2 pounds for each of 5 stops. What is the cost?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "60 جنيها",
+      "en": "60 pounds"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "15 جنيها",
+      "en": "15 pounds"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "20 جنيها",
+      "en": "20 pounds"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "2 × 5 = 10، ثم 10 + 10 = 20.",
+    "en": "2 × 5 = 10, then 10 + 10 = 20."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "صحيح أم لا؟",
+   "en": "True or not true?"
+  },
+  "stem": {
+   "ar": "لنصنف كل جملة: صحيحة أم لا؟",
+   "en": "Sort each sentence: true or not true?"
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "صحيحة",
+     "en": "True"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "غير صحيحة",
+     "en": "Not true"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "العدد -6 أصغر من -2.",
+     "en": "-6 is less than -2."
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "-4 - (-3) = -7.",
+     "en": "-4 - (-3) = -7."
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "3 + 2 × 5 = 13.",
+     "en": "3 + 2 × 5 = 13."
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "العدد 0 أصغر من -4.",
+     "en": "0 is less than -4."
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "-1 + 4 = 3.",
+     "en": "-1 + 4 = 3."
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "(3 + 2) × 5 = 13.",
+     "en": "(3 + 2) × 5 = 13."
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "لنختبر كل جملة بخط الأعداد أو بترتيب العمليات.",
+    "en": "Test each sentence with a number line or the order of operations."
+   },
+   {
+    "ar": "لنصنف أولا الجمل التي نعرف إجابتها.",
+    "en": "Sort the sentences you already know first."
+   }
+  ]
+ }
+}

@@ -1,0 +1,757 @@
+{
+ "domain": "life",
+ "level": 14,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L14.s1",
+   "name": {
+    "ar": "كيف تجمع التطبيقات البيانات",
+    "en": "How apps collect data"
+   },
+   "card": {
+    "skill_id": "life.L14.s1",
+    "key_idea_en": "Apps collect data I type in and data my device sends, such as location and how I use the app, often to show ads.",
+    "key_idea_ar": "تجمع التطبيقات البيانات التي أكتبها والبيانات التي يرسلها جهازي، مثل الموقع وطريقة الاستخدام، وغالبًا لعرض الإعلانات.",
+    "why_it_matters_en": "Knowing how data is collected helps me decide what to share.",
+    "why_it_matters_ar": "معرفة طريقة جمع البيانات تساعدني على تقرير ما أشاركه.",
+    "vocabulary": [
+     {
+      "en": "data",
+      "ar": "بيانات"
+     },
+     {
+      "en": "collect",
+      "ar": "يجمع"
+     },
+     {
+      "en": "advertising",
+      "ar": "إعلانات"
+     },
+     {
+      "en": "privacy",
+      "ar": "خصوصية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name two kinds of private information.",
+     "question_ar": "اذكر نوعين من المعلومات الخاصة.",
+     "expected": "e.g. address, phone number, password."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L14.s1.1",
+      "belief_en": "Free apps do not collect anything.",
+      "belief_ar": "التطبيقات المجانية لا تجمع شيئًا.",
+      "fix_en": "Read a free app's privacy policy summary together; many earn money from ads based on data."
+     },
+     {
+      "id": "mc.life.L14.s1.2",
+      "belief_en": "Deleting an app deletes all the data it collected.",
+      "belief_ar": "حذف التطبيق يحذف كل البيانات التي جمعها.",
+      "fix_en": "Data may stay on the company's servers; check the app's account deletion options."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Sama installs a free quiz game.",
+     "steps_en": [
+      "Data she types: a nickname and her age.",
+      "Data the device sends: approximate location, device type, which quizzes she plays and for how long.",
+      "Why: to improve the game and to show ads that match her interests.",
+      "Her choice: use a nickname, turn off location, and check the privacy settings with her parent."
+     ],
+     "answer_en": "Two kinds of data (typed and device) and a clear purpose: ads and improvement.",
+     "summary_ar": "عرفت سما أنواع البيانات وسبب جمعها، وقللت ما تشاركه."
+    },
+    "concrete_representation": "A diagram: the child's phone sends arrows labelled 'typed', 'location', 'usage' to a company server.",
+    "transfer_contexts": [
+     "A shopping app showing ads after you search for shoes.",
+     "A game asking you to log in with a social account."
+    ],
+    "mastery_evidence": [
+     "Names 3 kinds of data an app might collect.",
+     "Explains one way free apps earn money.",
+     "Chooses one action to reduce data shared."
+    ],
+    "accuracy_notes": [
+     "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+     "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Privacy & Security",
+     "CSTA 2-IC-23"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L14.s2",
+   "name": {
+    "ar": "يراجع الأذونات",
+    "en": "Review permissions"
+   },
+   "card": {
+    "skill_id": "life.L14.s2",
+    "key_idea_en": "I can review app permissions in my device settings and turn off any that an app does not need.",
+    "key_idea_ar": "أستطيع مراجعة أذونات التطبيقات في إعدادات جهازي وإيقاف أي إذن لا يحتاجه التطبيق.",
+    "why_it_matters_en": "Permissions given once stay on until I change them.",
+    "why_it_matters_ar": "الإذن الذي نمنحه مرة يظل مفعّلًا حتى نغيره.",
+    "vocabulary": [
+     {
+      "en": "permission",
+      "ar": "إذن"
+     },
+     {
+      "en": "settings",
+      "ar": "الإعدادات"
+     },
+     {
+      "en": "only while using",
+      "ar": "أثناء الاستخدام فقط"
+     },
+     {
+      "en": "revoke",
+      "ar": "يلغي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Why do free apps collect data?",
+     "question_ar": "لماذا تجمع التطبيقات المجانية البيانات؟",
+     "expected": "Often to show ads and improve the app."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L14.s2.1",
+      "belief_en": "Once I allow a permission, I cannot change it.",
+      "belief_ar": "بعد السماح بالإذن لا يمكن تغييره.",
+      "fix_en": "Open Settings > Apps > Permissions with a parent and switch one off."
+     },
+     {
+      "id": "mc.life.L14.s2.2",
+      "belief_en": "Turning off a permission will break the app.",
+      "belief_ar": "إيقاف الإذن سيعطل التطبيق.",
+      "fix_en": "Test: most features still work; the app asks again only when a feature needs it."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar reviews permissions on the family phone with his father.",
+     "steps_en": [
+      "He opens the settings list of permissions by type.",
+      "Location: a photo-editing app has 'always'. He changes it to 'never'.",
+      "Microphone: a puzzle game has access. He turns it off.",
+      "Camera: the video-call app keeps 'only while using'."
+     ],
+     "answer_en": "Two unneeded permissions removed; needed ones set to 'only while using'.",
+     "summary_ar": "ألغى عمر إذنين غير ضروريين وأبقى الضروري أثناء الاستخدام فقط."
+    },
+    "concrete_representation": "A checklist table: app | permission | needed? | action.",
+    "transfer_contexts": [
+     "Checking a new game after installing it.",
+     "Reviewing apps before a family trip that uses maps."
+    ],
+    "mastery_evidence": [
+     "Finds the permissions screen with an adult.",
+     "Decides needed or not for 5 permissions with reasons.",
+     "Explains 'only while using'."
+    ],
+    "accuracy_notes": [
+     "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+     "Changes on shared family devices are made with a parent."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Privacy & Security",
+     "CSTA 2-NI-05"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L14.s3",
+   "name": {
+    "ar": "يستخدم إعدادات الخصوصية",
+    "en": "Use privacy settings"
+   },
+   "card": {
+    "skill_id": "life.L14.s3",
+    "key_idea_en": "Privacy settings control who can see my content, contact me and know my location; I set them to the safest level.",
+    "key_idea_ar": "إعدادات الخصوصية تتحكم في من يرى محتواي ومن يتواصل معي ومن يعرف موقعي، وأضبطها على أكثر مستوى أمانًا.",
+    "why_it_matters_en": "The default settings are not always the most private.",
+    "why_it_matters_ar": "الإعدادات الافتراضية ليست دائمًا الأكثر خصوصية.",
+    "vocabulary": [
+     {
+      "en": "privacy settings",
+      "ar": "إعدادات الخصوصية"
+     },
+     {
+      "en": "private account",
+      "ar": "حساب خاص"
+     },
+     {
+      "en": "location sharing",
+      "ar": "مشاركة الموقع"
+     },
+     {
+      "en": "tagging",
+      "ar": "الإشارة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Where on a phone do you change app permissions?",
+     "question_ar": "أين تغير أذونات التطبيقات في الهاتف؟",
+     "expected": "In the device settings."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L14.s3.1",
+      "belief_en": "A private account means nobody can ever see or share my posts.",
+      "belief_ar": "الحساب الخاص يعني أن لا أحد يرى منشوراتي أو ينشرها أبدًا.",
+      "fix_en": "Followers can still screenshot and share; think before posting."
+     },
+     {
+      "id": "mc.life.L14.s3.2",
+      "belief_en": "Settings are set once and never need checking.",
+      "belief_ar": "الإعدادات تُضبط مرة ولا تحتاج مراجعة.",
+      "fix_en": "Apps update and settings can change; review every few months."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Malak (14) sets up a school-approved learning community app with her mother.",
+     "steps_en": [
+      "Profile: visible only to classmates.",
+      "Messages: only from people she has accepted.",
+      "Location: off.",
+      "Tagging: she must approve before her name appears on others' posts."
+     ],
+     "answer_en": "Four settings at the safest level, reviewed with her mother.",
+     "summary_ar": "ضبطت ملك أربعة إعدادات على المستوى الأكثر أمانًا مع والدتها."
+    },
+    "concrete_representation": "A 'privacy dial' drawing from public to private for each setting.",
+    "transfer_contexts": [
+     "A gaming platform's friend request settings.",
+     "A family photo-sharing app."
+    ],
+    "mastery_evidence": [
+     "Sets 4 privacy settings safely in a practice app.",
+     "Explains why defaults may be less private.",
+     "Plans a regular settings check."
+    ],
+    "accuracy_notes": [
+     "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+     "Never ask the child to show their real accounts in the app."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Privacy & Security",
+     "CSTA 2-NI-05"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L14.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L14.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L14.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L14.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L14.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L14.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+    "Changes on shared family devices are made with a parent."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L14.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+    "Changes on shared family devices are made with a parent."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L14.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+    "Changes on shared family devices are made with a parent."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L14.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+    "Changes on shared family devices are made with a parent."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L14.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+    "Never ask the child to show their real accounts in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L14.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+    "Never ask the child to show their real accounts in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L14.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+    "Never ask the child to show their real accounts in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L14.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+    "Never ask the child to show their real accounts in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L14.s1",
+    "life.L14.s2",
+    "life.L14.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced.",
+    "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+    "Changes on shared family devices are made with a parent.",
+    "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+    "Never ask the child to show their real accounts in the app."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L14.s1",
+    "life.L14.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced.",
+    "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+    "Changes on shared family devices are made with a parent."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L14.s3",
+    "life.L14.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+    "Never ask the child to show their real accounts in the app.",
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L14.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L14.s1",
+    "life.L14.s2",
+    "life.L14.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "zein",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Do not claim apps 'listen through the microphone' to target ads; that is unproven.",
+    "Egypt's Personal Data Protection Law No. 151 of 2020 exists; do not describe its details unless sourced.",
+    "Both Android and iOS let users review and change app permissions in settings; menu names vary by version.",
+    "Changes on shared family devices are made with a parent.",
+    "Most social platforms have a minimum age of 13; use practice or school-approved apps in lessons.",
+    "Never ask the child to show their real accounts in the app."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,758 @@
+{
+ "domain": "code",
+ "level": 14,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L14.s1",
+   "name": {
+    "ar": "ينشئ قوائم",
+    "en": "Create lists"
+   },
+   "card": {
+    "skill_id": "code.L14.s1",
+    "key_idea_en": "A list stores many values in order under one name; the first item is at index 0.",
+    "key_idea_ar": "القائمة تخزن قيمًا كثيرة بالترتيب تحت اسم واحد؛ أول عنصر في الموقع 0.",
+    "why_it_matters_en": "Lists let one program handle a whole class, a menu or a playlist.",
+    "why_it_matters_ar": "القوائم تجعل برنامجًا واحدًا يتعامل مع فصل كامل أو قائمة طعام أو قائمة أغانٍ.",
+    "vocabulary": [
+     {
+      "en": "list",
+      "ar": "قائمة"
+     },
+     {
+      "en": "item",
+      "ar": "عنصر"
+     },
+     {
+      "en": "index",
+      "ar": "موقع (فهرس)"
+     },
+     {
+      "en": "length",
+      "ar": "طول"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Can a simple variable hold 3 values at once?",
+     "question_ar": "هل يستطيع متغير بسيط أن يحمل 3 قيم معًا؟",
+     "expected": "No, one value at a time."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L14.s1.1",
+      "belief_en": "The first item is at index 1.",
+      "belief_ar": "العنصر الأول في الموقع 1.",
+      "fix_en": "Print fruits[0] and see the first item; label boxes 0, 1, 2 on paper."
+     },
+     {
+      "id": "mc.code.L14.s1.2",
+      "belief_en": "A list of 3 items has an item at index 3.",
+      "belief_ar": "القائمة ذات 3 عناصر فيها عنصر في الموقع 3.",
+      "fix_en": "Run fruits[3] and read IndexError. Last index = length - 1."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "fruits = ['mango', 'guava', 'dates']",
+     "steps_en": [
+      "fruits[0] → 'mango'",
+      "fruits[2] → 'dates'",
+      "len(fruits) → 3",
+      "fruits.append('figs') adds to the end; len(fruits) → 4, fruits[3] → 'figs'"
+     ],
+     "answer_en": "Index 0 is mango; after append there are 4 items and figs is at index 3.",
+     "summary_ar": "الموقع 0 هو المانجو، وبعد الإضافة صار عدد العناصر 4."
+    },
+    "concrete_representation": "Numbered egg-tray cups labelled 0, 1, 2, 3 holding fruit cards.",
+    "transfer_contexts": [
+     "The list of names in a class register.",
+     "A shopping list for the weekly market."
+    ],
+    "mastery_evidence": [
+     "Creates a list and reads items by index.",
+     "Uses len and append correctly.",
+     "Explains why the last index is length minus 1."
+    ],
+    "accuracy_notes": [
+     "Python lists are zero-indexed; negative index -1 gives the last item.",
+     "Python lists can hold mixed types; do not claim they must be one type."
+    ],
+    "source_refs": [
+     "CSTA 3A-AP-14",
+     "CSTA 2-AP-11"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L14.s2",
+   "name": {
+    "ar": "يمر على القائمة",
+    "en": "Loop over a list"
+   },
+   "card": {
+    "skill_id": "code.L14.s2",
+    "key_idea_en": "A for loop can visit each item of a list in order, so I can do the same work for every item.",
+    "key_idea_ar": "تكرار for يمر على كل عنصر في القائمة بالترتيب، فأنفذ العمل نفسه لكل عنصر.",
+    "why_it_matters_en": "Looping over lists turns long repeated code into a few lines.",
+    "why_it_matters_ar": "المرور على القائمة يحوّل كودًا طويلًا مكررًا إلى سطور قليلة.",
+    "vocabulary": [
+     {
+      "en": "iterate",
+      "ar": "يمر على"
+     },
+     {
+      "en": "for loop",
+      "ar": "تكرار for"
+     },
+     {
+      "en": "item",
+      "ar": "عنصر"
+     },
+     {
+      "en": "total",
+      "ar": "مجموع"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is the index of the first item?",
+     "question_ar": "ما موقع العنصر الأول؟",
+     "expected": "0"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L14.s2.1",
+      "belief_en": "In 'for price in prices', price is the position number.",
+      "belief_ar": "في 'for price in prices' المتغير price هو رقم الموقع.",
+      "fix_en": "Print price inside the loop: you see 5, 10, 15 (the values), not 0, 1, 2."
+     },
+     {
+      "id": "mc.code.L14.s2.2",
+      "belief_en": "The total should be reset inside the loop.",
+      "belief_ar": "يجب تصفير المجموع داخل التكرار.",
+      "fix_en": "Put total = 0 inside the loop and print the result: it only keeps the last item. Move it above the loop."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "prices = [5, 10, 15]\ntotal = 0\nfor price in prices:\n    total = total + price\nprint(total)",
+     "steps_en": [
+      "Start: total = 0.",
+      "price = 5 → total = 5.",
+      "price = 10 → total = 15.",
+      "price = 15 → total = 30.",
+      "print → 30."
+     ],
+     "answer_en": "30",
+     "summary_ar": "المجموع يبدأ من 0 ويضاف إليه كل سعر، والنتيجة 30."
+    },
+    "concrete_representation": "A tray of coins passed one by one into a jar while a child adds the total aloud.",
+    "transfer_contexts": [
+     "Adding up the bill for a family meal.",
+     "Counting the votes for class monitor."
+    ],
+    "mastery_evidence": [
+     "Writes a for loop that processes every item.",
+     "Initialises an accumulator before the loop.",
+     "Traces the loop with a table of values."
+    ],
+    "accuracy_notes": [
+     "The loop variable receives values, not indexes; use enumerate for both.",
+     "Python also has sum(prices) = 30; teach the loop first."
+    ],
+    "source_refs": [
+     "CSTA 3A-AP-14",
+     "CSTA 2-AP-12"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L14.s3",
+   "name": {
+    "ar": "يبحث في القائمة",
+    "en": "Search in a list"
+   },
+   "card": {
+    "skill_id": "code.L14.s3",
+    "key_idea_en": "To search a list, I check items one by one and decide 'not found' only after checking all of them.",
+    "key_idea_ar": "للبحث في قائمة أفحص العناصر واحدًا واحدًا، ولا أقرر 'غير موجود' إلا بعد فحصها كلها.",
+    "why_it_matters_en": "Searching is used in contacts, shops, maps and every app with data.",
+    "why_it_matters_ar": "البحث مستخدم في جهات الاتصال والمتاجر والخرائط وكل تطبيق فيه بيانات.",
+    "vocabulary": [
+     {
+      "en": "search",
+      "ar": "بحث"
+     },
+     {
+      "en": "found",
+      "ar": "موجود"
+     },
+     {
+      "en": "not found",
+      "ar": "غير موجود"
+     },
+     {
+      "en": "flag",
+      "ar": "علامة (متغير منطقي)"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does 'for city in cities' give in each round?",
+     "question_ar": "ماذا يعطي 'for city in cities' في كل دورة؟",
+     "expected": "One item (a city name) each round."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L14.s3.1",
+      "belief_en": "I can print 'not found' in the else part inside the loop.",
+      "belief_ar": "أستطيع طباعة 'غير موجود' في else داخل التكرار.",
+      "fix_en": "Run it: 'not found' prints for every non-matching item. Use a found flag and check after the loop."
+     },
+     {
+      "id": "mc.code.L14.s3.2",
+      "belief_en": "Searching must always check the whole list.",
+      "belief_ar": "البحث يجب أن يفحص القائمة كلها دائمًا.",
+      "fix_en": "Use break once found and count how many checks were saved."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "cities = ['Cairo', 'Luxor', 'Aswan', 'Siwa']\nfound = False\nfor city in cities:\n    if city == 'Aswan':\n        found = True\n        break\nif found:\n    print('found')\nelse:\n    print('not found')",
+     "steps_en": [
+      "Check 'Cairo': no.",
+      "Check 'Luxor': no.",
+      "Check 'Aswan': yes → found = True, break stops the loop.",
+      "After the loop found is True → print 'found'. 'Siwa' was never checked."
+     ],
+     "answer_en": "Prints 'found' after 3 checks.",
+     "summary_ar": "البحث توقف عند أسوان بعد 3 فحوص وطبع 'found'."
+    },
+    "concrete_representation": "Looking for one card in a face-down row, turning them over left to right and stopping when found.",
+    "transfer_contexts": [
+     "Searching a contact name on a phone.",
+     "Looking for a book on the school library shelf."
+    ],
+    "mastery_evidence": [
+     "Writes linear search with a flag or return.",
+     "Reports 'not found' only after the loop.",
+     "Counts the checks made in a search."
+    ],
+    "accuracy_notes": [
+     "'x in list' does the same linear search internally.",
+     "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'."
+    ],
+    "source_refs": [
+     "CSTA 3A-AP-14",
+     "CSTA 3B-AP-10"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L14.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L14.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L14.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L14.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L14.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L14.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The loop variable receives values, not indexes; use enumerate for both.",
+    "Python also has sum(prices) = 30; teach the loop first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L14.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The loop variable receives values, not indexes; use enumerate for both.",
+    "Python also has sum(prices) = 30; teach the loop first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L14.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The loop variable receives values, not indexes; use enumerate for both.",
+    "Python also has sum(prices) = 30; teach the loop first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L14.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The loop variable receives values, not indexes; use enumerate for both.",
+    "Python also has sum(prices) = 30; teach the loop first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L14.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'x in list' does the same linear search internally.",
+    "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L14.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'x in list' does the same linear search internally.",
+    "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L14.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "'x in list' does the same linear search internally.",
+    "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L14.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "'x in list' does the same linear search internally.",
+    "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L14.s1",
+    "code.L14.s2",
+    "code.L14.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type.",
+    "The loop variable receives values, not indexes; use enumerate for both.",
+    "Python also has sum(prices) = 30; teach the loop first.",
+    "'x in list' does the same linear search internally.",
+    "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L14.s1",
+    "code.L14.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type.",
+    "The loop variable receives values, not indexes; use enumerate for both.",
+    "Python also has sum(prices) = 30; teach the loop first."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L14.s3",
+    "code.L14.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "'x in list' does the same linear search internally.",
+    "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'.",
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L14.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L14.s1",
+    "code.L14.s2",
+    "code.L14.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Python lists are zero-indexed; negative index -1 gives the last item.",
+    "Python lists can hold mixed types; do not claim they must be one type.",
+    "The loop variable receives values, not indexes; use enumerate for both.",
+    "Python also has sum(prices) = 30; teach the loop first.",
+    "'x in list' does the same linear search internally.",
+    "Strings must match exactly, including capital letters: 'aswan' != 'Aswan'."
+   ]
+  }
+ ]
+}

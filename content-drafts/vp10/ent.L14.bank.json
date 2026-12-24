@@ -1,0 +1,1740 @@
+{
+ "domain": "ent",
+ "level": 14,
+ "skills": {
+  "ent.L14.s1": {
+   "intro": {
+    "ar": "لنتعلم كيف نكتب أسئلة استبيان واضحة ومحايدة.",
+    "en": "Let's learn to write clear, neutral survey questions."
+   },
+   "worked": {
+    "ar": "نصلح السؤال «هل ستشتري علبتنا الرائعة الرخيصة؟» نحذف كلمة المدح ثم نسأل: «ما مدى احتمال شرائك علبة بـ 25 جنيها؟»",
+    "en": "Fix 'Would you buy our amazing cheap snack box?' Remove the praise, then ask: 'How likely are you to buy a snack box for 25 pounds?'"
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "الاستبيان الجيد له هدف واضح.",
+      "en": "A good survey has a clear goal."
+     },
+     "why": {
+      "ar": "الهدف يخبرنا ماذا نسأل وماذا نتجاهل.",
+      "en": "The goal tells us what to ask and what to ignore."
+     },
+     "wrong_why": {
+      "ar": "لأن الهدف يجعل الاستبيان أطول.",
+      "en": "Because a goal makes the survey longer."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "يجب أن تكون أسئلة الاستبيان قصيرة ومحايدة.",
+      "en": "Survey questions should be short and neutral."
+     },
+     "why": {
+      "ar": "الكلمات المحايدة لا تدفع الناس إلى جواب واحد.",
+      "en": "Neutral words do not push people toward one answer."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة القصيرة مهذبة دائما.",
+      "en": "Because short questions are always polite."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "يسأل كل سؤال عن فكرة واحدة فقط.",
+      "en": "Each question should ask about one idea only."
+     },
+     "why": {
+      "ar": "عندئذ يكون لكل جواب معنى واضح واحد.",
+      "en": "Then every answer has one clear meaning."
+     },
+     "wrong_why": {
+      "ar": "لأن الناس لا يحبون الإجابة عن أسئلة كثيرة.",
+      "en": "Because people dislike answering many questions."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "يجب أن تكون خيارات الإجابة متوازنة.",
+      "en": "Answer choices should be balanced."
+     },
+     "why": {
+      "ar": "الخيارات المتوازنة تعطي الإجابات الإيجابية والسلبية فرصة عادلة.",
+      "en": "Balanced choices give positive and negative answers a fair chance."
+     },
+     "wrong_why": {
+      "ar": "لأن الخيارات المتوازنة تجعل الجميع يختار الوسط.",
+      "en": "Because balanced choices make everyone pick the middle."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "يجب أن تشبه العينة العملاء المستهدفين.",
+      "en": "The sample should match the target customers."
+     },
+     "why": {
+      "ar": "إجابات الأشخاص غير المناسبين قد تضللنا.",
+      "en": "Answers from the wrong people can mislead us."
+     },
+     "wrong_why": {
+      "ar": "لأن العينة الأكبر أفضل دائما.",
+      "en": "Because a bigger sample is always better."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "نجرب الاستبيان أولا مع عدد قليل من الزملاء.",
+      "en": "We pilot the survey with a few classmates first."
+     },
+     "why": {
+      "ar": "التجربة تبين الأسئلة غير الواضحة قبل الاستبيان الحقيقي.",
+      "en": "A pilot shows unclear questions before the real survey."
+     },
+     "wrong_why": {
+      "ar": "لأن التجربة تعطينا النتائج النهائية.",
+      "en": "Because a pilot gives us the final results."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "سؤال «ألا توافق أن الوجبات الصحية رائعة؟» سؤال عادل.",
+      "en": "'Don't you agree healthy snacks are great?' is a fair question."
+     },
+     "why": {
+      "ar": "هو سؤال موجه، فنسأل: ما أهمية الوجبة الصحية لك؟",
+      "en": "It is a leading question; we ask how important a healthy snack is."
+     },
+     "wrong_why": {
+      "ar": "لأنه مكتوب بأسلوب مهذب.",
+      "en": "Because it uses a polite style."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "«هل العلبة لذيذة ورخيصة؟» سؤال واحد.",
+      "en": "'Is the box tasty and cheap?' is one question."
+     },
+     "why": {
+      "ar": "فيه فكرتان، فنقسمه إلى سؤالين.",
+      "en": "It has two ideas, so we split it."
+     },
+     "wrong_why": {
+      "ar": "لأن الكلمتين تصفان علبة واحدة.",
+      "en": "Because both words describe one box."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الاستبيان الذي فيه أسئلة كثيرة لا يحتاج هدفا واضحا.",
+      "en": "A survey with many questions needs no clear goal."
+     },
+     "why": {
+      "ar": "بلا هدف لا تقودنا الأسئلة إلى قرار.",
+      "en": "Without a goal, the questions do not lead to a decision."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسئلة الكثيرة تعطي بيانات مفيدة دائما.",
+      "en": "Because many questions always give useful data."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "أي مجموعة من الناس عينة جيدة.",
+      "en": "Any group of people is a good sample."
+     },
+     "why": {
+      "ar": "يجب أن تشبه العينة العملاء المستهدفين.",
+      "en": "The sample should match the target customers."
+     },
+     "wrong_why": {
+      "ar": "لأن كل الناس يفكرون بالطريقة نفسها.",
+      "en": "Because all people think the same way."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "نجمع أسماء الأطفال وبيانات الاتصال بهم.",
+      "en": "We should collect children's names and contact details."
+     },
+     "why": {
+      "ar": "لا نجمع أسماء أو بيانات اتصال لأطفال حقيقيين أبدا.",
+      "en": "We never collect names or contact details of real children."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسماء تبين من أجاب.",
+      "en": "Because names show who answered."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الأسئلة السيئة تضيع القليل من الوقت فقط.",
+      "en": "Bad questions only waste a little time."
+     },
+     "why": {
+      "ar": "الأسئلة السيئة تعطي بيانات مضللة وتقود إلى قرارات خاطئة.",
+      "en": "Bad questions give misleading data and lead to bad decisions."
+     },
+     "wrong_why": {
+      "ar": "لأن البيانات صحيحة دائما.",
+      "en": "Because data is always correct."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "تسأل حملة خير: «ألا توافق أن علب الطعام لدينا رائعة؟» ما المشكلة في هذا السؤال؟",
+      "en": "A charity drive asks: 'Don't you agree our food boxes are wonderful?' What is wrong with this question?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هو قصير جدا",
+        "en": "It is too short"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هو سؤال موجه",
+        "en": "It is a leading question"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "هو يسأل عن فكرتين",
+        "en": "It asks about two ideas"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "السؤال يدفع إلى جواب واحد.",
+      "en": "The question pushes toward one answer."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في برنامج إذاعي، أي سؤال فيه فكرتان في سؤال واحد؟",
+      "en": "On a radio show, which question has two ideas in one?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل برنامجنا مضحك ومفيد؟",
+        "en": "Is our show funny and informative?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "كم مرة تستمع إلى برنامجنا؟",
+        "en": "How often do you listen to our show?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ما مدى فائدة برنامجنا؟",
+        "en": "How informative is our show?"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "مضحك ومفيد فكرتان مختلفتان.",
+      "en": "Funny and informative are two different ideas."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في حفل عائلي، أي مجموعة من خيارات الإجابة متوازنة؟",
+      "en": "At a family celebration, which set of answer choices is balanced?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "ممتاز، رائع، جيد، مقبول",
+        "en": "Excellent, great, good, fine"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "رائع، جيد، عادي، مدهش",
+        "en": "Great, good, okay, wonderful"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "راض جدا، راض، غير راض، غير راض إطلاقا",
+        "en": "Very satisfied, satisfied, unsatisfied, very unsatisfied"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الخيارات فيها إيجابي وسلبي بالقدر نفسه.",
+      "en": "The choices have positive and negative in equal measure."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في يوم إعادة التدوير، العملاء المستهدفون طلاب، لكننا نسأل المعلمين فقط. ما المشكلة؟",
+      "en": "On recycling day, our target customers are students, but we ask only teachers. What is the problem?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الأسئلة محايدة أكثر من اللازم",
+        "en": "The questions are too neutral"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "العينة لا تشبه العملاء المستهدفين",
+        "en": "The sample does not match the target customers"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الاستبيان قصير جدا",
+        "en": "The survey is too short"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "يجب أن نسأل الطلاب أنفسهم.",
+      "en": "We must ask the students themselves."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "ما السبب الرئيسي لتجربة الاستبيان أولا؟",
+      "en": "What is the main reason to pilot a survey first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لنجد الأسئلة غير الواضحة قبل الاستبيان الحقيقي",
+        "en": "To find unclear questions before the real survey"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لنحصل على النتائج النهائية",
+        "en": "To get the final results"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لنجعل الاستبيان أطول",
+        "en": "To make the survey longer"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "التجربة تكشف الأخطاء مبكرا.",
+      "en": "A pilot finds mistakes early."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي إعادة صياغة أفضل لسؤال «هل ستشتري علبتنا الرائعة الرخيصة؟»",
+      "en": "Which is the best rewrite of 'Would you buy our amazing cheap snack box?'"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "هل ستشتري علبتنا التي هي رخيصة؟",
+        "en": "Would you buy our snack box, which is cheap?"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "هل ستحب علبتنا الرائعة؟",
+        "en": "Would you love our amazing box?"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ما مدى احتمال شرائك علبة بـ 25 جنيها؟",
+        "en": "How likely are you to buy a snack box for 25 pounds?"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "السؤال محايد وفيه فكرة واحدة وخيارات متوازنة.",
+      "en": "It is neutral, has one idea and balanced choices."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات كتابة استبيان.",
+      "en": "Order the steps for writing a survey."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب هدف الاستبيان",
+        "en": "We write the goal of the survey"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نكتب أسئلة قصيرة محايدة مرتبطة بالهدف",
+        "en": "We write short, neutral questions linked to the goal"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نفحص أن كل سؤال فيه فكرة واحدة وخيارات متوازنة",
+        "en": "We check each question has one idea and balanced choices"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نجربه مع عدد قليل من الزملاء",
+        "en": "We pilot it with a few classmates"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب إصلاح سؤال سيئ.",
+      "en": "Order the repair of a bad question."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقرأ السؤال: هل ستشتري علبتنا الرائعة الرخيصة؟",
+        "en": "We read the question: Would you buy our amazing cheap box?"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نحذف كلمة المدح «الرائعة»",
+        "en": "We remove the praise word 'amazing'"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب السؤال الجديد عن احتمال الشراء بـ 25 جنيها",
+        "en": "We write the new question about buying for 25 pounds"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نضيف خيارات متوازنة: جدا، إلى حد ما، لا",
+        "en": "We add balanced choices: very, somewhat, not"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ما الفكرة التي يسأل عنها هذا السؤال؟",
+     "en": "Which idea does this question ask about?"
+    },
+    {
+     "ar": "هل يبدو أن للسؤال جوابا مفضلا؟",
+     "en": "Does the question seem to prefer one answer?"
+    },
+    {
+     "ar": "هل يشبه من سنسألهم عملاءنا المستهدفين؟",
+     "en": "Do the people we will ask look like our target customers?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما السؤال الذي أصلحته اليوم، وكيف؟",
+     "en": "Which question did you fix today, and how?"
+    },
+    {
+     "ar": "من ستسأل في استبيانك، ولماذا؟",
+     "en": "Who will you ask in your survey, and why?"
+    }
+   ]
+  },
+  "ent.L14.s2": {
+   "intro": {
+    "ar": "لنحول الردود إلى نسب ونتائج واضحة.",
+    "en": "Let's turn responses into percentages and clear findings."
+   },
+   "worked": {
+    "ar": "من 80 ردا: 30 محتمل جدا، و26 إلى حد ما، و24 غير محتمل. النسبة الكلية لمحتمل جدا 37.5%.",
+    "en": "Of 80 responses: 30 very likely, 26 somewhat, 24 not likely. Overall very likely: 37.5%."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "نعد الإجابات أولا.",
+      "en": "We count the answers first."
+     },
+     "why": {
+      "ar": "الأعداد هي أساس النسب المئوية.",
+      "en": "Counts are the base for percentages."
+     },
+     "wrong_why": {
+      "ar": "لأن النسب المئوية مجرد تخمين.",
+      "en": "Because percentages are only guesses."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "30 من 80 تساوي 37.5%.",
+      "en": "30 out of 80 is 37.5%."
+     },
+     "why": {
+      "ar": "30 مقسومة على 80 تساوي 0.375، أي 37.5%.",
+      "en": "30 divided by 80 is 0.375, which is 37.5%."
+     },
+     "wrong_why": {
+      "ar": "لأن 30 مقسومة على 100 تساوي 37.5%.",
+      "en": "Because 30 divided by 100 is 37.5%."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "عندما تختلف أحجام المجموعات نقارن النسب المئوية.",
+      "en": "When groups have different sizes, we compare percentages."
+     },
+     "why": {
+      "ar": "الأعداد وحدها قد تضلل عندما تختلف الأحجام.",
+      "en": "Counts alone can mislead when group sizes differ."
+     },
+     "wrong_why": {
+      "ar": "لأن النسب المئوية أسهل في الكتابة.",
+      "en": "Because percentages are easier to write."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "أولياء الأمور: 20 من 50 تساوي 40%.",
+      "en": "Parents: 20 out of 50 is 40%."
+     },
+     "why": {
+      "ar": "20 مقسومة على 50 تساوي 40 من 100.",
+      "en": "20 divided by 50 is 40 out of 100."
+     },
+     "wrong_why": {
+      "ar": "لأن 50 من 20 تساوي 40%.",
+      "en": "Because 50 out of 20 is 40%."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "الطلاب: 10 من 30 تساوي حوالي 33.3%.",
+      "en": "Students: 10 out of 30 is about 33.3%."
+     },
+     "why": {
+      "ar": "10 مقسومة على 30 تساوي حوالي ثلث.",
+      "en": "10 divided by 30 is about one third."
+     },
+     "wrong_why": {
+      "ar": "لأن 10 من 30 تساوي 30% بالضبط.",
+      "en": "Because 10 out of 30 is exactly 30%."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "ما يقوله الناس عن نيتهم قد يكون أعلى من الشراء الحقيقي.",
+      "en": "What people say they will buy may be higher than real buying."
+     },
+     "why": {
+      "ar": "كثيرا ما يقول الناس إنهم سيشترون أكثر مما يشترون.",
+      "en": "People often say they will buy more than they do."
+     },
+     "wrong_why": {
+      "ar": "لأن الشراء أرخص دائما من الكلام.",
+      "en": "Because buying is always cheaper than saying."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "كل من قال «سأشتري» سيشتري فعلا.",
+      "en": "Everyone who says 'would buy' will buy."
+     },
+     "why": {
+      "ar": "النية المعلنة عادة أعلى من الشراء الحقيقي.",
+      "en": "Stated intent is usually higher than real buying."
+     },
+     "wrong_why": {
+      "ar": "لأن الناس يحافظون على كلمتهم دائما.",
+      "en": "Because people always keep their word."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "العدد الأكبر يعني دائما إعجابا أكبر بالمنتج.",
+      "en": "A bigger count always means a group likes it more."
+     },
+     "why": {
+      "ar": "نقارن النسب المئوية عندما تختلف أحجام المجموعات.",
+      "en": "We compare percentages when group sizes differ."
+     },
+     "wrong_why": {
+      "ar": "لأن العدد يبين قوة الرأي.",
+      "en": "Because the count shows how strong the opinion is."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "37.5% تعني 37.5 شخصا.",
+      "en": "37.5% means 37.5 people."
+     },
+     "why": {
+      "ar": "37.5% تعني 37.5 من كل 100.",
+      "en": "37.5% means 37.5 out of every 100."
+     },
+     "wrong_why": {
+      "ar": "لأن النسب المئوية تعد الأشخاص.",
+      "en": "Because percentages count people."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "أولياء الأمور 40% والطلاب 33.3%، فالطلاب أكثر اهتماما.",
+      "en": "Parents are 40% and students 33.3%, so students are more interested."
+     },
+     "why": {
+      "ar": "40% أعلى من 33.3%.",
+      "en": "40% is higher than 33.3%."
+     },
+     "wrong_why": {
+      "ar": "لأن الطلاب هم المجموعة الأصغر.",
+      "en": "Because students are the smaller group."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "النتيجة الجيدة لا تحتاج إلى ذكر حد.",
+      "en": "A good finding needs no limitation."
+     },
+     "why": {
+      "ar": "التحليل الجيد يذكر ما لا تبينه البيانات.",
+      "en": "A good analysis states what the data does not show."
+     },
+     "wrong_why": {
+      "ar": "لأن الحدود تجعل النتائج أضعف.",
+      "en": "Because limitations make results weaker."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "30 + 26 + 24 = 70.",
+      "en": "30 + 26 + 24 = 70."
+     },
+     "why": {
+      "ar": "30 + 26 + 24 = 80.",
+      "en": "30 + 26 + 24 = 80."
+     },
+     "wrong_why": {
+      "ar": "لأن 24 رقم صغير.",
+      "en": "Because 24 is a small number."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في اليوم الرياضي، في استبيان من 40 شخصا قال 10 نعم. ما النسبة المئوية لمن قال نعم؟",
+      "en": "On sports day, in a survey of 40 people, 10 said yes. What percentage said yes?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "10%",
+        "en": "10%"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "25%",
+        "en": "25%"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "40%",
+        "en": "40%"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "10 من 40 تساوي 25 من 100.",
+      "en": "10 out of 40 is 25 out of 100."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في سوق الحي، قال 30 من 50 بالغا نعم، وقال 15 من 20 طفلا نعم. أي المجموعتين أكثر اهتماما بالنسبة المئوية؟",
+      "en": "At the market, 30 of 50 adults said yes and 15 of 20 children said yes. Which group is more interested by percentage?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "البالغون، لأن 30 أكبر من 15",
+        "en": "Adults, because 30 is bigger than 15"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "المجموعتان متساويتان",
+        "en": "The two groups are equal"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الأطفال، لأن 75% أعلى من 60%",
+        "en": "Children, because 75% is higher than 60%"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "30 من 50 تساوي 60%، و15 من 20 تساوي 75%.",
+      "en": "30 of 50 is 60%, and 15 of 20 is 75%."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في رحلة المدرسة، قال 24 من 60 نعم. ما النسبة المئوية؟",
+      "en": "On the school trip, 24 of 60 said yes. What is the percentage?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "40%",
+        "en": "40%"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "24%",
+        "en": "24%"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "36%",
+        "en": "36%"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "24 مقسومة على 60 تساوي 0.4، أي 40%.",
+      "en": "24 divided by 60 is 0.4, which is 40%."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في مطبخ البيت، قال 24 من 80 إنهم «غير محتملين». ما النسبة المئوية؟",
+      "en": "In the family kitchen, 24 of 80 said 'not likely'. What percentage is that?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "24%",
+        "en": "24%"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "30%",
+        "en": "30%"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "3.3%",
+        "en": "3.3%"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "24 مقسومة على 80 تساوي 0.3، أي 30%.",
+      "en": "24 divided by 80 is 0.3, which is 30%."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي جملة هي حد جيد نكتبه مع النتيجة؟",
+      "en": "Which sentence is a good limitation to write with a finding?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "سنسأل 20 طالبا آخرين",
+        "en": "We will ask 20 more students"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "النسبة 40% أعلى من 33.3%",
+        "en": "40% is higher than 33.3%"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "سألنا 20 طالبا فقط من صف واحد",
+        "en": "We asked only 20 students from one class"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الحد يبين ما لا تغطيه البيانات.",
+      "en": "A limitation shows what the data does not cover."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "كم عدد الردود الكلي إذا كان 30 محتمل جدا و26 إلى حد ما و24 غير محتمل؟",
+      "en": "How many responses in total if 30 were very likely, 26 somewhat and 24 not likely?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "80",
+        "en": "80"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "70",
+        "en": "70"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "90",
+        "en": "90"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "30 + 26 + 24 = 80.",
+      "en": "30 + 26 + 24 = 80."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات تحليل الردود.",
+      "en": "Order the steps of analysing responses."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نعد الإجابات",
+        "en": "We count the answers"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نحول الأعداد إلى نسب مئوية",
+        "en": "We turn the counts into percentages"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن المجموعات بالنسب المئوية",
+        "en": "We compare the groups using percentages"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب نتيجة واحدة ونذكر حدا لها",
+        "en": "We write a finding and a limitation"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب مقارنة أولياء الأمور بالطلاب.",
+      "en": "Order the comparison of parents and students."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب حجم كل مجموعة وعدد من قال محتمل جدا فيها: 50 و20، و30 و10",
+        "en": "We write each group's size and its 'very likely' count: 50 and 20, 30 and 10"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نحول كلا منهما إلى نسبة: 40% وحوالي 33.3%",
+        "en": "We turn each into a percentage: 40% and about 33.3%"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقارن النسبتين",
+        "en": "We compare the percentages"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب النتيجة وحدا لها",
+        "en": "We write the finding and a limitation"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا نعرف عن الردود قبل أن نحسب؟",
+     "en": "What do we know about the responses before we calculate?"
+    },
+    {
+     "ar": "ماذا نقارن: الأعداد أم شيئا آخر؟",
+     "en": "What are we comparing: counts or something else?"
+    },
+    {
+     "ar": "ما الذي لا تبينه هذه البيانات؟",
+     "en": "What do these data not show us?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما النسبة المئوية التي حسبتها اليوم؟",
+     "en": "Which percentage did you work out today?"
+    },
+    {
+     "ar": "ما الحد الذي ستكتبه مع نتيجتك؟",
+     "en": "Which limitation will you write with your finding?"
+    }
+   ]
+  },
+  "ent.L14.s3": {
+   "intro": {
+    "ar": "لنقارن المنافسين بإنصاف ونجد فجوة.",
+    "en": "Let's compare competitors fairly and find a gap."
+   },
+   "worked": {
+    "ar": "الكافتيريا بحوالي 20 جنيها، وشطيرة البيت بحوالي 10، وعلبتنا بـ 25. الفجوة: طعام صحي دون جهد صباحي.",
+    "en": "Canteen: about 20 pounds. Home sandwich: about 10. Our box: 25. The gap: healthy food with no morning effort."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "المنافسون هم الطرق الأخرى التي يلبي بها الناس الحاجة نفسها.",
+      "en": "Competitors are the other ways people meet the same need."
+     },
+     "why": {
+      "ar": "شطيرة البيت أو الكافتيريا منافس لعلبة الوجبات.",
+      "en": "A home sandwich or the canteen competes with a snack box."
+     },
+     "wrong_why": {
+      "ar": "لأن المنافسين هم الشركات الكبيرة فقط.",
+      "en": "Because competitors are only big companies."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "نقارن المنافسين في السعر والجودة والسهولة والتجربة.",
+      "en": "We compare competitors on price, quality, convenience and experience."
+     },
+     "why": {
+      "ar": "هذه المعايير تبين أين نستطيع أن نكون مختلفين.",
+      "en": "These criteria show where we can be different."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر وحده يهم العملاء.",
+      "en": "Because only price matters to customers."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "الفجوة حاجة للعملاء لا يلبيها المنافسون جيدا.",
+      "en": "A gap is a need that competitors do not meet well."
+     },
+     "why": {
+      "ar": "نستطيع أن نملأها بأمانة.",
+      "en": "We can fill it honestly."
+     },
+     "wrong_why": {
+      "ar": "لأن الفجوة تعني أن المنافسين سيئون.",
+      "en": "Because a gap means competitors are bad."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "الكافتيريا قريبة وسهلة لكن اختياراتها الصحية قليلة.",
+      "en": "The canteen is convenient but has few healthy choices."
+     },
+     "why": {
+      "ar": "هذا وصف عادل يمكننا قوله.",
+      "en": "That is a fair description we can say."
+     },
+     "wrong_why": {
+      "ar": "لأن الكافتيريا هي عدونا.",
+      "en": "Because the canteen is our enemy."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "شطيرة البيت بحوالي 10 جنيهات لكنها تحتاج وقتا صباحا.",
+      "en": "A home sandwich costs about 10 pounds but needs morning time."
+     },
+     "why": {
+      "ar": "تكلفتها قليلة لكنها تأخذ جهدا.",
+      "en": "Its cost is low, but it takes effort."
+     },
+     "wrong_why": {
+      "ar": "لأن الوقت ليس له قيمة.",
+      "en": "Because time has no value."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الوقت الموفر قد يبرر سعرا أعلى.",
+      "en": "Saved time can justify a higher price."
+     },
+     "why": {
+      "ar": "يدفع العملاء مقابل الجهد الصباحي الذي يتجنبونه.",
+      "en": "Customers pay for the morning effort they avoid."
+     },
+     "wrong_why": {
+      "ar": "لأن الأسعار الأعلى تعني جودة أفضل دائما.",
+      "en": "Because higher prices always mean better quality."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "ليس لدينا منافسون.",
+      "en": "We have no competitors."
+     },
+     "why": {
+      "ar": "البديل الذي يستعمله الناس الآن هو المنافس.",
+      "en": "The alternative people use now is the competition."
+     },
+     "wrong_why": {
+      "ar": "لأن فكرتنا جديدة.",
+      "en": "Because our idea is new."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "نتفوق على المنافسين بانتقادهم.",
+      "en": "We beat competitors by criticising them."
+     },
+     "why": {
+      "ar": "نتفوق بأن نكون أفضل للعميل ونتكلم بصدق.",
+      "en": "We compete by being better for the customer and speaking honestly."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء يحبون سماع النقد.",
+      "en": "Because customers like to hear criticism."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "يمكننا أن نقول إن محلا حقيقيا بعينه سيئ.",
+      "en": "We can say a named real shop is bad."
+     },
+     "why": {
+      "ar": "لا نقول كلاما سلبيا عن أعمال حقيقية بأسمائها.",
+      "en": "We make no negative claims about real named businesses."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء يجب أن يعرفوا الحقيقة.",
+      "en": "Because customers should know the truth."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "السعر هو المعيار الوحيد للمقارنة.",
+      "en": "Price is the only criterion for comparing."
+     },
+     "why": {
+      "ar": "نقارن أيضا الجودة والسهولة والتجربة.",
+      "en": "We also compare quality, convenience and experience."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر أسهل شيء في القياس.",
+      "en": "Because price is the easiest thing to measure."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الفجوة تعني أن المنافسين لا يفعلون شيئا جيدا.",
+      "en": "A gap means competitors do nothing well."
+     },
+     "why": {
+      "ar": "الفجوة حاجة واحدة لا يلبونها جيدا.",
+      "en": "A gap is one need they do not meet well."
+     },
+     "wrong_why": {
+      "ar": "لأن كل منافس ضعيف.",
+      "en": "Because every competitor is poor."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "نذكر الأسعار في المقارنة كحقائق دقيقة.",
+      "en": "We state prices in a comparison as exact facts."
+     },
+     "why": {
+      "ar": "نقول «حوالي» لأن الأسعار تقديرات.",
+      "en": "We say 'about' because prices are estimates."
+     },
+     "wrong_why": {
+      "ar": "لأن الأرقام الدقيقة تبدو أكثر صدقا.",
+      "en": "Because exact numbers sound more honest."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "يريد كشك وجبات على مركب في النيل أن يعرف منافسيه. ما أحد المنافسين؟",
+      "en": "A snack stand on a Nile boat wants to know its competitors. What is one competitor?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "سياح يحضرون وجباتهم معهم",
+        "en": "Tourists bringing their own snacks"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "سعر تذكرة المركب",
+        "en": "The price of the boat ticket"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "عدد مقاعد المركب",
+        "en": "The number of seats on the boat"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "المنافس هو البديل الذي يستعمله الناس.",
+      "en": "A competitor is the alternative people use."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في مزرعة القرية، أي معايير تقارن المنافسين جيدا؟",
+      "en": "At the village farm, which criteria compare competitors well?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "السعر فقط، لأنه الأسهل",
+        "en": "Price only, as it is easiest"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "السعر والجودة والسهولة",
+        "en": "Price, quality, convenience"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "عدد الزبائن فقط",
+        "en": "Number of customers only"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "هذه معايير حقيقية تهم العميل عند اختيار المنتج.",
+      "en": "These are criteria that matter to the customer."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في نادي الكورة، منافس أسعاره منخفضة لكن الانتظار عنده طويل. ما الفجوة؟",
+      "en": "At the football club, a competitor has low prices but long waiting. What is the gap?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "مكبر صوت أعلى",
+        "en": "A louder speaker"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "سعر أعلى",
+        "en": "A higher price"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "خدمة سريعة",
+        "en": "Fast service"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الفجوة هي خدمة سريعة، لأن الانتظار عند المنافس طويل.",
+      "en": "The gap is fast service, because the competitor's waiting is long."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في المخبز، أي عبارة تصف المنافس بإنصاف؟",
+      "en": "At the bakery, which statement describes a competitor fairly?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الكافتيريا قريبة وسهلة لكن اختياراتها الصحية قليلة",
+        "en": "The canteen is convenient but has few healthy choices"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الكافتيريا سيئة جدا ولا فائدة منها",
+        "en": "The canteen is terrible and useless"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الكافتيريا تخدع العملاء",
+        "en": "The canteen is cheating customers"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الوصف العادل صادق ومحدد.",
+      "en": "A fair description is honest and specific."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "علبتنا بـ 25 جنيها، وشطيرة البيت بحوالي 10. ما الذي يبرر السعر الأعلى؟",
+      "en": "Our box costs 25 pounds; a home sandwich costs about 10. What can justify the higher price?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أن لونها جديد",
+        "en": "It has a new colour"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "أنها توفر جهد الصباح",
+        "en": "It saves morning effort"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "أن لا أحد يبيعها",
+        "en": "Nobody else sells it"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الوقت الموفر قيمة حقيقية.",
+      "en": "Saved time is real value."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "لماذا ندرس المنافسين؟",
+      "en": "Why do we study competitors?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لننسخ ما يفعله المنافسون بالضبط",
+        "en": "To copy exactly what competitors do"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لنثبت أن المنافسين أقل منا",
+        "en": "To prove that competitors are below us"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "لنجد فجوة ونقدم شيئا مختلفا",
+        "en": "To find a gap and offer something different"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الهدف فجوة نملؤها بأمانة.",
+      "en": "The aim is a gap we fill honestly."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات دراسة المنافسين.",
+      "en": "Order the steps of a competitor study."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نسمي البدائل ونختار معايير المقارنة",
+        "en": "We name the alternatives and choose criteria"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نملأ جدول المقارنة",
+        "en": "We fill in the comparison grid"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نجد الفجوة",
+        "en": "We find the gap"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب موقعنا",
+        "en": "We write our position"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب كيف نصل إلى موقع علبة الوجبات.",
+      "en": "Order how we reach the snack box position."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نقارن الخيارات الثلاثة",
+        "en": "We compare the three options"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نلاحظ أن الطعام الصحي دون جهد صباحي ناقص",
+        "en": "We notice healthy food without morning effort is missing"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نبرر 25 جنيها بالوقت الموفر",
+        "en": "We justify 25 pounds by the saved time"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب جملة موقعنا",
+        "en": "We write our position sentence"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "ماذا يفعل الناس الآن لتلبية هذه الحاجة؟",
+     "en": "What do people do now to meet this need?"
+    },
+    {
+     "ar": "أي حاجة لا يلبيها أحد جيدا؟",
+     "en": "Which need does nobody meet well?"
+    },
+    {
+     "ar": "كيف سيشعر منافسنا لو قرأ وصفنا؟",
+     "en": "How would a competitor feel reading our description?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "من هم منافسوك، وما الفجوة التي وجدتها؟",
+     "en": "Who are your competitors, and what gap did you find?"
+    },
+    {
+     "ar": "كيف ستصف منافسا بإنصاف؟",
+     "en": "How will you describe a competitor fairly?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "دراسة عملاء لنادي الروبوت",
+   "en": "A customer study for a robot club"
+  },
+  "stem": {
+   "ar": "رتب خطوات دراسة عملاء لنادي روبوت في المحاكاة.",
+   "en": "Order the steps of a customer study for a sim robot club."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نكتب هدف الاستبيان وأسئلة محايدة",
+     "en": "Write the survey goal and neutral questions"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نجرب الاستبيان مع زملاء ثم نجمع الردود في المحاكاة",
+     "en": "Pilot the survey with classmates, then collect sim responses"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نحلل الردود بالنسب المئوية",
+     "en": "Analyse the responses with percentages"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نقارن المنافسين ونكتب فجوة تدعمها نتائج الاستبيان",
+     "en": "Compare competitors and write a gap that the survey results support"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ماذا نعرف قبل أن نسأل أحدا؟",
+    "en": "What do we know before we ask anyone?"
+   },
+   {
+    "ar": "أي خطوة تحتاج النتائج التي جمعناها؟",
+    "en": "Which step needs the results we collected?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "زيارة المتحف",
+    "en": "Museum visit"
+   },
+   "stem": {
+    "ar": "يسأل نادي المتحف الزوار: «هل تحب جولاتنا وتذاكرنا الرخيصة؟» ماذا نفعل بالسؤال؟",
+    "en": "A museum club asks visitors: 'Do you like our tours and cheap tickets?' What do we do with the question?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نبقيه لأنه قصير",
+      "en": "Keep it because it is short"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "نقسمه إلى سؤالين",
+      "en": "Split it into two questions"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "نضيف كلمات مدح",
+      "en": "Add praise words"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "فيه فكرتان: الجولات والتذاكر.",
+    "en": "It has two ideas: tours and tickets."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "مترو المدينة",
+    "en": "City metro"
+   },
+   "stem": {
+    "ar": "في المترو، الكافتيريا بحوالي 20 جنيها وطعام البيت بحوالي 10، وعلبتنا بـ 25. أي جملة موقع عادلة؟",
+    "en": "In the metro, the canteen is about 20 pounds and home food about 10; our box is 25. Which position sentence is fair?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "نحن الأرخص من الجميع في السوق",
+      "en": "We are the cheapest of all in the market"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "الآخرون سيئون وطعامهم غير صحي",
+      "en": "The others are bad and their food is unhealthy"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "طعام صحي دون جهد صباحي",
+      "en": "Healthy food with no morning effort"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "الجملة صادقة وتذكر الفجوة والسعر.",
+    "en": "It is honest and names the gap and the price."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات البحث عن العملاء",
+   "en": "Customer research habits"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: عادة جيدة أو ضعيفة.",
+   "en": "Sort the actions: good habit or weak habit."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "عادة جيدة",
+     "en": "A good habit"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "عادة ضعيفة",
+     "en": "A weak habit"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نكتب فكرة واحدة في كل سؤال",
+     "en": "Writing one idea per question"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نسأل سؤالا موجها",
+     "en": "Asking a leading question"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نقارن النسب المئوية للمجموعات",
+     "en": "Comparing the percentages of groups"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "نعتبر «سأشتري» مبيعات حقيقية",
+     "en": "Treating 'would buy' as real sales"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نقارن المنافسين بعدة معايير",
+     "en": "Comparing competitors on several criteria"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نقول إنه ليس لدينا منافسون",
+     "en": "Saying we have no competitors"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل يعطينا هذا بيانات صادقة يمكن الاعتماد عليها؟",
+    "en": "Does this give us honest data we can rely on?"
+   },
+   {
+    "ar": "لنفكر ماذا يحدث للقرار لو أخطأنا هنا.",
+    "en": "Let's think what happens to the decision if we get this wrong."
+   }
+  ]
+ }
+}

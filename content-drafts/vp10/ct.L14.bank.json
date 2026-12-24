@@ -1,0 +1,1733 @@
+{
+  "domain": "ct",
+  "level": 14,
+  "skills": {
+    "ct.L14.s1": {
+      "intro": {
+        "ar": "المغالطة خطأ شائع في الاستدلال. حين نعرف اسمها نستطيع الرد عليها بوضوح.",
+        "en": "A fallacy is a common error in reasoning. When we know its name, we can answer it clearly."
+      },
+      "worked": {
+        "ar": "«لا تسمعوا فكرة عمر عن الرحلة لأنه رسب في الرياضيات» مهاجمة للشخص. «إما نمنع الهواتف أو لن يذاكر أحد» خيار زائف.",
+        "en": "'Ignore Omar's trip idea, he failed maths' attacks the person. 'Ban phones or nobody studies' is a false choice."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "المغالطة خطأ شائع في الاستدلال.",
+            "en": "A fallacy is a common error in reasoning."
+          },
+          "why": {
+            "ar": "الاستدلال هنا لا يدعم الادعاء كما يبدو.",
+            "en": "The reasoning does not support the claim the way it seems to."
+          },
+          "wrong_why": {
+            "ar": "لأن المغالطة تعني دائما أن الجملة كاذبة.",
+            "en": "Because a fallacy always means the sentence is a lie."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "مهاجمة الشخص تهاجم المتكلم ولا ترد على فكرته.",
+            "en": "Attacking the person hits the speaker and does not answer the idea."
+          },
+          "why": {
+            "ar": "الفكرة تبقى تحتاج إلى رد بأسباب.",
+            "en": "The idea still needs an answer with reasons."
+          },
+          "wrong_why": {
+            "ar": "لأن الشخص الذي أخطأ مرة لن تكون أي فكرة منه صحيحة أبدا.",
+            "en": "Because someone who made a mistake once cannot have good ideas."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "رجل القش يحول رأي الآخر إلى رأي أضعف ثم يهاجمه.",
+            "en": "A straw man twists someone's view into a weaker one and attacks that."
+          },
+          "why": {
+            "ar": "الرد يكون على رأي لم يقله أحد.",
+            "en": "The answer is aimed at a view nobody held."
+          },
+          "wrong_why": {
+            "ar": "لأن الرأي الأضعف أسهل في الفهم فقط.",
+            "en": "Because a weaker view is only easier to understand."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "الخيار الزائف يعرض خيارين فقط مع أن هناك خيارات أخرى.",
+            "en": "A false choice offers only two options when more exist."
+          },
+          "why": {
+            "ar": "نبحث دائما: هل هناك حل وسط؟",
+            "en": "We always ask: is there a middle way?"
+          },
+          "wrong_why": {
+            "ar": "لأن خيارين يكفيان لكل قرار.",
+            "en": "Because two options are enough for every decision."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "التعميم المتسرع يستنتج قاعدة كبيرة من حالات قليلة.",
+            "en": "Hasty generalisation draws a big rule from only a few cases."
+          },
+          "why": {
+            "ar": "حالتان لا تكفيان لتمثيل الجميع.",
+            "en": "Two cases are not enough to stand for everyone."
+          },
+          "wrong_why": {
+            "ar": "لأن الحالات القليلة أدق من الكثيرة.",
+            "en": "Because a few cases are more exact than many."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "قد تنتهي حجة فيها مغالطة إلى نتيجة صحيحة.",
+            "en": "A fallacious argument can still end with a true conclusion."
+          },
+          "why": {
+            "ar": "الخطأ في الطريق إلى النتيجة وليس في النتيجة نفسها.",
+            "en": "The error is in the road to the claim, not in the claim itself."
+          },
+          "wrong_why": {
+            "ar": "لأن المغالطة تجعل كل جملة صحيحة.",
+            "en": "Because a fallacy makes every sentence true."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "المغالطة تعني أن النتيجة خاطئة.",
+            "en": "A fallacy means the conclusion is false."
+          },
+          "why": {
+            "ar": "المغالطة تعني أن الاستدلال لا يدعم النتيجة، وقد تكون صحيحة.",
+            "en": "A fallacy means the reasoning does not support the claim, and the claim may be true."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجة الضعيفة دائما تنتهي بكذبة.",
+            "en": "Because a weak argument always ends in a lie."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "أي حجة لا أتفق معها مغالطة.",
+            "en": "Any argument I disagree with is a fallacy."
+          },
+          "why": {
+            "ar": "يجب أن نسمي نمط الخطأ ونشير إلى مكانه.",
+            "en": "We must name the error pattern and point to where it happens."
+          },
+          "wrong_why": {
+            "ar": "لأن الاختلاف في الرأي يدل على خطأ في المنطق.",
+            "en": "Because a different opinion shows a mistake in logic."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "إذا اعتقد معظم الناس شيئا فهذا يثبت أنه صحيح.",
+            "en": "If most people believe something, that proves it is true."
+          },
+          "why": {
+            "ar": "كثرة المؤمنين ليست دليلا على الصحة.",
+            "en": "Many believers are not evidence that it is true."
+          },
+          "wrong_why": {
+            "ar": "لأن الأغلبية لا تخطئ أبدا.",
+            "en": "Because the majority never makes a mistake."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "إذا أخطأ المتكلم مرة فكل أفكاره الجديدة خاطئة.",
+            "en": "If a speaker made a mistake once, all their new ideas are wrong."
+          },
+          "why": {
+            "ar": "نحكم على كل فكرة بأسبابها وليس بصاحبها.",
+            "en": "We judge each idea by its reasons, not by who says it."
+          },
+          "wrong_why": {
+            "ar": "لأن الخطأ السابق يغير الحقائق.",
+            "en": "Because an earlier mistake changes the facts."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "المنحدر الزلق يثبت أن خطوة صغيرة ستؤدي حتما إلى كارثة.",
+            "en": "A slippery slope proves that one small step will surely lead to a disaster."
+          },
+          "why": {
+            "ar": "هو يخمن سلسلة خطوات دون أن يثبت أنها ستحدث.",
+            "en": "It guesses a chain of steps without showing that they will happen."
+          },
+          "wrong_why": {
+            "ar": "لأن الخطوات الصغيرة تتراكم دائما.",
+            "en": "Because small steps always add up."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "إعادة عرض رأي بصورة أضعف رد عادل عليه.",
+            "en": "Restating a view in a weaker form is a fair way to answer it."
+          },
+          "why": {
+            "ar": "هذا هو رجل القش، فالرد يكون على رأي مختلف.",
+            "en": "This is a straw man, because the answer is about a different view."
+          },
+          "wrong_why": {
+            "ar": "لأن الرأي الأضعف يوفر الوقت.",
+            "en": "Because a weaker view saves time."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في حملة خير قال أحدهم: لا تثقوا بخطة منى، فمنى جديدة في الصف. ما المغالطة؟",
+            "en": "At a charity drive someone said: do not trust Mona's plan, Mona is new in the class. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الاحتكام للأغلبية",
+                "en": "Bandwagon"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "مهاجمة الشخص",
+                "en": "Attacking the person"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "المنحدر الزلق",
+                "en": "Slippery slope"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الكلام عن صاحبة الخطة وليس عن الخطة.",
+            "en": "It talks about the person who made the plan, not the plan."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "ضيف في برنامج إذاعي قال: إما أن نذيع أخبار الكرة فقط أو لن يسمعنا أحد. ما المغالطة؟",
+            "en": "A radio guest said: either we play only football news or nobody will listen. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "التعميم المتسرع",
+                "en": "Hasty generalisation"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الاحتكام للأغلبية",
+                "en": "Bandwagon"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الخيار الزائف",
+                "en": "False choice"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "هناك خيارات أخرى، مثل برنامج متنوع.",
+            "en": "There are other options, such as a mixed show."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في عزومة العيلة قالت سارة: لنأكل أبكر. فرد هاني: إذن تريدين ألا نستمتع بالحفلة أبدا! ما المغالطة؟",
+            "en": "At a family meal Sara said: let us eat earlier. Hani answered: so you never want us to enjoy a party! What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "رجل القش",
+                "en": "Straw man"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "مهاجمة الشخص",
+                "en": "Attacking the person"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الخيار الزائف",
+                "en": "False choice"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "سارة لم تقل ذلك، وهاني رد على رأي أضعف من رأيها.",
+            "en": "Sara never said that. Hani answered a weaker view than Sara's."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "في يوم إعادة التدوير: ثلاثة صناديق في شارعنا مكسورة، إذن كل صناديق المدينة مكسورة. ما المغالطة؟",
+            "en": "On recycling day: three bins on our street are broken, so every bin in the city is broken. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "رجل القش",
+                "en": "Straw man"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "التعميم المتسرع",
+                "en": "Hasty generalisation"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الاحتكام للأغلبية",
+                "en": "Bandwagon"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "ثلاث حالات لا تكفي لحكم على المدينة كلها.",
+            "en": "Three cases are not enough to judge the whole city."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "إذا سمحنا للطلاب بوجبة خفيفة في الصف فسيأكلون طوال الحصة ولن يتعلم أحد. ما المغالطة؟",
+            "en": "If we let students have a snack in class, they will eat all lesson and nobody will learn. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الخيار الزائف",
+                "en": "False choice"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "التعميم المتسرع",
+                "en": "Hasty generalisation"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "المنحدر الزلق",
+                "en": "Slippery slope"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الكلام يقفز إلى كارثة دون إثبات الخطوات بينها.",
+            "en": "The words jump to a disaster without showing the steps in between."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "قال طالب: الجميع في الصف يشترك في النادي الجديد، إذن هو أفضل نادي. ما المغالطة؟",
+            "en": "A student said: everyone in class is joining the new club, so it must be the best club. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الاحتكام للأغلبية",
+                "en": "Bandwagon"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "مهاجمة الشخص",
+                "en": "Attacking the person"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "رجل القش",
+                "en": "Straw man"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "كثرة المشتركين ليست دليلا على أنه الأفضل.",
+            "en": "Many members are not evidence that it is the best."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات تسمية المغالطة في عبارة.",
+            "en": "Order the steps to name a fallacy in a statement."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نقرأ العبارة ونجد الادعاء فيها.",
+                "en": "Read the statement and find its claim."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نسأل أي سبب أعطي لهذا الادعاء.",
+                "en": "Ask what reason is given for that claim."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نتحقق هل يدعم السبب الادعاء فعلا.",
+                "en": "Check whether the reason really supports the claim."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "إذا لم يدعمه نسمي نمط الخطأ.",
+                "en": "If it does not, name the pattern of the error."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطوات الرد على مغالطة بأدب.",
+            "en": "Order the steps to answer a fallacy politely."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نستمع إلى العبارة كاملة.",
+                "en": "Listen to the whole statement."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نشير إلى الكلمات التي تبدو خاطئة.",
+                "en": "Point to the words that look wrong."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نسمي النمط الذي تظهره هذه الكلمات.",
+                "en": "Name the pattern those words show."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "نطلب سببا حقيقيا يدعم الادعاء.",
+                "en": "Ask for a real reason that supports the claim."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابدأ بالبحث عن الادعاء.",
+          "en": "Start by finding the claim."
+        },
+        {
+          "ar": "اسأل هل يمس السبب الادعاء حقا.",
+          "en": "Ask if the reason truly touches the claim."
+        },
+        {
+          "ar": "انظر إلى شكل الاستدلال لا إلى الموضوع.",
+          "en": "Look at the shape of the reasoning, not the topic."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي مغالطة قابلتها اليوم أكثر من غيرها؟",
+          "en": "Which fallacy did you meet most today?"
+        },
+        {
+          "ar": "أين ستسمي مغالطة هذا الأسبوع؟",
+          "en": "Where will you name a fallacy this week?"
+        }
+      ]
+    },
+    "ct.L14.s2": {
+      "intro": {
+        "ar": "العناوين والإعلانات والمنشورات قد تخفي مغالطات. نقرأ الادعاء، ثم نبحث عن الاستدلال، ثم نتحقق منه.",
+        "en": "Headlines, ads and posts can hide fallacies. We read the claim, find the reasoning and then check it."
+      },
+      "worked": {
+        "ar": "منشور يقول: الأطباء يريدون الشهرة، وملايين يأكلون الحلوى. المنشور يهاجم الأطباء ويحتكم للأغلبية ولا يناقش الأدلة.",
+        "en": "A post says doctors want fame and millions eat sweets. It attacks the doctors, uses the crowd and ignores the evidence."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "قد يخفي العنوان مغالطة.",
+            "en": "A headline can hide a fallacy."
+          },
+          "why": {
+            "ar": "العنوان قد يوحي بسبب لا يدعم الادعاء.",
+            "en": "A headline can hint at a reason that does not support the claim."
+          },
+          "wrong_why": {
+            "ar": "لأن العناوين تكتب دائما بعد فحص الأدلة.",
+            "en": "Because headlines are always written after the evidence is checked."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "أول خطوة في فحص رسالة إعلامية هي إيجاد ادعائها.",
+            "en": "The first step in checking a media message is to find its claim."
+          },
+          "why": {
+            "ar": "لا نحكم على الاستدلال قبل أن نعرف ما يدعمه.",
+            "en": "We cannot judge the reasoning before we know what it supports."
+          },
+          "wrong_why": {
+            "ar": "لأن الادعاء يكون دائما في آخر الرسالة.",
+            "en": "Because the claim is always at the end of the message."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "بعد إيجاد الادعاء نبحث عن الاستدلال المقدم له.",
+            "en": "After finding the claim, we look for the reasoning given for it."
+          },
+          "why": {
+            "ar": "بذلك نرى هل الأسباب ترتبط بالادعاء.",
+            "en": "That shows us whether the reasons connect to the claim."
+          },
+          "wrong_why": {
+            "ar": "لأن الاستدلال لا يهم إذا كان الادعاء مألوفا.",
+            "en": "Because reasoning does not matter if the claim sounds familiar."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "قد تحتوي الإعلانات والمنشورات وآراء الكتاب على مغالطات.",
+            "en": "Ads, posts and opinion pieces can all contain fallacies."
+          },
+          "why": {
+            "ar": "نفحصها بالطريقة نفسها مهما كان ناشرها.",
+            "en": "We check them the same way, whoever publishes them."
+          },
+          "wrong_why": {
+            "ar": "لأن الإعلان لا يحاول إقناعنا.",
+            "en": "Because an ad does not try to persuade us."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قد يخفي الميم المضحك ادعاء وسببا.",
+            "en": "A funny meme can hide a claim and a reason."
+          },
+          "why": {
+            "ar": "نعيد كتابته: ادعاء + سبب فنرى حجته.",
+            "en": "We rewrite it as claim plus reason and see its argument."
+          },
+          "wrong_why": {
+            "ar": "لأن الميم كله مزحة ولا يقصد شيئا.",
+            "en": "Because a meme is only a joke and means nothing."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "إذا كان السبب ضعيفا نسأل أي دليل نحتاج بدلا منه.",
+            "en": "If a reason is weak, we ask what evidence we need instead."
+          },
+          "why": {
+            "ar": "هذا يحول النقد إلى خطوة نحو قرار أفضل.",
+            "en": "This turns criticism into a step toward a better decision."
+          },
+          "wrong_why": {
+            "ar": "لأن الدليل لا يضيف شيئا إلى الادعاء.",
+            "en": "Because evidence adds nothing to a claim."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "الإعلام المحترف لا يستخدم المغالطات أبدا.",
+            "en": "Professional media never use fallacies."
+          },
+          "why": {
+            "ar": "نفحص كل رسالة بالطريقة نفسها مهما كان ناشرها.",
+            "en": "We check every message the same way, whoever publishes it."
+          },
+          "wrong_why": {
+            "ar": "لأن الشركات الكبيرة لا تخطئ.",
+            "en": "Because big companies do not make mistakes."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الميم المضحك لا يحتوي على حجة.",
+            "en": "A funny meme cannot contain an argument."
+          },
+          "why": {
+            "ar": "قد يحمل ادعاء وسببا خلف الضحك.",
+            "en": "It can carry a claim and a reason behind the laugh."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجج تحتاج إلى جمل طويلة.",
+            "en": "Because arguments need long sentences."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "إذا حصل منشور على إعجابات كثيرة فاستدلاله جيد.",
+            "en": "If a post has many likes, its reasoning is good."
+          },
+          "why": {
+            "ar": "كثرة الإعجابات احتكام للأغلبية وليست دليلا.",
+            "en": "Many likes are the crowd talking, not evidence."
+          },
+          "wrong_why": {
+            "ar": "لأن الناس يقرأون الأدلة قبل أن يعجبوا.",
+            "en": "Because people read the evidence before they like."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "العنوان المخيف يثبت أن الادعاء صحيح.",
+            "en": "A scary headline proves the claim is true."
+          },
+          "why": {
+            "ar": "الخوف شعور وليس دليلا.",
+            "en": "Fear is a feeling, not evidence."
+          },
+          "wrong_why": {
+            "ar": "لأن العناوين الجادة تكون مخيفة دائما.",
+            "en": "Because serious headlines are always scary."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "إذا استخدم منشور مغالطة فلا فائدة منه إطلاقا.",
+            "en": "If a post uses a fallacy, it has no use at all."
+          },
+          "why": {
+            "ar": "قد يكون الادعاء صحيحا وتحتاج فقط إلى دليل أفضل.",
+            "en": "The claim may be true and only needs better evidence."
+          },
+          "wrong_why": {
+            "ar": "لأن المغالطة تلغي كل المعلومات.",
+            "en": "Because a fallacy cancels all the information."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "نفحص فقط المنشورات التي لا نتفق معها.",
+            "en": "We should check only the posts we disagree with."
+          },
+          "why": {
+            "ar": "نفحص كل الرسائل بالطريقة نفسها حتى التي نحبها.",
+            "en": "We check all messages the same way, even ones we like."
+          },
+          "wrong_why": {
+            "ar": "لأن ما نتفق معه صحيح دائما.",
+            "en": "Because what we agree with is always right."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "عنوان في اليوم الرياضي: خسر الفريق مباراة واحدة، إذن الفريق كله ضعيف! ما المغالطة؟",
+            "en": "A sports day headline: the team lost one match, so the whole team is weak! What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "التعميم المتسرع",
+                "en": "Hasty generalisation"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "رجل القش",
+                "en": "Straw man"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الخيار الزائف",
+                "en": "False choice"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "مباراة واحدة لا تكفي لحكم على الفريق كله.",
+            "en": "One match is not enough to judge the whole team."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "إعلان في سوق الحي: الخبراء الذين ينصحون بالحد من السكر المضاف يريدون الشهرة فقط. ما المغالطة؟",
+            "en": "An ad at the market: experts who say to limit added sugar just want fame. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الاحتكام للأغلبية",
+                "en": "Bandwagon"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "مهاجمة الشخص",
+                "en": "Attacking the person"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "المنحدر الزلق",
+                "en": "Slippery slope"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الإعلان يهاجم الخبراء ولا يناقش الدليل.",
+            "en": "The ad attacks the experts and does not discuss the evidence."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "منشور عن رحلة المدرسة: إذا ذهبنا إلى المتحف فسيلغون بعده كل حصص الكرة. ما المغالطة؟",
+            "en": "A post about the school trip: if we go to the museum, next they will cancel all football lessons. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الخيار الزائف",
+                "en": "False choice"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "رجل القش",
+                "en": "Straw man"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "المنحدر الزلق",
+                "en": "Slippery slope"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "المنشور يقفز إلى كارثة دون خطوات مثبتة.",
+            "en": "The post jumps to a disaster with no steps shown."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "رسالة في مجموعة العائلة: ملايين الأسر تستخدم هذا المنظف، إذن هو الأفضل. ما المغالطة؟",
+            "en": "A family chat message: millions of homes use this cleaner, so it is the best. What is the fallacy?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الاحتكام للأغلبية",
+                "en": "Bandwagon"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "التعميم المتسرع",
+                "en": "Hasty generalisation"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "مهاجمة الشخص",
+                "en": "Attacking the person"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الاستخدام الواسع لا يثبت الجودة.",
+            "en": "Wide use does not prove quality."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "وصلك منشور منتشر ومثير. ماذا تفعل أولا؟",
+            "en": "A popular, exciting post reaches you. What do you do first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ترسله إلى أسرتك لأنه مسل.",
+                "en": "Send it to your family because it is fun."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تعد كم شخصا أعجبه.",
+                "en": "Count how many people liked it."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تحدد ادعاءه وسببه.",
+                "en": "Find its claim and its reason."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "هذه الخطوة تسبق أي حكم أو مشاركة.",
+            "en": "This step comes before any judgement or sharing."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "ميم يظهر قطة: الواجب بلا فائدة، فالقطط لا تحل واجبا. ماذا يخفي الميم؟",
+            "en": "A meme shows a cat: homework is useless, cats do not do homework. What does the meme hide?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا شيء، فهو مزحة فقط.",
+                "en": "Nothing, it is only a joke."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "ادعاء بسبب ضعيف.",
+                "en": "A claim with a weak reason."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "حجة قوية بدليل واضح.",
+                "en": "A strong argument with clear evidence."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الادعاء أن الواجب بلا فائدة، وسببه لا يرتبط به.",
+            "en": "The claim is that homework is useless, and the reason does not connect to it."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات فحص منشور.",
+            "en": "Order the steps to check a post."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نقرأ المنشور ببطء.",
+                "en": "Read the post slowly."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نكتب الادعاء في جملة واحدة.",
+                "en": "Write the claim in one sentence."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نكتب السبب المقدم لهذا الادعاء.",
+                "en": "Write the reason given for that claim."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "نتحقق هل يدعم السبب الادعاء، وإن لم يدعمه نسأل أي دليل يلزم.",
+                "en": "Check if the reason supports the claim. If not, ask what evidence is needed."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطوات تحويل ميم إلى حجة.",
+            "en": "Order the steps to turn a meme into an argument."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ننظر إلى الصورة والكلمات.",
+                "en": "Look at the picture and the words."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نعيد كتابتها كادعاء.",
+                "en": "Rewrite them as a claim."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نضيف السبب الذي يقدمه الميم.",
+                "en": "Add the reason that the meme gives."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "نتحقق هل يدعم السبب الادعاء.",
+                "en": "Check if the reason supports the claim."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابدأ بما تريدك الرسالة أن تصدقه.",
+          "en": "Start with what the message wants you to believe."
+        },
+        {
+          "ar": "ثم اسأل أي سبب تقدمه.",
+          "en": "Then ask which reason it offers."
+        },
+        {
+          "ar": "هل يرتبط هذا السبب بالادعاء حقا؟",
+          "en": "Is that reason really tied to the claim?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي رسالة إعلامية ستفحصها اليوم؟",
+          "en": "Which media message will you check today?"
+        },
+        {
+          "ar": "ماذا ستفعل قبل أن تشارك منشورا؟",
+          "en": "What will you do before sharing a post?"
+        }
+      ]
+    },
+    "ct.L14.s3": {
+      "intro": {
+        "ar": "إعادة الصياغة المنصفة تعرض الحجة في أوضح صورة وأكثرها معقولية، لنحكم عليها بأفضل أسبابها.",
+        "en": "A fair rewrite shows an argument in its clearest, most reasonable form. Then we judge its best reasons."
+      },
+      "worked": {
+        "ar": "«الأطفال الكسالى فقط يريدون استراحة أطول» تصبح: قد تقلل الاستراحة الأطول وقت الحصص، فلنتأكد كيف سنعوضه.",
+        "en": "'Only lazy kids want a longer break' becomes: a longer break could reduce lesson time. Let us check how to cover it."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الصياغة المنصفة تعرض الحجة في أوضح صورة وأكثرها معقولية.",
+            "en": "A fair rewrite states the argument in its clearest and most reasonable form."
+          },
+          "why": {
+            "ar": "بذلك نحكم عليها بأفضل أسبابها.",
+            "en": "That way we judge it on its best reasons."
+          },
+          "wrong_why": {
+            "ar": "لأن الصورة الأوضح تخفي الأسباب.",
+            "en": "Because the clearest form hides the reasons."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "تحذف الصياغة المنصفة مهاجمة الأشخاص.",
+            "en": "A fair rewrite removes attacks on people."
+          },
+          "why": {
+            "ar": "الإهانة لا تضيف سببا إلى الحجة.",
+            "en": "An insult adds no reason to the argument."
+          },
+          "wrong_why": {
+            "ar": "لأن الإهانات هي أقوى أسباب الحجة.",
+            "en": "Because insults are the strongest reasons in an argument."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "تحذف الصياغة المنصفة الخيارات الزائفة.",
+            "en": "A fair rewrite removes false choices."
+          },
+          "why": {
+            "ar": "الخيار الزائف يخفي خيارات أخرى ممكنة.",
+            "en": "A false choice hides other possible options."
+          },
+          "wrong_why": {
+            "ar": "لأن الخيارين هما كل ما يهم.",
+            "en": "Because the two options are all that matter."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "تحتفظ الصياغة المنصفة بالقلق الحقيقي خلف الكلمات.",
+            "en": "A fair rewrite keeps the real concern behind the words."
+          },
+          "why": {
+            "ar": "غالبا توجد نقطة معقولة تحت المغالطات.",
+            "en": "There is often a reasonable point under the fallacies."
+          },
+          "wrong_why": {
+            "ar": "لأن القلق الحقيقي جزء من المغالطة.",
+            "en": "Because the real concern is part of the fallacy."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "يمكنني إعادة صياغة رأي بإنصاف وأنا لا أوافق عليه.",
+            "en": "I can rewrite a view fairly even if I disagree with it."
+          },
+          "why": {
+            "ar": "الإنصاف يعني الدقة وليس الموافقة.",
+            "en": "Fairness means accuracy, not agreement."
+          },
+          "wrong_why": {
+            "ar": "لأن المنصف يجب أن يغير رأيه.",
+            "en": "Because a fair person must change their mind."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "يسمى هذا النوع من الإنصاف غالبا مبدأ حسن الظن.",
+            "en": "This kind of fairness is often called the principle of charity."
+          },
+          "why": {
+            "ar": "نقرأ كلام الآخر بأحسن معنى معقول له.",
+            "en": "We read the other person's words in their best reasonable sense."
+          },
+          "wrong_why": {
+            "ar": "لأن المبدأ يعني التبرع بالمال.",
+            "en": "Because the principle means giving money."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "إعادة الصياغة بإنصاف تعني أنني أوافق عليها.",
+            "en": "Rewriting fairly means that I agree with it."
+          },
+          "why": {
+            "ar": "نتدرب على رأي نخالفه لنفهمه بدقة.",
+            "en": "We practise on a view we disagree with to understand it exactly."
+          },
+          "wrong_why": {
+            "ar": "لأن من يفهم رأيا يقبله دائما.",
+            "en": "Because anyone who understands a view always accepts it."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "بعد حذف المغالطات لا يبقى شيء للنقاش.",
+            "en": "After removing the fallacies, nothing is left to discuss."
+          },
+          "why": {
+            "ar": "قد يبقى قلق حقيقي يستحق النقاش.",
+            "en": "A real concern that deserves discussion often remains."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجة بلا مغالطة تصبح فارغة.",
+            "en": "Because an argument without fallacies is empty."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "الصياغة المنصفة تجعل الرأي أضعف ليسهل الرد عليه.",
+            "en": "A fair rewrite makes the view weaker so it is easy to answer."
+          },
+          "why": {
+            "ar": "هذا رجل القش، أما الإنصاف فيجعل الرأي في أفضل صورة.",
+            "en": "That is a straw man. Fairness shows the view at its best."
+          },
+          "wrong_why": {
+            "ar": "لأن الرأي الضعيف أقرب إلى الحقيقة.",
+            "en": "Because a weak view is closer to the truth."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "الصياغة المنصفة تحتفظ بالإهانات لأنها جزء من الأصل.",
+            "en": "A fair rewrite keeps the insults because they were in the original."
+          },
+          "why": {
+            "ar": "الإهانات ليست من أسباب الحجة فنحذفها.",
+            "en": "Insults are not reasons in the argument, so we cut them."
+          },
+          "wrong_why": {
+            "ar": "لأن حذف أي كلمة يغير المعنى كله.",
+            "en": "Because cutting any word changes the whole meaning."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الصياغة جيدة فقط إذا رفضها صاحب الرأي الأصلي.",
+            "en": "A rewrite is good only if the original speaker rejects it."
+          },
+          "why": {
+            "ar": "الاختبار الجيد أن يقبلها صاحبها كوصف عادل.",
+            "en": "A good test is that the speaker accepts it as a fair description."
+          },
+          "wrong_why": {
+            "ar": "لأن الرفض يدل على أنها دقيقة.",
+            "en": "Because a rejection shows that it is accurate."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "قد تضيف الصياغة المنصفة أسبابا جديدة لم يقصدها صاحب الرأي.",
+            "en": "A fair rewrite may add new reasons the speaker never meant."
+          },
+          "why": {
+            "ar": "الصياغة المنصفة تبقي أسباب صاحبها ولا تخترع غيرها.",
+            "en": "A fair rewrite keeps the speaker's reasons and does not invent others."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسباب الجديدة تجعل الحجة أقوى دائما.",
+            "en": "Because new reasons always make an argument stronger."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في مركب النيل: «الخائفون فقط يريدون مركبا أبطأ. إما نسرع أو نفوت الغروب.» أي صياغة منصفة؟",
+            "en": "On a Nile boat: 'Only scared people want a slower boat. Either we go fast or we miss the sunset.' Which rewrite is fair?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "المركب الأبطأ ممل ومتعب، فلا يجب أن يريده أحد.",
+                "en": "A slower boat is boring and tiring, so nobody should want it."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قد يفوتنا الغروب بمركب أبطأ، فلنتأكد من الوقت.",
+                "en": "A slower boat may miss the sunset, so let us check the time."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "المركب الأبطأ مناسب، فالسرعة لا تهم.",
+                "en": "A slower boat is fine, so speed does not matter."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "هذه الصياغة تحذف الاتهام والخيار الزائف وتبقي الغروب.",
+            "en": "This rewrite drops the attack and the false choice and keeps the sunset."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في مزرعة القرية قالت هالة: لنزرع طماطم أقل لأن سعرها قد يكون منخفضا هذا العام. أي صياغة منصفة؟",
+            "en": "On the village farm Hala said: let us plant fewer tomatoes, because the price may be low. Which restatement is fair?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "هالة تريد أن نتوقف عن الزراعة.",
+                "en": "Hala wants us to stop farming."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "هالة تظن أن الطماطم سيئة.",
+                "en": "Hala thinks tomatoes are bad."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "هالة تظن أن سعر الطماطم قد يكون منخفضا، فلنزرع أقل.",
+                "en": "Hala thinks the tomato price may be low, so we should plant fewer."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "هذه الصياغة تحفظ ما قالته هالة.",
+            "en": "This version keeps what Hala said."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في نادي الكورة: «من لم يلعب لا يفهم. إما نغير المدرب أو نخسر كل مباراة.» ما القلق الحقيقي؟",
+            "en": "At the football club: 'Whoever never played does not understand. Either we change the coach or we lose every match.' What is the real concern?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قد يحتاج الفريق إلى تدريب أفضل.",
+                "en": "The team may need better coaching."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "من لم يلعب أبدا لا يحق له الكلام عن الفريق.",
+                "en": "People who never played should not speak about the team."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "سيخسر النادي كل مباراة هذا الموسم على أي حال.",
+                "en": "The club will lose every match this season anyway."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "القلق الحقيقي هو النتائج، أما الباقي فمغالطات.",
+            "en": "The real concern is the results. The rest is fallacy."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "في المخبز: «الجميع يقول إن الخبز الجديد سيئ، فالخباز لا يصلح لعمله. إما نحذفه أو يرحل الزبائن.» أي صياغة منصفة؟",
+            "en": "At the bakery: 'Everyone says the new bread is bad, so the baker is useless. Either we remove it or customers leave.' Which rewrite is fair?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الزبائن يقولون إن الخبز سيئ، فالخباز لا قيمة له.",
+                "en": "Customers say the bread is bad, so the baker is worthless."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "بعض الزبائن لا يحبون الخبز الجديد، فلنسألهم لماذا.",
+                "en": "Some customers dislike the new bread, so let us ask why."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يجب حذف الخبز الجديد وإلا رحل كل الزبائن.",
+                "en": "The new bread must go, or all the customers will leave."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "هذه الصياغة تحذف الاتهام والخيار الزائف وتبقي ملاحظات الزبائن.",
+            "en": "This rewrite drops the attack and the false choice and keeps the customers' comments."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أعاد سامي صياغة رأي زميل بإنصاف لكنه ما زال يخالفه. هل هذا ممكن؟",
+            "en": "Sami rewrote a classmate's view fairly but still disagrees. Is that possible?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا، الإنصاف يعني الموافقة.",
+                "en": "No, fairness means agreeing."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لا، الاختلاف يعني أن الصياغة غير عادلة.",
+                "en": "No, disagreeing means the rewrite was unfair."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نعم، الإنصاف دقة وليس موافقة.",
+                "en": "Yes, fairness is about accuracy, not agreement."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "يمكن أن نفهم رأيا بدقة ونخالفه.",
+            "en": "We can understand a view exactly and still disagree."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "شطب طالب الإهانات من حجة وقال: لم يبق شيء. ماذا يفعل بعد ذلك؟",
+            "en": "A student crossed out the insults in an argument and said: nothing is left. What next?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يبحث عن القلق الحقيقي تحت الكلمات.",
+                "en": "Look for the real concern under the words."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يرفض الحجة كلها.",
+                "en": "Reject the whole argument."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يعيد كتابتها بأسباب من عنده.",
+                "en": "Rewrite it with reasons of their own."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "غالبا توجد نقطة معقولة تحت المغالطات.",
+            "en": "There is often a reasonable point under the fallacies."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات إعادة الصياغة المنصفة.",
+            "en": "Order the steps of a fair rewrite."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نقرأ الحجة الأصلية بعناية.",
+                "en": "Read the original argument carefully."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نشطب الإهانات والخيارات الزائفة.",
+                "en": "Cross out the attacks and false choices."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نجد القلق الحقيقي الذي بقي.",
+                "en": "Find the real concern that is left."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "نكتب الصيغة المنصفة بهذا القلق.",
+                "en": "Write the fair version using that concern."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطوات اختبار صياغتك.",
+            "en": "Order the steps to test your rewrite."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نكتب الصيغة المنصفة.",
+                "en": "Write the fair version."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نقرؤها ونبحث عن أي إهانة متبقية.",
+                "en": "Read it and look for any attack left over."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نسأل هل يقبلها صاحب الرأي الأصلي كوصف عادل.",
+                "en": "Ask if the original speaker would accept it as fair."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر ماذا يوجد تحت الكلمات.",
+          "en": "Look under the words."
+        },
+        {
+          "ar": "اشطب فقط ما يهاجم الأشخاص أو يحصر الخيارات.",
+          "en": "Cross out only what hits people or limits choices."
+        },
+        {
+          "ar": "اقرأ صيغتك كما يقرؤها صاحب الرأي.",
+          "en": "Read your version the way the speaker would."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ما القلق الحقيقي الذي وجدته اليوم؟",
+          "en": "What real concern did you find today?"
+        },
+        {
+          "ar": "أي رأي تخالفه ستعيد صياغته بإنصاف؟",
+          "en": "Which view you disagree with will you rewrite fairly?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "تقرير فحص في ورشة الروبوت",
+      "en": "Robot Workshop Report"
+    },
+    "stem": {
+      "ar": "يفحص نادي الروبوت منشورا مخترعا عن الروبوتات. رتب الخطوات: اكتب الصيغة المنصفة قبل أن تذكر الدليل اللازم.",
+      "en": "The robot club checks an invented post about robots. Order the steps. Write the fair version before you say what evidence is needed."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اكتب ادعاء المنشور والاستدلال المقدم له.",
+          "en": "Write the post's claim and the reasoning given for it."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "سم كل مغالطة واقتبس الكلمات التي تظهرها.",
+          "en": "Name each fallacy and quote the words that show it."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "اكتب صيغة منصفة للحجة بلا مغالطات.",
+          "en": "Write a fair version of the argument without fallacies."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "اذكر أي دليل يلزم لنحكم على الادعاء.",
+          "en": "Say what evidence is needed to judge the claim."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "كل خطوة تبني على السابقة.",
+        "en": "Each step builds on the one before."
+      },
+      {
+        "ar": "لا تعد كتابة ما لم تقرأه بعناية.",
+        "en": "Do not rewrite what you have not read closely."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "زيارة المتحف",
+        "en": "Museum visit"
+      },
+      "stem": {
+        "ar": "منشور يقول: تجاوزوا جولة المتحف، فالجميع يتجاوزها إذن هي مملة. ما أفضل خطوة تالية؟",
+        "en": "A post says: skip the museum tour, everyone skips it so it must be boring. What is the best next step?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نتجاوز الجولة لأن كثيرين يفعلون ذلك.",
+            "en": "Skip the tour because many people do."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نسأل أي أسباب أو أدلة حقيقية يقدمها المنشور.",
+            "en": "Ask what real reasons or evidence the post gives."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نحضر الجولة فقط لنثبت أن المنشور خاطئ.",
+            "en": "Join the tour only to prove the post wrong."
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "كثرة من يتجاوزون الجولة ليست دليلا، فنطلب سببا حقيقيا.",
+        "en": "A crowd is not evidence, so we ask for a real reason."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "مترو المدينة",
+        "en": "City metro"
+      },
+      "stem": {
+        "ar": "قال صديق: «من يريد خطا جديدا حالم. إما نصلح الخطوط القديمة أو لا نحصل على شيء.» ما أفضل صياغة منصفة؟",
+        "en": "A friend said: 'Anyone who wants a new line is a dreamer. Either we fix the old lines or we get nothing.' What is the best fair rewrite?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "الحالمون يريدون خطوطا جديدة، فلنصلح القديمة.",
+            "en": "Dreamers want new lines, so let us fix the old ones."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "يجب ألا تبني المدينة شيئا جديدا لسنوات كثيرة.",
+            "en": "The city must not build anything new for many years."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "قد يكلف الخط الجديد الإصلاحات، فلنتأكد كيف ندفع.",
+            "en": "A new line may cost repairs, so let us check how to pay."
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "هذه الصياغة تحذف الاتهام والخيار الزائف وتبقي القلق من التكلفة.",
+        "en": "This rewrite drops the attack and the false choice and keeps the worry about cost."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صنف العبارات",
+      "en": "Sort the statements"
+    },
+    "stem": {
+      "ar": "صنف كل عبارة: مغالطة أم استدلال منصف.",
+      "en": "Sort each statement: fallacy or fair reasoning."
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "مغالطة",
+          "en": "Fallacy"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "استدلال منصف",
+          "en": "Fair reasoning"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "لا تسمعوا فكرة نادية، فنادية جديدة هنا.",
+          "en": "Do not listen to Nadia's idea, Nadia is new here."
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "تأخرت الحافلة مرتين هذا الأسبوع، فلنسأل السائق عن السبب.",
+          "en": "The bus was late twice this week, so let us ask the driver why."
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "يقول بعض الطلاب إنهم متعبون من الواجب، فلنسأل كم يستغرق من وقت.",
+          "en": "Some students say homework tires them, so let us ask how long it takes."
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "الجميع يشتري هذا الهاتف، إذن هو جيد.",
+          "en": "Everyone is buying this phone, so it must be good."
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "إما أن نشتري هذه الحقيبة أو لا يكون لنا حقيبة مدرسية.",
+          "en": "Either we buy this bag or we have no school bag at all."
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "يذكر التقرير 30 طالبا خرجوا مبكرا ويعرض التواريخ.",
+          "en": "The report lists 30 students who left early and shows the dates."
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m4",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m3",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "اقرأ كل عبارة واسأل: هل يوجد سبب حقيقي؟",
+        "en": "Read each statement and ask: is there a real reason?"
+      },
+      {
+        "ar": "الاستدلال المنصف يطلب سببا أو يقدمه.",
+        "en": "Fair reasoning asks for a reason or gives one."
+      }
+    ]
+  }
+}

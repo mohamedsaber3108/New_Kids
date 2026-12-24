@@ -1,0 +1,771 @@
+{
+ "domain": "ent",
+ "level": 14,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L14.s1",
+   "name": {
+    "ar": "يصمم استبيانًا",
+    "en": "Design a survey"
+   },
+   "card": {
+    "skill_id": "ent.L14.s1",
+    "key_idea_en": "A well-designed survey has a clear goal, short neutral questions, one idea per question, balanced answer choices, and a sample that matches the target customers.",
+    "key_idea_ar": "الاستبيان الجيد له هدف واضح وأسئلة قصيرة محايدة، وفكرة واحدة في كل سؤال، واختيارات متوازنة، وعينة تشبه العملاء المستهدفين.",
+    "why_it_matters_en": "Bad questions give misleading data and lead to bad decisions.",
+    "why_it_matters_ar": "الأسئلة السيئة تعطي بيانات مضللة وتقود لقرارات خاطئة.",
+    "vocabulary": [
+     {
+      "en": "survey",
+      "ar": "استبيان"
+     },
+     {
+      "en": "leading question",
+      "ar": "سؤال موجِّه"
+     },
+     {
+      "en": "double-barrelled",
+      "ar": "سؤال مزدوج"
+     },
+     {
+      "en": "sample",
+      "ar": "عينة"
+     },
+     {
+      "en": "neutral",
+      "ar": "محايد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What makes a question 'open'?",
+     "question_ar": "ما الذي يجعل السؤال مفتوحًا؟",
+     "expected": "it lets people answer in their own words"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L14.s1.1",
+      "belief_en": "'Don't you agree healthy snacks are great?' is fine.",
+      "belief_ar": "سؤال 'ألا توافق أن الوجبات الصحية رائعة؟' مناسب.",
+      "fix_en": "That is a leading question; ask 'How important is a healthy snack to you? (1-5)'."
+     },
+     {
+      "id": "mc.ent.L14.s1.2",
+      "belief_en": "'Is the box tasty and cheap?' is one question.",
+      "belief_ar": "'هل العلبة لذيذة ورخيصة؟' سؤال واحد.",
+      "fix_en": "Split into two questions; people may think tasty but not cheap."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Fix this question: 'Would you buy our amazing cheap snack box?'",
+     "steps_en": [
+      "Remove praise words: 'amazing'.",
+      "Split price from interest.",
+      "New: 'How likely are you to buy a snack box for 25 pounds? (very / somewhat / not)'."
+     ],
+     "answer_en": "A neutral, single-idea question with balanced choices.",
+     "summary_ar": "نحذف كلمات المدح ونفصل السعر: 'ما مدى احتمال شرائك علبة بـ 25 جنيهًا؟'"
+    },
+    "concrete_representation": "Question cards to sort into good/needs-fixing, then rewriting, then a pilot with 3 classmates.",
+    "transfer_contexts": [
+     "Survey on preferred school-club times.",
+     "Survey on interest in a sim recycling service."
+    ],
+    "mastery_evidence": [
+     "Writes 5-8 neutral questions linked to a goal.",
+     "Identifies and fixes leading and double-barrelled questions.",
+     "Pilots the survey before using it."
+    ],
+    "accuracy_notes": [
+     "Surveys in the app are simulated; never collect names or contact details of real children.",
+     "EntreComp: Spotting opportunities."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Valuing ideas"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L14.s2",
+   "name": {
+    "ar": "يحلل الردود",
+    "en": "Analyze responses"
+   },
+   "card": {
+    "skill_id": "ent.L14.s2",
+    "key_idea_en": "Analysing survey responses means counting answers, turning them into percentages, comparing groups, and stating what the data does and does not show.",
+    "key_idea_ar": "تحليل ردود الاستبيان يعني عدّ الإجابات وتحويلها إلى نسب مئوية ومقارنة المجموعات وذكر ما تُظهره البيانات وما لا تُظهره.",
+    "why_it_matters_en": "Clear analysis turns opinions into evidence for decisions.",
+    "why_it_matters_ar": "التحليل الواضح يحوّل الآراء إلى أدلة للقرارات.",
+    "vocabulary": [
+     {
+      "en": "response",
+      "ar": "رد"
+     },
+     {
+      "en": "percentage",
+      "ar": "نسبة مئوية"
+     },
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     },
+     {
+      "en": "finding",
+      "ar": "نتيجة"
+     },
+     {
+      "en": "limitation",
+      "ar": "حد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 30 out of 80 as a percentage?",
+     "question_ar": "كم نسبة 30 من 80؟",
+     "expected": "37.5%"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L14.s2.1",
+      "belief_en": "'Would buy' answers equal real sales.",
+      "belief_ar": "من قال 'سأشتري' سيشتري فعلًا.",
+      "fix_en": "Stated intent is usually higher than real buying; treat it as an upper estimate."
+     },
+     {
+      "id": "mc.ent.L14.s2.2",
+      "belief_en": "A higher count in one group always means that group likes it more.",
+      "belief_ar": "العدد الأكبر يعني إعجابًا أكبر.",
+      "fix_en": "Compare percentages when group sizes differ."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "80 sim responses: 30 'very likely', 26 'somewhat', 24 'not likely'. 50 were parents (20 very likely), 30 students (10 very likely).",
+     "steps_en": [
+      "Very likely overall: 30 ÷ 80 = 37.5%.",
+      "Parents: 20 ÷ 50 = 40%; students: 10 ÷ 30 ≈ 33.3%.",
+      "Parents are a little more interested; intent may overstate real sales."
+     ],
+     "answer_en": "37.5% very likely; parents 40% vs students about 33%.",
+     "summary_ar": "37.5% محتمل جدًا، والآباء 40% مقابل الطلاب حوالي 33%."
+    },
+    "concrete_representation": "Tally tables to bar charts, then percentage tables, then a written finding with a limitation.",
+    "transfer_contexts": [
+     "Analysing a class vote on trip destinations.",
+     "Analysing feedback on a sim product test."
+    ],
+    "mastery_evidence": [
+     "Computes percentages correctly.",
+     "Compares groups fairly.",
+     "States one finding and one limitation."
+    ],
+    "accuracy_notes": [
+     "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+     "Responses are fictional."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Valuing ideas",
+     "EntreComp 2016: Spotting opportunities",
+     "CCSS 6.RP.A.3c"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L14.s3",
+   "name": {
+    "ar": "يدرس المنافسين",
+    "en": "Study competitors"
+   },
+   "card": {
+    "skill_id": "ent.L14.s3",
+    "key_idea_en": "Studying competitors means comparing who else meets the same need on price, quality, convenience and experience, to find a gap you can fill honestly.",
+    "key_idea_ar": "دراسة المنافسين تعني مقارنة من يلبي الحاجة نفسها في السعر والجودة والسهولة والتجربة، لإيجاد فجوة يمكن ملؤها بأمانة.",
+    "why_it_matters_en": "Knowing competitors helps you offer something different and fair.",
+    "why_it_matters_ar": "معرفة المنافسين تساعد على تقديم شيء مختلف وعادل.",
+    "vocabulary": [
+     {
+      "en": "competitor",
+      "ar": "منافس"
+     },
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     },
+     {
+      "en": "gap",
+      "ar": "فجوة"
+     },
+     {
+      "en": "advantage",
+      "ar": "ميزة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name an alternative to a snack box for students.",
+     "question_ar": "اذكر بديلًا لعلبة الوجبات للطلاب.",
+     "expected": "e.g. school canteen, home sandwich"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L14.s3.1",
+      "belief_en": "We have no competitors.",
+      "belief_ar": "ليس لدينا منافسون.",
+      "fix_en": "The alternative people use now (home sandwich, canteen) is the competition."
+     },
+     {
+      "id": "mc.ent.L14.s3.2",
+      "belief_en": "Beat competitors by criticising them.",
+      "belief_ar": "نتفوق بانتقاد المنافسين.",
+      "fix_en": "Compete by being better for the customer; speak honestly."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Compare the sim snack box with the canteen and home sandwiches.",
+     "steps_en": [
+      "Canteen: 20 pounds, convenient, few healthy choices.",
+      "Home sandwich: about 10 pounds, healthy, needs morning time.",
+      "Snack box: 25 pounds, healthy, no morning work."
+     ],
+     "answer_en": "Gap: healthy and no morning effort; justify the higher price by saved time.",
+     "summary_ar": "الفجوة: طعام صحي دون جهد صباحي، وهذا يبرر السعر الأعلى قليلًا."
+    },
+    "concrete_representation": "A comparison grid with ticks and prices, then a positioning sentence.",
+    "transfer_contexts": [
+     "Comparing sim tutoring options.",
+     "Comparing bike-repair options in a sim neighbourhood."
+    ],
+    "mastery_evidence": [
+     "Builds a comparison table with at least 3 criteria.",
+     "Identifies a real gap.",
+     "Describes competitors fairly."
+    ],
+    "accuracy_notes": [
+     "Prices are illustrative 2026 estimates; say 'about'.",
+     "No negative claims about real named businesses.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+    ],
+    "source_refs": [
+     "EntreComp 2016: Spotting opportunities",
+     "EntreComp 2016: Ethical and sustainable thinking"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L14.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L14.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L14.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L14.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L14.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L14.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+    "Responses are fictional."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L14.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+    "Responses are fictional."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L14.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+    "Responses are fictional."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L14.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+    "Responses are fictional."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L14.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Prices are illustrative 2026 estimates; say 'about'.",
+    "No negative claims about real named businesses.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L14.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Prices are illustrative 2026 estimates; say 'about'.",
+    "No negative claims about real named businesses.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L14.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Prices are illustrative 2026 estimates; say 'about'.",
+    "No negative claims about real named businesses.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L14.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Prices are illustrative 2026 estimates; say 'about'.",
+    "No negative claims about real named businesses.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L14.s1",
+    "ent.L14.s2",
+    "ent.L14.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities.",
+    "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+    "Responses are fictional.",
+    "Prices are illustrative 2026 estimates; say 'about'.",
+    "No negative claims about real named businesses.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L14.s1",
+    "ent.L14.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "accuracy_notes": [
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities.",
+    "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+    "Responses are fictional."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L14.s3",
+    "ent.L14.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "accuracy_notes": [
+    "Prices are illustrative 2026 estimates; say 'about'.",
+    "No negative claims about real named businesses.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice.",
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L14.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L14.s1",
+    "ent.L14.s2",
+    "ent.L14.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Surveys in the app are simulated; never collect names or contact details of real children.",
+    "EntreComp: Spotting opportunities.",
+    "30 + 26 + 24 = 80; 30/80 = 37.5%; 20/50 = 40%; 10/30 ≈ 33.3%.",
+    "Responses are fictional.",
+    "Prices are illustrative 2026 estimates; say 'about'.",
+    "No negative claims about real named businesses.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  }
+ ]
+}
