@@ -1,0 +1,1726 @@
+{
+  "domain": "code",
+  "level": 14,
+  "skills": {
+    "code.L14.s1": {
+      "intro": {
+        "ar": "القائمة تخزن قيما كثيرة بالترتيب تحت اسم واحد.",
+        "en": "A list stores many values in order under one name."
+      },
+      "worked": {
+        "ar": "قائمة الفواكه فيها المانجو والجوافة والبلح. الموقع 0 هو المانجو، وبعد إضافة التين صارت 4 عناصر.",
+        "en": "The fruits list holds mango, guava, and dates. Index 0 is mango; after adding figs there are 4 items."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "القائمة تخزن قيما كثيرة بالترتيب تحت اسم واحد.",
+            "en": "A list stores many values in order under one name."
+          },
+          "why": {
+            "ar": "هكذا يتعامل برنامج واحد مع فصل كامل أو قائمة طعام.",
+            "en": "One program can then handle a whole class or a menu."
+          },
+          "wrong_why": {
+            "ar": "لأن القائمة تحمل قيما من نوع واحد فقط.",
+            "en": "Because a list can hold only values of one kind."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "العنصر الأول في القائمة في الموقع 0.",
+            "en": "The first item of a list is at index 0."
+          },
+          "why": {
+            "ar": "بايثون تبدأ عد المواقع من 0.",
+            "en": "Python starts counting positions at 0."
+          },
+          "wrong_why": {
+            "ar": "لأن الموقع 0 محجوز لاسم القائمة.",
+            "en": "Because index 0 is reserved for the list name."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "في قائمة الفواكه، الموقع 0 هو المانجو.",
+            "en": "In the fruits list, index 0 is mango."
+          },
+          "why": {
+            "ar": "المانجو هو العنصر الأول.",
+            "en": "Mango is the first item."
+          },
+          "wrong_why": {
+            "ar": "لأن المانجو أضيف أخيرا.",
+            "en": "Because mango was added last."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "في قائمة من 3 عناصر، آخر عنصر في الموقع 2.",
+            "en": "In a list of 3 items, the last item is at index 2."
+          },
+          "why": {
+            "ar": "آخر موقع يساوي الطول ناقص 1.",
+            "en": "The last index is the length minus 1."
+          },
+          "wrong_why": {
+            "ar": "لأن آخر موقع يساوي الطول.",
+            "en": "Because the last index equals the length."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "بعد إضافة التين صارت القائمة 4 عناصر.",
+            "en": "After adding figs, the list has 4 items."
+          },
+          "why": {
+            "ar": "الإضافة تضع عنصرا واحدا في النهاية.",
+            "en": "Append adds one item to the end."
+          },
+          "wrong_why": {
+            "ar": "لأن الإضافة تستبدل العنصر الأول.",
+            "en": "Because append replaces the first item."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "بعد إضافة التين، يكون التين في الموقع 3.",
+            "en": "After adding figs, figs is at index 3."
+          },
+          "why": {
+            "ar": "أضيف بعد العناصر الثلاثة في المواقع 0 و1 و2.",
+            "en": "It was added after the three items at 0, 1, and 2."
+          },
+          "wrong_why": {
+            "ar": "لأن العناصر الجديدة تذهب إلى الموقع 0.",
+            "en": "Because new items go to index 0."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "العنصر الأول في القائمة في الموقع 1.",
+            "en": "The first item of a list is at index 1."
+          },
+          "why": {
+            "ar": "عد المواقع يبدأ من 0.",
+            "en": "Index counting starts at 0."
+          },
+          "wrong_why": {
+            "ar": "لأن الناس يعدون من 1.",
+            "en": "Because people count from 1."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "في قائمة من 3 عناصر يوجد عنصر في الموقع 3.",
+            "en": "A list of 3 items has an item at index 3."
+          },
+          "why": {
+            "ar": "المواقع 0 و1 و2، والموقع 3 يعطي خطأ.",
+            "en": "The indexes are 0, 1, and 2; index 3 gives an IndexError."
+          },
+          "wrong_why": {
+            "ar": "لأن الطول 3 هو موقع أيضا.",
+            "en": "Because the length 3 is also an index."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "القائمة تحمل قيمة واحدة في كل وقت.",
+            "en": "A list can hold only one value at a time."
+          },
+          "why": {
+            "ar": "القائمة تحمل قيما كثيرة بالترتيب.",
+            "en": "A list holds many values in order."
+          },
+          "wrong_why": {
+            "ar": "لأن القائمة مجرد متغير.",
+            "en": "Because a list is just a variable."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "طول قائمة فيها 3 فواكه يساوي 2، لأن آخر موقع هو 2.",
+            "en": "The length of a list of 3 fruits is 2, because the last index is 2."
+          },
+          "why": {
+            "ar": "الطول يعد كل العناصر، فهو 3.",
+            "en": "Length counts all items, so it is 3."
+          },
+          "wrong_why": {
+            "ar": "لأن الطول يعد موقع آخر عنصر.",
+            "en": "Because length counts the index of the last item."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الإضافة تضع العنصر في بداية القائمة.",
+            "en": "Append adds an item at the start of the list."
+          },
+          "why": {
+            "ar": "الإضافة تضع العنصر في النهاية.",
+            "en": "Append adds to the end."
+          },
+          "wrong_why": {
+            "ar": "لأن العناصر الجديدة تأتي أولا دائما.",
+            "en": "Because new items always come first."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "قائمة بايثون يجب أن تحمل نوعا واحدا من القيم.",
+            "en": "A Python list must hold values of one type only."
+          },
+          "why": {
+            "ar": "القوائم تستطيع حمل أنواع مختلطة.",
+            "en": "Lists can hold mixed types."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون تفحص الأنواع بصرامة في القوائم.",
+            "en": "Because Python checks types strictly in lists."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "قائمة فيها المانجو والجوافة والبلح. ما العنصر في الموقع 1؟",
+            "en": "A list holds mango, guava, and dates. What is the item at index 1?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "المانجو",
+                "en": "Mango"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الجوافة",
+                "en": "Guava"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "البلح",
+                "en": "Dates"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الموقع 1 هو العنصر الثاني.",
+            "en": "Index 1 is the second item."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "قائمة فيها 4 عناصر. ما موقع آخر عنصر؟",
+            "en": "A list has 4 items. What is the index of the last item?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "4",
+                "en": "4"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "2",
+                "en": "2"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "3",
+                "en": "3"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "آخر موقع يساوي الطول ناقص 1.",
+            "en": "The last index is the length minus 1."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "ماذا يعطي الطول لقائمة فيها 5 عناصر؟",
+            "en": "What does the length give for a list of 5 items?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "5",
+                "en": "5"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "4",
+                "en": "4"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "6",
+                "en": "6"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الطول يعد كل العناصر.",
+            "en": "Length counts all the items."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "قائمة فيها 3 عناصر، ونطلب العنصر في الموقع 3. ماذا يحدث؟",
+            "en": "A list has 3 items, and we ask for the item at index 3. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نحصل على آخر عنصر",
+                "en": "We get the last item"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "خطأ: لا يوجد هذا الموقع",
+                "en": "An error: no such index"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نحصل على أول عنصر",
+                "en": "We get the first item"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "المواقع تنتهي عند 2.",
+            "en": "The indexes end at 2."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي إجراء يضع التين بعد آخر عنصر؟",
+            "en": "Which action puts figs after the last item?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "إضافة التين إلى القائمة",
+                "en": "Append figs to the list"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "وضع التين في الموقع 0 فقط",
+                "en": "Put figs at index 0 only"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "استبدال المانجو بالتين",
+                "en": "Replace mango with figs"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الإضافة تضع العنصر في النهاية.",
+            "en": "Append puts the item at the end."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "أي جملة عن القوائم صحيحة؟",
+            "en": "Which sentence about lists is true?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "العنصر الأول في الموقع 1",
+                "en": "The first item is at index 1"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "القائمة تحمل قيمة واحدة",
+                "en": "A list holds one value"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "القائمة تحمل أنواعا مختلطة",
+                "en": "A list can hold mixed types"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "القوائم تحمل أنواعا مختلطة.",
+            "en": "Lists can hold mixed types."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات بناء قائمة وقراءتها.",
+            "en": "Order the steps to build and read a list."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أنشئ قائمة فيها ثلاث فواكه.",
+                "en": "Create a list with three fruits."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "عد العناصر بالطول: 3.",
+                "en": "Count the items with the length: 3."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أضف فاكهة أخرى إلى النهاية.",
+                "en": "Add one more fruit to the end."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "بعد الإضافة، عد مرة أخرى بالطول: 4.",
+                "en": "After adding, count again with the length: 4."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب كيف تجد آخر موقع.",
+            "en": "Order how to find the last index."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "عد العناصر بالطول.",
+                "en": "Count the items with the length."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اطرح 1 من الطول.",
+                "en": "Subtract 1 from the length."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "استخدم الناتج كموقع.",
+                "en": "Use the result as the index."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في صينية بيض أكوابها مرقمة.",
+          "en": "Think about an egg tray with numbered cups."
+        },
+        {
+          "ar": "فكر كيف نعد المواقع وكيف نعد العناصر.",
+          "en": "Think about how we count positions and how we count items."
+        },
+        {
+          "ar": "فكر أين يذهب العنصر الجديد.",
+          "en": "Think about where a new item goes."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي قائمة تفيدك في البيت؟",
+          "en": "Which list would help you at home?"
+        },
+        {
+          "ar": "أي قائمة ستبنيها لصفك الدراسي؟",
+          "en": "Which list would you build for your class?"
+        }
+      ]
+    },
+    "code.L14.s2": {
+      "intro": {
+        "ar": "التكرار يمر على كل عنصر في القائمة بالترتيب.",
+        "en": "A for loop can visit each item of a list in order."
+      },
+      "worked": {
+        "ar": "الأسعار 5 و10 و15. التكرار يضيف كل سعر إلى المجموع، فيصير 30.",
+        "en": "The prices are 5, 10, and 15. The loop adds each price to the total, so it becomes 30."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "التكرار يمر على كل عنصر في القائمة بالترتيب.",
+            "en": "A for loop can visit each item of a list in order."
+          },
+          "why": {
+            "ar": "يتم العمل نفسه لكل عنصر.",
+            "en": "The same work is done for every item."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار يختار عنصرا عشوائيا.",
+            "en": "Because a for loop picks one item at random."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "متغير التكرار يحمل قيمة العنصر في كل دورة.",
+            "en": "The loop variable holds the value of the item in each round."
+          },
+          "why": {
+            "ar": "في الدورة 1 يحمل 5، ثم 10، ثم 15.",
+            "en": "In round 1 it holds 5, then 10, then 15."
+          },
+          "wrong_why": {
+            "ar": "لأنه يحمل رقم الموقع.",
+            "en": "Because it holds the position number."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "المجموع يبدأ من 0 قبل التكرار.",
+            "en": "The total starts at 0 before the loop."
+          },
+          "why": {
+            "ar": "بعدها يضاف إليه كل سعر.",
+            "en": "Then each price is added to it."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار يضبط المجموع في بداية كل دورة.",
+            "en": "Because the loop sets the total at the start of each round."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "سطر المجموع = المجموع + السعر يضيف العنصر الحالي.",
+            "en": "The line total = total + price adds the current item."
+          },
+          "why": {
+            "ar": "بعد 5 و10 و15 يكبر المجموع: 5 ثم 15 ثم 30.",
+            "en": "After 5, 10, and 15 the total grows: 5, 15, 30."
+          },
+          "wrong_why": {
+            "ar": "لأنه يستبدل المجموع بالسعر.",
+            "en": "Because it replaces the total with the price."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "للأسعار 5 و10 و15 يكون المجموع النهائي 30.",
+            "en": "For prices 5, 10, and 15 the final total is 30."
+          },
+          "why": {
+            "ar": "5 + 10 + 15 = 30.",
+            "en": "5 + 10 + 15 = 30."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار يضيف السعر الأول والأخير فقط.",
+            "en": "Because the loop adds only the first and last prices."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "المرور على القائمة يحول كودا طويلا إلى سطور قليلة.",
+            "en": "Looping over a list turns long repeated code into a few lines."
+          },
+          "why": {
+            "ar": "تكرار واحد يعالج كل العناصر.",
+            "en": "One loop handles every item."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار يجعل القائمة أقصر.",
+            "en": "Because loops make the list shorter."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "في المرور على الأسعار، متغير التكرار هو رقم الموقع.",
+            "en": "In a loop over prices, the loop variable is the position number."
+          },
+          "why": {
+            "ar": "يحمل القيم 5 و10 و15، وليس 0 و1 و2.",
+            "en": "It holds the values 5, 10, 15, not 0, 1, 2."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون ترقم كل متغير تكرار.",
+            "en": "Because Python numbers every loop variable."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "يجب ضبط المجموع على 0 داخل التكرار.",
+            "en": "The total should be reset to 0 inside the loop."
+          },
+          "why": {
+            "ar": "هذا يبقي آخر عنصر فقط؛ نضبطه قبل التكرار.",
+            "en": "That keeps only the last item; reset it above the loop."
+          },
+          "wrong_why": {
+            "ar": "لأن كل دورة تحتاج بداية جديدة.",
+            "en": "Because each round needs a fresh start."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "المجموع النهائي للأسعار 5 و10 و15 هو 15.",
+            "en": "The final total for 5, 10, and 15 is 15."
+          },
+          "why": {
+            "ar": "هو 30: مجموع الثلاثة.",
+            "en": "It is 30: the sum of all three."
+          },
+          "wrong_why": {
+            "ar": "لأن آخر سعر فقط يحسب.",
+            "en": "Because only the last price counts."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "التكرار على القائمة يتخطى العنصر الأول.",
+            "en": "A loop over a list skips the first item."
+          },
+          "why": {
+            "ar": "يزور كل عنصر، ويبدأ بالأول.",
+            "en": "It visits every item, starting with the first."
+          },
+          "wrong_why": {
+            "ar": "لأن الموقع 0 ليس عنصرا حقيقيا.",
+            "en": "Because index 0 is not a real item."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "يمكن استخدام المجموع في التكرار من دون قيمة بداية.",
+            "en": "The total can be used in the loop without a start value."
+          },
+          "why": {
+            "ar": "يحتاج قيمة بداية هي 0 أولا.",
+            "en": "It needs a start value of 0 first."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون تبدأ كل متغير من 0.",
+            "en": "Because Python starts every variable at 0."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "يتوقف التكرار فور إضافة أول سعر.",
+            "en": "The loop stops as soon as it has added the first price."
+          },
+          "why": {
+            "ar": "يزور كل عنصر في القائمة.",
+            "en": "It visits every item in the list."
+          },
+          "wrong_why": {
+            "ar": "لأن إضافة سعر واحد تنهي العمل.",
+            "en": "Because adding one price completes the job."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "الأسعار 4 و6 و10. كم المجموع؟",
+            "en": "The prices are 4, 6, and 10. What is the total?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "10",
+                "en": "10"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "16",
+                "en": "16"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "20",
+                "en": "20"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "4 + 6 + 10 = 20.",
+            "en": "4 + 6 + 10 = 20."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "أين نضع ضبط المجموع على 0؟",
+            "en": "Where does total = 0 go?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قبل التكرار",
+                "en": "Before the loop"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "داخل التكرار في أوله",
+                "en": "Inside the loop at the start"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "بعد التكرار",
+                "en": "After the loop"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "يجب أن يبدأ المجموع قبل أن يضاف إليه.",
+            "en": "The total must start before anything is added."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "نمر على القائمة 5 و10 و15. ماذا يحمل متغير التكرار في الدورة 2؟",
+            "en": "We loop over the list 5, 10, 15. What does the loop variable hold in round 2?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "1",
+                "en": "1"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "10",
+                "en": "10"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "5",
+                "en": "5"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الدورة 2 تزور العنصر الثاني.",
+            "en": "Round 2 visits the second item."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "التكرار يمر على كل سعر، لكن المجموع يصير آخر سعر فقط. ما الخطأ المحتمل؟",
+            "en": "A loop visits each price, but the total ends as only the last price. What is the likely bug?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦السطر هو المجموع = السعر⁩",
+                "en": "⁦The line is total = price⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "القائمة فارغة",
+                "en": "The list is empty"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "التكرار يعمل مرتين",
+                "en": "The loop runs twice"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "هذا السطر يستبدل المجموع في كل دورة.",
+            "en": "That line replaces the total in every round."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي سطر يضيف السعر الحالي إلى المجموع؟",
+            "en": "Which line adds the current price to the total?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦المجموع = السعر⁩",
+                "en": "⁦total = price⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦المجموع = المجموع + السعر⁩",
+                "en": "⁦total = total + price⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦السعر = المجموع⁩",
+                "en": "⁦price = total⁩"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "القيمة الجديدة هي القديمة زائد السعر.",
+            "en": "The new value is the old one plus the price."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "كم دورة يعملها التكرار على قائمة فيها 6 عناصر؟",
+            "en": "How many rounds does a loop over a list of 6 items make?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "6",
+                "en": "6"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "5",
+                "en": "5"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "7",
+                "en": "7"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "دورة لكل عنصر.",
+            "en": "One round for each item."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "القائمة فيها 5 و10 و15. رتب خطوات البرنامج.",
+            "en": "The list holds 5, 10, and 15. Order the program steps."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اضبط المجموع على 0 قبل التكرار.",
+                "en": "Set the total to 0 before the loop."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "في كل دورة أضف السعر إلى المجموع.",
+                "en": "In each round, add the price to the total."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "بعد التكرار اطبع المجموع.",
+                "en": "After the loop, print the total."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يحدث أثناء عمل التكرار.",
+            "en": "Order what happens as the loop runs."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "المجموع 0.",
+                "en": "The total is 0."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "السعر 5: المجموع يصير 5.",
+                "en": "Price 5: the total becomes 5."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "السعر 10: المجموع يصير 15.",
+                "en": "Price 10: the total becomes 15."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "السعر 15: المجموع يصير 30.",
+                "en": "Price 15: the total becomes 30."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يستقبله متغير التكرار في كل دورة.",
+          "en": "Think about what the loop variable receives in each round."
+        },
+        {
+          "ar": "فكر في قيمة المجموع في الدورة الأولى.",
+          "en": "Think about the value the total has in the first round."
+        },
+        {
+          "ar": "فكر فيما يتغير في كل دورة.",
+          "en": "Think about what changes in each round."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أين تجمع قيما في حياتك؟",
+          "en": "Where do you add up values in your life?"
+        },
+        {
+          "ar": "ما القائمة التي تحب أن تمر عليها؟",
+          "en": "Which list would you like to loop over?"
+        }
+      ]
+    },
+    "code.L14.s3": {
+      "intro": {
+        "ar": "للبحث في قائمة نفحص العناصر واحدا واحدا.",
+        "en": "To search a list, we check the items one by one."
+      },
+      "worked": {
+        "ar": "القائمة: القاهرة والأقصر وأسوان وسيوة. البحث عن أسوان ينجح بعد 3 فحوص، ولا تفحص سيوة أبدا.",
+        "en": "The list is Cairo, Luxor, Aswan, Siwa. The search for Aswan succeeds after 3 checks, and Siwa is never checked."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "البحث يفحص العناصر واحدا واحدا.",
+            "en": "A search checks the items one by one."
+          },
+          "why": {
+            "ar": "يبحث عن تطابق في كل عنصر.",
+            "en": "It looks for a match in each item."
+          },
+          "wrong_why": {
+            "ar": "لأنه يقفز مباشرة إلى العنصر الصحيح.",
+            "en": "Because it jumps straight to the right item."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "نقرر غير موجود بعد فحص كل العناصر فقط.",
+            "en": "We decide not found only after checking all items."
+          },
+          "why": {
+            "ar": "قد يتطابق عنصر لاحق.",
+            "en": "A later item may still match."
+          },
+          "wrong_why": {
+            "ar": "لأن أول عنصر غير مطابق يثبت أن المطلوب غير موجود.",
+            "en": "Because the first non-match proves it is missing."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "علامة الوجود تبدأ خاطئة وتصبح صحيحة عند التطابق.",
+            "en": "A found flag starts as False and becomes True on a match."
+          },
+          "why": {
+            "ar": "بعد التكرار نفحص العلامة.",
+            "en": "After the loop we check the flag."
+          },
+          "wrong_why": {
+            "ar": "لأن العلامة تبدأ صحيحة.",
+            "en": "Because the flag starts as True."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "أمر الإيقاف يوقف التكرار بعد العثور على العنصر.",
+            "en": "Break stops the loop once the item is found."
+          },
+          "why": {
+            "ar": "العناصر الباقية لا تحتاج فحصا.",
+            "en": "The remaining items need no check."
+          },
+          "wrong_why": {
+            "ar": "لأن الإيقاف يحذف القائمة.",
+            "en": "Because break deletes the list."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "البحث عن أسوان في المثال يأخذ 3 فحوص.",
+            "en": "Searching for Aswan takes 3 checks in the example."
+          },
+          "why": {
+            "ar": "القاهرة ثم الأقصر ثم أسوان.",
+            "en": "Cairo, then Luxor, then Aswan."
+          },
+          "wrong_why": {
+            "ar": "لأن التكرار يفحص المدن الـ 4 كلها أولا.",
+            "en": "Because the loop checks all 4 cities first."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "يجب أن تتطابق النصوص تماما، بما في ذلك حالة الأحرف.",
+            "en": "Strings must match exactly, including capital letters."
+          },
+          "why": {
+            "ar": "كلمة بحرف صغير تختلف عن كلمة بحرف كبير.",
+            "en": "A lowercase word is not the same as a capitalised one."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون تتجاهل الأحرف الكبيرة في البحث.",
+            "en": "Because Python ignores capital letters when searching."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "طباعة غير موجود داخل التكرار لكل عنصر غير مطابق تعطي نتيجة صحيحة.",
+            "en": "Printing 'not found' inside the loop for each non-match gives a correct result."
+          },
+          "why": {
+            "ar": "ستطبع لكل عنصر غير مطابق؛ نفحص بعد التكرار.",
+            "en": "It would print for every non-matching item; we check after the loop."
+          },
+          "wrong_why": {
+            "ar": "لأن كل عنصر غير مطابق يثبت أن المطلوب غير موجود.",
+            "en": "Because each non-match proves the item is missing."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "البحث يجب أن يفحص القائمة كلها دائما.",
+            "en": "A search must always check the whole list."
+          },
+          "why": {
+            "ar": "أمر الإيقاف يوقفنا عند العثور على العنصر.",
+            "en": "Break lets us stop once the item is found."
+          },
+          "wrong_why": {
+            "ar": "لأن الحاسوب يجب أن يزور كل عنصر.",
+            "en": "Because the computer must visit every item."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "علامة الوجود تبدأ صحيحة.",
+            "en": "The found flag starts as True."
+          },
+          "why": {
+            "ar": "تبدأ خاطئة وتتغير عند العثور فقط.",
+            "en": "It starts False and changes only when found."
+          },
+          "wrong_why": {
+            "ar": "لأننا نفترض أن العنصر موجود.",
+            "en": "Because we assume the item is there."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "في المثال، تفحص سيوة قبل أسوان.",
+            "en": "In the example, Siwa is checked before Aswan."
+          },
+          "why": {
+            "ar": "العناصر تفحص بالترتيب، وسيوة في آخر القائمة.",
+            "en": "Items are checked in order; Siwa comes last."
+          },
+          "wrong_why": {
+            "ar": "لأن البحث يبدأ من النهاية.",
+            "en": "Because the search starts from the end."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "البحث عن كلمة بحرف صغير يجد كلمة بحرف كبير.",
+            "en": "Searching for a lowercase word finds the capitalised one."
+          },
+          "why": {
+            "ar": "حالة الأحرف يجب أن تتطابق تماما.",
+            "en": "Capital letters must match exactly."
+          },
+          "wrong_why": {
+            "ar": "لأن الحروف نفسها.",
+            "en": "Because the letters are the same."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "المثال يحتاج 4 فحوص قبل طباعة موجود.",
+            "en": "The example needs 4 checks before printing found."
+          },
+          "why": {
+            "ar": "يتوقف بعد 3 فحوص.",
+            "en": "It stops after 3 checks."
+          },
+          "wrong_why": {
+            "ar": "لأن أمر الإيقاف ينتظر النهاية.",
+            "en": "Because break waits until the end."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "القائمة: القاهرة والأقصر وأسوان وسيوة. كم فحصا لإيجاد الأقصر؟",
+            "en": "The list is Cairo, Luxor, Aswan, Siwa. How many checks to find Luxor?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "1",
+                "en": "1"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "2",
+                "en": "2"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "3",
+                "en": "3"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "فحص القاهرة ثم الأقصر.",
+            "en": "Check Cairo, then Luxor."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "متى نقرر غير موجود؟",
+            "en": "When do we decide 'not found'?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "بعد أول عنصر غير مطابق مباشرة",
+                "en": "Right after the first non-match"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قبل فحص أي عنصر",
+                "en": "Before checking any item"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "بعد فحص القائمة كلها",
+                "en": "After the whole list is checked"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "قد يتطابق عنصر لاحق.",
+            "en": "A later item may still match."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "نبحث عن كلمة بحرف صغير وفي القائمة نفسها بحرف كبير. ماذا يحدث؟",
+            "en": "We search for a lowercase word, and the list has it capitalised. What happens?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "موجود لأن الحروف متطابقة",
+                "en": "Found, because the letters match"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "غير موجود لأن حالة الأحرف تختلف",
+                "en": "Not found, because capital letters differ"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "خطأ في البرنامج",
+                "en": "An error"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "حالة الأحرف يجب أن تتطابق.",
+            "en": "Capital letters must match."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "ماذا يفعل أمر الإيقاف في البحث؟",
+            "en": "What does break do in a search?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يوقف التكرار عند العثور على العنصر",
+                "en": "Stops the loop once the item is found"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يطبع غير موجود",
+                "en": "Prints not found"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يعيد التكرار من البداية",
+                "en": "Restarts the loop from the start"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "لا حاجة لفحص الباقي.",
+            "en": "There is no need to check the rest."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "بأي قيمة تبدأ علامة الوجود؟",
+            "en": "Which value does the found flag start with?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "خاطئة",
+                "en": "False"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "صحيحة",
+                "en": "True"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا قيمة",
+                "en": "No value"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "تتغير فقط عند العثور.",
+            "en": "It changes only when found."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "نبحث عن الجيزة وليست في القائمة ذات 4 مدن. كم فحصا قبل غير موجود؟",
+            "en": "We search for Giza, which is not in the list of 4 cities. How many checks before not found?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "3",
+                "en": "3"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "1",
+                "en": "1"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "4",
+                "en": "4"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "نفحص كل المدن الـ 4.",
+            "en": "We check all 4 cities."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات البحث في قائمة.",
+            "en": "Order the steps of a linear search."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اضبط علامة الوجود على خاطئة.",
+                "en": "Set the found flag to False."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "افحص كل عنصر مع المطلوب بالترتيب.",
+                "en": "Check each item against the target in order."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "عند التطابق اجعل العلامة صحيحة وأوقف التكرار.",
+                "en": "On a match, set the flag to True and stop."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "بعد التكرار اطبع موجود أو غير موجود.",
+                "en": "After the loop, print found or not found."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب فحوص البحث عن أسوان.",
+            "en": "Order the checks for Aswan."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "فحص القاهرة: لا.",
+                "en": "Check Cairo: no."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "فحص الأقصر: لا.",
+                "en": "Check Luxor: no."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "فحص أسوان: نعم، موجود.",
+                "en": "Check Aswan: yes, found."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "التوقف: لا تفحص سيوة أبدا.",
+                "en": "Stop: Siwa is never checked."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما يمكن أن يكون عليه عنصر لاحق.",
+          "en": "Think about what a later item might still be."
+        },
+        {
+          "ar": "فكر أين يعطى الجواب النهائي.",
+          "en": "Think about where the final answer is given."
+        },
+        {
+          "ar": "فكر فيما تتذكره العلامة.",
+          "en": "Think about what the flag remembers."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أين تبحث في قوائم كل يوم؟",
+          "en": "Where do you search lists every day?"
+        },
+        {
+          "ar": "كيف تستطيع أن تقلل عدد الفحوص أثناء البحث؟",
+          "en": "How could you reduce the number of checks?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "قائمة قطع الروبوت",
+      "en": "Robot parts list"
+    },
+    "stem": {
+      "ar": "اكتب برنامجا يجمع أسعار قطع الروبوت ويبحث عن سعر مطلوب.",
+      "en": "Write a program that adds robot part prices and searches for a wanted price."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "أنشئ قائمة الأسعار، واضبط المجموع على 0 والعلامة على خاطئة.",
+          "en": "Create the price list; set the total to 0 and the flag to False."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "ابدأ تكرارا يمر على كل عنصر.",
+          "en": "Start a loop over every item."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "داخله أضف السعر إلى المجموع؛ وإذا ساوى المطلوب اجعل العلامة صحيحة.",
+          "en": "Inside it, add the price to the total; if it equals the target, set the flag to True."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "بعد التكرار اطبع المجموع وموجود أو غير موجود.",
+          "en": "After the loop, print the total and found or not found."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر فيما يجب أن يوجد قبل التكرار.",
+        "en": "Think about what must exist before the loop."
+      },
+      {
+        "ar": "فكر فيما يحدث داخل كل دورة.",
+        "en": "Think about what happens inside each round."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "زيارة المتحف",
+        "en": "Museum visit"
+      },
+      "stem": {
+        "ar": "في المتحف، تكرار على أسعار التذاكر 2 و4 و6 و8 يطبع مجموعا قدره 8. ما الخطأ المحتمل؟",
+        "en": "At the museum, a loop over ticket prices 2, 4, 6, and 8 prints a total of 8. What is the likely bug?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "ضبط المجموع على 0 داخل التكرار",
+            "en": "total = 0 is inside the loop"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "القائمة فيها 5 عناصر",
+            "en": "The list has 5 items"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "التكرار يبدأ من الموقع 1",
+            "en": "The loop starts at index 1"
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "الضبط داخل التكرار يبقي آخر عنصر فقط.",
+        "en": "Resetting inside the loop keeps only the last item."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "مترو المدينة",
+        "en": "City metro"
+      },
+      "stem": {
+        "ar": "بحث في قائمة محطات يطبع غير موجود لكل محطة غير مطابقة. ماذا نغير؟",
+        "en": "A station search prints not found for every non-matching station. What do we change?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نجعل القائمة أقصر",
+            "en": "Make the list shorter"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نبدأ البحث من الموقع 1",
+            "en": "Start the search from index 1"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نستخدم علامة ونطبع بعد التكرار",
+            "en": "Use a flag and print after the loop"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "القرار يكون بعد فحص كل المحطات.",
+        "en": "The decision comes after all stations are checked."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "رامي يراجع ملاحظات القوائم. صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Rami checks list notes. Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "العنصر الأول في القائمة في الموقع 0",
+          "en": "The first list item is at index 0"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "قائمة من 3 عناصر فيها الموقع 3",
+          "en": "A list of 3 items has index 3"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "المجموع يبدأ من 0 قبل التكرار",
+          "en": "The total starts at 0 before the loop"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "متغير التكرار هو رقم الموقع",
+          "en": "The loop variable is the position number"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "نقرر غير موجود بعد فحص كل العناصر",
+          "en": "We decide not found after checking all items"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "حالة الأحرف لا تهم في البحث",
+          "en": "Capital letters do not matter in a search"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: هل يوافق هذا ما رأيته في الأمثلة؟",
+        "en": "Think: does this match what you saw in the examples?"
+      },
+      {
+        "ar": "فكر: ماذا يحدث لو جربته في بايثون؟",
+        "en": "Think: what would happen if you tried it in Python?"
+      }
+    ]
+  }
+}

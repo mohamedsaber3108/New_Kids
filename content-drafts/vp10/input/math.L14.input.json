@@ -1,0 +1,766 @@
+{
+ "domain": "math",
+ "level": 14,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L14.s1",
+   "name": {
+    "ar": "الأعداد السالبة",
+    "en": "Negative numbers"
+   },
+   "card": {
+    "skill_id": "math.L14.s1",
+    "key_idea_en": "Negative numbers are less than zero and sit left of 0 on the number line. The further left, the smaller: -5 < -2.",
+    "key_idea_ar": "الأعداد السالبة أقل من الصفر وتقع يسار الصفر على خط الأعداد. كلما اتجهنا يسارًا صغر العدد: -5 < -2.",
+    "why_it_matters_en": "Temperatures, basement floors, and money owed use negative numbers.",
+    "why_it_matters_ar": "درجات الحرارة وأدوار البدروم والمبالغ المستحقة تستخدم الأعداد السالبة.",
+    "vocabulary": [
+     {
+      "en": "negative",
+      "ar": "سالب"
+     },
+     {
+      "en": "positive",
+      "ar": "موجب"
+     },
+     {
+      "en": "zero",
+      "ar": "صفر"
+     },
+     {
+      "en": "number line",
+      "ar": "خط الأعداد"
+     },
+     {
+      "en": "opposite",
+      "ar": "معكوس"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is smaller: 2 or 5?",
+     "question_ar": "أيهما أصغر: 2 أم 5؟",
+     "expected": "2"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L14.s1.1",
+      "belief_en": "-5 is bigger than -2 because 5 is bigger than 2.",
+      "belief_ar": "-5 أكبر من -2 لأن 5 أكبر من 2.",
+      "fix_en": "On a thermometer -5 °C is colder (lower) than -2 °C, so -5 < -2."
+     },
+     {
+      "id": "mc.math.L14.s1.2",
+      "belief_en": "Negative numbers are not real numbers; you cannot have them.",
+      "belief_ar": "الأعداد السالبة غير حقيقية.",
+      "fix_en": "Show a lift panel with -1 and -2 for underground parking floors."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "At night in Saint Catherine (Sinai) it is -3 °C; in Cairo it is 9 °C. Which is colder, and by how many degrees?",
+     "steps_en": [
+      "Place -3 and 9 on a vertical number line.",
+      "-3 is lower, so colder.",
+      "From -3 to 0 is 3, from 0 to 9 is 9: 3 + 9 = 12."
+     ],
+     "answer_en": "Saint Catherine is colder by 12 °C.",
+     "summary_ar": "سانت كاترين -3 والقاهرة 9، فسانت كاترين أبرد بفارق 12 درجة."
+    },
+    "concrete_representation": "A thermometer and a lift panel, then a horizontal and vertical number line, then inequality symbols.",
+    "transfer_contexts": [
+     "Lift buttons -1, -2 for basement parking.",
+     "A shop's balance going below zero in a simulation."
+    ],
+    "mastery_evidence": [
+     "Orders positive and negative integers.",
+     "Finds the distance between a negative and positive number.",
+     "Interprets negatives in context."
+    ],
+    "accuracy_notes": [
+     "-3 to 9 is 12 units.",
+     "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records."
+    ],
+    "source_refs": [
+     "CCSS 6.NS.C.5",
+     "CCSS 6.NS.C.7",
+     "England NC Year 6 Number and place value (negative numbers)",
+     "Egyptian MoE Mathematics, grades 6-7",
+     "NCTM Principles and Standards (process standards)"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L14.s2",
+   "name": {
+    "ar": "العمليات على خط الأعداد",
+    "en": "Operations on the number line"
+   },
+   "card": {
+    "skill_id": "math.L14.s2",
+    "key_idea_en": "On the number line, adding a positive moves right and subtracting a positive moves left. Subtracting a negative is the same as adding its opposite.",
+    "key_idea_ar": "على خط الأعداد، جمع عدد موجب يحركنا يمينًا وطرح عدد موجب يحركنا يسارًا. وطرح عدد سالب يساوي جمع معكوسه.",
+    "why_it_matters_en": "Integer operations model temperature changes, heights and balances.",
+    "why_it_matters_ar": "عمليات الأعداد الصحيحة تمثل تغير الحرارة والارتفاعات والأرصدة.",
+    "vocabulary": [
+     {
+      "en": "add",
+      "ar": "يجمع"
+     },
+     {
+      "en": "subtract",
+      "ar": "يطرح"
+     },
+     {
+      "en": "opposite",
+      "ar": "معكوس"
+     },
+     {
+      "en": "integer",
+      "ar": "عدد صحيح"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Where is -3 on the number line?",
+     "question_ar": "أين يقع -3 على خط الأعداد؟",
+     "expected": "3 steps left of 0"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L14.s2.1",
+      "belief_en": "Subtracting always makes a number smaller.",
+      "belief_ar": "الطرح دائمًا يصغّر العدد.",
+      "fix_en": "-4 - (-3) = -1, which is bigger than -4; taking away a negative amount raises the value."
+     },
+     {
+      "id": "mc.math.L14.s2.2",
+      "belief_en": "-3 + 5 = -8 because you join the numbers.",
+      "belief_ar": "-3 + 5 = -8.",
+      "fix_en": "Start at -3 and move 5 right: -2, -1, 0, 1, 2."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "The temperature is -3 °C and rises 5 degrees, then falls 6 degrees. What is it now?",
+     "steps_en": [
+      "Start at -3, move 5 right: -3 + 5 = 2.",
+      "Move 6 left: 2 - 6 = -4.",
+      "Check with a thermometer drawing."
+     ],
+     "answer_en": "-4 °C.",
+     "summary_ar": "الحرارة -3 ثم ارتفعت 5 فصارت 2، ثم انخفضت 6 فصارت -4."
+    },
+    "concrete_representation": "Two-colour counters (positive and negative pairs make zero), then number-line arrows, then rules.",
+    "transfer_contexts": [
+     "Diving below sea level in the Red Sea and coming up.",
+     "Sim shop balance after a loss and a gain."
+    ],
+    "mastery_evidence": [
+     "Adds and subtracts integers correctly with number lines.",
+     "Explains subtracting a negative with zero pairs.",
+     "Solves temperature/elevation problems."
+    ],
+    "accuracy_notes": [
+     "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+     "Do not present debt positively; use neutral 'balance' language."
+    ],
+    "source_refs": [
+     "CCSS 7.NS.A.1",
+     "England NC Year 6 Number (calculate intervals across zero)",
+     "Egyptian MoE Mathematics, grades 6-7",
+     "NCTM Principles and Standards (process standards)"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L14.s3",
+   "name": {
+    "ar": "ترتيب العمليات",
+    "en": "Order of operations"
+   },
+   "card": {
+    "skill_id": "math.L14.s3",
+    "key_idea_en": "The order of operations: brackets first, then powers, then multiplication and division from left to right, then addition and subtraction from left to right.",
+    "key_idea_ar": "ترتيب العمليات: الأقواس أولًا، ثم الأسس، ثم الضرب والقسمة من اليسار لليمين، ثم الجمع والطرح من اليسار لليمين.",
+    "why_it_matters_en": "A shared order means everyone gets the same answer from the same expression.",
+    "why_it_matters_ar": "الترتيب المتفق عليه يجعل الجميع يصل للإجابة نفسها من التعبير نفسه.",
+    "vocabulary": [
+     {
+      "en": "brackets",
+      "ar": "أقواس"
+     },
+     {
+      "en": "order of operations",
+      "ar": "ترتيب العمليات"
+     },
+     {
+      "en": "left to right",
+      "ar": "من اليسار لليمين"
+     },
+     {
+      "en": "expression",
+      "ar": "مقدار"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 4 × 3?",
+     "question_ar": "ما ناتج 4 × 3؟",
+     "expected": "12"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L14.s3.1",
+      "belief_en": "Always add before subtracting because A comes before S in the rule name.",
+      "belief_ar": "الجمع دائمًا قبل الطرح.",
+      "fix_en": "Addition and subtraction have equal rank: work left to right. 20 - 3 + 2 = 19, not 15."
+     },
+     {
+      "id": "mc.math.L14.s3.2",
+      "belief_en": "Work strictly left to right: 8 + 4 × 3 = 36.",
+      "belief_ar": "أحسب من اليسار لليمين دائمًا: 8 + 4 × 3 = 36.",
+      "fix_en": "Multiplication comes first: 4 × 3 = 12, then 8 + 12 = 20."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Evaluate 20 - 12 ÷ 4 + 2.",
+     "steps_en": [
+      "Division first: 12 ÷ 4 = 3.",
+      "Now 20 - 3 + 2, left to right: 20 - 3 = 17.",
+      "17 + 2 = 19."
+     ],
+     "answer_en": "19.",
+     "summary_ar": "20 - 12 ÷ 4 + 2: نقسم أولًا فتصبح 20 - 3 + 2، ثم من اليسار: 17 + 2 = 19."
+    },
+    "concrete_representation": "Shopping receipts written as expressions, then colour-coded steps, then bracket notation.",
+    "transfer_contexts": [
+     "Bill for 2 sandwiches at 25 plus 1 juice at 15: 2 × 25 + 15 = 65.",
+     "Spreadsheet formulas in a class budget."
+    ],
+    "mastery_evidence": [
+     "Evaluates expressions with brackets and all four operations.",
+     "Explains left-to-right for equal-rank operations.",
+     "Inserts brackets to reach a target value."
+    ],
+    "accuracy_notes": [
+     "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+     "Some calculators evaluate strictly left to right; check the device."
+    ],
+    "source_refs": [
+     "CCSS 5.OA.A.1",
+     "CCSS 6.EE.A.2c",
+     "England NC Year 6 Number (order of operations)",
+     "Egyptian MoE Mathematics, grades 6-7",
+     "NCTM Principles and Standards (process standards)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L14.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L14.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L14.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L14.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L14.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L14.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+    "Do not present debt positively; use neutral 'balance' language."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L14.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+    "Do not present debt positively; use neutral 'balance' language."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L14.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+    "Do not present debt positively; use neutral 'balance' language."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L14.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+    "Do not present debt positively; use neutral 'balance' language."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L14.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+    "Some calculators evaluate strictly left to right; check the device."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L14.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+    "Some calculators evaluate strictly left to right; check the device."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L14.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+    "Some calculators evaluate strictly left to right; check the device."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L14.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+    "Some calculators evaluate strictly left to right; check the device."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L14.s1",
+    "math.L14.s2",
+    "math.L14.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records.",
+    "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+    "Do not present debt positively; use neutral 'balance' language.",
+    "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+    "Some calculators evaluate strictly left to right; check the device."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L14.s1",
+    "math.L14.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records.",
+    "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+    "Do not present debt positively; use neutral 'balance' language."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L14.s3",
+    "math.L14.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+    "Some calculators evaluate strictly left to right; check the device.",
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L14.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L14.s1",
+    "math.L14.s2",
+    "math.L14.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "-3 to 9 is 12 units.",
+    "Winter nights in the Saint Catherine area can fall below 0 °C; use example values, not records.",
+    "-3 + 5 = 2; 2 - 6 = -4; -4 - (-3) = -1.",
+    "Do not present debt positively; use neutral 'balance' language.",
+    "8 + 4 × 3 = 20; 20 - 12 ÷ 4 + 2 = 19; 2 × 25 + 15 = 65.",
+    "Some calculators evaluate strictly left to right; check the device."
+   ]
+  }
+ ]
+}

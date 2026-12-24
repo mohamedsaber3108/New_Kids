@@ -1,0 +1,789 @@
+{
+ "domain": "eng",
+ "level": 14,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "eng.L14.s1",
+   "name": {
+    "ar": "أعتقد ... لأن",
+    "en": "I think ... because"
+   },
+   "card": {
+    "skill_id": "eng.L14.s1",
+    "key_idea_en": "Give an opinion with a reason: \"I think (that) ... because ...\". The reason should explain WHY, ideally with an example.",
+    "key_idea_ar": "عبّر عن رأيك مع سبب: I think ... because ... والسبب يشرح لماذا، ويفضل مع مثال.",
+    "why_it_matters_en": "Reasons make opinions convincing in discussions, essays and exams.",
+    "why_it_matters_ar": "السبب يجعل رأيك مقنعًا في النقاش والكتابة والامتحان.",
+    "vocabulary": [
+     {
+      "en": "I think",
+      "ar": "أعتقد"
+     },
+     {
+      "en": "because",
+      "ar": "لأن"
+     },
+     {
+      "en": "in my opinion",
+      "ar": "في رأيي"
+     },
+     {
+      "en": "reason",
+      "ar": "سبب"
+     },
+     {
+      "en": "for example",
+      "ar": "على سبيل المثال"
+     },
+     {
+      "en": "I believe",
+      "ar": "أؤمن / أعتقد"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Finish with present perfect: \"I ___ (never / eat) sushi.\"",
+     "question_ar": "أكمل: I ___ (never / eat) sushi.",
+     "expected": "I have never eaten sushi."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L14.s1.1",
+      "belief_en": "\"I think because it is fun\" is a full opinion.",
+      "belief_ar": "I think because it is fun رأي كامل.",
+      "fix_en": "Say the opinion first, then the reason: I think football is fun because ..."
+     },
+     {
+      "id": "mc.eng.L14.s1.2",
+      "belief_en": "\"Because\" can start a sentence alone: \"Because it is cheap.\"",
+      "belief_ar": "يمكن أن تبدأ الجملة بـ Because وحدها.",
+      "fix_en": "A because-part needs a main clause: \"I like it because it is cheap.\""
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Should students have a school garden? Tasneem gives her view.",
+     "steps_en": [
+      "Opinion: I think every school should have a garden.",
+      "Reason: because students can learn about plants.",
+      "Example: For example, we can grow mint and tomatoes."
+     ],
+     "answer_en": "I think every school should have a garden because students can learn about plants. For example, we can grow mint and tomatoes.",
+     "summary_ar": "الرأي أولًا، ثم السبب بعد because، ثم مثال."
+    },
+    "concrete_representation": "An opinion burger: top bun = opinion, filling = reason, bottom bun = example; learners stack cards to build a complete opinion.",
+    "transfer_contexts": [
+     "Class debate about homework",
+     "Choosing a film with friends",
+     "Writing a review of a game"
+    ],
+    "mastery_evidence": [
+     "Gives 3 opinions each with a clear reason",
+     "Adds an example to at least one",
+     "Uses because correctly inside a sentence"
+    ],
+    "accuracy_notes": [
+     "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+     "Opinions must not be presented as facts in model answers."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Sustained monologue: putting a case (e.g. in a debate)",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Informal discussion (with friends)",
+     "Cambridge English A2 Key for Schools — exam specifications",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L14.s2",
+   "name": {
+    "ar": "يوافق ويختلف بأدب",
+    "en": "Agree/disagree politely"
+   },
+   "card": {
+    "skill_id": "eng.L14.s2",
+    "key_idea_en": "We agree or disagree politely by recognising the other view first: \"I see what you mean, but ...\" \"I'm not sure I agree.\" We respond to the idea, not the person.",
+    "key_idea_ar": "نوافق أو نختلف بأدب بأن نعترف برأي الآخر أولًا: I see what you mean, but... ونرد على الفكرة لا على الشخص.",
+    "why_it_matters_en": "Polite disagreement keeps discussions friendly and helps groups make better decisions.",
+    "why_it_matters_ar": "الاختلاف المهذب يحافظ على الصداقة ويساعد المجموعة على قرار أفضل.",
+    "vocabulary": [
+     {
+      "en": "I agree",
+      "ar": "أوافق"
+     },
+     {
+      "en": "I disagree",
+      "ar": "لا أوافق"
+     },
+     {
+      "en": "I see what you mean",
+      "ar": "أفهم ما تقصد"
+     },
+     {
+      "en": "That's a good point",
+      "ar": "هذه نقطة جيدة"
+     },
+     {
+      "en": "I'm not sure",
+      "ar": "لست متأكدًا"
+     },
+     {
+      "en": "but",
+      "ar": "لكن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Give an opinion with because about breakfast.",
+     "question_ar": "أعطِ رأيًا عن الإفطار مع because.",
+     "expected": "e.g. I think breakfast is important because it gives us energy."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L14.s2.1",
+      "belief_en": "\"No, you are wrong\" is fine because it is honest.",
+      "belief_ar": "قول No, you are wrong مقبول لأنه صريح.",
+      "fix_en": "Be honest and polite: \"I see your point, but I think ...\""
+     },
+     {
+      "id": "mc.eng.L14.s2.2",
+      "belief_en": "Disagreeing means I do not like the person.",
+      "belief_ar": "الاختلاف يعني أنني لا أحب الشخص.",
+      "fix_en": "Disagree with the idea and give a reason; the friendship stays."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Omar says: \"Phones should be allowed in class.\" Mirna disagrees.",
+     "steps_en": [
+      "Recognise: \"I see what you mean.\"",
+      "Signal disagreement softly: \"but I'm not sure I agree.\"",
+      "Give a reason: \"Phones can distract us.\"",
+      "Offer a middle idea: \"Maybe we can use them only for research.\""
+     ],
+     "answer_en": "I see what you mean, but I'm not sure I agree. Phones can distract us. Maybe we can use them only for research.",
+     "summary_ar": "نعترف برأي الآخر، ثم نختلف بلطف، ونعطي سببًا."
+    },
+    "concrete_representation": "A discussion meter with polite and impolite reply cards; choosing a polite card keeps the \"team mood\" bar green.",
+    "transfer_contexts": [
+     "Group project decisions",
+     "Family discussion about a trip",
+     "Online comments on a class blog"
+    ],
+    "mastery_evidence": [
+     "Uses 3 different polite agree/disagree phrases",
+     "Gives a reason after disagreeing",
+     "Avoids personal attacks in role-play"
+    ],
+    "accuracy_notes": [
+     "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+     "\"I agree with you\" (not \"I am agree\")."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Informal discussion (with friends)",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Sociolinguistic appropriateness",
+     "Cambridge English A2 Key for Schools — exam specifications",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L14.s3",
+   "name": {
+    "ar": "أدوات الربط",
+    "en": "Linking words"
+   },
+   "card": {
+    "skill_id": "eng.L14.s3",
+    "key_idea_en": "Linking words join ideas: and (add), but (contrast), so (result), because (reason), also, however, although. In English, \"although\" is NOT followed by \"but\" in the same sentence.",
+    "key_idea_ar": "أدوات الربط تصل الأفكار: and للإضافة، وbut للتضاد، وso للنتيجة، وbecause للسبب. ولا نستخدم although وbut معًا في جملة واحدة.",
+    "why_it_matters_en": "Linking words make writing and speaking flow and show how ideas connect.",
+    "why_it_matters_ar": "أدوات الربط تجعل الكتابة مترابطة وتوضح العلاقة بين الأفكار.",
+    "vocabulary": [
+     {
+      "en": "and",
+      "ar": "و"
+     },
+     {
+      "en": "but",
+      "ar": "لكن"
+     },
+     {
+      "en": "so",
+      "ar": "لذلك"
+     },
+     {
+      "en": "because",
+      "ar": "لأن"
+     },
+     {
+      "en": "however",
+      "ar": "ومع ذلك"
+     },
+     {
+      "en": "although",
+      "ar": "بالرغم من أن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Make \"Mina says X\" polite to disagree: start with ...",
+     "question_ar": "كيف تبدأ اختلافًا مهذبًا؟",
+     "expected": "I see what you mean, but ..."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L14.s3.1",
+      "belief_en": "\"Although it was cold, but we swam\" is correct, like Arabic \"بالرغم... إلا أن\".",
+      "belief_ar": "Although ... but صحيحة مثل العربية.",
+      "fix_en": "Use one: Although it was cold, we swam. / It was cold, but we swam."
+     },
+     {
+      "id": "mc.eng.L14.s3.2",
+      "belief_en": "so and because mean the same.",
+      "belief_ar": "so وbecause بنفس المعنى.",
+      "fix_en": "because gives the reason; so gives the result: It rained, so we stayed in. We stayed in because it rained."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Join ideas about a day at the beach in Ras El Bar.",
+     "steps_en": [
+      "Add: The sea was calm and the sand was clean.",
+      "Contrast: It was hot, but there was a nice breeze.",
+      "Result: We were tired, so we slept early.",
+      "Concession: Although we were tired, we were happy."
+     ],
+     "answer_en": "It was hot, but there was a nice breeze. Although we were tired, we were happy.",
+     "summary_ar": "نختار أداة الربط حسب العلاقة: إضافة أو تضاد أو نتيجة أو سبب."
+    },
+    "concrete_representation": "Colour-coded connector chains: add = green, contrast = red, result = blue, reason = orange; learners join sentence halves with the right coloured link.",
+    "transfer_contexts": [
+     "Writing a diary entry",
+     "Explaining a decision",
+     "Writing a short story paragraph"
+    ],
+    "mastery_evidence": [
+     "Chooses the correct connector in 8 of 10 gaps",
+     "Never pairs although with but",
+     "Uses at least 4 connectors in a paragraph"
+    ],
+    "accuracy_notes": [
+     "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+     "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English."
+    ],
+    "source_refs": [
+     "Council of Europe (2020) CEFR Companion Volume — scale: Coherence and cohesion",
+     "Cambridge English A2 Key for Schools — exam specifications",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Overall written production (A2)",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.eng.L14.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L14.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L14.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L14.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L14.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L14.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+    "\"I agree with you\" (not \"I am agree\")."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L14.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+    "\"I agree with you\" (not \"I am agree\")."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L14.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+    "\"I agree with you\" (not \"I am agree\")."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L14.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+    "\"I agree with you\" (not \"I am agree\")."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L14.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+    "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L14.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+    "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L14.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+    "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L14.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+    "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "eng.L14.s1",
+    "eng.L14.s2",
+    "eng.L14.s3"
+   ],
+   "goal": "illustrated story / dialogue performance",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers.",
+    "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+    "\"I agree with you\" (not \"I am agree\").",
+    "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+    "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L14.s1",
+    "eng.L14.s2"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers.",
+    "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+    "\"I agree with you\" (not \"I am agree\")."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L14.s3",
+    "eng.L14.s1"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+    "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English.",
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L14.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "eng.L14.s1",
+    "eng.L14.s2",
+    "eng.L14.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "luma",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "\"I think\" + clause; the negative is usually \"I don't think ... is\" rather than \"I think ... isn't\".",
+    "Opinions must not be presented as facts in model answers.",
+    "Polite softeners: maybe, I'm not sure, I think, perhaps.",
+    "\"I agree with you\" (not \"I am agree\").",
+    "However usually starts a new sentence and is followed by a comma: \"It was late. However, we continued.\"",
+    "Formal writing avoids starting sentences with \"And\" or \"But\"; it is not strictly wrong in informal English."
+   ]
+  }
+ ]
+}

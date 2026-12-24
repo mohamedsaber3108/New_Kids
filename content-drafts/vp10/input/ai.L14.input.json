@@ -1,0 +1,761 @@
+{
+ "domain": "ai",
+ "level": 14,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L14.s1",
+   "name": {
+    "ar": "يقسم بيانات التدريب والاختبار",
+    "en": "Split train and test data"
+   },
+   "card": {
+    "skill_id": "ai.L14.s1",
+    "key_idea_en": "Split data before training: most goes to training, and a separate part is kept hidden as the test set to check the model fairly.",
+    "key_idea_ar": "نقسم البيانات قبل التدريب: معظمها للتدريب، وجزء منفصل يبقى مخفيا كمجموعة اختبار لنفحص النموذج بعدل.",
+    "why_it_matters_en": "A hidden test set tells you how the model will likely work on new data.",
+    "why_it_matters_ar": "مجموعة الاختبار المخفية تخبرك كيف سيعمل النموذج غالبا مع بيانات جديدة.",
+    "vocabulary": [
+     {
+      "en": "training set",
+      "ar": "مجموعة التدريب"
+     },
+     {
+      "en": "test set",
+      "ar": "مجموعة الاختبار"
+     },
+     {
+      "en": "split",
+      "ar": "يقسم"
+     },
+     {
+      "en": "random",
+      "ar": "عشوائي"
+     },
+     {
+      "en": "percent",
+      "ar": "نسبة مئوية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Why test a model on unseen pictures?",
+     "question_ar": "لماذا نختبر النموذج بصور لم يرها؟",
+     "expected": "Seen pictures make it look better than it really is."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L14.s1.1",
+      "belief_en": "Use the first rows for training and the last rows for testing, always.",
+      "belief_ar": "نستخدم الصفوف الأولى للتدريب والأخيرة للاختبار دائما.",
+      "fix_en": "Show data sorted by class: the last rows are all one class. Shuffle randomly before splitting."
+     },
+     {
+      "id": "mc.ai.L14.s1.2",
+      "belief_en": "After testing, I can tweak the model to fix test mistakes and report the same test score.",
+      "belief_ar": "بعد الاختبار أعدل النموذج لأصلح أخطاء الاختبار وأعلن نفس النتيجة.",
+      "fix_en": "Explain that tuning on the test set leaks it into training; keep a fresh test set for the final score."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Marwan has 100 labelled photos of plates (50 empty, 50 full). He wants an 80/20 split.",
+     "steps_en": [
+      "Shuffle all 100 photos randomly.",
+      "Take 80 for training and 20 for testing.",
+      "Check balance: the test set has about 10 empty and 10 full.",
+      "Train on the 80 only; score on the 20 once at the end."
+     ],
+     "answer_en": "80 training photos, 20 test photos, shuffled and roughly balanced.",
+     "summary_ar": "قسم مروان 100 صورة عشوائيا: 80 للتدريب و20 للاختبار، مع توازن تقريبي بين الفئتين."
+    },
+    "concrete_representation": "A deck of 100 cards with a shuffle animation and a cutting slider that sets the percent; test cards go into a locked envelope until training finishes.",
+    "transfer_contexts": [
+     "A teacher keeping some exam questions unseen before the real test.",
+     "Tasting one plate of koshary from a new batch before serving everyone."
+    ],
+    "mastery_evidence": [
+     "Shuffles before splitting.",
+     "Computes split sizes for a given percent.",
+     "Keeps the test set untouched until the final evaluation."
+    ],
+    "accuracy_notes": [
+     "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+     "Using the test set to tune the model is data leakage."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L14.s2",
+   "name": {
+    "ar": "يتعرف على الحفظ الزائد",
+    "en": "Recognize overfitting"
+   },
+   "card": {
+    "skill_id": "ai.L14.s2",
+    "key_idea_en": "Overfitting is when a model memorises the training data, including its accidents, so it scores high in training but low on new data.",
+    "key_idea_ar": "الحفظ الزائد يعني أن النموذج حفظ بيانات التدريب بأخطائها العرضية، فينجح في التدريب ويضعف مع البيانات الجديدة.",
+    "why_it_matters_en": "Spotting overfitting stops you from trusting a model that only looks good on old data.",
+    "why_it_matters_ar": "اكتشاف الحفظ الزائد يمنعك من الثقة بنموذج يبدو جيدا مع البيانات القديمة فقط.",
+    "vocabulary": [
+     {
+      "en": "overfitting",
+      "ar": "الحفظ الزائد"
+     },
+     {
+      "en": "memorise",
+      "ar": "يحفظ"
+     },
+     {
+      "en": "generalise",
+      "ar": "يعمم"
+     },
+     {
+      "en": "gap",
+      "ar": "فجوة"
+     },
+     {
+      "en": "accuracy",
+      "ar": "الدقة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What are a training set and a test set?",
+     "question_ar": "ما مجموعة التدريب وما مجموعة الاختبار؟",
+     "expected": "Training = data the model learns from; test = hidden data to check it."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L14.s2.1",
+      "belief_en": "100% training accuracy means the best model.",
+      "belief_ar": "دقة 100% في التدريب تعني أفضل نموذج.",
+      "fix_en": "Show model A (100% train, 60% test) next to model B (88% train, 85% test); choose by test score."
+     },
+     {
+      "id": "mc.ai.L14.s2.2",
+      "belief_en": "Overfitting means the model is too lazy to learn.",
+      "belief_ar": "الحفظ الزائد يعني أن النموذج كسول.",
+      "fix_en": "Explain it learned too much detail from too few examples; it is a fit problem, not effort."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Two models predict if the metro will be crowded. Model A: training 99%, test 62%. Model B: training 86%, test 83%.",
+     "steps_en": [
+      "Compute the gap: A = 99 - 62 = 37 points; B = 86 - 83 = 3 points.",
+      "A big gap shows memorising rather than learning patterns.",
+      "Compare on the test set: B (83%) beats A (62%).",
+      "Choose model B."
+     ],
+     "answer_en": "Model A is overfitting (gap 37 points); choose model B (test 83%).",
+     "summary_ar": "النموذج أ يحفظ ولا يعمم، لأن الفجوة 37 نقطة. نختار النموذج ب لأن دقته في الاختبار 83%."
+    },
+    "concrete_representation": "A dual bar chart (train vs test) per model and a 'curve through dots' toy where a wiggly line passes every training dot but misses new dots.",
+    "transfer_contexts": [
+     "A student who memorises last year's exam answers and struggles with new questions.",
+     "A football coach who plans only for one rival's past matches."
+    ],
+    "mastery_evidence": [
+     "Identifies overfitting from a train/test gap.",
+     "Picks the model with the better test score.",
+     "Names one fix: more varied data or a simpler model."
+    ],
+    "accuracy_notes": [
+     "Overfitting is diagnosed with unseen data, not training accuracy.",
+     "Avoid saying the model 'cheats'; it fits the training data too closely."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L14.s3",
+   "name": {
+    "ar": "يستخدم حلقة الخطأ والتحسين",
+    "en": "Use an error-improve loop"
+   },
+   "card": {
+    "skill_id": "ai.L14.s3",
+    "key_idea_en": "Improve a model in a loop: test, look at the mistakes, change one thing, test again, and keep the change only if results improve.",
+    "key_idea_ar": "نحسن النموذج في حلقة: نختبر، ندرس الأخطاء، نغير شيئا واحدا، نختبر مرة أخرى، ونبقي التغيير فقط إذا تحسنت النتائج.",
+    "why_it_matters_en": "Changing one thing at a time shows which change actually helped.",
+    "why_it_matters_ar": "تغيير شيء واحد كل مرة يوضح أي تغيير ساعد فعلا.",
+    "vocabulary": [
+     {
+      "en": "loop",
+      "ar": "حلقة"
+     },
+     {
+      "en": "error",
+      "ar": "خطأ"
+     },
+     {
+      "en": "improve",
+      "ar": "يحسن"
+     },
+     {
+      "en": "change",
+      "ar": "تغيير"
+     },
+     {
+      "en": "compare",
+      "ar": "يقارن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does a big gap between training and test accuracy suggest?",
+     "question_ar": "ماذا تعني فجوة كبيرة بين دقة التدريب ودقة الاختبار؟",
+     "expected": "Overfitting."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L14.s3.1",
+      "belief_en": "Change many things at once to save time.",
+      "belief_ar": "أغير أشياء كثيرة مرة واحدة لأوفر الوقت.",
+      "fix_en": "Change 3 things at once and see the score drop; you cannot tell which one hurt. Undo and change one at a time."
+     },
+     {
+      "id": "mc.ai.L14.s3.2",
+      "belief_en": "Any change that raises the score once is good.",
+      "belief_ar": "أي تغيير يرفع النتيجة مرة واحدة جيد.",
+      "fix_en": "Use a validation set to choose changes and keep the test set for the final score, so improvements are not luck on one set."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Laila's sign-reading model is at 70% on validation photos. Mistakes are mostly photos taken at night.",
+     "steps_en": [
+      "Look at the errors: 9 of 12 mistakes are night photos.",
+      "Change one thing: add 40 night photos to training.",
+      "Retrain and test on the same validation photos: 82%.",
+      "Keep the change; next loop, look at the new mistakes."
+     ],
+     "answer_en": "Adding night photos raised validation accuracy from 70% to 82%, so the change is kept.",
+     "summary_ar": "لاحظت ليلى أن معظم الأخطاء في صور الليل، فأضافت 40 صورة ليلية، وارتفعت الدقة من 70% إلى 82%."
+    },
+    "concrete_representation": "A circular loop diagram with 4 stations (test, inspect errors, change one thing, retest) and a scoreboard logging each loop's change and result.",
+    "transfer_contexts": [
+     "Improving a penalty kick by changing only foot position each practice.",
+     "Improving a recipe for basbousa by changing one ingredient at a time."
+    ],
+    "mastery_evidence": [
+     "Groups errors to find a pattern before changing anything.",
+     "Changes exactly one thing per loop and records it.",
+     "Keeps or rejects the change based on the comparison."
+    ],
+    "accuracy_notes": [
+     "A validation set is for choosing changes; a final untouched test set gives the honest score."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L14.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L14.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L14.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L14.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L14.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L14.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Overfitting is diagnosed with unseen data, not training accuracy.",
+    "Avoid saying the model 'cheats'; it fits the training data too closely."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L14.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Overfitting is diagnosed with unseen data, not training accuracy.",
+    "Avoid saying the model 'cheats'; it fits the training data too closely."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L14.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Overfitting is diagnosed with unseen data, not training accuracy.",
+    "Avoid saying the model 'cheats'; it fits the training data too closely."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L14.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Overfitting is diagnosed with unseen data, not training accuracy.",
+    "Avoid saying the model 'cheats'; it fits the training data too closely."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L14.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A validation set is for choosing changes; a final untouched test set gives the honest score."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L14.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A validation set is for choosing changes; a final untouched test set gives the honest score."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L14.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "A validation set is for choosing changes; a final untouched test set gives the honest score."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L14.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "A validation set is for choosing changes; a final untouched test set gives the honest score."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L14.s1",
+    "ai.L14.s2",
+    "ai.L14.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage.",
+    "Overfitting is diagnosed with unseen data, not training accuracy.",
+    "Avoid saying the model 'cheats'; it fits the training data too closely.",
+    "A validation set is for choosing changes; a final untouched test set gives the honest score."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L14.s1",
+    "ai.L14.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage.",
+    "Overfitting is diagnosed with unseen data, not training accuracy.",
+    "Avoid saying the model 'cheats'; it fits the training data too closely."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L14.s3",
+    "ai.L14.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "A validation set is for choosing changes; a final untouched test set gives the honest score.",
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L14.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L14.s1",
+    "ai.L14.s2",
+    "ai.L14.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Common splits are around 70/30 or 80/20; there is no single correct ratio.",
+    "Using the test set to tune the model is data leakage.",
+    "Overfitting is diagnosed with unseen data, not training accuracy.",
+    "Avoid saying the model 'cheats'; it fits the training data too closely.",
+    "A validation set is for choosing changes; a final untouched test set gives the honest score."
+   ]
+  }
+ ]
+}

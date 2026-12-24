@@ -1,0 +1,765 @@
+{
+ "domain": "ct",
+ "level": 14,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L14.s1",
+   "name": {
+    "ar": "يسمي المغالطات الشائعة",
+    "en": "Name common fallacies"
+   },
+   "card": {
+    "skill_id": "ct.L14.s1",
+    "key_idea_en": "A fallacy is a common error in reasoning; naming it (attacking the person, straw man, false choice, bandwagon, hasty generalisation, slippery slope) helps you answer it clearly.",
+    "key_idea_ar": "المغالطة خطأ شائع في الاستدلال، وتسميتها (مهاجمة الشخص، رجل القش، الخيار الزائف، الاحتكام للأغلبية، التعميم المتسرع، المنحدر الزلق) تساعدك على الرد بوضوح.",
+    "why_it_matters_en": "Fallacies can sound convincing; spotting them protects good decisions.",
+    "why_it_matters_ar": "قد تبدو المغالطات مقنعة، واكتشافها يحمي القرارات الجيدة.",
+    "vocabulary": [
+     {
+      "en": "fallacy",
+      "ar": "مغالطة"
+     },
+     {
+      "en": "attack the person",
+      "ar": "مهاجمة الشخص"
+     },
+     {
+      "en": "straw man",
+      "ar": "رجل القش"
+     },
+     {
+      "en": "false choice",
+      "ar": "الخيار الزائف"
+     },
+     {
+      "en": "hasty generalisation",
+      "ar": "التعميم المتسرع"
+     },
+     {
+      "en": "bandwagon",
+      "ar": "الاحتكام للأغلبية"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Is a valid argument always true?",
+     "question_ar": "هل الحجة الصحيحة منطقيا صادقة دائما؟",
+     "expected": "No; it needs true premises too."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L14.s1.1",
+      "belief_en": "A fallacy means the conclusion is false.",
+      "belief_ar": "المغالطة تعني أن النتيجة خاطئة.",
+      "fix_en": "Show a fallacious argument for a true conclusion; the fallacy means the reasoning does not support it, not that the claim is false."
+     },
+     {
+      "id": "mc.ct.L14.s1.2",
+      "belief_en": "Any argument I disagree with is a fallacy.",
+      "belief_ar": "أي حجة لا أتفق معها مغالطة.",
+      "fix_en": "Require naming the exact error pattern and showing where it happens."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Match each to a fallacy: A) 'Don't listen to Omar's idea about the trip, he failed maths.' B) 'Either we ban phones completely or students will never study.' C) 'Two Alexandria taxis were rude to me, so all Alexandria drivers are rude.' D) 'Everyone is buying this game, so it must be good.'",
+     "steps_en": [
+      "A attacks the person, not the idea -> attacking the person.",
+      "B gives only two options when more exist -> false choice.",
+      "C draws a big rule from 2 cases -> hasty generalisation.",
+      "D uses popularity as proof -> bandwagon."
+     ],
+     "answer_en": "A: attacking the person; B: false choice; C: hasty generalisation; D: bandwagon.",
+     "summary_ar": "أ مهاجمة الشخص، ب خيار زائف، ج تعميم متسرع، د احتكام للأغلبية."
+    },
+    "concrete_representation": "A fallacy field guide: illustrated cards with name, pattern and a short example; the child matches new statements to cards.",
+    "transfer_contexts": [
+     "Arguments in a class debate.",
+     "Comments under a football video."
+    ],
+    "mastery_evidence": [
+     "Names 4 to 6 common fallacies from examples.",
+     "Points to the part of the statement that shows the error.",
+     "Explains a fallacy does not prove the conclusion false."
+    ],
+    "accuracy_notes": [
+     "Glossary: fallacy = مغالطة.",
+     "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L14.s2",
+   "name": {
+    "ar": "يكتشفها في الإعلام",
+    "en": "Spot fallacies in media"
+   },
+   "card": {
+    "skill_id": "ct.L14.s2",
+    "key_idea_en": "Media messages often hide fallacies inside headlines, ads and posts; read the claim, find the reasoning, and check if it really supports the claim.",
+    "key_idea_ar": "الرسائل الإعلامية تخفي المغالطات كثيرا في العناوين والإعلانات والمنشورات؛ نقرأ الادعاء، ونحدد الاستدلال، ونتحقق هل يدعمه فعلا.",
+    "why_it_matters_en": "Media shapes what millions believe; spotting fallacies keeps your choices your own.",
+    "why_it_matters_ar": "الإعلام يشكل ما يصدقه الملايين، واكتشاف المغالطات يجعل قراراتك نابعة منك.",
+    "vocabulary": [
+     {
+      "en": "media",
+      "ar": "إعلام"
+     },
+     {
+      "en": "headline",
+      "ar": "عنوان"
+     },
+     {
+      "en": "post",
+      "ar": "منشور"
+     },
+     {
+      "en": "reasoning",
+      "ar": "استدلال"
+     },
+     {
+      "en": "fallacy",
+      "ar": "مغالطة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name 3 common fallacies.",
+     "question_ar": "اذكر 3 مغالطات شائعة.",
+     "expected": "E.g. attacking the person, false choice, bandwagon."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L14.s2.1",
+      "belief_en": "Professional media do not use fallacies.",
+      "belief_ar": "الإعلام المحترف لا يستخدم المغالطات.",
+      "fix_en": "Collect examples from ads and opinion posts; check them the same way regardless of who publishes."
+     },
+     {
+      "id": "mc.ct.L14.s2.2",
+      "belief_en": "A funny meme cannot contain an argument.",
+      "belief_ar": "الميم المضحك لا يحتوي على حجة.",
+      "fix_en": "Rewrite a meme as 'claim + reason' to reveal its hidden argument."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A post: 'Doctors who say sugar is bad just want attention. Millions eat sweets daily and they are fine. If you stop eating sweets, next they will ban bread!'",
+     "steps_en": [
+      "Claim: sugar is not bad.",
+      "'Just want attention' -> attacking the person, not the evidence.",
+      "'Millions eat sweets and are fine' -> bandwagon / hasty generalisation.",
+      "'Next they will ban bread' -> slippery slope. None of these address the health evidence."
+     ],
+     "answer_en": "Three fallacies: attacking the person, bandwagon/hasty generalisation, slippery slope; the claim is unsupported.",
+     "summary_ar": "المنشور يحتوي على ثلاث مغالطات: مهاجمة الأطباء، والاحتكام للأغلبية، والمنحدر الزلق، ولا يناقش الأدلة الصحية."
+    },
+    "concrete_representation": "A media wall of invented posts and ads; the child tags fallacies with stickers and writes the claim and reasoning beneath.",
+    "transfer_contexts": [
+     "Ad breaks during a football match.",
+     "Viral family WhatsApp forwards."
+    ],
+    "mastery_evidence": [
+     "Finds the claim in a media message.",
+     "Tags at least 2 fallacies with evidence from the text.",
+     "Says what evidence would be needed instead."
+    ],
+    "accuracy_notes": [
+     "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+     "Use invented posts; no real people or brands."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Stanford SHEG Civic Online Reasoning"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L14.s3",
+   "name": {
+    "ar": "يعيد صياغة الحجة بإنصاف",
+    "en": "Rewrite an argument fairly"
+   },
+   "card": {
+    "skill_id": "ct.L14.s3",
+    "key_idea_en": "Rewriting an argument fairly means stating it in its clearest, most reasonable form, without the fallacies, so it can be judged on its best reasons.",
+    "key_idea_ar": "إعادة صياغة الحجة بإنصاف تعني عرضها في أوضح صورة وأكثرها معقولية، دون مغالطات، حتى نحكم عليها بأفضل أسبابها.",
+    "why_it_matters_en": "Fair rewriting shows respect and finds what is really worth discussing.",
+    "why_it_matters_ar": "إعادة الصياغة المنصفة تظهر الاحترام وتكشف ما يستحق النقاش فعلا.",
+    "vocabulary": [
+     {
+      "en": "rewrite",
+      "ar": "يعيد الصياغة"
+     },
+     {
+      "en": "fair",
+      "ar": "منصف"
+     },
+     {
+      "en": "charitable",
+      "ar": "حسن الظن"
+     },
+     {
+      "en": "reasonable",
+      "ar": "معقول"
+     },
+     {
+      "en": "remove",
+      "ar": "يحذف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a straw man?",
+     "question_ar": "ما مغالطة رجل القش؟",
+     "expected": "Twisting someone's view into a weaker one and attacking that."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L14.s3.1",
+      "belief_en": "Rewriting fairly means I agree with it.",
+      "belief_ar": "إعادة الصياغة بإنصاف تعني أنني أوافق عليها.",
+      "fix_en": "Practise rewriting a view you disagree with; fairness is about accuracy, not agreement."
+     },
+     {
+      "id": "mc.ct.L14.s3.2",
+      "belief_en": "Removing fallacies leaves nothing.",
+      "belief_ar": "حذف المغالطات لا يترك شيئا.",
+      "fix_en": "Look for the real concern underneath; there is often a reasonable point."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Original: 'Only lazy kids want a longer break. Either we keep the short break or the school becomes a playground.'",
+     "steps_en": [
+      "Remove the person attack ('lazy kids').",
+      "Remove the false choice (short break or playground).",
+      "Find the real concern: a longer break may reduce lesson time.",
+      "Fair version: 'A longer break could reduce lesson time, so if we extend it, we should check how lessons will still be covered.'"
+     ],
+     "answer_en": "Fair version keeps the real concern (lesson time) and drops the fallacies.",
+     "summary_ar": "حذفنا مهاجمة الأشخاص والخيار الزائف، وأبقينا القلق الحقيقي: قد يقل وقت الحصص."
+    },
+    "concrete_representation": "A before/after editor: fallacy phrases appear struck through, and the child writes the fair version in a side panel with a checklist (no attacks, no false choices, real reasons kept).",
+    "transfer_contexts": [
+     "Restating a sibling's argument about screen time.",
+     "Restating the other team's view in a class debate."
+    ],
+    "mastery_evidence": [
+     "Removes all fallacies from a short argument.",
+     "Keeps the real concern.",
+     "The original speaker would accept the rewrite as fair."
+    ],
+    "accuracy_notes": [
+     "This is often called the principle of charity."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "P4C community of inquiry (Lipman)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L14.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L14.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L14.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L14.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L14.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L14.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+    "Use invented posts; no real people or brands."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L14.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+    "Use invented posts; no real people or brands."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L14.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "school trip",
+    "ar": "رحلة المدرسة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+    "Use invented posts; no real people or brands."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L14.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+    "Use invented posts; no real people or brands."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L14.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "Nile boat",
+    "ar": "مركب في النيل"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "This is often called the principle of charity."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L14.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "village farm",
+    "ar": "مزرعة القرية"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "This is often called the principle of charity."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L14.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "football club",
+    "ar": "نادي الكورة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "This is often called the principle of charity."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L14.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "bakery",
+    "ar": "المخبز"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "This is often called the principle of charity."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L14.s1",
+    "ct.L14.s2",
+    "ct.L14.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy.",
+    "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+    "Use invented posts; no real people or brands.",
+    "This is often called the principle of charity."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L14.s1",
+    "ct.L14.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "museum visit",
+    "ar": "زيارة المتحف"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy.",
+    "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+    "Use invented posts; no real people or brands."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L14.s3",
+    "ct.L14.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "city metro",
+    "ar": "مترو المدينة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "This is often called the principle of charity.",
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L14.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L14.s1",
+    "ct.L14.s2",
+    "ct.L14.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Glossary: fallacy = مغالطة.",
+    "Use invented, non-offensive examples; avoid stereotypes beyond the illustrated fallacy.",
+    "Do not make health claims beyond the general guidance that experts recommend limiting added sugar.",
+    "Use invented posts; no real people or brands.",
+    "This is often called the principle of charity."
+   ]
+  }
+ ]
+}
