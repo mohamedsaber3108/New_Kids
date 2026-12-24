@@ -54,8 +54,8 @@ export function ChildHome({tr, lang, nav, nickname, companionId}) {
           <WorldIcon id={w.id} size={52}/>
           <strong>{name(w.id)}</strong>
           <span>{tr('المستوى', 'Level')} {w.level}</span>
-          <span className="child-world-bar" role="progressbar" aria-valuemin="0" aria-valuemax={w.total} aria-valuenow={w.done} aria-label={name(w.id)}><i style={{width: (w.total ? Math.round(w.done / w.total * 100) : 0) + '%'}}/></span>
-          <small><bdi dir="ltr">{w.done} / {w.total}</bdi> {tr('مهمة', 'missions')}</small>
+          <span className="child-world-bar" role="progressbar" aria-valuemin="0" aria-valuemax={w.levelTotal} aria-valuenow={w.levelDone} aria-label={name(w.id)}><i style={{width: (w.levelTotal ? Math.round(w.levelDone / w.levelTotal * 100) : 0) + '%'}}/></span>
+          <small>{tr(`${w.levelDone} من ${w.levelTotal} مهمة`, `${w.levelDone} of ${w.levelTotal} missions`)}</small>
         </SpaLink>
       </li>)}</ul>
       <p className="child-total">{tr('مهماتك المكتملة', 'Missions you finished')}: <bdi dir="ltr">{totals.done}</bdi></p>

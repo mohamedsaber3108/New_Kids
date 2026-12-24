@@ -19,6 +19,7 @@ export function evidenceKind(item) {
   if (item.source === 'reflection') return 'reflection';
   switch (item.kind) {
     case 'quiz': return 'knowledge';
+    case 'mission': return 'application';
     case 'ENGLISH_SKILL': return ['writing','dictation'].includes(item.detail?.track) ? 'production' : 'knowledge';
     case 'CODE_CHALLENGE': case 'CODE_LAB': return 'problem_solving';
     case 'STORY_PATH': case 'STORY': return 'reflection';

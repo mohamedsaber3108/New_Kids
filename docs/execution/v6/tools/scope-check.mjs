@@ -16,10 +16,10 @@ const hit = (globs, path) => globs.some(g => toRegex(g).test(path));
 /** changes: [{status: 'A'|'M'|'D', path, added, patch}]. exceptions: [{step, path, reason}]. Returns {problems, notes}. */
 export function checkScope(step, changes, exceptions = []) {
   const problems = [], notes = [];
-  const mine = exceptions.filter(e => e.step === step.step);
-  if (mine.length > MAX_EXCEPTIONS) problems.push(`${mine.length} exceptions: at most ${MAX_EXCEPTIONS}. Split the work or ask.`);
+  const mine = exceptions.filter(e => step.step.split(',').includes(e.step));
+  if (mine.length > MAX_EXCEPTIONS * step.step.split(',').length) problems.push(`${mine.length} exceptions: at most ${MAX_EXCEPTIONS}. Split the work or ask.`);
   for (const {status, path, patch = ''} of changes) {
-    if (path.startsWith(KIT) && step.step !== '01') {
+    if (path.startsWith(KIT) && !step.step.split(',').includes('01')) {
       if (path !== KIT + 'scope-exceptions.json') problems.push(`${path}: the kit is changed only in step 01`);
       continue;
     }
@@ -41,9 +41,11 @@ export function checkScope(step, changes, exceptions = []) {
 
 function main() {
   const arg = name => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : undefined; };
-  const base = arg('base') || 'origin/main', id = String(arg('step') || '').padStart(2, '0');
-  const step = JSON.parse(readFileSync(new URL('../data/steps.json', import.meta.url), 'utf8')).find(s => s.step === id);
-  if (!step) { console.error('Unknown step. Example: --step 08'); process.exit(2); }
+  const base = arg('base') || 'origin/main', ids = String(arg('step') || '').split(',').map(s => s.trim().padStart(2, '0')), id = ids.join(',');
+  const all = JSON.parse(readFileSync(new URL('../data/steps.json', import.meta.url), 'utf8')), found = ids.map(i => all.find(s => s.step === i));
+  // consecutive steps in one pull request are checked together: their file lists are joined
+  const step = found.every(Boolean) && {step: id, allow: found.flatMap(s => s.allow)};
+  if (!step) { console.error('Unknown step. Example: --step 08, or --step 02,03'); process.exit(2); }
   const git = (...args) => execFileSync('git', args, {encoding: 'utf8', maxBuffer: 1 << 28});
   const range = `${base}...HEAD`;
   const added = new Map(git('diff', '--no-renames', '--numstat', '-z', range).split('\0').filter(Boolean).map(l => { const [a, , p] = l.split('\t'); return [p, Number(a) || 0]; }));

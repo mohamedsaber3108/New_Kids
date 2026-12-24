@@ -10,9 +10,25 @@ import {stateOf} from '../engines/mastery-skill.mjs';
 import {skillsForKey} from '../content/skills.seed.mjs';
 import {missions, worlds} from '../../src/data.js';
 import {recommendNext} from '../../src/engine.js';
+import {entryLevelFor, startLevel} from '../engines/level-path.mjs';
+import {loadedMissions, isV2} from '../engines/activities/runtime.mjs';
+import {LEVELS} from '../content/curriculum/levels.mjs';
+import {DOMAIN_WORLD} from '../content/pillars.mjs';
 import {learningSignals} from '../../src/platform-engines.js';
 
 const RECENT_DAYS = 30;
+
+let published;
+/** {world: level}: where this child starts in each of the seven worlds. One rule for the daily plan, the next step and the progress cards. */
+export function startLevels(db, learnerId, band) {
+  if (!published) { published = {}; for (const m of loadedMissions()) if (isV2(m) && DOMAIN_WORLD[m.domain]) (published[m.domain] ||= new Set()).add(m.level); }
+  const placed = new Map(db.prepare('SELECT domain, current_level FROM learner_level_position WHERE learner_id=?').all(learnerId).map(r => [r.domain, r.current_level]));
+  const level = new Map(loadedMissions().filter(isV2).map(m => [m.id, m])), touched = {};
+  for (const r of db.prepare('SELECT mission_id, MAX(updated_at) AS at FROM mission_step_progress WHERE learner_id=? GROUP BY mission_id ORDER BY at').all(learnerId)) { const m = level.get(r.mission_id); if (m) touched[m.domain] = m.level; }
+  return Object.fromEntries(Object.keys(published).map(d => [DOMAIN_WORLD[d], startLevel({
+    wanted: placed.get(d) ?? entryLevelFor(LEVELS, d, BAND_LETTER[band] || 'A'), published: [...published[d]], lastTouched: touched[d] ?? null,
+  })]));
+}
 
 /** Everything the rules need, read from the database and the learner snapshot. */
 // The skill graph and the mission-to-skill map are written at boot (T003, T004) and do not change while the server
@@ -51,6 +67,7 @@ export function buildContext(db, learnerId, snap, now = new Date()) {
   return {
     missions: missionSkills,
     skills, states, accuracy,
+    startLevels: startLevels(db, learnerId, snap.learner?.experience_band),
     dueReviews: dueForLearner(db, learnerId, now).items,
     completed: snap.completed || {},
     projectWorlds: new Set((snap.projects || []).map(p => p.world).filter(Boolean)),

@@ -33,18 +33,24 @@ function coinsFor(xp,activities,dailyCoinCap){
   for(const list of byDay.values()){const v=xpFromActivities(list);datedXp+=v;coins+=Math.min(dailyCoinCap,Math.floor(v/25))}
   return coins+Math.floor(Math.max(0,xp-datedXp)/25);
 }
-export function gamificationSummary({completed={},projects=[],activities=[],attempts=[]},now=new Date(),{dailyCoinCap=Infinity}={}){
-  const xp=xpFromEvidence({completed,projects})+xpFromActivities(activities);
-  const activeDays=[...new Set([...attempts,...activities].map(x=>day(x.at)))].sort().reverse();
-  let streak=0,cursor=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
-  if(activeDays[0]!==day(cursor))cursor=new Date(cursor-86400000);
-  while(activeDays.includes(day(cursor))){streak++;cursor=new Date(cursor-86400000)}
-  const completedCount=Object.keys(completed).length;
+/** XP of one finished v2 mission: the same as a perfect older mission of three questions. Finishing it again gives nothing more. */
+export const MISSION_XP=30;
+/** Days in a row with some learning. Today is not over, so yesterday still counts. `days`: 'YYYY-MM-DD' (UTC). */
+export function streakFrom(days,now=new Date()){
+  const active=new Set(days);let streak=0,cursor=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
+  if(!active.has(day(cursor)))cursor=new Date(cursor-86400000);
+  while(active.has(day(cursor))){streak++;cursor=new Date(cursor-86400000)}
+  return streak;
+}
+export function gamificationSummary({completed={},projects=[],activities=[],attempts=[],finishedMissions=[],learningDays=[]},now=new Date(),{dailyCoinCap=Infinity}={}){
+  const xp=xpFromEvidence({completed,projects})+xpFromActivities(activities)+finishedMissions.length*MISSION_XP;
+  const streak=streakFrom([...learningDays,...[...attempts,...activities].map(x=>day(x.at))],now);
+  const completedCount=Object.keys(completed).length+finishedMissions.length,evidenceCount=attempts.length+activities.length+finishedMissions.length;
   const achievements=[
     {id:'first-step',earned:completedCount>=1,progress:Math.min(completedCount,1),target:1},
     {id:'world-walker',earned:completedCount>=5,progress:Math.min(completedCount,5),target:5},
     {id:'maker',earned:projects.length>=1,progress:Math.min(projects.length,1),target:1},
-    {id:'evidence-builder',earned:attempts.length+activities.length>=10,progress:Math.min(attempts.length+activities.length,10),target:10}
+    {id:'evidence-builder',earned:evidenceCount>=10,progress:Math.min(evidenceCount,10),target:10}
   ];
   return {xp,level:Math.floor(xp/250)+1,nextLevelXp:(Math.floor(xp/250)+1)*250,streak,achievements,coins:coinsFor(xp,activities,dailyCoinCap)};
 }

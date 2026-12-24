@@ -133,7 +133,7 @@ Phases, steps and specs are in `docs/execution/v6/`. Row ids use H because G is 
 | H2 | Admin changes every price, limit and feature of a plan, adds a plan and restores an old version, without a release | NOT STARTED | VP-12 |
 | H3 | The dollar price is the base; Egypt has its own price; every other currency is converted from the dollar | NOT STARTED | VP-13 |
 | H4 | The new plans on the landing page and the pricing page, showing only what works | NOT STARTED | VP-14 |
-| H5 | Seven worlds and one true number on every page; search engines can read the site | NOT STARTED | VP-11 |
+| H5 | Seven worlds and one true number on every page; search engines can read the site | DONE | #118, steps 02 and 06; `tests/finished-missions.test.mjs`, `tests/public-head.test.mjs`, `docs/execution/evidence/v6/phase1-child-375-ar.jpg` |
 | H6 | Each world plays differently: variety rules for every new level | NOT STARTED | VP-11 |
 | H7 | A real game or project in every level, and the grand project | NOT STARTED | VP-15 |
 | H8 | Better delivery inside a mission: hint ladder, another explanation, mistake cards, teach a grown-up | NOT STARTED | VP-16 |
@@ -143,9 +143,9 @@ Phases, steps and specs are in `docs/execution/v6/`. Row ids use H because G is 
 | H12 | Live Azouz with guardrails, no model of our own | BLOCKED: O22 | VP-20; waits for the legal answer, the vault key (O11) and the owner |
 | H13 | Payments through Bank of Alexandria as the last step, with the new plans | BLOCKED: O23 | VP-21; waits for the bank answers, O19 and O21 |
 | H14 | The B2C part | BLOCKED: O24 | the owner will send more files; no work before that |
-| H15 | A finished mission counts everywhere: XP, badges, daily goal, family summary, monthly report | NOT STARTED | VP-11, step 03 |
-| H16 | A child starts at a level that fits their age, also from 11 to 15 | NOT STARTED | VP-11, step 04 |
-| H17 | Clean pages: Arabic names, an empty add-child form, the Azouz button covers nothing | NOT STARTED | VP-11, step 05 |
+| H15 | A finished mission counts everywhere: XP, badges, daily goal, family summary, monthly report | DONE | #118, step 03; `tests/finished-missions.test.mjs` |
+| H16 | A child starts at a level that fits their age, also from 11 to 15 | DONE | #118, step 04; `tests/finished-missions.test.mjs` |
+| H17 | Clean pages: Arabic names, an empty add-child form, the Azouz button covers nothing | PARTIAL | #118, step 05: names, the empty form, the Azouz button and rounded minutes are done; an automatic check for Latin words on Arabic pages is missing, closed by VP-22 |
 | H18 | The mission screen fits a child: calm, touch in place of dropdown lists | NOT STARTED | VP-22, step 07 and 08 |
 | H19 | The reason after every answer | NOT STARTED | VP-22, step 09 |
 | H20 | Pictures drawn from data, and read it to me | NOT STARTED | VP-22, step 10 and 11 |

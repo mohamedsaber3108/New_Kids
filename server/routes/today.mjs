@@ -2,8 +2,10 @@
 // the reviews due, the streak and the daily goal, and for each of the seven worlds how far the child is.
 // It only reads. It never starts anything and never returns an answer key (it names missions by id and title).
 import {loadedMissions, isV2} from '../engines/activities/runtime.mjs';
-import {actionFor} from './next-best-action.mjs';
+import {actionFor, startLevels} from './next-best-action.mjs';
 import {dueForLearner} from '../engines/review-store.mjs';
+import {completedAt, learningDays} from '../engines/finished-missions.mjs';
+import {streakFrom} from '../../src/platform-engines.js';
 import {DOMAIN_WORLD} from '../content/pillars.mjs';
 
 const DOMAINS = ['ai', 'code', 'eng', 'ent', 'ct', 'math', 'life'];
@@ -27,20 +29,6 @@ function doneIds(db, learnerId, missions) {
   return new Set(missions.filter(m => (ok.get(m.id) || 0) >= m.steps.length).map(m => m.id));
 }
 
-function streakOf(db, learnerId, now) {
-  const days = new Set(db.prepare("SELECT DISTINCT substr(at,1,10) AS d FROM learning_events WHERE learner_id=? AND verb IN ('answered','completed','reviewed')").all(learnerId).map(r => r.d));
-  let cursor = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  if (!days.has(dayOf(cursor))) cursor = new Date(cursor - 864e5); // today is not over: yesterday still counts
-  let streak = 0;
-  while (days.has(dayOf(cursor))) { streak++; cursor = new Date(cursor - 864e5); }
-  return streak;
-}
-
-/** When each mission was finished: the time of its first "completed" event (a replayed step does not move it). */
-export function completedAt(db, learnerId) {
-  return new Map(db.prepare("SELECT object_id, MIN(at) AS at FROM learning_events WHERE learner_id=? AND verb='completed' AND object_type='mission' GROUP BY object_id").all(learnerId).map(r => [r.object_id, r.at]));
-}
-
 function finishedToday(db, learnerId, done, now) {
   const today = dayOf(now);
   let n = 0;
@@ -51,8 +39,10 @@ function finishedToday(db, learnerId, done, now) {
 const brief = m => ({id: m.id, domain: m.domain, world: DOMAIN_WORLD[m.domain], level: m.level, kind: m.kind, title: m.title, band: m.band, companion: m.companion || null});
 
 /** The plan for today: the mission of the next-best-action skill, else the placement world, else the first world with a mission left. */
-export function planFor(db, learnerId, snap, ordered, done, canPlay, now) {
-  const left = ordered.filter(m => !done.has(m.id) && canPlay(m));
+export function planFor(db, learnerId, snap, ordered, done, canPlay, now, starts = {}) {
+  const open = ordered.filter(m => !done.has(m.id) && canPlay(m));
+  // from the level that fits the child; the lower levels are offered only when nothing else is left
+  const fits = open.filter(m => m.level >= (starts[DOMAIN_WORLD[m.domain]] || 1)), left = fits.length ? fits : open;
   if (!left.length) return null;
   let action = null;
   try { action = actionFor(db, learnerId, snap, now); } catch (e) { console.error('today: next-best-action failed:', e.message); action = null; }
@@ -69,14 +59,17 @@ export function today(db, learnerId, snap, now, planGate, practiceOn) {
   const done = doneIds(db, learnerId, ordered);
   const gates = new Map();
   const canPlay = m => { if (!planGate) return true; if (!gates.has(m.level)) gates.set(m.level, planGate(m.level).ok); return gates.get(m.level); };
-  const plan = planFor(db, learnerId, snap, ordered, done, canPlay, now);
+  const starts = startLevels(db, learnerId, snap.learner?.experience_band);
+  const plan = planFor(db, learnerId, snap, ordered, done, canPlay, now, starts);
   const reviews = dueForLearner(db, learnerId, now);
   const target = snap.dailyGoal?.target || snap.dailyGoal || 2;
-  const count = finishedToday(db, learnerId, done, now);
+  // the snapshot counts everything the child finished today; the v2 count is the fallback
+  const count = snap.dailyGoalProgress?.date === dayOf(now) ? snap.dailyGoalProgress.count : finishedToday(db, learnerId, done, now);
   const worlds = DOMAINS.map(id => {
     const all = ordered.filter(m => m.domain === id);
-    const next = all.find(m => !done.has(m.id) && canPlay(m));
-    return {id, world: DOMAIN_WORLD[id], total: all.length, done: all.filter(m => done.has(m.id)).length, level: next ? next.level : (all.at(-1)?.level ?? 1), next: next ? next.id : null, locked: all.length > 0 && !next && all.some(m => !done.has(m.id))};
+    const open = all.filter(m => !done.has(m.id) && canPlay(m)), next = open.find(m => m.level >= starts[DOMAIN_WORLD[id]]) || open[0];
+    const inLevel = all.filter(m => m.level === (next ? next.level : all.at(-1)?.level));
+    return {id, world: DOMAIN_WORLD[id], levelDone: inLevel.filter(m => done.has(m.id)).length, levelTotal: inLevel.length, total: all.length, done: all.filter(m => done.has(m.id)).length, level: next ? next.level : (all.at(-1)?.level ?? 1), next: next ? next.id : null, locked: all.length > 0 && !next && all.some(m => !done.has(m.id))};
   });
   return {
     plan: plan ? {...brief(plan.mission), reason: plan.reason, code: plan.code} : null,
@@ -85,7 +78,7 @@ export function today(db, learnerId, snap, now, planGate, practiceOn) {
     // the skill of today's step, when generated practice is open for it (flag GENERATED_PRACTICE and a generator that is switched on)
     practice: plan && practiceOn && (plan.mission.skill_ids || []).find(id => practiceOn(id)) || null,
     reviews: {due: reviews.total, today: reviews.items.length, cap: reviews.cap, doneToday: reviews.doneToday},
-    streak: streakOf(db, learnerId, now),
+    streak: snap.gamification?.streak ?? streakFrom(learningDays(db, learnerId), now),
     goal: {count, target: Number.isFinite(Number(target)) && Number(target) > 0 ? Number(target) : 2, met: count >= (Number(target) || 2)},
     worlds,
     totals: {done: done.size, playable: ordered.length},
