@@ -1,5 +1,6 @@
 // T014 (P-34): schema_version >= 2 mission runtime routes. Keys never leave this module's callers.
 import {getMission, isV2, missionPublic, scoreStep, resumeStep, hintFor, stepOf} from '../engines/activities/runtime.mjs';
+import {reasonFor, similarPublic, similarTo} from '../engines/activities/reason.mjs';
 import {chooseMode, stepOrder, RESCUE_AFTER} from '../engines/pedagogy.mjs';
 import {readPedagogyFlags} from '../engines/pedagogy-store.mjs';
 import {readRecord} from '../engines/mastery-store.mjs';
@@ -66,7 +67,7 @@ function stepRow(db, learnerId, missionId, step) {
 
 /** h: db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited */
 export async function handleMissionV2Routes(h) {
-  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited, planGate} = h;
+  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited, planGate, playerV3} = h;
   // VP-3: with payments open, a free family plays level 1 only. The answer names the plan that opens the mission; nothing else changes.
   const locked = (res, mission) => { const g = planGate ? planGate(mission.level) : {ok: true}; if (g.ok) return false; json(res, 403, {error: 'plan_required', needs: g.needs}); return true; };
   if (method === 'POST' && p === '/api/hints') {
@@ -91,10 +92,10 @@ export async function handleMissionV2Routes(h) {
       .run(id(), s.learner_id, 'MISSION', mission.domain || 'mission', mission.id, stepN, null, 'mission-v2:' + mission.id + ':' + stepN + ':hint:' + hint.rung, now());
     return json(res, 200, hint), true;
   }
-  const match = p.match(/^\/api\/learner\/missions\/([^/]+)(?:\/(steps)\/(\d+)\/(answer)|\/(progress))?$/);
+  const match = p.match(/^\/api\/learner\/missions\/([^/]+)(?:\/(steps)\/(\d+)\/(answer|similar)|\/(progress))?$/);
   if (!match) return false;
   const missionId = match[1];
-  const action = match[2] ? 'answer' : match[5] || 'mission';
+  const action = match[2] ? match[4] : match[5] || 'mission';
 
   if (method === 'GET' && action === 'mission') {
     if (!requireRole(res, s, ['LEARNER'])) return true;
@@ -113,6 +114,22 @@ export async function handleMissionV2Routes(h) {
     if (locked(res, mission)) return true;
     const rows = progressRows(db, s.learner_id, missionId);
     return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: (() => { const ped = pedagogyFor(db, s.learner_id, mission); return resumeStep(mission, navigationRows(mission, rows, ped.mode), ped.order); })()}), true;
+  }
+
+  // VP-22: one more item like the one missed twice. It is practice: nothing is stored and it gives no evidence.
+  if (method === 'POST' && action === 'similar') {
+    if (!requireRole(res, s, ['LEARNER'])) return true;
+    if (!playerV3) return fail(res, 404, 'not_found'), true;
+    if (limited('mv2-answer:' + s.learner_id, 60)) return fail(res, 429, 'rate_limited'), true;
+    const mission = getMission(missionId);
+    if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
+    if (locked(res, mission)) return true;
+    const other = similarTo(mission, Number(match[3])), b = await body(req);
+    if (!other) return fail(res, 404, 'no_similar_item'), true;
+    try {
+      const result = scoreStep(other.mission, other.n, b?.response);
+      return json(res, 200, {correct: result.correct, reason: reasonFor(other.mission, other.n, {correct: result.correct, attempts: 2, response: b.response})}), true;
+    } catch { return fail(res, 400, 'invalid_response'), true; }
   }
 
   if (method === 'POST' && action === 'answer') {
@@ -167,6 +184,7 @@ export async function handleMissionV2Routes(h) {
       next_hint_available: !!hintFor(mission, stepN, hintsUsed),
       rescued,
       resume,
+      ...(playerV3 ? {reason: reasonFor(mission, stepN, {correct: result.correct, attempts: attemptNo, response: b.response}), similar: !result.correct && attemptNo >= 2 ? similarPublic(mission, stepN) : null} : {}),
     }), true;
   }
 

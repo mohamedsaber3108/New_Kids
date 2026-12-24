@@ -167,7 +167,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   const engineRoomActive=id=>{const row=db.prepare('SELECT enabled FROM engine_state WHERE engine_id=?').get(id);return !row||row.enabled===1};
   // T016: the secrets vault and staff two-factor. Both need the master key from the environment; without it they answer 503 and nothing else changes.
   const vault=createVault({db,key:vaultKey,now,testers:vaultTesters}),totp=createTotp({db,key:vaultKey,now});
-  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES','GUARDIAN_MANUAL_APPROVAL','CHILD_CONSENT_STEP','PAYMENTS_ENABLED','DEMO_FAMILY'];
+  const ADMIN_FLAGS=['STAFF_2FA_REQUIRED','ADMIN_STEP_UP_REQUIRED','ADMIN_SHORT_SESSIONS','AUTOMATION_ENABLED','ADMIN_ALERTS_ENABLED','ADMIN_ALERT_EMAILS','GENERATED_PRACTICE','DISTRESS_SCREEN','CMS_FOUR_EYES','GUARDIAN_MANUAL_APPROVAL','CHILD_CONSENT_STEP','PAYMENTS_ENABLED','DEMO_FAMILY','PLAYER_V3'];
   for(const key of ADMIN_FLAGS)db.prepare('INSERT OR IGNORE INTO feature_flags VALUES(?,?,?)').run(key,0,now());
   const flagOn=key=>!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
   // Vault first, then the environment value that was passed in (the old behavior). The settings object keeps its other fields.
@@ -382,7 +382,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(method!=='GET'&&method!=='HEAD'){const origin=req.headers.origin;if((publicOrigin&&origin!==publicOrigin)||(!publicOrigin&&origin&&origin!==new URL((req.headers['x-forwarded-proto']||'http')+'://'+req.headers.host).origin)){return fail(res,403,'origin_mismatch')}}
         if(method==='GET'&&p==='/api/health')return json(res,200,{ok:true,service:'usam-kids-api',version:2,commit:liveCommit,capabilities:['guardian-consent','time-limits','adaptive-learning','gamification','private-projects','safe-companions']});
         if(method==='GET'&&p==='/api/health/ready'){db.prepare('SELECT 1 AS ok').get();return json(res,200,{ok:true,ready:true,service:'usam-kids-api',requestId});}
-        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db),childConsentStep:flagOn('CHILD_CONSENT_STEP'),emailVerification:requireEmailVerification,manualApproval:flagOn('GUARDIAN_MANUAL_APPROVAL'),paymentsEnabled:paymentsOn()});
+        if(method==='GET'&&p==='/api/config')return json(res,200,{voicePlayback:!!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get('VOICE_PLAYBACK').enabled&&engineRoomActive('E26'),guardianConsentRequired,experienceBands:bandEnabled(db),childConsentStep:flagOn('CHILD_CONSENT_STEP'),emailVerification:requireEmailVerification,manualApproval:flagOn('GUARDIAN_MANUAL_APPROVAL'),paymentsEnabled:paymentsOn(),playerV3:flagOn('PLAYER_V3')});
         const s=session(req);
         // GAP-T014: a child's JSON write is read once for distress words (flag DISTRESS_SCREEN). Practice answers are code outputs, not free text.
         if(s?.learner_id&&(method==='POST'||method==='PUT'||method==='PATCH')&&!p.startsWith('/api/learner/practice/')&&(req.headers['content-type']||'').startsWith('application/json')&&flagOn('DISTRESS_SCREEN')){
@@ -400,9 +400,9 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
         if(await handlePracticeRoutes({db,s,method,p,url,req,res,json,fail,body,limited,flagOn,generators,now,practiceLimit:()=>entitlementOf(db,guardianOfLearner(db,s.learner_id),{paymentsEnabled:paymentsOn()}).practicePerDay,timeAllowed:learnerId=>timeLimitStatus(learnerId).allowed,record:evt=>recordEvent(db,{band:db.prepare('SELECT experience_band FROM learners WHERE id=?').get(evt.learnerId)?.experience_band||null,...evt},{id,now})}))return;
         if(await handleBandRoutes({db,s,method,p,req,res,json,fail,body,requireRole,limited,audit,now}))return;
         if(await handleSkillRoutes({db,s,method,p,url,res,json,fail,requireRole,linked}))return;
-        if(await handleTrialRoutes({method,p,req,res,json,fail,body,limited,clientIp}))return;
+        if(await handleTrialRoutes({method,p,req,res,json,fail,body,limited,clientIp,playerV3:flagOn('PLAYER_V3')}))return;
         if(await handleBillingRoutes({db,s,method,p,req,res,json,fail,body,requireRole,now,id,audit,limited,flagOn,paymentsOn,gateway,publicOrigin,emailOn:!!emailSender&&!!publicOrigin,stepUp:()=>stepUpActive(db,s.user_id,s.session_hash),settler}))return;
-        if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited,planGate:level=>missionGate(db,s.learner_id,level,{paymentsEnabled:paymentsOn()})}))return;
+        if(await handleMissionV2Routes({db,s,method,p,req,res,json,fail,body,requireRole,now,emit,id,privateInfo,limited,playerV3:flagOn('PLAYER_V3'),planGate:level=>missionGate(db,s.learner_id,level,{paymentsEnabled:paymentsOn()})}))return;
         if(await handleFamilyRoutes({db,s,method,p,req,res,json,fail,body,limited,audit,now,hash,parseCookies,newSession,passwordHashAsync,passwordMatchesAsync,clientIp,secureCookies,randomBytes,requireRole}))return;
         if(await handleContentRoutes({db,s,method,p,url,req,res,json,fail,body,limited,requireRole,audit,now,id,missions,flagOn}))return;
         if(await handleCurriculumRoutes({db,s,method,p,url,req,res,json,fail,requireRole,linked,body,now,limited,clientIp}))return;

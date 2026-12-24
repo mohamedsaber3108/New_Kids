@@ -47,22 +47,32 @@ function chooseOne(stem, options, answerId, seed, hints) {
 }
 function trueFalseWhy(statement, truth, seed, hints, otherWrong) {
   const correct = {id: 'w1', text: statement.why}, wrong = {id: 'w2', text: statement.wrong_why}, extra = {id: 'w3', text: otherWrong};
-  return {type: 'true_false_why', payload: {type: 'true_false_why', stem: statement.text, options: [{id: 'true', text: TRUE}, {id: 'false', text: FALSE}], multi: false, why_options: shuffled([correct, wrong, extra], seed)}, hints, key: {answer: truth, correct_why_id: 'w1'}};
+  return {type: 'true_false_why', payload: {type: 'true_false_why', stem: statement.text, options: [{id: 'true', text: TRUE}, {id: 'false', text: FALSE}], multi: false, why_options: shuffled([correct, wrong, extra], seed)}, hints, key: {answer: truth, correct_why_id: 'w1'}, explain: statement.why, ...(statement.visual ? {visual: statement.visual} : {})};
 }
 function sortStatements(stem, items, seed, hints) {
   const bins = {true: [], false: []};
   for (const x of items) bins[x.id.startsWith('t') ? 'true' : 'false'].push(x.id);
-  return {type: 'sort', payload: {type: 'sort', stem, items: shuffled(items.map(x => ({id: x.id, text: x.text})), seed), mode: 'bins', targets: [{id: 'true', text: TRUE}, {id: 'false', text: FALSE}]}, hints, key: {solution: {bins}}};
+  return {type: 'sort', payload: {type: 'sort', stem, items: shuffled(items.map(x => ({id: x.id, text: x.text})), seed), mode: 'bins', targets: [{id: 'true', text: TRUE}, {id: 'false', text: FALSE}]}, hints, key: {solution: {bins}}, explain: items.find(x => x.id.startsWith('f')).why, explain_items: Object.fromEntries(items.map(x => [x.id, x.why]))};
 }
 function oddOneOut(stem, options, answerId, seed, hints) {
-  return {type: 'odd_one_out', payload: {type: 'odd_one_out', stem, options: shuffled(options.map(o => ({id: o.id, text: o.text})), seed), multi: false}, hints, key: {correct_ids: [answerId]}};
+  return {type: 'odd_one_out', payload: {type: 'odd_one_out', stem, options: shuffled(options.map(o => ({id: o.id, text: o.text})), seed), multi: false}, hints, key: {correct_ids: [answerId]}, explain: options.find(o => o.id === answerId).why};
 }
+const bare = t => t.replace(/[.؟?!]+$/, '');
+const startAndEnd = items => { const a = items[0].text, z = items.at(-1).text; return bi(`نبدأ بـ «${bare(a.ar)}» ونختم بـ «${bare(z.ar)}».`, `Start with “${bare(a.en)}” and end with “${bare(z.en)}”.`); };
 function order(stem, items, seed, hints) {
   const ids = items.map(x => x.id);
-  return {type: 'order', payload: {type: 'order', stem, items: shuffled(items.map(x => ({id: x.id, text: x.text})), seed, ids), mode: 'order'}, hints, key: {solution: {order: ids}}};
+  return {type: 'order', payload: {type: 'order', stem, items: shuffled(items.map(x => ({id: x.id, text: x.text})), seed, ids), mode: 'order'}, hints, key: {solution: {order: ids}}, explain: startAndEnd(items)};
 }
 function reflect(stem, band) {
   return {type: 'reflect', payload: {type: 'reflect', stem, mode: band === 'A' || band === 'B' ? 'reflect_faces' : 'reflect_text'}, hints: [], key: {rubric: ['any answer']}, weight: 'none'};
+}
+
+// a simulation has no written reasons: each item is explained by the box it belongs to
+function simReasons(m) {
+  const home = i => m.targets.find(t => m.bins[t.id].includes(i.id));
+  const where = i => bi(`مكانه «${bare(home(i).text.ar)}».`, `It belongs to “${bare(home(i).text.en)}”.`);
+  const one = m.items[0];
+  return {explain: bi(`«${bare(one.text.ar)}» ${where(one).ar}`, `“${bare(one.text.en)}”: ${where(one).en}`), explain_items: Object.fromEntries(m.items.map(i => [i.id, where(i)]))};
 }
 
 // ---- the missions of one level
@@ -76,7 +86,7 @@ export function buildLevel({domain, level, bank, briefs}) {
     built.forEach((b, i) => {
       const n = i + 1, ref = 'k' + n;
       keys[ref] = b.key;
-      steps.push({n, step: b.step, ...(b.say ? {say: b.say} : {}), activity: {type: b.type, payload: b.payload, answer_key_ref: ref, ...(b.hints && b.hints.length ? {hints: b.hints} : {}), evidence_weight: b.weight || 'medium'}});
+      steps.push({n, step: b.step, ...(b.say ? {say: b.say} : {}), activity: {type: b.type, payload: b.payload, answer_key_ref: ref, ...(b.hints && b.hints.length ? {hints: b.hints} : {}), evidence_weight: b.weight || 'medium'}, ...(b.visual ? {visual: b.visual} : {}), ...(b.explain ? {explain: b.explain} : {}), ...(b.explain_items ? {explain_items: b.explain_items} : {})});
     });
     const id = missionId(brief.spec_id);
     out.push({
@@ -93,7 +103,7 @@ export function buildLevel({domain, level, bank, briefs}) {
     const T = i => s.statements.filter(x => x.id.startsWith('t'))[i % 6], F = i => s.statements.filter(x => x.id.startsWith('f'))[i % 6];
     const seed = missionId(brief.spec_id);
     const sc = i => s.scenarios[i % 6];
-    const scenario = (i, step) => ({step, ...chooseOne(sc(i).stem, sc(i).options, sc(i).answer, seed + 'sc' + i, hintsOf(s.hints)), key: {correct_ids: [sc(i).answer]}});
+    const scenario = (i, step) => ({step, ...chooseOne(sc(i).stem, sc(i).options, sc(i).answer, seed + 'sc' + i, hintsOf(s.hints)), key: {correct_ids: [sc(i).answer]}, explain: sc(i).explain, ...(sc(i).visual ? {visual: sc(i).visual} : {})});
     const tfw = (st, truth, step, i) => ({step, ...trueFalseWhy(st, truth, seed + 'tf' + i, hintsOf(s.hints, 2), pick(s.statements, i * 5 + 3).wrong_why)});
     const title = skillTitle(brief), objective = bi(brief.objective.ar, brief.objective.en);
     let built = [];
@@ -153,7 +163,7 @@ export function buildLevel({domain, level, bank, briefs}) {
       const idx = /situation(\d)/.exec(brief.spec_id)?.[1] === '2' ? 1 : 0;
       const x = bank.situations[idx];
       mission(brief, 'situation', brief.skills, bi(x.title.ar, x.title.en), objective, 'guided_explore', [
-        {step: 'hook', say: x.stem, ...chooseOne(x.stem, x.options, x.answer, seed + 'st', bank.skills[allSkills[0]].hints.slice(0, 2)), key: {correct_ids: [x.answer]}},
+        {step: 'hook', say: x.stem, ...chooseOne(x.stem, x.options, x.answer, seed + 'st', bank.skills[allSkills[0]].hints.slice(0, 2)), key: {correct_ids: [x.answer]}, explain: x.explain, ...(x.visual ? {visual: x.visual} : {})},
         {step: 'explain_why', ...recap(idx + 3, seed)},
         {step: 'apply', ...recap(idx + 4, seed)},
         {step: 'reflect', ...reflect(bank.skills[allSkills[idx]].reflect[1], band)},
@@ -163,7 +173,7 @@ export function buildLevel({domain, level, bank, briefs}) {
       const items = m.items.map(i => ({id: i.id, text: i.text}));
       const bins = {}; for (const t of m.targets) bins[t.id] = m.bins[t.id];
       mission(brief, 'situation', brief.skills, bi(m.title.ar, m.title.en), objective, 'guided_explore', [
-        {step: 'explore', say: m.stem, type: 'sort', payload: {type: 'sort', stem: m.stem, items: shuffled(items, seed + 'sim'), mode: 'bins', targets: m.targets.map(t => ({id: t.id, text: t.text}))}, hints: m.hints.slice(0, 2), key: {solution: {bins}}},
+        {step: 'explore', say: m.stem, type: 'sort', payload: {type: 'sort', stem: m.stem, items: shuffled(items, seed + 'sim'), mode: 'bins', targets: m.targets.map(t => ({id: t.id, text: t.text}))}, hints: m.hints.slice(0, 2), key: {solution: {bins}}, ...simReasons(m)},
         {step: 'apply', ...recap(5, seed)},
         {step: 'apply', ...recap(6, seed)},
         {step: 'reflect', ...reflect(bank.skills[allSkills[2]].reflect[0], band)},

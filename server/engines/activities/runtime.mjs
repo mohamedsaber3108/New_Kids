@@ -97,6 +97,7 @@ export function missionPublic(mission) {
       n: s.n || i + 1,
       step: s.step,
       ...(s.say ? {say: s.say} : {}),
+      ...(s.visual ? {visual: s.visual} : {}),
       activity: {
         type,
         ...(s.activity.prompt ? {prompt: s.activity.prompt} : {}),
