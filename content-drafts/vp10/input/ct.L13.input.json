@@ -1,0 +1,744 @@
+{
+ "domain": "ct",
+ "level": 13,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ct.L13.s1",
+   "name": {
+    "ar": "المقدمة والنتيجة",
+    "en": "Premise and conclusion"
+   },
+   "card": {
+    "skill_id": "ct.L13.s1",
+    "key_idea_en": "An argument has premises (the reasons given) and a conclusion (the claim they support); words like 'because' mark premises and 'so' or 'therefore' mark conclusions.",
+    "key_idea_ar": "الحجة فيها مقدمات (الأسباب المعطاة) ونتيجة (الادعاء الذي تدعمه)؛ كلمات مثل \"لأن\" تشير إلى المقدمات، و\"إذن\" أو \"لذلك\" تشير إلى النتيجة.",
+    "why_it_matters_en": "You cannot judge an argument until you can find what it is trying to prove and why.",
+    "why_it_matters_ar": "لا يمكنك الحكم على حجة قبل أن تعرف ما تحاول إثباته ولماذا.",
+    "vocabulary": [
+     {
+      "en": "argument",
+      "ar": "حجة"
+     },
+     {
+      "en": "premise",
+      "ar": "مقدمة"
+     },
+     {
+      "en": "conclusion",
+      "ar": "نتيجة"
+     },
+     {
+      "en": "claim",
+      "ar": "ادعاء"
+     },
+     {
+      "en": "therefore",
+      "ar": "لذلك"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is the difference between a clue and a conclusion in a mystery?",
+     "question_ar": "ما الفرق بين الدليل والاستنتاج في القضية الغامضة؟",
+     "expected": "Clues are observed facts; the conclusion is the explanation drawn from them."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L13.s1.1",
+      "belief_en": "The conclusion always comes last.",
+      "belief_ar": "النتيجة تأتي دائما في الآخر.",
+      "fix_en": "Show 'We should leave early, because the metro is crowded at 8.' The conclusion is first; find it by asking 'what is being argued for?'"
+     },
+     {
+      "id": "mc.ct.L13.s1.2",
+      "belief_en": "Any group of sentences on a topic is an argument.",
+      "belief_ar": "أي مجموعة جمل عن موضوع واحد تعتبر حجة.",
+      "fix_en": "Compare a description of a match with 'Our team should practise penalties, because we lost 2 matches on penalties.' Only the second gives reasons for a claim."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "'The school canteen should sell fruit. Many students skip breakfast, and fruit is a cheap healthy snack. So adding fruit would help students focus.'",
+     "steps_en": [
+      "Ask: what is the writer trying to prove? That the canteen should sell fruit.",
+      "Find reasons: (P1) many students skip breakfast; (P2) fruit is a cheap healthy snack; (P3) adding fruit would help students focus.",
+      "Note 'So' marks a sub-conclusion that also supports the main claim.",
+      "Map: P1 + P2 -> P3 -> main conclusion."
+     ],
+     "answer_en": "Main conclusion: the canteen should sell fruit; premises: students skip breakfast, fruit is cheap and healthy, fruit would help focus.",
+     "summary_ar": "النتيجة الرئيسية أن المقصف يجب أن يبيع الفاكهة، والمقدمات: طلاب كثيرون لا يفطرون، والفاكهة رخيصة وصحية، وستساعدهم على التركيز."
+    },
+    "concrete_representation": "A highlighter with two colours (premise, conclusion) and an argument map where premise boxes connect by arrows to the conclusion box.",
+    "transfer_contexts": [
+     "A football commentator explaining why a coach should change tactics.",
+     "A family discussion about where to spend Eid."
+    ],
+    "mastery_evidence": [
+     "Identifies the main conclusion in a short passage.",
+     "Lists the premises that support it.",
+     "Uses indicator words but checks meaning, not only words."
+    ],
+    "accuracy_notes": [
+     "Indicator words help but are not always present; meaning decides."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L13.s2",
+   "name": {
+    "ar": "يركب بازل الحجة",
+    "en": "Assemble an argument puzzle"
+   },
+   "card": {
+    "skill_id": "ct.L13.s2",
+    "key_idea_en": "To assemble an argument, put premises in an order where each step supports the next and nothing needed is missing, ending in the conclusion.",
+    "key_idea_ar": "لبناء حجة نرتب المقدمات بحيث تدعم كل خطوة التي بعدها، دون نقص في أي خطوة لازمة، حتى نصل إلى النتيجة.",
+    "why_it_matters_en": "A well-built argument is easier to check, and gaps show where more evidence is needed.",
+    "why_it_matters_ar": "الحجة المبنية جيدا أسهل في المراجعة، والفجوات توضح أين نحتاج دليلا أكثر.",
+    "vocabulary": [
+     {
+      "en": "order",
+      "ar": "ترتيب"
+     },
+     {
+      "en": "support",
+      "ar": "يدعم"
+     },
+     {
+      "en": "gap",
+      "ar": "فجوة"
+     },
+     {
+      "en": "hidden premise",
+      "ar": "مقدمة ضمنية"
+     },
+     {
+      "en": "argument map",
+      "ar": "خريطة الحجة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Find the conclusion: 'Bring a coat, because it will be cold tonight.'",
+     "question_ar": "حدد النتيجة: أحضر معطفا لأن الجو سيكون باردا الليلة.",
+     "expected": "Bring a coat."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L13.s2.1",
+      "belief_en": "Any order of true sentences is a good argument.",
+      "belief_ar": "أي ترتيب لجمل صحيحة يصنع حجة جيدة.",
+      "fix_en": "Shuffle the pieces and read aloud; ask after each line 'does this follow from what came before?'"
+     },
+     {
+      "id": "mc.ct.L13.s2.2",
+      "belief_en": "If the conclusion is true, the argument has no gaps.",
+      "belief_ar": "إذا كانت النتيجة صحيحة فلا فجوات في الحجة.",
+      "fix_en": "Show a true conclusion with a missing step; a gap is about the link, not the truth of the end."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Pieces: A) So the trip should start at 7:00. B) The museum opens at 9:00. C) The bus ride takes about 90 minutes in morning traffic. D) We want to arrive when it opens.",
+     "steps_en": [
+      "Start with the goal: D, we want to arrive at opening.",
+      "Add the fact about opening time: B, 9:00.",
+      "Add the travel time: C, about 90 minutes, so leaving at 7:30 arrives at 9:00.",
+      "Conclusion A says 7:00: the 30 extra minutes need a premise; add 'We need 30 minutes to gather and board.'"
+     ],
+     "answer_en": "Order: D, B, C, + missing premise (30 minutes to board), then A.",
+     "summary_ar": "الترتيب: الهدف، ثم موعد الفتح، ثم مدة الطريق، ثم مقدمة ناقصة عن نصف ساعة للتجمع، ثم النتيجة: الانطلاق 7:00."
+    },
+    "concrete_representation": "Jigsaw-style argument pieces with connector tabs; a gap slot glows when a needed step is missing and the child writes the missing premise.",
+    "transfer_contexts": [
+     "Planning the time to leave for a match.",
+     "Arguing for a later bedtime on weekends."
+    ],
+    "mastery_evidence": [
+     "Orders 4 to 5 pieces so each supports the next.",
+     "Finds and writes a missing premise.",
+     "Draws a simple argument map."
+    ],
+    "accuracy_notes": [
+     "Times in examples must add up exactly (7:30 + 90 minutes = 9:00)."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  },
+  {
+   "skill_id": "ct.L13.s3",
+   "name": {
+    "ar": "الصحيح والقوي",
+    "en": "Valid vs strong"
+   },
+   "card": {
+    "skill_id": "ct.L13.s3",
+    "key_idea_en": "A valid argument's conclusion must be true if its premises are true; a strong argument makes the conclusion likely but not certain.",
+    "key_idea_ar": "الحجة الصحيحة منطقيا تكون نتيجتها صادقة حتما إذا صدقت المقدمات، والحجة القوية تجعل النتيجة مرجحة لا مؤكدة.",
+    "why_it_matters_en": "Knowing which kind you have tells you how much to trust the conclusion.",
+    "why_it_matters_ar": "معرفة نوع الحجة تخبرك بمدى الثقة في نتيجتها.",
+    "vocabulary": [
+     {
+      "en": "valid",
+      "ar": "صحيح منطقيا"
+     },
+     {
+      "en": "strong",
+      "ar": "قوي"
+     },
+     {
+      "en": "likely",
+      "ar": "مرجح"
+     },
+     {
+      "en": "certain",
+      "ar": "مؤكد"
+     },
+     {
+      "en": "deductive",
+      "ar": "استنباطي"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is a premise?",
+     "question_ar": "ما المقدمة في الحجة؟",
+     "expected": "A reason given to support the conclusion."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ct.L13.s3.1",
+      "belief_en": "A valid argument always has a true conclusion.",
+      "belief_ar": "الحجة الصحيحة منطقيا نتيجتها صادقة دائما.",
+      "fix_en": "Show 'All birds can swim; a sparrow is a bird; so a sparrow can swim.' The form is valid but premise 1 is false, so the conclusion is not guaranteed."
+     },
+     {
+      "id": "mc.ct.L13.s3.2",
+      "belief_en": "Strong arguments are weak because they are not certain.",
+      "belief_ar": "الحجة القوية ضعيفة لأنها غير مؤكدة.",
+      "fix_en": "Most science and daily reasoning is strong, not certain; strong is a good thing."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Argument 1: 'All metro trains stop at Sadat station on this line; my train is on this line; so it stops at Sadat.' Argument 2: 'The 8:00 train was crowded on 20 of the last 20 weekdays; so it will probably be crowded tomorrow.'",
+     "steps_en": [
+      "Argument 1: if both premises are true, the conclusion cannot be false -> valid.",
+      "Argument 2: premises make the conclusion likely, but tomorrow could be a holiday -> strong, not valid.",
+      "Ask for each: could the premises be true and the conclusion false?",
+      "1: no. 2: yes, possible."
+     ],
+     "answer_en": "Argument 1 is valid; argument 2 is strong (likely, not certain).",
+     "summary_ar": "الحجة الأولى صحيحة منطقيا لأن النتيجة تلزم عن المقدمات، والثانية قوية لأنها ترجح النتيجة فقط."
+    },
+    "concrete_representation": "A 'could it still be false?' tester: the child tries to build a world where premises are true and the conclusion false; if impossible, the argument is stamped valid.",
+    "transfer_contexts": [
+     "A weather forecast based on past patterns (strong).",
+     "Football league rules deciding who is champion (valid from the rules)."
+    ],
+    "mastery_evidence": [
+     "Classifies 4 arguments as valid or strong.",
+     "Explains with the 'could it be false?' test.",
+     "Shows a valid argument with a false premise."
+    ],
+    "accuracy_notes": [
+     "Validity is about form; truth is about content. A valid argument with true premises is called sound."
+    ],
+    "source_refs": [
+     "Paul & Elder 2006",
+     "Ennis 1987"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ct.L13.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L13.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Indicator words help but are not always present; meaning decides."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L13.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Indicator words help but are not always present; meaning decides."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L13.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Indicator words help but are not always present; meaning decides."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L13.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Indicator words help but are not always present; meaning decides."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L13.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Times in examples must add up exactly (7:30 + 90 minutes = 9:00)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L13.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Times in examples must add up exactly (7:30 + 90 minutes = 9:00)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L13.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Times in examples must add up exactly (7:30 + 90 minutes = 9:00)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L13.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Times in examples must add up exactly (7:30 + 90 minutes = 9:00)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ct.L13.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Validity is about form; truth is about content. A valid argument with true premises is called sound."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ct.L13.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Validity is about form; truth is about content. A valid argument with true premises is called sound."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ct.L13.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Validity is about form; truth is about content. A valid argument with true premises is called sound."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ct.L13.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Validity is about form; truth is about content. A valid argument with true premises is called sound."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ct.L13.s1",
+    "ct.L13.s2",
+    "ct.L13.s3"
+   ],
+   "goal": "investigation report with evidence",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Indicator words help but are not always present; meaning decides.",
+    "Times in examples must add up exactly (7:30 + 90 minutes = 9:00).",
+    "Validity is about form; truth is about content. A valid argument with true premises is called sound."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L13.s1",
+    "ct.L13.s2"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Indicator words help but are not always present; meaning decides.",
+    "Times in examples must add up exactly (7:30 + 90 minutes = 9:00)."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ct.L13.s3",
+    "ct.L13.s1"
+   ],
+   "goal": "evaluate a claim before acting",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "faris",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Validity is about form; truth is about content. A valid argument with true premises is called sound.",
+    "Indicator words help but are not always present; meaning decides."
+   ]
+  },
+  {
+   "spec_id": "spec.ct.L13.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ct.L13.s1",
+    "ct.L13.s2",
+    "ct.L13.s3"
+   ],
+   "goal": "S5_data",
+   "context": {},
+   "companion": {
+    "host": "faris",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Indicator words help but are not always present; meaning decides.",
+    "Times in examples must add up exactly (7:30 + 90 minutes = 9:00).",
+    "Validity is about form; truth is about content. A valid argument with true premises is called sound."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,764 @@
+{
+ "domain": "ent",
+ "level": 13,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ent.L13.s1",
+   "name": {
+    "ar": "العملاء والقيمة",
+    "en": "Customers and value"
+   },
+   "card": {
+    "skill_id": "ent.L13.s1",
+    "key_idea_en": "In the Business Model Canvas, Customer Segments say who you serve and the Value Proposition says what problem you solve for them. Each value must match a segment.",
+    "key_idea_ar": "في نموذج العمل التجاري، شرائح العملاء تحدد من نخدم، وعرض القيمة يحدد المشكلة التي نحلها لهم. كل قيمة يجب أن تناسب شريحة.",
+    "why_it_matters_en": "A business works only when real customers value what it offers.",
+    "why_it_matters_ar": "ينجح المشروع فقط عندما يقدّر عملاء حقيقيون ما يقدمه.",
+    "vocabulary": [
+     {
+      "en": "business model canvas",
+      "ar": "نموذج العمل التجاري"
+     },
+     {
+      "en": "customer segment",
+      "ar": "شريحة العملاء"
+     },
+     {
+      "en": "value proposition",
+      "ar": "عرض القيمة"
+     },
+     {
+      "en": "fit",
+      "ar": "توافق"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Write a one-sentence value proposition.",
+     "question_ar": "اكتب عرض قيمة في جملة واحدة.",
+     "expected": "For [customer], [product] helps [benefit], unlike [alternative]"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L13.s1.1",
+      "belief_en": "One value proposition fits all customers.",
+      "belief_ar": "عرض قيمة واحد يناسب كل العملاء.",
+      "fix_en": "Parents value safety; children value fun; write the value for each segment."
+     },
+     {
+      "id": "mc.ent.L13.s1.2",
+      "belief_en": "Value means low price.",
+      "belief_ar": "القيمة تعني السعر المنخفض.",
+      "fix_en": "Value can be time saved, quality, convenience or social good."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A sim school-snack box service: map customers to value.",
+     "steps_en": [
+      "Segment 1: parents — value: healthy food without morning preparation.",
+      "Segment 2: students — value: tasty choices they pick.",
+      "Check fit: each value answers that segment's need."
+     ],
+     "answer_en": "Two segments with matching values.",
+     "summary_ar": "خدمة علب وجبات مدرسية: للآباء طعام صحي دون تحضير، وللطلاب اختيارات لذيذة."
+    },
+    "concrete_representation": "A printed canvas with sticky notes, linking each value note to a segment note with a line.",
+    "transfer_contexts": [
+     "Canvas for a sim tutoring club.",
+     "Canvas for a sim bike-repair corner."
+    ],
+    "mastery_evidence": [
+     "Fills customer and value boxes with specific entries.",
+     "Shows a clear fit between each segment and value.",
+     "Distinguishes user and payer."
+    ],
+    "accuracy_notes": [
+     "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+     "Glossary: MSA customer = عميل."
+    ],
+    "source_refs": [
+     "Osterwalder & Pigneur (2010) Business Model Generation",
+     "EntreComp 2016: Valuing ideas",
+     "EntreComp 2016: Vision"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L13.s2",
+   "name": {
+    "ar": "القنوات والعلاقات",
+    "en": "Channels and relationships"
+   },
+   "card": {
+    "skill_id": "ent.L13.s2",
+    "key_idea_en": "Channels are how you reach and deliver to customers (shop, delivery, social media); customer relationships are how you keep them (service, follow-up, trust).",
+    "key_idea_ar": "القنوات هي طرق الوصول إلى العملاء والتسليم لهم (محل، توصيل، وسائل التواصل)، والعلاقات هي طريقة الحفاظ عليهم (خدمة، متابعة، ثقة).",
+    "why_it_matters_en": "The best product fails if customers cannot find it or do not trust it.",
+    "why_it_matters_ar": "أفضل منتج قد يفشل إذا لم يجده العملاء أو لم يثقوا به.",
+    "vocabulary": [
+     {
+      "en": "channel",
+      "ar": "قناة"
+     },
+     {
+      "en": "delivery",
+      "ar": "توصيل"
+     },
+     {
+      "en": "relationship",
+      "ar": "علاقة"
+     },
+     {
+      "en": "trust",
+      "ar": "ثقة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name the two segments of the snack-box service.",
+     "question_ar": "اذكر شريحتي خدمة علب الوجبات.",
+     "expected": "parents and students"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L13.s2.1",
+      "belief_en": "Social media is the right channel for every customer.",
+      "belief_ar": "وسائل التواصل مناسبة لكل العملاء.",
+      "fix_en": "Ask where each segment already is: parents may use a school group, grandparents may prefer a phone call."
+     },
+     {
+      "id": "mc.ent.L13.s2.2",
+      "belief_en": "After the sale the relationship ends.",
+      "belief_ar": "العلاقة تنتهي بعد البيع.",
+      "fix_en": "Follow-up and good service bring repeat customers."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Choose channels and relationships for the sim snack-box service.",
+     "steps_en": [
+      "Channel to parents: a note through the school parents' group (with school permission).",
+      "Delivery channel: boxes handed out at the school gate.",
+      "Relationship: weekly menu poll so customers feel heard."
+     ],
+     "answer_en": "Channels: school group + gate pickup; relationship: weekly poll.",
+     "summary_ar": "القنوات: مجموعة أولياء الأمور والاستلام عند البوابة، والعلاقة: استطلاع أسبوعي للقائمة."
+    },
+    "concrete_representation": "Mapping arrows from the business to customers on a canvas, then role-play a service call.",
+    "transfer_contexts": [
+     "Channels for a sim neighbourhood plant-watering service.",
+     "Relationships for a sim reading club."
+    ],
+    "mastery_evidence": [
+     "Chooses channels that fit each segment with reasons.",
+     "Describes a way to keep customers.",
+     "Considers trust and privacy."
+    ],
+    "accuracy_notes": [
+     "Children must not advertise to strangers online; simulation only.",
+     "EntreComp: Mobilising others."
+    ],
+    "source_refs": [
+     "Osterwalder & Pigneur (2010) Business Model Generation",
+     "EntreComp 2016: Mobilising others"
+    ]
+   }
+  },
+  {
+   "skill_id": "ent.L13.s3",
+   "name": {
+    "ar": "التكاليف والإيرادات",
+    "en": "Costs and revenue"
+   },
+   "card": {
+    "skill_id": "ent.L13.s3",
+    "key_idea_en": "The cost structure lists fixed costs (stay the same, like rent) and variable costs (grow with sales, like ingredients). Revenue streams list how money comes in.",
+    "key_idea_ar": "هيكل التكاليف يذكر التكاليف الثابتة (لا تتغير مثل الإيجار) والمتغيرة (تزيد مع المبيعات مثل المكونات). ومصادر الإيراد تذكر كيف يدخل المال.",
+    "why_it_matters_en": "Knowing which costs grow with sales helps set prices and plan safely.",
+    "why_it_matters_ar": "معرفة التكاليف التي تزيد مع البيع تساعد في التسعير والتخطيط الآمن.",
+    "vocabulary": [
+     {
+      "en": "fixed cost",
+      "ar": "تكلفة ثابتة"
+     },
+     {
+      "en": "variable cost",
+      "ar": "تكلفة متغيرة"
+     },
+     {
+      "en": "revenue stream",
+      "ar": "مصدر إيراد"
+     },
+     {
+      "en": "subscription",
+      "ar": "اشتراك"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Profit = revenue − ?",
+     "question_ar": "الربح = الإيراد − ؟",
+     "expected": "costs"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ent.L13.s3.1",
+      "belief_en": "All costs go up when you sell more.",
+      "belief_ar": "كل التكاليف تزيد مع زيادة البيع.",
+      "fix_en": "Rent of a sim kiosk stays 300 whether you sell 10 or 100 boxes."
+     },
+     {
+      "id": "mc.ent.L13.s3.2",
+      "belief_en": "A business can have only one revenue stream.",
+      "belief_ar": "للمشروع مصدر إيراد واحد فقط.",
+      "fix_en": "A snack service may earn from single boxes and weekly subscriptions."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Sim snack-box: kiosk rent 300 per week; ingredients 15 per box; price 25 per box; 40 boxes sold.",
+     "steps_en": [
+      "Variable costs: 40 × 15 = 600; fixed: 300; total 900.",
+      "Revenue: 40 × 25 = 1,000.",
+      "Profit: 1,000 − 900 = 100."
+     ],
+     "answer_en": "Profit 100 sim pounds for the week.",
+     "summary_ar": "تكاليف متغيرة 600 وثابتة 300، والإيراد 1,000، فالربح 100 جنيه محاكاة."
+    },
+    "concrete_representation": "Sorting cost cards into fixed/variable trays, then a cost table, then totals.",
+    "transfer_contexts": [
+     "Costs of a sim school-trip photo service.",
+     "Revenue streams of a sim tutoring club (single sessions vs monthly)."
+    ],
+    "mastery_evidence": [
+     "Classifies costs as fixed or variable correctly.",
+     "Calculates total cost and profit.",
+     "Names more than one possible revenue stream."
+    ],
+    "accuracy_notes": [
+     "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+     "Glossary: MSA profit = ربح.",
+     "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+    ],
+    "source_refs": [
+     "Osterwalder & Pigneur (2010) Business Model Generation",
+     "OECD PISA 2022 Financial Literacy: Planning and managing finances",
+     "EntreComp 2016: Financial and economic literacy"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ent.L13.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L13.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L13.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L13.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L13.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L13.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Children must not advertise to strangers online; simulation only.",
+    "EntreComp: Mobilising others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L13.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Children must not advertise to strangers online; simulation only.",
+    "EntreComp: Mobilising others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L13.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Children must not advertise to strangers online; simulation only.",
+    "EntreComp: Mobilising others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L13.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Children must not advertise to strangers online; simulation only.",
+    "EntreComp: Mobilising others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ent.L13.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+    "Glossary: MSA profit = ربح.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ent.L13.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+    "Glossary: MSA profit = ربح.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ent.L13.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+    "Glossary: MSA profit = ربح.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ent.L13.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+    "Glossary: MSA profit = ربح.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ent.L13.s1",
+    "ent.L13.s2",
+    "ent.L13.s3"
+   ],
+   "goal": "mini venture plan + pitch",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل.",
+    "Children must not advertise to strangers online; simulation only.",
+    "EntreComp: Mobilising others.",
+    "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+    "Glossary: MSA profit = ربح.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L13.s1",
+    "ent.L13.s2"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "accuracy_notes": [
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل.",
+    "Children must not advertise to strangers online; simulation only.",
+    "EntreComp: Mobilising others."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ent.L13.s3",
+    "ent.L13.s1"
+   ],
+   "goal": "money/customer decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "adam",
+    "co": "atlas"
+   },
+   "accuracy_notes": [
+    "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+    "Glossary: MSA profit = ربح.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice.",
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل."
+   ]
+  },
+  {
+   "spec_id": "spec.ent.L13.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ent.L13.s1",
+    "ent.L13.s2",
+    "ent.L13.s3"
+   ],
+   "goal": "S4_market",
+   "context": {},
+   "companion": {
+    "host": "adam",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "The Business Model Canvas has 9 blocks (Osterwalder & Pigneur, Business Model Generation, 2010).",
+    "Glossary: MSA customer = عميل.",
+    "Children must not advertise to strangers online; simulation only.",
+    "EntreComp: Mobilising others.",
+    "40 × 15 = 600; 600 + 300 = 900; 40 × 25 = 1,000; profit 100.",
+    "Glossary: MSA profit = ربح.",
+    "All money in missions is simulated (sim coins shown as pounds); no real purchases, trading or investment advice."
+   ]
+  }
+ ]
+}

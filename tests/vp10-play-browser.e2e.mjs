@@ -43,13 +43,20 @@ const kidAr = await makeKid('Arabic Kid');
 const browser = await chromium.launch({headless: true, args: ['--no-sandbox']});
 
 try {
-  const context = await browser.newContext({viewport: {width: 1280, height: 900}});
-  await context.addCookies([{name: 'kids_session', value: kid.split('=')[1], url: base, httpOnly: true, sameSite: 'Lax'}]);
-  const page = await context.newPage();
-  await page.goto(base + '/', {waitUntil: 'networkidle'});
-  await page.evaluate(() => localStorage.setItem('usamkids-lang', 'en'));
+  let context, page;
+  // A new browser context every 150 missions keeps one long run from piling up memory in the page (the run plays over 1,400 missions).
+  const freshContext = async cookie => {
+    if (context) await context.close();
+    context = await browser.newContext({viewport: {width: 1280, height: 900}});
+    await context.addCookies([{name: 'kids_session', value: cookie.split('=')[1], url: base, httpOnly: true, sameSite: 'Lax'}]);
+    page = await context.newPage();
+    await page.goto(base + '/', {waitUntil: 'networkidle'});
+    await page.evaluate(() => localStorage.setItem('usamkids-lang', 'en'));
+  };
+  await freshContext(kid);
   let played = 0;
   for (const mission of missions) {
+    if (played > 0 && played % 150 === 0) await freshContext(await makeKid('Play Kid ' + played + 'c'));
     // the server allows 60 answers a minute for one child; a new child every 8 missions keeps the test under it
     if (played > 0 && played % 8 === 0) { const next = await makeKid('Play Kid ' + played); await context.clearCookies(); await context.addCookies([{name: 'kids_session', value: next.split('=')[1], url: base, httpOnly: true, sameSite: 'Lax'}]); }
     played += 1;

@@ -1,0 +1,763 @@
+{
+ "domain": "math",
+ "level": 13,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "math.L13.s1",
+   "name": {
+    "ar": "النسب",
+    "en": "Ratios"
+   },
+   "card": {
+    "skill_id": "math.L13.s1",
+    "key_idea_en": "A ratio compares two quantities by multiplication, like 2 cups mango to 3 cups water (2:3). Scaling a recipe keeps the ratio by multiplying both parts by the same number.",
+    "key_idea_ar": "النسبة تقارن كميتين بالضرب، مثل 2 كوب مانجو إلى 3 أكواب ماء (2:3). عند تكبير الوصفة نضرب الجزأين في العدد نفسه.",
+    "why_it_matters_en": "Ratios are used in recipes, maps, mixing paint and sharing fairly.",
+    "why_it_matters_ar": "تُستخدم النسب في الوصفات والخرائط وخلط الألوان والتقسيم العادل.",
+    "vocabulary": [
+     {
+      "en": "ratio",
+      "ar": "نسبة"
+     },
+     {
+      "en": "part",
+      "ar": "جزء"
+     },
+     {
+      "en": "scale up",
+      "ar": "يكبّر"
+     },
+     {
+      "en": "equivalent ratio",
+      "ar": "نسبة مكافئة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 3 × 5?",
+     "question_ar": "ما ناتج 3 × 5؟",
+     "expected": "15"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L13.s1.1",
+      "belief_en": "To keep a ratio, add the same amount to both parts: 2:3 becomes 14:15.",
+      "belief_ar": "للحفاظ على النسبة نضيف العدد نفسه للجزأين: 2:3 تصبح 14:15.",
+      "fix_en": "Taste test: 14:15 is almost half mango; the drink changes. Multiply both parts by 5 to get 10:15."
+     },
+     {
+      "id": "mc.math.L13.s1.2",
+      "belief_en": "In 2:3 mango is 2/3 of the drink.",
+      "belief_ar": "في 2:3 يكون المانجو 2/3 من العصير.",
+      "fix_en": "The whole has 2 + 3 = 5 parts, so mango is 2/5 of the drink."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A mango juice recipe uses 2 cups mango pulp to 3 cups water. How much mango for 15 cups of water?",
+     "steps_en": [
+      "Water went from 3 to 15: 15 ÷ 3 = 5 times.",
+      "Multiply mango by 5: 2 × 5 = 10.",
+      "New ratio 10:15 simplifies to 2:3."
+     ],
+     "answer_en": "10 cups of mango pulp.",
+     "summary_ar": "الوصفة 2:3، والماء أصبح 15 كوبًا أي 5 أضعاف، فنحتاج 2 × 5 = 10 أكواب مانجو."
+    },
+    "concrete_representation": "Coloured cubes in two colours grouped in 2s and 3s, then ratio tables and double number lines, then a:b notation.",
+    "transfer_contexts": [
+     "Mixing cement, sand and water for a home repair.",
+     "Map scale 1:100,000 on a trip to Fayoum."
+    ],
+    "mastery_evidence": [
+     "Builds a ratio table and finds missing values.",
+     "Distinguishes part-to-part from part-to-whole.",
+     "Explains why adding the same number does not keep a ratio."
+    ],
+    "accuracy_notes": [
+     "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+     "Ratio order matters: 2:3 is not 3:2."
+    ],
+    "source_refs": [
+     "CCSS 6.RP.A.1",
+     "CCSS 6.RP.A.3a",
+     "England NC Year 6 Ratio and proportion",
+     "Egyptian MoE Mathematics, grades 6-7",
+     "NCTM Principles and Standards (process standards)"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L13.s2",
+   "name": {
+    "ar": "معدل الوحدة",
+    "en": "Unit rate"
+   },
+   "card": {
+    "skill_id": "math.L13.s2",
+    "key_idea_en": "A unit rate tells how much for one unit, like pounds per kilogram. Dividing to find the unit rate lets you compare offers of different sizes fairly.",
+    "key_idea_ar": "معدل الوحدة يوضح الكمية لكل وحدة واحدة، مثل الجنيهات لكل كيلوجرام. القسمة لإيجاده تسمح بمقارنة العروض ذات الأحجام المختلفة بعدل.",
+    "why_it_matters_en": "Unit rates help families choose better-value products and compare speeds.",
+    "why_it_matters_ar": "يساعد معدل الوحدة الأسرة على اختيار الأفضل قيمة ومقارنة السرعات.",
+    "vocabulary": [
+     {
+      "en": "rate",
+      "ar": "معدل"
+     },
+     {
+      "en": "unit rate",
+      "ar": "معدل الوحدة"
+     },
+     {
+      "en": "per",
+      "ar": "لكل"
+     },
+     {
+      "en": "better value",
+      "ar": "أفضل قيمة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 45 ÷ 3?",
+     "question_ar": "ما ناتج 45 ÷ 3؟",
+     "expected": "15"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L13.s2.1",
+      "belief_en": "The bigger pack is always cheaper per unit.",
+      "belief_ar": "العبوة الأكبر دائمًا أرخص للوحدة.",
+      "fix_en": "Compute both unit prices; sometimes a larger pack costs more per kg."
+     },
+     {
+      "id": "mc.math.L13.s2.2",
+      "belief_en": "Divide in any order: 3 ÷ 45 is the price per kg.",
+      "belief_ar": "أقسم بأي ترتيب.",
+      "fix_en": "Put the quantity you want 'per' in the denominator: pounds ÷ kg gives pounds per kg."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Oranges: 3 kg for 45 pounds at one stall, 5 kg for 70 pounds at another. Which is better value?",
+     "steps_en": [
+      "Stall 1: 45 ÷ 3 = 15 pounds per kg.",
+      "Stall 2: 70 ÷ 5 = 14 pounds per kg.",
+      "14 < 15."
+     ],
+     "answer_en": "Stall 2 is better value (14 pounds/kg).",
+     "summary_ar": "البائع الأول 15 جنيهًا للكيلو، والثاني 14 جنيهًا للكيلو، فالثاني أوفر."
+    },
+    "concrete_representation": "Bags of fruit split onto single-kg plates, then double number lines, then the division a ÷ b.",
+    "transfer_contexts": [
+     "Comparing mobile data bundles: pounds per GB.",
+     "Comparing walking speeds in metres per minute."
+    ],
+    "mastery_evidence": [
+     "Finds unit rates with whole and decimal answers.",
+     "Uses unit rates to choose a better offer and justifies it.",
+     "States units (pounds/kg)."
+    ],
+    "accuracy_notes": [
+     "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+     "Quote 2026 prices as 'about'; produce prices change by season."
+    ],
+    "source_refs": [
+     "CCSS 6.RP.A.2",
+     "CCSS 6.RP.A.3b",
+     "England NC Year 6 Ratio and proportion",
+     "Egyptian MoE Mathematics, grades 6-7",
+     "NCTM Principles and Standards (process standards)"
+    ]
+   }
+  },
+  {
+   "skill_id": "math.L13.s3",
+   "name": {
+    "ar": "النسبة المئوية",
+    "en": "Percent"
+   },
+   "card": {
+    "skill_id": "math.L13.s3",
+    "key_idea_en": "Percent means 'out of 100'. To find a percent of an amount, use 10% and 1% as building blocks; a discount is subtracted from the original price.",
+    "key_idea_ar": "النسبة المئوية تعني 'من 100'. لإيجاد نسبة من كمية نستخدم 10% و1% كوحدات بناء، والخصم يُطرح من السعر الأصلي.",
+    "why_it_matters_en": "Discounts, taxes, marks and battery levels are all given in percent.",
+    "why_it_matters_ar": "الخصومات والضرائب والدرجات وشحن البطارية كلها بالنسبة المئوية.",
+    "vocabulary": [
+     {
+      "en": "percent",
+      "ar": "نسبة مئوية"
+     },
+     {
+      "en": "discount",
+      "ar": "خصم"
+     },
+     {
+      "en": "original price",
+      "ar": "السعر الأصلي"
+     },
+     {
+      "en": "of",
+      "ar": "من"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is 1/10 of 250?",
+     "question_ar": "ما 1/10 من 250؟",
+     "expected": "25"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.math.L13.s3.1",
+      "belief_en": "A 20% discount followed by a 20% increase gives back the original price.",
+      "belief_ar": "خصم 20% ثم زيادة 20% يعيد السعر الأصلي.",
+      "fix_en": "250 → 200 after 20% off; 20% of 200 is 40, so 240, not 250. The base changed."
+     },
+     {
+      "id": "mc.math.L13.s3.2",
+      "belief_en": "20% means subtract 20 pounds.",
+      "belief_ar": "20% تعني اطرح 20 جنيهًا.",
+      "fix_en": "20% is 20 out of every 100; of 250 that is 50."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Shoes cost 250 pounds with a 20% discount. What is the sale price?",
+     "steps_en": [
+      "10% of 250 = 25.",
+      "20% = 2 × 25 = 50.",
+      "250 - 50 = 200."
+     ],
+     "answer_en": "200 pounds.",
+     "summary_ar": "حذاء سعره 250 جنيهًا وعليه خصم 20%: الخصم 50، والسعر بعد الخصم 200 جنيه."
+    },
+    "concrete_representation": "Hundred-square grids shaded by percent, then percent bar models (0%-100% against 0-250), then multiplying by decimals.",
+    "transfer_contexts": [
+     "Back-to-school sales in shops.",
+     "Phone battery at 35% — how many minutes left?"
+    ],
+    "mastery_evidence": [
+     "Finds percentages of amounts using 10%/1% and decimals.",
+     "Computes sale prices and percent increases.",
+     "Explains why successive percent changes do not cancel."
+    ],
+    "accuracy_notes": [
+     "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+     "Percent always refers to a base; name the base."
+    ],
+    "source_refs": [
+     "CCSS 6.RP.A.3c",
+     "CCSS 7.RP.A.3",
+     "England NC Year 6 Ratio and proportion (percentages)",
+     "Egyptian MoE Mathematics, grades 6-7",
+     "NCTM Principles and Standards (process standards)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.math.L13.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L13.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L13.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L13.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L13.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L13.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+    "Quote 2026 prices as 'about'; produce prices change by season."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L13.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+    "Quote 2026 prices as 'about'; produce prices change by season."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L13.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+    "Quote 2026 prices as 'about'; produce prices change by season."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L13.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+    "Quote 2026 prices as 'about'; produce prices change by season."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "math.L13.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+    "Percent always refers to a base; name the base."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "math.L13.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+    "Percent always refers to a base; name the base."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "math.L13.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+    "Percent always refers to a base; name the base."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "math.L13.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+    "Percent always refers to a base; name the base."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "math.L13.s1",
+    "math.L13.s2",
+    "math.L13.s3"
+   ],
+   "goal": "real-life math design (budget, map, plan)",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2.",
+    "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+    "Quote 2026 prices as 'about'; produce prices change by season.",
+    "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+    "Percent always refers to a base; name the base."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L13.s1",
+    "math.L13.s2"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2.",
+    "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+    "Quote 2026 prices as 'about'; produce prices change by season."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "math.L13.s3",
+    "math.L13.s1"
+   ],
+   "goal": "quantitative everyday decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "rex",
+    "co": "faris"
+   },
+   "accuracy_notes": [
+    "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+    "Percent always refers to a base; name the base.",
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2."
+   ]
+  },
+  {
+   "spec_id": "spec.math.L13.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "math.L13.s1",
+    "math.L13.s2",
+    "math.L13.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "rex",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "2:3 = 4:6 = 10:15; mango is 2/5 of the mix.",
+    "Ratio order matters: 2:3 is not 3:2.",
+    "45 ÷ 3 = 15; 70 ÷ 5 = 14.",
+    "Quote 2026 prices as 'about'; produce prices change by season.",
+    "20% of 250 = 50; 250 → 200; 200 × 1.2 = 240.",
+    "Percent always refers to a base; name the base."
+   ]
+  }
+ ]
+}
