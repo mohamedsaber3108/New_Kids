@@ -1,0 +1,1740 @@
+{
+  "domain": "ct",
+  "level": 13,
+  "skills": {
+    "ct.L13.s1": {
+      "intro": {
+        "ar": "للحجة مقدمات هي الأسباب، ونتيجة هي الادعاء الذي تدعمه المقدمات.",
+        "en": "An argument has premises, which are the reasons, and a conclusion, which is the claim they support."
+      },
+      "worked": {
+        "ar": "يجب أن يبيع المقصف الفاكهة، لأن كثيرا من الطلاب لا يفطرون. النتيجة جاءت أولا.",
+        "en": "The canteen should sell fruit, because many students skip breakfast. The conclusion came first."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "المقدمة سبب يدعم ادعاء.",
+            "en": "A premise is a reason that supports a claim."
+          },
+          "why": {
+            "ar": "المقدمات تشرح لماذا يجب تصديق الادعاء.",
+            "en": "Premises explain why the claim should be believed."
+          },
+          "wrong_why": {
+            "ar": "لأن المقدمة هي النتيجة نفسها.",
+            "en": "Because a premise is the conclusion itself."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "النتيجة هي الادعاء الذي يريد الكاتب أن نقبله.",
+            "en": "The conclusion is the claim the writer wants us to accept."
+          },
+          "why": {
+            "ar": "نجدها بسؤال: ما الذي تدافع عنه الحجة؟",
+            "en": "We find it by asking what is being argued for."
+          },
+          "wrong_why": {
+            "ar": "لأن النتيجة هي أول جملة دائما.",
+            "en": "Because the conclusion is always the first sentence."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "كلمة مثل لأن تشير غالبا إلى مقدمة.",
+            "en": "A word like because often marks a premise."
+          },
+          "why": {
+            "ar": "كلمة لأن تقدم سببا.",
+            "en": "The word because introduces a reason."
+          },
+          "wrong_why": {
+            "ar": "لأن هذه الكلمة تشير إلى النتيجة دائما.",
+            "en": "Because this word always marks the conclusion."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "كلمة مثل لذلك تشير غالبا إلى نتيجة.",
+            "en": "A word like therefore often marks a conclusion."
+          },
+          "why": {
+            "ar": "تبين أن الادعاء ناتج عن أسباب.",
+            "en": "It shows that a claim follows from reasons."
+          },
+          "wrong_why": {
+            "ar": "لأن كلمة لذلك تأتي في أول الجملة فقط.",
+            "en": "Because therefore only comes at the start."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قد تأتي النتيجة أولا في الحجة.",
+            "en": "The conclusion can come first in an argument."
+          },
+          "why": {
+            "ar": "الترتيب لا يحدد، والمعنى هو الذي يحدد.",
+            "en": "Order does not decide; meaning decides."
+          },
+          "wrong_why": {
+            "ar": "لأن الكاتب يخفي النتيجة عمدا.",
+            "en": "Because the writer hides the conclusion on purpose."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "في بعض الحجج نتيجة فرعية تدعم الادعاء الرئيسي.",
+            "en": "Some arguments have a sub-conclusion that supports the main claim."
+          },
+          "why": {
+            "ar": "السبب نفسه يمكن أن تدعمه أسباب أخرى.",
+            "en": "A reason can itself be supported by other reasons."
+          },
+          "wrong_why": {
+            "ar": "لأن النتيجة الفرعية تلغي النتيجة الرئيسية.",
+            "en": "Because a sub-conclusion cancels the main one."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "النتيجة تأتي أخيرا دائما.",
+            "en": "The conclusion always comes last."
+          },
+          "why": {
+            "ar": "قد تأتي أولا، مثل: يجب أن نغادر مبكرا لأن المترو مزدحم.",
+            "en": "It can come first, like in: we should leave early because the metro is crowded."
+          },
+          "wrong_why": {
+            "ar": "لأن الجملة الأخيرة هي الأهم.",
+            "en": "Because the last sentence matters most."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "أي مجموعة جمل عن موضوع واحد حجة.",
+            "en": "Any group of sentences on one topic is an argument."
+          },
+          "why": {
+            "ar": "الحجة تعطي أسبابا لادعاء.",
+            "en": "An argument gives reasons for a claim."
+          },
+          "wrong_why": {
+            "ar": "لأن الجمل المتشابهة تدعم بعضها.",
+            "en": "Because similar sentences support each other."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "وصف المباراة هو حجة.",
+            "en": "A description of a match is an argument."
+          },
+          "why": {
+            "ar": "هو يصف ولا يدعم ادعاء.",
+            "en": "It describes but does not support a claim."
+          },
+          "wrong_why": {
+            "ar": "لأن الوصف يحتوي على معلومات.",
+            "en": "Because a description contains information."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "كلمة لأن تشير إلى النتيجة دائما.",
+            "en": "The word because always marks the conclusion."
+          },
+          "why": {
+            "ar": "كلمة لأن تقدم مقدمة عادة.",
+            "en": "Because usually introduces a premise."
+          },
+          "wrong_why": {
+            "ar": "لأن النتيجة تكتب بعدها.",
+            "en": "Because the conclusion is written after it."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "إذا لم توجد كلمة دالة فلا توجد حجة.",
+            "en": "If there is no indicator word, there is no argument."
+          },
+          "why": {
+            "ar": "الكلمات الدالة تساعد، لكن المعنى يحدد.",
+            "en": "Indicator words help, but meaning decides."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجة تحتاج كلمة لذلك.",
+            "en": "Because an argument needs the word therefore."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "يجب أن تكون المقدمة صحيحة حتى توجد حجة.",
+            "en": "A premise must be true for an argument to exist."
+          },
+          "why": {
+            "ar": "المقدمة قد تكون خاطئة وتبقى مقدمة.",
+            "en": "A premise can be false and still be a premise."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجة الخاطئة ليست حجة.",
+            "en": "Because a false argument is not an argument."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في معرض العلوم: يجب أن نعرض البركان أولا، لأنه أكثر المشاريع إثارة. ما النتيجة؟",
+            "en": "At the science fair: we should show the volcano first, because it is the most exciting project. What is the conclusion?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "إنه أكثر المشاريع إثارة.",
+                "en": "It is the most exciting project."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يجب أن نعرض البركان أولا.",
+                "en": "We should show the volcano first."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "في المعرض مشاريع كثيرة.",
+                "en": "The fair has many projects."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "هذا هو الادعاء الذي يدعمه السبب.",
+            "en": "This is the claim that the reason supports."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في استوديو الألعاب: تحتاج اللعبة إلى زر إيقاف، لأن اللاعبين يتلقون مكالمات كثيرا. أي جملة مقدمة؟",
+            "en": "At the game studio: the game needs a pause button, because players often get calls. Which sentence is a premise?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "اللاعبون يتلقون مكالمات كثيرا.",
+                "en": "Players often get calls."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تحتاج اللعبة إلى زر إيقاف.",
+                "en": "The game needs a pause button."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "زر الإيقاف أزرق.",
+                "en": "A pause button is blue."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "هذا سبب يدعم الادعاء.",
+            "en": "This is a reason that supports the claim."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في عيادة الحي: غرفة الانتظار ممتلئة. لذلك يجب أن ينتظر بعض الناس خارجها. أي كلمة تشير إلى النتيجة؟",
+            "en": "In the clinic: the waiting room is full. Therefore some people should wait outside. Which word marks the conclusion?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ممتلئة",
+                "en": "full"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "خارجها",
+                "en": "outside"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كلمة لذلك",
+                "en": "Therefore"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "كلمة لذلك تبين أن ما بعدها نتيجة.",
+            "en": "The word therefore shows that a conclusion follows."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "في ورشة الروبوت: يجب أن يكون للروبوتات زر إيقاف. زر الإيقاف يمنع الحوادث. الحوادث تؤذي الناس. ما النتيجة الرئيسية؟",
+            "en": "In the robot workshop: robots should have a stop button. A stop button prevents accidents. Accidents hurt people. What is the main conclusion?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الحوادث تؤذي الناس.",
+                "en": "Accidents hurt people."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يجب أن يكون للروبوتات زر إيقاف.",
+                "en": "Robots should have a stop button."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "زر الإيقاف يمنع الحوادث.",
+                "en": "A stop button prevents accidents."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الجملتان الأخريان أسباب تدعم هذا الادعاء.",
+            "en": "The other two sentences are reasons for this claim."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي نص يمثل حجة؟",
+            "en": "Which text is an argument?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يجب أن يتدرب فريقنا أكثر، لأننا خسرنا 2 من المباريات.",
+                "en": "Our team should train more, because we lost 2 matches."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لعبنا الساعة 5. لبسنا الأزرق. سجلنا هدفين.",
+                "en": "We played at 5. We wore blue. We scored twice."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كانت المباراة صاخبة وطويلة.",
+                "en": "The match was loud and long."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "هذا النص يعطي سببا لادعاء.",
+            "en": "This text gives a reason for a claim."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "ماذا تفعل النتيجة الفرعية في الحجة؟",
+            "en": "What does a sub-conclusion do in an argument?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تلغي الادعاء الرئيسي للحجة.",
+                "en": "It cancels the main claim of the argument."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تكرر مقدمة واحدة من الحجة فقط.",
+                "en": "It only repeats one premise of the argument."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أسباب تدعمها، وهي تدعم الادعاء الرئيسي.",
+                "en": "Reasons support it, and it supports the main claim."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "هي حلقة وسطى بين المقدمات والنتيجة الرئيسية.",
+            "en": "It is a middle link between the premises and the main conclusion."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات تحليل الحجة.",
+            "en": "Order the steps to analyse an argument."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نسأل ماذا يريد الكاتب أن نقبل.",
+                "en": "Ask what the writer wants us to accept."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نحدد هذا الادعاء كنتيجة.",
+                "en": "Mark that claim as the conclusion."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نبحث عن الجمل التي تعطي أسبابا لهذه النتيجة.",
+                "en": "Find the sentences that give reasons for that conclusion."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "نتأكد أن الأسباب تدعم الادعاء.",
+                "en": "Check that the reasons support the claim."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب حجة المقصف.",
+            "en": "Order the canteen argument."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نسأل ما الذي تدافع عنه الحجة.",
+                "en": "Ask what the argument is for."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "كثير من الطلاب لا يفطرون.",
+                "en": "Many students skip breakfast."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "إذن إضافة الفاكهة تساعدهم على التركيز.",
+                "en": "So adding fruit would help them focus."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "إذن يجب أن يبيع المقصف الفاكهة.",
+                "en": "So the canteen should sell fruit."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "اسأل ماذا يريدك الكاتب أن تصدق.",
+          "en": "Ask what the writer wants you to believe."
+        },
+        {
+          "ar": "ابحث عن كلمات تقدم الأسباب.",
+          "en": "Look for words that introduce reasons."
+        },
+        {
+          "ar": "اختبر كل جملة: هل هي سبب أم ادعاء؟",
+          "en": "Test each sentence: is it a reason or a claim?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا تعلمت عن المقدمات والنتائج؟",
+          "en": "What did you learn about premises and conclusions?"
+        },
+        {
+          "ar": "أي حجة ستحللها اليوم؟",
+          "en": "Which argument will you analyse today?"
+        }
+      ]
+    },
+    "ct.L13.s2": {
+      "intro": {
+        "ar": "نرتب الحجة بحيث تدعم كل خطوة التي بعدها حتى النتيجة.",
+        "en": "We order an argument so each step supports the next one up to the conclusion."
+      },
+      "worked": {
+        "ar": "نريد الوصول عند الافتتاح. يفتح المتحف 9:00. الطريق 90 دقيقة. إذن نخرج 7:30.",
+        "en": "We want to arrive at opening. The museum opens at 9:00. The ride takes 90 minutes. So we leave at 7:30."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "في الحجة الجيدة تدعم كل خطوة الخطوة التي بعدها.",
+            "en": "In a good argument, each step supports the next one."
+          },
+          "why": {
+            "ar": "يستطيع القارئ متابعة التفكير.",
+            "en": "The reader can follow the reasoning."
+          },
+          "wrong_why": {
+            "ar": "لأن الخطوات المتشابهة تتكرر.",
+            "en": "Because similar steps repeat."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "خريطة الحجة تبين كيف ترتبط القطع.",
+            "en": "An argument map shows how the pieces connect."
+          },
+          "why": {
+            "ar": "الأسهم تبين أي مقدمة تدعم أي ادعاء.",
+            "en": "Arrows show which premise supports which claim."
+          },
+          "wrong_why": {
+            "ar": "لأن الخريطة تغير الحجة.",
+            "en": "Because the map changes the argument."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "الخطوة الناقصة تسمى فجوة.",
+            "en": "A missing step is called a gap."
+          },
+          "why": {
+            "ar": "النتيجة لا تلزم بعد.",
+            "en": "The conclusion does not follow yet."
+          },
+          "wrong_why": {
+            "ar": "لأن الفجوة تعني أن النتيجة خاطئة.",
+            "en": "Because a gap means the conclusion is false."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "المقدمة الضمنية سبب لم يقله أحد.",
+            "en": "A hidden premise is a reason nobody said aloud."
+          },
+          "why": {
+            "ar": "هي مطلوبة لسد فجوة.",
+            "en": "It is needed to close a gap."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسباب غير المقولة غير مهمة.",
+            "en": "Because unspoken reasons do not matter."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "من يخرج 7:30 ويسافر 90 دقيقة يصل 9:00.",
+            "en": "If we leave at 7:30 and travel 90 minutes, we arrive at 9:00."
+          },
+          "why": {
+            "ar": "7:30 زائد 90 دقيقة يساوي 9:00.",
+            "en": "7:30 plus 90 minutes is 9:00."
+          },
+          "wrong_why": {
+            "ar": "لأن 90 دقيقة تساوي ساعة واحدة.",
+            "en": "Because 90 minutes is one hour."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "نقرأ كل سطر ونسأل هل يلزم عما قبله.",
+            "en": "We read each line and ask if it follows from before."
+          },
+          "why": {
+            "ar": "السطر الذي لا يلزم يكسر السلسلة.",
+            "en": "A line that does not follow breaks the chain."
+          },
+          "wrong_why": {
+            "ar": "لأن القراءة تغير الترتيب.",
+            "en": "Because reading changes the order."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "أي ترتيب لجمل صحيحة يصنع حجة جيدة.",
+            "en": "Any order of true sentences makes a good argument."
+          },
+          "why": {
+            "ar": "كل خطوة يجب أن تلزم عن السابقة.",
+            "en": "Each step must follow from the one before."
+          },
+          "wrong_why": {
+            "ar": "لأن الجمل الصحيحة تتماسك دائما.",
+            "en": "Because true sentences always connect."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "إذا كانت النتيجة صحيحة فلا توجد فجوات.",
+            "en": "If the conclusion is true, the argument has no gaps."
+          },
+          "why": {
+            "ar": "الفجوة تخص الرابط لا النهاية.",
+            "en": "A gap is about the link, not the end."
+          },
+          "wrong_why": {
+            "ar": "لأن النتيجة الصحيحة تثبت الطريق.",
+            "en": "Because a true ending proves the path."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "رحلة 90 دقيقة تبدأ 7:00 تنتهي 9:30.",
+            "en": "A 90 minute trip that starts at 7:00 ends at 9:30."
+          },
+          "why": {
+            "ar": "7:00 زائد 90 دقيقة يساوي 8:30.",
+            "en": "7:00 plus 90 minutes is 8:30."
+          },
+          "wrong_why": {
+            "ar": "لأن الرحلة تستغرق ساعة فقط.",
+            "en": "Because the trip takes one hour only."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "يجب أن تبقى المقدمة الضمنية مخفية دائما.",
+            "en": "A hidden premise should always stay hidden."
+          },
+          "why": {
+            "ar": "قولها يجعل الحجة أوضح.",
+            "en": "Saying it makes the argument clearer."
+          },
+          "wrong_why": {
+            "ar": "لأن الأسباب الخفية أقوى.",
+            "en": "Because hidden reasons are stronger."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "خطوة لا تلزم عما قبلها يمكن أن تبقى في المنتصف.",
+            "en": "A step that does not follow can stay in the middle."
+          },
+          "why": {
+            "ar": "هي تكسر سلسلة التفكير.",
+            "en": "It breaks the chain of reasoning."
+          },
+          "wrong_why": {
+            "ar": "لأن الترتيب الداخلي لا يهم.",
+            "en": "Because inner order does not matter."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "نبدأ كل حجة دائما بذكر النتيجة أولا.",
+            "en": "We start every argument with the conclusion."
+          },
+          "why": {
+            "ar": "قد نبدأ بالهدف والحقائق ثم نستنتج.",
+            "en": "We can start with the goal and facts, then conclude."
+          },
+          "wrong_why": {
+            "ar": "لأن النتيجة هي الأسهل.",
+            "en": "Because the conclusion is the easiest."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "لا نريد أن يتبخر ماء السقي. إذن نسقي الساعة 6:00 صباحا. أي مقدمة ضمنية ناقصة؟",
+            "en": "We do not want the water to evaporate. So we water at 6:00 in the morning. Which hidden premise is missing?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "النباتات الصحية تحتاج إلى ماء كل يوم.",
+                "en": "Healthy plants need water every day."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الصباح أبرد، والماء يتبخر أقل في الجو الأبرد.",
+                "en": "Mornings are cooler, and less water evaporates when it is cooler."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الصباح هو أول جزء من اليوم.",
+                "en": "Morning is the first part of the day."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "هذه المقدمة تصل هدفنا بوقت السقي.",
+            "en": "This premise links our goal to the watering time."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "المشي من بوابة الحديقة إلى الأسود يستغرق 15 دقيقة. يبدأ إطعامها 9:30. متى يجب أن نكون عند البوابة على أبعد تقدير؟",
+            "en": "The walk from the zoo gate to the lions takes 15 minutes. Feeding starts at 9:30. When must we be at the gate at the latest?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "9:00",
+                "en": "9:00"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "9:30",
+                "en": "9:30"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "9:15",
+                "en": "9:15"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "9:15 زائد 15 دقيقة يساوي 9:30.",
+            "en": "9:15 plus 15 minutes is 9:30."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "نحتاج 100 كتاب ولدينا 60. أي جملة تصل هذه الحقائق بطلب المزيد؟",
+            "en": "We need 100 books and have 60. Which line connects these facts to asking for more?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "إذن ما زلنا نحتاج 40 كتابا.",
+                "en": "So we still need 40 more books."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الكتب ثقيلة.",
+                "en": "Books are heavy."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لدينا 100 كتاب.",
+                "en": "We have 100 books."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "100 ناقص 60 يساوي 40، وهذا يسد الفجوة.",
+            "en": "100 minus 60 is 40, and this closes the gap."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "قطع الحجة: سيأتي 8 ضيوف. قد يأتي 4 ضيوف آخرين. إذن نحتاج 12 كرسيا. أي قطعة هي النتيجة؟",
+            "en": "Pieces: 8 guests are coming. 4 more guests may come. So we need 12 chairs. Which piece is the conclusion?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "سيأتي 8 ضيوف.",
+                "en": "8 guests are coming."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "إذن نحتاج 12 كرسيا.",
+                "en": "So we need 12 chairs."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قد يأتي 4 ضيوف آخرين.",
+                "en": "4 more guests may come."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "كلمة إذن تبين النتيجة، و8 زائد 4 يساوي 12.",
+            "en": "The word so shows the conclusion, and 8 plus 4 is 12."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ماذا تبين خريطة الحجة الجيدة؟",
+            "en": "What does a good argument map show?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الادعاء الأخير فقط.",
+                "en": "Only the final claim."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الحقائق فقط.",
+                "en": "Only the facts."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أسهما من الأسباب إلى الادعاءات التي تدعمها.",
+                "en": "Arrows from reasons to the claims they support."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الأسهم تبين الروابط بين القطع.",
+            "en": "The arrows show the links between pieces."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "النتيجة صحيحة لكن تنقص الحجة خطوة. هل توجد فجوة؟",
+            "en": "The conclusion is true, but a step is missing. Is there a gap?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نعم، الفجوة تخص الرابط.",
+                "en": "Yes, a gap is about the link."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لا، النتيجة الصحيحة بلا فجوات.",
+                "en": "No, true conclusions have no gaps."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا، الفجوات مع الحقائق الخاطئة فقط.",
+                "en": "No, gaps only come with false facts."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الخطوة الناقصة فجوة حتى لو صحت النتيجة.",
+            "en": "A missing step is a gap even if the conclusion is true."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات تركيب الحجة.",
+            "en": "Order the steps to assemble an argument."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نذكر الهدف الذي نريد الوصول إليه.",
+                "en": "State the goal we want to reach."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نضيف الحقائق التي تدعمه.",
+                "en": "Add the facts that support it."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نبحث عن خطوة لا تلزم عما قبلها.",
+                "en": "Find a step that does not follow."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "نكتب المقدمة الناقصة التي تسد الفجوة.",
+                "en": "Write the missing premise that closes the gap."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب حجة رحلة المتحف.",
+            "en": "Order the museum trip argument."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نريد الوصول إلى المتحف عند افتتاحه 9:00.",
+                "en": "We want to arrive at the museum when it opens at 9:00."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الطريق يستغرق 90 دقيقة.",
+                "en": "The ride takes 90 minutes."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "إذن يجب أن نخرج قبل 90 دقيقة من 9:00.",
+                "en": "So we must leave 90 minutes before 9:00."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "إذن نخرج 7:30.",
+                "en": "So we leave at 7:30."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابدأ بسؤال: إلى أين تريد الحجة أن تصل؟",
+          "en": "Ask what the argument needs to reach."
+        },
+        {
+          "ar": "اختبر كل سطر مقابل ما قبله.",
+          "en": "Test every line against the lines before it."
+        },
+        {
+          "ar": "ابحث عن حقيقة لازمة لكن لم تذكر.",
+          "en": "Look for a fact that is needed but not stated."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا تعلمت عن تركيب الحجة؟",
+          "en": "What did you learn about assembling an argument?"
+        },
+        {
+          "ar": "أي حجة ستكمل فجواتها اليوم؟",
+          "en": "Which argument will you fill the gaps of today?"
+        }
+      ]
+    },
+    "ct.L13.s3": {
+      "intro": {
+        "ar": "الحجة الصحيحة منطقيا تلزم نتيجتها من مقدماتها، والحجة القوية ترجح النتيجة فقط.",
+        "en": "A valid argument forces its conclusion from its premises; a strong argument only makes it likely."
+      },
+      "worked": {
+        "ar": "كل قطارات هذا الخط تقف في السادات. قطاري على الخط. إذن يقف في السادات.",
+        "en": "All trains on this line stop at Sadat. My train is on this line. So it stops at Sadat."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "في الحجة الصحيحة منطقيا تفرض المقدمات الصحيحة نتيجة صحيحة.",
+            "en": "In a valid argument, true premises force a true conclusion."
+          },
+          "why": {
+            "ar": "لا يمكن أن تكون النتيجة خاطئة إذا صحت المقدمات.",
+            "en": "The conclusion cannot be false if the premises are true."
+          },
+          "wrong_why": {
+            "ar": "لأن النتيجة هي التي تقرر المقدمات.",
+            "en": "Because the conclusion decides the premises."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الحجة القوية ترجح النتيجة ولا تؤكدها.",
+            "en": "A strong argument makes the conclusion likely, not certain."
+          },
+          "why": {
+            "ar": "قد تصح المقدمات وتخطئ النتيجة.",
+            "en": "The premises could be true and the conclusion false."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجة القوية في الحقيقة ضعيفة.",
+            "en": "Because a strong argument is really weak."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "معظم التفكير اليومي قوي وليس مؤكدا.",
+            "en": "Most daily reasoning is strong, not certain."
+          },
+          "why": {
+            "ar": "كون الحجة قوية أمر جيد.",
+            "en": "Being strong is a good thing."
+          },
+          "wrong_why": {
+            "ar": "لأن اليقين مستحيل دائما.",
+            "en": "Because certainty is always impossible."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "لاختبار الصحة نسأل: هل يمكن أن تصح المقدمات وتخطئ النتيجة؟",
+            "en": "To test validity we ask: could the premises be true and the conclusion false?"
+          },
+          "why": {
+            "ar": "إذا لم يمكن، فالحجة صحيحة منطقيا.",
+            "en": "If not, the argument is valid."
+          },
+          "wrong_why": {
+            "ar": "لأن السؤال يتعلق بالنتيجة فقط.",
+            "en": "Because the question is about the conclusion only."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "قطار مزدحم في آخر 20 يوم عمل يرجح ازدحامه غدا: حجة قوية.",
+            "en": "A train crowded on the last 20 weekdays will probably be crowded tomorrow: a strong argument."
+          },
+          "why": {
+            "ar": "قد يكون الغد عطلة.",
+            "en": "Tomorrow could be a holiday."
+          },
+          "wrong_why": {
+            "ar": "لأن 20 من 20 تعني يقينا.",
+            "en": "Because 20 of 20 means certainty."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "الحجة الصحيحة منطقيا ذات المقدمات الصحيحة تسمى سليمة.",
+            "en": "A valid argument with true premises is called sound."
+          },
+          "why": {
+            "ar": "الشكل والمقدمات كلاهما جيد.",
+            "en": "Both the form and the premises are good."
+          },
+          "wrong_why": {
+            "ar": "لأن الحجة السليمة لا تحتاج مقدمات.",
+            "en": "Because a sound argument needs no premises."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "الحجة الصحيحة منطقيا نتيجتها صحيحة دائما.",
+            "en": "A valid argument always has a true conclusion."
+          },
+          "why": {
+            "ar": "قد تكون مقدمة خاطئة، فلا تضمن النتيجة.",
+            "en": "A premise can be false, so the conclusion is not guaranteed."
+          },
+          "wrong_why": {
+            "ar": "لأن الشكل الصحيح يضمن الحقيقة.",
+            "en": "Because a correct form guarantees truth."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الحجة القوية سيئة لأنها غير مؤكدة.",
+            "en": "A strong argument is bad because it is not certain."
+          },
+          "why": {
+            "ar": "الحجج القوية جيدة، والعلم يستخدمها.",
+            "en": "Strong arguments are good, and science uses them."
+          },
+          "wrong_why": {
+            "ar": "لأن اليقين شرط للحجة الجيدة.",
+            "en": "Because certainty is needed for a good argument."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "كل الطيور تسبح، العصفور طائر، إذن يسبح. كل المقدمات صحيحة.",
+            "en": "All birds swim; a sparrow is a bird; so it swims. All premises are true."
+          },
+          "why": {
+            "ar": "المقدمة الأولى خاطئة.",
+            "en": "The first premise is false."
+          },
+          "wrong_why": {
+            "ar": "لأن العصافير تحب الماء.",
+            "en": "Because sparrows love water."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "يجب أن تكون مقدمات الحجة الصحيحة منطقيا صحيحة.",
+            "en": "A valid argument must have true premises."
+          },
+          "why": {
+            "ar": "الصحة المنطقية تخص الشكل، والصدق يخص المحتوى.",
+            "en": "Validity is about form, and truth is about content."
+          },
+          "wrong_why": {
+            "ar": "لأن الشكل لا يهم.",
+            "en": "Because form does not matter."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "إذا رجحت المقدمات النتيجة فالحجة صحيحة منطقيا.",
+            "en": "If premises make a conclusion likely, the argument is valid."
+          },
+          "why": {
+            "ar": "الترجيح يعني القوة لا الصحة المنطقية.",
+            "en": "Likely means strong, not valid."
+          },
+          "wrong_why": {
+            "ar": "لأن المرجح هو المؤكد.",
+            "en": "Because likely means certain."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "توقع الطقس من الأنماط السابقة حجة صحيحة منطقيا.",
+            "en": "A weather forecast from past patterns is a valid argument."
+          },
+          "why": {
+            "ar": "هو قوي، لأن الغد قد يختلف.",
+            "en": "It is strong, because tomorrow may differ."
+          },
+          "wrong_why": {
+            "ar": "لأن الأنماط لا تتغير.",
+            "en": "Because patterns never change."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في المحطة الفضائية: كل أفراد الطاقم يلبسون خوذة في السير الخارجي. لينا من الطاقم في السير الخارجي. إذن تلبس خوذة. ما نوع الحجة؟",
+            "en": "On the space station: all crew wear helmets on the outside walk. Lina is crew on the outside walk. So Lina wears a helmet. What type is it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قوية فقط",
+                "en": "Strong only"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "صحيحة منطقيا",
+                "en": "Logically valid"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ضعيفة",
+                "en": "Weak"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "لو صحت المقدمتان فالنتيجة لا تخطئ.",
+            "en": "If both premises are true, the conclusion cannot be false."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في الراديو: الأغنية رقم واحد منذ 10 أسابيع. إذن غالبا ستبقى رقم واحد الأسبوع القادم. ما نوع الحجة؟",
+            "en": "On the radio: the song has been number one for 10 weeks. So it will probably stay number one next week. What type is it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قوية وليست صحيحة منطقيا",
+                "en": "Strong, not valid"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "صحيحة منطقيا",
+                "en": "Logically valid"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا علاقة للمقدمات بالنتيجة",
+                "en": "No link at all"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "المقدمات ترجح النتيجة لكنها لا تفرضها.",
+            "en": "The premises make it likely but do not force it."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في يوم إعادة التدوير: أي سؤال يختبر الصحة المنطقية؟",
+            "en": "On recycling day: which question tests validity?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "هل الموضوع ممتع؟",
+                "en": "Is the topic interesting?"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "هل الكاتب مشهور؟",
+                "en": "Is the writer famous?"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "هل يمكن أن تصح المقدمات وتخطئ النتيجة؟",
+                "en": "Could the premises be true and the conclusion false?"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "هذا هو سؤال الاختبار.",
+            "en": "This is the testing question."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "في اليوم الرياضي: فاز الفريق في آخر 8 مباريات كلها. إذن غالبا سيفوز في المباراة القادمة. أي وصف يناسب؟",
+            "en": "On sports day: the team won all of its last 8 matches. So it will probably win the next one. Which description fits?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "صحيحة منطقيا: لا يمكن أن تفشل.",
+                "en": "Valid: it cannot fail."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قوية: مرجحة وليست مؤكدة.",
+                "en": "Strong: likely, not certain."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ضعيفة: لا رابط.",
+                "en": "Weak: no link."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الفوز السابق يرجح الفوز القادم فقط.",
+            "en": "Past wins make a future win likely only."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "كل الطيور تسبح، العصفور طائر، إذن يسبح. ما الخطأ؟",
+            "en": "All birds swim; a sparrow is a bird; so it swims. What is wrong?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "المقدمة الأولى خاطئة.",
+                "en": "The first premise is false."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "شكل الحجة غير صحيح.",
+                "en": "The form is not valid."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا خطأ فيها.",
+                "en": "Nothing is wrong."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الشكل صحيح لكن المقدمة خاطئة.",
+            "en": "The form is valid but the premise is false."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "ماذا نسمي حجة صحيحة منطقيا مقدماتها صحيحة؟",
+            "en": "What do we call a valid argument with true premises?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قوية",
+                "en": "Strong"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "ضعيفة",
+                "en": "Weak"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "سليمة",
+                "en": "Sound"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الشكل والمقدمات كلاهما جيد.",
+            "en": "Both form and premises are good."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات اختبار حجة.",
+            "en": "Order the steps to test an argument."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "نكتب المقدمات والنتيجة.",
+                "en": "Write the premises and the conclusion."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "نفترض أن المقدمات صحيحة.",
+                "en": "Suppose the premises are true."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نسأل: هل تخطئ النتيجة مع ذلك؟",
+                "en": "Ask: could the conclusion still be false?"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "نحكم: صحيحة منطقيا، أو قوية إن كانت مرجحة فقط.",
+                "en": "Decide: valid, or strong if only likely."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب حجة قطار 8:00.",
+            "en": "Order the 8:00 train argument."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "قطار 8:00 كان مزدحما في آخر 20 يوم عمل.",
+                "en": "The 8:00 train was crowded on the last 20 weekdays."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "إذن غالبا سيزدحم غدا.",
+                "en": "So it will probably be crowded tomorrow."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قد يكون الغد عطلة.",
+                "en": "Tomorrow could be a holiday."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "إذن الحجة قوية وليست صحيحة منطقيا.",
+                "en": "So the argument is strong, not valid."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "تخيل أن المقدمات صحيحة، ثم انظر ماذا يلزم.",
+          "en": "Imagine the premises are true, then see what follows."
+        },
+        {
+          "ar": "افصل شكل الحجة عن صدق حقائقها.",
+          "en": "Separate the form from the facts."
+        },
+        {
+          "ar": "اسأل: هل النتيجة مفروضة أم مرجحة؟",
+          "en": "Ask: is the conclusion forced or just likely?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ماذا تعلمت عن الحجة الصحيحة والقوية؟",
+          "en": "What did you learn about valid and strong arguments?"
+        },
+        {
+          "ar": "أي حجة ستختبرها اليوم؟",
+          "en": "Which argument will you test today?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "بناء حجة في مطبخ البيت",
+      "en": "Kitchen Argument Builder"
+    },
+    "stem": {
+      "ar": "تريد الأسرة خطة عشاء للخميس. رتب خطوات بناء حجة لها.",
+      "en": "The family wants a dinner plan for Thursday. Order the steps to build an argument for it."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اذكر الادعاء: نعد العشاء في البيت الخميس.",
+          "en": "State the claim: we cook dinner at home on Thursday."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "أضف مقدمات تدعم الادعاء.",
+          "en": "Add premises that support the claim."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "ابحث عن أي فجوة وسدها بمقدمة ضمنية.",
+          "en": "Find any gap and close it with a hidden premise."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "اختبر: هل الحجة صحيحة منطقيا أم قوية؟",
+          "en": "Test it: is the argument valid or strong?"
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "كل خطوة تستخدم ما بنيته قبلها.",
+        "en": "Each step uses what you built before it."
+      },
+      {
+        "ar": "فكر ماذا يلزم قبل الاختبار.",
+        "en": "Think what you need before you test."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "مصيف على البحر",
+        "en": "Beach summer"
+      },
+      "stem": {
+        "ar": "لافتة: يجب أن يفتح مقهى الشاطئ مبكرا، لأن زوارا كثيرين يأتون 7:00 ولا شيء مفتوح. ما النتيجة؟",
+        "en": "A sign: the beach cafe should open earlier, because many visitors come at 7:00 and nothing is open. What is the conclusion?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "يأتي زوار كثيرون 7:00.",
+            "en": "Many visitors come at 7:00."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "يجب أن يفتح مقهى الشاطئ مبكرا.",
+            "en": "The beach cafe should open earlier."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "لا شيء مفتوح.",
+            "en": "Nothing is open."
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "الجملتان الأخريان أسباب لهذا الادعاء.",
+        "en": "The other two sentences are reasons for this claim."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "سوق الحي الشعبي",
+        "en": "Neighbourhood market"
+      },
+      "stem": {
+        "ar": "كل بسطة تبيع السمك تفتح 6:00. هذه البسطة تبيع السمك. إذن تفتح 6:00. ما الصحيح؟",
+        "en": "Every stall that sells fish opens at 6:00. This stall sells fish. So it opens at 6:00. What is true?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لا مقدمات في الحجة.",
+            "en": "The argument has no premises."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "الحجة قوية فقط.",
+            "en": "The argument is only strong."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "الحجة صحيحة منطقيا.",
+            "en": "The argument is valid."
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "لو صحت المقدمتان فالنتيجة لازمة.",
+        "en": "If both premises are true, the conclusion must follow."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صنف الجمل",
+      "en": "Sort the sentences"
+    },
+    "stem": {
+      "ar": "صنف كل جملة: صحيحة أم خاطئة.",
+      "en": "Sort each sentence: true or false."
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "خاطئة",
+          "en": "False"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "في جملة «يجب أن نغادر مبكرا لأن المترو مزدحم» تأتي النتيجة أولا.",
+          "en": "In 'We should leave early because the metro is crowded', the conclusion comes first."
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "النتيجة يجب أن تكون آخر جملة دائما.",
+          "en": "A conclusion must always be the last sentence."
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "يمكن سد الفجوة بمقدمة ضمنية.",
+          "en": "A gap can be closed with a hidden premise."
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "إذا انتهت الحجة بادعاء صحيح فلا فجوات فيها.",
+          "en": "If an argument ends with a true claim, it has no gaps."
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "إذا رجحت المقدمات النتيجة فقط فالحجة صحيحة منطقيا.",
+          "en": "If premises make the conclusion only likely, the argument is valid."
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "قد تحتوي الحجة الصحيحة منطقيا على مقدمة خاطئة.",
+          "en": "A valid argument can have a false premise."
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m6"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m5"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "اختبر كل جملة بمثال.",
+        "en": "Test each sentence with an example."
+      },
+      {
+        "ar": "تذكر أن الشكل والصدق شيئان مختلفان.",
+        "en": "Remember that form and truth are different things."
+      }
+    ]
+  }
+}

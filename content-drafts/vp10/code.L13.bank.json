@@ -1,0 +1,1726 @@
+{
+  "domain": "code",
+  "level": 13,
+  "skills": {
+    "code.L13.s1": {
+      "intro": {
+        "ar": "لكل قطعة سطر مقابل في الكود النصي. لنقرأهما جنبا إلى جنب.",
+        "en": "Each block has a matching line of text code. Let us read them side by side."
+      },
+      "worked": {
+        "ar": "تكرار 3 يصبح حلقة بايثون بمدى 3. السطر المزاح يعمل 3 مرات، والسطر الأخير مرة واحدة.",
+        "en": "Repeat 3 becomes a for loop with range(3). The indented line runs 3 times; the last line runs once."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "لكل قطعة سطر مقابل في الكود النصي.",
+            "en": "Each block has a matching line of text code."
+          },
+          "why": {
+            "ar": "قراءة الاثنين معا تسهل الانتقال إلى لغات حقيقية.",
+            "en": "Reading both side by side helps us move to real languages."
+          },
+          "wrong_why": {
+            "ar": "لأن الكود النصي مجرد صورة للقطع.",
+            "en": "Because text code is only a picture of the blocks."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "في بايثون، تكرار 3 يصبح حلقة تستخدم مدى 3.",
+            "en": "In Python, repeat 3 becomes a for loop with range(3)."
+          },
+          "why": {
+            "ar": "الحلقة تشغل ما بداخلها 3 مرات.",
+            "en": "The loop runs its inside 3 times."
+          },
+          "wrong_why": {
+            "ar": "لأن المدى 3 يعني أن الحلقة تعمل مرة واحدة فقط.",
+            "en": "Because range(3) means the loop runs only once."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "المدى 3 يعطي القيم 0 و1 و2.",
+            "en": "range(3) gives the values 0, 1, and 2."
+          },
+          "why": {
+            "ar": "يعد 3 قيم ويبدأ من 0.",
+            "en": "It counts 3 values, starting at 0."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون تبدأ العد من 1 دائما.",
+            "en": "Because Python always starts counting at 1."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "الأسطر المزاحة هي داخل الحلقة.",
+            "en": "The indented lines are the inside of the loop."
+          },
+          "why": {
+            "ar": "الإزاحة تعمل مثل فم قطعة التكرار.",
+            "en": "Indentation works like the mouth of the repeat block."
+          },
+          "wrong_why": {
+            "ar": "لأن الإزاحة تجعل الكود يبدو مرتبا فقط.",
+            "en": "Because indentation only makes the code look neat."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "السطر غير المزاح يعمل مرة واحدة بعد الحلقة.",
+            "en": "A line that is not indented runs once after the loop."
+          },
+          "why": {
+            "ar": "هو خارج الحلقة مثل قطعة وضعت بعد التكرار.",
+            "en": "It is outside the loop, like a block placed after the repeat."
+          },
+          "wrong_why": {
+            "ar": "لأن كل سطر يعمل مرة في كل دورة.",
+            "en": "Because every line runs once for each round."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "في المثال تطبع كلمة سلام 3 مرات وكلمة تم مرة واحدة.",
+            "en": "In the example, Salam is printed 3 times and Done once."
+          },
+          "why": {
+            "ar": "3 دورات تطبع سلام، والسطر الأخير يطبع تم.",
+            "en": "3 rounds print Salam; the last line prints Done."
+          },
+          "wrong_why": {
+            "ar": "لأن سطر تم داخل الحلقة.",
+            "en": "Because the Done line is inside the loop."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "المدى 3 يعطي القيم 1 و2 و3.",
+            "en": "range(3) gives the values 1, 2, and 3."
+          },
+          "why": {
+            "ar": "يعطي 0 و1 و2، وما زالت الدورات 3.",
+            "en": "It gives 0, 1, and 2; there are still 3 rounds."
+          },
+          "wrong_why": {
+            "ar": "لأن العد يبدأ من 1 في كل اللغات.",
+            "en": "Because counting starts at 1 in every language."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الإزاحة في بايثون للشكل فقط.",
+            "en": "Indentation in Python is only for looks."
+          },
+          "why": {
+            "ar": "الإزاحة تبين الأسطر الموجودة داخل الحلقة.",
+            "en": "Indentation shows which lines are inside the loop."
+          },
+          "wrong_why": {
+            "ar": "لأن الحاسوب يتجاهل المسافات.",
+            "en": "Because the computer ignores spaces."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "في المثال تطبع كلمة تم 3 مرات.",
+            "en": "In the example, Done is printed 3 times."
+          },
+          "why": {
+            "ar": "سطر تم غير مزاح، فيطبع مرة واحدة.",
+            "en": "Done is not indented, so it prints once."
+          },
+          "wrong_why": {
+            "ar": "لأن كل شيء في البرنامج يتكرر.",
+            "en": "Because everything in the program repeats."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "حلقة المدى 3 تعمل 4 مرات.",
+            "en": "A loop with range(3) runs 4 times."
+          },
+          "why": {
+            "ar": "المدى 3 فيه 3 قيم، فهي 3 دورات.",
+            "en": "range(3) has 3 values, so there are 3 rounds."
+          },
+          "wrong_why": {
+            "ar": "لأن القيم 0 و1 و2 و3 كلها تستخدم.",
+            "en": "Because the values 0, 1, 2, and 3 are all used."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الكود النصي والقطع يؤديان وظيفتين مختلفتين.",
+            "en": "Text code and blocks do different jobs."
+          },
+          "why": {
+            "ar": "يتطابقان سطرا بسطر ويؤديان الوظيفة نفسها.",
+            "en": "They match line by line and do the same job."
+          },
+          "wrong_why": {
+            "ar": "لأن الكود النصي للخبراء فقط.",
+            "en": "Because text code is only for experts."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "إزالة الإزاحة لا تغير عمل البرنامج.",
+            "en": "Removing the indentation keeps the program working the same."
+          },
+          "why": {
+            "ar": "تظهر بايثون خطأ في الإزاحة.",
+            "en": "Python shows an IndentationError."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون تخمن أين تنتهي الحلقة.",
+            "en": "Because Python guesses where the loop ends."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "أي سطر بايثون يطابق قطعة تكرار 4؟",
+            "en": "Which Python line matches the block repeat 4?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦حلقة بمدى 5⁩",
+                "en": "⁦for i in range(5):⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦حلقة بمدى 4⁩",
+                "en": "⁦for i in range(4):⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦حلقة بمدى 3⁩",
+                "en": "⁦for i in range(3):⁩"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "المدى 4 يعطي 4 دورات.",
+            "en": "range(4) gives 4 rounds."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "ما القيم التي ينتجها المدى 3 في بايثون؟",
+            "en": "What values does range(3) produce in Python?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦0, 1, 2⁩",
+                "en": "⁦0, 1, 2⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦0, 1, 2, 3⁩",
+                "en": "⁦0, 1, 2, 3⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦1, 2, 3⁩",
+                "en": "⁦1, 2, 3⁩"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "يبدأ من 0 ويعطي 3 قيم.",
+            "en": "It starts at 0 and gives 3 values."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "حلقة بمدى 5 فيها أمر طباعة مزاح. كم مرة يطبع الأمر؟",
+            "en": "A loop with range(5) has an indented print line. How many times does it print?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "6 مرات",
+                "en": "6 times"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "4 مرات",
+                "en": "4 times"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "5 مرات",
+                "en": "5 times"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "المدى 5 يعني 5 دورات.",
+            "en": "range(5) means 5 rounds."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "بعد سطر الحلقة سطر مزاح وسطر غير مزاح. أيهما يعمل مرة واحدة فقط؟",
+            "en": "After the loop header there is an indented line and an unindented one. Which runs only once?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "السطر المزاح",
+                "en": "The indented line"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "السطر غير المزاح",
+                "en": "The line that is not indented"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "السطران معا",
+                "en": "Both lines"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "السطر غير المزاح خارج الحلقة.",
+            "en": "The unindented line is outside the loop."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ماذا تبين الإزاحة في بايثون؟",
+            "en": "What does indentation show in Python?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "فقط جمال الكود وترتيبه",
+                "en": "Only how neat the code looks"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "حجم البرنامج",
+                "en": "How big the program is"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الأسطر الموجودة داخل الحلقة",
+                "en": "Which lines are inside the loop"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الإزاحة تحدد داخل الحلقة.",
+            "en": "Indentation marks the inside of the loop."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "أي قطعة تطابق سطر طباعة غير مزاح بعد الحلقة؟",
+            "en": "Which block matches an unindented print line after the loop?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قل تم بعد قطعة التكرار",
+                "en": "Say Done after the repeat block"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قل تم داخل التكرار",
+                "en": "Say Done inside the repeat"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قل تم قبل التكرار",
+                "en": "Say Done before the repeat"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "السطر غير المزاح يأتي بعد الحلقة.",
+            "en": "The unindented line comes after the loop."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات قراءة برنامج قطع بجانب بايثون.",
+            "en": "Order the steps to read a block program beside Python."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اعثر على سطر الحلقة الذي يطابق تكرار 3 (المدى 3).",
+                "en": "Find the for line that matches repeat 3 (range(3))."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "انظر إلى الأسطر المزاحة تحت سطر الحلقة: إنها داخل الحلقة.",
+                "en": "Look at the lines indented under that for line: they are the loop inside."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تتبع الحلقة وقل الناتج.",
+                "en": "Trace the loop and say the output."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب ما يطبعه البرنامج.",
+            "en": "Order what the program prints."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "سلام (الدورة 1)",
+                "en": "Salam (round 1)"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "سلام (الدورة 2)",
+                "en": "Salam (round 2)"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "سلام (الدورة 3)",
+                "en": "Salam (round 3)"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "تم (بعد الحلقة)",
+                "en": "Done (after the loop)"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر إلى الألوان التي تجمع كل زوج.",
+          "en": "Look at the colours that join each pair."
+        },
+        {
+          "ar": "انظر إلى مكان بداية كل سطر.",
+          "en": "Look at where each line begins."
+        },
+        {
+          "ar": "فكر كيف تعد بايثون القيم.",
+          "en": "Think about how Python counts values."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي قطعة تحب أن تراها ككود نصي؟",
+          "en": "Which block would you like to see as text code?"
+        },
+        {
+          "ar": "أين ترى نسختين لشيء واحد؟",
+          "en": "Where do you see two versions of one thing?"
+        }
+      ]
+    },
+    "code.L13.s2": {
+      "intro": {
+        "ar": "الكود النصي يحتاج قواعد كتابة دقيقة: علامات تنصيص وأقواس ونقطتان وإزاحة وحالة أحرف.",
+        "en": "Text code needs exact syntax: quotes, brackets, colons, indentation, and letter case."
+      },
+      "worked": {
+        "ar": "كان في كود حازم 3 أخطاء كتابة: حرف كبير، ونقطتان ناقصتان، وعلامة تنصيص ناقصة.",
+        "en": "Hazem's code had 3 syntax errors: a capital letter, a missing colon, and a missing quote."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الكود النصي يجب أن يتبع قواعد كتابة دقيقة.",
+            "en": "Text code must follow exact syntax rules."
+          },
+          "why": {
+            "ar": "الحاسوب لا يخمن ما تقصده.",
+            "en": "The computer cannot guess what you meant."
+          },
+          "wrong_why": {
+            "ar": "لأن الحاسوب يفهم أي إملاء.",
+            "en": "Because the computer understands any spelling."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "كلمات بايثون الأساسية مثل الشرط والحلقة تكتب بحروف صغيرة.",
+            "en": "Python keywords such as if and for are written in lowercase."
+          },
+          "why": {
+            "ar": "بايثون تفرق بين الحروف الكبيرة والصغيرة.",
+            "en": "Python is case-sensitive, so If is not if."
+          },
+          "wrong_why": {
+            "ar": "لأن الحروف الكبيرة تجعل الكلمة أقوى.",
+            "en": "Because capital letters make keywords stronger."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "سطر الشرط يحتاج إلى نقطتين في آخره.",
+            "en": "An if line needs a colon at the end."
+          },
+          "why": {
+            "ar": "النقطتان تخبران بايثون أن الأسطر المزاحة تأتي بعدها.",
+            "en": "The colon tells Python the indented lines come next."
+          },
+          "wrong_why": {
+            "ar": "لأن النقطتين تنهيان البرنامج كله.",
+            "en": "Because a colon ends the whole program."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "النص بين علامتي تنصيص يحتاج علامة فتح وعلامة إغلاق.",
+            "en": "A text in quotes needs both an opening and a closing quote."
+          },
+          "why": {
+            "ar": "علامة ناقصة تترك النص مفتوحا.",
+            "en": "A missing quote leaves the text open."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون تضيف العلامة الناقصة وحدها.",
+            "en": "Because Python adds the missing quote itself."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "رمز ناقص واحد قد يوقف البرنامج كله.",
+            "en": "One missing symbol can stop the whole program."
+          },
+          "why": {
+            "ar": "الحاسوب لا يخمن ما تقصده.",
+            "en": "The computer cannot guess what you meant."
+          },
+          "wrong_why": {
+            "ar": "لأن الرموز الصغيرة مجرد زينة.",
+            "en": "Because small symbols are just decoration."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "قد يظهر الخطأ في السطر التالي إذا نقص القوس الأخير.",
+            "en": "A missing closing bracket may be reported on the next line."
+          },
+          "why": {
+            "ar": "بايثون تلاحظ المشكلة حين تكمل القراءة.",
+            "en": "Python notices the problem only when it reads on."
+          },
+          "wrong_why": {
+            "ar": "لأن السطر التالي هو الذي فيه الخطأ.",
+            "en": "Because the next line has the error."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "بايثون تفهم الكلمة بحرف كبير مثل الكلمة بحرف صغير.",
+            "en": "Python understands Print the same as print."
+          },
+          "why": {
+            "ar": "بايثون تفرق بين الحروف، فتعطي خطأ.",
+            "en": "Python is case-sensitive: Print gives an error."
+          },
+          "wrong_why": {
+            "ar": "لأن بايثون تتجاهل الحروف الكبيرة.",
+            "en": "Because Python ignores capital letters."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "المسافات والرموز لا تهم أبدا في الكود النصي.",
+            "en": "Spaces and symbols never matter in text code."
+          },
+          "why": {
+            "ar": "حذف النقطتين يعطي خطأ في الكتابة.",
+            "en": "Removing a colon gives a SyntaxError."
+          },
+          "wrong_why": {
+            "ar": "لأن الحاسوب يقرأ الكلمات فقط.",
+            "en": "Because the computer reads only the words."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "سطر الشرط يصح من دون نقطتين.",
+            "en": "An if line is correct without a colon."
+          },
+          "why": {
+            "ar": "سطر الشرط يحتاج نقطتين في آخره.",
+            "en": "An if line needs a colon at the end."
+          },
+          "wrong_why": {
+            "ar": "لأن السطر المزاح يبين أين ينتهي.",
+            "en": "Because the indented line shows where it ends."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "أمر الطباعة بعلامة تنصيص واحدة صحيح.",
+            "en": "A print line with only one quote is correct."
+          },
+          "why": {
+            "ar": "علامة الإغلاق ناقصة.",
+            "en": "The closing quote is missing."
+          },
+          "wrong_why": {
+            "ar": "لأن علامة واحدة تكفي لأي نص.",
+            "en": "Because one quote is enough for any text."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الإزاحة ليست جزءا من قواعد بايثون.",
+            "en": "Indentation is not part of Python syntax."
+          },
+          "why": {
+            "ar": "الإزاحة تبين الأسطر الموجودة بالداخل.",
+            "en": "Indentation shows which lines are inside."
+          },
+          "wrong_why": {
+            "ar": "لأن الأقواس وحدها تبين الداخل.",
+            "en": "Because only brackets show the inside."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "الحاسوب يستطيع تخمين ما تقصده.",
+            "en": "The computer can guess what you meant."
+          },
+          "why": {
+            "ar": "هو ينفذ النص الذي كتبته بالضبط.",
+            "en": "It follows the exact text you wrote."
+          },
+          "wrong_why": {
+            "ar": "لأنه يعرف ما تفعله معظم البرامج.",
+            "en": "Because it knows what most programs do."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "أي سطر شرط مكتوب بشكل صحيح؟",
+            "en": "Which if line is written correctly?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦إذا س 3:⁩",
+                "en": "⁦if x 3:⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦إذا س > 3⁩",
+                "en": "⁦if x > 3⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦إذا س > 3:⁩",
+                "en": "⁦if x > 3:⁩"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "السطر الصحيح فيه المقارنة والنقطتان.",
+            "en": "The correct line has the comparison and the colon."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "أي سطر فيه علامتا تنصيص متقابلتان؟",
+            "en": "Which line has a matching pair of quotes?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "علامتان متقابلتان",
+                "en": "print('Hi')"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "علامة إغلاق فقط",
+                "en": "print(Hi')"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "علامة فتح فقط",
+                "en": "print('Hi)"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "علامة فتح وعلامة إغلاق.",
+            "en": "One opening and one closing quote."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "سطر طباعة بدأ بحرف كبير. ما المشكلة؟",
+            "en": "A print line starts with a capital letter. What is the problem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الأخطاء الصغيرة لا تهم",
+                "en": "Small typos do not matter"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "بايثون تفرق بين الحروف الكبيرة والصغيرة",
+                "en": "Python is case-sensitive"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "بايثون تقرأ الكلمة بحرف كبير كالصغير",
+                "en": "Python reads Print as print"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الكلمة الأساسية تكتب بحرف صغير.",
+            "en": "The keyword must be lowercase."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "أي سطر حلقة مكتوب بشكل صحيح؟",
+            "en": "Which loop header is written correctly?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦حلقة بمدى 3 بلا نقطتين⁩",
+                "en": "⁦for i in range(3)⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦حلقة بمدى 3 بأقواس ونقطتين⁩",
+                "en": "⁦for i in range(3):⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦حلقة بمدى 3 بلا أقواس⁩",
+                "en": "⁦for i in range 3:⁩"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "القوسان والنقطتان موجودان.",
+            "en": "The brackets and colon are there."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ما الخطأ في سطر شرط ينقصه نقطتان في آخره؟",
+            "en": "What is wrong with an if line that has no colon at the end?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "بايثون ستضيف النقطتين وحدها",
+                "en": "Python will add the colon for you"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "كلمة الشرط تحتاج حرفا كبيرا",
+                "en": "The if word needs a capital letter"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "النقطتان ناقصتان في آخره",
+                "en": "A colon is missing at the end"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "سطر الشرط يحتاج نقطتين.",
+            "en": "An if line needs a colon."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "ماذا نفحص بقائمة القواعد قبل التشغيل؟",
+            "en": "What do we check with the syntax checklist before running?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الأزواج والنقطتان والإزاحة والحروف",
+                "en": "Pairs, colon, indentation, case"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الأقواس وعلامات التنصيص فقط",
+                "en": "Only the quotes and brackets"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لون الحروف في النص فقط",
+                "en": "Only the colour of the text"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "القائمة تجمع قواعد الكتابة.",
+            "en": "The checklist gathers the syntax rules."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات إصلاح كود فيه أخطاء.",
+            "en": "Order the steps to fix code with errors."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "شغل الكود واقرأ رسالة الخطأ.",
+                "en": "Run the code and read the error message."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "أصلح الخطأ الذي تشير إليه الرسالة.",
+                "en": "Fix the error the message points to."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "شغل مرة أخرى واقرأ الرسالة التالية.",
+                "en": "Run again and read the next message."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب الفحوص من بداية السطر إلى نهايته ثم السطر التالي.",
+            "en": "Order the checks from the start of a line to its end, then the next line."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "هل الكلمة الأساسية بحرف صغير؟",
+                "en": "Is the keyword lowercase?"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "هل الأقواس وعلامات التنصيص متقابلة؟",
+                "en": "Are the brackets and quotes paired?"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "هل توجد نقطتان في آخر السطر؟",
+                "en": "Is there a colon at the end of the line?"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "هل السطر التالي مزاح؟",
+                "en": "Is the next line indented?"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر كيف يقرأ الحاسوب نصك.",
+          "en": "Think about how a computer reads your text."
+        },
+        {
+          "ar": "فكر في الرموز التي تأتي في أزواج.",
+          "en": "Think about the symbols that come in pairs."
+        },
+        {
+          "ar": "فكر فيما تفحصه قبل التشغيل.",
+          "en": "Think about what you check before running."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أي رمز تنساه أكثر؟",
+          "en": "Which symbol do you forget most?"
+        },
+        {
+          "ar": "ماذا ستفحص قبل أن تشغل الكود؟",
+          "en": "What will you check before you run code?"
+        }
+      ]
+    },
+    "code.L13.s3": {
+      "intro": {
+        "ar": "نترجم برنامج قطع صغيرا إلى بايثون سطرا بسطر.",
+        "en": "We translate a small block program into Python line by line."
+      },
+      "worked": {
+        "ar": "ضبط النقاط 0، ثم تكرار 5 يغير النقاط بمقدار 2، ثم طباعة النقاط. الناتج 10.",
+        "en": "Set score to 0, repeat 5 changing score by 2, then print score. The output is 10."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الترجمة تحافظ على الترتيب والمعنى.",
+            "en": "Translating keeps the same order and meaning."
+          },
+          "why": {
+            "ar": "كل قطعة تصبح سطرا مقابلا.",
+            "en": "Each block becomes one matching line."
+          },
+          "wrong_why": {
+            "ar": "لأن الترجمة تغير الترتيب كما نريد.",
+            "en": "Because translation can change the order freely."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "في بايثون علامة = تعني الإسناد وليست المساواة.",
+            "en": "In Python, = means assignment, not equality."
+          },
+          "why": {
+            "ar": "السطر النقاط = 5 يضع 5 في النقاط.",
+            "en": "The line score = 5 puts 5 into score."
+          },
+          "wrong_why": {
+            "ar": "لأن = تفحص هل القيمتان متساويتان.",
+            "en": "Because = checks if two values are equal."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "نفحص المساواة بعلامتين ==.",
+            "en": "Equality is checked with ==."
+          },
+          "why": {
+            "ar": "علامة واحدة تخزن، وعلامتان تقارنان.",
+            "en": "One = stores a value; two == compare."
+          },
+          "wrong_why": {
+            "ar": "لأن علامة = واحدة تكفي للمقارنة.",
+            "en": "Because one = is enough for comparing."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "قطعة تغيير النقاط بمقدار 2 تصبح: النقاط = النقاط + 2.",
+            "en": "'change score by 2' becomes score = score + 2."
+          },
+          "why": {
+            "ar": "النقاط الجديدة هي القديمة زائد 2.",
+            "en": "The new score is the old score plus 2."
+          },
+          "wrong_why": {
+            "ar": "لأن اسم القطعة يصبح دالة في بايثون.",
+            "en": "Because the block name becomes a Python function."
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "يطبع البرنامج 10 في النهاية.",
+            "en": "The program prints 10 at the end."
+          },
+          "why": {
+            "ar": "5 دورات من زائد 2 تعطي 10.",
+            "en": "5 rounds of +2 give 10."
+          },
+          "wrong_why": {
+            "ar": "لأن سطر الطباعة داخل الحلقة.",
+            "en": "Because the print line is inside the loop."
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "سطر الطباعة غير مزاح، فيعمل مرة واحدة.",
+            "en": "The print line is not indented, so it runs once."
+          },
+          "why": {
+            "ar": "هو خارج الحلقة، بعد 5 دورات.",
+            "en": "It is outside the loop, after all 5 rounds."
+          },
+          "wrong_why": {
+            "ar": "لأن أمر الطباعة يعمل مرة واحدة دائما.",
+            "en": "Because print always runs only once."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "في بايثون علامة = تعني يساوي.",
+            "en": "In Python, = means is equal to."
+          },
+          "why": {
+            "ar": "علامة = تسند، وعلامتا == تقارنان.",
+            "en": "= assigns; == compares."
+          },
+          "wrong_why": {
+            "ar": "لأن العلامة تشبه علامة المساواة في الرياضيات.",
+            "en": "Because the sign looks like the maths equals."
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الترجمة تعني تبديل الكلمات كلمة بكلمة.",
+            "en": "Translation means swapping words one by one."
+          },
+          "why": {
+            "ar": "نحافظ على المعنى، فتصبح قطعة التغيير بمقدار 2 النقاط = النقاط + 2.",
+            "en": "We keep the meaning: change by 2 becomes score = score + 2."
+          },
+          "wrong_why": {
+            "ar": "لأن لكل كلمة في القطع كلمة في بايثون.",
+            "en": "Because each block word has a Python word."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "يطبع برنامج المثال 5.",
+            "en": "The example program prints 5."
+          },
+          "why": {
+            "ar": "يطبع 10: خمس دورات تزيد 2 في كل دورة.",
+            "en": "It prints 10: five rounds of adding 2."
+          },
+          "wrong_why": {
+            "ar": "لأن تكرار 5 يعني أن النقاط 5.",
+            "en": "Because repeat 5 means the score is 5."
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "يطبع المثال 2 و4 و6 و8 و10 في أسطر منفصلة.",
+            "en": "The example prints 2, 4, 6, 8, and 10 on separate lines."
+          },
+          "why": {
+            "ar": "يطبع 10 فقط، بعد انتهاء الحلقة.",
+            "en": "Only the last score, 10, is printed, after the loop."
+          },
+          "wrong_why": {
+            "ar": "لأن أمر الطباعة يعمل في كل دورة.",
+            "en": "Because print runs in every round."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "قطعة تغيير النقاط بمقدار 2 تصبح: النقاط = 2.",
+            "en": "'change score by 2' becomes score = 2."
+          },
+          "why": {
+            "ar": "هذا يستبدل النقاط بالعدد 2.",
+            "en": "That would replace the score with 2."
+          },
+          "wrong_why": {
+            "ar": "لأن الرقم في القطعة هو القيمة الجديدة.",
+            "en": "Because the number in the block is the new value."
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "الترجمة صحيحة متى شابهت القطع في الشكل.",
+            "en": "A translation is correct when it looks like the blocks."
+          },
+          "why": {
+            "ar": "يجب أن تعطي نتيجة القطع نفسها، والتتبع يتحقق من ذلك.",
+            "en": "It must give the same result as the blocks; tracing checks this."
+          },
+          "wrong_why": {
+            "ar": "لأن الترجمة الجميلة تعمل دائما.",
+            "en": "Because a neat translation always works."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "أي سطر يترجم قطعة ضبط النقاط على 0؟",
+            "en": "Which line translates 'set score to 0'?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦النقاط = 0⁩",
+                "en": "⁦score = 0⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦النقاط == 0⁩",
+                "en": "⁦score == 0⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦ضبط(النقاط, 0)⁩",
+                "en": "⁦set(score, 0)⁩"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "علامة = تسند القيمة.",
+            "en": "The = sign assigns the value."
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "أي سطر يترجم قطعة تغيير النقاط بمقدار 2؟",
+            "en": "Which line translates 'change score by 2'?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦النقاط = 2⁩",
+                "en": "⁦score = 2⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦تغيير(النقاط, 2)⁩",
+                "en": "⁦change(score, 2)⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦النقاط = النقاط + 2⁩",
+                "en": "⁦score = score + 2⁩"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "القيمة الجديدة هي القديمة زائد 2.",
+            "en": "The new value is the old plus 2."
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "النقاط تبدأ 0، وحلقة تكرر 5 مرات وتزيد 2، ثم طباعة بعد الحلقة. ما الناتج؟",
+            "en": "Score starts at 0, a loop repeats 5 times adding 2, then a print comes after the loop. What is the output?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦8⁩",
+                "en": "⁦8⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦10⁩",
+                "en": "⁦10⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦12⁩",
+                "en": "⁦12⁩"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "5 مرات 2 تساوي 10.",
+            "en": "5 times 2 is 10."
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "أي ترجمة صحيحة لقطعة قل النقاط التي تعمل مرة واحدة في النهاية؟",
+            "en": "Which translation of say score is right if it runs once at the end?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "سطر طباعة غير مزاح بعد الحلقة",
+                "en": "A print line that is not indented, after the loop"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "سطر طباعة مزاح داخل الحلقة",
+                "en": "An indented print line inside the loop"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "سطر طباعة قبل الحلقة",
+                "en": "A print line before the loop"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "السطر غير المزاح يعمل مرة بعد الحلقة.",
+            "en": "An unindented line runs once after the loop."
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "أي علامة تقارن بين قيمتين؟",
+            "en": "Which sign compares two values?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "⁦=>⁩",
+                "en": "⁦=>⁩"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "⁦==⁩",
+                "en": "⁦==⁩"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "⁦=⁩",
+                "en": "⁦=⁩"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "علامتا == للمقارنة.",
+            "en": "Two == signs compare."
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "لماذا نتتبع نسخة بايثون؟",
+            "en": "Why do we trace the Python version?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لنرى هل الكود مرتب",
+                "en": "To see if the code looks neat"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لنتأكد أن كل سطر مزاح",
+                "en": "To check that every line is indented"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لنرى أن النتيجة نفسها",
+                "en": "To see that the result is the same"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "التتبع يثبت أن الترجمة صحيحة.",
+            "en": "Tracing shows the translation is right."
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب ترجمة برنامج النقاط.",
+            "en": "Order the translation of the score program."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "قطعة ضبط النقاط 0 تصبح: النقاط = 0.",
+                "en": "'set score to 0' becomes score = 0."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "قطعة تكرار 5 تصبح حلقة بمدى 5.",
+                "en": "'repeat 5' becomes a for loop with range(5)."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قطعة تغيير بمقدار 2 تصبح سطرا مزاحا: النقاط = النقاط + 2.",
+                "en": "'change score by 2' becomes an indented line score = score + 2."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "قطعة قل النقاط تصبح طباعة غير مزاحة.",
+                "en": "'say score' becomes an unindented print(score)."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب كيف تتحقق من ترجمة.",
+            "en": "Order how to check a translation."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ترجم كل قطعة إلى سطر.",
+                "en": "Translate each block into a line."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "شغل كود بايثون.",
+                "en": "Run the Python code."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قارن الناتج بنتيجة القطع.",
+                "en": "Compare the output with the block result."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "أصلح أي فرق تجده.",
+                "en": "Fix any difference you find."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر فيما تفعله كل قطعة، لا في شكلها.",
+          "en": "Think about what each block does, not how it looks."
+        },
+        {
+          "ar": "انظر إلى ما يتغير في كل دورة.",
+          "en": "Look at what changes each round."
+        },
+        {
+          "ar": "فكر في القيمة القديمة للنقاط.",
+          "en": "Think about the old value of the score."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "ما أصعب سطر في الترجمة؟",
+          "en": "Which line is hardest to translate?"
+        },
+        {
+          "ar": "كيف تشرح الفرق بين = و == لصديق؟",
+          "en": "How would you explain = and == to a friend?"
+        }
+      ]
+    }
+  },
+  "project": {
+    "title": {
+      "ar": "ترجمة مطبخ البيت",
+      "en": "Kitchen translation"
+    },
+    "stem": {
+      "ar": "ترجم برنامج قطع يعد الملاعق إلى بايثون.",
+      "en": "Translate a block program that counts spoons into Python."
+    },
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "اقرأ القطع: ضبط الملاعق 0، وتكرار 4 يغير الملاعق بمقدار 2، ثم قل الملاعق.",
+          "en": "Read the blocks: set spoons to 0, repeat 4 changing spoons by 2, then say spoons."
+        }
+      },
+      {
+        "id": "p2",
+        "text": {
+          "ar": "ترجم كل قطعة إلى سطر بايثون واحد.",
+          "en": "Translate each block into one Python line."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "افحص القواعد: النقطتان والإزاحة والحروف الصغيرة.",
+          "en": "Check the syntax: colon, indentation, and lowercase."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "شغل وتتبع وقارن: الناتج المتوقع 8.",
+          "en": "Run, trace, and compare: the expected output is 8."
+        }
+      }
+    ],
+    "hints": [
+      {
+        "ar": "فكر فيما تفعله قبل أن تترجم.",
+        "en": "Think about what you do before translating."
+      },
+      {
+        "ar": "فكر فيما تفحصه بعد أن تكتب.",
+        "en": "Think about what you check after writing."
+      }
+    ]
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "مصيف على البحر",
+        "en": "Beach summer"
+      },
+      "stem": {
+        "ar": "أراد صديق طباعة سلام مرة واحدة لكنه وضع سطر الطباعة داخل الحلقة، فتكرر 3 مرات. ماذا نفعل؟",
+        "en": "A friend wanted Salam printed once but put the print line inside the loop, so it repeats 3 times. What do we do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نزيل إزاحته ليعمل مرة بعد الحلقة",
+            "en": "Remove its indentation so it runs once after the loop"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "بايثون ستخمن أين تنتهي الحلقة",
+            "en": "Python will guess where the loop ends"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "الإزاحة للشكل فقط",
+            "en": "Indentation is only for looks"
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "السطر غير المزاح يعمل بعد الحلقة.",
+        "en": "An unindented line runs after the loop."
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "سوق الحي القريب",
+        "en": "Neighbourhood market"
+      },
+      "stem": {
+        "ar": "ترجمة قطعة تغيير النقاط بمقدار 3 جاءت: النقاط = 3. ما الإصلاح؟",
+        "en": "A translation of 'change score by 3' came out as score = 3. What is the fix?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "⁦النقاط == 3⁩",
+            "en": "⁦score == 3⁩"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "⁦النقاط = 3 + 3⁩",
+            "en": "⁦score = 3 + 3⁩"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "⁦النقاط = النقاط + 3⁩",
+            "en": "⁦score = score + 3⁩"
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "نضيف 3 إلى القيمة القديمة.",
+        "en": "We add 3 to the old value."
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صحيح أم لا؟",
+      "en": "True or not true?"
+    },
+    "stem": {
+      "ar": "رامي يراجع ملاحظات بايثون. صنف كل فكرة: صحيحة أم لا؟",
+      "en": "Rami checks Python notes. Sort each idea: true or not true?"
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "True"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "ليست صحيحة",
+          "en": "Not true"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "المدى 3 يعطي 0 و1 و2",
+          "en": "range(3) gives 0, 1, 2"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "الإزاحة للشكل فقط",
+          "en": "Indentation is only for looks"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "بايثون تفرق بين الحروف الكبيرة والصغيرة",
+          "en": "Python is case-sensitive"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "سطر الشرط لا يحتاج نقطتين",
+          "en": "An if line needs no colon"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "النقاط = النقاط + 2 يزيد 2 على النقاط",
+          "en": "score = score + 2 adds 2 to score"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "علامة = وعلامتا == تعنيان الشيء نفسه",
+          "en": "= and == mean the same thing"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "فكر: هل يطابق هذا ما شاهدته في الأمثلة؟",
+        "en": "Think: does this match what you saw in the examples?"
+      },
+      {
+        "ar": "فكر: ماذا يحدث لو جربته في بايثون؟",
+        "en": "Think: what would happen if you tried it in Python?"
+      }
+    ]
+  }
+}

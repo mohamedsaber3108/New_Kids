@@ -1,0 +1,1733 @@
+{
+ "domain": "ent",
+ "level": 13,
+ "skills": {
+  "ent.L13.s1": {
+   "intro": {
+    "ar": "لنتعلم كيف نربط كل شريحة من العملاء بقيمة تناسبها.",
+    "en": "Let's learn how to match each customer segment with a value that fits."
+   },
+   "worked": {
+    "ar": "في خدمة علب الوجبات المدرسية، يريد الآباء طعاما صحيا دون تحضير صباحي، ويريد الطلاب اختيارات لذيذة يختارونها بأنفسهم.",
+    "en": "In a school snack-box service, parents want healthy food with no morning work. Students want tasty choices they pick themselves."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "شرائح العملاء تحدد من نخدم.",
+      "en": "Customer segments say who we serve."
+     },
+     "why": {
+      "ar": "هي تصف المجموعات المحددة التي تستعمل منتجنا أو تدفع ثمنه.",
+      "en": "They describe the specific groups that use or pay for our product."
+     },
+     "wrong_why": {
+      "ar": "لأن الشرائح هي قائمة بالمنافسين فقط.",
+      "en": "Because segments are only a list of competitors."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "عرض القيمة يحدد المشكلة التي نحلها لشريحة معينة.",
+      "en": "The value proposition says what problem we solve for a segment."
+     },
+     "why": {
+      "ar": "هو يشرح لماذا يهم المنتج هؤلاء الناس.",
+      "en": "It explains why the product matters to those people."
+     },
+     "wrong_why": {
+      "ar": "لأنه يصف كيف يصنع المنتج.",
+      "en": "Because it describes how the product is made."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "كل قيمة يجب أن تناسب شريحة من العملاء.",
+      "en": "Each value must match a customer segment."
+     },
+     "why": {
+      "ar": "قيمة لا تحتاجها أي شريحة لا تفيد المشروع.",
+      "en": "A value that no segment needs does not help the business."
+     },
+     "wrong_why": {
+      "ar": "لأن قائمة طويلة من القيم تبدو أقوى.",
+      "en": "Because a long list of values looks stronger."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "قد يهتم الآباء بالأمان، وقد يهتم الأطفال بالمتعة.",
+      "en": "Parents may value safety, while children may value fun."
+     },
+     "why": {
+      "ar": "للشرائح المختلفة احتياجات مختلفة، فلكل منها قيمتها.",
+      "en": "Different segments have different needs, so each needs its own value."
+     },
+     "wrong_why": {
+      "ar": "لأن الأطفال هم دائما من يدفع.",
+      "en": "Because children are always the ones who pay."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "القيمة قد تكون وقتا موفرا أو جودة أو راحة أو نفعا للمجتمع.",
+      "en": "Value can mean time saved, quality, convenience or social good."
+     },
+     "why": {
+      "ar": "القيمة ليست السعر المنخفض فقط.",
+      "en": "Value is not only a low price."
+     },
+     "wrong_why": {
+      "ar": "لأن السعر هو الشيء الوحيد الذي يراه العملاء.",
+      "en": "Because price is the only thing customers see."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "المستخدم والدافع قد يكونان شخصين مختلفين.",
+      "en": "The user and the payer can be different people."
+     },
+     "why": {
+      "ar": "في علبة الوجبة يأكل الطفل وغالبا يدفع أحد والديه.",
+      "en": "In a snack box, a child eats it and a parent often pays."
+     },
+     "wrong_why": {
+      "ar": "لأن من يدفع يستعمل المنتج دائما.",
+      "en": "Because the person who pays always uses the product."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "عرض قيمة واحد يناسب جميع العملاء.",
+      "en": "One value proposition fits all customers."
+     },
+     "why": {
+      "ar": "كل شريحة تحتاج قيمة مكتوبة لحاجتها.",
+      "en": "Each segment needs a value written for its own need."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء كلهم متشابهون.",
+      "en": "Because customers are all alike."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "القيمة تعني دائما السعر المنخفض.",
+      "en": "Value always means a low price."
+     },
+     "why": {
+      "ar": "القيمة قد تكون وقتا موفرا أو جودة أو راحة.",
+      "en": "Value can be time saved, quality or convenience."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء يختارون الأرخص دائما.",
+      "en": "Because customers always choose the cheapest product."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "يمكن أن نكتب قيمة دون أن نعرف من هو العميل.",
+      "en": "We can write a value without knowing who the customer is."
+     },
+     "why": {
+      "ar": "كل قيمة يجب أن تجيب عن حاجة شريحة حقيقية.",
+      "en": "Each value must answer a real segment's need."
+     },
+     "wrong_why": {
+      "ar": "لأن الفكرة الرائعة تجد عملاءها وحدها.",
+      "en": "Because a great idea finds its own customers."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "يتكون نموذج العمل التجاري من 5 أجزاء.",
+      "en": "The Business Model Canvas has 5 blocks."
+     },
+     "why": {
+      "ar": "يتكون من 9 أجزاء.",
+      "en": "It has 9 blocks."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء والقيمة والمال هي الأجزاء الوحيدة.",
+      "en": "Because customers, value and money are the only parts."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الدافع هو المستخدم دائما.",
+      "en": "The payer is always the user."
+     },
+     "why": {
+      "ar": "قد يدفع أحد الوالدين بينما يستعمل الطفل المنتج.",
+      "en": "A parent may pay while a child uses the product."
+     },
+     "wrong_why": {
+      "ar": "لأن من يدفع هو من يستعمل دائما.",
+      "en": "Because the person who pays is the one who uses."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الشريحة هي كل سكان المدينة.",
+      "en": "A segment is the whole population of the city."
+     },
+     "why": {
+      "ar": "الشريحة مجموعة محددة تشترك في حاجة.",
+      "en": "A segment is a specific group with a shared need."
+     },
+     "wrong_why": {
+      "ar": "لأن الشرائح الأكبر تجلب ربحا أكبر دائما.",
+      "en": "Because bigger segments always bring more profit."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في معرض العلوم، يبيع كشك محاكاة زجاجات مياه قابلة لإعادة الاستعمال للطلاب وللمعلمين. أي خيار يربط الشريحة بقيمة مناسبة؟",
+      "en": "At the science fair, a sim stand sells reusable water bottles to students and teachers. Which option links a segment to a fitting value?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الجميع يريد أرخص زجاجة في المدينة",
+        "en": "Everyone wants the cheapest bottle in town"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الطلاب يريدون تصاميم ممتعة، والمعلمون يريدون زجاجة لا تسرّب الماء في الحقيبة",
+        "en": "Students want fun designs; teachers want a bottle that does not leak in a bag"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كل العملاء يريدون اللون نفسه",
+        "en": "All customers want the same colour"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "لكل شريحة قيمة تناسب حاجتها.",
+      "en": "Each segment has a value that fits its need."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في استوديو الألعاب، أي عبارة تمثل شريحة عملاء وليست قيمة؟",
+      "en": "At the game studio, which statement is a customer segment, not a value?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "لاعبون بعمر 11 إلى 12 سنة يحبون ألعاب الألغاز",
+        "en": "Players aged 11 to 12 who like puzzle games"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "لعبة توفر الوقت على اللاعب",
+        "en": "A game that saves the player time"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "سعر منخفض جدا",
+        "en": "A very low price"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الشريحة تصف من هم العملاء.",
+      "en": "A segment describes who the customers are."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في عيادة الحي، يشعر الأطفال المنتظرون بالملل. أي قيمة تحل هذه الحاجة؟",
+      "en": "In the clinic waiting room, waiting children feel bored. Which value solves this need?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "إعلان كبير عن أسعار العلاج",
+        "en": "A big sign with treatment prices"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "حقيبة أنشطة قصيرة تشغل الأطفال",
+        "en": "A short activity pack that keeps children busy"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "طلاء الجدران بلون جديد",
+        "en": "Painting the walls a new colour"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "القيمة تجيب عن حاجة الأطفال المنتظرين.",
+      "en": "The value answers the need of the waiting children."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في ورشة الروبوت، يدفع أحد الوالدين ثمن مجموعة روبوت ويبنيها الطفل. من هو المستخدم؟",
+      "en": "In the robot workshop, a parent pays for a robot kit and the child builds it. Who is the user?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "أحد الوالدين",
+        "en": "A parent"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الطفل",
+        "en": "The child"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الورشة",
+        "en": "The workshop"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الطفل يستعمل، وأحد الوالدين يدفع.",
+      "en": "The child uses; a parent pays."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي جملة تبين قيمة ليست السعر المنخفض؟",
+      "en": "Which sentence shows value that is not a low price?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "يوفر العملاء 20 دقيقة كل صباح",
+        "en": "Customers save 20 minutes every morning"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "يدفع العملاء أقل سعر في المدينة",
+        "en": "Customers pay the lowest price in town"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "يحصل العملاء على أرخص نسخة",
+        "en": "Customers get the cheapest copy"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الوقت الموفر قيمة حقيقية.",
+      "en": "Saved time is real value."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "كم جزءا في نموذج العمل التجاري؟",
+      "en": "How many blocks does the Business Model Canvas have?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "5",
+        "en": "5"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "7",
+        "en": "7"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "9",
+        "en": "9"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "يتكون النموذج من 9 أجزاء.",
+      "en": "The canvas has 9 blocks."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات ربط الشريحة بالقيمة.",
+      "en": "Order the steps for matching a segment with a value."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نحدد شريحة واحدة من العملاء",
+        "en": "We identify one customer segment"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نكتب الحاجة الرئيسية لهذه الشريحة",
+        "en": "We write the main need of that segment"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب قيمة تجيب عن هذه الحاجة",
+        "en": "We write a value that answers this need"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نتأكد من التوافق بين القيمة والشريحة",
+        "en": "We check the fit between the value and the segment"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات بناء القيمة لكل شريحة.",
+      "en": "Order the steps for building a value for each segment."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نحدد من هم العملاء في خدمة علب الوجبات",
+        "en": "We list who the snack-box customers are"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نقسمهم إلى شريحتين: الآباء والطلاب",
+        "en": "We split them into two segments: parents and students"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نكتب حاجة كل شريحة",
+        "en": "We write the need of each segment"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نكتب قيمة منفصلة تناسب كل حاجة",
+        "en": "We write a separate value that fits each need"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "من هو الشخص الذي تتحدث إليه هذه الجملة؟",
+     "en": "Who is this sentence speaking to?"
+    },
+    {
+     "ar": "ما الحاجة التي يحلها هذا العرض؟",
+     "en": "Which need does this offer solve?"
+    },
+    {
+     "ar": "هل تجيب هذه القيمة عن حاجة هذه المجموعة فعلا؟",
+     "en": "Does this value really answer this group's need?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما الشريحة التي اخترتها اليوم، ولماذا؟",
+     "en": "Which segment did you choose today, and why?"
+    },
+    {
+     "ar": "ما القيمة التي ستكتبها لشريحة أخرى؟",
+     "en": "What value will you write for another segment?"
+    }
+   ]
+  },
+  "ent.L13.s2": {
+   "intro": {
+    "ar": "لنختر كيف نصل إلى العملاء وكيف نحافظ على ثقتهم.",
+    "en": "Let's choose how to reach customers and keep their trust."
+   },
+   "worked": {
+    "ar": "القنوات: رسالة في مجموعة أولياء الأمور بإذن المدرسة، وتسليم العلب عند بوابة المدرسة. العلاقة: استطلاع أسبوعي للقائمة.",
+    "en": "Channels: a note in the school parents' group, with permission, and box pickup at the school gate. Relationship: a weekly menu poll."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "القنوات هي طرق الوصول إلى العملاء والتسليم لهم.",
+      "en": "Channels are the ways we reach customers and deliver to them."
+     },
+     "why": {
+      "ar": "من الأمثلة المحل والتوصيل ووسائل التواصل.",
+      "en": "Examples are a shop, delivery or social media."
+     },
+     "wrong_why": {
+      "ar": "لأن القنوات هي الإعلانات فقط.",
+      "en": "Because channels are only advertisements."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "علاقات العملاء هي طريقة الحفاظ عليهم.",
+      "en": "Customer relationships are how we keep customers."
+     },
+     "why": {
+      "ar": "الخدمة والمتابعة والثقة تعيدهم إلينا.",
+      "en": "Service, follow-up and trust bring them back."
+     },
+     "wrong_why": {
+      "ar": "لأن العلاقات هي الخصومات فقط.",
+      "en": "Because relationships are only discounts."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "نختار كل قناة بسؤال: أين توجد الشريحة أصلا؟",
+      "en": "We choose each channel by asking where the segment already is."
+     },
+     "why": {
+      "ar": "القناة تنجح فقط إذا كان العملاء يستعملونها.",
+      "en": "A channel works only if the customers use it."
+     },
+     "wrong_why": {
+      "ar": "لأن كل قناة تصل إلى كل شريحة.",
+      "en": "Because every channel reaches every segment."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "قد يستعمل الآباء مجموعة المدرسة، وقد يفضل الأجداد مكالمة هاتفية.",
+      "en": "Parents may use a school group, while grandparents may prefer a phone call."
+     },
+     "why": {
+      "ar": "الشرائح المختلفة تستعمل قنوات مختلفة.",
+      "en": "Different segments use different channels."
+     },
+     "wrong_why": {
+      "ar": "لأن المكالمات أرخص من المجموعات.",
+      "en": "Because phone calls are cheaper than groups."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "استطلاع القائمة الأسبوعي يجعل العملاء يشعرون بأن أحدا يسمعهم.",
+      "en": "A weekly menu poll helps customers feel heard."
+     },
+     "why": {
+      "ar": "هو يبني الثقة ويبين اهتمامنا.",
+      "en": "It builds trust and shows we care."
+     },
+     "wrong_why": {
+      "ar": "لأن الاستطلاعات تغني عن الخدمة الجيدة.",
+      "en": "Because polls replace the need for good service."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الخدمة الجيدة والمتابعة تجلبان عملاء يعودون.",
+      "en": "Good service and follow-up bring repeat customers."
+     },
+     "why": {
+      "ar": "الثقة تجعل الناس يعودون.",
+      "en": "Trust makes people return."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء العائدين يدفعون أكثر دائما.",
+      "en": "Because repeat customers always pay more."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "وسائل التواصل هي القناة المناسبة لكل العملاء.",
+      "en": "Social media is the right channel for every customer."
+     },
+     "why": {
+      "ar": "نسأل أين توجد كل شريحة أصلا.",
+      "en": "We ask where each segment already is."
+     },
+     "wrong_why": {
+      "ar": "لأن لكل شخص حسابا على وسائل التواصل.",
+      "en": "Because everyone has a social media account."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "تنتهي العلاقة بالعميل بعد البيع.",
+      "en": "After the sale the relationship ends."
+     },
+     "why": {
+      "ar": "المتابعة والخدمة الجيدة تجلبان عملاء يعودون.",
+      "en": "Follow-up and good service bring repeat customers."
+     },
+     "wrong_why": {
+      "ar": "لأن العميل دفع بالفعل.",
+      "en": "Because the customer already paid."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "المنتج الرائع ينجح حتى لو لم يجده العملاء.",
+      "en": "A great product succeeds even if customers cannot find it."
+     },
+     "why": {
+      "ar": "أفضل منتج قد يفشل إذا لم يجده العملاء أو لم يثقوا به.",
+      "en": "The best product can fail if customers cannot find it or do not trust it."
+     },
+     "wrong_why": {
+      "ar": "لأن الجودة هي الشيء الوحيد المهم.",
+      "en": "Because quality is the only thing that matters."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "يستطيع الأطفال الإعلان عن خدمتهم للغرباء على الإنترنت.",
+      "en": "Children can advertise their service to strangers online."
+     },
+     "why": {
+      "ar": "لا نعلن للغرباء على الإنترنت أبدا، ونعمل في المحاكاة فقط.",
+      "en": "We never advertise to strangers online; we work in simulation only."
+     },
+     "wrong_why": {
+      "ar": "لأن الغرباء على الإنترنت عملاء مستقبليون.",
+      "en": "Because strangers online are future customers."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "القنوات تخص التوصيل فقط ولا تخص الوصول إلى العملاء.",
+      "en": "Channels are only about delivery, not about reaching customers."
+     },
+     "why": {
+      "ar": "القنوات تشمل الوصول إلى العملاء والتسليم معا.",
+      "en": "Channels include both reaching customers and delivering."
+     },
+     "wrong_why": {
+      "ar": "لأن التوصيل هو الجزء الوحيد الذي يراه العملاء.",
+      "en": "Because delivery is the only part customers see."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الثقة تأتي من السعر المنخفض وحده.",
+      "en": "Trust comes from a low price alone."
+     },
+     "why": {
+      "ar": "الثقة تأتي من الخدمة الجيدة والمتابعة واحترام خصوصية العملاء.",
+      "en": "Trust comes from good service, follow-up and respect for customers' privacy."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء يحبون المنتجات الرخيصة.",
+      "en": "Because customers love cheap products."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في مشتل النباتات، تريد خدمة سقي النباتات الوصول إلى جيران كبار في السن. أي قناة تناسبهم أكثر؟",
+      "en": "At the plant nursery, a plant-watering service wants to reach elderly neighbours. Which channel fits best?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "رسالة على وسائل التواصل لكل الجيران",
+        "en": "A social media message to all the neighbours"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "مكالمة هاتفية أو ورقة عند مدخل المبنى",
+        "en": "A phone call or a note at the building entrance"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "إعلان كبير في ملعب النادي",
+        "en": "A big poster at the club field"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نختار القناة التي يستعملها هؤلاء الجيران.",
+      "en": "We pick the channel these neighbours use."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "في حديقة الحيوان، أي نشاط هو علاقة بالعملاء وليس قناة؟",
+      "en": "At the zoo, which activity is a customer relationship, not a channel?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "البيع عند بوابة الحديقة",
+        "en": "Selling at the zoo gate"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "التوصيل إلى المنازل",
+        "en": "Delivering to homes"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "سؤال الزوار بعد الزيارة إن كانوا سعداء",
+        "en": "Asking visitors after the visit if they were happy"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "المتابعة جزء من العلاقة.",
+      "en": "Follow-up is part of the relationship."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "تريد حملة الخير الوصول إلى آباء طلاب مدرسة. ما الشيء المطلوب أولا؟",
+      "en": "The charity drive wants to reach parents at a school. What is needed first?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "إذن المدرسة لاستعمال مجموعة أولياء الأمور",
+        "en": "School permission to use the parents' group"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "رسائل إلى أشخاص غرباء",
+        "en": "Messages to strangers"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "ملصقات في مدينة أخرى",
+        "en": "Posters in another city"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "نحتاج إذنا ونستعمل القناة المناسبة.",
+      "en": "We need permission and the right channel."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في حفل عائلي، أي اختيار يبقي العملاء بعد البيع؟",
+      "en": "At the family celebration, which choice keeps customers after the sale?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "إنهاء التواصل بعد أن يدفعوا",
+        "en": "Ending contact once they pay"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "طلب رأيهم وحل المشكلات بسرعة",
+        "en": "Asking for feedback and fixing problems quickly"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "رفع السعر على العملاء القدامى",
+        "en": "Raising the price for old customers"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "الخدمة والمتابعة تبنيان الثقة.",
+      "en": "Service and follow-up build trust."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "أي قناة تناسب شريحة من الطلاب الموجودين في المدرسة دائما؟",
+      "en": "Which channel fits a segment of students who are always at school?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "التوصيل إلى مدينة بعيدة",
+        "en": "Delivery to a faraway city"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "محل بعيد عن المدرسة",
+        "en": "A shop far from the school"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الاستلام عند بوابة المدرسة",
+        "en": "Pickup at the school gate"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "القناة قرب مكان الشريحة.",
+      "en": "The channel is near the segment."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي تصرف يحمي خصوصية العملاء؟",
+      "en": "Which action protects customers' privacy?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "نسأل فقط عما نحتاجه ولا ننشره",
+        "en": "Ask only for what we need and not share it"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ننشر أسماء العملاء علنا",
+        "en": "Post customers' names in public"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "نطلب عناوين بيوت كل الأسر",
+        "en": "Ask for the home addresses of all families"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الخصوصية تعني أن نطلب أقل شيء ممكن.",
+      "en": "Privacy means asking for as little as possible."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب خطوات اختيار القناة.",
+      "en": "Order the steps for choosing a channel."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نحدد الشريحة",
+        "en": "We identify the segment"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نعرف أين توجد هذه الشريحة أصلا",
+        "en": "We find where that segment already is"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نختار قناة تناسبها",
+        "en": "We choose a channel that fits"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نسأل العملاء هل تنفع",
+        "en": "We ask customers if it works"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات المحافظة على عملاء خدمة علب الوجبات.",
+      "en": "Order the steps for keeping the snack-box customers."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "يستلم العملاء العلب عند البوابة",
+        "en": "Customers receive their boxes at the gate"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نطلب رأيهم باستطلاع أسبوعي",
+        "en": "We ask their opinion with a weekly poll"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نغير القائمة حسب الإجابات",
+        "en": "We change the menu using the answers"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "يعود العملاء لأن القائمة تناسبهم",
+        "en": "Customers come back because the menu fits them"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "أين توجد هذه الشريحة في يومها؟",
+     "en": "Where is this segment during its day?"
+    },
+    {
+     "ar": "ماذا يحدث بعد أن يدفع العميل؟",
+     "en": "What happens after the customer has paid?"
+    },
+    {
+     "ar": "في أي مكان يوجد هؤلاء العملاء أصلا، وهل هذه القناة آمنة لهم؟",
+     "en": "Where are these customers already, and is this channel safe for them?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "ما القناة التي اخترتها، ولماذا تناسب العملاء؟",
+     "en": "Which channel did you choose, and why does it fit customers?"
+    },
+    {
+     "ar": "ما الذي ستفعله لتبقي عملاءك؟",
+     "en": "What will you do to keep your customers?"
+    }
+   ]
+  },
+  "ent.L13.s3": {
+   "intro": {
+    "ar": "لنفصل بين التكاليف الثابتة والمتغيرة والإيراد.",
+    "en": "Let's separate fixed costs, variable costs and revenue."
+   },
+   "worked": {
+    "ar": "الإيجار 300، والمكونات 15 للعلبة، والسعر 25، وبعنا 40 علبة: التكاليف 900، والإيراد 1000، والربح 100 جنيه محاكاة.",
+    "en": "Rent 300, ingredients 15 per box, price 25, 40 boxes sold: costs 900, revenue 1000, profit 100 sim pounds."
+   },
+   "statements": [
+    {
+     "id": "t1",
+     "text": {
+      "ar": "التكاليف الثابتة لا تتغير، مثل الإيجار.",
+      "en": "Fixed costs stay the same, like rent."
+     },
+     "why": {
+      "ar": "هي لا تتغير مع عدد ما نبيعه.",
+      "en": "They do not change with the number we sell."
+     },
+     "wrong_why": {
+      "ar": "لأن العملاء وحدهم يدفعون التكاليف الثابتة.",
+      "en": "Because only customers pay fixed costs."
+     }
+    },
+    {
+     "id": "t2",
+     "text": {
+      "ar": "التكاليف المتغيرة تزيد مع المبيعات، مثل المكونات.",
+      "en": "Variable costs grow with sales, like ingredients."
+     },
+     "why": {
+      "ar": "كلما زادت العلب زادت المكونات.",
+      "en": "More boxes need more ingredients."
+     },
+     "wrong_why": {
+      "ar": "لأن التكاليف المتغيرة أصغر دائما.",
+      "en": "Because variable costs are always smaller."
+     }
+    },
+    {
+     "id": "t3",
+     "text": {
+      "ar": "مصدر الإيراد هو طريقة يدخل بها المال.",
+      "en": "A revenue stream is a way money comes in."
+     },
+     "why": {
+      "ar": "يمكن أن يكون للمشروع أكثر من مصدر.",
+      "en": "A business can have more than one."
+     },
+     "wrong_why": {
+      "ar": "لأن المصادر يجب أن تكون من المنتج نفسه.",
+      "en": "Because streams must come from the same product."
+     }
+    },
+    {
+     "id": "t4",
+     "text": {
+      "ar": "تكسب خدمة الوجبات من العلب المفردة ومن الاشتراكات الأسبوعية.",
+      "en": "A snack service can earn from single boxes and weekly subscriptions."
+     },
+     "why": {
+      "ar": "يدخل المال من طريقتين: بيع العلبة الواحدة والاشتراك.",
+      "en": "Money comes in two ways: single boxes and subscriptions."
+     },
+     "wrong_why": {
+      "ar": "لأن الاشتراكات ليس لها تكاليف.",
+      "en": "Because subscriptions have no costs."
+     }
+    },
+    {
+     "id": "t5",
+     "text": {
+      "ar": "40 علبة بـ 15 للعلبة تكلف 600 للمكونات.",
+      "en": "40 boxes at 15 each cost 600 in ingredients."
+     },
+     "why": {
+      "ar": "40 في 15 يساوي 600.",
+      "en": "40 times 15 is 600."
+     },
+     "wrong_why": {
+      "ar": "لأن 40 زائد 15 يساوي 600.",
+      "en": "Because 40 plus 15 is 600."
+     }
+    },
+    {
+     "id": "t6",
+     "text": {
+      "ar": "الإيراد 1000 ناقص التكاليف 900 يعطي ربحا 100.",
+      "en": "Revenue 1000 minus total costs 900 gives profit 100."
+     },
+     "why": {
+      "ar": "الثابتة 300 مع المتغيرة 600 تساوي 900.",
+      "en": "Fixed 300 plus variable 600 makes 900."
+     },
+     "wrong_why": {
+      "ar": "لأننا نطرح التكاليف المتغيرة فقط.",
+      "en": "Because we subtract only the variable costs."
+     }
+    },
+    {
+     "id": "f1",
+     "text": {
+      "ar": "كل التكاليف تزيد عندما نبيع أكثر.",
+      "en": "All costs go up when we sell more."
+     },
+     "why": {
+      "ar": "يبقى الإيجار 300 سواء بعنا 10 أو 100 علبة.",
+      "en": "Rent stays 300 whether we sell 10 or 100 boxes."
+     },
+     "wrong_why": {
+      "ar": "لأن كل تكلفة تعتمد على المبيعات.",
+      "en": "Because every cost depends on sales."
+     }
+    },
+    {
+     "id": "f2",
+     "text": {
+      "ar": "للمشروع مصدر إيراد واحد فقط.",
+      "en": "A business can have only one revenue stream."
+     },
+     "why": {
+      "ar": "قد يكسب من العلب المفردة ومن الاشتراكات.",
+      "en": "It may earn from single boxes and from subscriptions."
+     },
+     "wrong_why": {
+      "ar": "لأن مصدرين يربكان العملاء.",
+      "en": "Because two streams confuse customers."
+     }
+    },
+    {
+     "id": "f3",
+     "text": {
+      "ar": "الإيجار تكلفة متغيرة.",
+      "en": "Rent is a variable cost."
+     },
+     "why": {
+      "ar": "الإيجار ثابت لأنه لا يتغير مع المبيعات.",
+      "en": "Rent is fixed because it does not change with sales."
+     },
+     "wrong_why": {
+      "ar": "لأن الإيجار يدفع كل أسبوع.",
+      "en": "Because rent is paid every week."
+     }
+    },
+    {
+     "id": "f4",
+     "text": {
+      "ar": "إجمالي التكاليف في المثال هو 600.",
+      "en": "The total costs in the example are 600."
+     },
+     "why": {
+      "ar": "المتغيرة 600 مع الثابتة 300 تساوي 900.",
+      "en": "Variable 600 plus fixed 300 is 900."
+     },
+     "wrong_why": {
+      "ar": "لأن الإيجار ليس تكلفة حقيقية.",
+      "en": "Because rent is not a real cost."
+     }
+    },
+    {
+     "id": "f5",
+     "text": {
+      "ar": "الإيراد هو 40 زائد 25.",
+      "en": "Revenue is 40 plus 25."
+     },
+     "why": {
+      "ar": "الإيراد هو 40 في 25، أي 1000.",
+      "en": "Revenue is 40 times 25, which is 1000."
+     },
+     "wrong_why": {
+      "ar": "لأننا نجمع السعر وعدد العلب.",
+      "en": "Because we add the price and the boxes."
+     }
+    },
+    {
+     "id": "f6",
+     "text": {
+      "ar": "الربح هو الإيراد زائد التكاليف.",
+      "en": "Profit is revenue plus costs."
+     },
+     "why": {
+      "ar": "الربح هو الإيراد ناقص التكاليف.",
+      "en": "Profit is revenue minus costs."
+     },
+     "wrong_why": {
+      "ar": "لأن الجمع يعطي مجموعا أكبر.",
+      "en": "Because adding gives a bigger total."
+     }
+    }
+   ],
+   "scenarios": [
+    {
+     "id": "c1",
+     "stem": {
+      "ar": "في محطة الفضاء، أي تكلفة ثابتة لكشك المحاكاة؟",
+      "en": "On the space station, which cost is fixed for a sim kiosk?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "المكونات لكل علبة",
+        "en": "Ingredients for each box"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "التغليف لكل علبة",
+        "en": "Packaging for each box"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الإيجار الأسبوعي للكشك",
+        "en": "The weekly rent of the kiosk"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الإيجار لا يتغير مع المبيعات.",
+      "en": "Rent does not change with sales."
+     }
+    },
+    {
+     "id": "c2",
+     "stem": {
+      "ar": "يبيع برنامج إذاعي 20 علبة، وتكلفة المكونات 10 للعلبة. ما التكلفة المتغيرة؟",
+      "en": "A radio show sells 20 boxes. Ingredients cost 10 per box. What is the variable cost?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "30",
+        "en": "30"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "200",
+        "en": "200"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "10",
+        "en": "10"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "20 في 10 يساوي 200.",
+      "en": "20 times 10 is 200."
+     }
+    },
+    {
+     "id": "c3",
+     "stem": {
+      "ar": "في يوم إعادة التدوير: الإيجار 200، والمكونات 12 للعلبة، والسعر 20، وبعنا 50 علبة. كم الربح؟",
+      "en": "On recycling day: rent 200, ingredients 12 per box, price 20, 50 boxes sold. What is the profit?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "200",
+        "en": "200"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "400",
+        "en": "400"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "800",
+        "en": "800"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الإيراد 1000، والتكاليف 200 + 600 = 800، فالربح 200.",
+      "en": "Revenue 1000; costs 200 + 600 = 800; so profit 200."
+     }
+    },
+    {
+     "id": "c4",
+     "stem": {
+      "ar": "في اليوم الرياضي، يبيع كشك عصير أكوابا مفردة. أي خيار مصدر إيراد ثان؟",
+      "en": "On sports day, a juice stand sells single cups. Which option is a second revenue stream?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "إيجار الكشك",
+        "en": "The rent of the stand"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "ثمن الأكواب",
+        "en": "The cost of the cups"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "اشتراكات أسبوعية لزملاء الصف",
+        "en": "Weekly subscriptions for classmates"
+       }
+      }
+     ],
+     "answer": "c",
+     "explain": {
+      "ar": "الاشتراك طريقة أخرى يدخل بها المال.",
+      "en": "A subscription is another way money comes in."
+     }
+    },
+    {
+     "id": "c5",
+     "stem": {
+      "ar": "إذا بعنا 10 علب بدل 40، أي تكلفة تبقى كما هي؟",
+      "en": "If we sell 10 boxes instead of 40, which cost stays the same?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الإيجار",
+        "en": "The rent"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "المكونات",
+        "en": "The ingredients"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "كلتاهما تتغير",
+        "en": "Both of them change"
+       }
+      }
+     ],
+     "answer": "a",
+     "explain": {
+      "ar": "الإيجار ثابت.",
+      "en": "Rent is fixed."
+     }
+    },
+    {
+     "id": "c6",
+     "stem": {
+      "ar": "أي قاعدة تعطي إجمالي التكاليف؟",
+      "en": "Which rule gives total costs?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "ar": "الثابتة ناقص المتغيرة",
+        "en": "Fixed costs minus variable costs"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "ar": "الثابتة زائد المتغيرة",
+        "en": "Fixed costs plus variable costs"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "ar": "الإيراد زائد الربح",
+        "en": "Revenue plus profit"
+       }
+      }
+     ],
+     "answer": "b",
+     "explain": {
+      "ar": "نجمع الثابتة والمتغيرة.",
+      "en": "We add the fixed and the variable costs."
+     }
+    }
+   ],
+   "sequences": [
+    {
+     "id": "q1",
+     "stem": {
+      "ar": "رتب حساب إجمالي التكاليف.",
+      "en": "Order the steps for the total costs."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نحسب التكاليف المتغيرة: 40 في 15 يساوي 600",
+        "en": "We find the variable costs: 40 times 15 is 600"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نضيف الإيجار الثابت: 600 زائد 300",
+        "en": "We add the fixed rent: 600 plus 300"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نقول إن إجمالي التكاليف 900",
+        "en": "We say the total costs are 900"
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "stem": {
+      "ar": "رتب خطوات هيكل التكاليف والربح.",
+      "en": "Order the steps from the cost structure to profit."
+     },
+     "items": [
+      {
+       "id": "i1",
+       "text": {
+        "ar": "نكتب كل التكاليف",
+        "en": "We list all the costs"
+       }
+      },
+      {
+       "id": "i2",
+       "text": {
+        "ar": "نصنفها إلى ثابتة ومتغيرة",
+        "en": "We sort them into fixed and variable"
+       }
+      },
+      {
+       "id": "i3",
+       "text": {
+        "ar": "نحسب إجمالي التكاليف",
+        "en": "We calculate the total costs"
+       }
+      },
+      {
+       "id": "i4",
+       "text": {
+        "ar": "نقارنه بالإيراد لنعرف الربح",
+        "en": "We compare it with revenue to find profit"
+       }
+      }
+     ]
+    }
+   ],
+   "hints": [
+    {
+     "ar": "هل تتغير هذه التكلفة عندما يتغير عدد المبيعات؟",
+     "en": "Does this cost change when the number of sales changes?"
+    },
+    {
+     "ar": "ما أنواع التكاليف التي علينا أن نضعها معا؟",
+     "en": "Which kinds of costs must we put together?"
+    },
+    {
+     "ar": "هل يمكن أن يكسب المشروع بطريقة غير البيع المفرد؟",
+     "en": "Can the business earn in a way other than single sales?"
+    }
+   ],
+   "reflect": [
+    {
+     "ar": "أي تكلفة في مشروعك ثابتة، وأيها متغيرة؟",
+     "en": "Which cost in your project is fixed, and which is variable?"
+    },
+    {
+     "ar": "ما مصدر الإيراد الثاني الذي يمكنك إضافته؟",
+     "en": "What second revenue stream could you add?"
+    }
+   ]
+  }
+ },
+ "project": {
+  "title": {
+   "ar": "نموذج عمل لخدمة وجبات خفيفة من مطبخ البيت",
+   "en": "A business model for a home kitchen snack service"
+  },
+  "stem": {
+   "ar": "رتب خطوات بناء نموذج عمل بسيط لخدمة وجبات من مطبخ البيت.",
+   "en": "Order the steps for building a simple business model for a home kitchen snack service."
+  },
+  "steps": [
+   {
+    "id": "p1",
+    "text": {
+     "ar": "نحدد شرائح العملاء ونكتب قيمة لكل شريحة",
+     "en": "Identify the customer segments and write a value for each"
+    }
+   },
+   {
+    "id": "p2",
+    "text": {
+     "ar": "نختار القنوات والعلاقة، ونكتب التكاليف ومصادر الإيراد",
+     "en": "Choose channels and relationship, and list costs and revenue streams"
+    }
+   },
+   {
+    "id": "p3",
+    "text": {
+     "ar": "نكتب الإيراد الكلي",
+     "en": "Work out the total revenue"
+    }
+   },
+   {
+    "id": "p4",
+    "text": {
+     "ar": "نحسب الربح ونعرض النموذج",
+     "en": "Calculate the profit and present the model"
+    }
+   }
+  ],
+  "hints": [
+   {
+    "ar": "ما الذي يجب أن نعرفه قبل أن نختار القنوات؟",
+    "en": "What must we know before we choose channels?"
+   },
+   {
+    "ar": "ما الذي نحتاجه قبل أن نعرف الربح؟",
+    "en": "What do we need before we can know the profit?"
+   }
+  ]
+ },
+ "situations": [
+  {
+   "id": "x1",
+   "title": {
+    "ar": "مصيف على البحر",
+    "en": "Beach summer"
+   },
+   "stem": {
+    "ar": "تريد خدمة إيجار مظلات على الشاطئ الوصول إلى العائلات. أي خطة تربط الشريحة بالقيمة والقناة؟",
+    "en": "A beach umbrella rental wants to reach families. Which plan links the segment, the value and the channel?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "الجميع، بسعر منخفض، عبر وسائل التواصل للغرباء",
+      "en": "Everyone, at a low price, through social media for strangers"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "العائلات، بظل وراحة، عبر كشك على الشاطئ",
+      "en": "Families, with shade and comfort, through a stand on the beach"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "الأسر، بوجبات خفيفة، عبر رسائل إلى الغرباء",
+      "en": "Families, with snacks, through messages to strangers"
+     }
+    }
+   ],
+   "answer": "b",
+   "explain": {
+    "ar": "الشريحة والقيمة والقناة متوافقة.",
+    "en": "The segment, value and channel fit together."
+   }
+  },
+  {
+   "id": "x2",
+   "title": {
+    "ar": "سوق الحي القريب منا",
+    "en": "Neighbourhood market"
+   },
+   "stem": {
+    "ar": "في المحاكاة، الإيجار 100 جنيه محاكاة وتكلفة القطعة 5. يبيع كشك 60 قطعة بسعر 12 للقطعة. كم الربح؟",
+    "en": "In the simulation, rent is 100 sim pounds and each item costs 5. A stand sells 60 items at 12 each. What is the profit?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "ar": "620",
+      "en": "620"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "ar": "720",
+      "en": "720"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "ar": "320",
+      "en": "320"
+     }
+    }
+   ],
+   "answer": "c",
+   "explain": {
+    "ar": "الإيراد 720 والتكاليف 100 + 300 = 400، فالربح 320.",
+    "en": "Revenue 720; costs 100 + 300 = 400; so profit 320."
+   }
+  }
+ ],
+ "simulation": {
+  "title": {
+   "ar": "عادات نموذج العمل",
+   "en": "Business model habits"
+  },
+  "stem": {
+   "ar": "صنف الأفعال: تقوي النموذج أو تضعفه.",
+   "en": "Sort the actions: strengthens the model or weakens it."
+  },
+  "targets": [
+   {
+    "id": "yes",
+    "text": {
+     "ar": "تقوي النموذج",
+     "en": "Strengthens the model"
+    }
+   },
+   {
+    "id": "no",
+    "text": {
+     "ar": "تضعف النموذج",
+     "en": "Weakens the model"
+    }
+   }
+  ],
+  "items": [
+   {
+    "id": "m1",
+    "text": {
+     "ar": "نكتب قيمة منفصلة لكل شريحة",
+     "en": "Writing a separate value for each segment"
+    }
+   },
+   {
+    "id": "m2",
+    "text": {
+     "ar": "نستعمل قيمة واحدة لكل العملاء",
+     "en": "Using one value for every customer"
+    }
+   },
+   {
+    "id": "m3",
+    "text": {
+     "ar": "نختار قنوات يوجد فيها العملاء أصلا",
+     "en": "Choosing channels where customers already are"
+    }
+   },
+   {
+    "id": "m4",
+    "text": {
+     "ar": "ننهي التواصل بعد البيع",
+     "en": "Ending contact after the sale"
+    }
+   },
+   {
+    "id": "m5",
+    "text": {
+     "ar": "نصنف التكاليف إلى ثابتة ومتغيرة",
+     "en": "Sorting costs into fixed and variable"
+    }
+   },
+   {
+    "id": "m6",
+    "text": {
+     "ar": "نفترض أن كل التكاليف تزيد مع المبيعات",
+     "en": "Assuming all costs grow with sales"
+    }
+   }
+  ],
+  "bins": {
+   "yes": [
+    "m1",
+    "m3",
+    "m5"
+   ],
+   "no": [
+    "m2",
+    "m4",
+    "m6"
+   ]
+  },
+  "hints": [
+   {
+    "ar": "هل يجعل هذا النموذج أقرب إلى حاجات العملاء الحقيقية؟",
+    "en": "Does this bring the model closer to real customer needs?"
+   },
+   {
+    "ar": "لنفكر ماذا يحدث للمشروع بعد أسبوع.",
+    "en": "Let's think what happens to the business after a week."
+   }
+  ]
+ }
+}

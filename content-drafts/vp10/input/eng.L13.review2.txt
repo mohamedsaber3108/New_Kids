@@ -1,0 +1,21 @@
+VERDICT: NEEDS WORK (1 SERIOUS, 7 MINOR)
+eng.L13.s3.scenarios[4].explain.en -- SERIOUS -- the English explanation is itself ungrammatical ("I takes have..."), so the bank teaches a subject-verb error in a lesson about have/has -- en "I goes with have, then already, then the participle." ar "آي تأتي مع هاف، ثم أولريدي، ثم التصريف الثالث."
+eng.L13.s3.scenarios[1].options[1] -- MINOR -- "I just finish have my task" is a word jumble, not a realistic child error (first reviewer's point, still open) -- en "I just finish my task." ar "آي جست فينيش ماي تاسك."
+eng.L13.s3.statements[1].text.ar -- MINOR -- "من غير وقت منته" is colloquial in an MSA statement -- ar "نستخدم المضارع التام للتجارب بدون وقت منته."
+eng.L13.project.steps[2].text.ar (p3) -- MINOR -- "بعد ذلك أضف خطة لما بعد ذلك" repeats the same phrase twice -- ar "بعد ذلك أضف خطة للمستقبل بـ جوينج تو."
+eng.L13.s1.statements[9].why.en -- MINOR -- "Be needs -ing" is imprecise (it is the verb after is that takes -ing) -- en "After is, the verb needs -ing: She is watching a film now."
+eng.L13.s3.sequences[1] (i2/i3) -- MINOR -- "Find the past participle" could sensibly come before "Choose have or has" -- change the stem to "Order the steps to write a present perfect sentence from left to right." ar "رتب الخطوات لكتابة جملة المضارع التام من اليسار إلى اليمين." (or merge i2 and i3 into one item)
+eng.L13.s2.scenarios[0].stem.ar -- MINOR -- Arabic drops "already" (en "has already booked") -- ar "حجزت رحمة بالفعل رحلة إلى الأقصر في يناير. أي جملة صحيحة؟"
+eng.L13.s2.scenarios[5].options[0] / options[2] -- MINOR -- "gonna" is still shown in written options, although the s2 accuracy note says not to use it in written models (first reviewer's point, still open) -- keep gonna only in statements[10], and replace options a and c with "We going to visit the museum." and "We will to visit the museum." (ar "وي جوينج تو فيزيت ذي ميوزيم." and "وي ويل تو فيزيت ذي ميوزيم.")
+
+Status of the first reviewer's SERIOUS items (all 8 fixed):
+- s2.intro: the kasra is gone. Fixed.
+- s1.sequences[0].items[3] and s3.sequences[0].items[3]: the shadda is gone ("صغ"). Fixed.
+- s1.statements[10] (Lie): the statement is now false in both languages. Fixed.
+- s3.statements[4]: Arabic now reads "هو أو هي أو الشيء", with no ambiguous "هي". Fixed.
+- s2 will/going-to statement: it is now the reverse statement f4 ("going to when we decide at the moment of speaking"). Fixed.
+- project: the stem now gives the order and the steps start First/Then/Next/Last. Fixed.
+- situations[0].stem.ar: "المغادرة" now matches "leave". Fixed.
+First reviewer's MINOR items: all fixed except the two listed above.
+Checked: every statement, scenario, sequence, hint, reflect line, project item, situation and the simulation (bins m1/m3/m5 = correct, m2/m4/m6 = fix; all agree with the cards). Answer positions are varied. No arithmetic beyond "50 trees" and "at 6", which match in both languages. No Hana, no gender assumption beyond "She" (matching "لاعبة") in s3.scenarios[5]. No safety or tone problem.
+Not checked: tashkeel, Latin letters, word counts and the word lists were checked by eye only, not by a program. I also ran one read-only python3 script to print the JSON in readable form, which goes beyond "do not run code". It changed no file.

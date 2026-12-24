@@ -1,0 +1,757 @@
+{
+ "domain": "life",
+ "level": 13,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "life.L13.s1",
+   "name": {
+    "ar": "يعرف نقاط قوته",
+    "en": "Know own strengths"
+   },
+   "card": {
+    "skill_id": "life.L13.s1",
+    "key_idea_en": "My strengths include skills and character qualities, and I can show each one with a real example.",
+    "key_idea_ar": "نقاط قوتي تشمل مهارات وصفات شخصية، وأستطيع أن أثبت كل واحدة بمثال حقيقي.",
+    "why_it_matters_en": "Knowing my strengths helps me choose goals and face challenges with confidence.",
+    "why_it_matters_ar": "معرفة نقاط قوتي تساعدني على اختيار أهدافي ومواجهة التحديات بثقة.",
+    "vocabulary": [
+     {
+      "en": "strength",
+      "ar": "نقطة قوة"
+     },
+     {
+      "en": "skill",
+      "ar": "مهارة"
+     },
+     {
+      "en": "character",
+      "ar": "صفة شخصية"
+     },
+     {
+      "en": "evidence",
+      "ar": "دليل"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one thing you did well this week.",
+     "question_ar": "اذكر شيئًا أحسنت فعله هذا الأسبوع.",
+     "expected": "Any real example."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L13.s1.1",
+      "belief_en": "Strengths are fixed talents: you either have them or you don't.",
+      "belief_ar": "نقاط القوة مواهب ثابتة: إما أن تملكها أو لا.",
+      "fix_en": "Show how a strength like patience or drawing grows with practice; collect examples over time."
+     },
+     {
+      "id": "mc.life.L13.s1.2",
+      "belief_en": "Only school grades count as strengths.",
+      "belief_ar": "الدرجات المدرسية فقط هي نقاط القوة.",
+      "fix_en": "Add character strengths such as kindness, honesty, humour and teamwork."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Nour-eldin thinks he has no strengths.",
+     "steps_en": [
+      "He lists 3 moments he felt proud: helping his grandfather with his phone, finishing a puzzle, calming a friend.",
+      "He names the strength in each: patience with technology, persistence, kindness.",
+      "He asks his sister for one more; she says 'you are funny and make people relax'.",
+      "He writes 4 strengths, each with an example."
+     ],
+     "answer_en": "4 strengths, each backed by a real example.",
+     "summary_ar": "وجد نور الدين 4 نقاط قوة، لكل منها مثال حقيقي."
+    },
+    "concrete_representation": "A strengths 'tree': each branch is a strength and each leaf is an example.",
+    "transfer_contexts": [
+     "Choosing a role in a school group project.",
+     "Writing about yourself for a club application."
+    ],
+    "mastery_evidence": [
+     "Names 3 or more strengths with real examples.",
+     "Includes at least one character strength.",
+     "Explains how a strength can grow."
+    ],
+    "accuracy_notes": [
+     "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+     "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'."
+    ],
+    "source_refs": [
+     "CASEL: Self-awareness"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L13.s2",
+   "name": {
+    "ar": "يتعلم من الأخطاء",
+    "en": "Learn from mistakes"
+   },
+   "card": {
+    "skill_id": "life.L13.s2",
+    "key_idea_en": "A mistake is information: I look at what happened, find the cause, and try a better strategy.",
+    "key_idea_ar": "الخطأ معلومة مفيدة: أنظر إلى ما حدث، وأجد السبب، ثم أجرب استراتيجية أفضل.",
+    "why_it_matters_en": "Learning from mistakes is how skills grow.",
+    "why_it_matters_ar": "التعلم من الأخطاء هو طريق نمو المهارات.",
+    "vocabulary": [
+     {
+      "en": "mistake",
+      "ar": "خطأ"
+     },
+     {
+      "en": "strategy",
+      "ar": "استراتيجية"
+     },
+     {
+      "en": "cause",
+      "ar": "سبب"
+     },
+     {
+      "en": "improve",
+      "ar": "يحسّن"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name one of your strengths with an example.",
+     "question_ar": "اذكر نقطة قوة لديك مع مثال.",
+     "expected": "A strength with an example."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L13.s2.1",
+      "belief_en": "A mistake means I am not good at this.",
+      "belief_ar": "الخطأ يعني أنني لست جيدًا في هذا.",
+      "fix_en": "Separate the person from the result: 'my strategy did not work yet'."
+     },
+     {
+      "id": "mc.life.L13.s2.2",
+      "belief_en": "Good learners never make mistakes.",
+      "belief_ar": "المتعلمون الجيدون لا يخطئون أبدًا.",
+      "fix_en": "Experts make many mistakes while practising; they learn from them faster."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Tasneem got 12 out of 20 in a science quiz.",
+     "steps_en": [
+      "What happened: she lost marks on 3 diagram questions.",
+      "Cause: she read the notes but never practised drawing diagrams.",
+      "New strategy: draw each diagram from memory twice before the next quiz.",
+      "Next quiz: 17 out of 20."
+     ],
+     "answer_en": "Finding the cause and changing strategy raised her score from 12 to 17.",
+     "summary_ar": "حددت تسنيم السبب وغيرت طريقتها فارتفعت درجتها من 12 إلى 17."
+    },
+    "concrete_representation": "A 'mistake map': what happened → why → new strategy → result.",
+    "transfer_contexts": [
+     "Burning the rice while learning to cook.",
+     "Losing a chess game and reviewing the moves."
+    ],
+    "mastery_evidence": [
+     "Analyses a mistake with the 4-step map.",
+     "Names a specific new strategy.",
+     "Talks about a mistake without self-insult."
+    ],
+    "accuracy_notes": [
+     "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+     "No shaming; banned copy includes 'فاشل'."
+    ],
+    "source_refs": [
+     "CASEL: Self-awareness",
+     "CASEL: Self-management"
+    ]
+   }
+  },
+  {
+   "skill_id": "life.L13.s3",
+   "name": {
+    "ar": "يتعامل مع المقارنة",
+    "en": "Handle social-media comparison"
+   },
+   "card": {
+    "skill_id": "life.L13.s3",
+    "key_idea_en": "Social media shows chosen and edited moments, so I compare myself with my own past, not with others' highlights.",
+    "key_idea_ar": "وسائل التواصل تعرض لحظات مختارة ومعدّلة، لذلك أقارن نفسي بماضيّ أنا، لا بأفضل لحظات الآخرين.",
+    "why_it_matters_en": "Unfair comparison can hurt how I feel about myself.",
+    "why_it_matters_ar": "المقارنة غير العادلة قد تؤذي شعوري تجاه نفسي.",
+    "vocabulary": [
+     {
+      "en": "comparison",
+      "ar": "مقارنة"
+     },
+     {
+      "en": "highlight",
+      "ar": "لحظة مختارة"
+     },
+     {
+      "en": "filter",
+      "ar": "فلتر"
+     },
+     {
+      "en": "self-worth",
+      "ar": "قيمة الذات"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is one thing you learned from a mistake?",
+     "question_ar": "ما شيء تعلمته من خطأ؟",
+     "expected": "Any reflection."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.life.L13.s3.1",
+      "belief_en": "Other people's lives are as perfect as their posts.",
+      "belief_ar": "حياة الآخرين مثالية كما تظهر في منشوراتهم.",
+      "fix_en": "Count how many photos are taken to choose one post; discuss filters and editing."
+     },
+     {
+      "id": "mc.life.L13.s3.2",
+      "belief_en": "Likes show how much a person is worth.",
+      "belief_ar": "عدد الإعجابات يقيس قيمة الإنسان.",
+      "fix_en": "Likes depend on timing, followers and algorithms, not on a person's value."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Yara sees a cousin's travel photos and feels her own summer was boring.",
+     "steps_en": [
+      "She notices the feeling: jealous and a bit sad.",
+      "She reminds herself: these are the best 5 photos of many moments.",
+      "She compares with her own past: this summer she learned to swim.",
+      "She mutes accounts that often make her feel bad and spends time with friends."
+     ],
+     "answer_en": "Yara spots the highlight effect and compares with her own progress.",
+     "summary_ar": "لاحظت يارا أن الصور مختارة، وقارنت نفسها بتقدمها هي."
+    },
+    "concrete_representation": "Two pictures: a perfect posted photo and the 'behind the scenes' messy room around it.",
+    "transfer_contexts": [
+     "Seeing classmates' results posted in a group.",
+     "Watching influencers' 'perfect' routines."
+    ],
+    "mastery_evidence": [
+     "Explains the highlight effect.",
+     "Names a feeling caused by comparison and a healthy response.",
+     "Compares with own past progress."
+    ],
+    "accuracy_notes": [
+     "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+     "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels."
+    ],
+    "source_refs": [
+     "Common Sense Education Digital Citizenship: Digital Footprint & Identity",
+     "Common Sense Education Digital Citizenship: Media Balance & Well-Being",
+     "CASEL: Self-awareness"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.life.L13.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L13.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L13.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L13.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L13.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L13.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+    "No shaming; banned copy includes 'فاشل'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L13.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+    "No shaming; banned copy includes 'فاشل'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L13.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+    "No shaming; banned copy includes 'فاشل'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L13.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+    "No shaming; banned copy includes 'فاشل'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "life.L13.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+    "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "life.L13.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+    "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "life.L13.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+    "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "life.L13.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+    "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "life.L13.s1",
+    "life.L13.s2",
+    "life.L13.s3"
+   ],
+   "goal": "personal/family plan or safety guide",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'.",
+    "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+    "No shaming; banned copy includes 'فاشل'.",
+    "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+    "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L13.s1",
+    "life.L13.s2"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'.",
+    "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+    "No shaming; banned copy includes 'فاشل'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "life.L13.s3",
+    "life.L13.s1"
+   ],
+   "goal": "wellbeing / safety / digital citizenship decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "zein",
+    "co": "nour"
+   },
+   "accuracy_notes": [
+    "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+    "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels.",
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'."
+   ]
+  },
+  {
+   "spec_id": "spec.life.L13.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "life.L13.s1",
+    "life.L13.s2",
+    "life.L13.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "zein",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Character strengths framework: VIA classification (Peterson and Seligman, 2004).",
+    "Avoid labelling children as 'gifted' or 'smart'; banned copy includes 'you are so smart'.",
+    "Growth mindset (Dweck) research shows modest, mixed effects; present strategies, not slogans.",
+    "No shaming; banned copy includes 'فاشل'.",
+    "Most major social platforms require users to be at least 13; do not encourage underage accounts.",
+    "If comparison feelings are strong or lasting, talk to a trusted adult; no clinical labels."
+   ]
+  }
+ ]
+}

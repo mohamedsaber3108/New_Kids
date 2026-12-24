@@ -1,0 +1,771 @@
+{
+ "domain": "ai",
+ "level": 13,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "ai.L13.s1",
+   "name": {
+    "ar": "يختار خصائص مفيدة",
+    "en": "Choose useful features"
+   },
+   "card": {
+    "skill_id": "ai.L13.s1",
+    "key_idea_en": "A useful feature is a measurable property that changes between the classes you want to tell apart.",
+    "key_idea_ar": "الخاصية المفيدة صفة يمكن قياسها وتختلف بين الفئات التي نريد التفريق بينها.",
+    "why_it_matters_en": "Good features make a model simpler and more accurate; useless ones waste data and add errors.",
+    "why_it_matters_ar": "الخصائص الجيدة تجعل النموذج أبسط وأدق، والخصائص عديمة الفائدة تضيع البيانات وتزيد الأخطاء.",
+    "vocabulary": [
+     {
+      "en": "feature",
+      "ar": "خاصية"
+     },
+     {
+      "en": "measurable",
+      "ar": "قابل للقياس"
+     },
+     {
+      "en": "class",
+      "ar": "فئة"
+     },
+     {
+      "en": "useful",
+      "ar": "مفيد"
+     },
+     {
+      "en": "value",
+      "ar": "قيمة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Name two features you could use to sort fruit.",
+     "question_ar": "اذكر خاصيتين يمكن استخدامهما لفرز الفاكهة.",
+     "expected": "E.g. colour, size, weight, skin texture."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L13.s1.1",
+      "belief_en": "The more features, the better the model.",
+      "belief_ar": "كلما زادت الخصائص تحسن النموذج.",
+      "fix_en": "Add 'day the photo was taken' as a feature and show it does not separate classes; extra features can add noise."
+     },
+     {
+      "id": "mc.ai.L13.s1.2",
+      "belief_en": "A feature is useful if it is easy to measure.",
+      "belief_ar": "الخاصية مفيدة لو كان قياسها سهلا.",
+      "fix_en": "Weight is easy to measure for oranges and lemons but colour and size may separate them better; test whether values differ between classes."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Jana wants a model to tell oranges from lemons at a fruit stall. Candidate features: colour, weight, price per kilo, the seller's name.",
+     "steps_en": [
+      "Ask for each: does it differ between oranges and lemons?",
+      "Colour: oranges are orange, lemons are yellow or green: useful.",
+      "Weight: oranges are usually heavier: useful.",
+      "Seller's name: the same seller sells both: not useful. Price can change daily and by stall: weak."
+     ],
+     "answer_en": "Choose colour and weight; drop seller's name and price.",
+     "summary_ar": "اختارت جنى اللون والوزن لأنهما يختلفان بين البرتقال والليمون، واستبعدت اسم البائع والسعر."
+    },
+    "concrete_representation": "A feature table with a value column per class and a 'does it separate?' slider; the child plots two features on a simple dot chart and sees whether the classes form separate clusters.",
+    "transfer_contexts": [
+     "Choosing features to predict whether a metro train will be crowded (time, day, station).",
+     "Choosing features to tell football positions apart (passes, tackles, goals)."
+    ],
+    "mastery_evidence": [
+     "Picks features whose values differ between classes and explains why.",
+     "Rejects at least one irrelevant feature with a reason.",
+     "Uses a dot chart or table to show separation."
+    ],
+    "accuracy_notes": [
+     "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+     "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L13.s2",
+   "name": {
+    "ar": "يفرّق بين الخاصية والتسمية",
+    "en": "Tell feature from label"
+   },
+   "card": {
+    "skill_id": "ai.L13.s2",
+    "key_idea_en": "Features are the inputs the model looks at; the label is the answer we want the model to predict.",
+    "key_idea_ar": "الخصائص هي المدخلات التي ينظر إليها النموذج، والتصنيف هو الإجابة التي نريده أن يتوقعها.",
+    "why_it_matters_en": "Mixing up features and labels breaks training: the model either cheats or learns nothing.",
+    "why_it_matters_ar": "الخلط بين الخاصية والتصنيف يفسد التدريب: إما أن يغش النموذج أو لا يتعلم شيئا.",
+    "vocabulary": [
+     {
+      "en": "feature",
+      "ar": "خاصية"
+     },
+     {
+      "en": "label",
+      "ar": "تصنيف"
+     },
+     {
+      "en": "input",
+      "ar": "مدخل"
+     },
+     {
+      "en": "predict",
+      "ar": "يتوقع"
+     },
+     {
+      "en": "column",
+      "ar": "عمود"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "In a table, what does one row usually stand for in machine learning?",
+     "question_ar": "في الجدول، ماذا يمثل الصف عادة في تعلم الآلة؟",
+     "expected": "One example (one item or case)."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L13.s2.1",
+      "belief_en": "The label is just another feature.",
+      "belief_ar": "التصنيف مجرد خاصية أخرى.",
+      "fix_en": "Put the label column into the inputs and show 100% accuracy on training but no use for new items, because new items arrive without the label."
+     },
+     {
+      "id": "mc.ai.L13.s2.2",
+      "belief_en": "Every table has an obvious label.",
+      "belief_ar": "كل جدول فيه تصنيف واضح.",
+      "fix_en": "Show the same table used for two tasks: predict 'passed exam' or predict 'study hours'; the label depends on the question."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "A table about football matches has columns: home team goals last match, away team goals last match, home or away, rain (yes/no), result (win/draw/loss). Goal: predict the result.",
+     "steps_en": [
+      "Identify the question: predict the result.",
+      "Label: result (win/draw/loss).",
+      "Features: last-match goals for each team, home or away, rain.",
+      "Check: all features are known before the match starts."
+     ],
+     "answer_en": "Label = result; features = the other 4 columns, all known before kickoff.",
+     "summary_ar": "التصنيف هو نتيجة المباراة، والخصائص هي الأعمدة الأربعة الأخرى المعروفة قبل بدء المباراة."
+    },
+    "concrete_representation": "A colour-coded table: the child taps column headers to paint them blue (feature) or orange (label), with a check that only one label is chosen for the stated question.",
+    "transfer_contexts": [
+     "Predicting whether a student needs extra reading help from reading time and quiz scores.",
+     "Predicting the price of a used phone from age, memory and condition."
+    ],
+    "mastery_evidence": [
+     "Marks the label and features correctly for a stated question.",
+     "Explains why a feature must be known before prediction time.",
+     "Shows the same table can have a different label for a different question."
+    ],
+    "accuracy_notes": [
+     "The glossary term for label in Arabic is تصنيف.",
+     "A column only available after the outcome cannot be a feature (data leakage)."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "AI4K12 Big Idea 2 (Representation & Reasoning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  },
+  {
+   "skill_id": "ai.L13.s3",
+   "name": {
+    "ar": "يستبعد الخصائص المشوشة",
+    "en": "Remove noisy features"
+   },
+   "card": {
+    "skill_id": "ai.L13.s3",
+    "key_idea_en": "A noisy feature has values that are random or unrelated to the label, so removing it can make a model more accurate and simpler.",
+    "key_idea_ar": "الخاصية المشوشة قيمها عشوائية أو لا علاقة لها بالتصنيف، وحذفها قد يجعل النموذج أدق وأبسط.",
+    "why_it_matters_en": "Models can latch onto accidental patterns in noisy features and then fail on new data.",
+    "why_it_matters_ar": "قد يتعلق النموذج بأنماط عرضية في الخصائص المشوشة ثم يفشل مع البيانات الجديدة.",
+    "vocabulary": [
+     {
+      "en": "noise",
+      "ar": "تشويش"
+     },
+     {
+      "en": "random",
+      "ar": "عشوائي"
+     },
+     {
+      "en": "remove",
+      "ar": "يحذف"
+     },
+     {
+      "en": "related",
+      "ar": "مرتبط"
+     },
+     {
+      "en": "test",
+      "ar": "اختبار"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What is the difference between a feature and a label?",
+     "question_ar": "ما الفرق بين الخاصية والتصنيف؟",
+     "expected": "Feature = input the model uses; label = answer it predicts."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.ai.L13.s3.1",
+      "belief_en": "If a feature is in the data, the model needs it.",
+      "belief_ar": "ما دامت الخاصية موجودة في البيانات فالنموذج يحتاجها.",
+      "fix_en": "Train with and without the 'shirt colour of the player' feature and compare test accuracy; the simpler model can score the same or higher."
+     },
+     {
+      "id": "mc.ai.L13.s3.2",
+      "belief_en": "A feature that matched the label a few times is useful.",
+      "belief_ar": "الخاصية التي وافقت التصنيف مرات قليلة مفيدة.",
+      "fix_en": "Show a coincidence in 5 rows that disappears in 50 rows; check on more data."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Hazem predicts if a mango is ripe. Features: softness (1-5), colour (green/yellow), sticker number on the box (random), weather on the day of buying.",
+     "steps_en": [
+      "Ask: does each feature relate to ripeness?",
+      "Softness and colour change as mangoes ripen: keep.",
+      "Sticker number is random: remove.",
+      "Weather on buying day does not change the mango inside: remove; then test again."
+     ],
+     "answer_en": "Keep softness and colour; remove sticker number and weather.",
+     "summary_ar": "احتفظ حازم بالليونة واللون، وحذف رقم الملصق والطقس لأنهما لا يرتبطان بنضج المانجو."
+    },
+    "concrete_representation": "A feature on/off switchboard connected to a test accuracy gauge; flipping a noisy feature off keeps or raises the gauge on the held-out test set.",
+    "transfer_contexts": [
+     "Removing 'the colour of the notebook' from a model predicting homework grades.",
+     "Removing 'bus number' from a model predicting being late to school, if buses all take the same route."
+    ],
+    "mastery_evidence": [
+     "Identifies noisy features with a reason.",
+     "Compares test accuracy with and without a feature.",
+     "Explains why a coincidence in a small sample is not a real pattern."
+    ],
+    "accuracy_notes": [
+     "Removing a feature should be judged on a test set, not the training set.",
+     "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider."
+    ],
+    "source_refs": [
+     "AI4K12 Big Idea 3 (Learning)",
+     "UNESCO AI Competency Framework for Students (2024)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.ai.L13.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L13.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L13.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L13.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L13.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L13.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The glossary term for label in Arabic is تصنيف.",
+    "A column only available after the outcome cannot be a feature (data leakage)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L13.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The glossary term for label in Arabic is تصنيف.",
+    "A column only available after the outcome cannot be a feature (data leakage)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L13.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "The glossary term for label in Arabic is تصنيف.",
+    "A column only available after the outcome cannot be a feature (data leakage)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L13.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "The glossary term for label in Arabic is تصنيف.",
+    "A column only available after the outcome cannot be a feature (data leakage)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "ai.L13.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Removing a feature should be judged on a test set, not the training set.",
+    "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "ai.L13.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Removing a feature should be judged on a test set, not the training set.",
+    "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "ai.L13.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Removing a feature should be judged on a test set, not the training set.",
+    "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "ai.L13.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Removing a feature should be judged on a test set, not the training set.",
+    "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "ai.L13.s1",
+    "ai.L13.s2",
+    "ai.L13.s3"
+   ],
+   "goal": "mini AI model + explanation card",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people.",
+    "The glossary term for label in Arabic is تصنيف.",
+    "A column only available after the outcome cannot be a feature (data leakage).",
+    "Removing a feature should be judged on a test set, not the training set.",
+    "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L13.s1",
+    "ai.L13.s2"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people.",
+    "The glossary term for label in Arabic is تصنيف.",
+    "A column only available after the outcome cannot be a feature (data leakage)."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "ai.L13.s3",
+    "ai.L13.s1"
+   ],
+   "goal": "responsible AI use decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "nova",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Removing a feature should be judged on a test set, not the training set.",
+    "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider.",
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people."
+   ]
+  },
+  {
+   "spec_id": "spec.ai.L13.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "ai.L13.s1",
+    "ai.L13.s2",
+    "ai.L13.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "nova",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "Usefulness depends on the task; a feature useful for one task may be useless for another.",
+    "Avoid features that stand in for sensitive traits (religion, family name) in decisions about people.",
+    "The glossary term for label in Arabic is تصنيف.",
+    "A column only available after the outcome cannot be a feature (data leakage).",
+    "Removing a feature should be judged on a test set, not the training set.",
+    "Some features look noisy alone but help in combination; at this level keep the test-set comparison as the decider."
+   ]
+  }
+ ]
+}

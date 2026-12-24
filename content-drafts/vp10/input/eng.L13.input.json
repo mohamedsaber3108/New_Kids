@@ -1,0 +1,818 @@
+{
+ "domain": "eng",
+ "level": 13,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "eng.L13.s1",
+   "name": {
+    "ar": "المستمر مقابل البسيط",
+    "en": "Present continuous vs simple"
+   },
+   "card": {
+    "skill_id": "eng.L13.s1",
+    "key_idea_en": "Present continuous (am/is/are + verb-ing) is for actions happening now or around now. Present simple is for habits and facts. State verbs (like, know, want) usually stay simple.",
+    "key_idea_ar": "المضارع المستمر (am/is/are + ing) لما يحدث الآن، والمضارع البسيط للعادات والحقائق. وأفعال الحالة مثل like وknow تبقى في البسيط عادةً.",
+    "why_it_matters_en": "Choosing the right present form shows whether something is a routine or happening at this moment.",
+    "why_it_matters_ar": "اختيار الزمن الصحيح يوضح هل الفعل عادة أم يحدث الآن.",
+    "vocabulary": [
+     {
+      "en": "now",
+      "ar": "الآن"
+     },
+     {
+      "en": "at the moment",
+      "ar": "في هذه اللحظة"
+     },
+     {
+      "en": "every day",
+      "ar": "كل يوم"
+     },
+     {
+      "en": "usually",
+      "ar": "عادةً"
+     },
+     {
+      "en": "playing",
+      "ar": "يلعب الآن"
+     },
+     {
+      "en": "know",
+      "ar": "يعرف"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Write a postcard greeting and closing to a friend.",
+     "question_ar": "اكتب تحية وختامًا لبطاقة إلى صديق.",
+     "expected": "e.g. Dear Malek, ... Best wishes, ..."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L13.s1.1",
+      "belief_en": "\"I am go to school every day\" mixes both and is fine.",
+      "belief_ar": "جملة I am go to school every day صحيحة.",
+      "fix_en": "Habit -> simple: I go to school every day. Now -> I am going to school now."
+     },
+     {
+      "id": "mc.eng.L13.s1.2",
+      "belief_en": "Every verb can be continuous: \"I am knowing the answer\".",
+      "belief_ar": "كل فعل يمكن أن يأتي بـ ing.",
+      "fix_en": "State verbs (know, like, want, believe) usually stay simple: I know the answer."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Anas is on the phone with his grandfather on a Friday morning.",
+     "steps_en": [
+      "Routine: on Fridays I play football -> simple.",
+      "Right now: watching a match on TV -> continuous: am watching.",
+      "Check: be + -ing is complete."
+     ],
+     "answer_en": "I usually play football on Fridays, but right now I am watching a match on TV.",
+     "summary_ar": "العادة بالمضارع البسيط، وما يحدث الآن بالمضارع المستمر."
+    },
+    "concrete_representation": "A split-screen timeline: a repeating calendar strip (habits) beside a live \"now\" camera window; verb cards dropped in each side take the matching form.",
+    "transfer_contexts": [
+     "Describing what your family is doing in a photo",
+     "Talking about your weekly routine",
+     "Live commentary on a football game"
+    ],
+    "mastery_evidence": [
+     "Chooses simple vs continuous correctly in 8 of 10 sentences",
+     "Forms be + -ing without dropping be",
+     "Keeps state verbs in simple form"
+    ],
+    "accuracy_notes": [
+     "-ing spelling: make -> making, run -> running, lie -> lying.",
+     "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+     "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error."
+    ],
+    "source_refs": [
+     "Cambridge English A2 Flyers (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Cambridge English A2 Key for Schools — exam specifications",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Grammatical accuracy (A2)",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L13.s2",
+   "name": {
+    "ar": "المستقبل",
+    "en": "Future will / going to"
+   },
+   "card": {
+    "skill_id": "eng.L13.s2",
+    "key_idea_en": "\"Going to\" is for plans already decided and for predictions from evidence now. \"Will\" is for quick decisions, offers, promises and general predictions.",
+    "key_idea_ar": "going to للخطط المقررة مسبقًا وللتوقع بناءً على دليل الآن، وwill للقرار السريع والعرض والوعد والتوقع العام.",
+    "why_it_matters_en": "Talking about the future lets learners make plans, offers and predictions clearly.",
+    "why_it_matters_ar": "الحديث عن المستقبل يساعدك على وضع الخطط وتقديم العروض والتوقعات.",
+    "vocabulary": [
+     {
+      "en": "going to",
+      "ar": "سوف (خطة)"
+     },
+     {
+      "en": "will",
+      "ar": "سوف"
+     },
+     {
+      "en": "plan",
+      "ar": "خطة"
+     },
+     {
+      "en": "promise",
+      "ar": "وعد"
+     },
+     {
+      "en": "tomorrow",
+      "ar": "غدًا"
+     },
+     {
+      "en": "next week",
+      "ar": "الأسبوع القادم"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which is correct now: \"She plays\" or \"She is playing\" (look, she is in the garden)?",
+     "question_ar": "أيهما صحيح: She plays أم She is playing؟",
+     "expected": "She is playing"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L13.s2.1",
+      "belief_en": "\"I will to travel\" is correct.",
+      "belief_ar": "جملة I will to travel صحيحة.",
+      "fix_en": "will + base verb: I will travel. going to + base verb: I am going to travel."
+     },
+     {
+      "id": "mc.eng.L13.s2.2",
+      "belief_en": "will and going to are always the same.",
+      "belief_ar": "will وgoing to متساويان دائمًا.",
+      "fix_en": "Decided plan -> going to; deciding now -> will: \"The phone is ringing. I'll get it.\""
+     },
+     {
+      "id": "mc.eng.L13.s2.3",
+      "belief_en": "\"Going to\" needs no be: \"I going to visit\".",
+      "belief_ar": "لا نحتاج am مع going to.",
+      "fix_en": "Keep be: I am going to visit."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Rahma plans a trip to Luxor and helps her mother.",
+     "steps_en": [
+      "Plan already decided: We are going to visit Luxor in January.",
+      "Evidence now: Look at those clouds! It is going to rain.",
+      "Quick offer: Your bag is heavy. I will carry it."
+     ],
+     "answer_en": "We are going to visit Luxor in January. I will carry your bag.",
+     "summary_ar": "going to للخطة المقررة، وwill للقرار أو العرض في اللحظة."
+    },
+    "concrete_representation": "A planner notebook (going to) beside a speech bubble that pops up mid-scene (will); learners sort future sentences into the notebook or the bubble.",
+    "transfer_contexts": [
+     "Planning a school trip",
+     "Offering help to a neighbour",
+     "Predicting a football match result"
+    ],
+    "mastery_evidence": [
+     "Chooses will vs going to correctly in 8 of 10 contexts",
+     "Forms both with base verb and correct be",
+     "Writes 3 plans and 2 offers"
+    ],
+    "accuracy_notes": [
+     "\"Gonna\" is spoken informal; do not use it in written models.",
+     "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+     "Contractions: I'll, won't (= will not)."
+    ],
+    "source_refs": [
+     "Cambridge English A2 Flyers (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Cambridge English A2 Key for Schools — exam specifications",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Grammatical accuracy (A2)",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  },
+  {
+   "skill_id": "eng.L13.s3",
+   "name": {
+    "ar": "المضارع التام",
+    "en": "Present perfect intro"
+   },
+   "card": {
+    "skill_id": "eng.L13.s3",
+    "key_idea_en": "Present perfect (have/has + past participle) links the past to now: experiences (ever/never), recent results (just, already, yet). It is not used with a finished time like \"yesterday\".",
+    "key_idea_ar": "المضارع التام (have/has + التصريف الثالث) يربط الماضي بالحاضر: الخبرات، والنتائج الحديثة. ولا يُستخدم مع وقت منتهٍ مثل yesterday.",
+    "why_it_matters_en": "It is how English talks about life experiences and news that matters now.",
+    "why_it_matters_ar": "به نتحدث عن خبراتنا في الحياة وعن أخبار مهمة الآن.",
+    "vocabulary": [
+     {
+      "en": "have/has",
+      "ar": "قد (مع الفعل)"
+     },
+     {
+      "en": "ever",
+      "ar": "في أي وقت"
+     },
+     {
+      "en": "never",
+      "ar": "أبدًا"
+     },
+     {
+      "en": "just",
+      "ar": "للتو"
+     },
+     {
+      "en": "already",
+      "ar": "بالفعل"
+     },
+     {
+      "en": "yet",
+      "ar": "بعد (في النفي والسؤال)"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Past of \"see\" and \"go\"?",
+     "question_ar": "ما ماضي see وgo؟",
+     "expected": "saw, went"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.eng.L13.s3.1",
+      "belief_en": "\"I have seen him yesterday\" is correct.",
+      "belief_ar": "جملة I have seen him yesterday صحيحة.",
+      "fix_en": "Finished time -> past simple: I saw him yesterday. No time -> I have seen him."
+     },
+     {
+      "id": "mc.eng.L13.s3.2",
+      "belief_en": "The past participle is always the same as the past: \"I have went\".",
+      "belief_ar": "التصريف الثالث مثل الماضي دائمًا.",
+      "fix_en": "Some differ: go-went-gone, see-saw-seen, eat-ate-eaten."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Eyad talks about his experiences.",
+     "steps_en": [
+      "Experience, no time: Have you ever visited Aswan?",
+      "Answer with present perfect: Yes, I have visited it twice.",
+      "Add a finished time -> switch to past simple: I went there last year."
+     ],
+     "answer_en": "Have you ever visited Aswan? Yes, I have. I went there last year.",
+     "summary_ar": "بدون وقت محدد نستخدم المضارع التام، ومع وقت منتهٍ نستخدم الماضي البسيط."
+    },
+    "concrete_representation": "A bridge diagram from past to now: present perfect events sit on the bridge; events pinned to a dated calendar square fall into the past-simple box.",
+    "transfer_contexts": [
+     "Talking about places you have visited",
+     "Checking homework: \"Have you finished yet?\"",
+     "Sharing news: \"I have just won a medal.\""
+    ],
+    "mastery_evidence": [
+     "Forms have/has + participle correctly",
+     "Avoids present perfect with finished-time words",
+     "Uses ever, never, just, already, yet correctly"
+    ],
+    "accuracy_notes": [
+     "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+     "has with he/she/it; contractions I've, she's (= she has).",
+     "Core participles: been, gone, seen, eaten, done, written, made, had."
+    ],
+    "source_refs": [
+     "Cambridge English A2 Key for Schools — exam specifications",
+     "Cambridge English A2 Flyers (Young Learners) handbook — vocabulary list and grammar/structures list",
+     "Council of Europe (2020) CEFR Companion Volume — scale: Grammatical accuracy (A2)",
+     "Egyptian MoE English curriculum, grades 2-9 (per skills.json framework_ref)"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.eng.L13.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L13.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L13.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L13.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L13.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L13.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"Gonna\" is spoken informal; do not use it in written models.",
+    "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+    "Contractions: I'll, won't (= will not)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L13.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"Gonna\" is spoken informal; do not use it in written models.",
+    "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+    "Contractions: I'll, won't (= will not)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L13.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "\"Gonna\" is spoken informal; do not use it in written models.",
+    "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+    "Contractions: I'll, won't (= will not)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L13.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "\"Gonna\" is spoken informal; do not use it in written models.",
+    "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+    "Contractions: I'll, won't (= will not)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "eng.L13.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+    "has with he/she/it; contractions I've, she's (= she has).",
+    "Core participles: been, gone, seen, eaten, done, written, made, had."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "eng.L13.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+    "has with he/she/it; contractions I've, she's (= she has).",
+    "Core participles: been, gone, seen, eaten, done, written, made, had."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "eng.L13.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+    "has with he/she/it; contractions I've, she's (= she has).",
+    "Core participles: been, gone, seen, eaten, done, written, made, had."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "eng.L13.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+    "has with he/she/it; contractions I've, she's (= she has).",
+    "Core participles: been, gone, seen, eaten, done, written, made, had."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "eng.L13.s1",
+    "eng.L13.s2",
+    "eng.L13.s3"
+   ],
+   "goal": "illustrated story / dialogue performance",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error.",
+    "\"Gonna\" is spoken informal; do not use it in written models.",
+    "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+    "Contractions: I'll, won't (= will not).",
+    "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+    "has with he/she/it; contractions I've, she's (= she has).",
+    "Core participles: been, gone, seen, eaten, done, written, made, had."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L13.s1",
+    "eng.L13.s2"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error.",
+    "\"Gonna\" is spoken informal; do not use it in written models.",
+    "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+    "Contractions: I'll, won't (= will not)."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "eng.L13.s3",
+    "eng.L13.s1"
+   ],
+   "goal": "communicating in English in a real place",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "luma",
+    "co": "tala"
+   },
+   "accuracy_notes": [
+    "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+    "has with he/she/it; contractions I've, she's (= she has).",
+    "Core participles: been, gone, seen, eaten, done, written, made, had.",
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error."
+   ]
+  },
+  {
+   "spec_id": "spec.eng.L13.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "eng.L13.s1",
+    "eng.L13.s2",
+    "eng.L13.s3"
+   ],
+   "goal": "S1_story",
+   "context": {},
+   "companion": {
+    "host": "luma",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "-ing spelling: make -> making, run -> running, lie -> lying.",
+    "Continuous can also show temporary situations: \"I am staying with my aunt this week.\"",
+    "State verbs can be continuous with a change of meaning (\"I'm thinking about it\"); do not teach this as an error.",
+    "\"Gonna\" is spoken informal; do not use it in written models.",
+    "Present continuous can also express fixed arrangements (\"I'm meeting Omar at 5\"); do not mark it wrong.",
+    "Contractions: I'll, won't (= will not).",
+    "British English prefers present perfect with just/already/yet; American English often uses past simple. Both are acceptable in listening input.",
+    "has with he/she/it; contractions I've, she's (= she has).",
+    "Core participles: been, gone, seen, eaten, done, written, made, had."
+   ]
+  }
+ ]
+}

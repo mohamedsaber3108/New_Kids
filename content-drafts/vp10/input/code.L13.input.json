@@ -1,0 +1,767 @@
+{
+ "domain": "code",
+ "level": 13,
+ "band": "C",
+ "ages": "11-12",
+ "registers": {
+  "say": "simplified-MSA",
+  "prompt": "MSA",
+  "options": "MSA",
+  "hints": "MSA",
+  "feedback": "simplified-MSA",
+  "objective": "MSA",
+  "title": "MSA",
+  "parent_report": "MSA",
+  "english_fields": "en (CEFR by band: A pre-A1, B A1, C A2, D B1)"
+ },
+ "limits": {
+  "max_words_per_sentence": 18,
+  "max_say_words": 35,
+  "max_prompt_words": 35,
+  "offlist_word_share_max": 0.12,
+  "word_list": "09_DATA/wordlists/ar_C.txt + en_C.txt (seeded in P-46, frozen by hash)"
+ },
+ "skills": [
+  {
+   "skill_id": "code.L13.s1",
+   "name": {
+    "ar": "يقرأ القطع بجانب الكود",
+    "en": "Read blocks beside JS/Python"
+   },
+   "card": {
+    "skill_id": "code.L13.s1",
+    "key_idea_en": "Each block has a matching line of text code; repeat 3 becomes for i in range(3), which counts 0, 1, 2.",
+    "key_idea_ar": "لكل قطعة سطر مقابل في الكود النصي؛ تكرار 3 يصبح for i in range(3) ويعد 0 و1 و2.",
+    "why_it_matters_en": "Seeing blocks and text side by side makes the move to real languages easier.",
+    "why_it_matters_ar": "رؤية القطع والنص جنبًا إلى جنب تسهّل الانتقال إلى لغات البرمجة الحقيقية.",
+    "vocabulary": [
+     {
+      "en": "text code",
+      "ar": "كود نصي"
+     },
+     {
+      "en": "Python",
+      "ar": "بايثون"
+     },
+     {
+      "en": "indentation",
+      "ar": "إزاحة"
+     },
+     {
+      "en": "range",
+      "ar": "مدى"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does a repeat 3 block do?",
+     "question_ar": "ماذا تفعل قطعة تكرار 3؟",
+     "expected": "It runs its inside 3 times."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L13.s1.1",
+      "belief_en": "range(3) gives 1, 2, 3.",
+      "belief_ar": "range(3) يعطي 1 و2 و3.",
+      "fix_en": "Print i inside the loop and see 0, 1, 2. The count is still 3 rounds."
+     },
+     {
+      "id": "mc.code.L13.s1.2",
+      "belief_en": "Indentation in Python is only for looks.",
+      "belief_ar": "الإزاحة في بايثون للشكل فقط.",
+      "fix_en": "Remove the indentation and run: Python shows an IndentationError. The indented lines are the loop's inside, like the block's mouth."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Blocks: [repeat 3] { [say 'Salam'] } [say 'Done']. Python version:\nfor i in range(3):\n    print('Salam')\nprint('Done')",
+     "steps_en": [
+      "for i in range(3): matches repeat 3. i takes 0, then 1, then 2.",
+      "The indented line print('Salam') is inside the loop, like the block's mouth.",
+      "print('Done') is not indented, so it runs once after the loop.",
+      "Output: Salam, Salam, Salam, Done."
+     ],
+     "answer_en": "Salam is printed 3 times, then Done once.",
+     "summary_ar": "السطر المزاح داخل التكرار فيُطبع 3 مرات، والسطر غير المزاح يُطبع مرة واحدة."
+    },
+    "concrete_representation": "A two-column sheet: blocks on the left, the matching Python line on the right, with the same colour for each pair.",
+    "transfer_contexts": [
+     "Reading an Arabic recipe next to its English translation.",
+     "Following a metro map and the station list together."
+    ],
+    "mastery_evidence": [
+     "Matches 5 blocks to their Python lines.",
+     "Explains that indentation shows what is inside a loop or if.",
+     "States the values range(n) produces."
+    ],
+    "accuracy_notes": [
+     "range(n) yields 0 to n-1 (n values).",
+     "Python uses 4 spaces per indentation level by convention (PEP 8).",
+     "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-12",
+     "CSTA 2-AP-10"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L13.s2",
+   "name": {
+    "ar": "يلتزم بقواعد الكتابة",
+    "en": "Follow syntax rules"
+   },
+   "card": {
+    "skill_id": "code.L13.s2",
+    "key_idea_en": "Text code must follow exact syntax rules: matching quotes and brackets, colons, indentation and correct letter case.",
+    "key_idea_ar": "الكود النصي يجب أن يتبع قواعد كتابة دقيقة: علامات تنصيص وأقواس مكتملة ونقطتان وإزاحة وحالة الأحرف الصحيحة.",
+    "why_it_matters_en": "The computer cannot guess what you meant; one missing symbol stops the program.",
+    "why_it_matters_ar": "الحاسوب لا يخمّن ما تقصده؛ رمز واحد ناقص يوقف البرنامج.",
+    "vocabulary": [
+     {
+      "en": "syntax",
+      "ar": "قواعد الكتابة"
+     },
+     {
+      "en": "quotes",
+      "ar": "علامات التنصيص"
+     },
+     {
+      "en": "brackets",
+      "ar": "أقواس"
+     },
+     {
+      "en": "case-sensitive",
+      "ar": "يفرّق بين الحروف الكبيرة والصغيرة"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "Which line is inside the loop: an indented one or a non-indented one?",
+     "question_ar": "أي سطر يكون داخل التكرار: المزاح أم غير المزاح؟",
+     "expected": "The indented one."
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L13.s2.1",
+      "belief_en": "The computer will understand small typos like Print instead of print.",
+      "belief_ar": "الحاسوب سيفهم أخطاء صغيرة مثل Print بدل print.",
+      "fix_en": "Run Print('hi'): Python gives NameError. Python is case-sensitive."
+     },
+     {
+      "id": "mc.code.L13.s2.2",
+      "belief_en": "Spaces and symbols never matter.",
+      "belief_ar": "المسافات والرموز لا تهم أبدًا.",
+      "fix_en": "Remove the colon after if x > 3 and run; read the SyntaxError together."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Fix Hazem's code:\nIf x > 3\n    print('big)",
+     "steps_en": [
+      "Line 1: If must be lowercase: if.",
+      "Line 1: an if line needs a colon at the end: if x > 3:",
+      "Line 2: the text needs a closing quote: print('big')",
+      "Fixed code:\nif x > 3:\n    print('big')"
+     ],
+     "answer_en": "if x > 3:\n    print('big')",
+     "summary_ar": "صُحّحت ثلاثة أخطاء: حرف كبير، ونقطتان ناقصتان، وعلامة تنصيص ناقصة."
+    },
+    "concrete_representation": "A 'syntax checklist' card: quotes paired? brackets paired? colon? indentation? lowercase keywords?",
+    "transfer_contexts": [
+     "Writing a phone number: one wrong digit and the call does not connect.",
+     "Typing an email address: a missing dot means the message does not arrive."
+    ],
+    "mastery_evidence": [
+     "Finds and fixes 3 syntax errors in a short program.",
+     "Explains why case matters in Python.",
+     "Uses the checklist before running code."
+    ],
+    "accuracy_notes": [
+     "Python keywords (if, for, while, def, print) are lowercase.",
+     "A missing closing bracket may be reported on the next line."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-12",
+     "CSTA 2-AP-17"
+    ]
+   }
+  },
+  {
+   "skill_id": "code.L13.s3",
+   "name": {
+    "ar": "يترجم برامج صغيرة",
+    "en": "Translate small programs"
+   },
+   "card": {
+    "skill_id": "code.L13.s3",
+    "key_idea_en": "I can translate a small block program into Python line by line, keeping the same order and meaning.",
+    "key_idea_ar": "أستطيع ترجمة برنامج قطع صغير إلى بايثون سطرًا سطرًا مع الحفاظ على الترتيب والمعنى.",
+    "why_it_matters_en": "Translating proves I understand what each part does, not just how it looks.",
+    "why_it_matters_ar": "الترجمة تثبت أنني أفهم وظيفة كل جزء، لا شكله فقط.",
+    "vocabulary": [
+     {
+      "en": "translate",
+      "ar": "يترجم"
+     },
+     {
+      "en": "assignment (=)",
+      "ar": "إسناد"
+     },
+     {
+      "en": "print",
+      "ar": "يطبع"
+     },
+     {
+      "en": "equivalent",
+      "ar": "مكافئ"
+     }
+    ],
+    "prerequisite_check": {
+     "question_en": "What does range(5) produce?",
+     "question_ar": "ماذا ينتج range(5)؟",
+     "expected": "0, 1, 2, 3, 4"
+    },
+    "misconceptions": [
+     {
+      "id": "mc.code.L13.s3.1",
+      "belief_en": "In Python, = means 'is equal to'.",
+      "belief_ar": "في بايثون علامة = تعني 'يساوي'.",
+      "fix_en": "Read score = score + 2 as 'score becomes old score plus 2'. Equality checks use ==."
+     },
+     {
+      "id": "mc.code.L13.s3.2",
+      "belief_en": "Translation means swapping words one by one.",
+      "belief_ar": "الترجمة تعني تبديل الكلمات كلمة بكلمة.",
+      "fix_en": "Translate 'change score by 2' as score = score + 2, not change(score, 2)."
+     }
+    ],
+    "worked_example": {
+     "setup_en": "Blocks: [set score to 0] [repeat 5] {[change score by 2]} [say score]. Translate and trace.",
+     "steps_en": [
+      "set score to 0 → score = 0",
+      "repeat 5 → for i in range(5):",
+      "change score by 2 → (indented) score = score + 2",
+      "say score → print(score), not indented.",
+      "Trace: 2, 4, 6, 8, 10. Output: 10."
+     ],
+     "answer_en": "score = 0\nfor i in range(5):\n    score = score + 2\nprint(score)\n→ prints 10",
+     "summary_ar": "الترجمة تحافظ على الترتيب، والناتج 10."
+    },
+    "concrete_representation": "Translation cards: each block card has a Python card on the back.",
+    "transfer_contexts": [
+     "Translating a short Arabic message for a cousin abroad.",
+     "Turning spoken directions into a written list."
+    ],
+    "mastery_evidence": [
+     "Translates a 4 to 6 block program correctly.",
+     "Traces the Python version and gets the same result.",
+     "Uses = for assignment and == for comparison."
+    ],
+    "accuracy_notes": [
+     "Python 'change by' is x = x + n (or x += n).",
+     "Python comparison is ==; assignment is =."
+    ],
+    "source_refs": [
+     "CSTA 2-AP-11",
+     "CSTA 2-AP-12"
+    ]
+   }
+  }
+ ],
+ "briefs": [
+  {
+   "spec_id": "spec.code.L13.s1.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L13.s1"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "science fair",
+    "ar": "معرض العلوم"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s1.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L13.s1"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "game studio",
+    "ar": "استوديو الألعاب"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s1.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L13.s1"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "clinic waiting room",
+    "ar": "عيادة الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s1.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L13.s1"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "robot workshop",
+    "ar": "ورشة الروبوت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s2.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L13.s2"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "plant nursery",
+    "ar": "مشتل النباتات"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python keywords (if, for, while, def, print) are lowercase.",
+    "A missing closing bracket may be reported on the next line."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s2.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L13.s2"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "zoo",
+    "ar": "حديقة الحيوان"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python keywords (if, for, while, def, print) are lowercase.",
+    "A missing closing bracket may be reported on the next line."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s2.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L13.s2"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "charity drive",
+    "ar": "حملة خير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python keywords (if, for, while, def, print) are lowercase.",
+    "A missing closing bracket may be reported on the next line."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s2.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L13.s2"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "family celebration",
+    "ar": "عزومة العيلة"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Python keywords (if, for, while, def, print) are lowercase.",
+    "A missing closing bracket may be reported on the next line."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s3.learn.1",
+   "kind": "core_mission",
+   "slot": "learn",
+   "skills": [
+    "code.L13.s3"
+   ],
+   "goal": "introduce the key idea",
+   "context": {
+    "en": "space station (fiction)",
+    "ar": "محطة فضاء (خيال)"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python 'change by' is x = x + n (or x += n).",
+    "Python comparison is ==; assignment is =."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s3.practice.1",
+   "kind": "core_mission",
+   "slot": "practice",
+   "skills": [
+    "code.L13.s3"
+   ],
+   "goal": "varied repetition to accuracy >= 70%",
+   "context": {
+    "en": "radio show",
+    "ar": "برنامج إذاعي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python 'change by' is x = x + n (or x += n).",
+    "Python comparison is ==; assignment is =."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s3.apply.1",
+   "kind": "core_mission",
+   "slot": "apply",
+   "skills": [
+    "code.L13.s3"
+   ],
+   "goal": "transfer to a new real-life context",
+   "context": {
+    "en": "recycling day",
+    "ar": "يوم إعادة التدوير"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": 4
+   },
+   "accuracy_notes": [
+    "Python 'change by' is x = x + n (or x += n).",
+    "Python comparison is ==; assignment is =."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.s3.challenge.1",
+   "kind": "core_mission",
+   "slot": "challenge",
+   "skills": [
+    "code.L13.s3"
+   ],
+   "goal": "independent depth with no hints",
+   "context": {
+    "en": "sports day",
+    "ar": "يوم رياضي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "constraints": {
+    "minutes": [
+     12,
+     18
+    ],
+    "max_choices": 5,
+    "max_instruction_words": 35,
+    "free_text": "paragraphs",
+    "timers": "optional",
+    "hints_ladder": "only after submission"
+   },
+   "accuracy_notes": [
+    "Python 'change by' is x = x + n (or x += n).",
+    "Python comparison is ==; assignment is =."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.project.1",
+   "kind": "level_project",
+   "slot": "level_project",
+   "skills": [
+    "code.L13.s1",
+    "code.L13.s2",
+    "code.L13.s3"
+   ],
+   "goal": "playable mini-game or app",
+   "context": {
+    "en": "family kitchen",
+    "ar": "مطبخ البيت"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "atlas"
+   },
+   "constraints": {
+    "minutes": [
+     24,
+     54
+    ]
+   },
+   "accuracy_notes": [
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }.",
+    "Python keywords (if, for, while, def, print) are lowercase.",
+    "A missing closing bracket may be reported on the next line.",
+    "Python 'change by' is x = x + n (or x += n).",
+    "Python comparison is ==; assignment is =."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.situation1.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L13.s1",
+    "code.L13.s2"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "beach summer",
+    "ar": "مصيف على البحر"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }.",
+    "Python keywords (if, for, while, def, print) are lowercase.",
+    "A missing closing bracket may be reported on the next line."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.situation2.1",
+   "kind": "situation",
+   "slot": "situation",
+   "skills": [
+    "code.L13.s3",
+    "code.L13.s1"
+   ],
+   "goal": "debugging/teamwork decision",
+   "context": {
+    "en": "neighbourhood market",
+    "ar": "سوق الحي"
+   },
+   "companion": {
+    "host": "codey",
+    "co": "byte"
+   },
+   "accuracy_notes": [
+    "Python 'change by' is x = x + n (or x += n).",
+    "Python comparison is ==; assignment is =.",
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }."
+   ]
+  },
+  {
+   "spec_id": "spec.code.L13.sim.1",
+   "kind": "simulation",
+   "slot": "simulation",
+   "skills": [
+    "code.L13.s1",
+    "code.L13.s2",
+    "code.L13.s3"
+   ],
+   "goal": "S2_system",
+   "context": {},
+   "companion": {
+    "host": "codey",
+    "co": "rami"
+   },
+   "accuracy_notes": [
+    "range(n) yields 0 to n-1 (n values).",
+    "Python uses 4 spaces per indentation level by convention (PEP 8).",
+    "JavaScript equivalent: for (let i = 0; i < 3; i++) { ... }.",
+    "Python keywords (if, for, while, def, print) are lowercase.",
+    "A missing closing bracket may be reported on the next line.",
+    "Python 'change by' is x = x + n (or x += n).",
+    "Python comparison is ==; assignment is =."
+   ]
+  }
+ ]
+}
