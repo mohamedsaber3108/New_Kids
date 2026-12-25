@@ -218,6 +218,7 @@ function MissionPlayerFirst({tr, lang, missionId, nav, trial, onFinished}) {
   const [error, setError] = useState('');
   const [loadError, setLoadError] = useState('');
   const [locked, setLocked] = useState(false);
+  const [restarted, setRestarted] = useState(false);
   const headingRef = useRef(null);
   const seenStep = useRef(null);
   // Keyboard and screen reader: when the step changes or the mission ends, focus moves to the new heading so it is read out (not on the first load).
@@ -239,6 +240,7 @@ function MissionPlayerFirst({tr, lang, missionId, nav, trial, onFinished}) {
       if (!live) return;
       setMission(m.mission);
       if (p.resume === null) setDone(true); else setStepN(p.resume);
+      setRestarted(!!p.restarted);
       const current = p.steps?.find(x => x.step === p.resume);
       const stepInfo = m.mission.steps.find(x => x.n === p.resume);
       if (current?.hint?.text) setHint(current.hint);
@@ -280,6 +282,7 @@ function MissionPlayerFirst({tr, lang, missionId, nav, trial, onFinished}) {
   return <div className="mv2" dir={lang === 'ar' ? 'rtl' : 'ltr'} lang={lang}>
     <div className="mv2-top"><Character person={guideOf(mission)} size="sm" live look={lookForAge(mission.band)} mood={feedback?.feedback_state === 'incorrect' ? 'encouraging' : hint?.text ? 'thinking' : 'idle'}/><p className="mv2-progress">{tr('الخطوة', 'Step')} {stepN} / {mission.steps.length}</p></div>
     <h2 ref={headingRef} tabIndex={-1}>{lang === 'ar' ? step.say?.ar : step.say?.en}</h2>
+    {restarted && stepN === 1 && <p className="mv2-reward">{tr('جهّزنا لك أسئلة أحلى في المهمة دي، فهنبدأها من الأول.', 'We made nicer questions for this mission, so it starts again.')}</p>}
     <p className="mv2-stem">{lang === 'ar' ? step.activity.payload.stem?.ar : step.activity.payload.stem?.en}</p>
     {step.activity.prompt && <p>{lang === 'ar' ? step.activity.prompt.ar : step.activity.prompt.en}</p>}
     <Activity key={stepN} activity={step.activity} lang={lang} tr={tr} band={mission.band} onResponse={r => { setResponse(r); setFeedback(null); setError(''); }}/>

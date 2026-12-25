@@ -8,7 +8,7 @@ import {createEmailSender} from './providers/email.mjs';
 import {evidenceOf,CALM_MESSAGE,HELPLINE,GUARDIAN_CATEGORIES} from './engines/safety/distress.mjs';
 import {createAIGuide} from './providers/ai.mjs';
 import {verifyPaymentWebhook,entitlementFor,invalidPaymentEvent} from './providers/payments.mjs';
-import {finishedMissions,learningDays,worldProgress} from './engines/finished-missions.mjs';
+import {finishedMissions,learningDays,worldProgress,settleNewVersions} from './engines/finished-missions.mjs';
 import {worldInsights,weeklyActivity,hintSummary} from './engines/insights.mjs';
 import {monthlyReport,validReportMonth,cairoMonth,monthBounds,previousMonth} from './engines/monthly-report.mjs';
 import {getAgeChallenge} from '../src/age-challenges.js';
@@ -178,7 +178,7 @@ export function createApp({database=':memory:',trustProxy=process.env.TRUST_PROX
   seedSkills(db);
   importExistingContent(db,missions,now());
   importCatalog(db,now());
-  linkCatalog(db,loadedMissions(),now());
+  linkCatalog(db,loadedMissions(),now());settleNewVersions(db,loadedMissions(),now());
   // T007: every simulation must have an evidence model; a damaged models file stops the boot
   const evidenceModels=loadModels({simulations,missions,skillIds:SKILL_IDS});
   seedLevels(db);

@@ -1,2180 +1,2958 @@
 {
- "domain": "eng",
- "level": 1,
- "skills": {
-  "eng.L01.s1": {
-   "intro": {
-    "ar": "أهلا! يلا نتعلم نسلم ونعرف بنفسنا.",
-    "en": "Hello! Let's learn to greet and introduce ourselves."
-   },
-   "worked": {
-    "ar": "يوسف بيقول: هالو! ماي نيم إز يوسف. آيم 8.",
-    "en": "Youssef says: Hello! My name is Youssef. I'm 8."
-   },
-   "statements": [
-    {
-     "id": "t1",
-     "text": {
-      "ar": "نقدر نسلم بكلمة “هالو” أو “هاي”.",
-      "en": "We can greet with “Hello” or “Hi”."
-     },
-     "why": {
-      "ar": "الكلمتان تحية ودودة في الإنجليزية.",
-      "en": "Both are friendly greetings in English."
-     },
-     "wrong_why": {
-      "ar": "فقط “هالو” تحية.",
-      "en": "Only “Hello” is a greeting."
-     }
-    },
-    {
-     "id": "t2",
-     "text": {
-      "ar": "“ماي نيم إز يوسف” تقول اسم يوسف.",
-      "en": "“My name is Youssef” says Youssef's name."
-     },
-     "why": {
-      "ar": "كلمات “ماي نيم إز” تأتي قبل الاسم.",
-      "en": "The words “My name is” come before the name."
-     },
-     "wrong_why": {
-      "ar": "نقول الاسم وحده بلا فعل.",
-      "en": "We say the name alone, with no verb."
-     }
-    },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "“آيم 8” تعني أنا عمري 8 سنوات.",
-      "en": "“I'm 8” means I am 8 years old."
-     },
-     "why": {
-      "ar": "نستخدم “أم” مع العمر في الإنجليزية.",
-      "en": "In English we use “am” for age."
-     },
-     "wrong_why": {
-      "ar": "تعني أنا أملك 8 سنوات.",
-      "en": "It means I have 8 years."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "“آيم” اختصار لعبارة “آي أم”.",
-      "en": "“I'm” is short for “I am”."
-     },
-     "why": {
-      "ar": "الفاصلة العليا تحل محل حرف.",
-      "en": "The apostrophe takes the place of a letter."
-     },
-     "wrong_why": {
-      "ar": "“آيم” كلمة مختلفة عن “آي أم”.",
-      "en": "“I'm” is a different word from “I am”."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "book"
-       ]
+  "domain": "eng",
+  "level": 1,
+  "version": 2,
+  "skills": {
+    "eng.L01.s1": {
+      "intro": {
+        "ar": "أهلا! يلا نتعلم نسلم ونعرف بنفسنا.",
+        "en": "Hello! Let's learn to greet and introduce ourselves."
       },
-      "alt": {
-       "ar": "في الصورة طفل وكتاب",
-       "en": "The picture shows a child and a book"
-      }
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "“نايس تو ميت يو” عبارة ودودة عند اللقاء.",
-      "en": "“Nice to meet you” is a friendly thing to say."
-     },
-     "why": {
-      "ar": "نقولها حين نقابل شخصا جديدا.",
-      "en": "We say it when we meet someone new."
-     },
-     "wrong_why": {
-      "ar": "نقولها فقط عند الانصراف.",
-      "en": "We say it only when we leave."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "child"
-       ]
+      "worked": {
+        "ar": "يوسف بيقول: هالو! ماي نيم إز يوسف. آيم 8.",
+        "en": "Youssef says: Hello! My name is Youssef. I'm 8."
       },
-      "alt": {
-       "ar": "في الصورة طفل وطفل",
-       "en": "The picture shows a child and a child"
-      }
-     }
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "نقدر نسلم بكلمة “هالو” أو “هاي”.",
+            "en": "We can greet with “Hello” or “Hi”."
+          },
+          "why": {
+            "ar": "الكلمتان تحية ودودة في الإنجليزية.",
+            "en": "Both are friendly greetings in English."
+          },
+          "wrong_why": {
+            "ar": "فقط “هالو” تحية.",
+            "en": "Only “Hello” is a greeting."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "“ماي نيم إز يوسف” تقول اسم يوسف.",
+            "en": "“My name is Youssef” says Youssef's name."
+          },
+          "why": {
+            "ar": "كلمات “ماي نيم إز” تأتي قبل الاسم.",
+            "en": "The words “My name is” come before the name."
+          },
+          "wrong_why": {
+            "ar": "نقول الاسم وحده بلا فعل.",
+            "en": "We say the name alone, with no verb."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "“آيم 8” تعني أنا عمري 8 سنوات.",
+            "en": "“I'm 8” means I am 8 years old."
+          },
+          "why": {
+            "ar": "نستخدم “أم” مع العمر في الإنجليزية.",
+            "en": "In English we use “am” for age."
+          },
+          "wrong_why": {
+            "ar": "تعني أنا أملك 8 سنوات.",
+            "en": "It means I have 8 years."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "“آيم” اختصار لعبارة “آي أم”.",
+            "en": "“I'm” is short for “I am”."
+          },
+          "why": {
+            "ar": "الفاصلة العليا تحل محل حرف.",
+            "en": "The apostrophe takes the place of a letter."
+          },
+          "wrong_why": {
+            "ar": "“آيم” كلمة مختلفة عن “آي أم”.",
+            "en": "“I'm” is a different word from “I am”."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكتاب",
+              "en": "The picture shows a child and a book"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "“نايس تو ميت يو” عبارة ودودة عند اللقاء.",
+            "en": "“Nice to meet you” is a friendly thing to say."
+          },
+          "why": {
+            "ar": "نقولها حين نقابل شخصا جديدا.",
+            "en": "We say it when we meet someone new."
+          },
+          "wrong_why": {
+            "ar": "نقولها فقط عند الانصراف.",
+            "en": "We say it only when we leave."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "نقول “جود باي” لننهي الحديث.",
+            "en": "We say “Goodbye” to end a talk."
+          },
+          "why": {
+            "ar": "“جود باي” تغلق الحديث بلطف.",
+            "en": "“Goodbye” closes the talk kindly."
+          },
+          "wrong_why": {
+            "ar": "“جود باي” تبدأ الحديث.",
+            "en": "“Goodbye” starts the talk."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "جملة “ماي نيم مريم” صحيحة.",
+            "en": "“My name Mariam” is a correct sentence."
+          },
+          "why": {
+            "ar": "الإنجليزية تحتاج الفعل: “ماي نيم إز مريم”.",
+            "en": "English needs the verb: “My name is Mariam”."
+          },
+          "wrong_why": {
+            "ar": "لأن الاسم يجب أن يأتي أولا.",
+            "en": "Because the name must come first."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل",
+              "en": "The picture shows a child"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "أقول عمري هكذا: “آي إيت”.",
+            "en": "To say my age, I say “I eight”."
+          },
+          "why": {
+            "ar": "نقول “آيم 8” مع الفعل “أم”.",
+            "en": "We say “I'm 8”, with the verb “am”."
+          },
+          "wrong_why": {
+            "ar": "لأن 8 رقم صعب.",
+            "en": "Because 8 is a hard number."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "نقول عمرنا هكذا: “آي هاف 8 سنوات”.",
+            "en": "We say our age like this: “I have 8 years”."
+          },
+          "why": {
+            "ar": "العمر يستخدم “أم”: “آيم 8 سنوات”.",
+            "en": "Age uses be: “I'm 8 years old”."
+          },
+          "wrong_why": {
+            "ar": "لأن السنوات تحتاج كلمة “هاف”.",
+            "en": "Because years need the word “have”."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                8
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 8",
+              "en": "Groups of dots: 8"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "“هالو” تحية للأصدقاء فقط.",
+            "en": "“Hello” is only for friends."
+          },
+          "why": {
+            "ar": "نقولها لكل شخص نقابله.",
+            "en": "We say it to everyone we meet."
+          },
+          "wrong_why": {
+            "ar": "“هالو” للمدرسين فقط.",
+            "en": "“Hello” is only for teachers."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "“هاو آر يو” و“هو آر يو” سؤال واحد.",
+            "en": "“How are you?” and “Who are you?” are the same."
+          },
+          "why": {
+            "ar": "هما سؤالان مختلفان. نرد على الأول: “آيم فاين ثانك يو”.",
+            "en": "They are different questions. We reply to the first: “I'm fine, thank you.”"
+          },
+          "wrong_why": {
+            "ar": "كلاهما يسأل عن اسمك.",
+            "en": "Both ask for your name."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "نقول من نحن دون “أم” أو “إز”.",
+            "en": "We say who we are without “am” or “is”."
+          },
+          "why": {
+            "ar": "الفعل “أم” أو “إز” لا بد أن يوجد.",
+            "en": "The verb “am” or “is” must be there."
+          },
+          "wrong_why": {
+            "ar": "العربية بلا فعل هنا فالإنجليزية كذلك.",
+            "en": "Arabic has no verb here, so English needs none."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "مريم قابلت يوسف في اليوم الرياضي. هتقول إيه؟",
+            "en": "Mariam meets Youssef at sports day. What does she say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "هاي يا يوسف. آيم مريم.",
+                "en": "Hi, Youssef. I'm Mariam."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "هاي يا يوسف. ماي نيم مريم.",
+                "en": "Hi, Youssef. My name Mariam."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "هاي يا يوسف. آي مريم.",
+                "en": "Hi, Youssef. I Mariam."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "لازم نحط الفعل: آيم مريم.",
+            "en": "We add the verb: I'm Mariam."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في مطبخ البيت، سن ملاك 8. تقول إيه؟",
+            "en": "In the family kitchen, Malak is 8. How does she say it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "آي هاف 8 سنوات.",
+                "en": "I have 8 years."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "آي إيت سنوات.",
+                "en": "I eight years."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "آيم 8 سنوات.",
+                "en": "I'm 8 years old."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "السن بنقوله بالفعل: آيم 8.",
+            "en": "Age uses be: I'm 8."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "cup"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكوب",
+              "en": "The picture shows a child and a cup"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "بائع في السوق يقول “نايس تو ميت يو”. بترد بإيه؟",
+            "en": "A seller says “Nice to meet you.” What do you say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "جود باي، آيم 8.",
+                "en": "Goodbye, I'm 8."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نايس تو ميت يو.",
+                "en": "Nice to meet you."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ماي نيم يوسف.",
+                "en": "My name Youssef."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "بنرد بنفس الكلام الودود.",
+            "en": "We answer with the same friendly words."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "box",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، صندوق وطفل",
+              "en": "The picture shows a child, a box and a child"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "أي جملة تقول اسمك صح؟",
+            "en": "Which sentence says your name correctly?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ماي نيم إز يوسف.",
+                "en": "My name is Youssef."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "آي نيم يوسف.",
+                "en": "I name Youssef."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ماي نيم يوسف.",
+                "en": "My name Youssef."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الجملة الصح فيها الفعل “إز”.",
+            "en": "The right sentence has the verb “is”."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل",
+              "en": "The picture shows a child"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "يوسف شاف كلمة “آيم”. معناها إيه؟",
+            "en": "Youssef sees the word “I'm”. What does it mean?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "آي هاف",
+                "en": "I have"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "آي أم",
+                "en": "I am"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "آي إز",
+                "en": "I is"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "“آيم” اختصار لـ“آي أم”.",
+            "en": "“I'm” is short for “I am”."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكتاب",
+              "en": "The picture shows a child and a book"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "صاحبك بيسأل “هاو آر يو؟”. تقول إيه؟",
+            "en": "A friend asks “How are you?” What can you say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "آيم مريم.",
+                "en": "I'm Mariam."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "آيم 8 سنوات.",
+                "en": "I'm 8 years old."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "آيم فاين، ثانك يو.",
+                "en": "I'm fine, thank you."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "ده الرد المعتاد على السؤال ده.",
+            "en": "That is the usual reply to this question."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب التعريف بالنفس.",
+            "en": "Put the introduction in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "هالو!",
+                "en": "Hello!"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "ماي نيم إز يوسف.",
+                "en": "My name is Youssef."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "آيم 8.",
+                "en": "I'm 8."
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب الحديث بين صديقين.",
+            "en": "Put the talk between friends in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "هاي يا مريم.",
+                "en": "Hi, Mariam."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "آيم يوسف.",
+                "en": "I'm Youssef."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "نايس تو ميت يو!",
+                "en": "Nice to meet you!"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "جود باي!",
+                "en": "Goodbye!"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر إلى أول كلمة. هل هي تحية؟",
+          "en": "Look at the first word. Is it a greeting?"
+        },
+        {
+          "ar": "تأكد أن الفعل “أم” أو “إز” موجود.",
+          "en": "Check that the verb “am” or “is” is there."
+        },
+        {
+          "ar": "قل كل جزء بصوت عال، جزءا بعد جزء.",
+          "en": "Say each part aloud, one by one."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "اتعلمت إيه النهارده عن السلام؟",
+          "en": "What did you learn about greeting today?"
+        },
+        {
+          "ar": "هتسلم على مين بالإنجليزي بكرة؟",
+          "en": "Who will you greet in English tomorrow?"
+        }
+      ]
     },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "نقول “جود باي” لننهي الحديث.",
-      "en": "We say “Goodbye” to end a talk."
-     },
-     "why": {
-      "ar": "“جود باي” تغلق الحديث بلطف.",
-      "en": "“Goodbye” closes the talk kindly."
-     },
-     "wrong_why": {
-      "ar": "“جود باي” تبدأ الحديث.",
-      "en": "“Goodbye” starts the talk."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "جملة “ماي نيم مريم” صحيحة.",
-      "en": "“My name Mariam” is a correct sentence."
-     },
-     "why": {
-      "ar": "الإنجليزية تحتاج الفعل: “ماي نيم إز مريم”.",
-      "en": "English needs the verb: “My name is Mariam”."
-     },
-     "wrong_why": {
-      "ar": "لأن الاسم يجب أن يأتي أولا.",
-      "en": "Because the name must come first."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child"
-       ]
+    "eng.L01.s2": {
+      "intro": {
+        "ar": "يلا نعد من 1 إلى 20 بالإنجليزي!",
+        "en": "Let's count from 1 to 20 in English!"
       },
-      "alt": {
-       "ar": "في الصورة طفل",
-       "en": "The picture shows a child"
-      }
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "أقول عمري هكذا: “آي إيت”.",
-      "en": "To say my age, I say “I eight”."
-     },
-     "why": {
-      "ar": "نقول “آيم 8” مع الفعل “أم”.",
-      "en": "We say “I'm 8”, with the verb “am”."
-     },
-     "wrong_why": {
-      "ar": "لأن 8 رقم صعب.",
-      "en": "Because 8 is a hard number."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "نقول عمرنا هكذا: “آي هاف 8 سنوات”.",
-      "en": "We say our age like this: “I have 8 years”."
-     },
-     "why": {
-      "ar": "العمر يستخدم “أم”: “آيم 8 سنوات”.",
-      "en": "Age uses be: “I'm 8 years old”."
-     },
-     "wrong_why": {
-      "ar": "لأن السنوات تحتاج كلمة “هاف”.",
-      "en": "Because years need the word “have”."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        8
-       ]
+      "worked": {
+        "ar": "ملاك بتعد 15 برتقالة. آخر رقم تقوله هو العدد.",
+        "en": "Malak counts 15 oranges. The last number she says is how many."
       },
-      "alt": {
-       "ar": "مجموعات نقط: 8",
-       "en": "Groups of dots: 8"
-      }
-     }
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "11 اسمها “إليفن” و12 اسمها “تويلف”.",
+            "en": "11 is “eleven” and 12 is “twelve”."
+          },
+          "why": {
+            "ar": "هذان الرقمان لهما اسمان خاصان.",
+            "en": "These two numbers have special names."
+          },
+          "wrong_why": {
+            "ar": "لأنهما ينتهيان بـ“تين”.",
+            "en": "Because they end in “teen”."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الأرقام من 13 إلى 19 تنتهي بـ“تين”.",
+            "en": "The numbers 13 to 19 end in “teen”."
+          },
+          "why": {
+            "ar": "هذه قاعدة الأرقام من 13 إلى 19.",
+            "en": "This is the pattern for 13 to 19."
+          },
+          "wrong_why": {
+            "ar": "هذه القاعدة للأرقام حتى 12 فقط.",
+            "en": "This pattern is only up to 12."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "15 هي “فيفتين” وليست “فايفتين”.",
+            "en": "15 is “fifteen”, not “fiveteen”."
+          },
+          "why": {
+            "ar": "بعض الأرقام تغير شكلها قبل “تين”.",
+            "en": "Some numbers change their spelling before “teen”."
+          },
+          "wrong_why": {
+            "ar": "لأن 5 هي “فايف” دائما.",
+            "en": "Because 5 is always “five”."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "آخر رقم تقوله هو عدد الأشياء.",
+            "en": "The last number you say is how many."
+          },
+          "why": {
+            "ar": "نعد كل شيء مرة واحدة فقط.",
+            "en": "We count each thing only once."
+          },
+          "wrong_why": {
+            "ar": "أول رقم هو العدد.",
+            "en": "The first number is the count."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                6
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 6",
+              "en": "Groups of dots: 6"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "في “ثيرتين” ننطق آخر الكلمة بقوة.",
+            "en": "In “thirteen” we stress the end of the word."
+          },
+          "why": {
+            "ar": "ننطق “تين” بقوة عندما نقولها وحدها.",
+            "en": "We stress “teen” when we say it alone."
+          },
+          "wrong_why": {
+            "ar": "ننطق أول الكلمة بقوة.",
+            "en": "We stress the start of the word."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                10,
+                3
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 10 و3",
+              "en": "Groups of dots: 10 and 3"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "“تن” هي 10 و“توينتي” هي 20.",
+            "en": "“Ten” is 10 and “twenty” is 20."
+          },
+          "why": {
+            "ar": "هذان اسمان ثابتان لهذين الرقمين.",
+            "en": "These are the fixed names of these numbers."
+          },
+          "wrong_why": {
+            "ar": "“توينتي” هي 12.",
+            "en": "“Twenty” is 12."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "15 هي “فايفتين”.",
+            "en": "15 is “fiveteen”."
+          },
+          "why": {
+            "ar": "الصحيح “فيفتين”. الشكل يتغير.",
+            "en": "The right word is “fifteen”. The spelling changes."
+          },
+          "wrong_why": {
+            "ar": "لأن 5 هي “فايف”.",
+            "en": "Because 5 is “five”."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                10,
+                5
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 10 و5",
+              "en": "Groups of dots: 10 and 5"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "“ثيرتين” و“ثيرتي” لهما نفس الصوت.",
+            "en": "“Thirteen” and “thirty” sound the same."
+          },
+          "why": {
+            "ar": "“ثيرتين” قوتها في آخرها و“ثيرتي” في أولها.",
+            "en": "“Thirteen” is stressed at the end, “thirty” at the start."
+          },
+          "wrong_why": {
+            "ar": "لأن الكلمتين تبدآن بنفس الحرف.",
+            "en": "Because both start with the same letter."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "11 هي “وانتين”.",
+            "en": "11 is “oneteen”."
+          },
+          "why": {
+            "ar": "11 هي “إليفن”، اسم خاص.",
+            "en": "11 is “eleven”, a special name."
+          },
+          "wrong_why": {
+            "ar": "لأن كل رقم بعد 10 ينتهي بـ“تين”.",
+            "en": "Because every number after 10 ends in “teen”."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                10,
+                1
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 10 و1",
+              "en": "Groups of dots: 10 and 1"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "أول رقم نقوله هو عدد الأشياء.",
+            "en": "The first number we say is how many."
+          },
+          "why": {
+            "ar": "آخر رقم نقوله هو العدد.",
+            "en": "The last number we say is the count."
+          },
+          "wrong_why": {
+            "ar": "لأن البداية دائما هي الأهم.",
+            "en": "Because the start always matters most."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "“ثيرتي” رقم من 1 إلى 20.",
+            "en": "“Thirty” is a number from 1 to 20."
+          },
+          "why": {
+            "ar": "“ثيرتي” هي 30، خارج 1 إلى 20.",
+            "en": "“Thirty” is 30, outside 1 to 20."
+          },
+          "wrong_why": {
+            "ar": "لأنها تشبه “ثيرتين”.",
+            "en": "Because it looks like “thirteen”."
+          },
+          "visual": {
+            "type": "number_line",
+            "data": {
+              "min": 1,
+              "max": 20,
+              "step": 1,
+              "marks": []
+            },
+            "alt": {
+              "ar": "خط أعداد من 1 إلى 20",
+              "en": "A number line from 1 to 20"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "12 هي “تو تين”.",
+            "en": "12 is “twoteen”."
+          },
+          "why": {
+            "ar": "12 هي “تويلف”، اسم خاص.",
+            "en": "12 is “twelve”, a special name."
+          },
+          "wrong_why": {
+            "ar": "لأن 2 هي “تو”.",
+            "en": "Because 2 is “two”."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في المزرعة، ملاك بتعد 15 بيضة. نقول 15 إزاي؟",
+            "en": "On the farm, Malak counts 15 eggs. How do we say 15?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ثيرتين",
+                "en": "thirteen"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "فيفتين",
+                "en": "fifteen"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "فايفتين",
+                "en": "fiveteen"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "15 هي “فيفتين”، وليست “فايفتين”.",
+            "en": "15 is “fifteen”, not “fiveteen”."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                5,
+                5,
+                5
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 5، 5 و5",
+              "en": "Groups of dots: 5, 5 and 5"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "لاعب لابس رقم 12. أي كلمة بتقول 12؟",
+            "en": "A player wears number 12. Which word says 12?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "إليفن",
+                "en": "eleven"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "توينتي",
+                "en": "twenty"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تويلف",
+                "en": "twelve"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "12 هي “تويلف”.",
+            "en": "12 is “twelve”."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "ball"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكرة",
+              "en": "The picture shows a child and a ball"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "الخباز بيعد 11 رغيف. أي كلمة بتقول 11؟",
+            "en": "The baker counts 11 loaves. Which word says 11?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "إليفن",
+                "en": "eleven"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "وانتين",
+                "en": "oneteen"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تويلف",
+                "en": "twelve"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "11 هي “إليفن”.",
+            "en": "11 is “eleven”."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                10,
+                1
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 10 و1",
+              "en": "Groups of dots: 10 and 1"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "أي رقم مش من 1 لـ 20؟",
+            "en": "Which number is not from 1 to 20?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نايتين",
+                "en": "nineteen"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "ثيرتي",
+                "en": "thirty"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "إيتين",
+                "en": "eighteen"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "“ثيرتي” هي 30، خارج 1 إلى 20.",
+            "en": "“Thirty” is 30, outside 1 to 20."
+          },
+          "visual": {
+            "type": "number_line",
+            "data": {
+              "min": 1,
+              "max": 20,
+              "step": 1,
+              "marks": []
+            },
+            "alt": {
+              "ar": "خط أعداد من 1 إلى 20",
+              "en": "A number line from 1 to 20"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "ملاك بتشاور على كل برتقالة. العدد كام؟",
+            "en": "Malak points to each orange. What is the count?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "آخر رقم تقوله",
+                "en": "The last number she says"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أول رقم تقوله",
+                "en": "The first number she says"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أكبر رقم نعرفه",
+                "en": "The biggest number we know"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "آخر رقم بتقوله هو العدد.",
+            "en": "The last number she says is how many."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                4
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 4",
+              "en": "Groups of dots: 4"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "أنهي كلمة هي 13؟",
+            "en": "Which word is 13?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "ثيرتي",
+                "en": "thirty"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "فورتين",
+                "en": "fourteen"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "ثيرتين",
+                "en": "thirteen"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "13 هي “ثيرتين”، و“ثيرتي” هي 30.",
+            "en": "13 is “thirteen”, and “thirty” is 30."
+          },
+          "visual": {
+            "type": "groups",
+            "data": {
+              "groups": [
+                10,
+                3
+              ]
+            },
+            "alt": {
+              "ar": "مجموعات نقط: 10 و3",
+              "en": "Groups of dots: 10 and 3"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب الأرقام كما نعد.",
+            "en": "Put the numbers in counting order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "إليفن",
+                "en": "eleven"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "تويلف",
+                "en": "twelve"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "ثيرتين",
+                "en": "thirteen"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "فورتين",
+                "en": "fourteen"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطوات عد البرتقال بالترتيب الصحيح.",
+            "en": "Put the counting steps in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أشر إلى كل برتقالة.",
+                "en": "Point to each orange."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "قل الأرقام واحدا بعد واحد.",
+                "en": "Say the numbers one by one."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "آخر رقم تقوله هو العدد.",
+                "en": "The last number is how many."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر إلى الرقم أولا، ثم إلى الكلمة.",
+          "en": "Look at the number first, then at the word."
+        },
+        {
+          "ar": "تذكر أن 13 إلى 19 تنتهي بـ“تين”.",
+          "en": "Remember that 13 to 19 end in “teen”."
+        },
+        {
+          "ar": "عد بصوت عال من 1 حتى تصل إليه.",
+          "en": "Count aloud from 1 until you reach it."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "أنهي اسم رقم كان جديد عليك؟",
+          "en": "Which number word was new for you?"
+        },
+        {
+          "ar": "هتعد إيه النهارده بالإنجليزي؟",
+          "en": "What will you count in English today?"
+        }
+      ]
     },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "“هالو” تحية للأصدقاء فقط.",
-      "en": "“Hello” is only for friends."
-     },
-     "why": {
-      "ar": "نقولها لكل شخص نقابله.",
-      "en": "We say it to everyone we meet."
-     },
-     "wrong_why": {
-      "ar": "“هالو” للمدرسين فقط.",
-      "en": "“Hello” is only for teachers."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "“هاو آر يو” و“هو آر يو” سؤال واحد.",
-      "en": "“How are you?” and “Who are you?” are the same."
-     },
-     "why": {
-      "ar": "هما سؤالان مختلفان. نرد على الأول: “آيم فاين ثانك يو”.",
-      "en": "They are different questions. We reply to the first: “I'm fine, thank you.”"
-     },
-     "wrong_why": {
-      "ar": "كلاهما يسأل عن اسمك.",
-      "en": "Both ask for your name."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "child"
-       ]
+    "eng.L01.s3": {
+      "intro": {
+        "ar": "يلا نسمي الألوان ونوصف الأشياء.",
+        "en": "Let's name colours and describe things."
       },
-      "alt": {
-       "ar": "في الصورة طفل وطفل",
-       "en": "The picture shows a child and a child"
-      }
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "نقول من نحن دون “أم” أو “إز”.",
-      "en": "We say who we are without “am” or “is”."
-     },
-     "why": {
-      "ar": "الفعل “أم” أو “إز” لا بد أن يوجد.",
-      "en": "The verb “am” or “is” must be there."
-     },
-     "wrong_why": {
-      "ar": "العربية بلا فعل هنا فالإنجليزية كذلك.",
-      "en": "Arabic has no verb here, so English needs none."
-     }
+      "worked": {
+        "ar": "عمر معاه شنطة زرقاء. نقول اللون أولا.",
+        "en": "Omar has a blue bag. We say the colour first."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "في الإنجليزية يأتي اللون قبل الشيء.",
+            "en": "In English the colour comes before the thing."
+          },
+          "why": {
+            "ar": "نقول “أ ريد كار”: اللون ثم الشيء.",
+            "en": "We say “a red car”: colour, then thing."
+          },
+          "wrong_why": {
+            "ar": "اللون يأتي بعد الشيء كالعربية.",
+            "en": "The colour comes after, like in Arabic."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "“أ بلو باج” ترتيبها صحيح.",
+            "en": "“A blue bag” has the right order."
+          },
+          "why": {
+            "ar": "“بلو” لون وهو قبل “باج”.",
+            "en": "“Blue” is the colour and is before “bag”."
+          },
+          "wrong_why": {
+            "ar": "لأن “باج” يجب أن تأتي أولا.",
+            "en": "Because “bag” must come first."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "“يلو” و“جرين” كلمتان للألوان.",
+            "en": "“Yellow” and “green” are colour words."
+          },
+          "why": {
+            "ar": "الأولى للأصفر والثانية للأخضر.",
+            "en": "The first is for yellow, the second for green."
+          },
+          "wrong_why": {
+            "ar": "هما اسمان لأشياء فقط.",
+            "en": "They are names of things only."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "في “تو ريد كارز” الكلمة “كارز” فقط تأخذ حرف السين.",
+            "en": "In “two red cars” only “cars” takes -s."
+          },
+          "why": {
+            "ar": "الشيء يجمع، واللون لا يتغير.",
+            "en": "The thing becomes plural, the colour does not change."
+          },
+          "wrong_why": {
+            "ar": "اللون يأخذ حرف السين أيضا.",
+            "en": "The colour takes -s too."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "bus",
+                "bus"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة أتوبيس وأتوبيس",
+              "en": "The picture shows a bus and a bus"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "علم مصر فيه الأحمر والأبيض والأسود.",
+            "en": "The Egyptian flag has red, white and black."
+          },
+          "why": {
+            "ar": "العلم فيه 3 خطوط بهذه الألوان.",
+            "en": "The flag has 3 stripes in these colours."
+          },
+          "wrong_why": {
+            "ar": "العلم فيه الأزرق والأخضر فقط.",
+            "en": "The flag has only blue and green."
+          },
+          "visual": {
+            "type": "bars",
+            "data": {
+              "parts": 3,
+              "filled": 3
+            },
+            "alt": {
+              "ar": "شريط من 3 أجزاء، 3 منها ملونة",
+              "en": "A bar of 3 parts, 3 are coloured"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "عمر يقول “أ بلو باج” عن شنطته.",
+            "en": "Omar says “a blue bag” about his school bag."
+          },
+          "why": {
+            "ar": "شنطته زرقاء، فيقول اللون أولا.",
+            "en": "His bag is blue, so he says the colour first."
+          },
+          "wrong_why": {
+            "ar": "يقول “أ باج بلو”.",
+            "en": "He says “a bag blue”."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "“أ كار ريد” هي الترتيب الإنجليزي.",
+            "en": "“A car red” is the English order."
+          },
+          "why": {
+            "ar": "الصحيح “أ ريد كار”: اللون أولا.",
+            "en": "The right order is “a red car”: colour first."
+          },
+          "wrong_why": {
+            "ar": "لأن اللغة العربية تقول السيارة ثم الحمراء.",
+            "en": "Because Arabic says the car, then red."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "bus"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة أتوبيس",
+              "en": "The picture shows a bus"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "عدة سيارات حمراء تعني “ريدز كارز”.",
+            "en": "Many red cars means “reds cars”."
+          },
+          "why": {
+            "ar": "الصحيح “ريد كارز”. اللون لا يتغير.",
+            "en": "The right words are “red cars”. The colour does not change."
+          },
+          "wrong_why": {
+            "ar": "لأن كل كلمة تأخذ حرف السين.",
+            "en": "Because every word takes -s."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "نقول “تو ريدز باجز” لـ 2 شنطة حمراء.",
+            "en": "We say “two reds bags” for 2 red bags."
+          },
+          "why": {
+            "ar": "الصحيح “تو ريد باجز”. “ريد” بلا سين.",
+            "en": "The right words are “two red bags”. “Red” has no -s."
+          },
+          "wrong_why": {
+            "ar": "لأن العدد 2 يجمع اللون.",
+            "en": "Because the number 2 makes the colour plural."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "box",
+                "box"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة صندوق وصندوق",
+              "en": "The picture shows a box and a box"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "علم مصر فيه الأحمر والأبيض والأخضر.",
+            "en": "The Egyptian flag has red, white and green."
+          },
+          "why": {
+            "ar": "فيه الأحمر والأبيض والأسود.",
+            "en": "It has red, white and black."
+          },
+          "wrong_why": {
+            "ar": "لأن الأخضر لون مهم في مصر.",
+            "en": "Because green is an important colour in Egypt."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "نقول الشيء أولا ثم اللون: “باج بلو”.",
+            "en": "We say the thing first, then the colour: “bag blue”."
+          },
+          "why": {
+            "ar": "نقول “بلو باج”: اللون أولا.",
+            "en": "We say “blue bag”: the colour goes first."
+          },
+          "wrong_why": {
+            "ar": "لأن الشيء هو الأهم.",
+            "en": "Because the thing matters most."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "box"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة صندوق",
+              "en": "The picture shows a box"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "نقول “ثري ريد كار” لـ 3 سيارات حمراء.",
+            "en": "We say “three red car” for 3 red cars."
+          },
+          "why": {
+            "ar": "الشيء يأخذ السين: “ثري ريد كارز”.",
+            "en": "The thing takes -s: “three red cars”."
+          },
+          "wrong_why": {
+            "ar": "لأن اللون يكفي لتدل على الجمع.",
+            "en": "Because the colour is enough to show many."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "نقول خيمة حمراء إزاي؟",
+            "en": "How do we say a red tent?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أ تنت ريد",
+                "en": "a tent red"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أ ريد تنت",
+                "en": "a red tent"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أ ريدز تنت",
+                "en": "a reds tent"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "اللون أولا ثم الشيء.",
+            "en": "The colour goes first, then the thing."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "tree"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وشجرة",
+              "en": "The picture shows a child and a tree"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "جه قطرين لونهم أزرق. أنهي جملة صح؟",
+            "en": "Two blue trains arrive. Which sentence is right?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تو بلوز ترينز",
+                "en": "two blues trains"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تو ترينز بلو",
+                "en": "two trains blue"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تو بلو ترينز",
+                "en": "two blue trains"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الشيء بس هو اللي بياخد حرف السين.",
+            "en": "Only the thing gets -s."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "bus",
+                "bus"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة أتوبيس وأتوبيس",
+              "en": "The picture shows a bus and a bus"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "مريم ماسكة كتاب أصفر. بتقول إيه؟",
+            "en": "Mariam holds a yellow book. What does she say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أ يلو بوك",
+                "en": "a yellow book"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أ بوك يلو",
+                "en": "a book yellow"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أ يلوز بوك",
+                "en": "a yellows book"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "بنقول اللون الأول: أ يلو بوك.",
+            "en": "We say the colour first: a yellow book."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكتاب",
+              "en": "The picture shows a child and a book"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "أنهي جملة ترتيبها صح في المعرض؟",
+            "en": "Which sentence has the right order?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أ بوكس وايت",
+                "en": "a box white"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أ وايت بوكس",
+                "en": "a white box"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أ وايتس بوكس",
+                "en": "a whites box"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "اللون قبل الشيء وما بياخدش حرف السين.",
+            "en": "The colour is before the thing and takes no -s."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "ball",
+                "box"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة كرة وصندوق",
+              "en": "The picture shows a ball and a box"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "إيه الألوان اللي في علم مصر؟",
+            "en": "Which colours are on the Egyptian flag?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أحمر وأزرق وأخضر",
+                "en": "red, blue and green"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أبيض وأصفر وأسود",
+                "en": "white, yellow and black"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أحمر وأبيض وأسود",
+                "en": "red, white and black"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "العلم فيه الأحمر والأبيض والأسود.",
+            "en": "The flag has red, white and black."
+          },
+          "visual": {
+            "type": "bars",
+            "data": {
+              "parts": 3,
+              "filled": 3
+            },
+            "alt": {
+              "ar": "شريط من 3 أجزاء، 3 منها ملونة",
+              "en": "A bar of 3 parts, 3 are coloured"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "في “تو ريد كارز”، أنهي كلمة بتاخد حرف السين؟",
+            "en": "In “two red cars”, which word takes -s?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كارز",
+                "en": "cars"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "ريد",
+                "en": "red"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الكلمتان",
+                "en": "both words"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الشيء بس بياخد السين. اللون ما بيتغيرش.",
+            "en": "Only the thing gets -s. Colours do not change."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "bus",
+                "bus"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة أتوبيس وأتوبيس",
+              "en": "The picture shows a bus and a bus"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب الكلمات لتكوين الجملة.",
+            "en": "Put the words in order to build the phrase."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أ",
+                "en": "a"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "بلو",
+                "en": "blue"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "باج",
+                "en": "bag"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطوات وصف الشنطة بالترتيب الصحيح.",
+            "en": "Order the steps to describe the bag."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "انظر إلى الشنطة.",
+                "en": "Look at the bag."
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "قل اللون أولا.",
+                "en": "Say the colour first."
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "ثم قل الشيء.",
+                "en": "Then say the thing."
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "قل: أ بلو باج.",
+                "en": "Say: a blue bag."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "ابحث عن كلمة اللون أولا.",
+          "en": "Look for the colour word first."
+        },
+        {
+          "ar": "ما الذي يأتي أولا: اللون أم الشيء؟",
+          "en": "Which comes first: the colour or the thing?"
+        },
+        {
+          "ar": "قلها بصوت عال وانتبه لمكان كلمة اللون.",
+          "en": "Say it aloud and listen for the colour word."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "اتعلمت اسم أنهي لون النهارده؟",
+          "en": "Which colour name did you learn today?"
+        },
+        {
+          "ar": "هتوصف إيه بالإنجليزي النهارده؟",
+          "en": "What will you describe in English today?"
+        }
+      ]
     }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "مريم قابلت يوسف في اليوم الرياضي. هتقول إيه؟",
-      "en": "Mariam meets Youssef at sports day. What does she say?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "هاي يا يوسف. آيم مريم.",
-        "en": "Hi, Youssef. I'm Mariam."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "هاي يا يوسف. ماي نيم مريم.",
-        "en": "Hi, Youssef. My name Mariam."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "هاي يا يوسف. آي مريم.",
-        "en": "Hi, Youssef. I Mariam."
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "لازم نحط الفعل: آيم مريم.",
-      "en": "We add the verb: I'm Mariam."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "child"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل وطفل",
-       "en": "The picture shows a child and a child"
-      }
-     }
-    },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "في مطبخ البيت، سن ملاك 8. تقول إيه؟",
-      "en": "In the family kitchen, Malak is 8. How does she say it?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "آي هاف 8 سنوات.",
-        "en": "I have 8 years."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "آي إيت سنوات.",
-        "en": "I eight years."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "آيم 8 سنوات.",
-        "en": "I'm 8 years old."
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "السن بنقوله بالفعل: آيم 8.",
-      "en": "Age uses be: I'm 8."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "cup"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل وكوب",
-       "en": "The picture shows a child and a cup"
-      }
-     }
-    },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "بائع في السوق يقول “نايس تو ميت يو”. بترد بإيه؟",
-      "en": "A seller says “Nice to meet you.” What do you say?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "جود باي، آيم 8.",
-        "en": "Goodbye, I'm 8."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "نايس تو ميت يو.",
-        "en": "Nice to meet you."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "ماي نيم يوسف.",
-        "en": "My name Youssef."
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "بنرد بنفس الكلام الودود.",
-      "en": "We answer with the same friendly words."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "box",
-        "child"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل، صندوق وطفل",
-       "en": "The picture shows a child, a box and a child"
-      }
-     }
-    },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "أي جملة تقول اسمك صح؟",
-      "en": "Which sentence says your name correctly?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "ماي نيم إز يوسف.",
-        "en": "My name is Youssef."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "آي نيم يوسف.",
-        "en": "I name Youssef."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "ماي نيم يوسف.",
-        "en": "My name Youssef."
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "الجملة الصح فيها الفعل “إز”.",
-      "en": "The right sentence has the verb “is”."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل",
-       "en": "The picture shows a child"
-      }
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "يوسف شاف كلمة “آيم”. معناها إيه؟",
-      "en": "Youssef sees the word “I'm”. What does it mean?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "آي هاف",
-        "en": "I have"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "آي أم",
-        "en": "I am"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "آي إز",
-        "en": "I is"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "“آيم” اختصار لـ“آي أم”.",
-      "en": "“I'm” is short for “I am”."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "book"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل وكتاب",
-       "en": "The picture shows a child and a book"
-      }
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "صاحبك بيسأل “هاو آر يو؟”. تقول إيه؟",
-      "en": "A friend asks “How are you?” What can you say?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "آيم مريم.",
-        "en": "I'm Mariam."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "آيم 8 سنوات.",
-        "en": "I'm 8 years old."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "آيم فاين، ثانك يو.",
-        "en": "I'm fine, thank you."
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "ده الرد المعتاد على السؤال ده.",
-      "en": "That is the usual reply to this question."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "child"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل وطفل",
-       "en": "The picture shows a child and a child"
-      }
-     }
-    }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "رتب التعريف بالنفس.",
-      "en": "Put the introduction in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "هالو!",
-        "en": "Hello!"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "ماي نيم إز يوسف.",
-        "en": "My name is Youssef."
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "آيم 8.",
-        "en": "I'm 8."
-       }
-      }
-     ]
-    },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "رتب الحديث بين صديقين.",
-      "en": "Put the talk between friends in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "هاي يا مريم.",
-        "en": "Hi, Mariam."
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "آيم يوسف.",
-        "en": "I'm Youssef."
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "نايس تو ميت يو!",
-        "en": "Nice to meet you!"
-       }
-      },
-      {
-       "id": "i4",
-       "text": {
-        "ar": "جود باي!",
-        "en": "Goodbye!"
-       }
-      }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "انظر إلى أول كلمة. هل هي تحية؟",
-     "en": "Look at the first word. Is it a greeting?"
-    },
-    {
-     "ar": "تأكد أن الفعل “أم” أو “إز” موجود.",
-     "en": "Check that the verb “am” or “is” is there."
-    },
-    {
-     "ar": "قل كل جزء بصوت عال، جزءا بعد جزء.",
-     "en": "Say each part aloud, one by one."
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "اتعلمت إيه النهارده عن السلام؟",
-     "en": "What did you learn about greeting today?"
-    },
-    {
-     "ar": "هتسلم على مين بالإنجليزي بكرة؟",
-     "en": "Who will you greet in English tomorrow?"
-    }
-   ]
   },
-  "eng.L01.s2": {
-   "intro": {
-    "ar": "يلا نعد من 1 إلى 20 بالإنجليزي!",
-    "en": "Let's count from 1 to 20 in English!"
-   },
-   "worked": {
-    "ar": "ملاك بتعد 15 برتقالة. آخر رقم تقوله هو العدد.",
-    "en": "Malak counts 15 oranges. The last number she says is how many."
-   },
-   "statements": [
-    {
-     "id": "t1",
-     "text": {
-      "ar": "11 اسمها “إليفن” و12 اسمها “تويلف”.",
-      "en": "11 is “eleven” and 12 is “twelve”."
-     },
-     "why": {
-      "ar": "هذان الرقمان لهما اسمان خاصان.",
-      "en": "These two numbers have special names."
-     },
-     "wrong_why": {
-      "ar": "لأنهما ينتهيان بـ“تين”.",
-      "en": "Because they end in “teen”."
-     }
+  "project": {
+    "title": {
+      "ar": "حوارنا في اللعبة",
+      "en": "Our Game Dialogue"
     },
-    {
-     "id": "t2",
-     "text": {
-      "ar": "الأرقام من 13 إلى 19 تنتهي بـ“تين”.",
-      "en": "The numbers 13 to 19 end in “teen”."
-     },
-     "why": {
-      "ar": "هذه قاعدة الأرقام من 13 إلى 19.",
-      "en": "This is the pattern for 13 to 19."
-     },
-     "wrong_why": {
-      "ar": "هذه القاعدة للأرقام حتى 12 فقط.",
-      "en": "This pattern is only up to 12."
-     }
+    "stem": {
+      "ar": "رتب خطوات حوار قصير في استوديو الألعاب.",
+      "en": "Order the dialogue steps in the game studio."
     },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "15 هي “فيفتين” وليست “فايفتين”.",
-      "en": "15 is “fifteen”, not “fiveteen”."
-     },
-     "why": {
-      "ar": "بعض الأرقام تغير شكلها قبل “تين”.",
-      "en": "Some numbers change their spelling before “teen”."
-     },
-     "wrong_why": {
-      "ar": "لأن 5 هي “فايف” دائما.",
-      "en": "Because 5 is always “five”."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "آخر رقم تقوله هو عدد الأشياء.",
-      "en": "The last number you say is how many."
-     },
-     "why": {
-      "ar": "نعد كل شيء مرة واحدة فقط.",
-      "en": "We count each thing only once."
-     },
-     "wrong_why": {
-      "ar": "أول رقم هو العدد.",
-      "en": "The first number is the count."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        6
-       ]
+    "steps": [
+      {
+        "id": "p1",
+        "text": {
+          "ar": "قل “هالو”، ثم “ماي نيم إز” واسمك.",
+          "en": "Say “Hello”, then “My name is” and your name."
+        }
       },
-      "alt": {
-       "ar": "مجموعات نقط: 6",
-       "en": "Groups of dots: 6"
+      {
+        "id": "p2",
+        "text": {
+          "ar": "بعدها قل عمرك: “آيم 8”.",
+          "en": "Next, say your age: “I'm 8”."
+        }
+      },
+      {
+        "id": "p3",
+        "text": {
+          "ar": "ثم قل رقما ولونا: “12 ريد كارز”.",
+          "en": "Then say a number and a colour: “12 red cars”."
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "اختم بكلمة “جود باي”.",
+          "en": "End with “Goodbye”."
+        }
       }
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "في “ثيرتين” ننطق آخر الكلمة بقوة.",
-      "en": "In “thirteen” we stress the end of the word."
-     },
-     "why": {
-      "ar": "ننطق “تين” بقوة عندما نقولها وحدها.",
-      "en": "We stress “teen” when we say it alone."
-     },
-     "wrong_why": {
-      "ar": "ننطق أول الكلمة بقوة.",
-      "en": "We stress the start of the word."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        10,
-        3
-       ]
+    ],
+    "hints": [
+      {
+        "ar": "فكر كيف يبدأ الحوار وكيف ينتهي.",
+        "en": "Think how a talk starts and how it ends."
       },
-      "alt": {
-       "ar": "مجموعات نقط: 10 و3",
-       "en": "Groups of dots: 10 and 3"
+      {
+        "ar": "عرف بنفسك قبل أن تصف الأشياء.",
+        "en": "Introduce yourself before you describe things."
       }
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "“تن” هي 10 و“توينتي” هي 20.",
-      "en": "“Ten” is 10 and “twenty” is 20."
-     },
-     "why": {
-      "ar": "هذان اسمان ثابتان لهذين الرقمين.",
-      "en": "These are the fixed names of these numbers."
-     },
-     "wrong_why": {
-      "ar": "“توينتي” هي 12.",
-      "en": "“Twenty” is 12."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "15 هي “فايفتين”.",
-      "en": "15 is “fiveteen”."
-     },
-     "why": {
-      "ar": "الصحيح “فيفتين”. الشكل يتغير.",
-      "en": "The right word is “fifteen”. The spelling changes."
-     },
-     "wrong_why": {
-      "ar": "لأن 5 هي “فايف”.",
-      "en": "Because 5 is “five”."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        10,
-        5
-       ]
-      },
-      "alt": {
-       "ar": "مجموعات نقط: 10 و5",
-       "en": "Groups of dots: 10 and 5"
-      }
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "“ثيرتين” و“ثيرتي” لهما نفس الصوت.",
-      "en": "“Thirteen” and “thirty” sound the same."
-     },
-     "why": {
-      "ar": "“ثيرتين” قوتها في آخرها و“ثيرتي” في أولها.",
-      "en": "“Thirteen” is stressed at the end, “thirty” at the start."
-     },
-     "wrong_why": {
-      "ar": "لأن الكلمتين تبدآن بنفس الحرف.",
-      "en": "Because both start with the same letter."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "11 هي “وانتين”.",
-      "en": "11 is “oneteen”."
-     },
-     "why": {
-      "ar": "11 هي “إليفن”، اسم خاص.",
-      "en": "11 is “eleven”, a special name."
-     },
-     "wrong_why": {
-      "ar": "لأن كل رقم بعد 10 ينتهي بـ“تين”.",
-      "en": "Because every number after 10 ends in “teen”."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        10,
-        1
-       ]
-      },
-      "alt": {
-       "ar": "مجموعات نقط: 10 و1",
-       "en": "Groups of dots: 10 and 1"
-      }
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "أول رقم نقوله هو عدد الأشياء.",
-      "en": "The first number we say is how many."
-     },
-     "why": {
-      "ar": "آخر رقم نقوله هو العدد.",
-      "en": "The last number we say is the count."
-     },
-     "wrong_why": {
-      "ar": "لأن البداية دائما هي الأهم.",
-      "en": "Because the start always matters most."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "“ثيرتي” رقم من 1 إلى 20.",
-      "en": "“Thirty” is a number from 1 to 20."
-     },
-     "why": {
-      "ar": "“ثيرتي” هي 30، خارج 1 إلى 20.",
-      "en": "“Thirty” is 30, outside 1 to 20."
-     },
-     "wrong_why": {
-      "ar": "لأنها تشبه “ثيرتين”.",
-      "en": "Because it looks like “thirteen”."
-     },
-     "visual": {
-      "type": "number_line",
-      "data": {
-       "min": 1,
-       "max": 20,
-       "step": 1,
-       "marks": []
-      },
-      "alt": {
-       "ar": "خط أعداد من 1 إلى 20",
-       "en": "A number line from 1 to 20"
-      }
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "12 هي “تو تين”.",
-      "en": "12 is “twoteen”."
-     },
-     "why": {
-      "ar": "12 هي “تويلف”، اسم خاص.",
-      "en": "12 is “twelve”, a special name."
-     },
-     "wrong_why": {
-      "ar": "لأن 2 هي “تو”.",
-      "en": "Because 2 is “two”."
-     }
-    }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "في المزرعة، ملاك بتعد 15 بيضة. نقول 15 إزاي؟",
-      "en": "On the farm, Malak counts 15 eggs. How do we say 15?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "ثيرتين",
-        "en": "thirteen"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "فيفتين",
-        "en": "fifteen"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "فايفتين",
-        "en": "fiveteen"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "15 هي “فيفتين”، وليست “فايفتين”.",
-      "en": "15 is “fifteen”, not “fiveteen”."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        5,
-        5,
-        5
-       ]
-      },
-      "alt": {
-       "ar": "مجموعات نقط: 5، 5 و5",
-       "en": "Groups of dots: 5, 5 and 5"
-      }
-     }
-    },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "لاعب لابس رقم 12. أي كلمة بتقول 12؟",
-      "en": "A player wears number 12. Which word says 12?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "إليفن",
-        "en": "eleven"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "توينتي",
-        "en": "twenty"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "تويلف",
-        "en": "twelve"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "12 هي “تويلف”.",
-      "en": "12 is “twelve”."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "ball"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل وكرة",
-       "en": "The picture shows a child and a ball"
-      }
-     }
-    },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "الخباز بيعد 11 رغيف. أي كلمة بتقول 11؟",
-      "en": "The baker counts 11 loaves. Which word says 11?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "إليفن",
-        "en": "eleven"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "وانتين",
-        "en": "oneteen"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "تويلف",
-        "en": "twelve"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "11 هي “إليفن”.",
-      "en": "11 is “eleven”."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        10,
-        1
-       ]
-      },
-      "alt": {
-       "ar": "مجموعات نقط: 10 و1",
-       "en": "Groups of dots: 10 and 1"
-      }
-     }
-    },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "أي رقم مش من 1 لـ 20؟",
-      "en": "Which number is not from 1 to 20?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "نايتين",
-        "en": "nineteen"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "ثيرتي",
-        "en": "thirty"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "إيتين",
-        "en": "eighteen"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "“ثيرتي” هي 30، خارج 1 إلى 20.",
-      "en": "“Thirty” is 30, outside 1 to 20."
-     },
-     "visual": {
-      "type": "number_line",
-      "data": {
-       "min": 1,
-       "max": 20,
-       "step": 1,
-       "marks": []
-      },
-      "alt": {
-       "ar": "خط أعداد من 1 إلى 20",
-       "en": "A number line from 1 to 20"
-      }
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "ملاك بتشاور على كل برتقالة. العدد كام؟",
-      "en": "Malak points to each orange. What is the count?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "آخر رقم تقوله",
-        "en": "The last number she says"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أول رقم تقوله",
-        "en": "The first number she says"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أكبر رقم نعرفه",
-        "en": "The biggest number we know"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "آخر رقم بتقوله هو العدد.",
-      "en": "The last number she says is how many."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        4
-       ]
-      },
-      "alt": {
-       "ar": "مجموعات نقط: 4",
-       "en": "Groups of dots: 4"
-      }
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "أنهي كلمة هي 13؟",
-      "en": "Which word is 13?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "ثيرتي",
-        "en": "thirty"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "فورتين",
-        "en": "fourteen"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "ثيرتين",
-        "en": "thirteen"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "13 هي “ثيرتين”، و“ثيرتي” هي 30.",
-      "en": "13 is “thirteen”, and “thirty” is 30."
-     },
-     "visual": {
-      "type": "groups",
-      "data": {
-       "groups": [
-        10,
-        3
-       ]
-      },
-      "alt": {
-       "ar": "مجموعات نقط: 10 و3",
-       "en": "Groups of dots: 10 and 3"
-      }
-     }
-    }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "رتب الأرقام كما نعد.",
-      "en": "Put the numbers in counting order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "إليفن",
-        "en": "eleven"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "تويلف",
-        "en": "twelve"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "ثيرتين",
-        "en": "thirteen"
-       }
-      },
-      {
-       "id": "i4",
-       "text": {
-        "ar": "فورتين",
-        "en": "fourteen"
-       }
-      }
-     ]
-    },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "رتب خطوات عد البرتقال بالترتيب الصحيح.",
-      "en": "Put the counting steps in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "أشر إلى كل برتقالة.",
-        "en": "Point to each orange."
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "قل الأرقام واحدا بعد واحد.",
-        "en": "Say the numbers one by one."
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "آخر رقم تقوله هو العدد.",
-        "en": "The last number is how many."
-       }
-      }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "انظر إلى الرقم أولا، ثم إلى الكلمة.",
-     "en": "Look at the number first, then at the word."
-    },
-    {
-     "ar": "تذكر أن 13 إلى 19 تنتهي بـ“تين”.",
-     "en": "Remember that 13 to 19 end in “teen”."
-    },
-    {
-     "ar": "عد بصوت عال من 1 حتى تصل إليه.",
-     "en": "Count aloud from 1 until you reach it."
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "أنهي اسم رقم كان جديد عليك؟",
-     "en": "Which number word was new for you?"
-    },
-    {
-     "ar": "هتعد إيه النهارده بالإنجليزي؟",
-     "en": "What will you count in English today?"
-    }
-   ]
-  },
-  "eng.L01.s3": {
-   "intro": {
-    "ar": "يلا نسمي الألوان ونوصف الأشياء.",
-    "en": "Let's name colours and describe things."
-   },
-   "worked": {
-    "ar": "عمر معاه شنطة زرقاء. نقول اللون أولا.",
-    "en": "Omar has a blue bag. We say the colour first."
-   },
-   "statements": [
-    {
-     "id": "t1",
-     "text": {
-      "ar": "في الإنجليزية يأتي اللون قبل الشيء.",
-      "en": "In English the colour comes before the thing."
-     },
-     "why": {
-      "ar": "نقول “أ ريد كار”: اللون ثم الشيء.",
-      "en": "We say “a red car”: colour, then thing."
-     },
-     "wrong_why": {
-      "ar": "اللون يأتي بعد الشيء كالعربية.",
-      "en": "The colour comes after, like in Arabic."
-     }
-    },
-    {
-     "id": "t2",
-     "text": {
-      "ar": "“أ بلو باج” ترتيبها صحيح.",
-      "en": "“A blue bag” has the right order."
-     },
-     "why": {
-      "ar": "“بلو” لون وهو قبل “باج”.",
-      "en": "“Blue” is the colour and is before “bag”."
-     },
-     "wrong_why": {
-      "ar": "لأن “باج” يجب أن تأتي أولا.",
-      "en": "Because “bag” must come first."
-     }
-    },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "“يلو” و“جرين” كلمتان للألوان.",
-      "en": "“Yellow” and “green” are colour words."
-     },
-     "why": {
-      "ar": "الأولى للأصفر والثانية للأخضر.",
-      "en": "The first is for yellow, the second for green."
-     },
-     "wrong_why": {
-      "ar": "هما اسمان لأشياء فقط.",
-      "en": "They are names of things only."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "في “تو ريد كارز” الكلمة “كارز” فقط تأخذ حرف السين.",
-      "en": "In “two red cars” only “cars” takes -s."
-     },
-     "why": {
-      "ar": "الشيء يجمع، واللون لا يتغير.",
-      "en": "The thing becomes plural, the colour does not change."
-     },
-     "wrong_why": {
-      "ar": "اللون يأخذ حرف السين أيضا.",
-      "en": "The colour takes -s too."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "bus",
-        "bus"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة أتوبيس وأتوبيس",
-       "en": "The picture shows a bus and a bus"
-      }
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "علم مصر فيه الأحمر والأبيض والأسود.",
-      "en": "The Egyptian flag has red, white and black."
-     },
-     "why": {
-      "ar": "العلم فيه 3 خطوط بهذه الألوان.",
-      "en": "The flag has 3 stripes in these colours."
-     },
-     "wrong_why": {
-      "ar": "العلم فيه الأزرق والأخضر فقط.",
-      "en": "The flag has only blue and green."
-     },
-     "visual": {
-      "type": "bars",
-      "data": {
-       "parts": 3,
-       "filled": 3
-      },
-      "alt": {
-       "ar": "شريط من 3 أجزاء، 3 منها ملونة",
-       "en": "A bar of 3 parts, 3 are coloured"
-      }
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "عمر يقول “أ بلو باج” عن شنطته.",
-      "en": "Omar says “a blue bag” about his school bag."
-     },
-     "why": {
-      "ar": "شنطته زرقاء، فيقول اللون أولا.",
-      "en": "His bag is blue, so he says the colour first."
-     },
-     "wrong_why": {
-      "ar": "يقول “أ باج بلو”.",
-      "en": "He says “a bag blue”."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "“أ كار ريد” هي الترتيب الإنجليزي.",
-      "en": "“A car red” is the English order."
-     },
-     "why": {
-      "ar": "الصحيح “أ ريد كار”: اللون أولا.",
-      "en": "The right order is “a red car”: colour first."
-     },
-     "wrong_why": {
-      "ar": "لأن اللغة العربية تقول السيارة ثم الحمراء.",
-      "en": "Because Arabic says the car, then red."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "bus"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة أتوبيس",
-       "en": "The picture shows a bus"
-      }
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "عدة سيارات حمراء تعني “ريدز كارز”.",
-      "en": "Many red cars means “reds cars”."
-     },
-     "why": {
-      "ar": "الصحيح “ريد كارز”. اللون لا يتغير.",
-      "en": "The right words are “red cars”. The colour does not change."
-     },
-     "wrong_why": {
-      "ar": "لأن كل كلمة تأخذ حرف السين.",
-      "en": "Because every word takes -s."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "نقول “تو ريدز باجز” لـ 2 شنطة حمراء.",
-      "en": "We say “two reds bags” for 2 red bags."
-     },
-     "why": {
-      "ar": "الصحيح “تو ريد باجز”. “ريد” بلا سين.",
-      "en": "The right words are “two red bags”. “Red” has no -s."
-     },
-     "wrong_why": {
-      "ar": "لأن العدد 2 يجمع اللون.",
-      "en": "Because the number 2 makes the colour plural."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "box",
-        "box"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة صندوق وصندوق",
-       "en": "The picture shows a box and a box"
-      }
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "علم مصر فيه الأحمر والأبيض والأخضر.",
-      "en": "The Egyptian flag has red, white and green."
-     },
-     "why": {
-      "ar": "فيه الأحمر والأبيض والأسود.",
-      "en": "It has red, white and black."
-     },
-     "wrong_why": {
-      "ar": "لأن الأخضر لون مهم في مصر.",
-      "en": "Because green is an important colour in Egypt."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "نقول الشيء أولا ثم اللون: “باج بلو”.",
-      "en": "We say the thing first, then the colour: “bag blue”."
-     },
-     "why": {
-      "ar": "نقول “بلو باج”: اللون أولا.",
-      "en": "We say “blue bag”: the colour goes first."
-     },
-     "wrong_why": {
-      "ar": "لأن الشيء هو الأهم.",
-      "en": "Because the thing matters most."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "box"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة صندوق",
-       "en": "The picture shows a box"
-      }
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "نقول “ثري ريد كار” لـ 3 سيارات حمراء.",
-      "en": "We say “three red car” for 3 red cars."
-     },
-     "why": {
-      "ar": "الشيء يأخذ السين: “ثري ريد كارز”.",
-      "en": "The thing takes -s: “three red cars”."
-     },
-     "wrong_why": {
-      "ar": "لأن اللون يكفي لتدل على الجمع.",
-      "en": "Because the colour is enough to show many."
-     }
-    }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "نقول خيمة حمراء إزاي؟",
-      "en": "How do we say a red tent?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أ تنت ريد",
-        "en": "a tent red"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أ ريد تنت",
-        "en": "a red tent"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أ ريدز تنت",
-        "en": "a reds tent"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "اللون أولا ثم الشيء.",
-      "en": "The colour goes first, then the thing."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "tree"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل وشجرة",
-       "en": "The picture shows a child and a tree"
-      }
-     }
-    },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "جه قطرين لونهم أزرق. أنهي جملة صح؟",
-      "en": "Two blue trains arrive. Which sentence is right?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "تو بلوز ترينز",
-        "en": "two blues trains"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "تو ترينز بلو",
-        "en": "two trains blue"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "تو بلو ترينز",
-        "en": "two blue trains"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "الشيء بس هو اللي بياخد حرف السين.",
-      "en": "Only the thing gets -s."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "bus",
-        "bus"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة أتوبيس وأتوبيس",
-       "en": "The picture shows a bus and a bus"
-      }
-     }
-    },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "مريم ماسكة كتاب أصفر. بتقول إيه؟",
-      "en": "Mariam holds a yellow book. What does she say?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أ يلو بوك",
-        "en": "a yellow book"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أ بوك يلو",
-        "en": "a book yellow"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أ يلوز بوك",
-        "en": "a yellows book"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "بنقول اللون الأول: أ يلو بوك.",
-      "en": "We say the colour first: a yellow book."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "child",
-        "book"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة طفل وكتاب",
-       "en": "The picture shows a child and a book"
-      }
-     }
-    },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "أنهي جملة ترتيبها صح في المعرض؟",
-      "en": "Which sentence has the right order?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أ بوكس وايت",
-        "en": "a box white"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أ وايت بوكس",
-        "en": "a white box"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أ وايتس بوكس",
-        "en": "a whites box"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "اللون قبل الشيء وما بياخدش حرف السين.",
-      "en": "The colour is before the thing and takes no -s."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "ball",
-        "box"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة كرة وصندوق",
-       "en": "The picture shows a ball and a box"
-      }
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "إيه الألوان اللي في علم مصر؟",
-      "en": "Which colours are on the Egyptian flag?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أحمر وأزرق وأخضر",
-        "en": "red, blue and green"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أبيض وأصفر وأسود",
-        "en": "white, yellow and black"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أحمر وأبيض وأسود",
-        "en": "red, white and black"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "العلم فيه الأحمر والأبيض والأسود.",
-      "en": "The flag has red, white and black."
-     },
-     "visual": {
-      "type": "bars",
-      "data": {
-       "parts": 3,
-       "filled": 3
-      },
-      "alt": {
-       "ar": "شريط من 3 أجزاء، 3 منها ملونة",
-       "en": "A bar of 3 parts, 3 are coloured"
-      }
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "في “تو ريد كارز”، أنهي كلمة بتاخد حرف السين؟",
-      "en": "In “two red cars”, which word takes -s?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "كارز",
-        "en": "cars"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "ريد",
-        "en": "red"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "الكلمتان",
-        "en": "both words"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "الشيء بس بياخد السين. اللون ما بيتغيرش.",
-      "en": "Only the thing gets -s. Colours do not change."
-     },
-     "visual": {
-      "type": "scene",
-      "data": {
-       "objects": [
-        "bus",
-        "bus"
-       ]
-      },
-      "alt": {
-       "ar": "في الصورة أتوبيس وأتوبيس",
-       "en": "The picture shows a bus and a bus"
-      }
-     }
-    }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "رتب الكلمات لتكوين الجملة.",
-      "en": "Put the words in order to build the phrase."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "أ",
-        "en": "a"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "بلو",
-        "en": "blue"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "باج",
-        "en": "bag"
-       }
-      }
-     ]
-    },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "رتب خطوات وصف الشنطة بالترتيب الصحيح.",
-      "en": "Order the steps to describe the bag."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "انظر إلى الشنطة.",
-        "en": "Look at the bag."
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "قل اللون أولا.",
-        "en": "Say the colour first."
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "ثم قل الشيء.",
-        "en": "Then say the thing."
-       }
-      },
-      {
-       "id": "i4",
-       "text": {
-        "ar": "قل: أ بلو باج.",
-        "en": "Say: a blue bag."
-       }
-      }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "ابحث عن كلمة اللون أولا.",
-     "en": "Look for the colour word first."
-    },
-    {
-     "ar": "ما الذي يأتي أولا: اللون أم الشيء؟",
-     "en": "Which comes first: the colour or the thing?"
-    },
-    {
-     "ar": "قلها بصوت عال وانتبه لمكان كلمة اللون.",
-     "en": "Say it aloud and listen for the colour word."
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "اتعلمت اسم أنهي لون النهارده؟",
-     "en": "Which colour name did you learn today?"
-    },
-    {
-     "ar": "هتوصف إيه بالإنجليزي النهارده؟",
-     "en": "What will you describe in English today?"
-    }
-   ]
-  }
- },
- "project": {
-  "title": {
-   "ar": "حوارنا في اللعبة",
-   "en": "Our Game Dialogue"
-  },
-  "stem": {
-   "ar": "رتب خطوات حوار قصير في استوديو الألعاب.",
-   "en": "Order the dialogue steps in the game studio."
-  },
-  "steps": [
-   {
-    "id": "p1",
-    "text": {
-     "ar": "قل “هالو”، ثم “ماي نيم إز” واسمك.",
-     "en": "Say “Hello”, then “My name is” and your name."
-    }
-   },
-   {
-    "id": "p2",
-    "text": {
-     "ar": "بعدها قل عمرك: “آيم 8”.",
-     "en": "Next, say your age: “I'm 8”."
-    }
-   },
-   {
-    "id": "p3",
-    "text": {
-     "ar": "ثم قل رقما ولونا: “12 ريد كارز”.",
-     "en": "Then say a number and a colour: “12 red cars”."
-    }
-   },
-   {
-    "id": "p4",
-    "text": {
-     "ar": "اختم بكلمة “جود باي”.",
-     "en": "End with “Goodbye”."
-    }
-   }
-  ],
-  "hints": [
-   {
-    "ar": "فكر كيف يبدأ الحوار وكيف ينتهي.",
-    "en": "Think how a talk starts and how it ends."
-   },
-   {
-    "ar": "عرف بنفسك قبل أن تصف الأشياء.",
-    "en": "Introduce yourself before you describe things."
-   }
-  ]
- },
- "situations": [
-  {
-   "id": "x1",
-   "title": {
-    "ar": "رحلة المدرسة",
-    "en": "School trip"
-   },
-   "stem": {
-    "ar": "شنطتك زرقاء. المرشد عايز اسمك. هتقول إيه؟",
-    "en": "Blue bag. The guide wants your name. What do you say?"
-   },
-   "options": [
-    {
-     "id": "a",
-     "text": {
-      "ar": "هالو! آيم يوسف. أ بلو باج.",
-      "en": "Hello! I'm Youssef. A blue bag."
-     }
-    },
-    {
-     "id": "b",
-     "text": {
-      "ar": "هالو! ماي نيم يوسف. أ باج بلو.",
-      "en": "Hello! My name Youssef. A bag blue."
-     }
-    },
-    {
-     "id": "c",
-     "text": {
-      "ar": "هالو! يوسف. أ بلوز باج.",
-      "en": "Hello! Youssef. A blues bag."
-     }
-    }
-   ],
-   "answer": "a",
-   "explain": {
-    "ar": "بنزود الفعل وبنحط اللون الأول.",
-    "en": "Add the verb. Put the colour first."
-   },
-   "visual": {
-    "type": "scene",
-    "data": {
-     "objects": [
-      "child",
-      "box"
-     ]
-    },
-    "alt": {
-     "ar": "في الصورة طفل وصندوق",
-     "en": "The picture shows a child and a box"
-    }
-   }
-  },
-  {
-   "id": "x2",
-   "title": {
-    "ar": "ساحة المدرسة",
-    "en": "School yard"
-   },
-   "stem": {
-    "ar": "مريم بتسلم على بنت معاها شنطة حمراء. هتقول إيه؟",
-    "en": "Mariam greets a girl with a red bag. What does she say?"
-   },
-   "options": [
-    {
-     "id": "a",
-     "text": {
-      "ar": "هاي! مريم. آي هاف أ ريدز باج.",
-      "en": "Hi! Mariam. I have a reds bag."
-     }
-    },
-    {
-     "id": "b",
-     "text": {
-      "ar": "هاي! آيم مريم. آي هاف أ ريد باج.",
-      "en": "Hi! I'm Mariam. I have a red bag."
-     }
-    },
-    {
-     "id": "c",
-     "text": {
-      "ar": "هاي! آيم مريم. آي هاف أ باج ريد.",
-      "en": "Hi! I'm Mariam. I have a bag red."
-     }
-    }
-   ],
-   "answer": "b",
-   "explain": {
-    "ar": "نضيف الفعل إلى الاسم ونضع اللون أولا.",
-    "en": "Add the verb to the name. Put the colour first."
-   },
-   "visual": {
-    "type": "scene",
-    "data": {
-     "objects": [
-      "child",
-      "child",
-      "box"
-     ]
-    },
-    "alt": {
-     "ar": "في الصورة طفل، طفل وصندوق",
-     "en": "The picture shows a child, a child and a box"
-    }
-   }
-  }
- ],
- "simulation": {
-  "title": {
-   "ar": "صنف الجمل",
-   "en": "Sort the sentences"
-  },
-  "stem": {
-   "ar": "أي الجمل صحيحة بالإنجليزي؟ صنف الجمل الـ 6.",
-   "en": "Which sentences are correct English? Sort the 6."
-  },
-  "targets": [
-   {
-    "id": "yes",
-    "text": {
-     "ar": "صحيحة",
-     "en": "Correct"
-    }
-   },
-   {
-    "id": "no",
-    "text": {
-     "ar": "تحتاج إلى تصحيح",
-     "en": "Needs a fix"
-    }
-   }
-  ],
-  "items": [
-   {
-    "id": "m1",
-    "text": {
-     "ar": "“ماي نيم إز مريم”",
-     "en": "“My name is Mariam”"
-    }
-   },
-   {
-    "id": "m2",
-    "text": {
-     "ar": "“آي هاف 8 سنوات”",
-     "en": "“I have 8 years”"
-    }
-   },
-   {
-    "id": "m3",
-    "text": {
-     "ar": "“أ ريد كار”",
-     "en": "“a red car”"
-    }
-   },
-   {
-    "id": "m4",
-    "text": {
-     "ar": "“أ كار ريد”",
-     "en": "“a car red”"
-    }
-   },
-   {
-    "id": "m5",
-    "text": {
-     "ar": "15 هي “فيفتين”",
-     "en": "15 is “fifteen”"
-    }
-   },
-   {
-    "id": "m6",
-    "text": {
-     "ar": "15 هي “فايفتين”",
-     "en": "15 is “fiveteen”"
-    }
-   }
-  ],
-  "bins": {
-   "yes": [
-    "m1",
-    "m3",
-    "m5"
-   ],
-   "no": [
-    "m2",
-    "m4",
-    "m6"
-   ]
-  },
-  "hints": [
-   {
-    "ar": "ابحث عن الفعل واللون والرقم في كل جملة.",
-    "en": "Look for the verb, colour and number in each."
-   },
-   {
-    "ar": "اقرأ كل جملة ببطء، وانظر هل ينقصها شيء.",
-    "en": "Read each sentence slowly. Is something missing?"
-   }
-  ],
-  "visual": {
-   "type": "scene",
-   "data": {
-    "objects": [
-     "child",
-     "child",
-     "book"
     ]
-   },
-   "alt": {
-    "ar": "في الصورة طفل، طفل وكتاب",
-    "en": "The picture shows a child, a child and a book"
-   }
+  },
+  "situations": [
+    {
+      "id": "x1",
+      "title": {
+        "ar": "رحلة المدرسة",
+        "en": "School trip"
+      },
+      "stem": {
+        "ar": "شنطتك زرقاء. المرشد عايز اسمك. هتقول إيه؟",
+        "en": "Blue bag. The guide wants your name. What do you say?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "هالو! آيم يوسف. أ بلو باج.",
+            "en": "Hello! I'm Youssef. A blue bag."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "هالو! ماي نيم يوسف. أ باج بلو.",
+            "en": "Hello! My name Youssef. A bag blue."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "هالو! يوسف. أ بلوز باج.",
+            "en": "Hello! Youssef. A blues bag."
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "بنزود الفعل وبنحط اللون الأول.",
+        "en": "Add the verb. Put the colour first."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "box"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وصندوق",
+          "en": "The picture shows a child and a box"
+        }
+      }
+    },
+    {
+      "id": "x2",
+      "title": {
+        "ar": "ساحة المدرسة",
+        "en": "School yard"
+      },
+      "stem": {
+        "ar": "مريم بتسلم على بنت معاها شنطة حمراء. هتقول إيه؟",
+        "en": "Mariam greets a girl with a red bag. What does she say?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "هاي! مريم. آي هاف أ ريدز باج.",
+            "en": "Hi! Mariam. I have a reds bag."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "هاي! آيم مريم. آي هاف أ ريد باج.",
+            "en": "Hi! I'm Mariam. I have a red bag."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "هاي! آيم مريم. آي هاف أ باج ريد.",
+            "en": "Hi! I'm Mariam. I have a bag red."
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "نضيف الفعل إلى الاسم ونضع اللون أولا.",
+        "en": "Add the verb to the name. Put the colour first."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "child",
+            "box"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، طفل وصندوق",
+          "en": "The picture shows a child, a child and a box"
+        }
+      }
+    }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "صنف الجمل",
+      "en": "Sort the sentences"
+    },
+    "stem": {
+      "ar": "أي الجمل صحيحة بالإنجليزي؟ صنف الجمل الـ 6.",
+      "en": "Which sentences are correct English? Sort the 6."
+    },
+    "targets": [
+      {
+        "id": "yes",
+        "text": {
+          "ar": "صحيحة",
+          "en": "Correct"
+        }
+      },
+      {
+        "id": "no",
+        "text": {
+          "ar": "تحتاج إلى تصحيح",
+          "en": "Needs a fix"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "“ماي نيم إز مريم”",
+          "en": "“My name is Mariam”"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "“آي هاف 8 سنوات”",
+          "en": "“I have 8 years”"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "“أ ريد كار”",
+          "en": "“a red car”"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "“أ كار ريد”",
+          "en": "“a car red”"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "15 هي “فيفتين”",
+          "en": "15 is “fifteen”"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "15 هي “فايفتين”",
+          "en": "15 is “fiveteen”"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
+    },
+    "hints": [
+      {
+        "ar": "ابحث عن الفعل واللون والرقم في كل جملة.",
+        "en": "Look for the verb, colour and number in each."
+      },
+      {
+        "ar": "اقرأ كل جملة ببطء، وانظر هل ينقصها شيء.",
+        "en": "Read each sentence slowly. Is something missing?"
+      }
+    ],
+    "visual": {
+      "type": "scene",
+      "data": {
+        "objects": [
+          "child",
+          "child",
+          "book"
+        ]
+      },
+      "alt": {
+        "ar": "في الصورة طفل، طفل وكتاب",
+        "en": "The picture shows a child, a child and a book"
+      }
+    }
+  },
+  "play": {
+    "s1.1": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل الجملة بمعناها.",
+        "en": "Match the sentence to its use."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "Hello!",
+            "en": "Hello!"
+          },
+          {
+            "ar": "نبدأ الكلام",
+            "en": "To start talking"
+          }
+        ],
+        [
+          {
+            "ar": "Goodbye!",
+            "en": "Goodbye!"
+          },
+          {
+            "ar": "ننهي الكلام",
+            "en": "To end talking"
+          }
+        ],
+        [
+          {
+            "ar": "Thank you!",
+            "en": "Thank you!"
+          },
+          {
+            "ar": "نشكر شخصا",
+            "en": "To thank someone"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "نبدأ الكلام بتحية وننهيه بكلمة وداع.",
+        "en": "Start with a greeting, end with a goodbye."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وطفل",
+          "en": "The picture shows a child and a child"
+        }
+      }
+    },
+    "s1.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "ركّب جملة الاسم.",
+        "en": "Build the name sentence."
+      },
+      "pieces": [
+        {
+          "ar": "My",
+          "en": "My"
+        },
+        {
+          "ar": "name",
+          "en": "name"
+        },
+        {
+          "ar": "is",
+          "en": "is"
+        },
+        {
+          "ar": "Omar",
+          "en": "Omar"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "are",
+          "en": "are"
+        }
+      ],
+      "explain": {
+        "ar": "بنقول is بعد كلمة name.",
+        "en": "We say “is” after “name”."
+      }
+    },
+    "s1.3": {
+      "type": "cloze",
+      "stem": {
+        "ar": "اكتب الكلمة الناقصة.",
+        "en": "Write the missing word."
+      },
+      "fields": [
+        {
+          "label": {
+            "ar": "I ... 8 years old.",
+            "en": "I ... 8 years old."
+          },
+          "kind": "text",
+          "answer": [
+            "am"
+          ]
+        }
+      ],
+      "explain": {
+        "ar": "مع I بنقول am.",
+        "en": "With “I” we say “am”."
+      },
+      "visual": {
+        "type": "groups",
+        "data": {
+          "groups": [
+            8
+          ]
+        },
+        "alt": {
+          "ar": "مجموعات نقط: 8",
+          "en": "Groups of dots: 8"
+        }
+      }
+    },
+    "s1.4": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل السؤال بإجابته.",
+        "en": "Match the question to its answer."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "What is your name?",
+            "en": "What is your name?"
+          },
+          {
+            "ar": "I'm Nour.",
+            "en": "I'm Nour."
+          }
+        ],
+        [
+          {
+            "ar": "How old are you?",
+            "en": "How old are you?"
+          },
+          {
+            "ar": "I'm 7.",
+            "en": "I'm 7."
+          }
+        ],
+        [
+          {
+            "ar": "How are you?",
+            "en": "How are you?"
+          },
+          {
+            "ar": "I'm fine, thanks.",
+            "en": "I'm fine, thanks."
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "كل سؤال له إجابة تناسبه: الاسم أو السن أو الحال.",
+        "en": "Each question has its own answer: name, age or feeling."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "cat",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، قطة وطفل",
+          "en": "The picture shows a child, a cat and a child"
+        }
+      }
+    },
+    "s2.1": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل العدد بكلمته.",
+        "en": "Match the number to its word."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "12",
+            "en": "12"
+          },
+          {
+            "ar": "twelve",
+            "en": "twelve"
+          }
+        ],
+        [
+          {
+            "ar": "14",
+            "en": "14"
+          },
+          {
+            "ar": "fourteen",
+            "en": "fourteen"
+          }
+        ],
+        [
+          {
+            "ar": "20",
+            "en": "20"
+          },
+          {
+            "ar": "twenty",
+            "en": "twenty"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "كلمة 12 خاصة، و14 آخرها teen.",
+        "en": "12 has its own word, and 14 ends in “teen”."
+      }
+    },
+    "s2.2": {
+      "type": "cloze",
+      "stem": {
+        "ar": "عد النقط واكتب العدد بالإنجليزي.",
+        "en": "Count the dots. Write the number word."
+      },
+      "fields": [
+        {
+          "label": {
+            "ar": "العدد",
+            "en": "The number"
+          },
+          "kind": "text",
+          "answer": [
+            "nine"
+          ]
+        }
+      ],
+      "explain": {
+        "ar": "آخر رقم نقوله هو العدد كله.",
+        "en": "The last number we say is how many."
+      },
+      "visual": {
+        "type": "groups",
+        "data": {
+          "groups": [
+            5,
+            4
+          ]
+        },
+        "alt": {
+          "ar": "مجموعات نقط: 5 و4",
+          "en": "Groups of dots: 5 and 4"
+        }
+      }
+    },
+    "s2.3": {
+      "type": "pattern_build",
+      "stem": {
+        "ar": "كمّل العد بالترتيب.",
+        "en": "Go on counting in order."
+      },
+      "pieces": [
+        {
+          "ar": "sixteen",
+          "en": "sixteen"
+        },
+        {
+          "ar": "seventeen",
+          "en": "seventeen"
+        },
+        {
+          "ar": "eighteen",
+          "en": "eighteen"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "eight",
+          "en": "eight"
+        }
+      ],
+      "explain": {
+        "ar": "بعد 16 ييجي 17 ثم 18.",
+        "en": "After 16 come 17 and 18."
+      },
+      "visual": {
+        "type": "number_line",
+        "data": {
+          "min": 10,
+          "max": 20,
+          "step": 1,
+          "marks": [
+            16
+          ]
+        },
+        "alt": {
+          "ar": "خط أعداد من 10 إلى 20، وعليه علامة عند 16",
+          "en": "A number line from 10 to 20, marked at 16"
+        }
+      }
+    },
+    "s2.4": {
+      "type": "sort",
+      "stem": {
+        "ar": "الكلمة أكبر من 10 ولا أصغر؟",
+        "en": "Is the word more than 10 or less?"
+      },
+      "targets": [
+        {
+          "ar": "أكبر من 10",
+          "en": "More than 10"
+        },
+        {
+          "ar": "أصغر من 10",
+          "en": "Less than 10"
+        }
+      ],
+      "items": [
+        [
+          {
+            "ar": "six",
+            "en": "six"
+          },
+          1
+        ],
+        [
+          {
+            "ar": "sixteen",
+            "en": "sixteen"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "nineteen",
+            "en": "nineteen"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "nine",
+            "en": "nine"
+          },
+          1
+        ]
+      ],
+      "explain": {
+        "ar": "آخر الكلمة teen يعني فوق 10.",
+        "en": "“Teen” at the end means more than 10."
+      },
+      "visual": {
+        "type": "number_line",
+        "data": {
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "marks": [
+            10
+          ]
+        },
+        "alt": {
+          "ar": "خط أعداد من 0 إلى 20، وعليه علامة عند 10",
+          "en": "A number line from 0 to 20, marked at 10"
+        }
+      }
+    },
+    "s3.1": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل اللون بشيء لونه كده.",
+        "en": "Match the colour to a thing."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "yellow",
+            "en": "yellow"
+          },
+          {
+            "ar": "الموز",
+            "en": "A banana"
+          }
+        ],
+        [
+          {
+            "ar": "green",
+            "en": "green"
+          },
+          {
+            "ar": "ورق الشجر",
+            "en": "Leaves"
+          }
+        ],
+        [
+          {
+            "ar": "white",
+            "en": "white"
+          },
+          {
+            "ar": "اللبن",
+            "en": "Milk"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "نتذكر اللون بشيء نعرفه.",
+        "en": "We remember a colour with a thing we know."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "tree",
+            "cup"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة شجرة وكوب",
+          "en": "The picture shows a tree and a cup"
+        }
+      }
+    },
+    "s3.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "ركّب: معي كرة حمراء.",
+        "en": "Build: you have a red ball."
+      },
+      "pieces": [
+        {
+          "ar": "I",
+          "en": "I"
+        },
+        {
+          "ar": "have",
+          "en": "have"
+        },
+        {
+          "ar": "a",
+          "en": "a"
+        },
+        {
+          "ar": "red",
+          "en": "red"
+        },
+        {
+          "ar": "ball",
+          "en": "ball"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "reds",
+          "en": "reds"
+        }
+      ],
+      "explain": {
+        "ar": "اللون قبل الشيء: red ball.",
+        "en": "The colour comes first: “red ball”."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "ball"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وكرة",
+          "en": "The picture shows a child and a ball"
+        }
+      }
+    },
+    "s3.3": {
+      "type": "cloze",
+      "stem": {
+        "ar": "قطتين: كمّل الكلمة.",
+        "en": "Two cats: finish the word."
+      },
+      "fields": [
+        {
+          "label": {
+            "ar": "two black ...",
+            "en": "two black ..."
+          },
+          "kind": "text",
+          "answer": [
+            "cats"
+          ]
+        }
+      ],
+      "explain": {
+        "ar": "مع أكثر من واحد نزود s.",
+        "en": "For more than one we add -s."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "cat",
+            "cat"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة قطة وقطة",
+          "en": "The picture shows a cat and a cat"
+        }
+      }
+    },
+    "s3.4": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "ركّب وصفا للأتوبيس.",
+        "en": "Build words for the bus."
+      },
+      "pieces": [
+        {
+          "ar": "a",
+          "en": "a"
+        },
+        {
+          "ar": "big",
+          "en": "big"
+        },
+        {
+          "ar": "green",
+          "en": "green"
+        },
+        {
+          "ar": "bus",
+          "en": "bus"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "buses",
+          "en": "buses"
+        }
+      ],
+      "explain": {
+        "ar": "الوصف كله قبل كلمة bus.",
+        "en": "All the describing words come before “bus”."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "bus"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة أتوبيس",
+          "en": "The picture shows a bus"
+        }
+      }
+    },
+    "project.1": {
+      "type": "match",
+      "stem": {
+        "ar": "نجهّز الحوار. صِل الدور بالجملة.",
+        "en": "Plan the talk. Match the part to a line."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "التحية",
+            "en": "The greeting"
+          },
+          {
+            "ar": "Hi there!",
+            "en": "Hi there!"
+          }
+        ],
+        [
+          {
+            "ar": "السن",
+            "en": "The age"
+          },
+          {
+            "ar": "I'm 9.",
+            "en": "I'm 9."
+          }
+        ],
+        [
+          {
+            "ar": "الوداع",
+            "en": "The end"
+          },
+          {
+            "ar": "See you soon!",
+            "en": "See you soon!"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "الحوار له بداية ووسط ونهاية.",
+        "en": "A talk has a start, a middle and an end."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وطفل",
+          "en": "The picture shows a child and a child"
+        }
+      }
+    },
+    "project.2": {
+      "type": "cloze",
+      "stem": {
+        "ar": "حط عددا في الحوار.",
+        "en": "Put a number in the talk."
+      },
+      "fields": [
+        {
+          "label": {
+            "ar": "15: ... blue bags",
+            "en": "15: ... blue bags"
+          },
+          "kind": "text",
+          "answer": [
+            "fifteen"
+          ]
+        }
+      ],
+      "explain": {
+        "ar": "15 نكتبها fifteen.",
+        "en": "15 is written “fifteen”."
+      },
+      "visual": {
+        "type": "groups",
+        "data": {
+          "groups": [
+            10,
+            5
+          ]
+        },
+        "alt": {
+          "ar": "مجموعات نقط: 10 و5",
+          "en": "Groups of dots: 10 and 5"
+        }
+      }
+    },
+    "x.1": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "رد على المرشد.",
+        "en": "Answer the guide."
+      },
+      "pieces": [
+        {
+          "ar": "My",
+          "en": "My"
+        },
+        {
+          "ar": "bag",
+          "en": "bag"
+        },
+        {
+          "ar": "is",
+          "en": "is"
+        },
+        {
+          "ar": "blue",
+          "en": "blue"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "I",
+          "en": "I"
+        }
+      ],
+      "explain": {
+        "ar": "نقول الشيء، ثم is، ثم اللون.",
+        "en": "Say the thing, then “is”, then the colour."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "box"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وصندوق",
+          "en": "The picture shows a child and a box"
+        }
+      }
+    },
+    "x.2": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل كلام البنت برد مريم.",
+        "en": "Match the girl's words to Mariam's."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "I like your bag.",
+            "en": "I like your bag."
+          },
+          {
+            "ar": "Thank you!",
+            "en": "Thank you!"
+          }
+        ],
+        [
+          {
+            "ar": "Bye, Mariam!",
+            "en": "Bye, Mariam!"
+          },
+          {
+            "ar": "Goodbye!",
+            "en": "Goodbye!"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "كلمة حلوة نرد عليها بالشكر.",
+        "en": "We answer kind words with thanks."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "box",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، صندوق وطفل",
+          "en": "The picture shows a child, a box and a child"
+        }
+      }
+    },
+    "sim.1": {
+      "type": "cloze",
+      "stem": {
+        "ar": "صلّح الجملة: I is happy.",
+        "en": "Fix it: I is happy."
+      },
+      "fields": [
+        {
+          "label": {
+            "ar": "I ... happy.",
+            "en": "I ... happy."
+          },
+          "kind": "text",
+          "answer": [
+            "am"
+          ]
+        }
+      ],
+      "explain": {
+        "ar": "مع I نقول am دايما.",
+        "en": "“I” always goes with “am”."
+      }
+    }
   }
- }
 }

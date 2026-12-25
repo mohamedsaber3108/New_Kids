@@ -1,5 +1,6 @@
 // T014 (P-34): schema_version >= 2 mission runtime routes. Keys never leave this module's callers.
 import {getMission, isV2, missionPublic, scoreStep, resumeStep, hintFor, stepOf} from '../engines/activities/runtime.mjs';
+import {RESTARTED} from '../engines/finished-missions.mjs';
 import {reasonFor, similarPublic, similarTo} from '../engines/activities/reason.mjs';
 import {chooseMode, stepOrder, RESCUE_AFTER} from '../engines/pedagogy.mjs';
 import {readPedagogyFlags} from '../engines/pedagogy-store.mjs';
@@ -112,8 +113,8 @@ export async function handleMissionV2Routes(h) {
     const mission = getMission(missionId);
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
     if (locked(res, mission)) return true;
-    const rows = progressRows(db, s.learner_id, missionId);
-    return json(res, 200, {missionId, steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: (() => { const ped = pedagogyFor(db, s.learner_id, mission); return resumeStep(mission, navigationRows(mission, rows, ped.mode), ped.order); })()}), true;
+    const all = progressRows(db, s.learner_id, missionId), rows = all.filter(r => r.step !== RESTARTED);
+    return json(res, 200, {missionId, ...(all.length === 1 && !rows.length ? {restarted: true} : {}), steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: (() => { const ped = pedagogyFor(db, s.learner_id, mission); return resumeStep(mission, navigationRows(mission, rows, ped.mode), ped.order); })()}), true;
   }
 
   // VP-22: one more item like the one missed twice. It is practice: nothing is stored and it gives no evidence.

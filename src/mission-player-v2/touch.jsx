@@ -1,6 +1,6 @@
 // VP-22 (step 08): sorting, matching, ordering and building with a finger, a mouse or the keyboard. No dropdown lists.
 // The answers keep the shapes the server already knows: {bins}, {pairs}, {order}, {slots}.
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {ArrowDown, ArrowUp, GripVertical} from 'lucide-react';
 
 const textOf = (x, lang) => (x?.text ? (lang === 'ar' ? x.text.ar : x.text.en) : x?.label) || x?.id || '';
@@ -40,7 +40,9 @@ const Grip = () => <span className="mv3-grip" data-grip aria-hidden="true"><Grip
 export function Sort({p, value, respond, lang, tr, say}) {
   const [picked, setPicked] = useState(null);
   const [moved, setMoved] = useState('');
-  const root = useRef(null);
+  const root = useRef(null), placed = useRef(false);
+  // after a card is placed the focus goes to the next one, in the same moment, so fast keys are never lost
+  useLayoutEffect(() => { if (placed.current) { placed.current = false; root.current?.querySelector('.mv3-tray .mv3-card')?.focus(); } });
   const home = {};
   for (const [t, ids] of Object.entries(value?.bins || {})) for (const id of ids) home[id] = t;
   const put = (id, target) => {
@@ -50,7 +52,7 @@ export function Sort({p, value, respond, lang, tr, say}) {
     const t = p.targets.find(x => x.id === target);
     setMoved(t ? `${textOf(p.items.find(i => i.id === id), lang)}: ${textOf(t, lang)}` : tr('رجعت البطاقة', 'The card is back'));
     respond(Object.values(bins).some(x => x.length) ? {bins} : null);
-    requestAnimationFrame(() => root.current?.querySelector('.mv3-tray .mv3-card')?.focus());
+    placed.current = true;
   };
   const drag = useDrag((id, target) => put(id, target === 'tray' ? null : target));
   const card = item => <button type="button" key={item.id} className="mv3-card" aria-pressed={picked === item.id} {...drag.props(item.id)}

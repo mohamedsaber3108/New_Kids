@@ -42,6 +42,7 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
   const [hintsTaken, setHintsTaken] = useState(0);
   const [similar, setSimilar] = useState(null); // {activity, visual, response, result}
   const [end, setEnd] = useState('');  // '' | 'done' | 'locked'
+  const [restarted, setRestarted] = useState(false); // the mission was made new since the child was here
   const [problem, setProblem] = useState(''); // '' | 'load' | 'network' | 'private'
   const [busy, setBusy] = useState(false);
   const [reading, setReading] = useState(() => autoRead(learnerId));
@@ -62,7 +63,7 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
       setMission(m.mission);
       if (!p) { setStepN(m.mission.steps[0].n); return; }
       if (p.resume === null) { setEnd('done'); return; }
-      setStepN(p.resume);
+      setStepN(p.resume); setRestarted(!!p.restarted);
       const row = p.steps?.find(x => x.step === p.resume), info = m.mission.steps.find(x => x.n === p.resume);
       if (!row || !info) return;
       setTries(row.attempts || 0); setHintsTaken(row.hintsUsed || 0);
@@ -135,6 +136,7 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
     </div>
     <div className="mv3-body">
       <div className="mv3-guide"><Character person={guideOf(mission)} size="sm" live look={lookForAge(mission.band)} mood={closed && reply?.correct ? 'happy' : reply ? 'encouraging' : hint ? 'thinking' : 'idle'}/>{line && <p className="mv3-line">{line}</p>}</div>
+      {restarted && at === 0 && <p className="mv3-how">{tr('جهّزنا لك أسئلة أحلى في المهمة دي، فهنبدأها من الأول.', 'We made nicer questions for this mission, so it starts again.')}</p>}
       {similar && <p className="mv3-how">{tr('سؤال شبهه للتدريب. لا يؤثر على مهمتك.', 'One like it, for practice. It does not change your mission.')}</p>}
       <h1 className="mv3-stem" ref={heading} tabIndex={-1}>{stem}</h1>
       {picture && <Visual visual={picture} lang={lang}/>}

@@ -31,6 +31,7 @@ export function addVisuals(bank, codes) {
   const put = (item, where, code) => { if (!item) { problems.push(where + ' is not in the bank'); return; } const v = readVisual(code), bad = visualProblem(v); if (bad) problems.push(`${where}: ${bad}`); else item.visual = v; };
   for (const [key, code] of Object.entries(codes)) {
     const [part, id] = key.split('.');
+    if (part === 'play') { put(bank.play?.[key.slice(5)], key, code); continue; }
     if (part === 'sim') put(bank.simulation, key, code);
     else if (part === 'x') put(bank.situations[Number(id) - 1], key, code);
     else { const s = bank.skills[`${bank.domain}.L${String(bank.level).padStart(2, '0')}.${part}`]; put((id.startsWith('c') ? s?.scenarios : s?.statements)?.find(x => x.id === id), key, code); }

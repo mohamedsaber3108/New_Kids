@@ -9,6 +9,7 @@ import {buildLevel, briefsOf, bankPath} from '../scripts/vp10/build-missions.mjs
 import {loadMissionCatalog, missionProblems} from '../server/engines/activities/catalog.mjs';
 import {loadedMissions, scoreStep, getMission, missionPublic} from '../server/engines/activities/runtime.mjs';
 import {activityType, assertNoKeys} from '../server/engines/activities/registry.mjs';
+import {broken, isException, measure} from '../scripts/vp10/variety.mjs';
 import {createApp} from '../server/app.mjs';
 import {catalogFile} from '../server/content/curriculum/catalog.mjs';
 
@@ -20,8 +21,15 @@ const specs = new Set(catalogFile().items.map(e => e.id));
 const correct = (key, type) => {
   if (type === 'choose_one' || type === 'odd_one_out') return {optionId: key.correct_ids[0]};
   if (type === 'true_false_why') return {value: key.answer, whyId: key.correct_why_id};
-  if (type === 'sort') return {bins: key.solution.bins};
-  if (type === 'order') return {order: key.solution.order};
+  if (type === 'sort' || type === 'categorize_table') return {bins: key.solution.bins};
+  if (['order', 'timeline', 'rank', 'parsons'].includes(type)) return {order: key.solution.order};
+  if (type === 'choose_many') return {optionIds: key.correct_ids};
+  if (type === 'choose_with_reason') return {optionId: key.correct_id, reasonId: 'r1'};
+  if (type === 'match') return {pairs: key.solution.pairs};
+  if (['sentence_puzzle', 'pattern_build', 'argument_puzzle', 'equation_build'].includes(type)) return {slots: key.solution};
+  if (type === 'estimate') return {value: key.target};
+  if (type === 'cloze') return {answers: Object.fromEntries(Object.entries(key.blanks).map(([k, v]) => [k, v[0]]))};
+  if (type === 'predict_output') return {text: key.hidden_tests[0].expected};
   if (type === 'reflect') return {choice: 'ok'};
   throw new Error('no answer builder for ' + type);
 };
@@ -29,7 +37,13 @@ const wrong = (key, type, payload) => {
   if (type === 'choose_one' || type === 'odd_one_out') return {optionId: payload.options.find(o => !key.correct_ids.includes(o.id)).id};
   if (type === 'true_false_why') return {value: !key.answer, whyId: key.correct_why_id};
   if (type === 'sort') { const [a, b] = Object.keys(key.solution.bins); return {bins: {[a]: key.solution.bins[b], [b]: key.solution.bins[a]}}; }
-  if (type === 'order') return {order: [...key.solution.order].reverse()};
+  if (['order', 'timeline', 'rank', 'parsons'].includes(type)) return {order: [...key.solution.order].reverse()};
+  if (type === 'choose_many') return {optionIds: key.correct_ids.slice(1)};
+  if (type === 'match') return {pairs: key.solution.pairs.slice(1)};
+  if (type === 'estimate') return {value: key.target + key.tolerance + 1};
+  if (type === 'cloze') return {answers: {f1: 'zzz'}};
+  if (type === 'choose_with_reason') return {optionId: key.correct_id, reasonId: 'r2'};
+  if (['sentence_puzzle', 'argument_puzzle', 'equation_build'].includes(type)) return {slots: key.solution.slice(1)};
   return null;
 };
 
@@ -96,6 +110,14 @@ for (const name of files) {
     } finally { app.db.close(); }
   });
 }
+
+test('the variety rules: a level with the second recipe keeps them, the first recipe breaks them (step 12)', () => {
+  for (const name of files) {
+    const r = measure(read(name)), level = Number(name.slice(-7, -5));
+    if (!isException(level)) assert.deepEqual(broken(r), [], name);
+    else assert.ok(r.types.judgement / r.graded > 0.25 || !broken(r).length, name + ' is repaired: take it off the list of exceptions');
+  }
+});
 
 test('a catalog row whose mission is not loaded goes back to planned (never "ready" without a mission)', async () => {
   const {setMissionCatalog} = await import('../server/engines/activities/runtime.mjs');
