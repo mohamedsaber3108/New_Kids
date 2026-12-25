@@ -166,6 +166,6 @@ export function openDatabase(filename){
   if(!db.prepare('PRAGMA table_info(learners)').all().some(column=>column.name==='age_year'))db.exec('ALTER TABLE learners ADD COLUMN age_year INTEGER CHECK(age_year BETWEEN 7 AND 15)');
   // Apply versioned migrations on top of the baseline schema. Safe and idempotent:
   // already-applied migrations are skipped and the baseline marker performs no change.
-  runMigrations(db);
+  runMigrations(db,{foreignKeysOff:true});
   return db;
 }

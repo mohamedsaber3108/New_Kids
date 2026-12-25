@@ -1,6 +1,6 @@
 // VP-16: which parts of the mission page are open (flags of the owner, from /api/config). The answer is kept for the life of the page.
 import {useEffect, useState} from 'react';
-import {api} from './api.js';
+import {api} from '../api.js';
 
 let known = null, asked = null;
 export function usePlay() {

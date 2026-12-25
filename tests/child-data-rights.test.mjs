@@ -55,6 +55,7 @@ const covered={
   mission_step_progress:d=>d.childData?.missionSteps?.some(s=>s.missionId==='m-test'&&s.step===1&&s.correct===1), // T014: step and result, not the response text
   review_log:d=>d.childData?.reviewItems.some(r=>r.reviews>0), // T008: counted per item in the export
   review_items:d=>d.childData?.reviewItems.length>0&&d.childData.reviewItems.every(r=>!('stability' in r)&&!('difficulty' in r)), // T008: item, due date and counts
+  learner_worlds:d=>d.childData?.learnerWorlds?.some(w=>w.domain==='ai'), // VP-12: selected world and slot
   mistake_cards:d=>d.childData?.mistakeCards?.length>0, // T017: mission, step, due date and card data
   skill_mastery:d=>d.childData?.skillMastery.length>0&&d.childData.skillMastery.every(m=>!('pKnown' in m)&&!('p_known' in m)), // T006: words, counts and a band
   hint_events:d=>d.childData?.hintEvents.length>0,
@@ -77,6 +78,7 @@ before(async()=>{
   app.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(h(lt),gid,lid,Date.now()+3600_000,at);
   app.db.prepare('INSERT INTO sessions VALUES(?,?,?,?,?)').run(h(gt),gid,null,Date.now()+3600_000,at);
   app.db.prepare('INSERT INTO learner_level_position VALUES(?,?,?,?)').run(lid,'math',9,at); // T013
+  app.db.prepare('INSERT INTO learner_worlds VALUES(?,?,?,?)').run(lid,'ai',1,at); // VP-12
   app.db.prepare('INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,?,?,?,?,?)').run(lid,'m-test',1,'{}',1,0,0,at); // T014
   app.db.prepare('INSERT INTO guardian_notices(id,guardian_id,learner_id,kind,created_at) VALUES(?,?,?,?,?)').run(randomUUID(),gid,lid,'CHILD_NEEDS_SUPPORT',at); // GAP-T014
   app.db.prepare('INSERT INTO learner_codes(learner_id,code_hash,kind,set_at) VALUES(?,?,?,?)').run(lid,'x:y','digits',at); // VP-1
