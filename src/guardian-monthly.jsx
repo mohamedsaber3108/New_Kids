@@ -2,11 +2,11 @@
 // Reads GET /api/parents/children/:id/monthly-report. Numbers come only from the server report.
 import React,{useEffect,useState} from 'react';
 import {api} from './api';
-import {worlds} from './data';
+import {worldById} from './learning-worlds';
 
 const STATUS={NOT_STARTED:['لم يبدأ بعد','Not started'],LEARNING:['يتعلّم','Learning'],PRACTICING:['يتدرّب','Practising'],GETTING_STRONGER:['يتحسّن','Getting stronger'],ALMOST_MASTERED:['قريب من الإتقان','Almost mastered'],MASTERED:['أتقن','Mastered'],REVIEW_NEEDED:['يحتاج مراجعة','Needs review']};
 const NOTE=['ملخص غير رسمي للنشاط المسجّل. ليس درجة اختبار وليس مقياسًا للذكاء.','Informal summary of recorded activity. Not a test score and not an IQ measure.'];
-const worldName=(id,tr)=>{const w=worlds.find(x=>x.id===id);return w?tr(w.ar,w.en):id};
+const worldName=(id,tr)=>{const w=worldById(id);return w?tr(w.ar,w.en):id};
 const pct=v=>v===null||v===undefined?'—':Math.round(v*100)+'%';
 
 export function Change({value,tr,percent=false}){

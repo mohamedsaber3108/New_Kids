@@ -65,8 +65,8 @@ try {
 
     // world icons are drawings, not text characters
     await page.goto(base + '/worlds', {waitUntil: 'networkidle'});
-    await page.waitForSelector('.public-worlds button', {timeout: 10000});
-    ok(`[${lang}] /worlds: each world has an SVG icon, no text character`, await page.locator('.public-worlds button .world-icon svg').count() >= 5 && !/[✳✿◈]|\bAa\b/.test(await page.locator('.public-worlds').innerText()));
+    await page.waitForSelector('.public-feature-grid .world-icon', {timeout: 10000});
+    ok(`[${lang}] /worlds: each world has an SVG icon, no text character`, await page.locator('.public-feature-grid .world-icon svg').count() >= 7 && !/[✳✿◈]|\bAa\b/.test(await page.locator('.public-feature-grid').innerText()));
     if (shots) await page.screenshot({path: `${shots}/worlds-${lang}-${width}.png`, fullPage: false});
     await page.goto(base + '/try', {waitUntil: 'networkidle'});
     await page.waitForSelector('.trial-world', {timeout: 10000});

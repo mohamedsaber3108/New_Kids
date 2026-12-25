@@ -2,6 +2,7 @@
 // Counts and averages from recorded evidence only. No child-written text, no nickname.
 // Informal summary: never presented as a test score or an IQ measure.
 //   missionsCompleted = distinct missions with a full-score attempt in the month (same rule as masteryStatus)
+//                       plus the v2 missions finished in the month (kind 'mission', from finished-missions.mjs)
 //   missionsTried     = distinct missions attempted in the month
 //   strengths         = worlds with >= 3 scored items and average >= 0.75 (top 3)
 //   improvementAreas  = worlds with >= 2 scored items and average < 0.6
@@ -57,14 +58,14 @@ const avg = list => list.length ? Number((list.reduce((s, e) => s + Math.min(1, 
 function summarize({tagged, projects, usageByDay, hintEvents, start, end}) {
   const inRange = at => { const t = Date.parse(at); return t >= start && t < end; };
   const own = tagged.filter(e => inRange(e.at));
-  const quiz = own.filter(e => e.kind === 'quiz');
+  const quiz = own.filter(e => e.kind === 'quiz'), finished = own.filter(e => e.kind === 'mission');
   const firstDay = cairoDay(start), afterDay = cairoDay(end);
   const days = usageByDay.filter(r => r.day >= firstDay && r.day < afterDay);
   return {
     own,
     activities: own.length,
-    missionsCompleted: new Set(quiz.filter(e => Number(e.total) > 0 && e.score === e.total).map(e => e.missionId)).size,
-    missionsTried: new Set(quiz.map(e => e.missionId)).size,
+    missionsCompleted: new Set([...quiz.filter(e => Number(e.total) > 0 && e.score === e.total), ...finished].map(e => e.missionId)).size,
+    missionsTried: new Set([...quiz, ...finished].map(e => e.missionId)).size,
     averageScore: avg(own.filter(e => Number(e.total) > 0)),
     projectsTouched: projects.filter(p => inRange(p.updatedAt || p.at)).length,
     hintsUsed: hintEvents.filter(e => inRange(e.at)).length,

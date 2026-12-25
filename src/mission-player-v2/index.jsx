@@ -172,7 +172,7 @@ const guideOf = mission => companions.find(c => c.id === mission.companion) || c
 
 // `trial` (VP-2): {renderDone(missionId), base?, query?} plays a mission without an account: other routes, nothing stored, progress kept by the page that owns the trial.
 // VP-8: the admin preview as a child uses the same prop with base '/admin/preview' and the band in `query`.
-export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
+export function MissionPlayerV2({tr, lang, missionId, nav, trial, onFinished}) {
   const [mission, setMission] = useState(null);
   const [stepN, setStepN] = useState(1);
   const [response, setResponse] = useState(null);
@@ -198,6 +198,7 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial}) {
   useEffect(() => {
     if (!done || trial) return undefined;
     let live = true;
+    onFinished?.(); // XP, badges and progress of the account are read again
     api('/learner/today').then(t => { if (live) setAfter(t); }).catch(() => {});
     return () => { live = false; };
   }, [done]);

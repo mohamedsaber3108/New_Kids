@@ -83,7 +83,7 @@ export function TrialPage({tr, lang, nav, path}) {
       <ol className="trial-missions">
         {world.missions.map((m, i) => <li key={m.id} className="trial-card" data-done={done.includes(m.id)}>
           <span className="trial-num" aria-hidden="true">{i + 1}</span>
-          <div><h2>{title(m.title)}</h2>{m.minutes && <small>{tr(`${m.minutes} دقائق`, `${m.minutes} minutes`)}</small>}</div>
+          <div><h2>{title(m.title)}</h2>{m.minutes && <small>{tr(`نحو ${Math.round(m.minutes)} دقائق`, `about ${Math.round(m.minutes)} minutes`)}</small>}</div>
           {done.includes(m.id) && <span className="trial-tick"><CheckCircle2 aria-hidden="true"/><span>{tr('تمّت', 'Done')}</span></span>}
           <SpaLink href={`/try/${domain}/${m.id}`} nav={nav} className="btn primary" aria-label={(done.includes(m.id) ? tr('العب مرة أخرى: ', 'Play again: ') : tr('ابدأ: ', 'Start: ')) + title(m.title)}><Play aria-hidden="true" size={16}/> {done.includes(m.id) ? tr('العب مرة أخرى', 'Play again') : tr('ابدأ', 'Start')}</SpaLink>
         </li>)}

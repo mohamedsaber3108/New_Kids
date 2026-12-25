@@ -1,0 +1,11 @@
+[
+  {"step": "02", "path": "src/learning-worlds.js", "reason": "one list of the seven worlds and Mira's studio, read by the pages and by the server"},
+  {"step": "02", "path": "src/extra.jsx", "reason": "the search page and the rewards page read the old five worlds from here"},
+  {"step": "02", "path": "server/Dockerfile", "reason": "the server imports the new list of worlds, so the image must copy that file"},
+  {"step": "02", "path": "server/content/curriculum/levels.mjs", "reason": "the three newer worlds were written here; they moved to the one list"},
+  {"step": "03", "path": "src/api.js", "reason": "the browser state must hold the finished missions the server now returns"},
+  {"step": "03", "path": "src/operations.jsx", "reason": "the parent's list of evidence shows a finished mission by its name"},
+  {"step": "03", "path": "src/mission-player-v2/index.jsx", "reason": "when a mission ends, the account is read again so XP is right at once"},
+  {"step": "06", "path": "vite.config.js", "reason": "nginx serves the site as files, so the head of each page is written at build time"},
+  {"step": "06", "path": "src/public-head.js", "reason": "the titles are used by the build and by the app; kit named it server/public-head.mjs"}
+]

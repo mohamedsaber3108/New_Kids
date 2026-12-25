@@ -17,6 +17,19 @@ export function entryLevelFor(levels, domain, band) {
   return found ? found.level : null;
 }
 
+/**
+ * Where a child starts in a world (step 04). wanted: the placed level, else the first level of their band. published: the published levels.
+ * lastTouched: the level of the mission they worked on last in this world; a child who began lower keeps their place.
+ * A wanted level that is not published yet gives two levels below the highest published one, so an older child is not sent to level 1.
+ */
+export function startLevel({wanted, published = [], lastTouched = null}) {
+  const levels = [...published].sort((a, b) => a - b);
+  if (!levels.length) return clampLevel(wanted || 1);
+  const goal = clampLevel(wanted || 1);
+  const start = levels.includes(goal) ? goal : goal > levels.at(-1) ? Math.max(levels[0], levels.at(-1) - 2) : levels.find(l => l >= goal);
+  return Number.isInteger(lastTouched) ? Math.min(start, lastTouched) : start;
+}
+
 /** 2 of 3 skills MASTERED, or a passed project. `skillStates` is the level's skill state words. */
 export function levelComplete(skillStates = [], projectPassed = false) {
   if (projectPassed === true) return true;

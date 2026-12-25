@@ -69,7 +69,7 @@ export function nextBestAction(ctx) {
 
 /** Every action the rules can offer, in rule order (the first one wins). */
 export function candidates(ctx) {
-  const {missions, skills, states = {}, accuracy = {}, dueReviews = [], completed = {}, projectWorlds = new Set(), currentWorld = null, interestWorld = null, missionsSinceInterest = 0, shouldLevelUp = false, band = 'D'} = ctx;
+  const {startLevels = {}, missions, skills, states = {}, accuracy = {}, dueReviews = [], completed = {}, projectWorlds = new Set(), currentWorld = null, interestWorld = null, missionsSinceInterest = 0, shouldLevelUp = false, band = 'D'} = ctx;
   const action = (type, targetId, reasonCode, extra = {}) => ({type, targetId, reasonCode, reasonAr: reasonFor(reasonCode, band).ar, reasonEn: reasonFor(reasonCode, band).en, ...extra});
   const out = [];
   const stateOf = id => states[id] || 'NOT_STARTED';
@@ -112,7 +112,9 @@ export function candidates(ctx) {
   if (currentWorld) {
     const ready = [...skills.entries()]
       .filter(([id, s]) => s.world === currentWorld && !s.retired && !['MASTERED', 'NEARLY_MASTERED'].includes(stateOf(id)))
-      .filter(([, s]) => (s.prerequisites || []).every(p => retired(p) || STRONG.has(stateOf(p))))
+      // skills below the child's start level are not offered, and they count as known when a higher skill needs them
+      .filter(([, s]) => (s.level || 1) >= (startLevels[s.world] || 1))
+      .filter(([, s]) => (s.prerequisites || []).every(p => retired(p) || STRONG.has(stateOf(p)) || (skills.get(p)?.level || 1) < (startLevels[s.world] || 1)))
       .filter(([id]) => !(acc(id) !== null && accuracy[id].total >= FAILING.minAnswers && (acc(id) > ZPD.high || failing(id))))
       .map(([id, s]) => ({id, level: s.level, zpd: acc(id) !== null && acc(id) >= ZPD.low && acc(id) <= ZPD.high}))
       .filter(x => teaching(x.id).length)

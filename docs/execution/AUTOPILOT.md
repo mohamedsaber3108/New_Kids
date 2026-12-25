@@ -72,3 +72,8 @@ After every 5 merged tasks or at a phase end, max 10 lines: done / partial / not
 - Payments are MPGS through Bank of Alexandria. Never ask the owner to paste credentials in chat: `docs/execution/PAYMENTS_SETUP.md` tells him to type them on the server himself.
 - Rebuild of public pages, sign-in and the child shell is allowed; replaced screens are deleted in the same PR.
 - Every report: what a child or parent can now do, screenshots, `missions playable N / 2688`, and `DEPLOY NOW` or `NO DEPLOY NEEDED`.
+
+## Owner orders of 2026-12-24 (upgrade kit v6.1; they win over the work order above)
+- Work the 38 steps of `docs/execution/v6/01_ROADMAP.md` in order. Rules and borders: `docs/execution/v6/03_RULES_AND_SCOPE.md`. Before each pull request run `node docs/execution/v6/tools/scope-check.mjs --step NN`.
+- Repair before adding. Payments are the last step. No new level with the old recipe after level 14.
+- From 2026-12-24 Claude does the building in place of Kiro, by order of the owner, with the same rules (consecutive steps may share a pull request, one commit for each step): branch, pull request, green CI, squash merge, flags OFF.

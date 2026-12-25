@@ -43,6 +43,7 @@ try {
   // ---- add a child, set the device and the code
   await page.goto(origin + '/guardian', {waitUntil: 'networkidle'});
   await page.getByLabel(/Nickname/i).fill('Mango');
+  await page.getByLabel('Child age in years').selectOption('10');
   await page.getByRole('button', {name: 'Create profile'}).click();
   await page.waitForFunction(() => document.body.innerText.includes('Family device'), null, {timeout: 15000});
   ok('after adding a child the family device panel shows', await page.locator('.family-device').count() === 1);

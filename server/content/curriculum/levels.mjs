@@ -4,6 +4,7 @@
 import {readFileSync} from 'node:fs';
 import {PILLAR_DOMAINS, DOMAIN_WORLD} from '../pillars.mjs';
 import {worlds as appWorlds, companions} from '../../../src/data.js';
+import {NEW_WORLDS} from '../../../src/learning-worlds.js';
 import {SKILL_IDS} from '../skills.seed.mjs';
 
 function readText(url, how) {
@@ -69,16 +70,11 @@ validateLevels(LEVELS);
 // with names from the owner decisions (D2), their colour from the design tokens and their host companion.
 let tokens;
 try { tokens = JSON.parse(readText(new URL('../../../shared/data/design_tokens.json', import.meta.url), 'design tokens missing (run node scripts/sync-kit-data.mjs)')); } catch (err) { throw new Error('design tokens broken: ' + err.message); }
-const NEW_WORLDS = {
-  entrepreneurship: {domain: 'ent', ar: 'سوق الأفكار', en: 'Idea Market', subjectAr: 'ريادة الأعمال والمال', subjectEn: 'Entrepreneurship and money', companion: 'adam'},
-  math: {domain: 'math', ar: 'جزيرة الأرقام', en: 'Number Island', subjectAr: 'الرياضيات', subjectEn: 'Mathematics', companion: 'rex'},
-  life: {domain: 'life', ar: 'بيت الحياة', en: 'Life House', subjectAr: 'مهارات الحياة والرفاه', subjectEn: 'Life skills and wellbeing', companion: 'zein'},
-};
 const companionIds = new Set(companions.map(c => c.id));
 
 export const WORLDS = Object.freeze([
   ...appWorlds.map(w => ({id: w.id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: w.color, existing: true})),
-  ...Object.entries(NEW_WORLDS).map(([id, w]) => ({id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: tokens.color?.world?.[w.domain], existing: false})),
+  ...NEW_WORLDS.map(w => ({id: w.id, ar: w.ar, en: w.en, subjectAr: w.subjectAr, subjectEn: w.subjectEn, companion: w.companion, color: tokens.color?.world?.[w.domain], existing: false})),
 ].map(Object.freeze));
 for (const w of WORLDS) {
   if (!companionIds.has(w.companion)) throw new Error('world ' + w.id + ' names a companion that does not exist: ' + w.companion);

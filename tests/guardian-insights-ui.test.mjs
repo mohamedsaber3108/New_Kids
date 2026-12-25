@@ -10,7 +10,7 @@ import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createApp} from '../server/app.mjs';
-import {worlds} from '../src/data.js';
+import {allWorlds as worlds} from '../src/learning-worlds.js';
 
 let ui,dir,t;
 before(async()=>{
@@ -72,7 +72,7 @@ test('populated data: all three features render from the server response (EN + A
  const act=clean(render(ui.GuardianActivity,{overview:ov},'en'));
  assert.match(act,/1 tracked minutes/);assert.match(act,/1\/7 active days/);
  assert.match(act,/Activity by subject \(last 28 days\)/);assert.match(act,/100%/,'all recorded activity is coding');
- assert.equal((act.match(/role="progressbar"/g)||[]).length,7+worlds.length,'7 day bars + one bar per subject');
+ assert.equal((act.match(/role="progressbar"/g)||[]).length,7+worlds.length,'7 day bars + one bar per world');
  const actAr=clean(render(ui.GuardianActivity,{overview:ov},'ar'));
  assert.match(actAr,/دقيقة متتبَّعة/);assert.match(actAr,/توزيع النشاط على العوالم/);assert.match(actAr,/١٠٠%/,'Arabic-Indic numerals');
  // Existing Activity content is still rendered after the new section.

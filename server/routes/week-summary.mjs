@@ -3,7 +3,8 @@
 // and counts, never answers, keys or the child's own text.
 import {loadedMissions, isV2} from '../engines/activities/runtime.mjs';
 import {dueForLearner} from '../engines/review-store.mjs';
-import {today, completedAt} from './today.mjs';
+import {today} from './today.mjs';
+import {completedAt} from '../engines/finished-missions.mjs';
 
 const WEEK_MS = 7 * 864e5;
 const GAP_MS = 5 * 60e3; // a pause longer than five minutes is not counted as work

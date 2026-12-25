@@ -10,7 +10,7 @@ export const STATUS = /^(DONE|PARTIAL|NOT STARTED|BLOCKED: O\d+)$/;
 export function readRows(text = readFileSync(new URL('docs/execution/OWNER_REQUESTS_CHECKLIST.md', root), 'utf8')) {
   const rows = [];
   for (const line of text.split('\n')) {
-    const m = line.match(/^\| ([A-F]\d+) \|(.*)\|\s*$/);
+    const m = line.match(/^\| ([A-FH]\d+) \|(.*)\|\s*$/);
     if (!m) continue;
     const cells = m[2].split('|').map(c => c.trim());
     // the request may not contain a bar; the last two cells are status and proof

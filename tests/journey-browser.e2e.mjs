@@ -140,7 +140,7 @@ try {
   await kid.waitForSelector('[data-testid=plan-card]', {timeout: 15000});
   ok('back home the plan has moved on to a different mission', decodeURIComponent((await kid.locator('.plan-start').getAttribute('href')).split('/').pop()) !== missionId);
   ok('back home one mission is counted for today', /^1 \/ \d/.test((await kid.locator('[data-testid=stat-goal] strong').innerText()).trim()));
-  ok('back home the world of the mission shows progress', await kid.locator(`.child-world[data-domain=${mission.domain}] small`).innerText().then(t => /^1 \//.test(t.trim())));
+  ok('back home the world of the mission shows progress', await kid.locator(`.child-world[data-domain=${mission.domain}] small`).innerText().then(t => /^1 (of|من) /.test(t.trim())));
 
   // ---------- 5. the parent sees the week
   const parent = await (await browser.newContext({viewport: {width: 1280, height: 900}})).newPage();

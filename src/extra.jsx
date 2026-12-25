@@ -1,6 +1,7 @@
 import React,{useEffect,useState} from 'react';
-import {Search,ArrowLeft,ArrowRight,Star,BookOpen,Volume2,Flame,Gift,ShieldCheck,CheckCircle2,FolderOpen,Brain,Code2,Palette,Compass,Bell,RotateCcw,Lightbulb} from 'lucide-react';
-import {worlds,missions,companions} from './data.js';
+import {Search,ArrowLeft,ArrowRight,Star,BookOpen,Volume2,Flame,Gift,ShieldCheck,CheckCircle2,FolderOpen,Brain,Code2,Palette,Compass,Bell,RotateCcw,Lightbulb,Hammer} from 'lucide-react';
+import {missions,companions} from './data.js';
+import {allWorlds,finishedCount} from './learning-worlds.js';
 import {showsDayStreak} from './presentation.js';
 import {recommendNext,masteryStatus,xpFromEvidence,xpFromActivities} from './engine.js';
 import {api} from './api.js';
@@ -9,7 +10,7 @@ const localized=(x,lang)=>x?.[lang==='ar'?'ar':'en']||'';
 export function SearchPage({tr,lang,state,nav}){
  const[q,setQ]=useState('');let needle=q.trim().toLocaleLowerCase();
  let results=[
-  ...worlds.map(w=>({key:'world'+w.id,title:localized(w,lang),description:tr(w.textAr,w.textEn),path:'/app/worlds/'+w.id,kind:tr('عالم','World')})),
+  ...allWorlds.map(w=>({key:'world'+w.id,title:localized(w,lang),description:tr(w.textAr,w.textEn),path:'/app/worlds/'+w.id,kind:tr('عالم','World')})),
   ...missions.map(m=>({key:m.id,title:localized(m,lang),description:tr(m.objectiveAr,m.objectiveEn),path:'/app/missions/'+m.id,kind:tr('مهمة','Mission')})),
   ...state.projects.map(p=>({key:'project'+p.id,title:p.title,description:p.body,path:'/app/projects/'+p.id,kind:tr('مشروع','Project')}))
  ].filter(item=>!needle||(item.title+' '+item.description).toLocaleLowerCase().includes(needle));
@@ -19,8 +20,8 @@ export function SearchPage({tr,lang,state,nav}){
 export function RewardsPage({tr,state,update,nav,backend,presentation=null}){
  const [serverRewards,setServerRewards]=useState(state.gamification||null);
  useEffect(()=>{if(backend===true)api('/gamification/progression').then(x=>{setServerRewards(x);update({gamification:x})}).catch(()=>{})},[backend]);
- const done=Object.keys(state.completed).length,xp=serverRewards?.xp??xpFromEvidence(state)+xpFromActivities(state.activities||[]);
- const badges=[{id:'first',title:tr('أول خطوة','First step'),symbol:'✦',earned:done>=1,reason:tr('أنهِ مهمة واحدة','Complete one mission')},{id:'curious',title:tr('عقل فضولي','Curious mind'),symbol:'✳',earned:done>=3,reason:tr('أنهِ 3 مهمات','Complete 3 missions')},{id:'maker',title:tr('صانع أفكار','Idea maker'),symbol:'✿',earned:state.projects.length>=1,reason:tr('احفظ مشروعًا','Save a project')},{id:'explorer',title:tr('مستكشف العوالم','World explorer'),symbol:'◈',earned:new Set(Object.keys(state.completed).map(id=>missions.find(m=>m.id===id)?.world).filter(Boolean)).size>=3,reason:tr('جرّب 3 عوالم','Try 3 worlds')}];
+ const done=finishedCount(state),xp=serverRewards?.xp??xpFromEvidence(state)+xpFromActivities(state.activities||[]);
+ const badges=[{id:'first',title:tr('أول خطوة','First step'),symbol:<Star size={30}/>,earned:done>=1,reason:tr('أنهِ مهمة واحدة','Complete one mission')},{id:'curious',title:tr('عقل فضولي','Curious mind'),symbol:<Lightbulb size={30}/>,earned:done>=3,reason:tr('أنهِ 3 مهمات','Complete 3 missions')},{id:'maker',title:tr('صانع أفكار','Idea maker'),symbol:<Hammer size={30}/>,earned:state.projects.length>=1,reason:tr('احفظ مشروعًا','Save a project')},{id:'explorer',title:tr('مستكشف العوالم','World explorer'),symbol:<Compass size={30}/>,earned:new Set([...Object.keys(state.completed).map(id=>missions.find(m=>m.id===id)?.world),...(state.finishedMissions||[]).map(m=>m.world)].filter(Boolean)).size>=3,reason:tr('جرّب 3 عوالم','Try 3 worlds')}];
  return <div className="app-content rewards-page"><span className="kicker">{tr('إنجازات تستحق الاحتفال','CELEBRATE YOUR GROWTH')}</span><h1>{tr('كل خطوة لها أثر.','Every step counts.')}</h1><p>{tr('الشارات تشجعك على الاستمرار، والإتقان يحتاج أدلة متنوعة ومراجعة.','Badges celebrate progress. Mastery still needs varied evidence and review.')}</p><div className="rewards-hero"><Star size={42}/><div><strong>{xp} XP</strong><span>{tr('المستوى','Level')} {serverRewards?.level||Math.floor(xp/250)+1} · {serverRewards?.coins??Math.floor(xp/25)} {tr('عملة تعلم','learning coins')}</span></div>{(!presentation||showsDayStreak(presentation))&&<><Flame size={36}/><strong>{serverRewards?.streak||0} {tr('يوم','day streak')}</strong></>}</div><div className="badge-grid">{badges.map(b=><div className={'badge-card '+(b.earned?'earned':'locked')} key={b.id}><div>{b.symbol}</div><strong>{b.title}</strong><small>{b.earned?tr('حصلت عليها','Earned'):b.reason}</small></div>)}</div><div className="onboard-note"><ShieldCheck size={18}/>{tr('لا توجد قائمة ترتيب عامة للأطفال أو شراء بمبالغ حقيقية.','There is no public child leaderboard or real-money reward shop.')}</div><button className="btn primary" onClick={()=>nav('/app/worlds')}>{tr('اكتشف مهمتك التالية','Find your next mission')} <ArrowLeft size={17}/></button></div>
 }
 
