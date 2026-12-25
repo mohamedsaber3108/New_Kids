@@ -2,6 +2,7 @@
 // sequences; for the level, a project plan, two situations and a simulation. The builder (build-missions.mjs) assembles the 16 missions of the level from it.
 // This file holds the shape and the checks. Nothing here calls a model; the bank is written by a person or by an agent and every rule below is checked by code.
 import {readFileSync} from 'node:fs';
+import {visualProblem} from '../../server/engines/activities/visual.mjs';
 
 const root = new URL('../../', import.meta.url);
 const json = rel => JSON.parse(readFileSync(new URL(rel, root), 'utf8'));
@@ -54,8 +55,10 @@ export function bankProblems(bank, {domain, level, cards = null} = {}) {
   if (!bank.skills || JSON.stringify(Object.keys(bank.skills).sort()) !== JSON.stringify(skillIds)) bad('skills must be exactly ' + skillIds.join(', '));
   const uniq = (list, label) => { if (new Set(list).size !== list.length) bad('duplicate ids in ' + label); };
 
+  for (const [i, x] of [...(bank.situations || []), ...(bank.simulation ? [bank.simulation] : [])].entries()) if (x.visual) { const v = visualProblem(x.visual); if (v) bad(`situations[${i}]: ${v}`); }
   for (const sid of skillIds) {
     const s = bank.skills?.[sid]; if (!s) continue;
+    for (const x of [...(s.scenarios || []), ...(s.statements || [])]) if (x.visual) { const v = visualProblem(x.visual); if (v) bad(`${sid}.${x.id}: ${v}`); }
     const t = (s.statements || []).filter(x => /^t\d+$/.test(x.id)), f = (s.statements || []).filter(x => /^f\d+$/.test(x.id));
     if (t.length !== COUNTS.statementsTrue || f.length !== COUNTS.statementsFalse || (s.statements || []).length !== 12) bad(`${sid}: need 6 true statements (t1..t6) and 6 false (f1..f6)`);
     uniq((s.statements || []).map(x => x.id), sid + ' statements');

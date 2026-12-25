@@ -173,7 +173,7 @@ export function buildLevel({domain, level, bank, briefs}) {
       const items = m.items.map(i => ({id: i.id, text: i.text}));
       const bins = {}; for (const t of m.targets) bins[t.id] = m.bins[t.id];
       mission(brief, 'situation', brief.skills, bi(m.title.ar, m.title.en), objective, 'guided_explore', [
-        {step: 'explore', say: m.stem, type: 'sort', payload: {type: 'sort', stem: m.stem, items: shuffled(items, seed + 'sim'), mode: 'bins', targets: m.targets.map(t => ({id: t.id, text: t.text}))}, hints: m.hints.slice(0, 2), key: {solution: {bins}}, ...simReasons(m)},
+        {step: 'explore', say: m.stem, type: 'sort', payload: {type: 'sort', stem: m.stem, items: shuffled(items, seed + 'sim'), mode: 'bins', targets: m.targets.map(t => ({id: t.id, text: t.text}))}, hints: m.hints.slice(0, 2), key: {solution: {bins}}, ...simReasons(m), ...(m.visual ? {visual: m.visual} : {})},
         {step: 'apply', ...recap(5, seed)},
         {step: 'apply', ...recap(6, seed)},
         {step: 'reflect', ...reflect(bank.skills[allSkills[2]].reflect[0], band)},

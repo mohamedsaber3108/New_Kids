@@ -70,6 +70,17 @@
      "wrong_why": {
       "ar": "لأن الأمر الواحد هو البرنامج كله.",
       "en": "Because one instruction is the whole program."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 4,
+       "now": 1
+      },
+      "alt": {
+       "ar": "4 خطوات بالترتيب، والخطوة 1 ملونة",
+       "en": "4 steps in order, step 1 is coloured"
+      }
      }
     },
     {
@@ -85,6 +96,16 @@
      "wrong_why": {
       "ar": "لأن الكمبيوتر يرتب الخطوات وحده.",
       "en": "Because the computer sorts the steps by itself."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب",
+       "en": "3 steps in order"
+      }
      }
     },
     {
@@ -115,6 +136,16 @@
      "wrong_why": {
       "ar": "لأنه يخمن الخطوة الناقصة من الصورة.",
       "en": "Because it guesses the missing step from the picture."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 4
+      },
+      "alt": {
+       "ar": "4 خطوات بالترتيب",
+       "en": "4 steps in order"
+      }
      }
     },
     {
@@ -145,6 +176,19 @@
      "wrong_why": {
       "ar": "لأن أهم قطعة تعمل أولا.",
       "en": "Because the most important block runs first."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "box"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت وصندوق",
+       "en": "The picture shows a robot and a box"
+      }
      }
     },
     {
@@ -175,6 +219,17 @@
      "wrong_why": {
       "ar": "لأن الكمبيوتر يريد توفير الوقت.",
       "en": "Because the computer wants to save time."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3,
+       "now": 1
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب، والخطوة 1 ملونة",
+       "en": "3 steps in order, step 1 is coloured"
+      }
      }
     },
     {
@@ -227,6 +282,16 @@
      "explain": {
       "ar": "الكمبيوتر بينفذ الخطوات واحدة ورا التانية بالترتيب.",
       "en": "The computer runs steps one after another, in order."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 4
+      },
+      "alt": {
+       "ar": "4 خطوات بالترتيب",
+       "en": "4 steps in order"
+      }
      }
     },
     {
@@ -262,6 +327,16 @@
      "explain": {
       "ar": "هو بيعمل المكتوب بس، وخطوة ناقصة بتعطل المهمة.",
       "en": "It does only what is written, so a missing step breaks it."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 4
+      },
+      "alt": {
+       "ar": "4 خطوات بالترتيب",
+       "en": "4 steps in order"
+      }
      }
     },
     {
@@ -297,6 +372,19 @@
      "explain": {
       "ar": "القطعتين قدام بيوصلوا للعربية وبعدين الشيل.",
       "en": "Two forward blocks reach the cart, then pick up runs."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "box"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت وصندوق",
+       "en": "The picture shows a robot and a box"
+      }
      }
     },
     {
@@ -332,6 +420,19 @@
      "explain": {
       "ar": "الماء بيتغلي الأول، وبعدين الصب.",
       "en": "Boil the water first, then pour."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "cup",
+        "house"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة كوب وبيت",
+       "en": "The picture shows a cup and a house"
+      }
      }
     },
     {
@@ -367,6 +468,16 @@
      "explain": {
       "ar": "وضع الخطوات بينور كل قطعة وهي شغالة.",
       "en": "Step mode lights up each block as it runs."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب",
+       "en": "3 steps in order"
+      }
      }
     },
     {
@@ -402,6 +513,17 @@
      "explain": {
       "ar": "القطعة 3 بتشتغل بس بعد ما 2 تخلص.",
       "en": "Block 3 runs only after block 2 is done."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3,
+       "now": 2
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب، والخطوة 2 ملونة",
+       "en": "3 steps in order, step 2 is coloured"
+      }
      }
     }
    ],
@@ -567,6 +689,19 @@
      "wrong_why": {
       "ar": "لأن المحل يقترب وحده.",
       "en": "Because the shop moves closer by itself."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "house"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت وبيت",
+       "en": "The picture shows a robot and a house"
+      }
      }
     },
     {
@@ -582,6 +717,18 @@
      "wrong_why": {
       "ar": "لأن اللف يحرك الروبوت 1 مربع.",
       "en": "Because turning moves the robot 1 square."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت",
+       "en": "The picture shows a robot"
+      }
      }
     },
     {
@@ -612,6 +759,16 @@
      "wrong_why": {
       "ar": "لأن القطع نفسها تعطي النتيجة نفسها دائما.",
       "en": "Because the same blocks always give the same result."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب",
+       "en": "3 steps in order"
+      }
      }
     },
     {
@@ -642,6 +799,19 @@
      "wrong_why": {
       "ar": "لأن للبرنامجين نفس القطع.",
       "en": "Because both programs have the same blocks."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "house"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت وبيت",
+       "en": "The picture shows a robot and a house"
+      }
      }
     },
     {
@@ -672,6 +842,19 @@
      "wrong_why": {
       "ar": "لأنه يمشي دائما لفوق.",
       "en": "Because it always moves up."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "box"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت وصندوق",
+       "en": "The picture shows a robot and a box"
+      }
      }
     },
     {
@@ -724,6 +907,16 @@
      "explain": {
       "ar": "الصابون وبعدين الشطف. الترتيب بيغير النتيجة.",
       "en": "Soap then rinse works. Order changes the result."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب",
+       "en": "3 steps in order"
+      }
      }
     },
     {
@@ -759,6 +952,16 @@
      "explain": {
       "ar": "القميص بيتلبس قبل الجاكيت.",
       "en": "The shirt goes on before the jacket."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب",
+       "en": "3 steps in order"
+      }
      }
     },
     {
@@ -794,6 +997,19 @@
      "explain": {
       "ar": "بيلف يمين الأول وبعدين يمشي 1 مربع، فيوصل المحل.",
       "en": "He turns right first, then moves 1 square to the shop."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "house"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت وبيت",
+       "en": "The picture shows a robot and a house"
+      }
      }
     },
     {
@@ -829,6 +1045,18 @@
      "explain": {
       "ar": "اللف بيغير الاتجاه بس، والمربع زي ما هو.",
       "en": "Turning changes direction only. The square stays the same."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت",
+       "en": "The picture shows a robot"
+      }
      }
     },
     {
@@ -864,6 +1092,16 @@
      "explain": {
       "ar": "تشغيل البرنامجين بيوضح إن الترتيب بيغير المكان.",
       "en": "Running both shows that order changes the place."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 3
+      },
+      "alt": {
+       "ar": "3 خطوات بالترتيب",
+       "en": "3 steps in order"
+      }
      }
     },
     {
@@ -899,6 +1137,16 @@
      "explain": {
       "ar": "تغيير ترتيب نفس القطع ممكن يصلح البرنامج.",
       "en": "Reordering the same blocks can fix the program."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 4
+      },
+      "alt": {
+       "ar": "4 خطوات بالترتيب",
+       "en": "4 steps in order"
+      }
      }
     }
    ],
@@ -1057,6 +1305,19 @@
      "wrong_why": {
       "ar": "لأن كل سهم يعد مرتين.",
       "en": "Because each arrow counts twice."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        3,
+        2
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 3 و2",
+       "en": "Groups of dots: 3 and 2"
+      }
      }
     },
     {
@@ -1072,6 +1333,18 @@
      "wrong_why": {
       "ar": "لأن السهم يخبر الروبوت أن يلف أولا.",
       "en": "Because an arrow tells the robot to turn first."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت",
+       "en": "The picture shows a robot"
+      }
      }
     },
     {
@@ -1102,6 +1375,17 @@
      "wrong_why": {
       "ar": "لأن الروبوت واقف عليه بالفعل.",
       "en": "Because the robot is already standing on it."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 4,
+       "now": 1
+      },
+      "alt": {
+       "ar": "4 خطوات بالترتيب، والخطوة 1 ملونة",
+       "en": "4 steps in order, step 1 is coloured"
+      }
      }
     },
     {
@@ -1132,6 +1416,19 @@
      "wrong_why": {
       "ar": "لأننا نضيف سهما لمربع البداية.",
       "en": "Because we add one arrow for the start square."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        3,
+        2
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 3 و2",
+       "en": "Groups of dots: 3 and 2"
+      }
      }
     },
     {
@@ -1162,6 +1459,18 @@
      "wrong_why": {
       "ar": "لأن الروبوت ينظر دائما لفوق.",
       "en": "Because the robot always looks up."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت",
+       "en": "The picture shows a robot"
+      }
      }
     },
     {
@@ -1214,6 +1523,19 @@
      "explain": {
       "ar": "كل سهم ← بيحركه 1 مربع شمال، فنحتاج 2.",
       "en": "Each ← moves it 1 square left, so we need 2."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "box",
+        "robot"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة صندوق وروبوت",
+       "en": "The picture shows a box and a robot"
+      }
      }
     },
     {
@@ -1249,6 +1571,16 @@
      "explain": {
       "ar": "سهم لكل مربع، يعني 4 أسهم يمين.",
       "en": "One arrow per square, so 4 right arrows."
+     },
+     "visual": {
+      "type": "flow",
+      "data": {
+       "steps": 5
+      },
+      "alt": {
+       "ar": "5 خطوات بالترتيب",
+       "en": "5 steps in order"
+      }
      }
     },
     {
@@ -1284,6 +1616,19 @@
      "explain": {
       "ar": "بنحط الصباع على البداية ونقول صفر، وبعدين واحد للقفزة الأولى.",
       "en": "Finger on the start says zero, then one for the first jump."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "box"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت وصندوق",
+       "en": "The picture shows a robot and a box"
+      }
      }
     },
     {
@@ -1319,6 +1664,19 @@
      "explain": {
       "ar": "3 يمين و2 فوق يعني 5 أسهم.",
       "en": "3 right and 2 up make 5 arrows."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        3,
+        2
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 3 و2",
+       "en": "Groups of dots: 3 and 2"
+      }
      }
     },
     {
@@ -1354,6 +1712,20 @@
      "explain": {
       "ar": "طريقين مختلفين بيوصلوا للهدف نفسه.",
       "en": "Two different paths can reach the same target."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "robot",
+        "tree",
+        "house"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة روبوت، شجرة وبيت",
+       "en": "The picture shows a robot, a tree and a house"
+      }
      }
     },
     {
@@ -1389,6 +1761,19 @@
      "explain": {
       "ar": "الأسهم الدقيقة بتوصف الطريق زي الخريطة.",
       "en": "Exact arrows describe the way like a map."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "child",
+        "house"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة طفل وبيت",
+       "en": "The picture shows a child and a house"
+      }
      }
     }
    ],
@@ -1575,6 +1960,20 @@
    "explain": {
     "ar": "الترتيب بيغير مكان الوصول، فنرتب القطع من جديد.",
     "en": "Order changes where the robot ends, so we reorder the blocks."
+   },
+   "visual": {
+    "type": "scene",
+    "data": {
+     "objects": [
+      "robot",
+      "tree",
+      "house"
+     ]
+    },
+    "alt": {
+     "ar": "في الصورة روبوت، شجرة وبيت",
+     "en": "The picture shows a robot, a tree and a house"
+    }
    }
   },
   {
@@ -1614,6 +2013,17 @@
    "explain": {
     "ar": "بنعد القفزات، والبداية صفر.",
     "en": "We count jumps, and the start is zero."
+   },
+   "visual": {
+    "type": "flow",
+    "data": {
+     "steps": 4,
+     "now": 1
+    },
+    "alt": {
+     "ar": "4 خطوات بالترتيب، والخطوة 1 ملونة",
+     "en": "4 steps in order, step 1 is coloured"
+    }
    }
   }
  ],
@@ -1707,6 +2117,16 @@
     "ar": "فكر فيما يفعله الروبوت وأين يمشي.",
     "en": "Think about what the robot does and where it goes."
    }
-  ]
+  ],
+  "visual": {
+   "type": "flow",
+   "data": {
+    "steps": 4
+   },
+   "alt": {
+    "ar": "4 خطوات بالترتيب",
+    "en": "4 steps in order"
+   }
+  }
  }
 }

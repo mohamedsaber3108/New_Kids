@@ -161,6 +161,7 @@ const FLAGS = {
   GUARDIAN_MANUAL_APPROVAL: ['موافقة يدوية على كل ولي أمر جديد (بدل التحقق بالبريد)', 'A staff member approves every new parent by hand (instead of the email link)'],
   PAYMENTS_ENABLED: ['فتح الدفع والباقات (الأسرة المجانية تلعب المستوى 1 فقط)', 'Open payments and plans (a free family plays level 1 only)'],
   CHILD_CONSENT_STEP: ['إقرار ولي الأمر وكلمة السر عند إضافة طفل', 'The parent ticks a box and types the password again to add a child'],
+  PLAYER_V3: ['شاشة المهمة الجديدة: لمس ورسومات وشرح بعد كل إجابة', 'The new mission page: touch, pictures and a reason after every answer'],
   CMS_FOUR_EYES: ['مراجع ثانٍ إلزامي قبل نشر المحتوى', 'A second person must review content before it is published'],
 };
 

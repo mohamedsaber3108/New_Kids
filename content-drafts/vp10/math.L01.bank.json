@@ -70,6 +70,23 @@
      "wrong_why": {
       "ar": "كل قفزة تزيد 1.",
       "en": "Each jump adds 1."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 0,
+       "max": 60,
+       "step": 10,
+       "marks": [
+        10,
+        20,
+        30
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 0 إلى 60، وعليه علامة عند 10، 20 و30",
+       "en": "A number line from 0 to 60, marked at 10, 20 and 30"
+      }
      }
     },
     {
@@ -85,6 +102,21 @@
      "wrong_why": {
       "ar": "لأن رقم الآحاد يتغير في كل قفزة.",
       "en": "Because the ones digit changes in each jump."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 3,
+       "max": 53,
+       "step": 10,
+       "marks": [
+        3
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 3 إلى 53، وعليه علامة عند 3",
+       "en": "A number line from 3 to 53, marked at 3"
+      }
      }
     },
     {
@@ -115,6 +147,22 @@
      "wrong_why": {
       "ar": "لأن الأرقام المتروكة يجب أن تقال.",
       "en": "Because the skipped numbers must be said."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 0,
+       "max": 30,
+       "step": 5,
+       "marks": [
+        5,
+        10
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 0 إلى 30، وعليه علامة عند 5 و10",
+       "en": "A number line from 0 to 30, marked at 5 and 10"
+      }
      }
     },
     {
@@ -145,6 +193,22 @@
      "wrong_why": {
       "ar": "لأننا نزيد 2 في النهاية.",
       "en": "Because we add 2 more at the end."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 2، 2، 2، 2 و2",
+       "en": "Groups of dots: 2, 2, 2, 2 and 2"
+      }
      }
     },
     {
@@ -175,6 +239,21 @@
      "wrong_why": {
       "ar": "لأن العد بـ 10 يبدأ من 10 فقط.",
       "en": "Because counting by 10s must start at 10."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 3,
+       "max": 53,
+       "step": 10,
+       "marks": [
+        3
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 3 إلى 53، وعليه علامة عند 3",
+       "en": "A number line from 3 to 53, marked at 3"
+      }
      }
     },
     {
@@ -227,6 +306,21 @@
      "explain": {
       "ar": "4 قفزات بـ 5: 5، 10، 15، 20. المجموع 20.",
       "en": "4 jumps of 5: 5, 10, 15, 20. The total is 20."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        5,
+        5,
+        5,
+        5
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 5، 5، 5 و5",
+       "en": "Groups of dots: 5, 5, 5 and 5"
+      }
      }
     },
     {
@@ -262,6 +356,22 @@
      "explain": {
       "ar": "5 أزواج تعني 5 قفزات بـ 2: 2، 4، 6، 8، 10.",
       "en": "5 pairs mean 5 jumps of 2: 2, 4, 6, 8, 10."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 2، 2، 2، 2 و2",
+       "en": "Groups of dots: 2, 2, 2, 2 and 2"
+      }
      }
     },
     {
@@ -297,6 +407,21 @@
      "explain": {
       "ar": "نعد بـ 5: 5 ثم 10. كل قفزة تزيد 5.",
       "en": "Counting by 5s: 5, then 10. Each jump adds 5."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 0,
+       "max": 30,
+       "step": 5,
+       "marks": [
+        5
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 0 إلى 30، وعليه علامة عند 5",
+       "en": "A number line from 0 to 30, marked at 5"
+      }
      }
     },
     {
@@ -332,6 +457,21 @@
      "explain": {
       "ar": "نعد كل كرة مرة واحدة. نضع علامة على كل كرة نعدها.",
       "en": "We count each ball once. Mark each ball as you count it."
+     },
+     "visual": {
+      "type": "scene",
+      "data": {
+       "objects": [
+        "ball",
+        "ball",
+        "ball",
+        "ball"
+       ]
+      },
+      "alt": {
+       "ar": "في الصورة كرة، كرة، كرة وكرة",
+       "en": "The picture shows a ball, a ball, a ball and a ball"
+      }
      }
     },
     {
@@ -367,6 +507,22 @@
      "explain": {
       "ar": "من 13 نزيد 10 فنصل إلى 23.",
       "en": "From 13 we add 10 and reach 23."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 3,
+       "max": 53,
+       "step": 10,
+       "marks": [
+        3,
+        13
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 3 إلى 53، وعليه علامة عند 3 و13",
+       "en": "A number line from 3 to 53, marked at 3 and 13"
+      }
      }
     },
     {
@@ -402,6 +558,23 @@
      "explain": {
       "ar": "6 قفزات بـ 2: 2، 4، 6، 8، 10، 12.",
       "en": "6 jumps of 2: 2, 4, 6, 8, 10, 12."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 2، 2، 2، 2، 2 و2",
+       "en": "Groups of dots: 2, 2, 2, 2, 2 and 2"
+      }
      }
     }
    ],
@@ -567,6 +740,21 @@
      "wrong_why": {
       "ar": "لأن 3 عشرات و6 آحاد تساوي 9.",
       "en": "Because 3 tens and 6 ones make 9."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        10,
+        6
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10، 10 و6",
+       "en": "Groups of dots: 10, 10, 10 and 6"
+      }
      }
     },
     {
@@ -582,6 +770,21 @@
      "wrong_why": {
       "ar": "لأن 7 هو أكبر رقم في العدد.",
       "en": "Because 7 is the biggest digit."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 0,
+       "max": 100,
+       "step": 10,
+       "marks": [
+        74
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 0 إلى 100، وعليه علامة عند 74",
+       "en": "A number line from 0 to 100, marked at 74"
+      }
      }
     },
     {
@@ -612,6 +815,22 @@
      "wrong_why": {
       "ar": "لأن كل رقم قيمته مثل شكله.",
       "en": "Because every digit is worth itself."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        10,
+        10,
+        7
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10، 10، 10 و7",
+       "en": "Groups of dots: 10, 10, 10, 10 and 7"
+      }
      }
     },
     {
@@ -642,6 +861,22 @@
      "wrong_why": {
       "ar": "لأننا نكتب الأرقام بترتيب نطقها.",
       "en": "Because we write digits in the order we say them."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        10,
+        10,
+        7
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10، 10، 10 و7",
+       "en": "Groups of dots: 10, 10, 10, 10 and 7"
+      }
      }
     },
     {
@@ -672,6 +907,21 @@
      "wrong_why": {
       "ar": "لأننا نجمع 3 و6.",
       "en": "Because we add 3 and 6."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        10,
+        6
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10، 10 و6",
+       "en": "Groups of dots: 10, 10, 10 and 6"
+      }
      }
     },
     {
@@ -724,6 +974,22 @@
      "explain": {
       "ar": "4 عشرات و7 آحاد: 40 + 7 = 47.",
       "en": "4 tens and 7 ones: 40 + 7 = 47."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        10,
+        10,
+        7
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10، 10، 10 و7",
+       "en": "Groups of dots: 10, 10, 10, 10 and 7"
+      }
      }
     },
     {
@@ -759,6 +1025,21 @@
      "explain": {
       "ar": "الرقم 6 على اليسار. هو 6 عشرات، أي 60.",
       "en": "The 6 is on the left. It is 6 tens, or 60."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 0,
+       "max": 100,
+       "step": 10,
+       "marks": [
+        68
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 0 إلى 100، وعليه علامة عند 68",
+       "en": "A number line from 0 to 100, marked at 68"
+      }
      }
     },
     {
@@ -794,6 +1075,23 @@
      "explain": {
       "ar": "5 من العشرات هي 50، ومعها 2 من الآحاد: 52.",
       "en": "5 tens is 50, plus 2 ones: 52."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        2
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10، 10، 10، 10 و2",
+       "en": "Groups of dots: 10, 10, 10, 10, 10 and 2"
+      }
      }
     },
     {
@@ -829,6 +1127,21 @@
      "explain": {
       "ar": "نكتب العشرات على اليسار، فرقم العشرات هو 8.",
       "en": "We write tens on the left, so the tens digit is 8."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 0,
+       "max": 100,
+       "step": 10,
+       "marks": [
+        83
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 0 إلى 100، وعليه علامة عند 83",
+       "en": "A number line from 0 to 100, marked at 83"
+      }
      }
     },
     {
@@ -864,6 +1177,21 @@
      "explain": {
       "ar": "35 هي 3 عشرات و5 آحاد.",
       "en": "35 is 3 tens and 5 ones."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        10,
+        5
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10، 10 و5",
+       "en": "Groups of dots: 10, 10, 10 and 5"
+      }
      }
     },
     {
@@ -899,6 +1227,20 @@
      "explain": {
       "ar": "2 من العشرات هي 20، ومعها 9 من الآحاد: 29.",
       "en": "2 tens is 20, plus 9 ones: 29."
+     },
+     "visual": {
+      "type": "groups",
+      "data": {
+       "groups": [
+        10,
+        10,
+        9
+       ]
+      },
+      "alt": {
+       "ar": "مجموعات نقط: 10، 10 و9",
+       "en": "Groups of dots: 10, 10 and 9"
+      }
      }
     }
    ],
@@ -1071,6 +1413,17 @@
      "wrong_why": {
       "ar": "لأن الطرف المدبب يواجه العدد الأكبر.",
       "en": "Because the pointed end faces the greater number."
+     },
+     "visual": {
+      "type": "balance",
+      "data": {
+       "left": 5,
+       "right": 3
+      },
+      "alt": {
+       "ar": "ميزان عليه 5 مكعبات في جهة و3 في الأخرى",
+       "en": "A balance with 5 cubes on one side and 3 on the other"
+      }
      }
     },
     {
@@ -1086,6 +1439,22 @@
      "wrong_why": {
       "ar": "لأن العشرات المتساوية تعني عددين متساويين.",
       "en": "Because equal tens mean equal numbers."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 30,
+       "max": 40,
+       "step": 1,
+       "marks": [
+        34,
+        38
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 30 إلى 40، وعليه علامة عند 34 و38",
+       "en": "A number line from 30 to 40, marked at 34 and 38"
+      }
      }
     },
     {
@@ -1116,6 +1485,22 @@
      "wrong_why": {
       "ar": "لأن رقم الآحاد يقرر أولا.",
       "en": "Because the ones digit decides first."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 30,
+       "max": 50,
+       "step": 1,
+       "marks": [
+        39,
+        41
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 30 إلى 50، وعليه علامة عند 39 و41",
+       "en": "A number line from 30 to 50, marked at 39 and 41"
+      }
      }
     },
     {
@@ -1146,6 +1531,22 @@
      "wrong_why": {
       "ar": "لأن الرقم 2 أصغر من الرقم 9.",
       "en": "Because 2 is smaller than 9."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 40,
+       "max": 60,
+       "step": 1,
+       "marks": [
+        49,
+        52
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 40 إلى 60، وعليه علامة عند 49 و52",
+       "en": "A number line from 40 to 60, marked at 49 and 52"
+      }
      }
     },
     {
@@ -1176,6 +1577,19 @@
      "wrong_why": {
       "ar": "لأن العلامة تشير إلى 39.",
       "en": "Because the sign points to 39."
+     },
+     "visual": {
+      "type": "bars",
+      "data": {
+       "bars": [
+        41,
+        39
+       ]
+      },
+      "alt": {
+       "ar": "أعمدة طولها 41 و39",
+       "en": "Bars of 41 and 39"
+      }
      }
     },
     {
@@ -1228,6 +1642,19 @@
      "explain": {
       "ar": "العشرات متساوية، فنقارن الآحاد: 2 < 5.",
       "en": "The tens are equal, so we compare ones: 2 < 5."
+     },
+     "visual": {
+      "type": "bars",
+      "data": {
+       "bars": [
+        15,
+        12
+       ]
+      },
+      "alt": {
+       "ar": "أعمدة طولها 15 و12",
+       "en": "Bars of 15 and 12"
+      }
      }
     },
     {
@@ -1263,6 +1690,19 @@
      "explain": {
       "ar": "41 فيه 4 عشرات و39 فيه 3. لذلك 41 > 39.",
       "en": "41 has 4 tens, 39 has 3. So 41 > 39."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 0,
+       "max": 100,
+       "step": 10,
+       "marks": []
+      },
+      "alt": {
+       "ar": "خط أعداد من 0 إلى 100",
+       "en": "A number line from 0 to 100"
+      }
      }
     },
     {
@@ -1298,6 +1738,22 @@
      "explain": {
       "ar": "العشرات متساوية. الآحاد: 6 > 2، فـ 56 > 52.",
       "en": "The tens are equal. Ones: 6 > 2, so 56 > 52."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 50,
+       "max": 60,
+       "step": 1,
+       "marks": [
+        52,
+        56
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 50 إلى 60، وعليه علامة عند 52 و56",
+       "en": "A number line from 50 to 60, marked at 52 and 56"
+      }
      }
     },
     {
@@ -1333,6 +1789,22 @@
      "explain": {
       "ar": "نقارن العشرات أولا: 3 عشرات أكثر من 2.",
       "en": "Compare the tens first: 3 tens is more than 2."
+     },
+     "visual": {
+      "type": "number_line",
+      "data": {
+       "min": 20,
+       "max": 40,
+       "step": 1,
+       "marks": [
+        28,
+        31
+       ]
+      },
+      "alt": {
+       "ar": "خط أعداد من 20 إلى 40، وعليه علامة عند 28 و31",
+       "en": "A number line from 20 to 40, marked at 28 and 31"
+      }
      }
     },
     {
@@ -1368,6 +1840,19 @@
      "explain": {
       "ar": "نبدأ بالعدد الأول: 41 أكبر من 39.",
       "en": "Start with the first number: 41 is greater than 39."
+     },
+     "visual": {
+      "type": "bars",
+      "data": {
+       "bars": [
+        41,
+        39
+       ]
+      },
+      "alt": {
+       "ar": "أعمدة طولها 41 و39",
+       "en": "Bars of 41 and 39"
+      }
      }
     },
     {
@@ -1403,6 +1888,19 @@
      "explain": {
       "ar": "الجانب العريض يواجه العدد الأكبر.",
       "en": "The wide side faces the greater number."
+     },
+     "visual": {
+      "type": "bars",
+      "data": {
+       "bars": [
+        7,
+        4
+       ]
+      },
+      "alt": {
+       "ar": "أعمدة طولها 7 و4",
+       "en": "Bars of 7 and 4"
+      }
      }
     }
    ],
@@ -1589,6 +2087,22 @@
    "explain": {
     "ar": "10، 20، 30، 40 ثم 3 زيادة: 43.",
     "en": "10, 20, 30, 40 and 3 more make 43."
+   },
+   "visual": {
+    "type": "groups",
+    "data": {
+     "groups": [
+      10,
+      10,
+      10,
+      10,
+      3
+     ]
+    },
+    "alt": {
+     "ar": "مجموعات نقط: 10، 10، 10، 10 و3",
+     "en": "Groups of dots: 10, 10, 10, 10 and 3"
+    }
    }
   },
   {
@@ -1628,6 +2142,20 @@
    "explain": {
     "ar": "2 من القفزات بـ 5 = 10، و12 > 10: ب أكثر.",
     "en": "2 jumps of 5 reach 10. 12 > 10, so B has more."
+   },
+   "visual": {
+    "type": "groups",
+    "data": {
+     "groups": [
+      5,
+      5,
+      12
+     ]
+    },
+    "alt": {
+     "ar": "مجموعات نقط: 5، 5 و12",
+     "en": "Groups of dots: 5, 5 and 12"
+    }
    }
   }
  ],
@@ -1721,6 +2249,19 @@
     "ar": "ابن العدد من العشرات والآحاد ثم راجعه.",
     "en": "Build the number from tens and ones, then check it."
    }
-  ]
+  ],
+  "visual": {
+   "type": "number_line",
+   "data": {
+    "min": 0,
+    "max": 100,
+    "step": 10,
+    "marks": []
+   },
+   "alt": {
+    "ar": "خط أعداد من 0 إلى 100",
+    "en": "A number line from 0 to 100"
+   }
+  }
  }
 }

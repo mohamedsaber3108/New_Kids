@@ -5,6 +5,7 @@ import {Character, lookForAge} from '../ui/Companion';
 import {companions} from '../data';
 import {streakWords} from '../streak-words.js';
 import {api} from '../api.js';
+import {MissionPlayerV3} from './player3.jsx';
 import './mission-player-v2.css';
 
 function Choice({options, value, onChange, multi = false, lang, name, ariaLabel}) {
@@ -172,7 +173,40 @@ const guideOf = mission => companions.find(c => c.id === mission.companion) || c
 
 // `trial` (VP-2): {renderDone(missionId), base?, query?} plays a mission without an account: other routes, nothing stored, progress kept by the page that owns the trial.
 // VP-8: the admin preview as a child uses the same prop with base '/admin/preview' and the band in `query`.
-export function MissionPlayerV2({tr, lang, missionId, nav, trial, onFinished}) {
+// VP-22: the flag PLAYER_V3 chooses the player. The answer of the server is kept for the life of the page.
+let playerFlag = null;
+export function MissionPlayerV2(props) {
+  const [v3, setV3] = useState(playerFlag);
+  useEffect(() => { if (playerFlag === null) api('/config').then(c => { playerFlag = !!c.playerV3; }, () => { /* no answer: the first player */ }).then(() => setV3(!!playerFlag)); }, []);
+  if (v3 === null) return <p role="status">{props.tr('نحمّل المهمة…', 'Loading the mission…')}</p>;
+  return v3 ? <MissionPlayerV3 {...props}/> : <MissionPlayerFirst {...props}/>;
+}
+
+/** VP-3: with payments open, a mission beyond the free level shows a calm lock. The child is told to ask a parent; only a parent can pay. */
+export function MissionLocked({tr, nav}) {
+  const heading = useRef(null);
+  useEffect(() => { heading.current?.focus(); }, []);
+  return <div className="mv2-lock" role="status"><h2 ref={heading} tabIndex={-1}>{tr('هذه المهمة تفتح مع باقة', 'This mission opens with a plan')}</h2><p>{tr('اطلب من أحد والديك أن يفتح لك كل المستويات.', 'Ask a parent to open all the levels for you.')}</p><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div>;
+}
+
+/** VP-7: the mission is finished: the day so far and the next step (a child account only; a trial has its own end). */
+export function MissionDone({tr, lang, nav, mission, onFinished}) {
+  const [after, setAfter] = useState(null);
+  const heading = useRef(null);
+  useEffect(() => {
+    let live = true;
+    heading.current?.focus();
+    onFinished?.(); // XP, badges and progress of the account are read again
+    api('/learner/today').then(t => { if (live) setAfter(t); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return <div className="mv2-done"><Character person={guideOf(mission)} size="lg" look={lookForAge(mission.band)} mood="happy"/><h2 ref={heading} tabIndex={-1}>{tr('أكملت المهمة!', 'Mission complete!')}</h2>
+    {after && <p className="mv2-reward" data-testid="reward">{tr('مهمات اليوم', 'Missions today')}: <bdi dir="ltr">{after.goal.count} / {after.goal.target}</bdi>{after.streak > 0 ? <> · <bdi dir="ltr">{after.streak}</bdi> {streakWords(after.streak, tr)}</> : null}</p>}
+    {after?.plan && <div className="mv2-next" data-testid="next-step"><p>{tr('الخطوة التالية', 'Next step')}: <strong>{lang === 'ar' ? after.plan.title.ar : after.plan.title.en}</strong></p><button className="btn primary" onClick={() => nav('/app/missions/v2/' + after.plan.id)}>{tr('ابدأ', 'Start')}</button></div>}
+    <div className="mv2-actions"><button className="btn outline" onClick={() => nav('/app')}>{tr('بيتي', 'My home')}</button><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div></div>;
+}
+
+function MissionPlayerFirst({tr, lang, missionId, nav, trial, onFinished}) {
   const [mission, setMission] = useState(null);
   const [stepN, setStepN] = useState(1);
   const [response, setResponse] = useState(null);
@@ -184,7 +218,6 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial, onFinished}) {
   const [error, setError] = useState('');
   const [loadError, setLoadError] = useState('');
   const [locked, setLocked] = useState(false);
-  const [after, setAfter] = useState(null);
   const headingRef = useRef(null);
   const seenStep = useRef(null);
   // Keyboard and screen reader: when the step changes or the mission ends, focus moves to the new heading so it is read out (not on the first load).
@@ -193,15 +226,6 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial, onFinished}) {
     if (seenStep.current !== null && seenStep.current !== stepN + (done ? 'x' : '')) headingRef.current?.focus();
     seenStep.current = stepN + (done ? 'x' : '');
   }, [stepN, done, mission]);
-  useEffect(() => { if (locked) headingRef.current?.focus(); }, [locked]);
-  // VP-7: when the mission is finished, ask for the next step and the day so far (a child account only; a trial has none)
-  useEffect(() => {
-    if (!done || trial) return undefined;
-    let live = true;
-    onFinished?.(); // XP, badges and progress of the account are read again
-    api('/learner/today').then(t => { if (live) setAfter(t); }).catch(() => {});
-    return () => { live = false; };
-  }, [done]);
 
   useEffect(() => {
     let live = true;
@@ -223,16 +247,12 @@ export function MissionPlayerV2({tr, lang, missionId, nav, trial, onFinished}) {
     return () => { live = false; };
   }, [missionId]);
 
-  // VP-3: with payments open, a mission beyond the free level shows a calm lock. The child is told to ask a parent; only a parent can pay.
-  if (locked) return <div className="mv2-lock" role="status"><h2 ref={headingRef} tabIndex={-1}>{tr('هذه المهمة تفتح مع باقة', 'This mission opens with a plan')}</h2><p>{tr('اطلب من أحد والديك أن يفتح لك كل المستويات.', 'Ask a parent to open all the levels for you.')}</p><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div>;
+  if (locked) return <MissionLocked tr={tr} nav={nav}/>;
   if (loadError) return <p role="alert">{loadError}</p>;
   if (!mission) return <p role="status">{tr('نحمّل المهمة…', 'Loading the mission…')}</p>;
   const step = mission.steps.find(s => s.n === stepN);
   if ((done || !step) && trial) return <div className="mv2-done">{trial.renderDone(missionId)}</div>;
-  if (done || !step) return <div className="mv2-done"><Character person={guideOf(mission)} size="lg" look={lookForAge(mission.band)} mood="happy"/><h2 ref={headingRef} tabIndex={-1}>{tr('أكملت المهمة!', 'Mission complete!')}</h2>
-    {after && <p className="mv2-reward" data-testid="reward">{tr('مهمات اليوم', 'Missions today')}: <bdi dir="ltr">{after.goal.count} / {after.goal.target}</bdi>{after.streak > 0 ? <> · <bdi dir="ltr">{after.streak}</bdi> {streakWords(after.streak, tr)}</> : null}</p>}
-    {after?.plan && <div className="mv2-next" data-testid="next-step"><p>{tr('الخطوة التالية', 'Next step')}: <strong>{lang === 'ar' ? after.plan.title.ar : after.plan.title.en}</strong></p><button className="btn primary" onClick={() => nav('/app/missions/v2/' + after.plan.id)}>{tr('ابدأ', 'Start')}</button></div>}
-    <div className="mv2-actions"><button className="btn outline" onClick={() => nav('/app')}>{tr('بيتي', 'My home')}</button><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div></div>;
+  if (done || !step) return <MissionDone {...{tr, lang, nav, mission, onFinished}}/>;
 
   async function submit() {
     setError('');
