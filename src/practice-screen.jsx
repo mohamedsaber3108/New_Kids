@@ -6,7 +6,7 @@ import {api} from './api.js';
 import {Activity} from './mission-player-v2/index.jsx';
 import {Character} from './ui/Companion.jsx';
 import {companions} from './data';
-import {usePlay} from './play-config.js';
+import {usePlay} from './mission-player-v2/play-config.js';
 import './practice-screen.css';
 
 const SKILL = /^[a-z]+\.L\d\d\.s\d$/;

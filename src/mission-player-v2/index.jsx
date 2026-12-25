@@ -4,7 +4,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Character, lookForAge} from '../ui/Companion';
 import {companions} from '../data';
 import {streakWords} from '../streak-words.js';
-import {usePlay} from '../play-config.js';
+import {usePlay} from './play-config.js';
 import {api} from '../api.js';
 import {MissionPlayerV3} from './player3.jsx';
 import './mission-player-v2.css';

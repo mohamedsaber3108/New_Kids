@@ -10,7 +10,7 @@ import {Visual} from '../visuals/index.jsx';
 import {autoRead, readAloud, stopReading, useDeviceVoice} from '../read-aloud.js';
 import {Activity, MissionDone, MissionLocked} from './index.jsx';
 import {Build, Fields, Match, Order, Sort} from './touch.jsx';
-import {usePlay} from '../play-config.js';
+import {usePlay} from './play-config.js';
 import './player3.css';
 
 const TOUCH = {sort: Sort, categorize_table: Sort, match: Match, order: Order, timeline: Order, rank: Order, parsons: Order, sentence_puzzle: Build, argument_puzzle: Build, equation_build: Build, pattern_build: Build, write_short: Fields, plan_builder: Fields};
