@@ -31,6 +31,11 @@ All flags are OFF except `VOICE_PLAYBACK`. Turn one on only when you are ready f
 | `PEDAGOGY_INTERLEAVED` | F | Mixed practice of old and new skills may set the order of steps | 1. Turn on. 2. Open a mission in a skill the child has met before. 3. Compare `pedagogy.order` with the flag off | Turn OFF |
 | `PEDAGOGY_PROJECT` | F | The method "project" may set the order of steps for a child who has the skill | 1. Turn on. 2. Open a project mission for a child who passed the level skills. 3. Compare `pedagogy.order` | Turn OFF: falls back to mixed practice, then plain order |
 | `PLAYER_V3` | F | The new mission page: only the mission on the screen, touch in place of lists, pictures in level 1, the reason after every answer, one like it after two misses, and a speaker button when the device has a voice | 1. Turn on. 2. In the demo family open a level 1 mission as the child of 7, on a phone. 3. Answer wrong twice, read the reason, then finish the mission | Turn OFF: the first player is back at the next page load, nothing is lost |
+| `HINT_LADDER` | F | Three help steps for a stuck child on the new mission page | 1. Turn on with PLAYER_V3. 2. Miss a mission twice. 3. Request help and check the three stages | Turn OFF: help returns to the normal single action |
+| `CONFIDENCE_TAP` | F | An optional confidence question after an answer | 1. Turn on. 2. Answer a mission. 3. Check the confidence question and saved response | Turn OFF: no confidence question appears |
+| `MISTAKE_CARDS` | F | A child can keep a mistake and review it later | 1. Turn on. 2. Make and save a mistake. 3. Open the mistakes page and review it | Turn OFF: no new mistake cards are created |
+| `AZOUZ_MISTAKE` | F | Azouz shows a practice mistake for the child to find | 1. Turn on with GENERATED_PRACTICE. 2. Open eligible practice. 3. Check the mistake game | Turn OFF: generated practice stays unchanged |
+| `TEACH_BACK` | F | The child explains the idea to a grown-up after a mission | 1. Turn on. 2. Finish a mission. 3. Check the teach-back prompt | Turn OFF: no teach-back prompt appears |
 | `VOICE_PLAYBACK` | F | ON now: the browser reads questions aloud (browser voice; no audio is stored) | 1. Open a mission, press the speaker | Turn OFF: the speaker buttons go |
 
 ## The order we suggest

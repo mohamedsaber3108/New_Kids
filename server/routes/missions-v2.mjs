@@ -1,4 +1,5 @@
 // T014 (P-34): schema_version >= 2 mission runtime routes. Keys never leave this module's callers.
+import {ladderFor, nearExample, STAGES} from '../engines/activities/help.mjs';
 import {getMission, isV2, missionPublic, scoreStep, resumeStep, hintFor, stepOf} from '../engines/activities/runtime.mjs';
 import {RESTARTED} from '../engines/finished-missions.mjs';
 import {reasonFor, similarPublic, similarTo} from '../engines/activities/reason.mjs';
@@ -68,7 +69,7 @@ function stepRow(db, learnerId, missionId, step) {
 
 /** h: db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited */
 export async function handleMissionV2Routes(h) {
-  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited, planGate, playerV3} = h;
+  const {db, s, method, p, req, res, json, fail, body, requireRole, now, emit, id, privateInfo, limited, planGate, playerV3, hintLadder} = h;
   // VP-3: with payments open, a free family plays level 1 only. The answer names the plan that opens the mission; nothing else changes.
   const locked = (res, mission) => { const g = planGate ? planGate(mission.level) : {ok: true}; if (g.ok) return false; json(res, 403, {error: 'plan_required', needs: g.needs}); return true; };
   if (method === 'POST' && p === '/api/hints') {
@@ -82,8 +83,11 @@ export async function handleMissionV2Routes(h) {
     if (!Number.isInteger(stepN) || stepN < 1 || !mission.steps.some(x => x.n === stepN)) return fail(res, 400, 'invalid_step'), true;
     const row = stepRow(db, s.learner_id, mission.id, stepN);
     const used = row?.hints_used || 0;
-    const hint = hintFor(mission, stepN, used);
-    if (!hint) return json(res, 200, {rung: null, text: null}), true;
+    // VP-16: "explain it another way" shows a second example. It is free: it takes no stage of help.
+    if (hintLadder && b.another === true) return json(res, 200, used ? nearExample(mission, stepN, 1) || {text: null} : {text: null}), true;
+    const hint = hintLadder ? ladderFor(mission, stepN, used, row?.attempts || 0) : hintFor(mission, stepN, used);
+    if (hint?.tryFirst) return json(res, 200, {rung: null, text: null, tryFirst: true}), true;
+    if (!hint || hint.rung == null) return json(res, 200, {rung: null, text: null}), true;
     db.prepare(`INSERT INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,updated_at) VALUES(?,?,?,?,?,?,?)
       ON CONFLICT(learner_id,mission_id,step) DO UPDATE SET hints_used=excluded.hints_used,updated_at=excluded.updated_at`)
       .run(s.learner_id, mission.id, stepN, '{}', 0, Math.min(4, used + 1), now());
@@ -114,7 +118,7 @@ export async function handleMissionV2Routes(h) {
     if (!mission || !isV2(mission)) return fail(res, 404, 'mission_not_found'), true;
     if (locked(res, mission)) return true;
     const all = progressRows(db, s.learner_id, missionId), rows = all.filter(r => r.step !== RESTARTED);
-    return json(res, 200, {missionId, ...(all.length === 1 && !rows.length ? {restarted: true} : {}), steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? hintFor(mission, r.step, r.hints_used - 1) : null})), resume: (() => { const ped = pedagogyFor(db, s.learner_id, mission); return resumeStep(mission, navigationRows(mission, rows, ped.mode), ped.order); })()}), true;
+    return json(res, 200, {missionId, ...(all.length === 1 && !rows.length ? {restarted: true} : {}), steps: rows.map(r => ({step: r.step, correct: !!r.correct, hintsUsed: r.hints_used, attempts: r.attempts, hint: r.hints_used > 0 ? (hintLadder ? ladderFor(mission, r.step, Math.min(r.hints_used, STAGES) - 1, r.attempts) : hintFor(mission, r.step, r.hints_used - 1)) : null})), resume: (() => { const ped = pedagogyFor(db, s.learner_id, mission); return resumeStep(mission, navigationRows(mission, rows, ped.mode), ped.order); })()}), true;
   }
 
   // VP-22: one more item like the one missed twice. It is practice: nothing is stored and it gives no evidence.
@@ -182,7 +186,7 @@ export async function handleMissionV2Routes(h) {
       correct: result.correct,
       feedback_state: result.feedback_state,
       feedback: rescued ? FEEDBACK.rescued : FEEDBACK[result.feedback_state],
-      next_hint_available: !!hintFor(mission, stepN, hintsUsed),
+      next_hint_available: !!(hintLadder ? ladderFor(mission, stepN, hintsUsed, attemptNo) : hintFor(mission, stepN, hintsUsed)),
       rescued,
       resume,
       ...(playerV3 ? {reason: reasonFor(mission, stepN, {correct: result.correct, attempts: attemptNo, response: b.response}), similar: !result.correct && attemptNo >= 2 ? similarPublic(mission, stepN) : null} : {}),

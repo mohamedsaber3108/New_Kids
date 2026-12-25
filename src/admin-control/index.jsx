@@ -161,6 +161,11 @@ const FLAGS = {
   GUARDIAN_MANUAL_APPROVAL: ['موافقة يدوية على كل ولي أمر جديد (بدل التحقق بالبريد)', 'A staff member approves every new parent by hand (instead of the email link)'],
   PAYMENTS_ENABLED: ['فتح الدفع والباقات (الأسرة المجانية تلعب المستوى 1 فقط)', 'Open payments and plans (a free family plays level 1 only)'],
   CHILD_CONSENT_STEP: ['إقرار ولي الأمر وكلمة السر عند إضافة طفل', 'The parent ticks a box and types the password again to add a child'],
+  HINT_LADDER: ['مساعدة على 3 مراحل داخل المهمة (تحتاج شاشة المهمة الجديدة)', 'Help in three stages inside a mission (needs the new mission page)'],
+  CONFIDENCE_TAP: ['سؤال اختياري: متأكد قد إيه؟', 'An optional question: how sure are you?'],
+  MISTAKE_CARDS: ['كروت غلطاتي: يحتفظ الطفل بالغلطة وتصحيحها ويراجعها', 'My mistake cards: a child keeps a mistake and its fix, and reviews it'],
+  AZOUZ_MISTAKE: ['غلطة عزوز: لعبة يكتشف فيها الطفل الغلطة (تحتاج التدريب المولّد)', "Azouz's mistake: a game to find it (needs generated practice)"],
+  TEACH_BACK: ['احكيها لحد كبير بعد المهمة', 'Teach a grown-up after a mission'],
   PLAYER_V3: ['شاشة المهمة الجديدة: لمس ورسومات وشرح بعد كل إجابة', 'The new mission page: touch, pictures and a reason after every answer'],
   CMS_FOUR_EYES: ['مراجع ثانٍ إلزامي قبل نشر المحتوى', 'A second person must review content before it is published'],
 };

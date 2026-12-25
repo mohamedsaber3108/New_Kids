@@ -81,7 +81,7 @@ test('the response holds the public item only: no key, no seed, no misconception
     const row = t.app.db.prepare('SELECT * FROM practice_items WHERE token=?').get(r.data.itemToken);
     const text = JSON.stringify(r.data);
     for (const secret of [row.seed, row.generator_id, 'misconception', 'correct', 'canon', 'params', 'distractor', 'difficulty', 'mult_arrays']) assert.ok(!text.toLowerCase().includes(secret.toLowerCase()), secret);
-    assert.deepEqual(Object.keys(row).sort(), ['answered_at', 'correct', 'counter', 'created_at', 'day_index', 'difficulty', 'generator_id', 'generator_version', 'layout_hash', 'learner_id', 'misconception_id', 'public_hash', 'seed', 'skill_id', 'target', 'token'], 'the key is not stored');
+    assert.deepEqual(Object.keys(row).sort(), ['answered_at', 'azouz', 'correct', 'counter', 'created_at', 'day_index', 'difficulty', 'generator_id', 'generator_version', 'layout_hash', 'learner_id', 'misconception_id', 'public_hash', 'seed', 'skill_id', 'target', 'token'], 'the key is not stored');
   } finally { await t.stop(); }
 });
 

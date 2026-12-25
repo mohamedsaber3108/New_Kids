@@ -14,5 +14,11 @@
   {"step": "07", "path": "src/admin-control/index.jsx", "reason": "the name of the flag for the owner"},
   {"step": "07", "path": "package.json", "reason": "the browser test of the new page runs in CI"},
   {"step": "09", "path": "server/routes/trial.mjs", "reason": "a visitor who tries a mission gets the same reason"},
-  {"step": "11", "path": "src/operations.jsx", "reason": "the parent's form of voice settings is in this file"}
+  {"step": "11", "path": "src/operations.jsx", "reason": "the parent's form of voice settings is in this file"},
+  {"step": "16", "path": "server/engines/activities/help.mjs", "reason": "the staged help ladder is implemented in this engine"},
+  {"step": "17", "path": "server/routes/mistakes.mjs", "reason": "mistake card creation and review routes are implemented here"},
+  {"step": "17", "path": "server/routes/today.mjs", "reason": "the child home exposes the next mistake review"},
+  {"step": "17", "path": "src/admin-control/index.jsx", "reason": "the five new step 16 and 17 flags are shown to the owner"},
+  {"step": "17", "path": "src/child-home.jsx", "reason": "the child home links to the mistake review page"},
+  {"step": "17", "path": "src/main.jsx", "reason": "the mistake review route is registered in the app shell"}
 ]

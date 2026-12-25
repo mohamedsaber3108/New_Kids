@@ -55,6 +55,7 @@ const covered={
   mission_step_progress:d=>d.childData?.missionSteps?.some(s=>s.missionId==='m-test'&&s.step===1&&s.correct===1), // T014: step and result, not the response text
   review_log:d=>d.childData?.reviewItems.some(r=>r.reviews>0), // T008: counted per item in the export
   review_items:d=>d.childData?.reviewItems.length>0&&d.childData.reviewItems.every(r=>!('stability' in r)&&!('difficulty' in r)), // T008: item, due date and counts
+  mistake_cards:d=>d.childData?.mistakeCards?.length>0, // T017: mission, step, due date and card data
   skill_mastery:d=>d.childData?.skillMastery.length>0&&d.childData.skillMastery.every(m=>!('pKnown' in m)&&!('p_known' in m)), // T006: words, counts and a band
   hint_events:d=>d.childData?.hintEvents.length>0,
   ai_usage:d=>d.childData?.aiUsage.length>0,
@@ -111,6 +112,7 @@ before(async()=>{
   await ok(G('/api/guardian/children/'+lid+'/time-limits','PATCH',{dailyMinutes:45,weeklyMinutes:300,bedtimeHour:21}));
   // Not reachable without earning coins or enabling a live provider: written directly.
   app.db.prepare('INSERT INTO learner_cosmetics VALUES(?,?,?,?)').run(lid,'green-trail',0,at);
+  app.db.prepare('INSERT INTO mistake_cards(id,learner_id,mission_id,step,given_json,card_json,due,created_at) VALUES(?,?,?,?,?,?,?,?)').run(randomUUID(),lid,'m-test',1,'{}',JSON.stringify({prompt:'Keep the next step in mind'}),at,at);
   app.db.prepare('INSERT INTO streak_freezes VALUES(?,?,?)').run(lid,1,at);
   app.db.prepare('INSERT INTO gamification_wallets VALUES(?,?,?)').run(lid,5,at);
   app.db.prepare('INSERT INTO ai_usage(id,learner_id,provider,model,status,input_tokens,output_tokens,latency_ms,created_at) VALUES(?,?,?,?,?,?,?,?,?)').run(randomUUID(),lid,'test','m','OK',1,1,1,at);

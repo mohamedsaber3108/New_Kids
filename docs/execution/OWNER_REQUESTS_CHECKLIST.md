@@ -136,7 +136,7 @@ Phases, steps and specs are in `docs/execution/v6/`. Row ids use H because G is 
 | H5 | Seven worlds and one true number on every page; search engines can read the site | DONE | #118, steps 02 and 06; `tests/finished-missions.test.mjs`, `tests/public-head.test.mjs`, `docs/execution/evidence/v6/phase1-child-375-ar.jpg` |
 | H6 | Each world plays differently: variety rules for every new level | PARTIAL | The variety check runs in the tests and level 1 follows it. Levels 2 to 14 are listed exceptions until repaired, VP-11; `tests/vp10-missions.test.mjs` |
 | H7 | A real game or project in every level, and the grand project | NOT STARTED | VP-15 |
-| H8 | Better delivery inside a mission: hint ladder, another explanation, mistake cards, teach a grown-up | NOT STARTED | VP-16 |
+| H8 | Better delivery inside a mission: hint ladder, another explanation, mistake cards, teach a grown-up | DONE | VP-16 | #120; `tests/help-and-mistakes.test.mjs`; `tests/help-and-mistakes-browser.e2e.mjs`; `docs/execution/evidence/v6/phase2-mistakes-375-ar.jpg` |
 | H9 | Assessments, the thinking map and a monthly report worth reading | NOT STARTED | VP-17 |
 | H10 | Azouz manages the journey, explains what he did and follows the permission ladder | NOT STARTED | VP-18 |
 | H11 | Family and growth features: family mission, siblings, book, gifts, pause, referral | NOT STARTED | VP-19 |

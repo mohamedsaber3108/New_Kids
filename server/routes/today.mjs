@@ -3,6 +3,7 @@
 // It only reads. It never starts anything and never returns an answer key (it names missions by id and title).
 import {loadedMissions, isV2} from '../engines/activities/runtime.mjs';
 import {actionFor, startLevels} from './next-best-action.mjs';
+import {dueMistakes} from './mistakes.mjs';
 import {dueForLearner} from '../engines/review-store.mjs';
 import {completedAt, learningDays} from '../engines/finished-missions.mjs';
 import {streakFrom} from '../../src/platform-engines.js';
@@ -61,6 +62,7 @@ export function today(db, learnerId, snap, now, planGate, practiceOn) {
   const canPlay = m => { if (!planGate) return true; if (!gates.has(m.level)) gates.set(m.level, planGate(m.level).ok); return gates.get(m.level); };
   const starts = startLevels(db, learnerId, snap.learner?.experience_band);
   const plan = planFor(db, learnerId, snap, ordered, done, canPlay, now, starts);
+  const flagRow = key => !!db.prepare('SELECT enabled FROM feature_flags WHERE key=?').get(key)?.enabled;
   const reviews = dueForLearner(db, learnerId, now);
   const target = snap.dailyGoal?.target || snap.dailyGoal || 2;
   // the snapshot counts everything the child finished today; the v2 count is the fallback
@@ -77,6 +79,7 @@ export function today(db, learnerId, snap, now, planGate, practiceOn) {
     gated: !plan && ordered.some(m => !done.has(m.id) && !canPlay(m)),
     // the skill of today's step, when generated practice is open for it (flag GENERATED_PRACTICE and a generator that is switched on)
     practice: plan && practiceOn && (plan.mission.skill_ids || []).find(id => practiceOn(id)) || null,
+    ...(flagRow('MISTAKE_CARDS') ? {mistakes: dueMistakes(db, learnerId, now.toISOString())} : {}),
     reviews: {due: reviews.total, today: reviews.items.length, cap: reviews.cap, doneToday: reviews.doneToday},
     streak: snap.gamification?.streak ?? streakFrom(learningDays(db, learnerId), now),
     goal: {count, target: Number.isFinite(Number(target)) && Number(target) > 0 ? Number(target) : 2, met: count >= (Number(target) || 2)},

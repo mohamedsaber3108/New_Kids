@@ -46,6 +46,7 @@ export function ChildHome({tr, lang, nav, nickname, companionId}) {
       {streak > 0 && <li data-testid="stat-streak"><Flame aria-hidden="true"/><strong><bdi dir="ltr">{streak}</bdi></strong><small>{streakWords(streak, tr)}</small></li>}
       <li data-testid="stat-reviews"><Brain aria-hidden="true"/><strong><bdi dir="ltr">{reviews.today}</bdi></strong><small>{reviews.today ? tr('أفكار جاهزة لنراجعها', 'ideas ready to look at again') : tr('لا مراجعة الآن', 'nothing to review now')}</small></li>
     </ul>
+    {data.mistakes > 0 && <p className="child-review" data-testid="mistakes-due"><SpaLink href="/app/mistakes" nav={nav}>{tr('غلطاتي التي أصلحتها: حان وقت تجربتها مرة أخرى', 'My fixed mistakes: time to try them again')} <Arrow size={16} aria-hidden="true"/></SpaLink></p>}
     {reviews.today > 0 && <p className="child-review"><SpaLink href="/app/practice" nav={nav}>{tr('راجع الآن', 'Look at them now')} <Arrow size={16} aria-hidden="true"/></SpaLink></p>}
     <section aria-labelledby="child-worlds">
       <h2 id="child-worlds">{tr('عوالمك السبعة', 'Your seven worlds')}</h2>

@@ -14,6 +14,14 @@ const OPEN_MS = 30 * 60 * 1000;          // an unanswered item is given again wi
 const ANSWER_MS = 6 * 60 * 60 * 1000;    // an answer later than this is refused: a forgotten token does not move the rating
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
+/**
+ * VP-16 (step 17, flag AZOUZ_MISTAKE): the option Azouz picks, always one that a known misconception of server/content/misconceptions.json leads to.
+ * The item says "I made one mistake, can you find it?" and the child gives the right answer. It is a game: no learning evidence and no rating.
+ */
+function azouzOption(generator, item) {
+  return (item.public.options || []).map(o => o.id).find(o => { const r = generator.check(item.key, o); return !r.correct && r.misconception_id; }) || null;
+}
+
 /** h: db, s, method, p, url, req, res, json, fail, body, limited, flagOn, generators, record, timeAllowed, now, practiceLimit (VP-3: items a day for this child, or null) */
 export async function handlePracticeRoutes(h) {
   const {db, s, method, p, url, req, res, json, fail, body, limited, flagOn, generators, record, timeAllowed, now, practiceLimit} = h;
@@ -35,13 +43,14 @@ export async function handlePracticeRoutes(h) {
     const eligible = new Map(generators.eligible().filter(d => d.skills.includes(skillId)).map(d => [d.id, d]));
     const candidates = GENERATORS.filter(g => g.meta.playable && g.meta.skills.includes(skillId) && eligible.has(g.meta.id) && eligible.get(g.meta.id).version === g.meta.version);
     if (!candidates.length) return fail(res, 404, 'no_generator'), true;
-    const band = bandOfSkill(skillId);
+    const band = bandOfSkill(skillId), game = url.searchParams.get('azouz') === '1';
+    if (game && !flagOn('AZOUZ_MISTAKE')) return fail(res, 404, 'not_found'), true;
     // An item that was given and not answered is given again (a reload never makes a second item).
-    const open = db.prepare('SELECT * FROM practice_items WHERE learner_id=? AND skill_id=? AND answered_at IS NULL AND created_at>=? ORDER BY created_at DESC LIMIT 1').get(s.learner_id, skillId, new Date(Date.parse(at) - OPEN_MS).toISOString());
+    const open = db.prepare('SELECT * FROM practice_items WHERE learner_id=? AND skill_id=? AND answered_at IS NULL AND created_at>=? AND (azouz IS NOT NULL)=? ORDER BY created_at DESC LIMIT 1').get(s.learner_id, skillId, new Date(Date.parse(at) - OPEN_MS).toISOString(), game ? 1 : 0);
     const openGen = open && candidates.find(g => g.meta.id === open.generator_id && g.meta.version === open.generator_version);
     if (openGen) {
       const item = openGen.generate({seed: open.seed, targetDifficulty: open.target, band, skillId});
-      if (item && layoutHash(item) === open.layout_hash) return json(res, 200, {itemToken: open.token, skillId, item: item.public}), true;
+      if (item && layoutHash(item) === open.layout_hash) return json(res, 200, {itemToken: open.token, skillId, item: item.public, ...(game ? {azouz: open.azouz} : {})}), true;
     }
     // VP-3: a free family (with payments open) gets a fixed number of new items a day. An item already given is never taken back, and an answer is always accepted.
     const cap = practiceLimit ? practiceLimit() : null;
@@ -53,10 +62,12 @@ export async function handlePracticeRoutes(h) {
     const target = clamp(targetItemRating(learnerRating(db, s.learner_id, skillId)), generator.meta.difficulty.min, generator.meta.difficulty.max);
     let made;
     try { made = nextDistinct(generator, {learnerId: s.learner_id, skillId, dayIndex, counter, targetDifficulty: target, recent}); } catch { return fail(res, 503, 'practice_unavailable'), true; }
+    const azouz = game ? azouzOption(generator, made.item) : null;
+    if (game && !azouz) return fail(res, 404, 'no_generator'), true;
     const token = randomBytes(16).toString('hex');
-    db.prepare('INSERT INTO practice_items(token,learner_id,skill_id,generator_id,generator_version,seed,target,difficulty,day_index,counter,public_hash,layout_hash,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)')
-      .run(token, s.learner_id, skillId, generator.meta.id, generator.meta.version, made.seed, target, made.item.difficulty, dayIndex, made.counter, made.hash, layoutHash(made.item), at);
-    return json(res, 200, {itemToken: token, skillId, item: made.item.public}), true;
+    db.prepare('INSERT INTO practice_items(token,learner_id,skill_id,generator_id,generator_version,seed,target,difficulty,day_index,counter,public_hash,layout_hash,created_at,azouz) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      .run(token, s.learner_id, skillId, generator.meta.id, generator.meta.version, made.seed, target, made.item.difficulty, dayIndex, made.counter, made.hash, layoutHash(made.item), at, azouz);
+    return json(res, 200, {itemToken: token, skillId, item: made.item.public, ...(game ? {azouz} : {})}), true;
   }
 
   // ---- answer
@@ -79,12 +90,12 @@ export async function handlePracticeRoutes(h) {
   try {
     const done = db.prepare('UPDATE practice_items SET answered_at=?, correct=?, misconception_id=? WHERE token=? AND answered_at IS NULL').run(at, result.correct ? 1 : 0, result.misconception_id || null, row.token);
     if (done.changes !== 1) { db.exec('ROLLBACK'); return fail(res, 409, 'already_answered'), true; }
-    record({
+    if (!row.azouz) record({
       learnerId: s.learner_id, verb: 'answered', objectType: 'activity', objectId: 'practice:' + row.generator_id, skillIds: [row.skill_id],
       score: result.correct ? 1 : 0, total: 1, success: result.correct ? 1 : 0, durationMs: Math.min(864e5, Math.max(0, Date.parse(at) - Date.parse(row.created_at))),
       source: 'generated_practice', contentVersion: 'gen-v' + row.generator_version, dedupeKey: 'practice:' + row.token,
     });
-    applyGeneratedItemElo(db, {learnerId: s.learner_id, skillId: row.skill_id, itemRating: row.difficulty, correct: result.correct});
+    if (!row.azouz) applyGeneratedItemElo(db, {learnerId: s.learner_id, skillId: row.skill_id, itemRating: row.difficulty, correct: result.correct});
     db.exec('COMMIT');
   } catch (e) { if (db.isTransaction) db.exec('ROLLBACK'); throw e; }
   return json(res, 200, {correct: result.correct}), true;
