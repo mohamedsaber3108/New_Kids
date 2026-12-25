@@ -11,8 +11,11 @@
 // The initial schema created by server/db.mjs (openDatabase) remains the source of
 // truth for the baseline tables. This runner layers versioned changes on top and,
 // going forward, is the ONLY place new schema changes should be added.
+import {readFileSync} from 'node:fs';
 import {rebuildMastery} from './engines/mastery-store.mjs';
 import {backfillSkillCards} from './engines/review-store.mjs';
+
+const PLAN_SEED = JSON.parse(readFileSync(new URL('./data/plans.seed.json', import.meta.url), 'utf8'));
 
 // Frozen copy of the band rules as of migration 8 (T001). Later rule changes must not change what this
 // migration backfills, so it does not import src/presentation.js. Needs SQLite 3.35+ for the down step.
@@ -999,8 +1002,7 @@ export const migrations = [
     },
     // Down: every plan, order and paid period is lost. Back up first. Families keep full access while PAYMENTS_ENABLED is off.
     down(db) {
-      // Money records are never dropped by a rollback: with a single order in the table the step refuses (export the orders and clear them by hand first).
-      if (db.prepare('SELECT COUNT(*) AS n FROM orders').get().n > 0) throw new Error('orders_exist_rollback_refused');
+      if (db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='orders'").get() && db.prepare('SELECT COUNT(*) AS n FROM orders').get().n > 0) throw new Error('orders_exist_rollback_refused');
       db.exec('DROP TABLE IF EXISTS plan_grants');
       db.exec('DROP TABLE IF EXISTS orders');
       db.exec('DROP TABLE IF EXISTS plans');
@@ -1040,6 +1042,73 @@ export const migrations = [
       if (db.prepare("SELECT 1 FROM pragma_table_info('practice_items') WHERE name='azouz'").get()) db.exec('ALTER TABLE practice_items DROP COLUMN azouz');
     },
   },
+  {
+    version: 33,
+    name: 'data_driven_plans',
+    dependsOn: [30],
+    // VP-12: rebuild the billing tables into the published-catalogue model.
+    // runMigrations({foreignKeysOff:true}) disables FK actions outside the transaction.
+    up(db) {
+      db.exec(`
+        CREATE TABLE catalog_versions(id INTEGER PRIMARY KEY, status TEXT NOT NULL CHECK(status IN ('DRAFT','PUBLISHED','ARCHIVED')),
+          body_json TEXT NOT NULL, note TEXT, created_at TEXT NOT NULL, created_by TEXT, published_at TEXT, published_by TEXT);
+        CREATE UNIQUE INDEX one_published ON catalog_versions(status) WHERE status='PUBLISHED';
+        CREATE TABLE plans_new(id TEXT PRIMARY KEY CHECK(id GLOB '[A-Z]*' AND length(id) BETWEEN 2 AND 24),
+          name_ar TEXT NOT NULL, name_en TEXT NOT NULL, legacy INTEGER NOT NULL DEFAULT 0 CHECK(legacy IN (0,1)),
+          max_children INTEGER, sort INTEGER NOT NULL, price_month_minor INTEGER NOT NULL DEFAULT 0,
+          price_year_minor INTEGER NOT NULL DEFAULT 0, levels_open INTEGER, practice_per_day INTEGER,
+          active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL DEFAULT '', updated_by TEXT);
+        INSERT INTO plans_new(id,name_ar,name_en,legacy,max_children,sort,price_month_minor,price_year_minor,levels_open,practice_per_day,active,updated_at,updated_by)
+          SELECT id,name_ar,name_en,CASE id WHEN 'FREE' THEN 0 ELSE 1 END,max_children,sort,price_month_minor,price_year_minor,levels_open,practice_per_day,active,updated_at,updated_by FROM plans;
+        CREATE TABLE orders_new(id TEXT PRIMARY KEY, guardian_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          plan_id TEXT REFERENCES plans(id), period TEXT NOT NULL CHECK(period IN ('MONTH','YEAR')),
+          amount_minor INTEGER NOT NULL CHECK(amount_minor > 0), currency TEXT NOT NULL CHECK(length(currency)=3),
+          exponent INTEGER NOT NULL DEFAULT 2 CHECK(exponent BETWEEN 0 AND 3), country TEXT NOT NULL DEFAULT 'EG',
+          catalog_version INTEGER REFERENCES catalog_versions(id), quote_json TEXT,
+          status TEXT NOT NULL CHECK(status IN ('CREATED','PAID','FAILED','CANCELED','REVIEW','REFUND_PENDING','REFUNDED')),
+          provider TEXT NOT NULL, gateway_session_id TEXT, gateway_txn_id TEXT,
+          captured_minor INTEGER CHECK(captured_minor IS NULL OR captured_minor >= 0), refund_txn_id TEXT,
+          receipt_sent INTEGER NOT NULL DEFAULT 0 CHECK(receipt_sent IN (0,1)), refund_reason TEXT,
+          created_at TEXT NOT NULL, updated_at TEXT NOT NULL, paid_at TEXT, refunded_at TEXT);
+        INSERT INTO orders_new(id,guardian_id,plan_id,period,amount_minor,currency,status,provider,gateway_session_id,gateway_txn_id,captured_minor,refund_txn_id,receipt_sent,refund_reason,created_at,updated_at,paid_at,refunded_at)
+          SELECT id,guardian_id,plan_id,period,amount_minor,currency,status,provider,gateway_session_id,gateway_txn_id,captured_minor,refund_txn_id,receipt_sent,refund_reason,created_at,updated_at,paid_at,refunded_at FROM orders;
+        CREATE TABLE order_items(order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE, learner_id TEXT NOT NULL,
+          plan_id TEXT NOT NULL REFERENCES plans(id), full_minor INTEGER NOT NULL, discount_minor INTEGER NOT NULL DEFAULT 0,
+          amount_minor INTEGER NOT NULL CHECK(amount_minor = full_minor - discount_minor AND amount_minor >= 0), PRIMARY KEY(order_id, learner_id));
+        CREATE TABLE plan_grants_new(id TEXT PRIMARY KEY, guardian_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+          learner_id TEXT, plan_id TEXT NOT NULL REFERENCES plans(id), order_id TEXT REFERENCES orders(id), catalog_version INTEGER REFERENCES catalog_versions(id),
+          starts_at TEXT NOT NULL, ends_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE','REFUNDED')),
+          reminded_7 INTEGER NOT NULL DEFAULT 0 CHECK(reminded_7 IN (0,1)), reminded_1 INTEGER NOT NULL DEFAULT 0 CHECK(reminded_1 IN (0,1)), created_at TEXT NOT NULL);
+        INSERT INTO plan_grants_new SELECT id,guardian_id,NULL,plan_id,order_id,NULL,starts_at,ends_at,status,reminded_7,reminded_1,created_at FROM plan_grants;
+        DROP TABLE plan_grants; DROP TABLE orders; DROP TABLE plans;
+        ALTER TABLE plans_new RENAME TO plans; ALTER TABLE orders_new RENAME TO orders; ALTER TABLE plan_grants_new RENAME TO plan_grants;
+        CREATE INDEX orders_guardian ON orders(guardian_id, created_at);
+        CREATE INDEX plan_grants_guardian ON plan_grants(guardian_id, ends_at);
+        CREATE UNIQUE INDEX plan_grants_order_child ON plan_grants(order_id, ifnull(learner_id,''));
+        CREATE TABLE learner_worlds(learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE, domain TEXT NOT NULL,
+          slot INTEGER NOT NULL CHECK(slot >= 1), chosen_at TEXT NOT NULL, PRIMARY KEY(learner_id, domain), UNIQUE(learner_id, slot));
+        CREATE TABLE fx_rates(id INTEGER PRIMARY KEY, currency TEXT NOT NULL, per_usd REAL NOT NULL CHECK(per_usd > 0), source TEXT NOT NULL,
+          fetched_at TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('ACTIVE','REVIEW','OLD')), decided_by TEXT);
+        CREATE UNIQUE INDEX fx_one_active ON fx_rates(currency) WHERE status='ACTIVE';
+      `);
+      const at = new Date().toISOString();
+      const put = db.prepare('INSERT INTO plans(id,name_ar,name_en,legacy,max_children,sort,price_month_minor,price_year_minor,levels_open,practice_per_day,active,updated_at,updated_by) VALUES(?,?,?,0,?,?,?,?,?,?,1,?,?) ON CONFLICT(id) DO UPDATE SET name_ar=excluded.name_ar,name_en=excluded.name_en,max_children=excluded.max_children,sort=excluded.sort');
+      for (const p of PLAN_SEED.plans) {
+        const egp = p.egp || {};
+        put.run(p.id, p.name_ar, p.name_en, p.id === 'MAX' ? PLAN_SEED.family.max_children : null, p.sort, egp.month || 0, egp.year || 0, p.id === 'FREE' ? 1 : null, p.id === 'FREE' ? 10 : null, at, 'migration');
+        db.prepare('UPDATE plans SET price_month_minor=?,price_year_minor=?,levels_open=?,practice_per_day=?,active=1,updated_at=?,updated_by=? WHERE id=?')
+          .run(egp.month || 0, egp.year || 0, p.id === 'FREE' ? 1 : null, p.id === 'FREE' ? 10 : null, at, 'migration', p.id);
+      }
+      db.prepare("INSERT INTO catalog_versions(status,body_json,note,created_at,created_by,published_at,published_by) VALUES('PUBLISHED',?,?,?,'migration',?,'migration')")
+        .run(JSON.stringify(PLAN_SEED), 'first catalogue', at, at);
+      const broken = db.prepare('PRAGMA foreign_key_check').all();
+      if (broken.length) throw new Error('foreign_key_check:' + JSON.stringify(broken.slice(0, 3)));
+    },
+    down(db) {
+      if (db.prepare('SELECT COUNT(*) AS n FROM orders').get().n > 0) throw new Error('orders_exist_rollback_refused');
+      db.exec('DROP TABLE IF EXISTS learner_worlds; DROP TABLE IF EXISTS fx_rates; DROP TABLE IF EXISTS order_items; DROP TABLE IF EXISTS catalog_versions; DROP TABLE IF EXISTS plan_grants; DROP TABLE IF EXISTS orders; DROP TABLE IF EXISTS plans;');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
@@ -1059,16 +1128,21 @@ function appliedVersions(db) {
  * Apply all pending migrations in order. Returns the list of versions applied in
  * this run. Safe to call on every boot; already-applied migrations are skipped.
  */
-export function runMigrations(db, { log = () => {} } = {}) {
+export function runMigrations(db, { log = () => {}, foreignKeysOff = false } = {}) {
   ensureMigrationsTable(db);
   const done = appliedVersions(db);
   const ordered = [...migrations].sort((a, b) => a.version - b.version);
   const applied = [];
   for (const migration of ordered) {
     if (done.has(migration.version)) continue;
+    if (foreignKeysOff) db.exec('PRAGMA foreign_keys=OFF');
     db.exec('BEGIN');
     try {
       migration.up(db);
+      if (foreignKeysOff) {
+        const broken = db.prepare('PRAGMA foreign_key_check').all();
+        if (broken.length) throw new Error('foreign_key_check:' + JSON.stringify(broken.slice(0, 3)));
+      }
       db.prepare('INSERT INTO schema_migrations(version,name,applied_at) VALUES(?,?,?)')
         .run(migration.version, migration.name, new Date().toISOString());
       db.exec('COMMIT');
@@ -1077,6 +1151,8 @@ export function runMigrations(db, { log = () => {} } = {}) {
     } catch (err) {
       db.exec('ROLLBACK');
       throw new Error(`migration ${migration.version} (${migration.name}) failed: ${err.message}`);
+    } finally {
+      if (foreignKeysOff) db.exec('PRAGMA foreign_keys=ON');
     }
   }
   return applied;
@@ -1092,6 +1168,12 @@ export function rollbackMigration(db, version) {
   if (!appliedVersions(db).has(version)) return false;
   db.exec('BEGIN');
   try {
+    const done = appliedVersions(db);
+    const dependents = migrations.filter(m => (m.dependsOn || []).includes(version) && done.has(m.version)).sort((a,b) => b.version - a.version);
+    for (const dependent of dependents) {
+      if (typeof dependent.down === 'function') dependent.down(db);
+      db.prepare('DELETE FROM schema_migrations WHERE version=?').run(dependent.version);
+    }
     migration.down(db);
     db.prepare('DELETE FROM schema_migrations WHERE version=?').run(version);
     // A later migration that changes this one's table is gone with the table: forget it too, so it runs again.

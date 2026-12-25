@@ -1,0 +1,508 @@
+{
+ "version": "2026-12-24",
+ "rule": "The published catalogue is the only source of prices and limits. No price, limit or plan name in code or page text.",
+ "plans": [
+  {
+   "id": "FREE",
+   "name_ar": "مجاني",
+   "name_en": "Free",
+   "sort": 1,
+   "markets": "ALL",
+   "egp": null,
+   "usd": null
+  },
+  {
+   "id": "PLUS",
+   "name_ar": "بلس",
+   "name_en": "Plus",
+   "sort": 2,
+   "markets": [
+    "IN",
+    "PK",
+    "BD",
+    "ID",
+    "NG",
+    "KE"
+   ],
+   "egp": null,
+   "usd": {
+    "month": 399,
+    "year": 3990
+   }
+  },
+  {
+   "id": "PRO",
+   "name_ar": "برو",
+   "name_en": "Pro",
+   "sort": 3,
+   "markets": "ALL",
+   "egp": {
+    "month": 29900,
+    "year": 299000
+   },
+   "usd": {
+    "month": 599,
+    "year": 5990
+   }
+  },
+  {
+   "id": "MAX",
+   "name_ar": "ماكس",
+   "name_en": "Max",
+   "sort": 4,
+   "markets": "ALL",
+   "egp": {
+    "month": 49900,
+    "year": 499000
+   },
+   "usd": {
+    "month": 999,
+    "year": 9990
+   }
+  }
+ ],
+ "family": {
+  "max_children": 6,
+  "sibling_discount_percent": 40,
+  "sibling_rule": "The most expensive child pays the full price. Every other child gets the discount.",
+  "sibling_status": "PROPOSED DEFAULT: the owner approved a sibling discount, the percent is a starting value he can change in Admin."
+ },
+ "legacy": {
+  "CHILD": "PRO",
+  "FAMILY": "PRO",
+  "rule": "A paid period that already exists keeps every world open until it ends. FAMILY keeps covering up to 4 children until then."
+ },
+ "budgets": {
+  "note": "Internal token budget per child and month for VP-20. Never shown to a parent or child.",
+  "PLUS": 5000000,
+  "PRO": 10000000,
+  "MAX": 25000000
+ },
+ "features": [
+  {
+   "key": "worlds_open",
+   "name_ar": "عوالم مفتوحة بالكامل في نفس الوقت",
+   "name_en": "Worlds fully open at the same time",
+   "kind": "limit",
+   "values": {
+    "FREE": 0,
+    "PLUS": 1,
+    "PRO": 2,
+    "MAX": "ALL"
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-12",
+   "gate": "missionGate(learner, mission)",
+   "locked": false,
+   "note": "The source files say 5 for Max. The platform has 7 curriculum worlds, so Max is all of them."
+  },
+  {
+   "key": "world_swaps_per_month",
+   "name_ar": "تغيير العالم المختار في الشهر",
+   "name_en": "World changes each month",
+   "kind": "limit",
+   "values": {
+    "FREE": 0,
+    "PLUS": 1,
+    "PRO": 1,
+    "MAX": "ALL"
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-12",
+   "gate": "PUT /api/guardian/children/:id/worlds",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "free_levels",
+   "name_ar": "مستويات مفتوحة في كل عالم حتى من غير اختياره",
+   "name_en": "Levels open in every world, chosen or not",
+   "kind": "limit",
+   "values": {
+    "FREE": 1,
+    "PLUS": 1,
+    "PRO": 1,
+    "MAX": 1
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "missionGate",
+   "locked": false,
+   "note": "Built in VP-3 as plans.levels_open=1."
+  },
+  {
+   "key": "practice_per_day",
+   "name_ar": "تمارين جديدة في اليوم",
+   "name_en": "New practice items a day",
+   "kind": "limit",
+   "values": {
+    "FREE": 10,
+    "PLUS": "ALL",
+    "PRO": "ALL",
+    "MAX": "ALL"
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "practice route",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "world_teacher",
+   "name_ar": "معلم لكل عالم مفتوح",
+   "name_en": "A teacher for every open world",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none: follows worlds_open",
+   "locked": false,
+   "note": "7 worlds: Nova, Codey, Luma, Adam, Faris, Rex (with Faris), Nour and Zein. Mira leads making."
+  },
+  {
+   "key": "azouz_guide",
+   "name_ar": "عزوز يقود الرحلة",
+   "name_en": "Azouz leads the journey",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "journey_by_level",
+   "name_ar": "رحلة حسب السن والمستوى",
+   "name_en": "Journey by age and level",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "azouz_adjusts",
+   "name_ar": "عزوز يعدّل خطة الرحلة",
+   "name_en": "Azouz adjusts the journey plan",
+   "kind": "choice",
+   "values": {
+    "FREE": "NONE",
+    "PLUS": "MONTHLY",
+    "PRO": "MONTHLY",
+    "MAX": "WEEKLY"
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-18",
+   "gate": "journey planner job",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "level_making",
+   "name_ar": "لعبة أو مشروع حقيقي في كل مستوى",
+   "name_en": "A real game or project in every level",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-15",
+   "gate": "maker routes",
+   "locked": false,
+   "note": "Today the level project is an \"order\" question. Do not advertise before VP-15."
+  },
+  {
+   "key": "grand_project",
+   "name_ar": "مشروع كبير مع أكتر من معلم",
+   "name_en": "A big project with several teachers",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": false,
+    "PRO": false,
+    "MAX": true
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-15",
+   "gate": "grand project routes",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "start_assessment",
+   "name_ar": "اختبار بداية",
+   "name_en": "Starting assessment",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "PARTIAL",
+   "closed_by": "VP-17",
+   "gate": "placement",
+   "locked": false,
+   "note": "A 10 question placement exists; it must place the child in the 7 worlds."
+  },
+  {
+   "key": "weekly_assessment",
+   "name_ar": "مراجعة أسبوعية قصيرة",
+   "name_en": "Short weekly check",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": false,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-17",
+   "gate": "assessment routes",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "level_check",
+   "name_ar": "مراجعة آخر المستوى",
+   "name_en": "End of level check",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-17",
+   "gate": "assessment routes",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "quarter_compare",
+   "name_ar": "مقارنة التقدم كل 3 شهور",
+   "name_en": "Progress compared every 3 months",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": false,
+    "PRO": false,
+    "MAX": true
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-17",
+   "gate": "report routes",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "thinking_map",
+   "name_ar": "خريطة التفكير: 6 مهارات",
+   "name_en": "Thinking map: 6 skills",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-17",
+   "gate": "report routes",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "week_summary",
+   "name_ar": "ملخص الأسبوع في صفحة ولي الأمر",
+   "name_en": "Week summary on the parent page",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": false,
+   "note": "Built in VP-7 for every family. It is not taken away."
+  },
+  {
+   "key": "monthly_report",
+   "name_ar": "تقرير شهري لولي الأمر",
+   "name_en": "Monthly parent report",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "PARTIAL",
+   "closed_by": "VP-17",
+   "gate": "monthly-report route",
+   "locked": false,
+   "note": "A page of counts exists. VP-17 adds what the child made, where they got stuck and the dinner question."
+  },
+  {
+   "key": "azouz_weekly_message",
+   "name_ar": "رسالة عزوز الأسبوعية",
+   "name_en": "Weekly message from Azouz",
+   "kind": "bool",
+   "values": {
+    "FREE": false,
+    "PLUS": false,
+    "PRO": false,
+    "MAX": true
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-18",
+   "gate": "message job",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "home_activity",
+   "name_ar": "نشاط منزلي 10 دقايق",
+   "name_en": "10 minute home activity",
+   "kind": "choice",
+   "values": {
+    "FREE": "NONE",
+    "PLUS": "NONE",
+    "PRO": "WEEKLY",
+    "MAX": "PERSONAL"
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-17",
+   "gate": "activity picker",
+   "locked": false,
+   "note": ""
+  },
+  {
+   "key": "live_azouz_sessions",
+   "name_ar": "جلسات مع عزوز الحي في الشهر",
+   "name_en": "Live Azouz sessions a month",
+   "kind": "limit",
+   "values": {
+    "FREE": 0,
+    "PLUS": 0,
+    "PRO": 0,
+    "MAX": 0
+   },
+   "status": "PLANNED",
+   "closed_by": "VP-20",
+   "gate": "assist route",
+   "locked": false,
+   "note": "Zero until VP-20 passes. The files say 5M, 10M and 25M tokens; those stay as an internal budget (see budgets)."
+  },
+  {
+   "key": "languages",
+   "name_ar": "عربي وإنجليزي",
+   "name_en": "Arabic and English",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": true,
+   "note": ""
+  },
+  {
+   "key": "private_record",
+   "name_ar": "سجل مشروعات خاص",
+   "name_en": "Private project record",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": true,
+   "note": ""
+  },
+  {
+   "key": "parent_space",
+   "name_ar": "مساحة ولي الأمر",
+   "name_en": "Parent space",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": true,
+   "note": ""
+  },
+  {
+   "key": "data_rights",
+   "name_ar": "تصدير البيانات وحذفها",
+   "name_en": "Export and delete data",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": true,
+   "note": ""
+  },
+  {
+   "key": "safety_limits",
+   "name_ar": "حدود أمان ووقت وتنبيه لولي الأمر",
+   "name_en": "Safety and time limits, parent alerts",
+   "kind": "bool",
+   "values": {
+    "FREE": true,
+    "PLUS": true,
+    "PRO": true,
+    "MAX": true
+   },
+   "status": "LIVE",
+   "closed_by": "",
+   "gate": "none",
+   "locked": true,
+   "note": "The distress alert is built and waits for the owner test (O10)."
+  }
+ ]
+}

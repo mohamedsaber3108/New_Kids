@@ -474,7 +474,7 @@ test('migration 30: rollback works while there are no orders and refuses once mo
   const t = await start();
   try {
     const db = t.app.db;
-    assert.equal(db.prepare('SELECT COUNT(*) n FROM plans').get().n, 3);
+    assert.equal(db.prepare('SELECT COUNT(*) n FROM plans').get().n, 6);
     assert.equal(rollbackMigration(db, 30), true);
     assert.equal(db.prepare("SELECT COUNT(*) n FROM sqlite_master WHERE name IN ('plans','orders','plan_grants')").get().n, 0);
     runMigrations(db);
