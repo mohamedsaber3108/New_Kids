@@ -141,7 +141,7 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
       <h1 className="mv3-stem" ref={heading} tabIndex={-1}>{stem}</h1>
       {picture && <Visual visual={picture} lang={lang}/>}
       {!similar && activity.prompt && <p>{L(activity.prompt)}</p>}
-      <fieldset className="mv3-answers" disabled={closed || busy} data-result={reply ? (reply.correct ? 'right' : 'again') : undefined}>
+      <fieldset className="mv3-answers" disabled={closed || busy} data-result={reply ? (reply.correct ? 'correct' : 'again') : undefined}>
         <legend className="visually-hidden">{tr('الإجابة', 'Your answer')}</legend>
         {Touch ? <TouchAnswer key={`${stepN}-${round}-${!!similar}`} {...{Touch, activity, lang, tr, say}} onResponse={answer}/>
           : <Activity key={`${stepN}-${round}-${!!similar}`} activity={activity} lang={lang} tr={tr} band={mission.band} onResponse={answer}/>}

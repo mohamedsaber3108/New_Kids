@@ -30,7 +30,7 @@ body.in-mission .site-shell{overflow:visible}
 .mv3 .mv2-choice:has(input:checked),.mv3-card[aria-pressed=true]{border-color:var(--usam-brand-green);background:color-mix(in srgb,var(--usam-brand-green) 9%,var(--usam-surface));box-shadow:inset 0 0 0 1px var(--usam-brand-green)}
 .mv3 .mv2-choice input{accent-color:var(--usam-brand-green)}
 .mv3 .mv2-choice:has(input:focus-visible),.mv3 button:focus-visible{outline:3px solid var(--usam-focus);outline-offset:2px}
-.mv3 [data-result=right] .mv2-choice:has(input:checked) span::after{content:" ✓";font-weight:800;color:var(--usam-brand-green)}
+.mv3 [data-result=correct] .mv2-choice:has(input:checked) span::after{content:" ✓";font-weight:800;color:var(--usam-brand-green)}
 .mv3[data-type=true_false_why] .mv3-answers [role=radiogroup]:first-child{grid-template-columns:1fr 1fr}
 .mv3 .mv2-privacy{font-size:.9375rem;color:var(--usam-ink-muted)}
 .mv3-card{display:flex;align-items:center;gap:var(--usam-space-8);touch-action:manipulation}
