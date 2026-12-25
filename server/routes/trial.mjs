@@ -5,6 +5,7 @@
 //   POST /api/trial/missions/:id/steps/:n/answer        {response} -> {correct, feedback, next_hint_available, resume}
 //   POST /api/trial/hint                                {mission_id, step, used} -> the next hint
 import {getMission, isV2, missionPublic, scoreStep, hintFor, stepOf} from '../engines/activities/runtime.mjs';
+import {reasonFor} from '../engines/activities/reason.mjs';
 
 export const TRIAL_PER_WORLD = 3;
 const DOMAIN_ORDER = ['ai', 'code', 'eng', 'ent', 'ct', 'math', 'life'];
@@ -35,7 +36,7 @@ const wholeNumber = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v :
 
 /** h: method, p, req, res, json, fail, body, limited, clientIp */
 export async function handleTrialRoutes(h) {
-  const {method, p, req, res, json, fail, body, limited, clientIp} = h;
+  const {method, p, req, res, json, fail, body, limited, clientIp, playerV3} = h;
   if (!p.startsWith('/api/trial/')) return false;
   // reads and writes have their own bucket per address, so a burst of page loads never blocks the answers of a class behind one address
   if (limited((method === 'GET' ? 'trial-read:' : 'trial-write:') + clientIp(req), 240)) return fail(res, 429, 'rate_limited'), true;
@@ -89,6 +90,7 @@ export async function handleTrialRoutes(h) {
       feedback: FEEDBACK[result.feedback_state],
       next_hint_available: !!hintFor(mission, stepN, hintsUsed),
       resume: result.correct ? (after.length ? after[0] : null) : stepN,
+      ...(playerV3 ? {reason: reasonFor(mission, stepN, {correct: result.correct, attempts: wholeNumber(b.attempts, 9) || 1, response: b.response})} : {}),
     }), true;
   }
 

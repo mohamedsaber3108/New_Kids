@@ -12,9 +12,11 @@ const dir = new URL('../server/content/missions-v2/', import.meta.url);
 const files = readdirSync(dir).filter(n => /^[a-z]+\.L\d\d\.json$/.test(n)).sort();
 const limit = Number(process.argv[2]) || Infinity;
 const stride = Number(process.argv[3]) || 1;   // node tests/vp10-play-browser.e2e.mjs 1000 4: every 4th mission (a quick check that still covers every world)
-const missions = files.flatMap(n => JSON.parse(readFileSync(new URL(n, dir), 'utf8'))).filter((_, i) => i % stride === 0).slice(0, limit);
+const missions = files.flatMap(n => JSON.parse(readFileSync(new URL(n, dir), 'utf8'))).filter(m => !process.env.LEVEL || m.level === Number(process.env.LEVEL)).filter((_, i) => i % stride === (Number(process.env.OFFSET) || 0)).slice(0, limit);
 
 const app = createApp({database: ':memory:', secureCookies: false, publicOrigin: '', adminEmail: 'admin@example.test', adminPassword: 'Admin-Password-Long-123'});
+// PLAYER=3 plays in the page of the flag PLAYER_V3; LEVEL=1 plays one level; OFFSET with a stride plays another part
+if (process.env.PLAYER === '3') app.db.prepare("UPDATE feature_flags SET enabled=1 WHERE key='PLAYER_V3'").run();
 await new Promise(r => app.server.listen(0, '127.0.0.1', r));
 const base = 'http://127.0.0.1:' + app.server.address().port;
 let pass = 0, fail = 0;
@@ -61,12 +63,12 @@ try {
     if (played > 0 && played % 8 === 0) { const next = await makeKid('Play Kid ' + played); await context.clearCookies(); await context.addCookies([{name: 'kids_session', value: next.split('=')[1], url: base, httpOnly: true, sameSite: 'Lax'}]); }
     played += 1;
     await page.goto(base + '/app/missions/v2/' + mission.id, {waitUntil: 'networkidle'});
-    await page.waitForSelector('.mv2', {timeout: 15000});
+    await page.waitForSelector('.mv2, .mv3', {timeout: 15000});
     for (const [i, step] of mission.steps.entries()) {
-      const stemBefore = await page.locator('.mv2-stem').innerText();
+      const stemBefore = await page.locator('.mv2-stem, .mv3-stem').innerText();
       try { await answerStep(page, mission, step); } catch (e) { ok(mission.id + ' step ' + step.n + ' answerable in the browser', false, String(e.message).split('\n')[0]); break; }
       if (i < mission.steps.length - 1) {
-        try { await page.waitForFunction(before => document.querySelector('.mv2-stem')?.innerText !== before || document.querySelector('.mv2-done'), stemBefore, {timeout: 10000}); } catch { ok(mission.id + ' step ' + step.n + ' advances after the right answer', false, {stem: stemBefore, shown: (await page.locator('.mv2-feedback, .mv2-error').allInnerTexts()).join(' | ').slice(0, 200)}); break; }
+        try { await page.waitForFunction(before => document.querySelector('.mv2-stem, .mv3-stem')?.innerText !== before || document.querySelector('.mv2-done'), stemBefore, {timeout: 10000}); } catch { ok(mission.id + ' step ' + step.n + ' advances after the right answer', false, {stem: stemBefore, shown: (await page.locator('.mv2-feedback, .mv2-error').allInnerTexts()).join(' | ').slice(0, 200)}); break; }
       }
     }
     const done = await page.waitForSelector('.mv2-done', {timeout: 10000}).then(() => true).catch(() => false);
@@ -80,10 +82,10 @@ try {
   await ap.goto(base + '/', {waitUntil: 'networkidle'});
   await ap.evaluate(() => localStorage.setItem('usamkids-lang', 'ar'));
   await ap.goto(base + '/app/missions/v2/' + missions[0].id, {waitUntil: 'networkidle'});
-  await ap.waitForSelector('.mv2', {timeout: 15000});
-  ok('ar 390: the stem is Arabic and nothing overflows', /[\u0600-\u06FF]/.test(await ap.locator('.mv2-stem').innerText()) && await ap.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+  await ap.waitForSelector('.mv2, .mv3', {timeout: 15000});
+  ok('ar 390: the stem is Arabic and nothing overflows', /[\u0600-\u06FF]/.test(await ap.locator('.mv2-stem, .mv3-stem').innerText()) && await ap.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
   if (process.env.SHOTS_DIR) await ap.screenshot({path: process.env.SHOTS_DIR + '/mission-ar-390.png'});
-  const hit = await ap.evaluate(() => { const b = document.querySelector('.mv2-choice, .mv2-order'); return !!b; });
+  const hit = await ap.evaluate(() => { const b = document.querySelector('.mv2-choice, .mv2-order, .mv2-fields, .mv3-card'); return !!b; });
   ok('ar 390: the choices are shown', hit);
 } finally {
   await browser.close();

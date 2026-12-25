@@ -134,7 +134,7 @@ Phases, steps and specs are in `docs/execution/v6/`. Row ids use H because G is 
 | H3 | The dollar price is the base; Egypt has its own price; every other currency is converted from the dollar | NOT STARTED | VP-13 |
 | H4 | The new plans on the landing page and the pricing page, showing only what works | NOT STARTED | VP-14 |
 | H5 | Seven worlds and one true number on every page; search engines can read the site | DONE | #118, steps 02 and 06; `tests/finished-missions.test.mjs`, `tests/public-head.test.mjs`, `docs/execution/evidence/v6/phase1-child-375-ar.jpg` |
-| H6 | Each world plays differently: variety rules for every new level | NOT STARTED | VP-11 |
+| H6 | Each world plays differently: variety rules for every new level | PARTIAL | The variety check runs in the tests and level 1 follows it. Levels 2 to 14 are listed exceptions until repaired, VP-11; `tests/vp10-missions.test.mjs` |
 | H7 | A real game or project in every level, and the grand project | NOT STARTED | VP-15 |
 | H8 | Better delivery inside a mission: hint ladder, another explanation, mistake cards, teach a grown-up | NOT STARTED | VP-16 |
 | H9 | Assessments, the thinking map and a monthly report worth reading | NOT STARTED | VP-17 |
@@ -146,10 +146,10 @@ Phases, steps and specs are in `docs/execution/v6/`. Row ids use H because G is 
 | H15 | A finished mission counts everywhere: XP, badges, daily goal, family summary, monthly report | DONE | #118, step 03; `tests/finished-missions.test.mjs` |
 | H16 | A child starts at a level that fits their age, also from 11 to 15 | DONE | #118, step 04; `tests/finished-missions.test.mjs` |
 | H17 | Clean pages: Arabic names, an empty add-child form, the Azouz button covers nothing | PARTIAL | #118, step 05: names, the empty form, the Azouz button and rounded minutes are done; an automatic check for Latin words on Arabic pages is missing, closed by VP-22 |
-| H18 | The mission screen fits a child: calm, touch in place of dropdown lists | NOT STARTED | VP-22, step 07 and 08 |
-| H19 | The reason after every answer | NOT STARTED | VP-22, step 09 |
-| H20 | Pictures drawn from data, and read it to me | NOT STARTED | VP-22, step 10 and 11 |
-| H21 | Levels 1 to 14 repaired with the new recipe, level 1 first | NOT STARTED | VP-23, step 14 and 15 |
+| H18 | The mission screen fits a child: calm, touch in place of dropdown lists | DONE | #119, step 07 and 08, flag PLAYER_V3; `tests/player3-browser.e2e.mjs` |
+| H19 | The reason after every answer | DONE | #119, step 09; `tests/player3.test.mjs` |
+| H20 | Pictures drawn from data, and read it to me | DONE | #119, step 10 and 11; `tests/player3.test.mjs` |
+| H21 | Levels 1 to 14 repaired with the new recipe, level 1 first | PARTIAL | Level 1 is rebuilt in the seven worlds. Levels 2 to 14 wait for the content track, VP-23; `tests/mission-versions.test.mjs` |
 
 ## F. Owner items still open (from OWNER_NEEDED.md)
 

@@ -62,3 +62,45 @@ The three skills use their own card. Spread the statements so that the 6 true on
 
 ## Output
 Write the file with the file tool (valid JSON, UTF-8, no comments). Then reply with ONE line: `done <path>` and nothing else. If you cannot write a file, reply with the JSON in several messages of at most 3000 characters each, each starting with `=== PART n of N ===`.
+
+## The second recipe: the `play` part (levels 1 and 15 to 24, then the repaired levels)
+
+A bank with `play` and `"version": 2` is built by `scripts/vp10/recipe2.mjs`. The keys are `s1.1` to `s3.4`, `project.1`, `project.2`, `x.1`, `x.2` and `sim.1`. The right answer is always written first, in its right order; the builder mixes the cards. Check a level with `node scripts/vp10/variety.mjs`: it must say ok before the pull request. One real example of each type:
+
+**cloze** (`eng.L01.bank.json`, `s1.3`)
+
+```json
+{"type": "cloze", "stem": {"ar": "اكتب الكلمة الناقصة.", "en": "Write the missing word."}, "fields": [{"label": {"ar": "I ... 8 years old.", "en": "I ... 8 years old."}, "kind": "text", "answer": ["am"]}], "explain": {"ar": "مع I بنقول am.", "en": "With “I” we say “am”."}, "visual": {"type": "groups", "data": {"groups": [8]}, "alt": {"ar": "مجموعات نقط: 8", "en": "Groups of dots: 8"}}}
+```
+
+**estimate** (`code.L01.bank.json`, `s3.1`)
+
+```json
+{"type": "estimate", "stem": {"ar": "الطبق 4 يمين و3 فوق. كام سهم نحتاج؟", "en": "The plate is 4 right and 3 up. How many arrows?"}, "min": 0, "max": 12, "step": 1, "target": 7, "tolerance": 0, "explain": {"ar": "سهم لكل مربع: 4 و3 تساوي 7.", "en": "One arrow for each square: 4 and 3 make 7."}, "visual": {"type": "groups", "data": {"groups": [4, 3]}, "alt": {"ar": "مجموعات نقط: 4 و3", "en": "Groups of dots: 4 and 3"}}}
+```
+
+**match** (`ai.L01.bank.json`, `s1.1`)
+
+```json
+{"type": "match", "stem": {"ar": "صِل كل شيء بعمله.", "en": "Match each thing to its job."}, "pairs": [[{"ar": "ساعة حائط", "en": "A wall clock"}, {"ar": "تعرض الوقت فقط", "en": "Only shows the time"}], [{"ar": "تطبيق خرائط", "en": "A map app"}, {"ar": "يختار الطريق", "en": "Chooses the road"}], [{"ar": "كشاف", "en": "A torch"}, {"ar": "ينير فقط", "en": "Only gives light"}]], "explain": {"ar": "تطبيق الخرائط يختار. الساعة والكشاف عملهما ثابت.", "en": "The map app chooses. The clock and torch do one job."}, "visual": {"type": "scene", "data": {"objects": ["child", "house", "bus"]}, "alt": {"ar": "في الصورة طفل، بيت وأتوبيس", "en": "The picture shows a child, a house and a bus"}}}
+```
+
+**pattern_build** (`ai.L01.bank.json`, `s1.3`)
+
+```json
+{"type": "pattern_build", "stem": {"ar": "مفتاح النور عمله ثابت. كمّل: نور، ظلام، ...", "en": "A light switch repeats. Go on: light, dark, ..."}, "pieces": [{"ar": "نور", "en": "Light"}, {"ar": "ظلام", "en": "Dark"}, {"ar": "نور", "en": "Light"}], "extra": [{"ar": "موسيقى", "en": "Music"}], "explain": {"ar": "الأداة العادية تكرر نفس الشيء كل مرة.", "en": "A simple tool repeats the same thing."}}
+```
+
+**sentence_puzzle** (`ai.L01.bank.json`, `s1.2`)
+
+```json
+{"type": "sentence_puzzle", "stem": {"ar": "كوّن جملة عن المساعد الذكي.", "en": "Build a sentence about a smart helper."}, "pieces": [{"ar": "المساعد الذكي", "en": "A smart helper"}, {"ar": "يستخدم البيانات", "en": "uses data"}, {"ar": "ليختار", "en": "to choose"}], "extra": [{"ar": "لأنه حزين", "en": "because it is sad"}], "explain": {"ar": "المساعد الذكي برنامج يختار بالبيانات، وليس له مشاعر.", "en": "A smart helper is a program. It has data, not feelings."}, "visual": {"type": "scene", "data": {"objects": ["robot"]}, "alt": {"ar": "في الصورة روبوت", "en": "The picture shows a robot"}}}
+```
+
+**sort** (`ai.L01.bank.json`, `s2.3`)
+
+```json
+{"type": "sort", "stem": {"ar": "مين بيعمل ده: الإنسان ولا الروبوت؟", "en": "Who does it: a person or the robot?"}, "targets": [{"ar": "الإنسان", "en": "A person"}, {"ar": "الروبوت", "en": "The robot"}], "items": [[{"ar": "يكتب الخطوات", "en": "Writes the steps"}, 0], [{"ar": "ينفذ الخطوات بالترتيب", "en": "Runs the steps in order"}, 1], [{"ar": "يختار الهدف", "en": "Picks the goal"}, 0], [{"ar": "يعيد الخطوات بلا ملل", "en": "Repeats without getting bored"}, 1]], "explain": {"ar": "الإنسان يخطط ويكتب، والروبوت ينفذ.", "en": "A person plans and writes. The robot runs it."}, "visual": {"type": "scene", "data": {"objects": ["child", "robot"]}, "alt": {"ar": "في الصورة طفل وروبوت", "en": "The picture shows a child and a robot"}}}
+```
+
+Types not allowed for ages 7 and 8: choose_many, choose_with_reason, timeline, rank, categorize_table, parsons, predict_output, argument_puzzle, equation_build, plan_builder, write_short.

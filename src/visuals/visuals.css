@@ -1,0 +1,16 @@
+/* The pictures of the mission steps. Colours come from the brand tokens; a shape or a number always says the same thing as the colour. */
+.visual{display:block;inline-size:100%;max-inline-size:26rem;max-block-size:8.5rem;margin-inline:auto}
+.vz-line{fill:none;stroke:var(--usam-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vz-a{fill:var(--usam-brand-green)}
+.vz-b{fill:var(--usam-brand-orange)}
+.vz-sun{fill:var(--usam-brand-spark)}
+.vz-dark,.vz-dot{fill:var(--usam-ink)}
+.vz-edge{stroke:var(--usam-surface);stroke-width:2}
+.vz-empty{fill:var(--usam-surface);stroke:var(--usam-ink);stroke-width:2}
+.vz-paper{fill:var(--usam-surface);stroke:var(--usam-ink);stroke-width:1.5}
+.vz-skin,.vz-wood{fill:var(--usam-brand-orange-light)}
+.vz-leaf{fill:color-mix(in srgb,var(--usam-brand-green) 70%,var(--usam-surface))}
+.vz-metal{fill:var(--usam-line);stroke:var(--usam-ink);stroke-width:1.5}
+.vz-yes{stroke:var(--usam-brand-green);stroke-width:3}
+.vz-num{fill:var(--usam-ink);font-size:.875rem;font-weight:700;text-anchor:middle}
+.vz-on{fill:var(--usam-brand-white)}

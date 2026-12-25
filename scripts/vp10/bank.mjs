@@ -2,6 +2,9 @@
 // sequences; for the level, a project plan, two situations and a simulation. The builder (build-missions.mjs) assembles the 16 missions of the level from it.
 // This file holds the shape and the checks. Nothing here calls a model; the bank is written by a person or by an agent and every rule below is checked by code.
 import {readFileSync} from 'node:fs';
+import {activityType} from '../../server/engines/activities/registry.mjs';
+import {playProblems, playTexts} from './recipe2.mjs';
+import {visualProblem} from '../../server/engines/activities/visual.mjs';
 
 const root = new URL('../../', import.meta.url);
 const json = rel => JSON.parse(readFileSync(new URL(rel, root), 'utf8'));
@@ -38,6 +41,7 @@ export function textsOf(bank) {
   (bank.situations || []).forEach((x, i) => { add(`situations[${i}].title`, x.title, 'other'); add(`situations[${i}].stem`, x.stem, 'prompt'); (x.options || []).forEach((o, j) => add(`situations[${i}].options[${j}]`, o.text, 'options')); add(`situations[${i}].explain`, x.explain, 'feedback'); });
   const m = bank.simulation;
   if (m) { add('simulation.title', m.title, 'other'); add('simulation.stem', m.stem, 'prompt'); (m.targets || []).forEach((x, i) => add(`simulation.targets[${i}]`, x.text, 'options')); (m.items || []).forEach((x, i) => add(`simulation.items[${i}]`, x.text, 'options')); (m.hints || []).forEach((x, i) => add(`simulation.hints[${i}]`, x, 'hints')); }
+  if (bank.play) for (const [path, value, field] of playTexts(bank.play)) add(path, value, field);
   return out;
 }
 
@@ -54,8 +58,10 @@ export function bankProblems(bank, {domain, level, cards = null} = {}) {
   if (!bank.skills || JSON.stringify(Object.keys(bank.skills).sort()) !== JSON.stringify(skillIds)) bad('skills must be exactly ' + skillIds.join(', '));
   const uniq = (list, label) => { if (new Set(list).size !== list.length) bad('duplicate ids in ' + label); };
 
+  for (const [i, x] of [...(bank.situations || []), ...(bank.simulation ? [bank.simulation] : [])].entries()) if (x.visual) { const v = visualProblem(x.visual); if (v) bad(`situations[${i}]: ${v}`); }
   for (const sid of skillIds) {
     const s = bank.skills?.[sid]; if (!s) continue;
+    for (const x of [...(s.scenarios || []), ...(s.statements || [])]) if (x.visual) { const v = visualProblem(x.visual); if (v) bad(`${sid}.${x.id}: ${v}`); }
     const t = (s.statements || []).filter(x => /^t\d+$/.test(x.id)), f = (s.statements || []).filter(x => /^f\d+$/.test(x.id));
     if (t.length !== COUNTS.statementsTrue || f.length !== COUNTS.statementsFalse || (s.statements || []).length !== 12) bad(`${sid}: need 6 true statements (t1..t6) and 6 false (f1..f6)`);
     uniq((s.statements || []).map(x => x.id), sid + ' statements');
@@ -91,6 +97,7 @@ export function bankProblems(bank, {domain, level, cards = null} = {}) {
     if (t.length === 2 && ((m.bins?.[t[0]] || []).length === 0 || (m.bins?.[t[1]] || []).length === 0)) bad('simulation: both bins must hold at least one item');
   }
 
+  if (bank.play) { problems.push(...playProblems(bank.play, {band, activityType})); for (const [k, x] of Object.entries(bank.play)) if (x.visual) { const v = visualProblem(x.visual); if (v) bad(`play ${k}: ${v}`); } }
   // the text rules, for every bilingual text
   for (const {path, value, field, missing} of textsOf(bank)) {
     if (missing) { bad(`${path}: needs {ar, en} with text in both`); continue; }
@@ -99,11 +106,15 @@ export function bankProblems(bank, {domain, level, cards = null} = {}) {
     if (ar === en && words(ar).length <= 8) { if (ARABIC_INDIC.test(ar)) bad(`${path}: Western digits only`); continue; }
     if (ARABIC_INDIC.test(ar) || ARABIC_INDIC.test(en)) bad(`${path}: Western digits only`);
     if (!HAS_ARABIC.test(ar)) bad(`${path}: the Arabic text has no Arabic letters`);
-    if (HAS_LATIN_WORD.test(ar)) bad(`${path}: a Latin word inside the Arabic text`);
+    // an English lesson names the English word itself in its Arabic explanation
+    const lesson = domain === 'eng' && /^play .*\.(stem|explain)$/.test(path);
+    if (HAS_LATIN_WORD.test(ar) && !lesson) bad(`${path}: a Latin word inside the Arabic text`);
     if (HAS_ARABIC.test(en)) bad(`${path}: Arabic letters inside the English text`);
     if (digits(ar) !== digits(en)) bad(`${path}: numbers differ between Arabic and English`);
     const ratio = ar.length / en.length;
-    if (ratio < 0.5 || ratio > 1.9) bad(`${path}: Arabic and English lengths are far apart (${ratio.toFixed(2)})`);
+    // a label of a few words may be far shorter in Arabic ("door" is one word with its article)
+    const label = path.startsWith('play ') && Math.max(words(ar).length, words(en).length) <= 7;
+    if ((ratio < 0.5 || ratio > 1.9) && !label) bad(`${path}: Arabic and English lengths are far apart (${ratio.toFixed(2)})`);
     for (const phrase of LEXICON.banned_ar) if (ar.includes(phrase)) bad(`${path}: banned phrase "${phrase}"`);
     for (const phrase of LEXICON.banned_en) if (en.toLowerCase().includes(phrase.toLowerCase())) bad(`${path}: banned phrase "${phrase}"`);
     for (const re of LEXICON.banned_patterns_regex) if (new RegExp(re, 'i').test(ar + ' ' + en)) bad(`${path}: banned pattern`);

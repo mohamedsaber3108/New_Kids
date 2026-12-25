@@ -1,1719 +1,2993 @@
 {
- "domain": "life",
- "level": 1,
- "skills": {
-  "life.L01.s1": {
-   "intro": {
-    "ar": "أهلا يا بطل. النهارده هنتكلم عن الأحاسيس.",
-    "en": "Hi, champion! Today we talk about feelings."
-   },
-   "worked": {
-    "ar": "ماتش يوسف اتلغى. سمى إحساسين وقال لباباه.",
-    "en": "Youssef's match was cancelled. He named two feelings and told dad."
-   },
-   "statements": [
-    {
-     "id": "t1",
-     "text": {
-      "ar": "كل الأحاسيس عادي نحس بيها.",
-      "en": "All feelings are okay to have."
-     },
-     "why": {
-      "ar": "الإحساس إشارة، مش حاجة وحشة.",
-      "en": "A feeling is a signal, not something bad."
-     },
-     "wrong_why": {
-      "ar": "لأن الأحاسيس السعيدة فقط هي العادية.",
-      "en": "Because only happy feelings are okay."
-     }
+  "domain": "life",
+  "level": 1,
+  "version": 2,
+  "skills": {
+    "life.L01.s1": {
+      "intro": {
+        "ar": "أهلا يا بطل. النهارده هنتكلم عن الأحاسيس.",
+        "en": "Hi, champion! Today we talk about feelings."
+      },
+      "worked": {
+        "ar": "ماتش يوسف اتلغى. سمى إحساسين وقال لباباه.",
+        "en": "Youssef's match was cancelled. He named two feelings and told dad."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "كل الأحاسيس عادي نحس بيها.",
+            "en": "All feelings are okay to have."
+          },
+          "why": {
+            "ar": "الإحساس إشارة، مش حاجة وحشة.",
+            "en": "A feeling is a signal, not something bad."
+          },
+          "wrong_why": {
+            "ar": "لأن الأحاسيس السعيدة فقط هي العادية.",
+            "en": "Because only happy feelings are okay."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "لما أسمي إحساسي بفهمه أكتر.",
+            "en": "When I name my feeling, I understand it more."
+          },
+          "why": {
+            "ar": "الاسم بيساعدني أعرف أنا حاسس بإيه.",
+            "en": "The name helps me know what I feel."
+          },
+          "wrong_why": {
+            "ar": "لأن الاسم يجعل الإحساس يختفي.",
+            "en": "Because the name makes the feeling vanish."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "الولاد والبنات ممكن يخافوا.",
+            "en": "Boys and girls can feel scared."
+          },
+          "why": {
+            "ar": "كل الناس بتخاف أحيانا، كبار وصغار.",
+            "en": "Everyone feels scared sometimes, big and small."
+          },
+          "wrong_why": {
+            "ar": "لأن الشجعان لا يخافون أبدا.",
+            "en": "Because brave people never feel scared."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "ممكن أحس بإحساسين مع بعض.",
+            "en": "I can feel two feelings at once."
+          },
+          "why": {
+            "ar": "زي فرحان أروح عند تيتا وزعلان أسيب أصحابي.",
+            "en": "Like happy to visit grandma and sad to leave friends."
+          },
+          "wrong_why": {
+            "ar": "لأن الإحساس الأكبر يخفي الأصغر.",
+            "en": "Because the bigger feeling hides the smaller one."
+          },
+          "visual": {
+            "type": "bars",
+            "data": {
+              "parts": 2,
+              "filled": 2
+            },
+            "alt": {
+              "ar": "شريط من 2 أجزاء، 2 منها ملونة",
+              "en": "A bar of 2 parts, 2 are coloured"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "تسمية إحساسي تساعدني أقول لغيري.",
+            "en": "Naming my feeling helps me tell others."
+          },
+          "why": {
+            "ar": "لما أعرف الكلمة أقدر أشرح لحد كبير.",
+            "en": "With the word, I can explain to an adult."
+          },
+          "wrong_why": {
+            "ar": "لأن الآخرين دائما يخمنون إحساسي.",
+            "en": "Because others always guess my feeling."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "يوسف حس بالإحباط لما الماتش اتلغى.",
+            "en": "Youssef felt disappointed when his match was cancelled."
+          },
+          "why": {
+            "ar": "جسمه كان مشدود، فسأل نفسه عن إحساسه.",
+            "en": "His body felt tight, so he asked what he felt."
+          },
+          "wrong_why": {
+            "ar": "لأنه كان سعيدا بالراحة في البيت.",
+            "en": "Because he was happy to rest at home."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "فيه أحاسيس وحشة ومينفعش أحس بيها.",
+            "en": "Some feelings are bad, and I should not have them."
+          },
+          "why": {
+            "ar": "الإحساس مش وحش. المهم اللي بنختار نعمله.",
+            "en": "Feelings are not bad. What I choose to do matters."
+          },
+          "wrong_why": {
+            "ar": "لأن الأحاسيس الثقيلة يجب إبعادها.",
+            "en": "Because heavy feelings must be pushed away."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل",
+              "en": "The picture shows a child"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الولاد مينفعش يعيطوا أو يخافوا.",
+            "en": "Boys should not cry or feel scared."
+          },
+          "why": {
+            "ar": "الكل بيزعل ويخاف أحيانا، الولاد كمان.",
+            "en": "Everyone feels sad or scared sometimes, boys too."
+          },
+          "wrong_why": {
+            "ar": "لأن البكاء للصغار فقط.",
+            "en": "Because crying is only for little children."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "مينفعش أحس بأكتر من إحساس مع بعض.",
+            "en": "I can only feel one feeling at a time."
+          },
+          "why": {
+            "ar": "ممكن أحس بإحساسين، زي قلب بلونين.",
+            "en": "I can feel two, like a two-colour heart."
+          },
+          "wrong_why": {
+            "ar": "لأن القلب فيه مكان لإحساس واحد.",
+            "en": "Because the heart has room for one feeling."
+          },
+          "visual": {
+            "type": "bars",
+            "data": {
+              "parts": 2,
+              "filled": 1
+            },
+            "alt": {
+              "ar": "شريط من 2 أجزاء، 1 منها ملونة",
+              "en": "A bar of 2 parts, 1 are coloured"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "الكبار عمرهم ما بيخافوا ولا بيزعلوا.",
+            "en": "Adults never feel scared or sad."
+          },
+          "why": {
+            "ar": "الكبار والصغار بيحسوا بكل الأحاسيس.",
+            "en": "Adults and children feel all the feelings."
+          },
+          "wrong_why": {
+            "ar": "لأن الكبار مشغولون جدا.",
+            "en": "Because adults are too busy."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "لما أزعل لازم أخبي ده عن الكل.",
+            "en": "When I feel sad, I must hide it from everyone."
+          },
+          "why": {
+            "ar": "أقدر أقول إحساسي لحد كبير بثق فيه.",
+            "en": "I can tell a trusted adult how I feel."
+          },
+          "wrong_why": {
+            "ar": "لأن الحزن يذهب إذا لم يعرف أحد.",
+            "en": "Because sadness goes away if nobody knows."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "تسمية الإحساس ما بتفيدش، فمفيش داعي أحاول.",
+            "en": "Naming a feeling helps nothing, so I should not try."
+          },
+          "why": {
+            "ar": "الاسم بيساعدني أفهم وأختار أعمل إيه.",
+            "en": "The name helps me understand and choose what to do."
+          },
+          "wrong_why": {
+            "ar": "لأن الكبار فقط يسمون الأحاسيس.",
+            "en": "Because only adults can name feelings."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في اليوم الرياضي فريقك خسر. كتافك تقيلة. هتعمل إيه الأول؟",
+            "en": "At sports day your team lost. Your shoulders feel heavy. What first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أسأل نفسي: ماذا أشعر الآن؟",
+                "en": "I ask myself: what do I feel?"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أقول لنفسي: ممنوع أن أحزن.",
+                "en": "I tell myself: I must not be sad."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أتظاهر بأن شيئا لم يحدث.",
+                "en": "I pretend that nothing happened."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "تمام. بنسأل نفسنا ونسمي إحساسنا الأول.",
+            "en": "Yes. First we ask and name the feeling."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "ball"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكرة",
+              "en": "The picture shows a child and a ball"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في المطبخ، عمر فرحان وزعلان مع بعض. إيه الصح؟",
+            "en": "In the kitchen, Omar feels happy and sad together. What is true?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "هذا غير ممكن، إحساس واحد فقط.",
+                "en": "That cannot be. Only one feeling."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يمكن أن نشعر بإحساسين معا.",
+                "en": "We can feel two feelings together."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الإحساس الحزين سيئ ويجب إخفاؤه.",
+                "en": "The sad feeling is bad and must be hidden."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "ممكن نحس بإحساسين مع بعض، زي قلب بلونين.",
+            "en": "We can feel two feelings, like a two-colour heart."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "cup"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكوب",
+              "en": "The picture shows a child and a cup"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "كريم خايف من الزحمة في السوق. إيه الصح؟",
+            "en": "Karim feels scared in the busy market. What is true?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الأولاد يجب ألا يخافوا أبدا.",
+                "en": "Boys must never feel scared."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الخوف إحساس سيئ يجب تجنبه.",
+                "en": "Fear is a bad feeling to avoid."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كل الناس يخافون أحيانا، حتى الأولاد.",
+                "en": "Everyone feels scared sometimes, even boys."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "كل الناس بتخاف أحيانا، والولاد كمان.",
+            "en": "Everyone feels scared sometimes, boys too."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child",
+                "box"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، طفل وصندوق",
+              "en": "The picture shows a child, a child and a box"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "مركب لينا بيهتز وجسمها مشدود. عملت إيه؟",
+            "en": "Lina's boat rocks. Her body feels tight. What did she do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أخفت إحساسها عن الجميع.",
+                "en": "She hid her feeling from everyone."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "سمت إحساسها وقالت السبب.",
+                "en": "She named her feeling and gave the reason."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "قالت إن القلق إحساس ممنوع.",
+                "en": "She said worry is a forbidden feeling."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "لينا سمت إحساسها وقالت السبب. ده بيساعد.",
+            "en": "Lina named her feeling and said why. That helps."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل",
+              "en": "The picture shows a child"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "الكيكة اتحرقت وزعلت. أنهي جملة تسمي إحساسك؟",
+            "en": "Your cake burned and you are sad. Which sentence names it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أنا حزين لأن الكيكة احترقت.",
+                "en": "I feel sad because the cake burned."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الكيكة سيئة وأنا لا أحب الطبخ.",
+                "en": "The cake is bad and I hate cooking."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أنا لا أريد أن أتكلم أبدا.",
+                "en": "I never want to talk."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الجملة اللي فيها إحساس وسبب هي الصح.",
+            "en": "The sentence with a feeling and a reason is right."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "cup"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكوب",
+              "en": "The picture shows a child and a cup"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "قبل السباق إنت متحمس ومتوتر. إيه الصح؟",
+            "en": "Before the race you feel excited and nervous. What is true?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "لا بد أن أختار إحساسا واحدا فقط.",
+                "en": "I must pick only one feeling."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "التوتر يعني أنني لا أصلح للسباق.",
+                "en": "Nervous means I am not fit to race."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يمكن أن أشعر بالحماس والتوتر معا.",
+                "en": "I can feel excited and nervous together."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "ممكن نحس بالحماس والتوتر مع بعض.",
+            "en": "We can feel excited and nervous together."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child",
+                "tree"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، طفل وشجرة",
+              "en": "The picture shows a child, a child and a tree"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات يوسف بعد إلغاء الماتش.",
+            "en": "Put Youssef's steps in order after the cancelled match."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ينتبه لوجهه وكتافه",
+                "en": "He notices his face and shoulders"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "يسأل نفسه: أنا حاسس بإيه؟",
+                "en": "He asks: what am I feeling?"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "يجد الكلمة: محبط وغاضب قليلا",
+                "en": "He finds the word: disappointed, a little angry"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "يقول لأبيه إحساسه",
+                "en": "He tells his dad his feeling"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطوات تسمية الإحساس.",
+            "en": "Order the steps to name a feeling."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أتوقف وأنتبه لجسمي",
+                "en": "I stop and notice my body"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "أجد كلمة لإحساسي",
+                "en": "I find a word for my feeling"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أقول: أنا أشعر ... لأن ...",
+                "en": "I say: I feel ... because ..."
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر إلى الجسم والوجه.",
+          "en": "Look at the body and the face."
+        },
+        {
+          "ar": "فكر: ماذا يخبرني جسمي؟",
+          "en": "Think: what is my body telling me?"
+        },
+        {
+          "ar": "كل الأحاسيس مقبولة، ونحن نختار التصرف.",
+          "en": "All feelings are okay. We choose what to do."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "إيه إحساس سميته النهارده؟",
+          "en": "Which feeling did you name today?"
+        },
+        {
+          "ar": "هتقول لمين عن إحساسك؟",
+          "en": "Who will you tell about a feeling?"
+        }
+      ]
     },
-    {
-     "id": "t2",
-     "text": {
-      "ar": "لما أسمي إحساسي بفهمه أكتر.",
-      "en": "When I name my feeling, I understand it more."
-     },
-     "why": {
-      "ar": "الاسم بيساعدني أعرف أنا حاسس بإيه.",
-      "en": "The name helps me know what I feel."
-     },
-     "wrong_why": {
-      "ar": "لأن الاسم يجعل الإحساس يختفي.",
-      "en": "Because the name makes the feeling vanish."
-     }
+    "life.L01.s2": {
+      "intro": {
+        "ar": "يلا نتعلم نهدى لما الإحساس يكبر.",
+        "en": "Let's learn to calm down when a feeling is big."
+      },
+      "worked": {
+        "ar": "فريدة خدت 3 أنفاس بطيئة. بعدين طلبت مساعدة.",
+        "en": "Farida took 3 slow breaths. Then she asked for help."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "التهدئة بتساعد جسمي عشان أختار.",
+            "en": "Calming down helps my body so I can choose."
+          },
+          "why": {
+            "ar": "جسم هادي بيساعدني أفكر.",
+            "en": "A calm body helps me think."
+          },
+          "wrong_why": {
+            "ar": "لأن التهدئة تزيل الإحساس للأبد.",
+            "en": "Because calming removes the feeling forever."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "النفس البطيء طريقة للتهدئة.",
+            "en": "Slow breathing is a way to calm down."
+          },
+          "why": {
+            "ar": "بيهدي جسمي قبل ما أتصرف.",
+            "en": "It calms my body before I act."
+          },
+          "wrong_why": {
+            "ar": "لأن النفس السريع أفضل.",
+            "en": "Because fast breathing is better."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "فريدة خدت 3 أنفاس بطيئة لما غضبت.",
+            "en": "Farida took 3 slow breaths when she felt angry."
+          },
+          "why": {
+            "ar": "وبعدها قالت إحساسها وطلبت مساعدة.",
+            "en": "Then she said her feeling and asked for help."
+          },
+          "wrong_why": {
+            "ar": "لأنها كانت تشعر بالنعاس.",
+            "en": "Because she was sleepy."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "شم الوردة يعني نفس بطيء من الأنف.",
+            "en": "Smell the flower means a slow breath in through the nose."
+          },
+          "why": {
+            "ar": "وبعدها ننفخ الشمعة بالفم ببطء.",
+            "en": "Then we blow out the candle slowly."
+          },
+          "wrong_why": {
+            "ar": "لأن الوردة تعني إخراج النفس.",
+            "en": "Because the flower means breathing out."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 2,
+              "loop": true
+            },
+            "alt": {
+              "ar": "2 خطوات بالترتيب، ثم نرجع للأولى",
+              "en": "2 steps in order, then back to the first"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "لو أول طريقة ما نفعتش، أجرب غيرها.",
+            "en": "If the first trick does not help, I try another."
+          },
+          "why": {
+            "ar": "وممكن أطلب من حد كبير يساعدني.",
+            "en": "I can also ask an adult to help."
+          },
+          "wrong_why": {
+            "ar": "لأن طريقة واحدة يجب أن تنفع دائما.",
+            "en": "Because one trick must always work."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 3,
+              "now": 2
+            },
+            "alt": {
+              "ar": "3 خطوات بالترتيب، والخطوة 2 ملونة",
+              "en": "3 steps in order, step 2 is coloured"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "أتمرن على التهدئة وأنا هادي.",
+            "en": "I practise calming down when I am calm."
+          },
+          "why": {
+            "ar": "التمرين بيخليها أسهل بعدين.",
+            "en": "Practice makes it easier later."
+          },
+          "wrong_why": {
+            "ar": "لأن التمرين للإحساس الكبير فقط.",
+            "en": "Because practice is only for big feelings."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "لما أهدى يبقى إحساسي كان وحش.",
+            "en": "If I calm down, my feeling was bad."
+          },
+          "why": {
+            "ar": "الإحساس عادي. التهدئة بتساعد جسمي بس.",
+            "en": "The feeling is okay. Calming only helps my body."
+          },
+          "wrong_why": {
+            "ar": "لأن الهادئ ليس عنده أحاسيس.",
+            "en": "Because calm people have no feelings."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل",
+              "en": "The picture shows a child"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "طريقة التهدئة لازم تنفع من أول ثانية.",
+            "en": "A calm-down trick must work at once, every time."
+          },
+          "why": {
+            "ar": "أحيانا أحتاج أجرب أكتر من مرة.",
+            "en": "Sometimes I need to try more than once."
+          },
+          "wrong_why": {
+            "ar": "لأن هذه الطرق مثل السحر.",
+            "en": "Because these tricks are like magic."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "كويس إني أحبس نفسي وقت طويل.",
+            "en": "It is good to hold my breath for a long time."
+          },
+          "why": {
+            "ar": "النفس بطيء ومريح، من غير حبس طويل.",
+            "en": "Breathing is slow and comfortable, never held long."
+          },
+          "wrong_why": {
+            "ar": "لأن الجسم لا يحتاج إلى نفس هادئ.",
+            "en": "Because the body does not need calm breathing."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 3
+            },
+            "alt": {
+              "ar": "3 خطوات بالترتيب",
+              "en": "3 steps in order"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "فريدة خدت نفس واحد سريع وصرخت.",
+            "en": "Farida took one fast breath and shouted."
+          },
+          "why": {
+            "ar": "فريدة خدت 3 أنفاس بطيئة وبعدين اتكلمت.",
+            "en": "Farida took 3 slow breaths, then used words."
+          },
+          "wrong_why": {
+            "ar": "لأن الصراخ يهدئ الجسم.",
+            "en": "Because shouting calms the body."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "مش محتاج أقول لحد كبير عن الأحاسيس الكبيرة.",
+            "en": "I never need to tell an adult about big feelings."
+          },
+          "why": {
+            "ar": "لو الإحساس كبير أو بيتكرر، أقول لحد كبير.",
+            "en": "If a feeling is big or often, I tell an adult."
+          },
+          "wrong_why": {
+            "ar": "لأن الكبار لا يحبون الأحاسيس الكبيرة.",
+            "en": "Because adults do not like big feelings."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "house"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وبيت",
+              "en": "The picture shows a child and a house"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "فيه طريقة تهدئة واحدة بس للكل.",
+            "en": "There is only one calm-down trick for everyone."
+          },
+          "why": {
+            "ar": "فيه طرق كتير: نفس، عد، مية، ركن هادي.",
+            "en": "There are many: breathing, counting, water, a quiet corner."
+          },
+          "wrong_why": {
+            "ar": "لأن كل الأطفال متشابهون.",
+            "en": "Because all children are the same."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في المزرعة غضبت جدا. أول خطوة كويسة إيه؟",
+            "en": "On the farm you feel very angry. What do you do first?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أتوقف وآخذ نفسا بطيئا.",
+                "en": "I stop and breathe slowly."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أركض بعيدا بسرعة.",
+                "en": "I run away fast."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أصرخ على الجميع.",
+                "en": "I shout at everyone."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "النفس البطيء بيهدي الجسم قبل ما نتصرف.",
+            "en": "Slow breathing calms the body before we act."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "tree",
+                "child",
+                "house"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة شجرة، طفل وبيت",
+              "en": "The picture shows a tree, a child and a house"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "صاحبك أخد الكورة في النادي وإنت متضايق. إيه اللي يساعد؟",
+            "en": "A friend took your ball and you feel upset. What helps?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أقنع نفسي أن الإحساس ممنوع.",
+                "en": "I tell myself the feeling is forbidden."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أبقى وحدي ولا أقول لأحد.",
+                "en": "I stay alone and tell nobody."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أعد حتى 10 ببطء ثم أتكلم.",
+                "en": "I count to 10 slowly, then talk."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "العد بيهدينا، وبعدها نتكلم.",
+            "en": "Counting calms us. Then we talk."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "ball",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، كرة وطفل",
+              "en": "The picture shows a child, a ball and a child"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في المخبز النفس البطيء ما نفعش أول مرة. تعمل إيه؟",
+            "en": "At the bakery, slow breathing did not help once. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أقرر أن التهدئة لا تنفع أبدا.",
+                "en": "I decide calming never works."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أجرب طريقة ثانية وأسأل كبيرا.",
+                "en": "I try another way and ask an adult."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أجرب النفس نفسه بسرعة أكبر.",
+                "en": "I breathe the same way, faster."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "لو الأولى ما نفعتش، بنجرب غيرها ونسأل حد كبير.",
+            "en": "If one way fails, we try another and ask an adult."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 3,
+              "loop": true
+            },
+            "alt": {
+              "ar": "3 خطوات بالترتيب، ثم نرجع للأولى",
+              "en": "3 steps in order, then back to the first"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "في المتحف أنت متوتر قبل ما تتكلم. إيه اللي يساعد؟",
+            "en": "At the museum you feel nervous before talking. What helps?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "آخذ نفسا بطيئا مثل شم الوردة.",
+                "en": "I breathe slowly, like smelling a flower."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أتجنب الكلام تماما.",
+                "en": "I avoid talking completely."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أقول لنفسي إن التوتر ممنوع.",
+                "en": "I tell myself nervous is forbidden."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "شم الوردة نفس بطيء بيهدي جسمك.",
+            "en": "Smell the flower is a slow breath that calms you."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child",
+                "box"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، طفل وصندوق",
+              "en": "The picture shows a child, a child and a box"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "فريدة خدت 3 أنفاس بطيئة. بعدين هتعمل إيه؟",
+            "en": "Farida took 3 slow breaths. What does she do next?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تنسى إحساسها وتسكت ولا تقول لأحد.",
+                "en": "She forgets her feeling and stays silent."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تقول إنها لن تحس بشيء أبدا.",
+                "en": "She says she will never feel anything."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تقول إحساسها وتطلب مساعدة.",
+                "en": "She says her feeling and asks for help."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "بعد التهدئة بنستخدم كلامنا ونطلب مساعدة.",
+            "en": "After calming, we use our words and ask for help."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 4,
+              "now": 3
+            },
+            "alt": {
+              "ar": "4 خطوات بالترتيب، والخطوة 3 ملونة",
+              "en": "4 steps in order, step 3 is coloured"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "إيه اللي يهدي الجسم؟",
+            "en": "What calms the body?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أصرخ بصوت عال.",
+                "en": "I shout very loudly."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أجلس في ركن هادئ.",
+                "en": "I sit in a quiet corner."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أجري داخل البيت.",
+                "en": "I run around the house."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الركن الهادئ والنفس البطيء والعد ومية بتهدينا.",
+            "en": "A quiet corner, slow breathing, counting and water calm us."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "tree"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وشجرة",
+              "en": "The picture shows a child and a tree"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات فريدة.",
+            "en": "Put Farida's steps in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "تتوقف وتضع يديها على بطنها",
+                "en": "She stops and puts her hands on her tummy"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "تشم الوردة: شهيق بطيء من الأنف",
+                "en": "Smell the flower: breathe in slowly through the nose"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تنفخ الشمعة: زفير بطيء من الفم",
+                "en": "Blow out the candle: breathe out slowly through the mouth"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "تقول إحساسها وتطلب المساعدة",
+                "en": "She says her feeling and asks for help"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب خطة التهدئة.",
+            "en": "Order the calm-down plan."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أتوقف",
+                "en": "I stop"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "أتنفس ببطء",
+                "en": "I breathe slowly"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أقول إحساسي وأختار ماذا أفعل",
+                "en": "I say my feeling and choose what to do"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر في جسمك قبل أن تتصرف.",
+          "en": "Think about your body before you act."
+        },
+        {
+          "ar": "ابحث عن شيء يهدئ جسمك قبل الكلام.",
+          "en": "Look for something that calms your body before talking."
+        },
+        {
+          "ar": "تذكر: ليست كل طريقة تنفع من أول مرة.",
+          "en": "Remember: not every way works the first time."
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "إيه طريقة تهدئة عجبتك؟",
+          "en": "Which calm-down way did you like?"
+        },
+        {
+          "ar": "إمتى هتجرب النفس البطيء؟",
+          "en": "When will you try slow breathing?"
+        }
+      ]
     },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "الولاد والبنات ممكن يخافوا.",
-      "en": "Boys and girls can feel scared."
-     },
-     "why": {
-      "ar": "كل الناس بتخاف أحيانا، كبار وصغار.",
-      "en": "Everyone feels scared sometimes, big and small."
-     },
-     "wrong_why": {
-      "ar": "لأن الشجعان لا يخافون أبدا.",
-      "en": "Because brave people never feel scared."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "ممكن أحس بإحساسين مع بعض.",
-      "en": "I can feel two feelings at once."
-     },
-     "why": {
-      "ar": "زي فرحان أروح عند تيتا وزعلان أسيب أصحابي.",
-      "en": "Like happy to visit grandma and sad to leave friends."
-     },
-     "wrong_why": {
-      "ar": "لأن الإحساس الأكبر يخفي الأصغر.",
-      "en": "Because the bigger feeling hides the smaller one."
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "تسمية إحساسي تساعدني أقول لغيري.",
-      "en": "Naming my feeling helps me tell others."
-     },
-     "why": {
-      "ar": "لما أعرف الكلمة أقدر أشرح لحد كبير.",
-      "en": "With the word, I can explain to an adult."
-     },
-     "wrong_why": {
-      "ar": "لأن الآخرين دائما يخمنون إحساسي.",
-      "en": "Because others always guess my feeling."
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "يوسف حس بالإحباط لما الماتش اتلغى.",
-      "en": "Youssef felt disappointed when his match was cancelled."
-     },
-     "why": {
-      "ar": "جسمه كان مشدود، فسأل نفسه عن إحساسه.",
-      "en": "His body felt tight, so he asked what he felt."
-     },
-     "wrong_why": {
-      "ar": "لأنه كان سعيدا بالراحة في البيت.",
-      "en": "Because he was happy to rest at home."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "فيه أحاسيس وحشة ومينفعش أحس بيها.",
-      "en": "Some feelings are bad, and I should not have them."
-     },
-     "why": {
-      "ar": "الإحساس مش وحش. المهم اللي بنختار نعمله.",
-      "en": "Feelings are not bad. What I choose to do matters."
-     },
-     "wrong_why": {
-      "ar": "لأن الأحاسيس الثقيلة يجب إبعادها.",
-      "en": "Because heavy feelings must be pushed away."
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "الولاد مينفعش يعيطوا أو يخافوا.",
-      "en": "Boys should not cry or feel scared."
-     },
-     "why": {
-      "ar": "الكل بيزعل ويخاف أحيانا، الولاد كمان.",
-      "en": "Everyone feels sad or scared sometimes, boys too."
-     },
-     "wrong_why": {
-      "ar": "لأن البكاء للصغار فقط.",
-      "en": "Because crying is only for little children."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "مينفعش أحس بأكتر من إحساس مع بعض.",
-      "en": "I can only feel one feeling at a time."
-     },
-     "why": {
-      "ar": "ممكن أحس بإحساسين، زي قلب بلونين.",
-      "en": "I can feel two, like a two-colour heart."
-     },
-     "wrong_why": {
-      "ar": "لأن القلب فيه مكان لإحساس واحد.",
-      "en": "Because the heart has room for one feeling."
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "الكبار عمرهم ما بيخافوا ولا بيزعلوا.",
-      "en": "Adults never feel scared or sad."
-     },
-     "why": {
-      "ar": "الكبار والصغار بيحسوا بكل الأحاسيس.",
-      "en": "Adults and children feel all the feelings."
-     },
-     "wrong_why": {
-      "ar": "لأن الكبار مشغولون جدا.",
-      "en": "Because adults are too busy."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "لما أزعل لازم أخبي ده عن الكل.",
-      "en": "When I feel sad, I must hide it from everyone."
-     },
-     "why": {
-      "ar": "أقدر أقول إحساسي لحد كبير بثق فيه.",
-      "en": "I can tell a trusted adult how I feel."
-     },
-     "wrong_why": {
-      "ar": "لأن الحزن يذهب إذا لم يعرف أحد.",
-      "en": "Because sadness goes away if nobody knows."
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "تسمية الإحساس ما بتفيدش، فمفيش داعي أحاول.",
-      "en": "Naming a feeling helps nothing, so I should not try."
-     },
-     "why": {
-      "ar": "الاسم بيساعدني أفهم وأختار أعمل إيه.",
-      "en": "The name helps me understand and choose what to do."
-     },
-     "wrong_why": {
-      "ar": "لأن الكبار فقط يسمون الأحاسيس.",
-      "en": "Because only adults can name feelings."
-     }
+    "life.L01.s3": {
+      "intro": {
+        "ar": "طلب المساعدة حاجة شجاعة. يلا نتعلم نطلبها.",
+        "en": "Asking for help is brave. Let's learn how."
+      },
+      "worked": {
+        "ar": "علي جرب مرتين. سأل أخته وقال محتاج إيه.",
+        "en": "Ali tried twice. He asked his sister and said what he needed."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "طلب المساعدة شجاعة.",
+            "en": "Asking for help is brave."
+          },
+          "why": {
+            "ar": "الكبار بيعملوا كده كمان.",
+            "en": "Grown-ups do it too."
+          },
+          "wrong_why": {
+            "ar": "لأن الشجعان لا يحتاجون شيئا.",
+            "en": "Because brave people need nothing."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الدكاترة والطيارين والمدرسين بيطلبوا مساعدة.",
+            "en": "Doctors, pilots and teachers ask for help."
+          },
+          "why": {
+            "ar": "طلب المساعدة مهارة.",
+            "en": "Asking is a skill."
+          },
+          "wrong_why": {
+            "ar": "لأنهم غير ماهرين في عملهم.",
+            "en": "Because they are not good at their jobs."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "المشاكل الصغيرة أسهل، فأطلب بدري.",
+            "en": "Small problems are easier to fix, so I ask early."
+          },
+          "why": {
+            "ar": "لو استنيت، المشكلة ممكن تكبر.",
+            "en": "If I wait, the problem can grow."
+          },
+          "wrong_why": {
+            "ar": "لأن المساعدة المبكرة إزعاج.",
+            "en": "Because early help is a bother."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "لو حد كبير ماسمعنيش، أروح لكبير تاني أثق فيه.",
+            "en": "If one adult does not listen, I try another I trust."
+          },
+          "why": {
+            "ar": "بفضل أسأل لحد ما حد يساعدني.",
+            "en": "I keep asking until someone helps."
+          },
+          "wrong_why": {
+            "ar": "لأن أول كبير دائما على صواب.",
+            "en": "Because the first adult is always right."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، طفل وطفل",
+              "en": "The picture shows a child, a child and a child"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "علي جرب مرتين وبعدين سأل أخته الكبيرة.",
+            "en": "Ali tried twice, then asked his big sister."
+          },
+          "why": {
+            "ar": "طلب مساعدة بدري وبوضوح.",
+            "en": "He asked early and clearly."
+          },
+          "wrong_why": {
+            "ar": "لأنه استسلم فورا.",
+            "en": "Because he gave up at once."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 3,
+              "now": 3
+            },
+            "alt": {
+              "ar": "3 خطوات بالترتيب، والخطوة 3 ملونة",
+              "en": "3 steps in order, step 3 is coloured"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "«تقدر تساعدني في السؤال 3؟» طريقة واضحة.",
+            "en": "'Can you help me with question 3?' is a clear way to ask."
+          },
+          "why": {
+            "ar": "الجملة بتقول بالظبط محتاج إيه.",
+            "en": "It says exactly what I need."
+          },
+          "wrong_why": {
+            "ar": "لأنها تطلب الواجب كله.",
+            "en": "Because it asks for the whole homework."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "لو طلبت مساعدة يبقى أنا ضعيف.",
+            "en": "Asking for help means I am weak."
+          },
+          "why": {
+            "ar": "ناس كتير بتسأل. الطلب مهارة.",
+            "en": "Many people ask. Asking is a skill."
+          },
+          "wrong_why": {
+            "ar": "لأن الضعفاء يسألون كثيرا.",
+            "en": "Because weak people ask a lot."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "أستنى لحد ما المشكلة تكبر قوي.",
+            "en": "I should wait until the problem is very big."
+          },
+          "why": {
+            "ar": "المشكلة الصغيرة أسهل، فأسأل بدري.",
+            "en": "A small problem is easier, so I ask early."
+          },
+          "wrong_why": {
+            "ar": "لأن المشاكل الكبيرة أسهل.",
+            "en": "Because big problems are easier."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "لو حد كبير ماسمعنيش، يبقى محدش هيسمعني.",
+            "en": "If one adult does not listen, nobody will."
+          },
+          "why": {
+            "ar": "فيه ناس كتير أقدر أطلب منهم.",
+            "en": "I have many trusted people to ask."
+          },
+          "wrong_why": {
+            "ar": "لأن الكبار كلهم يفكرون بنفس الطريقة.",
+            "en": "Because all adults think the same."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، طفل وطفل",
+              "en": "The picture shows a child, a child and a child"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "من الأفضل أن أخبي قلقي عن كل الكبار.",
+            "en": "I should keep my worry secret from every adult."
+          },
+          "why": {
+            "ar": "أقول قلقي لحد كبير بثق فيه.",
+            "en": "I tell my worry to a trusted adult."
+          },
+          "wrong_why": {
+            "ar": "لأن القلق يصغر عندما نخفيه.",
+            "en": "Because a worry gets smaller when hidden."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "علي طلب مساعدة من غير ما يقول محتاج إيه.",
+            "en": "Ali asked for help without saying what he needed."
+          },
+          "why": {
+            "ar": "علي قال: السؤال 3 والخطوة الأولى.",
+            "en": "Ali said: question 3, the first step."
+          },
+          "wrong_why": {
+            "ar": "لأن الكبار يخمنون كل شيء.",
+            "en": "Because adults guess everything."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "الأطفال الصغيرين بس بيطلبوا مساعدة.",
+            "en": "Only little children ask for help."
+          },
+          "why": {
+            "ar": "الكبار كمان بيطلبوا مساعدة كل يوم.",
+            "en": "Grown-ups ask for help every day."
+          },
+          "wrong_why": {
+            "ar": "لأن الأولاد الكبار يعرفون كل شيء.",
+            "en": "Because older children know everything."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في المخيم فيه مشكلة أكبر منك. إيه الأحسن؟",
+            "en": "At camp, a problem is too big for you. What is best?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أنتظر حتى تكبر المشكلة.",
+                "en": "I wait until it gets bigger."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أطلب مساعدة شخص كبير أثق به.",
+                "en": "I ask a trusted adult for help."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أقرر أن طلب المساعدة ضعف.",
+                "en": "I decide asking for help is weak."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "المشاكل الكبيرة بنطلب فيها مساعدة حد بنثق فيه.",
+            "en": "For big problems we ask a trusted adult."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "tree",
+                "box"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، شجرة وصندوق",
+              "en": "The picture shows a child, a tree and a box"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في المترو تهت. إيه الأحسن؟",
+            "en": "You are lost in the metro. What is best?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أمشي وأبحث وحدي في كل مكان",
+                "en": "I walk around looking for her alone"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أخرج من المحطة وحدي.",
+                "en": "I leave the station by myself."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أطلب من رجل الأمن أو عامل المحل.",
+                "en": "I ask a security guard or a shop worker."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "رجل الأمن وعامل المحل يقدروا يساعدوك.",
+            "en": "A security guard or shop worker can help you."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "bus",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، أتوبيس وطفل",
+              "en": "The picture shows a child, a bus and a child"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "في مكتبة المدرسة ما فهمتش التعليمات. تقول إيه؟",
+            "en": "In the school library you did not understand. What can you say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "هل يمكنك إعادة التعليمات من فضلك؟",
+                "en": "Can you say the instructions again, please?"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "لن أسأل لأن السؤال محرج.",
+                "en": "I will not ask. It feels embarrassing."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أترك المكتبة وأسكت.",
+                "en": "I leave the library and say nothing."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "جملة واضحة زي دي بتخلي حد يساعدك.",
+            "en": "A clear sentence like this lets someone help."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "book",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، كتاب وكتاب",
+              "en": "The picture shows a child, a book and a book"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "في معرض العلوم جربت مرتين وما زلت عالق. تعمل إيه؟",
+            "en": "At the science fair, you tried twice and are stuck. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أترك المشروع وأخفي الأمر.",
+                "en": "I drop the project and hide it."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أسأل مدرسا أو أخا أكبر بوضوح.",
+                "en": "I ask a teacher or older sibling clearly."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أواصل المحاولة وحدي ولا أسأل أحدا.",
+                "en": "I keep trying alone and ask nobody."
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "بعد ما جربنا مرتين، بنسأل بوضوح.",
+            "en": "After trying twice, we ask clearly."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 3,
+              "now": 2
+            },
+            "alt": {
+              "ar": "3 خطوات بالترتيب، والخطوة 2 ملونة",
+              "en": "3 steps in order, step 2 is coloured"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "الكبير اللي سألته مشغول ومش سامعك. تعمل إيه؟",
+            "en": "The adult you asked is busy and not listening. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أطلب من كبير آخر أثق به.",
+                "en": "I ask another trusted adult."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أقرر أن لا أحد سيسمعني.",
+                "en": "I decide nobody will ever listen."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أسكت وأخفي مشكلتي عن الجميع.",
+                "en": "I stay silent and hide my problem."
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "نكمل نسأل ونجرب حد كبير تاني.",
+            "en": "We keep asking and try another adult."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وطفل",
+              "en": "The picture shows a child and a child"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "حد على النت خلاك مش مرتاح. تعمل إيه؟",
+            "en": "Someone online makes you uncomfortable. What do you do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أخفي الأمر عن كل الكبار.",
+                "en": "I hide it from all adults."
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "أنتظر حتى يصبح الأمر كبيرا.",
+                "en": "I wait until it becomes big."
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أخبر أحد والدي أو كبيرا أثق به.",
+                "en": "I tell a parent or a trusted adult."
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "بنقول لماما أو بابا أو حد كبير بنثق فيه.",
+            "en": "We tell mum, dad or a trusted adult."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "house"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وبيت",
+              "en": "The picture shows a child and a house"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "رتب خطوات علي.",
+            "en": "Put Ali's steps in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "ينتبه: جربت مرتين وما زلت عالقا",
+                "en": "He notices: I tried twice and I am still stuck"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "يختار من يسأل: أخته الكبيرة",
+                "en": "He picks who to ask: his big sister"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "يقول: هل تساعدني في السؤال 3؟",
+                "en": "He says: can you help me with question 3?"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "تشرح له الخطوة الأولى ويكمل",
+                "en": "She explains the first step and he finishes"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "رتب طريقة طلب المساعدة.",
+            "en": "Order how to ask for help."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "أنتبه أنني عالق",
+                "en": "I notice I am stuck"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "أختار كبيرا أثق به",
+                "en": "I choose a trusted adult"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "أقول: هل تساعدني في ...؟",
+                "en": "I say: can you help me with ...?"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر: هل المشكلة أكبر مني؟",
+          "en": "Think: is the problem bigger than me?"
+        },
+        {
+          "ar": "فكر: من يمكنه أن يساعدك؟",
+          "en": "Think: who could help you?"
+        },
+        {
+          "ar": "فكر: ماذا تريد أن تقول له؟",
+          "en": "Think: what do you want to say to them?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "مين الكبار اللي تثق فيهم؟",
+          "en": "Which grown-ups do you trust?"
+        },
+        {
+          "ar": "إمتى هتطلب مساعدة بدري؟",
+          "en": "When will you ask for help early?"
+        }
+      ]
     }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "في اليوم الرياضي فريقك خسر. كتافك تقيلة. هتعمل إيه الأول؟",
-      "en": "At sports day your team lost. Your shoulders feel heavy. What first?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أسأل نفسي: ماذا أشعر الآن؟",
-        "en": "I ask myself: what do I feel?"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أقول لنفسي: ممنوع أن أحزن.",
-        "en": "I tell myself: I must not be sad."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أتظاهر بأن شيئا لم يحدث.",
-        "en": "I pretend that nothing happened."
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "تمام. بنسأل نفسنا ونسمي إحساسنا الأول.",
-      "en": "Yes. First we ask and name the feeling."
-     }
-    },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "في المطبخ، عمر فرحان وزعلان مع بعض. إيه الصح؟",
-      "en": "In the kitchen, Omar feels happy and sad together. What is true?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "هذا غير ممكن، إحساس واحد فقط.",
-        "en": "That cannot be. Only one feeling."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "يمكن أن نشعر بإحساسين معا.",
-        "en": "We can feel two feelings together."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "الإحساس الحزين سيئ ويجب إخفاؤه.",
-        "en": "The sad feeling is bad and must be hidden."
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "ممكن نحس بإحساسين مع بعض، زي قلب بلونين.",
-      "en": "We can feel two feelings, like a two-colour heart."
-     }
-    },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "كريم خايف من الزحمة في السوق. إيه الصح؟",
-      "en": "Karim feels scared in the busy market. What is true?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "الأولاد يجب ألا يخافوا أبدا.",
-        "en": "Boys must never feel scared."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "الخوف إحساس سيئ يجب تجنبه.",
-        "en": "Fear is a bad feeling to avoid."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "كل الناس يخافون أحيانا، حتى الأولاد.",
-        "en": "Everyone feels scared sometimes, even boys."
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "كل الناس بتخاف أحيانا، والولاد كمان.",
-      "en": "Everyone feels scared sometimes, boys too."
-     }
-    },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "مركب لينا بيهتز وجسمها مشدود. عملت إيه؟",
-      "en": "Lina's boat rocks. Her body feels tight. What did she do?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أخفت إحساسها عن الجميع.",
-        "en": "She hid her feeling from everyone."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "سمت إحساسها وقالت السبب.",
-        "en": "She named her feeling and gave the reason."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "قالت إن القلق إحساس ممنوع.",
-        "en": "She said worry is a forbidden feeling."
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "لينا سمت إحساسها وقالت السبب. ده بيساعد.",
-      "en": "Lina named her feeling and said why. That helps."
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "الكيكة اتحرقت وزعلت. أنهي جملة تسمي إحساسك؟",
-      "en": "Your cake burned and you are sad. Which sentence names it?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أنا حزين لأن الكيكة احترقت.",
-        "en": "I feel sad because the cake burned."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "الكيكة سيئة وأنا لا أحب الطبخ.",
-        "en": "The cake is bad and I hate cooking."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أنا لا أريد أن أتكلم أبدا.",
-        "en": "I never want to talk."
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "الجملة اللي فيها إحساس وسبب هي الصح.",
-      "en": "The sentence with a feeling and a reason is right."
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "قبل السباق إنت متحمس ومتوتر. إيه الصح؟",
-      "en": "Before the race you feel excited and nervous. What is true?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "لا بد أن أختار إحساسا واحدا فقط.",
-        "en": "I must pick only one feeling."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "التوتر يعني أنني لا أصلح للسباق.",
-        "en": "Nervous means I am not fit to race."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "يمكن أن أشعر بالحماس والتوتر معا.",
-        "en": "I can feel excited and nervous together."
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "ممكن نحس بالحماس والتوتر مع بعض.",
-      "en": "We can feel excited and nervous together."
-     }
-    }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "رتب خطوات يوسف بعد إلغاء الماتش.",
-      "en": "Put Youssef's steps in order after the cancelled match."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "ينتبه لوجهه وكتافه",
-        "en": "He notices his face and shoulders"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "يسأل نفسه: أنا حاسس بإيه؟",
-        "en": "He asks: what am I feeling?"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "يجد الكلمة: محبط وغاضب قليلا",
-        "en": "He finds the word: disappointed, a little angry"
-       }
-      },
-      {
-       "id": "i4",
-       "text": {
-        "ar": "يقول لأبيه إحساسه",
-        "en": "He tells his dad his feeling"
-       }
-      }
-     ]
-    },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "رتب خطوات تسمية الإحساس.",
-      "en": "Order the steps to name a feeling."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "أتوقف وأنتبه لجسمي",
-        "en": "I stop and notice my body"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "أجد كلمة لإحساسي",
-        "en": "I find a word for my feeling"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "أقول: أنا أشعر ... لأن ...",
-        "en": "I say: I feel ... because ..."
-       }
-      }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "انظر إلى الجسم والوجه.",
-     "en": "Look at the body and the face."
-    },
-    {
-     "ar": "فكر: ماذا يخبرني جسمي؟",
-     "en": "Think: what is my body telling me?"
-    },
-    {
-     "ar": "كل الأحاسيس مقبولة، ونحن نختار التصرف.",
-     "en": "All feelings are okay. We choose what to do."
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "إيه إحساس سميته النهارده؟",
-     "en": "Which feeling did you name today?"
-    },
-    {
-     "ar": "هتقول لمين عن إحساسك؟",
-     "en": "Who will you tell about a feeling?"
-    }
-   ]
   },
-  "life.L01.s2": {
-   "intro": {
-    "ar": "يلا نتعلم نهدى لما الإحساس يكبر.",
-    "en": "Let's learn to calm down when a feeling is big."
-   },
-   "worked": {
-    "ar": "فريدة خدت 3 أنفاس بطيئة. بعدين طلبت مساعدة.",
-    "en": "Farida took 3 slow breaths. Then she asked for help."
-   },
-   "statements": [
-    {
-     "id": "t1",
-     "text": {
-      "ar": "التهدئة بتساعد جسمي عشان أختار.",
-      "en": "Calming down helps my body so I can choose."
-     },
-     "why": {
-      "ar": "جسم هادي بيساعدني أفكر.",
-      "en": "A calm body helps me think."
-     },
-     "wrong_why": {
-      "ar": "لأن التهدئة تزيل الإحساس للأبد.",
-      "en": "Because calming removes the feeling forever."
-     }
+  "project": {
+    "title": {
+      "ar": "خطتي للإحساس والمساعدة",
+      "en": "My feelings and help plan"
     },
-    {
-     "id": "t2",
-     "text": {
-      "ar": "النفس البطيء طريقة للتهدئة.",
-      "en": "Slow breathing is a way to calm down."
-     },
-     "why": {
-      "ar": "بيهدي جسمي قبل ما أتصرف.",
-      "en": "It calms my body before I act."
-     },
-     "wrong_why": {
-      "ar": "لأن النفس السريع أفضل.",
-      "en": "Because fast breathing is better."
-     }
+    "stem": {
+      "ar": "في استوديو الألعاب اعمل بطاقة خطتك. رتب الخطوات.",
+      "en": "In the game studio, make your plan card. Order the steps."
     },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "فريدة خدت 3 أنفاس بطيئة لما غضبت.",
-      "en": "Farida took 3 slow breaths when she felt angry."
-     },
-     "why": {
-      "ar": "وبعدها قالت إحساسها وطلبت مساعدة.",
-      "en": "Then she said her feeling and asked for help."
-     },
-     "wrong_why": {
-      "ar": "لأنها كانت تشعر بالنعاس.",
-      "en": "Because she was sleepy."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "شم الوردة يعني نفس بطيء من الأنف.",
-      "en": "Smell the flower means a slow breath in through the nose."
-     },
-     "why": {
-      "ar": "وبعدها ننفخ الشمعة بالفم ببطء.",
-      "en": "Then we blow out the candle slowly."
-     },
-     "wrong_why": {
-      "ar": "لأن الوردة تعني إخراج النفس.",
-      "en": "Because the flower means breathing out."
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "لو أول طريقة ما نفعتش، أجرب غيرها.",
-      "en": "If the first trick does not help, I try another."
-     },
-     "why": {
-      "ar": "وممكن أطلب من حد كبير يساعدني.",
-      "en": "I can also ask an adult to help."
-     },
-     "wrong_why": {
-      "ar": "لأن طريقة واحدة يجب أن تنفع دائما.",
-      "en": "Because one trick must always work."
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "أتمرن على التهدئة وأنا هادي.",
-      "en": "I practise calming down when I am calm."
-     },
-     "why": {
-      "ar": "التمرين بيخليها أسهل بعدين.",
-      "en": "Practice makes it easier later."
-     },
-     "wrong_why": {
-      "ar": "لأن التمرين للإحساس الكبير فقط.",
-      "en": "Because practice is only for big feelings."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "لما أهدى يبقى إحساسي كان وحش.",
-      "en": "If I calm down, my feeling was bad."
-     },
-     "why": {
-      "ar": "الإحساس عادي. التهدئة بتساعد جسمي بس.",
-      "en": "The feeling is okay. Calming only helps my body."
-     },
-     "wrong_why": {
-      "ar": "لأن الهادئ ليس عنده أحاسيس.",
-      "en": "Because calm people have no feelings."
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "طريقة التهدئة لازم تنفع من أول ثانية.",
-      "en": "A calm-down trick must work at once, every time."
-     },
-     "why": {
-      "ar": "أحيانا أحتاج أجرب أكتر من مرة.",
-      "en": "Sometimes I need to try more than once."
-     },
-     "wrong_why": {
-      "ar": "لأن هذه الطرق مثل السحر.",
-      "en": "Because these tricks are like magic."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "كويس إني أحبس نفسي وقت طويل.",
-      "en": "It is good to hold my breath for a long time."
-     },
-     "why": {
-      "ar": "النفس بطيء ومريح، من غير حبس طويل.",
-      "en": "Breathing is slow and comfortable, never held long."
-     },
-     "wrong_why": {
-      "ar": "لأن الجسم لا يحتاج إلى نفس هادئ.",
-      "en": "Because the body does not need calm breathing."
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "فريدة خدت نفس واحد سريع وصرخت.",
-      "en": "Farida took one fast breath and shouted."
-     },
-     "why": {
-      "ar": "فريدة خدت 3 أنفاس بطيئة وبعدين اتكلمت.",
-      "en": "Farida took 3 slow breaths, then used words."
-     },
-     "wrong_why": {
-      "ar": "لأن الصراخ يهدئ الجسم.",
-      "en": "Because shouting calms the body."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "مش محتاج أقول لحد كبير عن الأحاسيس الكبيرة.",
-      "en": "I never need to tell an adult about big feelings."
-     },
-     "why": {
-      "ar": "لو الإحساس كبير أو بيتكرر، أقول لحد كبير.",
-      "en": "If a feeling is big or often, I tell an adult."
-     },
-     "wrong_why": {
-      "ar": "لأن الكبار لا يحبون الأحاسيس الكبيرة.",
-      "en": "Because adults do not like big feelings."
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "فيه طريقة تهدئة واحدة بس للكل.",
-      "en": "There is only one calm-down trick for everyone."
-     },
-     "why": {
-      "ar": "فيه طرق كتير: نفس، عد، مية، ركن هادي.",
-      "en": "There are many: breathing, counting, water, a quiet corner."
-     },
-     "wrong_why": {
-      "ar": "لأن كل الأطفال متشابهون.",
-      "en": "Because all children are the same."
-     }
-    }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "في المزرعة غضبت جدا. أول خطوة كويسة إيه؟",
-      "en": "On the farm you feel very angry. What do you do first?"
-     },
-     "options": [
+    "steps": [
       {
-       "id": "a",
-       "text": {
-        "ar": "أتوقف وآخذ نفسا بطيئا.",
-        "en": "I stop and breathe slowly."
-       }
+        "id": "p1",
+        "text": {
+          "ar": "أرسم وجوه الأحاسيس وأسميها",
+          "en": "I draw feeling faces and name them"
+        }
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "أركض بعيدا بسرعة.",
-        "en": "I run away fast."
-       }
+        "id": "p2",
+        "text": {
+          "ar": "ثم أكتب: أنا أشعر ... لأن ...",
+          "en": "Then I write: I feel ... because ..."
+        }
       },
       {
-       "id": "c",
-       "text": {
-        "ar": "أصرخ على الجميع.",
-        "en": "I shout at everyone."
-       }
+        "id": "p3",
+        "text": {
+          "ar": "أجرب طريقة تهدئة، مثل النفس البطيء",
+          "en": "I try a calm-down way, like slow breathing"
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "ثم أختار مع أسرتي 3 كبار أثق بهم",
+          "en": "Then I choose 3 trusted adults with my family"
+        }
       }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "النفس البطيء بيهدي الجسم قبل ما نتصرف.",
-      "en": "Slow breathing calms the body before we act."
-     }
-    },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "صاحبك أخد الكورة في النادي وإنت متضايق. إيه اللي يساعد؟",
-      "en": "A friend took your ball and you feel upset. What helps?"
-     },
-     "options": [
+    ],
+    "hints": [
       {
-       "id": "a",
-       "text": {
-        "ar": "أقنع نفسي أن الإحساس ممنوع.",
-        "en": "I tell myself the feeling is forbidden."
-       }
+        "ar": "انظر إلى ما تفعله أولا.",
+        "en": "Look at what you do first."
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "أبقى وحدي ولا أقول لأحد.",
-        "en": "I stay alone and tell nobody."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أعد حتى 10 ببطء ثم أتكلم.",
-        "en": "I count to 10 slowly, then talk."
-       }
+        "ar": "فكر: ماذا لو لم تنفع الطريقة؟",
+        "en": "Think: what if the way does not work?"
       }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "العد بيهدينا، وبعدها نتكلم.",
-      "en": "Counting calms us. Then we talk."
-     }
-    },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "في المخبز النفس البطيء ما نفعش أول مرة. تعمل إيه؟",
-      "en": "At the bakery, slow breathing did not help once. What now?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أقرر أن التهدئة لا تنفع أبدا.",
-        "en": "I decide calming never works."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أجرب طريقة ثانية وأسأل كبيرا.",
-        "en": "I try another way and ask an adult."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أجرب النفس نفسه بسرعة أكبر.",
-        "en": "I breathe the same way, faster."
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "لو الأولى ما نفعتش، بنجرب غيرها ونسأل حد كبير.",
-      "en": "If one way fails, we try another and ask an adult."
-     }
-    },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "في المتحف أنت متوتر قبل ما تتكلم. إيه اللي يساعد؟",
-      "en": "At the museum you feel nervous before talking. What helps?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "آخذ نفسا بطيئا مثل شم الوردة.",
-        "en": "I breathe slowly, like smelling a flower."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أتجنب الكلام تماما.",
-        "en": "I avoid talking completely."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أقول لنفسي إن التوتر ممنوع.",
-        "en": "I tell myself nervous is forbidden."
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "شم الوردة نفس بطيء بيهدي جسمك.",
-      "en": "Smell the flower is a slow breath that calms you."
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "فريدة خدت 3 أنفاس بطيئة. بعدين هتعمل إيه؟",
-      "en": "Farida took 3 slow breaths. What does she do next?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "تنسى إحساسها وتسكت ولا تقول لأحد.",
-        "en": "She forgets her feeling and stays silent."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "تقول إنها لن تحس بشيء أبدا.",
-        "en": "She says she will never feel anything."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "تقول إحساسها وتطلب مساعدة.",
-        "en": "She says her feeling and asks for help."
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "بعد التهدئة بنستخدم كلامنا ونطلب مساعدة.",
-      "en": "After calming, we use our words and ask for help."
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "إيه اللي يهدي الجسم؟",
-      "en": "What calms the body?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أصرخ بصوت عال.",
-        "en": "I shout very loudly."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أجلس في ركن هادئ.",
-        "en": "I sit in a quiet corner."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أجري داخل البيت.",
-        "en": "I run around the house."
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "الركن الهادئ والنفس البطيء والعد ومية بتهدينا.",
-      "en": "A quiet corner, slow breathing, counting and water calm us."
-     }
-    }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "رتب خطوات فريدة.",
-      "en": "Put Farida's steps in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "تتوقف وتضع يديها على بطنها",
-        "en": "She stops and puts her hands on her tummy"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "تشم الوردة: شهيق بطيء من الأنف",
-        "en": "Smell the flower: breathe in slowly through the nose"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "تنفخ الشمعة: زفير بطيء من الفم",
-        "en": "Blow out the candle: breathe out slowly through the mouth"
-       }
-      },
-      {
-       "id": "i4",
-       "text": {
-        "ar": "تقول إحساسها وتطلب المساعدة",
-        "en": "She says her feeling and asks for help"
-       }
-      }
-     ]
-    },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "رتب خطة التهدئة.",
-      "en": "Order the calm-down plan."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "أتوقف",
-        "en": "I stop"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "أتنفس ببطء",
-        "en": "I breathe slowly"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "أقول إحساسي وأختار ماذا أفعل",
-        "en": "I say my feeling and choose what to do"
-       }
-      }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "فكر في جسمك قبل أن تتصرف.",
-     "en": "Think about your body before you act."
-    },
-    {
-     "ar": "ابحث عن شيء يهدئ جسمك قبل الكلام.",
-     "en": "Look for something that calms your body before talking."
-    },
-    {
-     "ar": "تذكر: ليست كل طريقة تنفع من أول مرة.",
-     "en": "Remember: not every way works the first time."
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "إيه طريقة تهدئة عجبتك؟",
-     "en": "Which calm-down way did you like?"
-    },
-    {
-     "ar": "إمتى هتجرب النفس البطيء؟",
-     "en": "When will you try slow breathing?"
-    }
-   ]
+    ]
   },
-  "life.L01.s3": {
-   "intro": {
-    "ar": "طلب المساعدة حاجة شجاعة. يلا نتعلم نطلبها.",
-    "en": "Asking for help is brave. Let's learn how."
-   },
-   "worked": {
-    "ar": "علي جرب مرتين. سأل أخته وقال محتاج إيه.",
-    "en": "Ali tried twice. He asked his sister and said what he needed."
-   },
-   "statements": [
+  "situations": [
     {
-     "id": "t1",
-     "text": {
-      "ar": "طلب المساعدة شجاعة.",
-      "en": "Asking for help is brave."
-     },
-     "why": {
-      "ar": "الكبار بيعملوا كده كمان.",
-      "en": "Grown-ups do it too."
-     },
-     "wrong_why": {
-      "ar": "لأن الشجعان لا يحتاجون شيئا.",
-      "en": "Because brave people need nothing."
-     }
+      "id": "x1",
+      "title": {
+        "ar": "رحلة المدرسة",
+        "en": "The school trip"
+      },
+      "stem": {
+        "ar": "في رحلة المدرسة حسيت بغضب كبير. تعمل إيه؟",
+        "en": "On the school trip you feel very angry. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "أقول لنفسي إن الغضب ممنوع.",
+            "en": "I tell myself anger is forbidden."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "أسمي إحساسي وأتنفس ببطء.",
+            "en": "I name my feeling and breathe slowly."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "أضرب الأرض بقدمي وأصرخ.",
+            "en": "I stamp my feet and shout."
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "الغضب عادي. بنسميه ونهدى وبعدين نختار.",
+        "en": "Anger is okay. We name it, calm down, then choose."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "bus",
+            "child",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة أتوبيس، طفل وطفل",
+          "en": "The picture shows a bus, a child and a child"
+        }
+      }
     },
     {
-     "id": "t2",
-     "text": {
-      "ar": "الدكاترة والطيارين والمدرسين بيطلبوا مساعدة.",
-      "en": "Doctors, pilots and teachers ask for help."
-     },
-     "why": {
-      "ar": "طلب المساعدة مهارة.",
-      "en": "Asking is a skill."
-     },
-     "wrong_why": {
-      "ar": "لأنهم غير ماهرين في عملهم.",
-      "en": "Because they are not good at their jobs."
-     }
-    },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "المشاكل الصغيرة أسهل، فأطلب بدري.",
-      "en": "Small problems are easier to fix, so I ask early."
-     },
-     "why": {
-      "ar": "لو استنيت، المشكلة ممكن تكبر.",
-      "en": "If I wait, the problem can grow."
-     },
-     "wrong_why": {
-      "ar": "لأن المساعدة المبكرة إزعاج.",
-      "en": "Because early help is a bother."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "لو حد كبير ماسمعنيش، أروح لكبير تاني أثق فيه.",
-      "en": "If one adult does not listen, I try another I trust."
-     },
-     "why": {
-      "ar": "بفضل أسأل لحد ما حد يساعدني.",
-      "en": "I keep asking until someone helps."
-     },
-     "wrong_why": {
-      "ar": "لأن أول كبير دائما على صواب.",
-      "en": "Because the first adult is always right."
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "علي جرب مرتين وبعدين سأل أخته الكبيرة.",
-      "en": "Ali tried twice, then asked his big sister."
-     },
-     "why": {
-      "ar": "طلب مساعدة بدري وبوضوح.",
-      "en": "He asked early and clearly."
-     },
-     "wrong_why": {
-      "ar": "لأنه استسلم فورا.",
-      "en": "Because he gave up at once."
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "«تقدر تساعدني في السؤال 3؟» طريقة واضحة.",
-      "en": "'Can you help me with question 3?' is a clear way to ask."
-     },
-     "why": {
-      "ar": "الجملة بتقول بالظبط محتاج إيه.",
-      "en": "It says exactly what I need."
-     },
-     "wrong_why": {
-      "ar": "لأنها تطلب الواجب كله.",
-      "en": "Because it asks for the whole homework."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "لو طلبت مساعدة يبقى أنا ضعيف.",
-      "en": "Asking for help means I am weak."
-     },
-     "why": {
-      "ar": "ناس كتير بتسأل. الطلب مهارة.",
-      "en": "Many people ask. Asking is a skill."
-     },
-     "wrong_why": {
-      "ar": "لأن الضعفاء يسألون كثيرا.",
-      "en": "Because weak people ask a lot."
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "أستنى لحد ما المشكلة تكبر قوي.",
-      "en": "I should wait until the problem is very big."
-     },
-     "why": {
-      "ar": "المشكلة الصغيرة أسهل، فأسأل بدري.",
-      "en": "A small problem is easier, so I ask early."
-     },
-     "wrong_why": {
-      "ar": "لأن المشاكل الكبيرة أسهل.",
-      "en": "Because big problems are easier."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "لو حد كبير ماسمعنيش، يبقى محدش هيسمعني.",
-      "en": "If one adult does not listen, nobody will."
-     },
-     "why": {
-      "ar": "فيه ناس كتير أقدر أطلب منهم.",
-      "en": "I have many trusted people to ask."
-     },
-     "wrong_why": {
-      "ar": "لأن الكبار كلهم يفكرون بنفس الطريقة.",
-      "en": "Because all adults think the same."
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "من الأفضل أن أخبي قلقي عن كل الكبار.",
-      "en": "I should keep my worry secret from every adult."
-     },
-     "why": {
-      "ar": "أقول قلقي لحد كبير بثق فيه.",
-      "en": "I tell my worry to a trusted adult."
-     },
-     "wrong_why": {
-      "ar": "لأن القلق يصغر عندما نخفيه.",
-      "en": "Because a worry gets smaller when hidden."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "علي طلب مساعدة من غير ما يقول محتاج إيه.",
-      "en": "Ali asked for help without saying what he needed."
-     },
-     "why": {
-      "ar": "علي قال: السؤال 3 والخطوة الأولى.",
-      "en": "Ali said: question 3, the first step."
-     },
-     "wrong_why": {
-      "ar": "لأن الكبار يخمنون كل شيء.",
-      "en": "Because adults guess everything."
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "الأطفال الصغيرين بس بيطلبوا مساعدة.",
-      "en": "Only little children ask for help."
-     },
-     "why": {
-      "ar": "الكبار كمان بيطلبوا مساعدة كل يوم.",
-      "en": "Grown-ups ask for help every day."
-     },
-     "wrong_why": {
-      "ar": "لأن الأولاد الكبار يعرفون كل شيء.",
-      "en": "Because older children know everything."
-     }
+      "id": "x2",
+      "title": {
+        "ar": "عيادة الحي",
+        "en": "The clinic"
+      },
+      "stem": {
+        "ar": "في عيادة الحي أنت قلقان. تعمل إيه؟",
+        "en": "In the clinic waiting room you feel worried. What do you do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "أخبئ قلقي ولا أقول لأحد.",
+            "en": "I hide my worry and tell nobody."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "أقرر أن القلق إحساس ممنوع.",
+            "en": "I decide worry is a forbidden feeling."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "أقول لأمي: أنا قلقان.",
+            "en": "I tell mum: I feel worried."
+          }
+        }
+      ],
+      "answer": "c",
+      "explain": {
+        "ar": "بنسمي القلق ونقوله لحد كبير بنثق فيه.",
+        "en": "We name the worry and tell a trusted adult."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "house"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وبيت",
+          "en": "The picture shows a child and a house"
+        }
+      }
     }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "في المخيم فيه مشكلة أكبر منك. إيه الأحسن؟",
-      "en": "At camp, a problem is too big for you. What is best?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أنتظر حتى تكبر المشكلة.",
-        "en": "I wait until it gets bigger."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أطلب مساعدة شخص كبير أثق به.",
-        "en": "I ask a trusted adult for help."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أقرر أن طلب المساعدة ضعف.",
-        "en": "I decide asking for help is weak."
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "المشاكل الكبيرة بنطلب فيها مساعدة حد بنثق فيه.",
-      "en": "For big problems we ask a trusted adult."
-     }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "ماذا يساعد عند الإحساس الكبير؟",
+      "en": "What helps with a big feeling?"
     },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "في المترو تهت. إيه الأحسن؟",
-      "en": "You are lost in the metro. What is best?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أمشي وأبحث وحدي في كل مكان",
-        "en": "I walk around looking for her alone"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أخرج من المحطة وحدي.",
-        "en": "I leave the station by myself."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أطلب من رجل الأمن أو عامل المحل.",
-        "en": "I ask a security guard or a shop worker."
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "رجل الأمن وعامل المحل يقدروا يساعدوك.",
-      "en": "A security guard or shop worker can help you."
-     }
+    "stem": {
+      "ar": "صنف الأشياء: إيه اللي بيساعد؟",
+      "en": "Sort the things: which ones help?"
     },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "في مكتبة المدرسة ما فهمتش التعليمات. تقول إيه؟",
-      "en": "In the school library you did not understand. What can you say?"
-     },
-     "options": [
+    "targets": [
       {
-       "id": "a",
-       "text": {
-        "ar": "هل يمكنك إعادة التعليمات من فضلك؟",
-        "en": "Can you say the instructions again, please?"
-       }
+        "id": "yes",
+        "text": {
+          "ar": "يساعد",
+          "en": "Helps"
+        }
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "لن أسأل لأن السؤال محرج.",
-        "en": "I will not ask. It feels embarrassing."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أترك المكتبة وأسكت.",
-        "en": "I leave the library and say nothing."
-       }
+        "id": "no",
+        "text": {
+          "ar": "لا يساعد",
+          "en": "Does not help"
+        }
       }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "جملة واضحة زي دي بتخلي حد يساعدك.",
-      "en": "A clear sentence like this lets someone help."
-     }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "أتنفس ببطء وراحة",
+          "en": "I breathe slowly and comfortably"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "أقول: أنا حزين لأن ...",
+          "en": "I say: I feel sad because ..."
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "أتنفس بسرعة كبيرة",
+          "en": "I breathe very fast"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "أطلب مساعدة كبير أثق به",
+          "en": "I ask a trusted adult for help"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "أقول لنفسي: ممنوع أن أشعر",
+          "en": "I tell myself: I must not feel"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "أخبئ قلقي عن كل الكبار",
+          "en": "I hide my worry from every adult"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m2",
+        "m4"
+      ],
+      "no": [
+        "m3",
+        "m5",
+        "m6"
+      ]
     },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "في معرض العلوم جربت مرتين وما زلت عالق. تعمل إيه؟",
-      "en": "At the science fair, you tried twice and are stuck. What now?"
-     },
-     "options": [
+    "hints": [
       {
-       "id": "a",
-       "text": {
-        "ar": "أترك المشروع وأخفي الأمر.",
-        "en": "I drop the project and hide it."
-       }
+        "ar": "اسأل: هل هذا يهدئ جسمي أو يساعدني أقول؟",
+        "en": "Ask: does this calm my body or help me tell?"
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "أسأل مدرسا أو أخا أكبر بوضوح.",
-        "en": "I ask a teacher or older sibling clearly."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أواصل المحاولة وحدي ولا أسأل أحدا.",
-        "en": "I keep trying alone and ask nobody."
-       }
+        "ar": "كل الأحاسيس مقبولة، لكن بعض التصرفات لا تساعد.",
+        "en": "All feelings are okay, but some actions do not help."
       }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "بعد ما جربنا مرتين، بنسأل بوضوح.",
-      "en": "After trying twice, we ask clearly."
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "الكبير اللي سألته مشغول ومش سامعك. تعمل إيه؟",
-      "en": "The adult you asked is busy and not listening. What now?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أطلب من كبير آخر أثق به.",
-        "en": "I ask another trusted adult."
-       }
+    ],
+    "visual": {
+      "type": "scene",
+      "data": {
+        "objects": [
+          "child",
+          "child"
+        ]
       },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أقرر أن لا أحد سيسمعني.",
-        "en": "I decide nobody will ever listen."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أسكت وأخفي مشكلتي عن الجميع.",
-        "en": "I stay silent and hide my problem."
-       }
+      "alt": {
+        "ar": "في الصورة طفل وطفل",
+        "en": "The picture shows a child and a child"
       }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "نكمل نسأل ونجرب حد كبير تاني.",
-      "en": "We keep asking and try another adult."
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "حد على النت خلاك مش مرتاح. تعمل إيه؟",
-      "en": "Someone online makes you uncomfortable. What do you do?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أخفي الأمر عن كل الكبار.",
-        "en": "I hide it from all adults."
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "أنتظر حتى يصبح الأمر كبيرا.",
-        "en": "I wait until it becomes big."
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أخبر أحد والدي أو كبيرا أثق به.",
-        "en": "I tell a parent or a trusted adult."
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "بنقول لماما أو بابا أو حد كبير بنثق فيه.",
-      "en": "We tell mum, dad or a trusted adult."
-     }
     }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "رتب خطوات علي.",
-      "en": "Put Ali's steps in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "ينتبه: جربت مرتين وما زلت عالقا",
-        "en": "He notices: I tried twice and I am still stuck"
-       }
+  },
+  "play": {
+    "s1.1": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل الموقف بالإحساس.",
+        "en": "Match the moment to the feeling."
       },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "يختار من يسأل: أخته الكبيرة",
-        "en": "He picks who to ask: his big sister"
-       }
+      "pairs": [
+        [
+          {
+            "ar": "ضاعت لعبتك",
+            "en": "Your toy is lost"
+          },
+          {
+            "ar": "حزن",
+            "en": "Sadness"
+          }
+        ],
+        [
+          {
+            "ar": "هدية مفاجئة",
+            "en": "A surprise gift"
+          },
+          {
+            "ar": "فرح",
+            "en": "Joy"
+          }
+        ],
+        [
+          {
+            "ar": "صوت عال فجأة",
+            "en": "A sudden loud noise"
+          },
+          {
+            "ar": "خوف",
+            "en": "Fear"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "كل إحساس له سبب، وكل الأحاسيس مقبولة.",
+        "en": "Each feeling has a cause, and all feelings are okay."
       },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "يقول: هل تساعدني في السؤال 3؟",
-        "en": "He says: can you help me with question 3?"
-       }
-      },
-      {
-       "id": "i4",
-       "text": {
-        "ar": "تشرح له الخطوة الأولى ويكمل",
-        "en": "She explains the first step and he finishes"
-       }
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "box",
+            "ball"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، صندوق وكرة",
+          "en": "The picture shows a child, a box and a ball"
+        }
       }
-     ]
     },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "رتب طريقة طلب المساعدة.",
-      "en": "Order how to ask for help."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "أنتبه أنني عالق",
-        "en": "I notice I am stuck"
-       }
+    "s1.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن جملة تقول إحساسك.",
+        "en": "Build a sentence that tells your feeling."
       },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "أختار كبيرا أثق به",
-        "en": "I choose a trusted adult"
-       }
+      "pieces": [
+        {
+          "ar": "أشعر بالضيق",
+          "en": "I feel upset"
+        },
+        {
+          "ar": "لأن",
+          "en": "because"
+        },
+        {
+          "ar": "لعبتي انكسرت",
+          "en": "my toy broke"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "أنت السبب",
+          "en": "it is your fault"
+        }
+      ],
+      "explain": {
+        "ar": "نقول الإحساس وسببه من غير لوم.",
+        "en": "We say the feeling and its cause, with no blame."
       },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "أقول: هل تساعدني في ...؟",
-        "en": "I say: can you help me with ...?"
-       }
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "box"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وصندوق",
+          "en": "The picture shows a child and a box"
+        }
       }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "فكر: هل المشكلة أكبر مني؟",
-     "en": "Think: is the problem bigger than me?"
     },
-    {
-     "ar": "فكر: من يمكنه أن يساعدك؟",
-     "en": "Think: who could help you?"
+    "s1.3": {
+      "type": "match",
+      "stem": {
+        "ar": "جسمك بيقول إيه؟ صِل.",
+        "en": "What does your body say? Match."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "قلب يدق بسرعة",
+            "en": "A fast heart"
+          },
+          {
+            "ar": "توتر",
+            "en": "Nervous"
+          }
+        ],
+        [
+          {
+            "ar": "كتفان ثقيلتان",
+            "en": "Heavy shoulders"
+          },
+          {
+            "ar": "حزن",
+            "en": "Sad"
+          }
+        ],
+        [
+          {
+            "ar": "ابتسامة وقفز",
+            "en": "A smile and jumps"
+          },
+          {
+            "ar": "حماس",
+            "en": "Excited"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "الجسم بيدينا إشارة قبل الكلام.",
+        "en": "The body gives a sign before words."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "child",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، طفل وطفل",
+          "en": "The picture shows a child, a child and a child"
+        }
+      }
     },
-    {
-     "ar": "فكر: ماذا تريد أن تقول له؟",
-     "en": "Think: what do you want to say to them?"
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "مين الكبار اللي تثق فيهم؟",
-     "en": "Which grown-ups do you trust?"
+    "s1.4": {
+      "type": "sort",
+      "stem": {
+        "ar": "بيساعدك تقول إحساسك؟",
+        "en": "Does it help you tell a feeling?"
+      },
+      "targets": [
+        {
+          "ar": "يساعد",
+          "en": "It helps"
+        },
+        {
+          "ar": "لا يساعد",
+          "en": "It does not"
+        }
+      ],
+      "items": [
+        [
+          {
+            "ar": "أرسم وجهي",
+            "en": "I draw my face"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "أخبئ كل شيء",
+            "en": "I hide it all"
+          },
+          1
+        ],
+        [
+          {
+            "ar": "أحكي لأمي",
+            "en": "I tell my mum"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "أكسر قلمي",
+            "en": "I break my pen"
+          },
+          1
+        ]
+      ],
+      "explain": {
+        "ar": "الرسم والكلام يخرجوا الإحساس بأمان.",
+        "en": "Drawing and talking let a feeling out safely."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "book"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وكتاب",
+          "en": "The picture shows a child and a book"
+        }
+      }
     },
-    {
-     "ar": "إمتى هتطلب مساعدة بدري؟",
-     "en": "When will you ask for help early?"
+    "s2.1": {
+      "type": "pattern_build",
+      "stem": {
+        "ar": "ركّب التنفس الهادي مرتين.",
+        "en": "Build calm breathing, twice."
+      },
+      "pieces": [
+        {
+          "ar": "شهيق",
+          "en": "In"
+        },
+        {
+          "ar": "زفير",
+          "en": "Out"
+        },
+        {
+          "ar": "شهيق",
+          "en": "In"
+        },
+        {
+          "ar": "زفير",
+          "en": "Out"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "جري",
+          "en": "Run"
+        }
+      ],
+      "explain": {
+        "ar": "ندخل الهوا ببطء ونخرجه ببطء.",
+        "en": "Slowly in, then slowly out."
+      },
+      "visual": {
+        "type": "flow",
+        "data": {
+          "steps": 2,
+          "loop": true
+        },
+        "alt": {
+          "ar": "2 خطوات بالترتيب، ثم نرجع للأولى",
+          "en": "2 steps in order, then back to the first"
+        }
+      }
+    },
+    "s2.2": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل الطريقة بخطوتها.",
+        "en": "Match the way to what you do."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "أبتعد قليلا",
+            "en": "Step away"
+          },
+          {
+            "ar": "أجلس في مكان هادئ",
+            "en": "Sit in a quiet place"
+          }
+        ],
+        [
+          {
+            "ar": "أحرك جسمي",
+            "en": "Move my body"
+          },
+          {
+            "ar": "أمشي في البيت",
+            "en": "Walk at home"
+          }
+        ],
+        [
+          {
+            "ar": "أشرب",
+            "en": "Have a drink"
+          },
+          {
+            "ar": "كوب ماء ببطء",
+            "en": "A cup of water, slowly"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "فيه أكتر من طريقة، نجرب اللي يناسبنا.",
+        "en": "There is more than one way. We try what fits us."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "house",
+            "cup",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة بيت، كوب وطفل",
+          "en": "The picture shows a house, a cup and a child"
+        }
+      }
+    },
+    "s2.3": {
+      "type": "estimate",
+      "stem": {
+        "ar": "3 أنفاس، وكل نفس 5 ثوان. كام ثانية؟",
+        "en": "3 breaths, 5 seconds each. How many seconds?"
+      },
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "target": 15,
+      "tolerance": 0,
+      "explain": {
+        "ar": "5 و5 و5 تساوي 15 ثانية.",
+        "en": "5 and 5 and 5 make 15 seconds."
+      },
+      "visual": {
+        "type": "groups",
+        "data": {
+          "groups": [
+            5,
+            5,
+            5
+          ]
+        },
+        "alt": {
+          "ar": "مجموعات نقط: 5، 5 و5",
+          "en": "Groups of dots: 5, 5 and 5"
+        }
+      }
+    },
+    "s2.4": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن خطة لوقت الغضب.",
+        "en": "Build a plan for an angry moment."
+      },
+      "pieces": [
+        {
+          "ar": "أقف",
+          "en": "I stop"
+        },
+        {
+          "ar": "ثم أتنفس",
+          "en": "then I breathe"
+        },
+        {
+          "ar": "ثم أتكلم",
+          "en": "then I talk"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "ثم أصرخ",
+          "en": "then I shout"
+        }
+      ],
+      "explain": {
+        "ar": "نهدى الأول، والكلام بعدها أسهل.",
+        "en": "Calm comes first. Then talking is easier."
+      },
+      "visual": {
+        "type": "flow",
+        "data": {
+          "steps": 3
+        },
+        "alt": {
+          "ar": "3 خطوات بالترتيب",
+          "en": "3 steps in order"
+        }
+      }
+    },
+    "s3.1": {
+      "type": "match",
+      "stem": {
+        "ar": "مين يساعد؟ صِل.",
+        "en": "Who can help? Match them."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "سؤال في الدرس",
+            "en": "A question in class"
+          },
+          {
+            "ar": "المعلمة",
+            "en": "The teacher"
+          }
+        ],
+        [
+          {
+            "ar": "بطني تؤلمني",
+            "en": "My tummy hurts"
+          },
+          {
+            "ar": "أمي أو أبي",
+            "en": "Mum or Dad"
+          }
+        ],
+        [
+          {
+            "ar": "ضعت في المحل",
+            "en": "I am lost in a shop"
+          },
+          {
+            "ar": "موظف المحل",
+            "en": "The shop staff"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "نختار كبير نثق فيه وقريب من المشكلة.",
+        "en": "We choose a trusted adult who is near the problem."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "house",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، بيت وطفل",
+          "en": "The picture shows a child, a house and a child"
+        }
+      }
+    },
+    "s3.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن طلب مساعدة واضح.",
+        "en": "Build a clear way to ask for help."
+      },
+      "pieces": [
+        {
+          "ar": "من فضلك",
+          "en": "Please"
+        },
+        {
+          "ar": "ساعدني",
+          "en": "help me"
+        },
+        {
+          "ar": "في ربط الحذاء",
+          "en": "tie my shoe"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "الآن فورا",
+          "en": "right this second"
+        }
+      ],
+      "explain": {
+        "ar": "نقول محتاجين إيه بالضبط، بأدب.",
+        "en": "We say what we need, politely."
+      }
+    },
+    "s3.3": {
+      "type": "sort",
+      "stem": {
+        "ar": "أجرب لوحدي ولا أطلب كبير؟",
+        "en": "Try alone or ask an adult?"
+      },
+      "targets": [
+        {
+          "ar": "أجرب أولا",
+          "en": "Try first"
+        },
+        {
+          "ar": "أطلب كبيرا",
+          "en": "Ask an adult"
+        }
+      ],
+      "items": [
+        [
+          {
+            "ar": "لعبة تركيب صعبة",
+            "en": "A hard puzzle"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "رائحة دخان",
+            "en": "A smell of smoke"
+          },
+          1
+        ],
+        [
+          {
+            "ar": "كلمة لا أعرفها",
+            "en": "A word I do not know"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "شخص يخيفني",
+            "en": "A person scares me"
+          },
+          1
+        ]
+      ],
+      "explain": {
+        "ar": "أي حاجة فيها خطر، نروح لكبير فورا.",
+        "en": "If there is danger, go to an adult at once."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "book",
+            "house"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، كتاب وبيت",
+          "en": "The picture shows a child, a book and a house"
+        }
+      }
+    },
+    "s3.4": {
+      "type": "match",
+      "stem": {
+        "ar": "لو المساعدة ما نفعتش، نعمل إيه؟",
+        "en": "If help did not work, what next?"
+      },
+      "pairs": [
+        [
+          {
+            "ar": "الكبير مشغول",
+            "en": "The adult is busy"
+          },
+          {
+            "ar": "أسأل كبيرا آخر",
+            "en": "Ask another adult"
+          }
+        ],
+        [
+          {
+            "ar": "لم أفهم الشرح",
+            "en": "I did not get it"
+          },
+          {
+            "ar": "أطلب مثالا",
+            "en": "Ask for an example"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "نكمل نطلب لحد ما نلاقي مساعدة.",
+        "en": "We keep asking until we find help."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "child",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، طفل وطفل",
+          "en": "The picture shows a child, a child and a child"
+        }
+      }
+    },
+    "project.1": {
+      "type": "match",
+      "stem": {
+        "ar": "نجهّز الخطة. صِل الجزء بمثاله.",
+        "en": "Plan it. Match the part to an example."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "إحساسي",
+            "en": "My feeling"
+          },
+          {
+            "ar": "قلق قبل الامتحان",
+            "en": "Worry before a test"
+          }
+        ],
+        [
+          {
+            "ar": "طريقتي",
+            "en": "My way"
+          },
+          {
+            "ar": "أعد إلى 10",
+            "en": "Count to 10"
+          }
+        ],
+        [
+          {
+            "ar": "شخصي الكبير",
+            "en": "My adult"
+          },
+          {
+            "ar": "خالتي",
+            "en": "My aunt"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "الخطة فيها إحساس وطريقة وشخص.",
+        "en": "The plan has a feeling, a way and a person."
+      },
+      "visual": {
+        "type": "flow",
+        "data": {
+          "steps": 3
+        },
+        "alt": {
+          "ar": "3 خطوات بالترتيب",
+          "en": "3 steps in order"
+        }
+      }
+    },
+    "project.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "اكتب وعدا في آخر الخطة.",
+        "en": "Write a promise at the end of the plan."
+      },
+      "pieces": [
+        {
+          "ar": "عندما أحتاج",
+          "en": "When I need it"
+        },
+        {
+          "ar": "أطلب",
+          "en": "I ask for"
+        },
+        {
+          "ar": "المساعدة",
+          "en": "help"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "الحلوى",
+          "en": "sweets"
+        }
+      ],
+      "explain": {
+        "ar": "طلب المساعدة شجاعة.",
+        "en": "Asking for help is brave."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وطفل",
+          "en": "The picture shows a child and a child"
+        }
+      }
+    },
+    "x.1": {
+      "type": "pattern_build",
+      "stem": {
+        "ar": "في الأتوبيس: ركّب 3 خطوات تهدي.",
+        "en": "On the bus: build 3 calm steps."
+      },
+      "pieces": [
+        {
+          "ar": "أقف",
+          "en": "Stop"
+        },
+        {
+          "ar": "أتنفس",
+          "en": "Breathe"
+        },
+        {
+          "ar": "أتكلم",
+          "en": "Talk"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "أدفع",
+          "en": "Push"
+        }
+      ],
+      "explain": {
+        "ar": "الخطوات دي تنفع في أي مكان.",
+        "en": "These steps work anywhere."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "bus",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة أتوبيس وطفل",
+          "en": "The picture shows a bus and a child"
+        }
+      }
+    },
+    "x.2": {
+      "type": "match",
+      "stem": {
+        "ar": "في العيادة. صِل القلق بما يساعد.",
+        "en": "At the clinic. Match the worry to what helps."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "لا أعرف ماذا سيحدث",
+            "en": "I do not know what will happen"
+          },
+          {
+            "ar": "أسأل الطبيبة",
+            "en": "Ask the doctor"
+          }
+        ],
+        [
+          {
+            "ar": "الانتظار طويل",
+            "en": "The wait is long"
+          },
+          {
+            "ar": "أقرأ قصة",
+            "en": "Read a story"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "السؤال يقلل القلق، والقصة تعدي الوقت.",
+        "en": "A question makes worry smaller. A story passes the time."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "book"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وكتاب",
+          "en": "The picture shows a child and a book"
+        }
+      }
+    },
+    "sim.1": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن القاعدة اللي عرفناها.",
+        "en": "Build the rule we found."
+      },
+      "pieces": [
+        {
+          "ar": "ما يهدئ جسمي",
+          "en": "What calms my body"
+        },
+        {
+          "ar": "يساعدني",
+          "en": "helps me"
+        },
+        {
+          "ar": "أن أختار",
+          "en": "to choose"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "أن أنسى",
+          "en": "to forget"
+        }
+      ],
+      "explain": {
+        "ar": "لما الجسم يهدى، نختار أحسن.",
+        "en": "When the body is calm, we choose better."
+      }
     }
-   ]
   }
- },
- "project": {
-  "title": {
-   "ar": "خطتي للإحساس والمساعدة",
-   "en": "My feelings and help plan"
-  },
-  "stem": {
-   "ar": "في استوديو الألعاب اعمل بطاقة خطتك. رتب الخطوات.",
-   "en": "In the game studio, make your plan card. Order the steps."
-  },
-  "steps": [
-   {
-    "id": "p1",
-    "text": {
-     "ar": "أرسم وجوه الأحاسيس وأسميها",
-     "en": "I draw feeling faces and name them"
-    }
-   },
-   {
-    "id": "p2",
-    "text": {
-     "ar": "ثم أكتب: أنا أشعر ... لأن ...",
-     "en": "Then I write: I feel ... because ..."
-    }
-   },
-   {
-    "id": "p3",
-    "text": {
-     "ar": "أجرب طريقة تهدئة، مثل النفس البطيء",
-     "en": "I try a calm-down way, like slow breathing"
-    }
-   },
-   {
-    "id": "p4",
-    "text": {
-     "ar": "ثم أختار مع أسرتي 3 كبار أثق بهم",
-     "en": "Then I choose 3 trusted adults with my family"
-    }
-   }
-  ],
-  "hints": [
-   {
-    "ar": "انظر إلى ما تفعله أولا.",
-    "en": "Look at what you do first."
-   },
-   {
-    "ar": "فكر: ماذا لو لم تنفع الطريقة؟",
-    "en": "Think: what if the way does not work?"
-   }
-  ]
- },
- "situations": [
-  {
-   "id": "x1",
-   "title": {
-    "ar": "رحلة المدرسة",
-    "en": "The school trip"
-   },
-   "stem": {
-    "ar": "في رحلة المدرسة حسيت بغضب كبير. تعمل إيه؟",
-    "en": "On the school trip you feel very angry. What do you do?"
-   },
-   "options": [
-    {
-     "id": "a",
-     "text": {
-      "ar": "أقول لنفسي إن الغضب ممنوع.",
-      "en": "I tell myself anger is forbidden."
-     }
-    },
-    {
-     "id": "b",
-     "text": {
-      "ar": "أسمي إحساسي وأتنفس ببطء.",
-      "en": "I name my feeling and breathe slowly."
-     }
-    },
-    {
-     "id": "c",
-     "text": {
-      "ar": "أضرب الأرض بقدمي وأصرخ.",
-      "en": "I stamp my feet and shout."
-     }
-    }
-   ],
-   "answer": "b",
-   "explain": {
-    "ar": "الغضب عادي. بنسميه ونهدى وبعدين نختار.",
-    "en": "Anger is okay. We name it, calm down, then choose."
-   }
-  },
-  {
-   "id": "x2",
-   "title": {
-    "ar": "عيادة الحي",
-    "en": "The clinic"
-   },
-   "stem": {
-    "ar": "في عيادة الحي أنت قلقان. تعمل إيه؟",
-    "en": "In the clinic waiting room you feel worried. What do you do?"
-   },
-   "options": [
-    {
-     "id": "a",
-     "text": {
-      "ar": "أخبئ قلقي ولا أقول لأحد.",
-      "en": "I hide my worry and tell nobody."
-     }
-    },
-    {
-     "id": "b",
-     "text": {
-      "ar": "أقرر أن القلق إحساس ممنوع.",
-      "en": "I decide worry is a forbidden feeling."
-     }
-    },
-    {
-     "id": "c",
-     "text": {
-      "ar": "أقول لأمي: أنا قلقان.",
-      "en": "I tell mum: I feel worried."
-     }
-    }
-   ],
-   "answer": "c",
-   "explain": {
-    "ar": "بنسمي القلق ونقوله لحد كبير بنثق فيه.",
-    "en": "We name the worry and tell a trusted adult."
-   }
-  }
- ],
- "simulation": {
-  "title": {
-   "ar": "ماذا يساعد عند الإحساس الكبير؟",
-   "en": "What helps with a big feeling?"
-  },
-  "stem": {
-   "ar": "صنف الأشياء: إيه اللي بيساعد؟",
-   "en": "Sort the things: which ones help?"
-  },
-  "targets": [
-   {
-    "id": "yes",
-    "text": {
-     "ar": "يساعد",
-     "en": "Helps"
-    }
-   },
-   {
-    "id": "no",
-    "text": {
-     "ar": "لا يساعد",
-     "en": "Does not help"
-    }
-   }
-  ],
-  "items": [
-   {
-    "id": "m1",
-    "text": {
-     "ar": "أتنفس ببطء وراحة",
-     "en": "I breathe slowly and comfortably"
-    }
-   },
-   {
-    "id": "m2",
-    "text": {
-     "ar": "أقول: أنا حزين لأن ...",
-     "en": "I say: I feel sad because ..."
-    }
-   },
-   {
-    "id": "m3",
-    "text": {
-     "ar": "أتنفس بسرعة كبيرة",
-     "en": "I breathe very fast"
-    }
-   },
-   {
-    "id": "m4",
-    "text": {
-     "ar": "أطلب مساعدة كبير أثق به",
-     "en": "I ask a trusted adult for help"
-    }
-   },
-   {
-    "id": "m5",
-    "text": {
-     "ar": "أقول لنفسي: ممنوع أن أشعر",
-     "en": "I tell myself: I must not feel"
-    }
-   },
-   {
-    "id": "m6",
-    "text": {
-     "ar": "أخبئ قلقي عن كل الكبار",
-     "en": "I hide my worry from every adult"
-    }
-   }
-  ],
-  "bins": {
-   "yes": [
-    "m1",
-    "m2",
-    "m4"
-   ],
-   "no": [
-    "m3",
-    "m5",
-    "m6"
-   ]
-  },
-  "hints": [
-   {
-    "ar": "اسأل: هل هذا يهدئ جسمي أو يساعدني أقول؟",
-    "en": "Ask: does this calm my body or help me tell?"
-   },
-   {
-    "ar": "كل الأحاسيس مقبولة، لكن بعض التصرفات لا تساعد.",
-    "en": "All feelings are okay, but some actions do not help."
-   }
-  ]
- }
 }

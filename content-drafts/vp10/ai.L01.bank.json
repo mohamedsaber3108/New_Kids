@@ -1,1705 +1,2934 @@
 {
- "domain": "ai",
- "level": 1,
- "skills": {
-  "ai.L01.s1": {
-   "intro": {
-    "ar": "أهلا! يلا نفرز الأدوات والمساعدين الأذكياء.",
-    "en": "Hi! Let's sort tools and smart helpers."
-   },
-   "worked": {
-    "ar": "مريم فرزت 4 حاجات. تطبيق الخريطة والأغاني بيستخدموا بيانات.",
-    "en": "Mariam sorted 4 things. The map and music apps use data."
-   },
-   "statements": [
-    {
-     "id": "t1",
-     "text": {
-      "ar": "الأداة العادية تعمل نفس الشيء كل مرة.",
-      "en": "A simple tool does the same thing every time."
-     },
-     "why": {
-      "ar": "مفتاح النور يؤدي نفس العمل في كل ضغطة.",
-      "en": "A light switch does the same job each press."
-     },
-     "wrong_why": {
-      "ar": "لأنه ليس له شاشة.",
-      "en": "Because it has no screen."
-     }
+  "domain": "ai",
+  "level": 1,
+  "version": 2,
+  "skills": {
+    "ai.L01.s1": {
+      "intro": {
+        "ar": "أهلا! يلا نفرز الأدوات والمساعدين الأذكياء.",
+        "en": "Hi! Let's sort tools and smart helpers."
+      },
+      "worked": {
+        "ar": "مريم فرزت 4 حاجات. تطبيق الخريطة والأغاني بيستخدموا بيانات.",
+        "en": "Mariam sorted 4 things. The map and music apps use data."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الأداة العادية تعمل نفس الشيء كل مرة.",
+            "en": "A simple tool does the same thing every time."
+          },
+          "why": {
+            "ar": "مفتاح النور يؤدي نفس العمل في كل ضغطة.",
+            "en": "A light switch does the same job each press."
+          },
+          "wrong_why": {
+            "ar": "لأنه ليس له شاشة.",
+            "en": "Because it has no screen."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "المساعد الذكي يستخدم بيانات ليختار.",
+            "en": "A smart helper uses data to choose."
+          },
+          "why": {
+            "ar": "تطبيق الخريطة يستخدم بيانات الزحام ليختار طريقا.",
+            "en": "A map app uses traffic data to pick a route."
+          },
+          "wrong_why": {
+            "ar": "لأن بطاريته كبيرة.",
+            "en": "Because it has a big battery."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "الكاتل أداة عادية.",
+            "en": "A kettle is a simple tool."
+          },
+          "why": {
+            "ar": "يؤدي نفس العمل كلما ضغطت عليه.",
+            "en": "It does the same job when you press it."
+          },
+          "wrong_why": {
+            "ar": "لأنه صغير.",
+            "en": "Because it is small."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "تطبيق الأغاني الذي يقترح أغاني مساعد ذكي.",
+            "en": "A music app that suggests songs is a smart helper."
+          },
+          "why": {
+            "ar": "يستخدم الأغاني التي سمعتها من قبل.",
+            "en": "It uses songs you played before."
+          },
+          "wrong_why": {
+            "ar": "لأنه يصدر صوتا.",
+            "en": "Because it makes a sound."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وروبوت",
+              "en": "The picture shows a child and a robot"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "المساعد الذكي برنامج صنعه ناس.",
+            "en": "A smart helper is a program made by people."
+          },
+          "why": {
+            "ar": "الناس يصنعون البرنامج لجهاز.",
+            "en": "People make the program for a device."
+          },
+          "wrong_why": {
+            "ar": "لأنه يعمل بنفسه مثل الإنسان.",
+            "en": "Because it works by itself like a person."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "child",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، طفل وروبوت",
+              "en": "The picture shows a child, a child and a robot"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "المساعد الذكي قد يخطئ.",
+            "en": "A smart helper can be wrong."
+          },
+          "why": {
+            "ar": "تطبيق الخريطة قد يختار طريقا بطيئا.",
+            "en": "A map app can pick a slow road."
+          },
+          "wrong_why": {
+            "ar": "لأنه آلة قديمة جدا.",
+            "en": "Because it is a very old machine."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "أي شيء له بطارية مساعد ذكي.",
+            "en": "Anything with a battery is a smart helper."
+          },
+          "why": {
+            "ar": "الكشاف له بطارية، لكنه يعمل نفس العمل.",
+            "en": "A torch has a battery, but does one job."
+          },
+          "wrong_why": {
+            "ar": "لأن البطاريات صغيرة.",
+            "en": "Because batteries are small."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "ball",
+                "cup"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت، كرة وكوب",
+              "en": "The picture shows a robot, a ball and a cup"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "المساعد الذكي حي ويشعر.",
+            "en": "A smart helper is alive and has feelings."
+          },
+          "why": {
+            "ar": "هو برنامج، وليس له مشاعر.",
+            "en": "It is a program. It has no feelings."
+          },
+          "wrong_why": {
+            "ar": "لأنه هادئ جدا.",
+            "en": "Because it is too quiet."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "المساعد الذكي دائما يعطي الإجابة الصحيحة.",
+            "en": "A smart helper always gives the right answer."
+          },
+          "why": {
+            "ar": "الخريطة قد تختار طريقا بطيئا.",
+            "en": "A map app can pick a slow road."
+          },
+          "wrong_why": {
+            "ar": "لأنه تطبيق صغير فقط.",
+            "en": "Because it is only a small app."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت وكتاب",
+              "en": "The picture shows a robot and a book"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "الآلة الحاسبة تستخدم بيانات لتختار.",
+            "en": "A calculator uses data to choose what to do."
+          },
+          "why": {
+            "ar": "الآلة الحاسبة تعمل نفس العمل كل مرة.",
+            "en": "A calculator does the same job every time."
+          },
+          "wrong_why": {
+            "ar": "لأن عليها أرقاما.",
+            "en": "Because it has numbers on it."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "مفتاح النور مساعد ذكي.",
+            "en": "A light switch is a smart helper."
+          },
+          "why": {
+            "ar": "يعمل نفس العمل في كل ضغطة.",
+            "en": "It does the same job every press."
+          },
+          "wrong_why": {
+            "ar": "لأنه يستخدم الكهرباء.",
+            "en": "Because it uses electricity."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "house",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة بيت وروبوت",
+              "en": "The picture shows a house and a robot"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "كل التطبيقات مساعدون أذكياء.",
+            "en": "Every app is a smart helper."
+          },
+          "why": {
+            "ar": "تطبيق الآلة الحاسبة أداة عادية.",
+            "en": "A calculator app is a simple tool."
+          },
+          "wrong_why": {
+            "ar": "لأن التطبيقات كلها صغيرة.",
+            "en": "Because apps are all very small."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "في اليوم الرياضي، أنهي واحد مساعد ذكي؟",
+            "en": "On sports day, which one is a smart helper?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "مسطرة على الطاولة",
+                "en": "A ruler on the table"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "خريطة هاتف تختار طريقا",
+                "en": "A phone map choosing a road"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كشاف له بطارية",
+                "en": "A torch with a battery"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الخريطة بتستخدم بيانات الزحمة عشان تختار. الباقي بيعمل شغلة واحدة.",
+            "en": "The map uses traffic data to choose. The others do one job."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "ball",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، كرة وروبوت",
+              "en": "The picture shows a child, a ball and a robot"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "في المطبخ، أنهي واحد بيعمل نفس الشغلة كل مرة؟",
+            "en": "In the kitchen, which one does the same thing every time?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تطبيق أغاني يقترح أغاني",
+                "en": "A music app suggesting songs"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "تطبيق خريطة يختار طريقا",
+                "en": "A map app picking a road"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "كاتل تشغله ليغلي الماء",
+                "en": "A kettle you switch on to boil"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الكاتل بيعمل نفس الشغلة كل مرة.",
+            "en": "A kettle does the same job each time."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "house",
+                "cup"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة بيت وكوب",
+              "en": "The picture shows a house and a cup"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "هناء قالت: الشاشة معناها ذكي. هتقول إيه؟",
+            "en": "Hana says a screen means smart. What do you say?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "للآلة الحاسبة شاشة، لكنها تعمل نفس العمل",
+                "en": "A calculator has a screen, but does the same job"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نعم، كل شاشة تختار ببيانات",
+                "en": "Yes, a screen means it chooses with data"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نعم، الشاشة معناها أن لها مشاعر",
+                "en": "Yes, a screen means it has feelings"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الشاشة لوحدها مش بتخليه ذكي.",
+            "en": "A screen alone does not make it smart."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وروبوت",
+              "en": "The picture shows a child and a robot"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "خريطة الهاتف بتتكلم على المركب. هل عندها مشاعر؟",
+            "en": "A phone map talks on the boat. Does it have feelings?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نعم، تفرح عندما تبتسم",
+                "en": "Yes, it feels happy when you smile"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نعم، هي صديق صغير حي",
+                "en": "Yes, it is a little living friend"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "لا، هي برنامج صنعه ناس",
+                "en": "No, it is a program people made"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "ده برنامج عمله ناس. مفيش عنده مشاعر.",
+            "en": "It is a program people made. It has no feelings."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "cat"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت وقطة",
+              "en": "The picture shows a robot and a cat"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "تطبيق القراءة عند علي بيختار مستوى القصة الجاية. هو إيه؟",
+            "en": "Ali's reading app picks his next story level. What is it?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "أداة عادية مثل المسطرة",
+                "en": "A simple tool, like a ruler"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "مساعد ذكي يستخدم بيانات",
+                "en": "A smart helper that uses data"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "صديق حي له مشاعر",
+                "en": "A living friend with feelings"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "بيستخدم بيانات عشان يختار المستوى الجاي.",
+            "en": "It uses data to pick the next level."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "book",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، كتاب وروبوت",
+              "en": "The picture shows a child, a book and a robot"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "الخريطة اختارت طريق بطيء. ده بيقول إيه؟",
+            "en": "The map picked a slow road. What does it show?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "المساعد الذكي قد يخطئ أحيانا",
+                "en": "Smart helpers can be wrong sometimes"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "المساعد الذكي دائما محق في الطرق",
+                "en": "Smart helpers are always right about roads"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الخريطة غاضبة منا اليوم",
+                "en": "The map is angry with us today"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "المساعد الذكي ممكن يختار طريق بطيء.",
+            "en": "Smart helpers can pick a slow road."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "bus",
+                "tree",
+                "house"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة أتوبيس، شجرة وبيت",
+              "en": "The picture shows a bus, a tree and a house"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "خريطة مريم بتختار طريق. رتب الخطوات.",
+            "en": "Mariam's map picks a road. Put it in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "مريم تسأل عن طريق المترو",
+                "en": "Mariam asks for the way to the metro"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "الخريطة تفحص بيانات الزحام",
+                "en": "The map checks traffic data"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "الخريطة تقترح أسرع طريق",
+                "en": "The map suggests the fastest way"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "نوفا بتفحص حاجة جديدة. رتب الخطوات.",
+            "en": "Nova checks a new thing. Put the steps in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "شاهد ماذا يفعل كل مرة",
+                "en": "Watch what it does each time"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "اسأل: هل يستخدم بيانات ليختار؟",
+                "en": "Ask: does it use data to choose?"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "سمه أداة أو مساعدا ذكيا",
+                "en": "Call it a tool or a smart helper"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر إلى العمل الذي يفعله كل مرة.",
+          "en": "Look at the job it does each time."
+        },
+        {
+          "ar": "هل يستخدم بيانات ليختار؟",
+          "en": "Does it use data to choose?"
+        },
+        {
+          "ar": "فكر في الكاتل: هل يغير عمله كل مرة؟",
+          "en": "Think of a kettle: does its job change each time?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "إيه اللي اتعلمته النهارده؟",
+          "en": "What did you learn today?"
+        },
+        {
+          "ar": "هتفرز إيه في البيت؟",
+          "en": "What will you sort at home?"
+        }
+      ]
     },
-    {
-     "id": "t2",
-     "text": {
-      "ar": "المساعد الذكي يستخدم بيانات ليختار.",
-      "en": "A smart helper uses data to choose."
-     },
-     "why": {
-      "ar": "تطبيق الخريطة يستخدم بيانات الزحام ليختار طريقا.",
-      "en": "A map app uses traffic data to pick a route."
-     },
-     "wrong_why": {
-      "ar": "لأن بطاريته كبيرة.",
-      "en": "Because it has a big battery."
-     }
+    "ai.L01.s2": {
+      "intro": {
+        "ar": "أهلا! الروبوت بيمشي على الخطوات بالظبط. يلا نجرب.",
+        "en": "Hi! A robot follows steps exactly. Let's try."
+      },
+      "worked": {
+        "ar": "زياد كتب 5 خطوات بالترتيب. الروبوت وصل للساندوتش.",
+        "en": "Ziad gave 5 steps in order. The robot reached the sandwich."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الروبوت ينفذ خطواته بالترتيب.",
+            "en": "A robot follows its steps in order."
+          },
+          "why": {
+            "ar": "ينفذ كل خطوة، واحدة بعد واحدة.",
+            "en": "It does each step, one by one."
+          },
+          "wrong_why": {
+            "ar": "لأنه كبير جدا.",
+            "en": "Because it is very big."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الروبوت لا يخمن ماذا قصدت.",
+            "en": "A robot cannot guess what you meant."
+          },
+          "why": {
+            "ar": "هو يفعل فقط ما تقوله الخطوات.",
+            "en": "It does only what the steps say."
+          },
+          "wrong_why": {
+            "ar": "لأنه لا يتحرك أبدا.",
+            "en": "Because it cannot move at all."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "الناس تكتب تعليمات الروبوت.",
+            "en": "People write the robot's instructions."
+          },
+          "why": {
+            "ar": "الروبوت يغير عمله عندما تتغير الخطوات.",
+            "en": "The robot changes jobs when steps change."
+          },
+          "wrong_why": {
+            "ar": "لأن الروبوت يتعلم الخطوات من الأصوات.",
+            "en": "Because the robot learns steps from sounds."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "خطوة ناقصة قد تفشل مهمة الروبوت.",
+            "en": "A missing step can make the robot fail."
+          },
+          "why": {
+            "ar": "الروبوت لا يضيف الخطوة بنفسه.",
+            "en": "The robot does not add the step."
+          },
+          "wrong_why": {
+            "ar": "لأن الروبوت يتعب من الخطوات.",
+            "en": "Because the robot gets tired of steps."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 4
+            },
+            "alt": {
+              "ar": "4 خطوات بالترتيب",
+              "en": "4 steps in order"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "الخطوات الواضحة توصل الروبوت للهدف.",
+            "en": "Clear steps help the robot reach the goal."
+          },
+          "why": {
+            "ar": "كل خطوة في مكانها الصحيح.",
+            "en": "Each step is in the right place."
+          },
+          "wrong_why": {
+            "ar": "لأن الروبوت سريع جدا.",
+            "en": "Because the robot is very fast."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 4
+            },
+            "alt": {
+              "ar": "4 خطوات بالترتيب",
+              "en": "4 steps in order"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "الخطوة هي شيء صغير واحد نفعله.",
+            "en": "A step is one small thing to do."
+          },
+          "why": {
+            "ar": "للأمام خطوة، والدوران لليمين خطوة أخرى.",
+            "en": "Forward is one step. Turn right is another."
+          },
+          "wrong_why": {
+            "ar": "لأن الخطوة قصة طويلة.",
+            "en": "Because a step is a long story."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "الروبوت يعرف ما أريد إن نسيت خطوة.",
+            "en": "A robot knows what I want if I skip a step."
+          },
+          "why": {
+            "ar": "هو لا يخمن. ينفذ الخطوات فقط.",
+            "en": "It cannot guess. It does only the steps."
+          },
+          "wrong_why": {
+            "ar": "لأن الروبوتات بطيئة دائما.",
+            "en": "Because robots are always slow."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 4
+            },
+            "alt": {
+              "ar": "4 خطوات بالترتيب",
+              "en": "4 steps in order"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "الروبوت يقرر وحده ماذا يفعل.",
+            "en": "Robots decide on their own what to do."
+          },
+          "why": {
+            "ar": "الناس هم من يكتبون التعليمات.",
+            "en": "People are the ones who write instructions."
+          },
+          "wrong_why": {
+            "ar": "لأن الروبوتات لا تتحرك.",
+            "en": "Because robots never move."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "ترتيب الخطوات لا يهم.",
+            "en": "The order of steps does not matter."
+          },
+          "why": {
+            "ar": "الدوران قبل التقدم يوصل إلى مكان آخر.",
+            "en": "Turning before moving goes somewhere else."
+          },
+          "wrong_why": {
+            "ar": "لأن الروبوت لا يدور.",
+            "en": "Because a robot cannot turn."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 3
+            },
+            "alt": {
+              "ar": "3 خطوات بالترتيب",
+              "en": "3 steps in order"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "الروبوت يصلح الخطوة الناقصة بنفسه.",
+            "en": "A robot can fix its own missing step."
+          },
+          "why": {
+            "ar": "ينفذ فقط الخطوات التي أعطيت له.",
+            "en": "It runs only the steps it is given."
+          },
+          "wrong_why": {
+            "ar": "لأن الروبوت ليس له خطوات.",
+            "en": "Because a robot has no steps."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "الروبوت يعمل عملا جديدا بنفس الخطوات.",
+            "en": "A robot does a new job with the same steps."
+          },
+          "why": {
+            "ar": "يعمل عملا مختلفا فقط إذا تغيرت الخطوات.",
+            "en": "It does a different job only if steps change."
+          },
+          "wrong_why": {
+            "ar": "لأن العمل الجديد يحتاج بطارية جديدة.",
+            "en": "Because a new job needs a new battery."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "box",
+                "ball"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت، صندوق وكرة",
+              "en": "The picture shows a robot, a box and a ball"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "روبوت اللعبة لا يحتاج لمن يكتب خطواته.",
+            "en": "A toy robot needs nobody to write its steps."
+          },
+          "why": {
+            "ar": "الناس تكتب الخطوات أولا.",
+            "en": "People write the steps first."
+          },
+          "wrong_why": {
+            "ar": "لأن روبوت اللعبة صغير.",
+            "en": "Because a toy robot is small."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "على شبكة زياد، خطوة لف يمين ناقصة. الروبوت هيعمل إيه؟",
+            "en": "On Ziad's grid, turn right is missing. What does the robot do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يخمن ويدور لليمين",
+                "en": "It guesses and turns right anyway"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يخرج خارج الشبكة",
+                "en": "It goes off the grid"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "يصنع خطوة جديدة بنفسه",
+                "en": "It makes a new step itself"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "هو مبيخمنش، فهيخرج برة الشبكة.",
+            "en": "It does not guess, so it goes off the grid."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 4
+            },
+            "alt": {
+              "ar": "4 خطوات بالترتيب",
+              "en": "4 steps in order"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "روبوت المزرعة هيسقي الزرع. مين بيكتب خطواته؟",
+            "en": "A farm robot must water plants. Who writes its steps?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الناس يكتبون الخطوات له",
+                "en": "People write the steps for it"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "يقررها عندما يستيقظ",
+                "en": "It decides them when it wakes up"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الشمس تعطيه كل الخطوات",
+                "en": "The sun gives it all the steps"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الناس هي اللي بتكتب تعليمات الروبوت.",
+            "en": "People write the instructions for robots."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "tree",
+                "tree"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت، شجرة وشجرة",
+              "en": "The picture shows a robot, a tree and a tree"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "روبوت لازم يضرب الكورة. إيه اللي يساعد أكتر؟",
+            "en": "A robot must kick the ball. What helps most?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "قل اضرب وانتظر أن يخمن",
+                "en": "Say kick and hope it guesses"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "قل اضرب بصوت أعلى",
+                "en": "Say kick in a louder voice"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "أعطه خطوات صغيرة بالترتيب",
+                "en": "Give small steps in order"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الخطوات الصغيرة بالترتيب أحسن حاجة.",
+            "en": "Small steps in order work best."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "ball"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت وكرة",
+              "en": "The picture shows a robot and a ball"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "الخطوات: اخبز، اخلط، ضيف الدقيق. المشكلة إيه؟",
+            "en": "Steps are: bake, mix, add flour. What is the problem?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الروبوت قرر أن يترك الدقيق",
+                "en": "The robot decided to skip the flour"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "الخطوات في ترتيب غير صحيح",
+                "en": "The steps are in the wrong order"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "الروبوت خمن ترتيبا أفضل",
+                "en": "The robot guessed a better order"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "الترتيب الصح: ضيف الدقيق، اخلط، وبعدين اخبز.",
+            "en": "Right order: add flour, mix, then bake."
+          },
+          "visual": {
+            "type": "flow",
+            "data": {
+              "steps": 3
+            },
+            "alt": {
+              "ar": "3 خطوات بالترتيب",
+              "en": "3 steps in order"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "روبوت المتحف عمل جولة غلط. نعمل إيه؟",
+            "en": "A museum robot gives the wrong tour. What do we do?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نراجع ونصحح الخطوات التي أعطيت له",
+                "en": "Check and fix the steps it was given"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "ننتظر حتى يخمن ما قصدنا",
+                "en": "Wait until it guesses what we meant"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نطلب منه أن يكون أحرص",
+                "en": "Ask it to be more careful next time"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "الروبوت بيمشي على الخطوات، فصحح الخطوات.",
+            "en": "A robot follows steps, so fix the steps."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "child",
+                "house"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت، طفل وبيت",
+              "en": "The picture shows a robot, a child and a house"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "نفس الروبوت بيعمل شغلة جديدة. إيه اللي اتغير؟",
+            "en": "The same robot now does a new job. What changed?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "تغير لونه",
+                "en": "Its colour changed"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "اختار العمل بنفسه",
+                "en": "It chose the job itself"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "تغيرت تعليماته",
+                "en": "Its instructions changed"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "بيعمل شغلة جديدة لما التعليمات تتغير.",
+            "en": "It does a new job when instructions change."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "box",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت، صندوق وكتاب",
+              "en": "The picture shows a robot, a box and a book"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "روبوت زياد رايح للساندوتش. رتب الخطوات.",
+            "en": "Ziad's robot goes to the sandwich. Put steps in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "تحرك 2 مربع لأعلى",
+                "en": "Move 2 squares up"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "لف يمينا",
+                "en": "Turn right"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "تحرك 2 مربع لليمين",
+                "en": "Move 2 squares to the right"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "بنكتب للروبوت خطوات غسل الإيدين. رتبها.",
+            "en": "We write hand-washing steps for a robot. Order them."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "بلل اليدين بالماء",
+                "en": "Wet the hands with water"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "ضع الصابون",
+                "en": "Add the soap"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "اشطف اليدين",
+                "en": "Rinse the hands"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "انظر إلى ترتيب الخطوات.",
+          "en": "Look at the order of the steps."
+        },
+        {
+          "ar": "الروبوت ينفذ كل خطوة بدورها.",
+          "en": "A robot does each step, one by one."
+        },
+        {
+          "ar": "ماذا يحدث إذا غابت خطوة من القائمة؟",
+          "en": "What happens when a step is missing from the list?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "إيه اللي اتعلمته عن الروبوت؟",
+          "en": "What did you learn about robots?"
+        },
+        {
+          "ar": "هتكتب خطوات لمين؟",
+          "en": "Who will you write steps for?"
+        }
+      ]
     },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "الكاتل أداة عادية.",
-      "en": "A kettle is a simple tool."
-     },
-     "why": {
-      "ar": "يؤدي نفس العمل كلما ضغطت عليه.",
-      "en": "It does the same job when you press it."
-     },
-     "wrong_why": {
-      "ar": "لأنه صغير.",
-      "en": "Because it is small."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "تطبيق الأغاني الذي يقترح أغاني مساعد ذكي.",
-      "en": "A music app that suggests songs is a smart helper."
-     },
-     "why": {
-      "ar": "يستخدم الأغاني التي سمعتها من قبل.",
-      "en": "It uses songs you played before."
-     },
-     "wrong_why": {
-      "ar": "لأنه يصدر صوتا.",
-      "en": "Because it makes a sound."
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "المساعد الذكي برنامج صنعه ناس.",
-      "en": "A smart helper is a program made by people."
-     },
-     "why": {
-      "ar": "الناس يصنعون البرنامج لجهاز.",
-      "en": "People make the program for a device."
-     },
-     "wrong_why": {
-      "ar": "لأنه يعمل بنفسه مثل الإنسان.",
-      "en": "Because it works by itself like a person."
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "المساعد الذكي قد يخطئ.",
-      "en": "A smart helper can be wrong."
-     },
-     "why": {
-      "ar": "تطبيق الخريطة قد يختار طريقا بطيئا.",
-      "en": "A map app can pick a slow road."
-     },
-     "wrong_why": {
-      "ar": "لأنه آلة قديمة جدا.",
-      "en": "Because it is a very old machine."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "أي شيء له بطارية مساعد ذكي.",
-      "en": "Anything with a battery is a smart helper."
-     },
-     "why": {
-      "ar": "الكشاف له بطارية، لكنه يعمل نفس العمل.",
-      "en": "A torch has a battery, but does one job."
-     },
-     "wrong_why": {
-      "ar": "لأن البطاريات صغيرة.",
-      "en": "Because batteries are small."
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "المساعد الذكي حي ويشعر.",
-      "en": "A smart helper is alive and has feelings."
-     },
-     "why": {
-      "ar": "هو برنامج، وليس له مشاعر.",
-      "en": "It is a program. It has no feelings."
-     },
-     "wrong_why": {
-      "ar": "لأنه هادئ جدا.",
-      "en": "Because it is too quiet."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "المساعد الذكي دائما يعطي الإجابة الصحيحة.",
-      "en": "A smart helper always gives the right answer."
-     },
-     "why": {
-      "ar": "الخريطة قد تختار طريقا بطيئا.",
-      "en": "A map app can pick a slow road."
-     },
-     "wrong_why": {
-      "ar": "لأنه تطبيق صغير فقط.",
-      "en": "Because it is only a small app."
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "الآلة الحاسبة تستخدم بيانات لتختار.",
-      "en": "A calculator uses data to choose what to do."
-     },
-     "why": {
-      "ar": "الآلة الحاسبة تعمل نفس العمل كل مرة.",
-      "en": "A calculator does the same job every time."
-     },
-     "wrong_why": {
-      "ar": "لأن عليها أرقاما.",
-      "en": "Because it has numbers on it."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "مفتاح النور مساعد ذكي.",
-      "en": "A light switch is a smart helper."
-     },
-     "why": {
-      "ar": "يعمل نفس العمل في كل ضغطة.",
-      "en": "It does the same job every press."
-     },
-     "wrong_why": {
-      "ar": "لأنه يستخدم الكهرباء.",
-      "en": "Because it uses electricity."
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "كل التطبيقات مساعدون أذكياء.",
-      "en": "Every app is a smart helper."
-     },
-     "why": {
-      "ar": "تطبيق الآلة الحاسبة أداة عادية.",
-      "en": "A calculator app is a simple tool."
-     },
-     "wrong_why": {
-      "ar": "لأن التطبيقات كلها صغيرة.",
-      "en": "Because apps are all very small."
-     }
+    "ai.L01.s3": {
+      "intro": {
+        "ar": "أهلا! الآلة بتجيب إجاباتها من مكان. يلا نعرف منين.",
+        "en": "Hi! Machines get answers from somewhere. Let's find where."
+      },
+      "worked": {
+        "ar": "عمر سأل: عرفت إزاي؟ الخريطة بتستخدم بيانات وقاعدة.",
+        "en": "Omar asks: how does it know? It uses data and a rule."
+      },
+      "statements": [
+        {
+          "id": "t1",
+          "text": {
+            "ar": "الآلة تأخذ إجاباتها من حساس أو بيانات أو قاعدة.",
+            "en": "A machine gets answers from sensors, data or rules."
+          },
+          "why": {
+            "ar": "الناس هم من جهزوا هذه الأشياء.",
+            "en": "People set these things up."
+          },
+          "wrong_why": {
+            "ar": "لأن الآلات تستخدم السحر.",
+            "en": "Because machines use magic."
+          }
+        },
+        {
+          "id": "t2",
+          "text": {
+            "ar": "الحساس طريقة تعرف بها الآلة معلومة.",
+            "en": "A sensor is one way a machine gets information."
+          },
+          "why": {
+            "ar": "باب المحل يفتح عندما تقترب منه.",
+            "en": "A shop door opens when you walk up."
+          },
+          "wrong_why": {
+            "ar": "لأن الباب يعرف اسمك.",
+            "en": "Because the door knows your name."
+          }
+        },
+        {
+          "id": "t3",
+          "text": {
+            "ar": "البيانات قد تأتي من هواتف كثيرة.",
+            "en": "Data can come from many phones."
+          },
+          "why": {
+            "ar": "هواتف السائقين ترسل مكانها وسرعتها.",
+            "en": "Drivers' phones send their place and speed."
+          },
+          "wrong_why": {
+            "ar": "لأن الهاتف يقرأ أفكارك.",
+            "en": "Because the phone reads your thoughts."
+          }
+        },
+        {
+          "id": "t4",
+          "text": {
+            "ar": "القاعدة يكتبها الناس.",
+            "en": "A rule is written by people."
+          },
+          "why": {
+            "ar": "كتبوا: إذا مشت السيارات ببطء، حذر من الزحام.",
+            "en": "They wrote: if cars move slowly, warn of traffic."
+          },
+          "wrong_why": {
+            "ar": "لأن الآلة تخترع القواعد وحدها.",
+            "en": "Because the machine invents rules by itself."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "book",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، كتاب وروبوت",
+              "en": "The picture shows a child, a book and a robot"
+            }
+          }
+        },
+        {
+          "id": "t5",
+          "text": {
+            "ar": "إجابة الآلة قد تكون خطأ.",
+            "en": "A machine's answer can be wrong."
+          },
+          "why": {
+            "ar": "البيانات القديمة قد تعطي إجابة خطأ.",
+            "en": "Old data can give a wrong answer."
+          },
+          "wrong_why": {
+            "ar": "لأن الآلة تتعب من كثرة الشغل.",
+            "en": "Because the machine gets tired."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت وكتاب",
+              "en": "The picture shows a robot and a book"
+            }
+          }
+        },
+        {
+          "id": "t6",
+          "text": {
+            "ar": "سؤال كيف عرفت؟ يساعدنا أن نقرر هل نصدق.",
+            "en": "Asking how it knows helps us decide whether to trust."
+          },
+          "why": {
+            "ar": "نعرف هل نصدق أو نتأكد.",
+            "en": "We see if we should believe it or check."
+          },
+          "wrong_why": {
+            "ar": "لأن السؤال يجعل الآلة أسرع.",
+            "en": "Because the question makes the machine faster."
+          }
+        },
+        {
+          "id": "f1",
+          "text": {
+            "ar": "الآلة تعرف الأشياء بالسحر.",
+            "en": "Machines know things by magic."
+          },
+          "why": {
+            "ar": "المعرفة تأتي من حساس أو بيانات أو قاعدة.",
+            "en": "It comes from a sensor, data or a rule."
+          },
+          "wrong_why": {
+            "ar": "لأن السحر غالي.",
+            "en": "Because magic costs money."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "robot",
+                "box"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة روبوت وصندوق",
+              "en": "The picture shows a robot and a box"
+            }
+          }
+        },
+        {
+          "id": "f2",
+          "text": {
+            "ar": "إذا قالت الآلة شيئا فهو صحيح.",
+            "en": "If a machine says it, it is true."
+          },
+          "why": {
+            "ar": "تطبيق الطقس قال مشمس في يوم ممطر.",
+            "en": "A weather app said sunny on a rainy day."
+          },
+          "wrong_why": {
+            "ar": "لأن تطبيق الطقس لا يتكلم.",
+            "en": "Because weather apps never speak."
+          }
+        },
+        {
+          "id": "f3",
+          "text": {
+            "ar": "خريطة الزحام ترى الكوبري بعينيها.",
+            "en": "A traffic map sees the bridge with its own eyes."
+          },
+          "why": {
+            "ar": "هي تستخدم بيانات مكان من الهواتف.",
+            "en": "It uses place data from phones."
+          },
+          "wrong_why": {
+            "ar": "لأن الكوبري بعيد.",
+            "en": "Because the bridge is far away."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "bus",
+                "bus",
+                "tree"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة أتوبيس، أتوبيس وشجرة",
+              "en": "The picture shows a bus, a bus and a tree"
+            }
+          }
+        },
+        {
+          "id": "f4",
+          "text": {
+            "ar": "لا أحد يكتب القواعد التي تتبعها الآلة.",
+            "en": "Nobody writes the rules a machine follows."
+          },
+          "why": {
+            "ar": "الناس هم من كتبوا القواعد.",
+            "en": "People wrote the rules."
+          },
+          "wrong_why": {
+            "ar": "لأن القواعد طويلة جدا.",
+            "en": "Because rules are too long."
+          }
+        },
+        {
+          "id": "f5",
+          "text": {
+            "ar": "البيانات القديمة دائما تعطي إجابة صحيحة.",
+            "en": "Old data always gives the right answer."
+          },
+          "why": {
+            "ar": "البيانات القديمة قد تجعل الإجابة خطأ.",
+            "en": "Old data can make the answer wrong."
+          },
+          "wrong_why": {
+            "ar": "لأن البيانات الجديدة أرخص.",
+            "en": "Because new data is cheaper."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "book",
+                "robot"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة كتاب وروبوت",
+              "en": "The picture shows a book and a robot"
+            }
+          }
+        },
+        {
+          "id": "f6",
+          "text": {
+            "ar": "لا نحتاج أبدا أن نتأكد من الآلة.",
+            "en": "We never need to check a machine."
+          },
+          "why": {
+            "ar": "تطبيق الطقس قد يخطئ، لذلك نتأكد.",
+            "en": "A weather app can be wrong, so we check."
+          },
+          "wrong_why": {
+            "ar": "لأن الآلة تتأكد منا.",
+            "en": "Because machines check us."
+          }
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "c1",
+          "stem": {
+            "ar": "تطبيق المخيم قال: مطر الليلة. نسأل إيه؟",
+            "en": "The camp app says: rain tonight. What should you ask?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "كيف عرف هذا؟",
+                "en": "How does it know this?"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "هل يشعر بالمطر؟",
+                "en": "Does it feel the rain?"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "هل هو سعيد في المخيم؟",
+                "en": "Is it happy at the camp?"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "اسأل: عرف إزاي؟ حساس ولا بيانات ولا قاعدة؟",
+            "en": "Ask how it knows: sensor, data or rule."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "tree",
+                "house",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة شجرة، بيت وطفل",
+              "en": "The picture shows a tree, a house and a child"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "stem": {
+            "ar": "باب المحل بيفتح لما تقرب. إزاي؟",
+            "en": "A shop door opens when you walk up. How?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "يراك بعيون سحرية",
+                "en": "It sees you with magic eyes"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "هو صديق حي لنا",
+                "en": "It is a living friend to us"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "حساس يلاحظ اقترابك",
+                "en": "A sensor notices you coming"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "الحساس يلاحظ اقترابك، فالباب بيفتح.",
+            "en": "A sensor notices you coming, so the door opens."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "house"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وبيت",
+              "en": "The picture shows a child and a house"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "stem": {
+            "ar": "التطبيق قال إن الكتاب هنا. مش موجود. ليه؟",
+            "en": "The app says a book is here. It is not. Why?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "الكتاب اختبأ منا",
+                "en": "The book hid itself from us"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "بيانات التطبيق قد تكون قديمة",
+                "en": "The app's data may be old"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "التطبيق يمزح معنا",
+                "en": "The app is playing a joke on us"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "البيانات القديمة ممكن تخلي التطبيق يغلط.",
+            "en": "Old data can make an app wrong."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "book"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل وكتاب",
+              "en": "The picture shows a child and a book"
+            }
+          }
+        },
+        {
+          "id": "c4",
+          "stem": {
+            "ar": "في المعرض، خريطة بتحذر من زحمة. عرفت إزاي؟",
+            "en": "At the fair, a map warns of traffic. How does it know?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "من كرة بلورية سحرية",
+                "en": "From a magic crystal ball"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "من صديق داخل الهاتف",
+                "en": "From a friend inside the phone"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "من أماكن هواتف كثيرة",
+                "en": "From the locations of many phones"
+              }
+            }
+          ],
+          "answer": "c",
+          "explain": {
+            "ar": "بيستخدم بيانات مكان من تليفونات كتير.",
+            "en": "It uses place data from many phones."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "bus",
+                "bus",
+                "bus"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة أتوبيس، أتوبيس وأتوبيس",
+              "en": "The picture shows a bus, a bus and a bus"
+            }
+          }
+        },
+        {
+          "id": "c5",
+          "stem": {
+            "ar": "التطبيق بيعرض نتيجة الماتش. نسأل إيه؟",
+            "en": "The app shows a live score. What should you ask?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "من أين تأتي بياناته؟",
+                "en": "Where does its data come from?"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "هل يشجع فريقا ما؟",
+                "en": "Is it cheering for a team?"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "هل يشاهد بمشاعر؟",
+                "en": "Does it watch with feelings?"
+              }
+            }
+          ],
+          "answer": "a",
+          "explain": {
+            "ar": "إجابته جاية من بيانات، فاسأل منين.",
+            "en": "Its answer comes from data, so ask where."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "ball",
+                "child"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة كرة وطفل",
+              "en": "The picture shows a ball and a child"
+            }
+          }
+        },
+        {
+          "id": "c6",
+          "stem": {
+            "ar": "تطبيق الطقس قال مشمس، والدنيا بتمطر. نعمل إيه؟",
+            "en": "The weather app said sunny, but it rains. What now?"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": {
+                "ar": "نصدقه لأن الآلات دائما على حق",
+                "en": "Trust it, machines are always right"
+              }
+            },
+            {
+              "id": "b",
+              "text": {
+                "ar": "نتأكد لأن بياناته قد تكون خطأ",
+                "en": "Check, because its data may be wrong"
+              }
+            },
+            {
+              "id": "c",
+              "text": {
+                "ar": "نلوم المطر لأنه خدعه",
+                "en": "Blame the rain for tricking it"
+              }
+            }
+          ],
+          "answer": "b",
+          "explain": {
+            "ar": "بياناته أو قاعدته غلطت، فنتأكد.",
+            "en": "Its data or rule was wrong, so we check."
+          },
+          "visual": {
+            "type": "scene",
+            "data": {
+              "objects": [
+                "child",
+                "tree",
+                "house"
+              ]
+            },
+            "alt": {
+              "ar": "في الصورة طفل، شجرة وبيت",
+              "en": "The picture shows a child, a tree and a house"
+            }
+          }
+        }
+      ],
+      "sequences": [
+        {
+          "id": "q1",
+          "stem": {
+            "ar": "عمر سأل الخريطة: عرفت إزاي؟ رتب الخطوات.",
+            "en": "Omar asks the map how it knows. Put it in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "هواتف كثيرة ترسل المكان والسرعة",
+                "en": "Many phones send place and speed"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "التطبيق يجمع بيانات السرعة",
+                "en": "The app collects the speed data"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قاعدة تحذر من السيارات البطيئة",
+                "en": "A rule warns about slow cars"
+              }
+            },
+            {
+              "id": "i4",
+              "text": {
+                "ar": "الخريطة تقول: خذ الطريق الآخر",
+                "en": "The map says: take the other road"
+              }
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "stem": {
+            "ar": "عمر بيراجع إجابة آلة. رتب الخطوات.",
+            "en": "Omar checks a machine's answer. Put steps in order."
+          },
+          "items": [
+            {
+              "id": "i1",
+              "text": {
+                "ar": "اسأل: كيف عرفت؟",
+                "en": "Ask: how does it know?"
+              }
+            },
+            {
+              "id": "i2",
+              "text": {
+                "ar": "ابحث عن الحساس أو البيانات أو القاعدة",
+                "en": "Find the sensor, data or rule"
+              }
+            },
+            {
+              "id": "i3",
+              "text": {
+                "ar": "قرر: تصدق أو تتأكد",
+                "en": "Decide to trust it or check"
+              }
+            }
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "ar": "فكر: حساس أو بيانات أو قاعدة؟",
+          "en": "Think: sensor, data or rule?"
+        },
+        {
+          "ar": "من صنع القاعدة أو البيانات؟",
+          "en": "Who made the rule or the data?"
+        },
+        {
+          "ar": "هل البيانات دائما جديدة وصحيحة؟",
+          "en": "Is the data always new and right?"
+        }
+      ],
+      "reflect": [
+        {
+          "ar": "إيه السؤال اللي اتعلمته النهارده؟",
+          "en": "What question did you learn today?"
+        },
+        {
+          "ar": "هتسأل عن إيه الآلة المرة الجاية؟",
+          "en": "What will you ask a machine next time?"
+        }
+      ]
     }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "في اليوم الرياضي، أنهي واحد مساعد ذكي؟",
-      "en": "On sports day, which one is a smart helper?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "مسطرة على الطاولة",
-        "en": "A ruler on the table"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "خريطة هاتف تختار طريقا",
-        "en": "A phone map choosing a road"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "كشاف له بطارية",
-        "en": "A torch with a battery"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "الخريطة بتستخدم بيانات الزحمة عشان تختار. الباقي بيعمل شغلة واحدة.",
-      "en": "The map uses traffic data to choose. The others do one job."
-     }
-    },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "في المطبخ، أنهي واحد بيعمل نفس الشغلة كل مرة؟",
-      "en": "In the kitchen, which one does the same thing every time?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "تطبيق أغاني يقترح أغاني",
-        "en": "A music app suggesting songs"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "تطبيق خريطة يختار طريقا",
-        "en": "A map app picking a road"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "كاتل تشغله ليغلي الماء",
-        "en": "A kettle you switch on to boil"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "الكاتل بيعمل نفس الشغلة كل مرة.",
-      "en": "A kettle does the same job each time."
-     }
-    },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "هناء قالت: الشاشة معناها ذكي. هتقول إيه؟",
-      "en": "Hana says a screen means smart. What do you say?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "للآلة الحاسبة شاشة، لكنها تعمل نفس العمل",
-        "en": "A calculator has a screen, but does the same job"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "نعم، كل شاشة تختار ببيانات",
-        "en": "Yes, a screen means it chooses with data"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "نعم، الشاشة معناها أن لها مشاعر",
-        "en": "Yes, a screen means it has feelings"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "الشاشة لوحدها مش بتخليه ذكي.",
-      "en": "A screen alone does not make it smart."
-     }
-    },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "خريطة الهاتف بتتكلم على المركب. هل عندها مشاعر؟",
-      "en": "A phone map talks on the boat. Does it have feelings?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "نعم، تفرح عندما تبتسم",
-        "en": "Yes, it feels happy when you smile"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "نعم، هي صديق صغير حي",
-        "en": "Yes, it is a little living friend"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "لا، هي برنامج صنعه ناس",
-        "en": "No, it is a program people made"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "ده برنامج عمله ناس. مفيش عنده مشاعر.",
-      "en": "It is a program people made. It has no feelings."
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "تطبيق القراءة عند علي بيختار مستوى القصة الجاية. هو إيه؟",
-      "en": "Ali's reading app picks his next story level. What is it?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "أداة عادية مثل المسطرة",
-        "en": "A simple tool, like a ruler"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "مساعد ذكي يستخدم بيانات",
-        "en": "A smart helper that uses data"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "صديق حي له مشاعر",
-        "en": "A living friend with feelings"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "بيستخدم بيانات عشان يختار المستوى الجاي.",
-      "en": "It uses data to pick the next level."
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "الخريطة اختارت طريق بطيء. ده بيقول إيه؟",
-      "en": "The map picked a slow road. What does it show?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "المساعد الذكي قد يخطئ أحيانا",
-        "en": "Smart helpers can be wrong sometimes"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "المساعد الذكي دائما محق في الطرق",
-        "en": "Smart helpers are always right about roads"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "الخريطة غاضبة منا اليوم",
-        "en": "The map is angry with us today"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "المساعد الذكي ممكن يختار طريق بطيء.",
-      "en": "Smart helpers can pick a slow road."
-     }
-    }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "خريطة مريم بتختار طريق. رتب الخطوات.",
-      "en": "Mariam's map picks a road. Put it in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "مريم تسأل عن طريق المترو",
-        "en": "Mariam asks for the way to the metro"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "الخريطة تفحص بيانات الزحام",
-        "en": "The map checks traffic data"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "الخريطة تقترح أسرع طريق",
-        "en": "The map suggests the fastest way"
-       }
-      }
-     ]
-    },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "نوفا بتفحص حاجة جديدة. رتب الخطوات.",
-      "en": "Nova checks a new thing. Put the steps in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "شاهد ماذا يفعل كل مرة",
-        "en": "Watch what it does each time"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "اسأل: هل يستخدم بيانات ليختار؟",
-        "en": "Ask: does it use data to choose?"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "سمه أداة أو مساعدا ذكيا",
-        "en": "Call it a tool or a smart helper"
-       }
-      }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "انظر إلى العمل الذي يفعله كل مرة.",
-     "en": "Look at the job it does each time."
-    },
-    {
-     "ar": "هل يستخدم بيانات ليختار؟",
-     "en": "Does it use data to choose?"
-    },
-    {
-     "ar": "فكر في الكاتل: هل يغير عمله كل مرة؟",
-     "en": "Think of a kettle: does its job change each time?"
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "إيه اللي اتعلمته النهارده؟",
-     "en": "What did you learn today?"
-    },
-    {
-     "ar": "هتفرز إيه في البيت؟",
-     "en": "What will you sort at home?"
-    }
-   ]
   },
-  "ai.L01.s2": {
-   "intro": {
-    "ar": "أهلا! الروبوت بيمشي على الخطوات بالظبط. يلا نجرب.",
-    "en": "Hi! A robot follows steps exactly. Let's try."
-   },
-   "worked": {
-    "ar": "زياد كتب 5 خطوات بالترتيب. الروبوت وصل للساندوتش.",
-    "en": "Ziad gave 5 steps in order. The robot reached the sandwich."
-   },
-   "statements": [
-    {
-     "id": "t1",
-     "text": {
-      "ar": "الروبوت ينفذ خطواته بالترتيب.",
-      "en": "A robot follows its steps in order."
-     },
-     "why": {
-      "ar": "ينفذ كل خطوة، واحدة بعد واحدة.",
-      "en": "It does each step, one by one."
-     },
-     "wrong_why": {
-      "ar": "لأنه كبير جدا.",
-      "en": "Because it is very big."
-     }
+  "project": {
+    "title": {
+      "ar": "بطاقة المساعد الذكي",
+      "en": "Smart helper card"
     },
-    {
-     "id": "t2",
-     "text": {
-      "ar": "الروبوت لا يخمن ماذا قصدت.",
-      "en": "A robot cannot guess what you meant."
-     },
-     "why": {
-      "ar": "هو يفعل فقط ما تقوله الخطوات.",
-      "en": "It does only what the steps say."
-     },
-     "wrong_why": {
-      "ar": "لأنه لا يتحرك أبدا.",
-      "en": "Because it cannot move at all."
-     }
+    "stem": {
+      "ar": "في استوديو الألعاب، اعمل بطاقة تشرح مساعدا ذكيا.",
+      "en": "In the game studio, make a card about a smart helper."
     },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "الناس تكتب تعليمات الروبوت.",
-      "en": "People write the robot's instructions."
-     },
-     "why": {
-      "ar": "الروبوت يغير عمله عندما تتغير الخطوات.",
-      "en": "The robot changes jobs when steps change."
-     },
-     "wrong_why": {
-      "ar": "لأن الروبوت يتعلم الخطوات من الأصوات.",
-      "en": "Because the robot learns steps from sounds."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "خطوة ناقصة قد تفشل مهمة الروبوت.",
-      "en": "A missing step can make the robot fail."
-     },
-     "why": {
-      "ar": "الروبوت لا يضيف الخطوة بنفسه.",
-      "en": "The robot does not add the step."
-     },
-     "wrong_why": {
-      "ar": "لأن الروبوت يتعب من الخطوات.",
-      "en": "Because the robot gets tired of steps."
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "الخطوات الواضحة توصل الروبوت للهدف.",
-      "en": "Clear steps help the robot reach the goal."
-     },
-     "why": {
-      "ar": "كل خطوة في مكانها الصحيح.",
-      "en": "Each step is in the right place."
-     },
-     "wrong_why": {
-      "ar": "لأن الروبوت سريع جدا.",
-      "en": "Because the robot is very fast."
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "الخطوة هي شيء صغير واحد نفعله.",
-      "en": "A step is one small thing to do."
-     },
-     "why": {
-      "ar": "للأمام خطوة، والدوران لليمين خطوة أخرى.",
-      "en": "Forward is one step. Turn right is another."
-     },
-     "wrong_why": {
-      "ar": "لأن الخطوة قصة طويلة.",
-      "en": "Because a step is a long story."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "الروبوت يعرف ما أريد إن نسيت خطوة.",
-      "en": "A robot knows what I want if I skip a step."
-     },
-     "why": {
-      "ar": "هو لا يخمن. ينفذ الخطوات فقط.",
-      "en": "It cannot guess. It does only the steps."
-     },
-     "wrong_why": {
-      "ar": "لأن الروبوتات بطيئة دائما.",
-      "en": "Because robots are always slow."
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "الروبوت يقرر وحده ماذا يفعل.",
-      "en": "Robots decide on their own what to do."
-     },
-     "why": {
-      "ar": "الناس هم من يكتبون التعليمات.",
-      "en": "People are the ones who write instructions."
-     },
-     "wrong_why": {
-      "ar": "لأن الروبوتات لا تتحرك.",
-      "en": "Because robots never move."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "ترتيب الخطوات لا يهم.",
-      "en": "The order of steps does not matter."
-     },
-     "why": {
-      "ar": "الدوران قبل التقدم يوصل إلى مكان آخر.",
-      "en": "Turning before moving goes somewhere else."
-     },
-     "wrong_why": {
-      "ar": "لأن الروبوت لا يدور.",
-      "en": "Because a robot cannot turn."
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "الروبوت يصلح الخطوة الناقصة بنفسه.",
-      "en": "A robot can fix its own missing step."
-     },
-     "why": {
-      "ar": "ينفذ فقط الخطوات التي أعطيت له.",
-      "en": "It runs only the steps it is given."
-     },
-     "wrong_why": {
-      "ar": "لأن الروبوت ليس له خطوات.",
-      "en": "Because a robot has no steps."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "الروبوت يعمل عملا جديدا بنفس الخطوات.",
-      "en": "A robot does a new job with the same steps."
-     },
-     "why": {
-      "ar": "يعمل عملا مختلفا فقط إذا تغيرت الخطوات.",
-      "en": "It does a different job only if steps change."
-     },
-     "wrong_why": {
-      "ar": "لأن العمل الجديد يحتاج بطارية جديدة.",
-      "en": "Because a new job needs a new battery."
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "روبوت اللعبة لا يحتاج لمن يكتب خطواته.",
-      "en": "A toy robot needs nobody to write its steps."
-     },
-     "why": {
-      "ar": "الناس تكتب الخطوات أولا.",
-      "en": "People write the steps first."
-     },
-     "wrong_why": {
-      "ar": "لأن روبوت اللعبة صغير.",
-      "en": "Because a toy robot is small."
-     }
-    }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "على شبكة زياد، خطوة لف يمين ناقصة. الروبوت هيعمل إيه؟",
-      "en": "On Ziad's grid, turn right is missing. What does the robot do?"
-     },
-     "options": [
+    "steps": [
       {
-       "id": "a",
-       "text": {
-        "ar": "يخمن ويدور لليمين",
-        "en": "It guesses and turns right anyway"
-       }
+        "id": "p1",
+        "text": {
+          "ar": "اختر شيئا في الاستوديو يختار أو يقترح",
+          "en": "Pick one thing in the studio that chooses or suggests"
+        }
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "يخرج خارج الشبكة",
-        "en": "It goes off the grid"
-       }
+        "id": "p2",
+        "text": {
+          "ar": "اسأل: نفس العمل كل مرة أم يستخدم بيانات؟",
+          "en": "Ask: same job each time, or uses data?"
+        }
       },
       {
-       "id": "c",
-       "text": {
-        "ar": "يصنع خطوة جديدة بنفسه",
-        "en": "It makes a new step itself"
-       }
+        "id": "p3",
+        "text": {
+          "ar": "اكتب مصدر إجاباته: حساس أو بيانات أو قاعدة",
+          "en": "Name its source: sensor, data or rule"
+        }
+      },
+      {
+        "id": "p4",
+        "text": {
+          "ar": "أضف طريقة قد يخطئ بها",
+          "en": "Add one way it could be wrong"
+        }
       }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "هو مبيخمنش، فهيخرج برة الشبكة.",
-      "en": "It does not guess, so it goes off the grid."
-     }
-    },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "روبوت المزرعة هيسقي الزرع. مين بيكتب خطواته؟",
-      "en": "A farm robot must water plants. Who writes its steps?"
-     },
-     "options": [
+    ],
+    "hints": [
       {
-       "id": "a",
-       "text": {
-        "ar": "الناس يكتبون الخطوات له",
-        "en": "People write the steps for it"
-       }
+        "ar": "اختر شيئا في الاستوديو يقترح أو يختار.",
+        "en": "Pick something in the studio that suggests or chooses."
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "يقررها عندما يستيقظ",
-        "en": "It decides them when it wakes up"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "الشمس تعطيه كل الخطوات",
-        "en": "The sun gives it all the steps"
-       }
+        "ar": "اختم بطريقة قد يخطئ بها.",
+        "en": "End with a way it may be wrong."
       }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "الناس هي اللي بتكتب تعليمات الروبوت.",
-      "en": "People write the instructions for robots."
-     }
-    },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "روبوت لازم يضرب الكورة. إيه اللي يساعد أكتر؟",
-      "en": "A robot must kick the ball. What helps most?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "قل اضرب وانتظر أن يخمن",
-        "en": "Say kick and hope it guesses"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "قل اضرب بصوت أعلى",
-        "en": "Say kick in a louder voice"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "أعطه خطوات صغيرة بالترتيب",
-        "en": "Give small steps in order"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "الخطوات الصغيرة بالترتيب أحسن حاجة.",
-      "en": "Small steps in order work best."
-     }
-    },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "الخطوات: اخبز، اخلط، ضيف الدقيق. المشكلة إيه؟",
-      "en": "Steps are: bake, mix, add flour. What is the problem?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "الروبوت قرر أن يترك الدقيق",
-        "en": "The robot decided to skip the flour"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "الخطوات في ترتيب غير صحيح",
-        "en": "The steps are in the wrong order"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "الروبوت خمن ترتيبا أفضل",
-        "en": "The robot guessed a better order"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "الترتيب الصح: ضيف الدقيق، اخلط، وبعدين اخبز.",
-      "en": "Right order: add flour, mix, then bake."
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "روبوت المتحف عمل جولة غلط. نعمل إيه؟",
-      "en": "A museum robot gives the wrong tour. What do we do?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "نراجع ونصحح الخطوات التي أعطيت له",
-        "en": "Check and fix the steps it was given"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "ننتظر حتى يخمن ما قصدنا",
-        "en": "Wait until it guesses what we meant"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "نطلب منه أن يكون أحرص",
-        "en": "Ask it to be more careful next time"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "الروبوت بيمشي على الخطوات، فصحح الخطوات.",
-      "en": "A robot follows steps, so fix the steps."
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "نفس الروبوت بيعمل شغلة جديدة. إيه اللي اتغير؟",
-      "en": "The same robot now does a new job. What changed?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "تغير لونه",
-        "en": "Its colour changed"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "اختار العمل بنفسه",
-        "en": "It chose the job itself"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "تغيرت تعليماته",
-        "en": "Its instructions changed"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "بيعمل شغلة جديدة لما التعليمات تتغير.",
-      "en": "It does a new job when instructions change."
-     }
-    }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "روبوت زياد رايح للساندوتش. رتب الخطوات.",
-      "en": "Ziad's robot goes to the sandwich. Put steps in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "تحرك 2 مربع لأعلى",
-        "en": "Move 2 squares up"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "لف يمينا",
-        "en": "Turn right"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "تحرك 2 مربع لليمين",
-        "en": "Move 2 squares to the right"
-       }
-      }
-     ]
-    },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "بنكتب للروبوت خطوات غسل الإيدين. رتبها.",
-      "en": "We write hand-washing steps for a robot. Order them."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "بلل اليدين بالماء",
-        "en": "Wet the hands with water"
-       }
-      },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "ضع الصابون",
-        "en": "Add the soap"
-       }
-      },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "اشطف اليدين",
-        "en": "Rinse the hands"
-       }
-      }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "انظر إلى ترتيب الخطوات.",
-     "en": "Look at the order of the steps."
-    },
-    {
-     "ar": "الروبوت ينفذ كل خطوة بدورها.",
-     "en": "A robot does each step, one by one."
-    },
-    {
-     "ar": "ماذا يحدث إذا غابت خطوة من القائمة؟",
-     "en": "What happens when a step is missing from the list?"
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "إيه اللي اتعلمته عن الروبوت؟",
-     "en": "What did you learn about robots?"
-    },
-    {
-     "ar": "هتكتب خطوات لمين؟",
-     "en": "Who will you write steps for?"
-    }
-   ]
+    ]
   },
-  "ai.L01.s3": {
-   "intro": {
-    "ar": "أهلا! الآلة بتجيب إجاباتها من مكان. يلا نعرف منين.",
-    "en": "Hi! Machines get answers from somewhere. Let's find where."
-   },
-   "worked": {
-    "ar": "عمر سأل: عرفت إزاي؟ الخريطة بتستخدم بيانات وقاعدة.",
-    "en": "Omar asks: how does it know? It uses data and a rule."
-   },
-   "statements": [
+  "situations": [
     {
-     "id": "t1",
-     "text": {
-      "ar": "الآلة تأخذ إجاباتها من حساس أو بيانات أو قاعدة.",
-      "en": "A machine gets answers from sensors, data or rules."
-     },
-     "why": {
-      "ar": "الناس هم من جهزوا هذه الأشياء.",
-      "en": "People set these things up."
-     },
-     "wrong_why": {
-      "ar": "لأن الآلات تستخدم السحر.",
-      "en": "Because machines use magic."
-     }
+      "id": "x1",
+      "title": {
+        "ar": "رحلة المدرسة",
+        "en": "School trip"
+      },
+      "stem": {
+        "ar": "روبوت الرحلة مشي في الطريق الغلط. نعمل إيه الأول؟",
+        "en": "A trip robot goes the wrong way. What first?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "نراجع الخطوات التي أعطاها الناس له",
+            "en": "Check the steps people gave it"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نسأله لماذا شعر بالحزن",
+            "en": "Ask the robot why it felt sad"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "ننتظر حتى يخمن الطريق",
+            "en": "Wait until it guesses the way"
+          }
+        }
+      ],
+      "answer": "a",
+      "explain": {
+        "ar": "الروبوت بيمشي على الخطوات، فنراجع الخطوات.",
+        "en": "A robot follows steps, so check the steps."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "robot",
+            "bus",
+            "tree"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة روبوت، أتوبيس وشجرة",
+          "en": "The picture shows a robot, a bus and a tree"
+        }
+      }
     },
     {
-     "id": "t2",
-     "text": {
-      "ar": "الحساس طريقة تعرف بها الآلة معلومة.",
-      "en": "A sensor is one way a machine gets information."
-     },
-     "why": {
-      "ar": "باب المحل يفتح عندما تقترب منه.",
-      "en": "A shop door opens when you walk up."
-     },
-     "wrong_why": {
-      "ar": "لأن الباب يعرف اسمك.",
-      "en": "Because the door knows your name."
-     }
-    },
-    {
-     "id": "t3",
-     "text": {
-      "ar": "البيانات قد تأتي من هواتف كثيرة.",
-      "en": "Data can come from many phones."
-     },
-     "why": {
-      "ar": "هواتف السائقين ترسل مكانها وسرعتها.",
-      "en": "Drivers' phones send their place and speed."
-     },
-     "wrong_why": {
-      "ar": "لأن الهاتف يقرأ أفكارك.",
-      "en": "Because the phone reads your thoughts."
-     }
-    },
-    {
-     "id": "t4",
-     "text": {
-      "ar": "القاعدة يكتبها الناس.",
-      "en": "A rule is written by people."
-     },
-     "why": {
-      "ar": "كتبوا: إذا مشت السيارات ببطء، حذر من الزحام.",
-      "en": "They wrote: if cars move slowly, warn of traffic."
-     },
-     "wrong_why": {
-      "ar": "لأن الآلة تخترع القواعد وحدها.",
-      "en": "Because the machine invents rules by itself."
-     }
-    },
-    {
-     "id": "t5",
-     "text": {
-      "ar": "إجابة الآلة قد تكون خطأ.",
-      "en": "A machine's answer can be wrong."
-     },
-     "why": {
-      "ar": "البيانات القديمة قد تعطي إجابة خطأ.",
-      "en": "Old data can give a wrong answer."
-     },
-     "wrong_why": {
-      "ar": "لأن الآلة تتعب من كثرة الشغل.",
-      "en": "Because the machine gets tired."
-     }
-    },
-    {
-     "id": "t6",
-     "text": {
-      "ar": "سؤال كيف عرفت؟ يساعدنا أن نقرر هل نصدق.",
-      "en": "Asking how it knows helps us decide whether to trust."
-     },
-     "why": {
-      "ar": "نعرف هل نصدق أو نتأكد.",
-      "en": "We see if we should believe it or check."
-     },
-     "wrong_why": {
-      "ar": "لأن السؤال يجعل الآلة أسرع.",
-      "en": "Because the question makes the machine faster."
-     }
-    },
-    {
-     "id": "f1",
-     "text": {
-      "ar": "الآلة تعرف الأشياء بالسحر.",
-      "en": "Machines know things by magic."
-     },
-     "why": {
-      "ar": "المعرفة تأتي من حساس أو بيانات أو قاعدة.",
-      "en": "It comes from a sensor, data or a rule."
-     },
-     "wrong_why": {
-      "ar": "لأن السحر غالي.",
-      "en": "Because magic costs money."
-     }
-    },
-    {
-     "id": "f2",
-     "text": {
-      "ar": "إذا قالت الآلة شيئا فهو صحيح.",
-      "en": "If a machine says it, it is true."
-     },
-     "why": {
-      "ar": "تطبيق الطقس قال مشمس في يوم ممطر.",
-      "en": "A weather app said sunny on a rainy day."
-     },
-     "wrong_why": {
-      "ar": "لأن تطبيق الطقس لا يتكلم.",
-      "en": "Because weather apps never speak."
-     }
-    },
-    {
-     "id": "f3",
-     "text": {
-      "ar": "خريطة الزحام ترى الكوبري بعينيها.",
-      "en": "A traffic map sees the bridge with its own eyes."
-     },
-     "why": {
-      "ar": "هي تستخدم بيانات مكان من الهواتف.",
-      "en": "It uses place data from phones."
-     },
-     "wrong_why": {
-      "ar": "لأن الكوبري بعيد.",
-      "en": "Because the bridge is far away."
-     }
-    },
-    {
-     "id": "f4",
-     "text": {
-      "ar": "لا أحد يكتب القواعد التي تتبعها الآلة.",
-      "en": "Nobody writes the rules a machine follows."
-     },
-     "why": {
-      "ar": "الناس هم من كتبوا القواعد.",
-      "en": "People wrote the rules."
-     },
-     "wrong_why": {
-      "ar": "لأن القواعد طويلة جدا.",
-      "en": "Because rules are too long."
-     }
-    },
-    {
-     "id": "f5",
-     "text": {
-      "ar": "البيانات القديمة دائما تعطي إجابة صحيحة.",
-      "en": "Old data always gives the right answer."
-     },
-     "why": {
-      "ar": "البيانات القديمة قد تجعل الإجابة خطأ.",
-      "en": "Old data can make the answer wrong."
-     },
-     "wrong_why": {
-      "ar": "لأن البيانات الجديدة أرخص.",
-      "en": "Because new data is cheaper."
-     }
-    },
-    {
-     "id": "f6",
-     "text": {
-      "ar": "لا نحتاج أبدا أن نتأكد من الآلة.",
-      "en": "We never need to check a machine."
-     },
-     "why": {
-      "ar": "تطبيق الطقس قد يخطئ، لذلك نتأكد.",
-      "en": "A weather app can be wrong, so we check."
-     },
-     "wrong_why": {
-      "ar": "لأن الآلة تتأكد منا.",
-      "en": "Because machines check us."
-     }
+      "id": "x2",
+      "title": {
+        "ar": "عيادة الحي",
+        "en": "Neighbourhood clinic"
+      },
+      "stem": {
+        "ar": "تطبيق العيادة قال إن الانتظار قصير. بس طال. نعمل إيه؟",
+        "en": "The clinic app says the wait is short. It is long."
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ar": "لا نصدق أي تطبيق أبدا",
+            "en": "Never trust any app ever again"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ar": "نتذكر أن بياناته قد تكون قديمة، فنتأكد",
+            "en": "Remember its data may be old, so check"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ar": "نصدق التطبيق، فهو لا يخطئ",
+            "en": "Believe the app, it makes no mistakes"
+          }
+        }
+      ],
+      "answer": "b",
+      "explain": {
+        "ar": "البيانات القديمة ممكن تغلط، فنتأكد الأول.",
+        "en": "Old data can be wrong, so check first."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "house"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وبيت",
+          "en": "The picture shows a child and a house"
+        }
+      }
     }
-   ],
-   "scenarios": [
-    {
-     "id": "c1",
-     "stem": {
-      "ar": "تطبيق المخيم قال: مطر الليلة. نسأل إيه؟",
-      "en": "The camp app says: rain tonight. What should you ask?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "كيف عرف هذا؟",
-        "en": "How does it know this?"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "هل يشعر بالمطر؟",
-        "en": "Does it feel the rain?"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "هل هو سعيد في المخيم؟",
-        "en": "Is it happy at the camp?"
-       }
-      }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "اسأل: عرف إزاي؟ حساس ولا بيانات ولا قاعدة؟",
-      "en": "Ask how it knows: sensor, data or rule."
-     }
+  ],
+  "simulation": {
+    "title": {
+      "ar": "سلتا الفرز",
+      "en": "Sorting baskets"
     },
-    {
-     "id": "c2",
-     "stem": {
-      "ar": "باب المحل بيفتح لما تقرب. إزاي؟",
-      "en": "A shop door opens when you walk up. How?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "يراك بعيون سحرية",
-        "en": "It sees you with magic eyes"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "هو صديق حي لنا",
-        "en": "It is a living friend to us"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "حساس يلاحظ اقترابك",
-        "en": "A sensor notices you coming"
-       }
-      }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "الحساس يلاحظ اقترابك، فالباب بيفتح.",
-      "en": "A sensor notices you coming, so the door opens."
-     }
+    "stem": {
+      "ar": "افرز كل شيء: مساعد ذكي أم أداة عادية؟",
+      "en": "Sort each thing: smart helper or simple tool?"
     },
-    {
-     "id": "c3",
-     "stem": {
-      "ar": "التطبيق قال إن الكتاب هنا. مش موجود. ليه؟",
-      "en": "The app says a book is here. It is not. Why?"
-     },
-     "options": [
+    "targets": [
       {
-       "id": "a",
-       "text": {
-        "ar": "الكتاب اختبأ منا",
-        "en": "The book hid itself from us"
-       }
+        "id": "yes",
+        "text": {
+          "ar": "مساعد ذكي",
+          "en": "Smart helper"
+        }
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "بيانات التطبيق قد تكون قديمة",
-        "en": "The app's data may be old"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "التطبيق يمزح معنا",
-        "en": "The app is playing a joke on us"
-       }
+        "id": "no",
+        "text": {
+          "ar": "أداة عادية",
+          "en": "Simple tool"
+        }
       }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "البيانات القديمة ممكن تخلي التطبيق يغلط.",
-      "en": "Old data can make an app wrong."
-     }
+    ],
+    "items": [
+      {
+        "id": "m1",
+        "text": {
+          "ar": "الهاتف يقترح أسرع شارع",
+          "en": "The phone suggests the fastest street"
+        }
+      },
+      {
+        "id": "m2",
+        "text": {
+          "ar": "مفتاح النور",
+          "en": "A light switch"
+        }
+      },
+      {
+        "id": "m3",
+        "text": {
+          "ar": "تطبيق يرشح لك فيلما",
+          "en": "An app that suggests a film for you"
+        }
+      },
+      {
+        "id": "m4",
+        "text": {
+          "ar": "الكاتل",
+          "en": "A kettle"
+        }
+      },
+      {
+        "id": "m5",
+        "text": {
+          "ar": "تطبيق قراءة يختار مستوى القصة",
+          "en": "A reading app picking a story level"
+        }
+      },
+      {
+        "id": "m6",
+        "text": {
+          "ar": "آلة حاسبة لها شاشة",
+          "en": "A calculator with a screen"
+        }
+      }
+    ],
+    "bins": {
+      "yes": [
+        "m1",
+        "m3",
+        "m5"
+      ],
+      "no": [
+        "m2",
+        "m4",
+        "m6"
+      ]
     },
-    {
-     "id": "c4",
-     "stem": {
-      "ar": "في المعرض، خريطة بتحذر من زحمة. عرفت إزاي؟",
-      "en": "At the fair, a map warns of traffic. How does it know?"
-     },
-     "options": [
+    "hints": [
       {
-       "id": "a",
-       "text": {
-        "ar": "من كرة بلورية سحرية",
-        "en": "From a magic crystal ball"
-       }
+        "ar": "هل يستخدم بيانات ليختار؟",
+        "en": "Does it use data to choose?"
       },
       {
-       "id": "b",
-       "text": {
-        "ar": "من صديق داخل الهاتف",
-        "en": "From a friend inside the phone"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "من أماكن هواتف كثيرة",
-        "en": "From the locations of many phones"
-       }
+        "ar": "اسأل عن كل شيء: ماذا يفعل كل مرة؟",
+        "en": "For each thing ask: what does it do each time?"
       }
-     ],
-     "answer": "c",
-     "explain": {
-      "ar": "بيستخدم بيانات مكان من تليفونات كتير.",
-      "en": "It uses place data from many phones."
-     }
-    },
-    {
-     "id": "c5",
-     "stem": {
-      "ar": "التطبيق بيعرض نتيجة الماتش. نسأل إيه؟",
-      "en": "The app shows a live score. What should you ask?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "من أين تأتي بياناته؟",
-        "en": "Where does its data come from?"
-       }
+    ],
+    "visual": {
+      "type": "scene",
+      "data": {
+        "objects": [
+          "robot",
+          "cup",
+          "book"
+        ]
       },
-      {
-       "id": "b",
-       "text": {
-        "ar": "هل يشجع فريقا ما؟",
-        "en": "Is it cheering for a team?"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "هل يشاهد بمشاعر؟",
-        "en": "Does it watch with feelings?"
-       }
+      "alt": {
+        "ar": "في الصورة روبوت، كوب وكتاب",
+        "en": "The picture shows a robot, a cup and a book"
       }
-     ],
-     "answer": "a",
-     "explain": {
-      "ar": "إجابته جاية من بيانات، فاسأل منين.",
-      "en": "Its answer comes from data, so ask where."
-     }
-    },
-    {
-     "id": "c6",
-     "stem": {
-      "ar": "تطبيق الطقس قال مشمس، والدنيا بتمطر. نعمل إيه؟",
-      "en": "The weather app said sunny, but it rains. What now?"
-     },
-     "options": [
-      {
-       "id": "a",
-       "text": {
-        "ar": "نصدقه لأن الآلات دائما على حق",
-        "en": "Trust it, machines are always right"
-       }
-      },
-      {
-       "id": "b",
-       "text": {
-        "ar": "نتأكد لأن بياناته قد تكون خطأ",
-        "en": "Check, because its data may be wrong"
-       }
-      },
-      {
-       "id": "c",
-       "text": {
-        "ar": "نلوم المطر لأنه خدعه",
-        "en": "Blame the rain for tricking it"
-       }
-      }
-     ],
-     "answer": "b",
-     "explain": {
-      "ar": "بياناته أو قاعدته غلطت، فنتأكد.",
-      "en": "Its data or rule was wrong, so we check."
-     }
     }
-   ],
-   "sequences": [
-    {
-     "id": "q1",
-     "stem": {
-      "ar": "عمر سأل الخريطة: عرفت إزاي؟ رتب الخطوات.",
-      "en": "Omar asks the map how it knows. Put it in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "هواتف كثيرة ترسل المكان والسرعة",
-        "en": "Many phones send place and speed"
-       }
+  },
+  "play": {
+    "s1.1": {
+      "type": "match",
+      "stem": {
+        "ar": "صِل كل شيء بعمله.",
+        "en": "Match each thing to its job."
       },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "التطبيق يجمع بيانات السرعة",
-        "en": "The app collects the speed data"
-       }
+      "pairs": [
+        [
+          {
+            "ar": "ساعة حائط",
+            "en": "A wall clock"
+          },
+          {
+            "ar": "تعرض الوقت فقط",
+            "en": "Only shows the time"
+          }
+        ],
+        [
+          {
+            "ar": "تطبيق خرائط",
+            "en": "A map app"
+          },
+          {
+            "ar": "يختار الطريق",
+            "en": "Chooses the road"
+          }
+        ],
+        [
+          {
+            "ar": "كشاف",
+            "en": "A torch"
+          },
+          {
+            "ar": "ينير فقط",
+            "en": "Only gives light"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "تطبيق الخرائط يختار. الساعة والكشاف عملهما ثابت.",
+        "en": "The map app chooses. The clock and torch do one job."
       },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "قاعدة تحذر من السيارات البطيئة",
-        "en": "A rule warns about slow cars"
-       }
-      },
-      {
-       "id": "i4",
-       "text": {
-        "ar": "الخريطة تقول: خذ الطريق الآخر",
-        "en": "The map says: take the other road"
-       }
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "house",
+            "bus"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، بيت وأتوبيس",
+          "en": "The picture shows a child, a house and a bus"
+        }
       }
-     ]
     },
-    {
-     "id": "q2",
-     "stem": {
-      "ar": "عمر بيراجع إجابة آلة. رتب الخطوات.",
-      "en": "Omar checks a machine's answer. Put steps in order."
-     },
-     "items": [
-      {
-       "id": "i1",
-       "text": {
-        "ar": "اسأل: كيف عرفت؟",
-        "en": "Ask: how does it know?"
-       }
+    "s1.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن جملة عن المساعد الذكي.",
+        "en": "Build a sentence about a smart helper."
       },
-      {
-       "id": "i2",
-       "text": {
-        "ar": "ابحث عن الحساس أو البيانات أو القاعدة",
-        "en": "Find the sensor, data or rule"
-       }
+      "pieces": [
+        {
+          "ar": "المساعد الذكي",
+          "en": "A smart helper"
+        },
+        {
+          "ar": "يستخدم البيانات",
+          "en": "uses data"
+        },
+        {
+          "ar": "ليختار",
+          "en": "to choose"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "لأنه حزين",
+          "en": "because it is sad"
+        }
+      ],
+      "explain": {
+        "ar": "المساعد الذكي برنامج يختار بالبيانات، وليس له مشاعر.",
+        "en": "A smart helper is a program. It has data, not feelings."
       },
-      {
-       "id": "i3",
-       "text": {
-        "ar": "قرر: تصدق أو تتأكد",
-        "en": "Decide to trust it or check"
-       }
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "robot"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة روبوت",
+          "en": "The picture shows a robot"
+        }
       }
-     ]
-    }
-   ],
-   "hints": [
-    {
-     "ar": "فكر: حساس أو بيانات أو قاعدة؟",
-     "en": "Think: sensor, data or rule?"
     },
-    {
-     "ar": "من صنع القاعدة أو البيانات؟",
-     "en": "Who made the rule or the data?"
+    "s1.3": {
+      "type": "pattern_build",
+      "stem": {
+        "ar": "مفتاح النور عمله ثابت. كمّل: نور، ظلام، ...",
+        "en": "A light switch repeats. Go on: light, dark, ..."
+      },
+      "pieces": [
+        {
+          "ar": "نور",
+          "en": "Light"
+        },
+        {
+          "ar": "ظلام",
+          "en": "Dark"
+        },
+        {
+          "ar": "نور",
+          "en": "Light"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "موسيقى",
+          "en": "Music"
+        }
+      ],
+      "explain": {
+        "ar": "الأداة العادية تكرر نفس الشيء كل مرة.",
+        "en": "A simple tool repeats the same thing."
+      }
     },
-    {
-     "ar": "هل البيانات دائما جديدة وصحيحة؟",
-     "en": "Is the data always new and right?"
-    }
-   ],
-   "reflect": [
-    {
-     "ar": "إيه السؤال اللي اتعلمته النهارده؟",
-     "en": "What question did you learn today?"
+    "s1.4": {
+      "type": "match",
+      "stem": {
+        "ar": "مين بيستخدم إيه؟ صِل.",
+        "en": "Who uses what? Match them."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "تطبيق الأغاني",
+            "en": "The music app"
+          },
+          {
+            "ar": "أغان سمعتها من قبل",
+            "en": "Songs you heard before"
+          }
+        ],
+        [
+          {
+            "ar": "خريطة الهاتف",
+            "en": "The phone map"
+          },
+          {
+            "ar": "زحمة الشوارع الآن",
+            "en": "Traffic right now"
+          }
+        ],
+        [
+          {
+            "ar": "تطبيق القصص",
+            "en": "The story app"
+          },
+          {
+            "ar": "مستوى قراءتك",
+            "en": "Your reading level"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "كل مساعد ذكي بيختار ببيانات مناسبة لشغله.",
+        "en": "Each smart helper uses the data that fits its job."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "book",
+            "robot"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، كتاب وروبوت",
+          "en": "The picture shows a child, a book and a robot"
+        }
+      }
     },
-    {
-     "ar": "هتسأل عن إيه الآلة المرة الجاية؟",
-     "en": "What will you ask a machine next time?"
+    "s2.1": {
+      "type": "pattern_build",
+      "stem": {
+        "ar": "الروبوت يمشي 2 مربع ثم يلف يمين. ركّب خطواته.",
+        "en": "The robot goes 2 squares, then turns right. Build it."
+      },
+      "pieces": [
+        {
+          "ar": "أمام",
+          "en": "Forward"
+        },
+        {
+          "ar": "أمام",
+          "en": "Forward"
+        },
+        {
+          "ar": "لف يمين",
+          "en": "Turn right"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "لف شمال",
+          "en": "Turn left"
+        }
+      ],
+      "explain": {
+        "ar": "2 مربع يعني أمام مرتين، وبعدها اللفة.",
+        "en": "2 squares means forward twice, then the turn."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "robot",
+            "box"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة روبوت وصندوق",
+          "en": "The picture shows a robot and a box"
+        }
+      }
+    },
+    "s2.2": {
+      "type": "match",
+      "stem": {
+        "ar": "الروبوت غلط. صِل المشكلة بالحل.",
+        "en": "The robot failed. Match the problem to the fix."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "خطوة ناقصة",
+            "en": "A missing step"
+          },
+          {
+            "ar": "نضيف الخطوة",
+            "en": "Add the step"
+          }
+        ],
+        [
+          {
+            "ar": "خطوتان معكوستان",
+            "en": "Two steps swapped"
+          },
+          {
+            "ar": "نبدل مكانهما",
+            "en": "Swap them back"
+          }
+        ],
+        [
+          {
+            "ar": "خطوة غير واضحة",
+            "en": "An unclear step"
+          },
+          {
+            "ar": "نكتبها بدقة",
+            "en": "Write it exactly"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "بنصلّح الخطوات، لأن الروبوت بينفذها زي ما هي.",
+        "en": "We fix the steps, because the robot runs them as they are."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "robot",
+            "book"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة روبوت وكتاب",
+          "en": "The picture shows a robot and a book"
+        }
+      }
+    },
+    "s2.3": {
+      "type": "sort",
+      "stem": {
+        "ar": "مين بيعمل ده: الإنسان ولا الروبوت؟",
+        "en": "Who does it: a person or the robot?"
+      },
+      "targets": [
+        {
+          "ar": "الإنسان",
+          "en": "A person"
+        },
+        {
+          "ar": "الروبوت",
+          "en": "The robot"
+        }
+      ],
+      "items": [
+        [
+          {
+            "ar": "يكتب الخطوات",
+            "en": "Writes the steps"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "ينفذ الخطوات بالترتيب",
+            "en": "Runs the steps in order"
+          },
+          1
+        ],
+        [
+          {
+            "ar": "يختار الهدف",
+            "en": "Picks the goal"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "يعيد الخطوات بلا ملل",
+            "en": "Repeats without getting bored"
+          },
+          1
+        ]
+      ],
+      "explain": {
+        "ar": "الإنسان يخطط ويكتب، والروبوت ينفذ.",
+        "en": "A person plans and writes. The robot runs it."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "robot"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وروبوت",
+          "en": "The picture shows a child and a robot"
+        }
+      }
+    },
+    "s2.4": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن أمرا واضحا للروبوت.",
+        "en": "Build a clear order for the robot."
+      },
+      "pieces": [
+        {
+          "ar": "ضع",
+          "en": "Put"
+        },
+        {
+          "ar": "كوبا فارغا",
+          "en": "an empty cup"
+        },
+        {
+          "ar": "على الطاولة",
+          "en": "on the table"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "في أي مكان",
+          "en": "somewhere"
+        }
+      ],
+      "explain": {
+        "ar": "الأمر الواضح يقول ماذا وأين.",
+        "en": "A clear order says what and where."
+      }
+    },
+    "s3.1": {
+      "type": "match",
+      "stem": {
+        "ar": "الجهاز عرف منين؟ صِل.",
+        "en": "How does it know? Match them."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "باب المحل فتح لك",
+            "en": "The shop door opened"
+          },
+          {
+            "ar": "حساس حركة",
+            "en": "A motion sensor"
+          }
+        ],
+        [
+          {
+            "ar": "الخريطة رأت زحمة",
+            "en": "The map found traffic"
+          },
+          {
+            "ar": "بيانات الهواتف",
+            "en": "Data from phones"
+          }
+        ],
+        [
+          {
+            "ar": "المنبه رن الساعة 7",
+            "en": "The alarm rang at 7"
+          },
+          {
+            "ar": "قاعدة كتبها شخص",
+            "en": "A rule someone wrote"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "الجهاز بيعرف من حساس أو بيانات أو قاعدة.",
+        "en": "A machine knows from a sensor, data or a rule."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "house",
+            "child"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة بيت وطفل",
+          "en": "The picture shows a house and a child"
+        }
+      }
+    },
+    "s3.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن سؤالا ذكيا نسأله لأي تطبيق.",
+        "en": "Build a smart question to ask any app."
+      },
+      "pieces": [
+        {
+          "ar": "كيف",
+          "en": "How do"
+        },
+        {
+          "ar": "عرفت",
+          "en": "you know"
+        },
+        {
+          "ar": "هذه الإجابة",
+          "en": "this answer"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "بسرعة",
+          "en": "quickly"
+        }
+      ],
+      "explain": {
+        "ar": "السؤال ده بيخليك تعرف مصدر الإجابة.",
+        "en": "This question finds where the answer came from."
+      }
+    },
+    "s3.3": {
+      "type": "sort",
+      "stem": {
+        "ar": "تصدّق بسرعة ولا تراجع الأول؟",
+        "en": "Trust it, or check first?"
+      },
+      "targets": [
+        {
+          "ar": "راجع الأول",
+          "en": "Check first"
+        },
+        {
+          "ar": "يكفي",
+          "en": "Good enough"
+        }
+      ],
+      "items": [
+        [
+          {
+            "ar": "الدواء المناسب لك",
+            "en": "Which medicine you need"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "لون خلفية اللعبة",
+            "en": "The colour of a game"
+          },
+          1
+        ],
+        [
+          {
+            "ar": "موعد سفر العائلة",
+            "en": "The time of a family trip"
+          },
+          0
+        ],
+        [
+          {
+            "ar": "اسم أغنية للرقص",
+            "en": "A song for dancing"
+          },
+          1
+        ]
+      ],
+      "explain": {
+        "ar": "كل ما الإجابة تهم أكتر، نراجعها أكتر.",
+        "en": "The more an answer matters, the more we check it."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "bus"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل وأتوبيس",
+          "en": "The picture shows a child and a bus"
+        }
+      }
+    },
+    "s3.4": {
+      "type": "match",
+      "stem": {
+        "ar": "الإجابة غلط. صِل السبب.",
+        "en": "The answer is wrong. Match the reason."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "المحل مغلق والتطبيق يقول مفتوح",
+            "en": "The app says a closed shop is open"
+          },
+          {
+            "ar": "بيانات قديمة",
+            "en": "Old data"
+          }
+        ],
+        [
+          {
+            "ar": "الباب لا يرى شخصا قصيرا",
+            "en": "The door misses a short person"
+          },
+          {
+            "ar": "حساس مكانه عال",
+            "en": "A sensor set too high"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "البيانات القديمة أو الحساس الغلط يعملوا إجابة غلط.",
+        "en": "Old data or a badly placed sensor gives a wrong answer."
+      }
+    },
+    "project.1": {
+      "type": "match",
+      "stem": {
+        "ar": "نجهّز البطاقة. صِل السؤال بإجابته.",
+        "en": "Plan the card. Match question and answer."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "ماذا يفعل؟",
+            "en": "What does it do?"
+          },
+          {
+            "ar": "يقترح لعبة",
+            "en": "It suggests a game"
+          }
+        ],
+        [
+          {
+            "ar": "من أين عرف؟",
+            "en": "How does it know?"
+          },
+          {
+            "ar": "ألعاب لعبتها قبلا",
+            "en": "Games you played"
+          }
+        ],
+        [
+          {
+            "ar": "متى يخطئ؟",
+            "en": "When is it wrong?"
+          },
+          {
+            "ar": "عندما يتغير ذوقك",
+            "en": "When your taste changes"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "البطاقة الكاملة: الشغل والمصدر والغلط الممكن.",
+        "en": "A full card: the job, the source and a possible mistake."
+      },
+      "visual": {
+        "type": "scene",
+        "data": {
+          "objects": [
+            "child",
+            "robot",
+            "book"
+          ]
+        },
+        "alt": {
+          "ar": "في الصورة طفل، روبوت وكتاب",
+          "en": "The picture shows a child, a robot and a book"
+        }
+      }
+    },
+    "project.2": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "اكتب آخر سطر في البطاقة.",
+        "en": "Write the last line of the card."
+      },
+      "pieces": [
+        {
+          "ar": "أراجع الإجابة",
+          "en": "I check the answer"
+        },
+        {
+          "ar": "عندما تكون",
+          "en": "when it is"
+        },
+        {
+          "ar": "مهمة",
+          "en": "important"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "حزينة",
+          "en": "sad"
+        }
+      ],
+      "explain": {
+        "ar": "البطاقة الجيدة تقول متى نراجع.",
+        "en": "A good card says when to check."
+      }
+    },
+    "x.1": {
+      "type": "pattern_build",
+      "stem": {
+        "ar": "نصلّح طريق روبوت الرحلة: أمام، يمين، أمام.",
+        "en": "Fix the trip robot's road: forward, right, forward."
+      },
+      "pieces": [
+        {
+          "ar": "أمام",
+          "en": "Forward"
+        },
+        {
+          "ar": "لف يمين",
+          "en": "Turn right"
+        },
+        {
+          "ar": "أمام",
+          "en": "Forward"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "قف",
+          "en": "Stop"
+        }
+      ],
+      "explain": {
+        "ar": "كتبنا نفس الطريق خطوة خطوة.",
+        "en": "We wrote the same road step by step."
+      },
+      "visual": {
+        "type": "flow",
+        "data": {
+          "steps": 3
+        },
+        "alt": {
+          "ar": "3 خطوات بالترتيب",
+          "en": "3 steps in order"
+        }
+      }
+    },
+    "x.2": {
+      "type": "match",
+      "stem": {
+        "ar": "تطبيق العيادة غلط في الوقت. صِل.",
+        "en": "The clinic app got the time wrong. Match."
+      },
+      "pairs": [
+        [
+          {
+            "ar": "العدد زاد فجأة",
+            "en": "More people came"
+          },
+          {
+            "ar": "البيانات قديمة",
+            "en": "The data is old"
+          }
+        ],
+        [
+          {
+            "ar": "نريد وقتا صحيحا",
+            "en": "We want the right time"
+          },
+          {
+            "ar": "نسأل الموظف",
+            "en": "We ask the staff"
+          }
+        ]
+      ],
+      "explain": {
+        "ar": "لما الناس تزيد، الرقم القديم ما ينفعش.",
+        "en": "When more people come, the old number no longer fits."
+      }
+    },
+    "sim.1": {
+      "type": "sentence_puzzle",
+      "stem": {
+        "ar": "كوّن القاعدة اللي فرزنا بيها.",
+        "en": "Build the rule we sorted with."
+      },
+      "pieces": [
+        {
+          "ar": "يختار بالبيانات",
+          "en": "It chooses with data"
+        },
+        {
+          "ar": "إذن هو",
+          "en": "so it is"
+        },
+        {
+          "ar": "مساعد ذكي",
+          "en": "a smart helper"
+        }
+      ],
+      "extra": [
+        {
+          "ar": "أداة عادية",
+          "en": "a simple tool"
+        }
+      ],
+      "explain": {
+        "ar": "الاختيار بالبيانات هو العلامة، مش الشاشة.",
+        "en": "Choosing with data is the sign, not a screen."
+      }
     }
-   ]
   }
- },
- "project": {
-  "title": {
-   "ar": "بطاقة المساعد الذكي",
-   "en": "Smart helper card"
-  },
-  "stem": {
-   "ar": "في استوديو الألعاب، اعمل بطاقة تشرح مساعدا ذكيا.",
-   "en": "In the game studio, make a card about a smart helper."
-  },
-  "steps": [
-   {
-    "id": "p1",
-    "text": {
-     "ar": "اختر شيئا في الاستوديو يختار أو يقترح",
-     "en": "Pick one thing in the studio that chooses or suggests"
-    }
-   },
-   {
-    "id": "p2",
-    "text": {
-     "ar": "اسأل: نفس العمل كل مرة أم يستخدم بيانات؟",
-     "en": "Ask: same job each time, or uses data?"
-    }
-   },
-   {
-    "id": "p3",
-    "text": {
-     "ar": "اكتب مصدر إجاباته: حساس أو بيانات أو قاعدة",
-     "en": "Name its source: sensor, data or rule"
-    }
-   },
-   {
-    "id": "p4",
-    "text": {
-     "ar": "أضف طريقة قد يخطئ بها",
-     "en": "Add one way it could be wrong"
-    }
-   }
-  ],
-  "hints": [
-   {
-    "ar": "اختر شيئا في الاستوديو يقترح أو يختار.",
-    "en": "Pick something in the studio that suggests or chooses."
-   },
-   {
-    "ar": "اختم بطريقة قد يخطئ بها.",
-    "en": "End with a way it may be wrong."
-   }
-  ]
- },
- "situations": [
-  {
-   "id": "x1",
-   "title": {
-    "ar": "رحلة المدرسة",
-    "en": "School trip"
-   },
-   "stem": {
-    "ar": "روبوت الرحلة مشي في الطريق الغلط. نعمل إيه الأول؟",
-    "en": "A trip robot goes the wrong way. What first?"
-   },
-   "options": [
-    {
-     "id": "a",
-     "text": {
-      "ar": "نراجع الخطوات التي أعطاها الناس له",
-      "en": "Check the steps people gave it"
-     }
-    },
-    {
-     "id": "b",
-     "text": {
-      "ar": "نسأله لماذا شعر بالحزن",
-      "en": "Ask the robot why it felt sad"
-     }
-    },
-    {
-     "id": "c",
-     "text": {
-      "ar": "ننتظر حتى يخمن الطريق",
-      "en": "Wait until it guesses the way"
-     }
-    }
-   ],
-   "answer": "a",
-   "explain": {
-    "ar": "الروبوت بيمشي على الخطوات، فنراجع الخطوات.",
-    "en": "A robot follows steps, so check the steps."
-   }
-  },
-  {
-   "id": "x2",
-   "title": {
-    "ar": "عيادة الحي",
-    "en": "Neighbourhood clinic"
-   },
-   "stem": {
-    "ar": "تطبيق العيادة قال إن الانتظار قصير. بس طال. نعمل إيه؟",
-    "en": "The clinic app says the wait is short. It is long."
-   },
-   "options": [
-    {
-     "id": "a",
-     "text": {
-      "ar": "لا نصدق أي تطبيق أبدا",
-      "en": "Never trust any app ever again"
-     }
-    },
-    {
-     "id": "b",
-     "text": {
-      "ar": "نتذكر أن بياناته قد تكون قديمة، فنتأكد",
-      "en": "Remember its data may be old, so check"
-     }
-    },
-    {
-     "id": "c",
-     "text": {
-      "ar": "نصدقه لأن الآلات دائما على حق",
-      "en": "Believe it, because machines are always right"
-     }
-    }
-   ],
-   "answer": "b",
-   "explain": {
-    "ar": "البيانات القديمة ممكن تغلط، فنتأكد الأول.",
-    "en": "Old data can be wrong, so check first."
-   }
-  }
- ],
- "simulation": {
-  "title": {
-   "ar": "سلتا الفرز",
-   "en": "Sorting baskets"
-  },
-  "stem": {
-   "ar": "افرز كل شيء: مساعد ذكي أم أداة عادية؟",
-   "en": "Sort each thing: smart helper or simple tool?"
-  },
-  "targets": [
-   {
-    "id": "yes",
-    "text": {
-     "ar": "مساعد ذكي",
-     "en": "Smart helper"
-    }
-   },
-   {
-    "id": "no",
-    "text": {
-     "ar": "أداة عادية",
-     "en": "Simple tool"
-    }
-   }
-  ],
-  "items": [
-   {
-    "id": "m1",
-    "text": {
-     "ar": "تطبيق خريطة يختار طريقا",
-     "en": "A map app picking a route"
-    }
-   },
-   {
-    "id": "m2",
-    "text": {
-     "ar": "مفتاح النور",
-     "en": "A light switch"
-    }
-   },
-   {
-    "id": "m3",
-    "text": {
-     "ar": "تطبيق أغاني يقترح أغاني",
-     "en": "A music app suggesting songs"
-    }
-   },
-   {
-    "id": "m4",
-    "text": {
-     "ar": "الكاتل",
-     "en": "A kettle"
-    }
-   },
-   {
-    "id": "m5",
-    "text": {
-     "ar": "تطبيق قراءة يختار مستوى القصة",
-     "en": "A reading app picking a story level"
-    }
-   },
-   {
-    "id": "m6",
-    "text": {
-     "ar": "آلة حاسبة لها شاشة",
-     "en": "A calculator with a screen"
-    }
-   }
-  ],
-  "bins": {
-   "yes": [
-    "m1",
-    "m3",
-    "m5"
-   ],
-   "no": [
-    "m2",
-    "m4",
-    "m6"
-   ]
-  },
-  "hints": [
-   {
-    "ar": "هل يستخدم بيانات ليختار؟",
-    "en": "Does it use data to choose?"
-   },
-   {
-    "ar": "اسأل عن كل شيء: ماذا يفعل كل مرة؟",
-    "en": "For each thing ask: what does it do each time?"
-   }
-  ]
- }
 }

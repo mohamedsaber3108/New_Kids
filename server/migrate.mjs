@@ -1006,6 +1006,17 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS plans');
     },
   },
+  {
+    version: 31,
+    name: 'mission_content_versions',
+    // VP-23 (step 14): the version of each mission that the progress of the children belongs to. A mission that is not listed is version 1.
+    up(db) {
+      db.exec('CREATE TABLE IF NOT EXISTS mission_content_versions(mission_id TEXT PRIMARY KEY, version INTEGER NOT NULL CHECK(version >= 1), updated_at TEXT NOT NULL)');
+    },
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS mission_content_versions');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {

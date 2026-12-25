@@ -27,7 +27,7 @@
         "properties": {
           "step": { "enum": ["hook", "predict", "explore", "try", "apply", "explain_why", "make_submit", "reflect"] },
           "say": { "$ref": "#/$defs/bi", "description": "companion line; word limit per band enforced by validator" },
-          "activity": {
+          "visual": {"$ref": "visual.schema.json", "description": "a picture drawn from data (VP-22)"}, "explain": {"$ref": "#/$defs/bi", "description": "server-only: why the answer is right; sent only after an answer"}, "explain_items": {"type": "object", "additionalProperties": {"$ref": "#/$defs/bi"}, "description": "server-only: the reason of each item of a sort step"}, "activity": {
             "type": "object",
             "required": ["type"],
             "properties": {

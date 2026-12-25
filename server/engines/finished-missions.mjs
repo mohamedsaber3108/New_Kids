@@ -57,3 +57,35 @@ export function worldProgress(finished, starts = {}) {
 export function learningDays(db, learnerId) {
   return db.prepare("SELECT DISTINCT substr(at,1,10) AS d FROM learning_events WHERE learner_id=? AND verb IN ('answered','completed','reviewed')").all(learnerId).map(r => r.d);
 }
+
+/** A row with this step number says: the mission was made new while the child was in the middle of it. No mission has so many steps. */
+export const RESTARTED = 99;
+
+/**
+ * Step 14: a mission got new questions (its `version` went up). A child who had finished it keeps it as finished; a half-finished one starts
+ * again from its first step, because the old answers belong to other questions. Runs once for each new version, when the server starts.
+ */
+export function settleNewVersions(db, missions, at) {
+  const seen = new Map(db.prepare('SELECT mission_id, version FROM mission_content_versions').all().map(r => [r.mission_id, r.version]));
+  const changed = missions.filter(m => isV2(m) && (m.version || 1) > (seen.get(m.id) || 1));
+  if (!changed.length) return 0;
+  const add = db.prepare("INSERT OR IGNORE INTO mission_step_progress(learner_id,mission_id,step,response_json,correct,hints_used,attempts,updated_at) VALUES(?,?,?,'{}',?,0,?,?)");
+  db.exec('BEGIN');
+  try {
+    for (const m of changed) {
+      const finished = new Set(db.prepare("SELECT DISTINCT learner_id AS id FROM learning_events WHERE verb='completed' AND object_type='mission' AND object_id=?").all(m.id).map(r => r.id));
+      for (const {id} of db.prepare('SELECT DISTINCT learner_id AS id FROM mission_step_progress WHERE mission_id=?').all(m.id)) {
+        if (finished.has(id)) {
+          db.prepare('UPDATE mission_step_progress SET correct=1 WHERE learner_id=? AND mission_id=? AND step<=?').run(id, m.id, m.steps.length);
+          for (const s of m.steps) add.run(id, m.id, s.n, 1, 2, at); // 2 tries: a step that was never seen is not praised as a first try
+        } else {
+          db.prepare('DELETE FROM mission_step_progress WHERE learner_id=? AND mission_id=?').run(id, m.id);
+          add.run(id, m.id, RESTARTED, 0, 0, at);
+        }
+      }
+      db.prepare('INSERT INTO mission_content_versions VALUES(?,?,?) ON CONFLICT(mission_id) DO UPDATE SET version=excluded.version, updated_at=excluded.updated_at').run(m.id, m.version, at);
+    }
+    db.exec('COMMIT');
+  } catch (e) { db.exec('ROLLBACK'); throw e; }
+  return changed.length;
+}

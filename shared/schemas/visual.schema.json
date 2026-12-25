@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "usam-kids/visual.schema.json",
+  "title": "A picture of a mission step, drawn from data (VP-22). The checks that need arithmetic are in server/engines/activities/visual.mjs",
+  "type": "object",
+  "required": ["type", "data", "alt"],
+  "additionalProperties": false,
+  "properties": {
+    "type": {"enum": ["number_line", "bars", "groups", "shape", "flow", "balance", "clue_table", "scene"]},
+    "data": {"type": "object"},
+    "alt": {"type": "object", "required": ["ar", "en"], "additionalProperties": false, "properties": {"ar": {"type": "string", "minLength": 3}, "en": {"type": "string", "minLength": 3}}}
+  }
+}

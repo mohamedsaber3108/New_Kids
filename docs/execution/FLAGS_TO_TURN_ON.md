@@ -30,6 +30,7 @@ All flags are OFF except `VOICE_PLAYBACK`. Turn one on only when you are ready f
 | `PEDAGOGY_GUIDED_EXPLORE` | F | The method "guided exploration" may set the order of steps | 1. Turn on. 2. Open a mission for a child new to a skill. 3. Compare `pedagogy.order` with the flag off | Turn OFF |
 | `PEDAGOGY_INTERLEAVED` | F | Mixed practice of old and new skills may set the order of steps | 1. Turn on. 2. Open a mission in a skill the child has met before. 3. Compare `pedagogy.order` with the flag off | Turn OFF |
 | `PEDAGOGY_PROJECT` | F | The method "project" may set the order of steps for a child who has the skill | 1. Turn on. 2. Open a project mission for a child who passed the level skills. 3. Compare `pedagogy.order` | Turn OFF: falls back to mixed practice, then plain order |
+| `PLAYER_V3` | F | The new mission page: only the mission on the screen, touch in place of lists, pictures in level 1, the reason after every answer, one like it after two misses, and a speaker button when the device has a voice | 1. Turn on. 2. In the demo family open a level 1 mission as the child of 7, on a phone. 3. Answer wrong twice, read the reason, then finish the mission | Turn OFF: the first player is back at the next page load, nothing is lost |
 | `VOICE_PLAYBACK` | F | ON now: the browser reads questions aloud (browser voice; no audio is stored) | 1. Open a mission, press the speaker | Turn OFF: the speaker buttons go |
 
 ## The order we suggest

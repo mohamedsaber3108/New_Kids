@@ -1,4 +1,6 @@
-import React,{useState} from 'react';
+import React,{useEffect,useState} from 'react';
+import {api} from './api';
+import {autoRead,setAutoRead} from './read-aloud.js';
 import {WorldIcon} from './ui/WorldIcon.jsx';
 import {missions} from './data';
 import {allWorlds as worlds,worldById} from './learning-worlds';
@@ -87,4 +89,12 @@ export function GuardianSupportNotice({notices,onSeen,tr}){
     <p>{tr('إن احتجت إلى مساعدة اتصل بخط نجدة الطفل في مصر على الرقم 16000.','If you need help, call the Child Helpline in Egypt on 16000.')}</p>
     <button type="button" className="btn outline" onClick={()=>onSeen(open.map(n=>n.id))}>{tr('قرأت هذا','I have read this')}</button>
   </section>;
+}
+
+/** VP-22 (step 11): the parent may have missions read aloud from the start. Kept on this device, because voices belong to a device. */
+export function ReadAloudChoice({learnerId, tr}) {
+  const [shown, setShown] = useState(false), [on, setOn] = useState(false);
+  useEffect(() => { setOn(autoRead(learnerId)); let live = true; api('/config').then(c => { if (live) setShown(!!c.playerV3); }).catch(() => {}); return () => { live = false; }; }, [learnerId]);
+  if (!shown) return null;
+  return <label><input type="checkbox" checked={on} onChange={e => { setOn(e.target.checked); setAutoRead(learnerId, e.target.checked); }}/>{tr('اقرأ أسئلة المهمات بصوت هذا الجهاز من البداية', 'Read mission questions aloud on this device from the start')}</label>;
 }
