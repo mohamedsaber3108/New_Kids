@@ -8,6 +8,8 @@
   {"step": "03", "path": "src/mission-player-v2/index.jsx", "reason": "when a mission ends, the account is read again so XP is right at once"},
   {"step": "06", "path": "vite.config.js", "reason": "nginx serves the site as files, so the head of each page is written at build time"},
   {"step": "06", "path": "src/public-head.js", "reason": "the titles are used by the build and by the app; kit named it server/public-head.mjs"},
+  {"step": "14", "path": "server/migrate.mjs", "reason": "the table of mission content versions"},
+  {"step": "14", "path": "server/engines/finished-missions.mjs", "reason": "a finished mission stays finished after its new version"},
   {"step": "07", "path": "server/app.mjs", "reason": "the flag PLAYER_V3 and its value for the browser"},
   {"step": "07", "path": "src/admin-control/index.jsx", "reason": "the name of the flag for the owner"},
   {"step": "07", "path": "package.json", "reason": "the browser test of the new page runs in CI"},

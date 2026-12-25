@@ -88,7 +88,7 @@ test('the free set is an explicit list of 21 ids, it matches the catalog link ru
   const catalogRule = /^[a-z]+\.L01\.s[123]-learn-1$/;   // the same rule is in src/catalog.jsx (the "Try it without an account" link)
   assert.ok(TRIAL_IDS.every(id => catalogRule.test(id)), 'every free id passes the catalog rule');
   loadMissionCatalog();
-  const allowedTypes = new Set(['choose_one', 'true_false_why', 'sort', 'order', 'odd_one_out']);
+  const allowedTypes = new Set(['choose_one', 'true_false_why', 'sort', 'order', 'odd_one_out', 'match', 'sentence_puzzle', 'pattern_build', 'estimate', 'listen_choose']);   // cards and numbers only: a visitor types no words
   for (const id of TRIAL_IDS) {
     const m = getMission(id);
     assert.ok(m, id + ' is loaded and published');
