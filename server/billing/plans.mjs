@@ -13,8 +13,9 @@ const shape = r => r && ({
   active: !!r.active, sort: r.sort,
 });
 
-export function listPlans(db, {onlyActive = true} = {}) {
-  return db.prepare(`SELECT ${PLAN_COLUMNS} FROM plans ${onlyActive ? 'WHERE active=1' : ''} ORDER BY sort`).all().map(shape);
+export function listPlans(db, {onlyActive = true, legacyOnly = true} = {}) {
+  const where = [onlyActive ? 'active=1' : null, legacyOnly ? "(legacy=1 OR id='FREE')" : null].filter(Boolean).join(' AND ');
+  return db.prepare(`SELECT ${PLAN_COLUMNS} FROM plans ${where ? 'WHERE ' + where : ''} ORDER BY sort`).all().map(shape);
 }
 
 export function getPlan(db, id) {

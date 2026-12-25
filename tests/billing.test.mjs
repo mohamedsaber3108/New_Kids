@@ -204,7 +204,7 @@ test('the admin changes prices in the table (checked, audited), and the new pric
   try {
     t.setFlag('PAYMENTS_ENABLED', true);
     const g = await t.guardian('price@example.test');
-    assert.equal((await t.call('/api/admin/plans', {cookie: t.admin})).data.plans.length, 6);
+    assert.equal((await t.call('/api/admin/plans', {cookie: t.admin})).data.plans.length, 3);
     const put = (id, body) => t.call('/api/admin/plans/' + id, {method: 'PUT', cookie: t.admin, body});
     assert.equal((await put('CHILD', {priceMonthMinor: 24900})).status, 403, 'a price change needs a fresh step-up even with the flag off');
     assert.equal(await t.stepUp(t.admin), 200);
