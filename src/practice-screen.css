@@ -5,3 +5,10 @@
 .practice-actions{display:flex;flex-wrap:wrap;gap:var(--usam-space-12)}
 .practice-feedback{margin:0;font-weight:700}
 .practice-closed{display:grid;justify-items:center;gap:var(--usam-space-16);text-align:center;padding:var(--usam-space-24)}
+.mistake-list{display:grid;gap:var(--usam-space-16);margin:0 0 var(--usam-space-16);padding:0;list-style:none}
+.mistake-card{padding:var(--usam-space-16);border:2px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface)}
+.mistake-card[data-due]{border-color:var(--usam-brand-green)}
+.mistake-card h2{margin:0 0 var(--usam-space-8);font-size:1.125rem;line-height:1.5}
+.azouz-says{display:flex;align-items:center;gap:var(--usam-space-12);padding:var(--usam-space-12);border:2px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface)}
+.teach-back{margin-block:var(--usam-space-16);padding:var(--usam-space-16);border:2px solid var(--usam-line);border-radius:var(--usam-radius-md);background:var(--usam-surface);text-align:start}
+.teach-back h3{margin:0 0 var(--usam-space-8)}

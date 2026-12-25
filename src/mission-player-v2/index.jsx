@@ -4,6 +4,7 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Character, lookForAge} from '../ui/Companion';
 import {companions} from '../data';
 import {streakWords} from '../streak-words.js';
+import {usePlay} from '../play-config.js';
 import {api} from '../api.js';
 import {MissionPlayerV3} from './player3.jsx';
 import './mission-player-v2.css';
@@ -190,7 +191,20 @@ export function MissionLocked({tr, nav}) {
 }
 
 /** VP-7: the mission is finished: the day so far and the next step (a child account only; a trial has its own end). */
+/** VP-16 (step 17, flag TEACH_BACK): the child explains one idea to a grown-up or to a toy. Nothing is recorded and nothing is sent. */
+function TeachBack({tr, lang, mission}) {
+  const [told, setTold] = useState(false);
+  const L = v => (lang === 'ar' ? v?.ar : v?.en) || '', ask = mission.steps.find(s => s.activity.type !== 'reflect');
+  if (!ask) return null;
+  return <section className="teach-back" data-testid="teach-back"><h3>{tr('احكيها لحد كبير', 'Teach a grown-up')}</h3>
+    {told ? <p role="status">{tr('جميل! من يشرح فكرة يفهمها أكثر.', 'Lovely! When you explain an idea, you understand it better.')}</p> : <>
+      <ol><li>{tr('اشرح بكلامك:', 'Explain in your own words:')} <strong>{L(mission.title)}</strong></li><li>{tr('ثم اسأل:', 'Then ask:')} {L(ask.activity.payload.stem)}</li><li>{tr('لا يوجد أحد بجانبك؟ اشرحها للعبتك.', 'Nobody near you? Explain it to a toy.')}</li></ol>
+      <button className="btn outline" onClick={() => setTold(true)}>{tr('شرحتها', 'I explained it')}</button></>}
+  </section>;
+}
+
 export function MissionDone({tr, lang, nav, mission, onFinished}) {
+  const play = usePlay();
   const [after, setAfter] = useState(null);
   const heading = useRef(null);
   useEffect(() => {
@@ -203,6 +217,7 @@ export function MissionDone({tr, lang, nav, mission, onFinished}) {
   return <div className="mv2-done"><Character person={guideOf(mission)} size="lg" look={lookForAge(mission.band)} mood="happy"/><h2 ref={heading} tabIndex={-1}>{tr('أكملت المهمة!', 'Mission complete!')}</h2>
     {after && <p className="mv2-reward" data-testid="reward">{tr('مهمات اليوم', 'Missions today')}: <bdi dir="ltr">{after.goal.count} / {after.goal.target}</bdi>{after.streak > 0 ? <> · <bdi dir="ltr">{after.streak}</bdi> {streakWords(after.streak, tr)}</> : null}</p>}
     {after?.plan && <div className="mv2-next" data-testid="next-step"><p>{tr('الخطوة التالية', 'Next step')}: <strong>{lang === 'ar' ? after.plan.title.ar : after.plan.title.en}</strong></p><button className="btn primary" onClick={() => nav('/app/missions/v2/' + after.plan.id)}>{tr('ابدأ', 'Start')}</button></div>}
+    {play.teachBack && <TeachBack {...{tr, lang, mission}}/>}
     <div className="mv2-actions"><button className="btn outline" onClick={() => nav('/app')}>{tr('بيتي', 'My home')}</button><button className="btn outline" onClick={() => nav('/app/worlds')}>{tr('كل العوالم', 'All worlds')}</button></div></div>;
 }
 

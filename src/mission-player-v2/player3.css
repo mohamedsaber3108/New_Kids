@@ -76,3 +76,9 @@ body.in-mission .site-shell{overflow:visible}
 .mv3-actions .btn:not(.mv3-main){flex:1 0 auto}
 .mv3 .btn.mv3-main[aria-disabled=true]{background:var(--usam-line);border-color:var(--usam-line);color:var(--usam-ink);box-shadow:none;cursor:default}
 @media (min-width:700px){.mv3-tray{grid-template-columns:1fr 1fr}}
+.mv3-sure{display:flex;flex-wrap:wrap;align-items:center;gap:var(--usam-space-8);margin:var(--usam-space-16) 0 0;padding:0;border:0}
+.mv3-sure legend{padding:0;margin-block-end:var(--usam-space-8);font-size:.9375rem}
+.mv3-sure button{min-block-size:var(--usam-target-d);padding-inline:var(--usam-space-16);border:2px solid var(--usam-line);border-radius:var(--usam-radius-pill);background:var(--usam-surface);color:var(--usam-ink);font:inherit;cursor:pointer}
+.mv3-sure button[aria-pressed=true]{border-color:var(--usam-brand-green);font-weight:700}
+.mv3-link{min-block-size:var(--usam-target-d);padding:0;border:0;background:none;color:var(--usam-ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.mv3-note .visual{max-block-size:6rem;margin-block:var(--usam-space-8)}

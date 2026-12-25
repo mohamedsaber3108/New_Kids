@@ -6,6 +6,7 @@ import {api} from './api.js';
 import {Activity} from './mission-player-v2/index.jsx';
 import {Character} from './ui/Companion.jsx';
 import {companions} from './data';
+import {usePlay} from './play-config.js';
 import './practice-screen.css';
 
 const SKILL = /^[a-z]+\.L\d\d\.s\d$/;
@@ -37,15 +38,16 @@ export function GeneratedPractice({tr, lang, nav, skillId}) {
   const [busy, setBusy] = useState(false);
   const [round, setRound] = useState(0);
   const sending = useRef(false);
+  const play = usePlay(), [game, setGame] = useState(false); // VP-16: Azouz's mistake, a game on the same questions
   const load = useCallback(() => {
     if (!SKILL.test(skillId || '')) { setState({kind: 'closed', code: 'no_generator'}); return () => {}; }
     let alive = true;
     setState({kind: 'loading'}); setResponse(null); setResult(null);
-    api('/learner/practice/next?skill=' + encodeURIComponent(skillId))
-      .then(d => { if (alive) setState({kind: 'item', token: d.itemToken, item: d.item}); })
+    api('/learner/practice/next?skill=' + encodeURIComponent(skillId) + (game ? '&azouz=1' : ''))
+      .then(d => { if (alive) setState({kind: 'item', token: d.itemToken, item: d.item, azouz: d.azouz}); })
       .catch(e => { if (alive) setState({kind: 'closed', code: e.message}); });
     return () => { alive = false; };
-  }, [skillId]);
+  }, [skillId, game]);
   useEffect(() => load(), [load, round]);
 
   async function check() {
@@ -66,10 +68,12 @@ export function GeneratedPractice({tr, lang, nav, skillId}) {
   return wrap(<>
     <div className="practice-top"><Character person={guide} size="sm" live mood={result ? (result.correct ? 'happy' : 'encouraging') : 'idle'}/><span className="kicker">{tr('تدريب', 'Practice')}</span></div>
     <h1 className="practice-stem" data-testid="practice-stem">{lang === 'ar' ? state.item.stem?.ar : state.item.stem?.en}</h1>
+    {state.azouz && <p className="azouz-says" data-testid="azouz-says"><Character person={guide} size="sm" mood="thinking"/><span>{tr('لعبة: اخترت أنا', 'A game: I chose')} «{(o => (lang === 'ar' ? o?.text?.ar : o?.text?.en) || '')(state.item.options.find(o => o.id === state.azouz))}». {tr('عملت غلطة واحدة. ما الإجابة الصحيحة؟', 'I made one mistake. What is the right answer?')}</span></p>}
     <div aria-live="off"><Activity key={state.token} activity={activity} lang={lang} tr={tr} band="A" onResponse={r => { if (!result) setResponse(r); }}/></div>
     {result && <p role="status" className={'practice-feedback ' + (result.correct ? 'correct' : 'retry')} data-testid="practice-feedback">{result.correct ? tr('أحسنت!', 'Well done!') : tr('ليس بعد. جرّب سؤالًا آخر، كل محاولة تساعدك.', 'Not yet. Try another one; every try helps.')}</p>}
     <div className="practice-actions">
       {!result ? <button className="btn primary" disabled={!answerBody(response) || busy} onClick={check}>{tr('تحقق', 'Check')}</button> : <button className="btn primary" onClick={() => setRound(r => r + 1)}>{tr('سؤال آخر', 'Another one')}</button>}
+      {play.azouzMistake && <button className="btn outline" onClick={() => setGame(g => !g)}>{game ? tr('تدريب عادي', 'Ordinary practice') : tr('غلطة عزوز', 'Azouz’s mistake')}</button>}
       <button className="btn outline" onClick={() => nav('/app')}>{tr('بيتي', 'My home')}</button>
     </div>
   </>);

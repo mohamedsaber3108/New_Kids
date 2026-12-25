@@ -10,6 +10,7 @@ import {Visual} from '../visuals/index.jsx';
 import {autoRead, readAloud, stopReading, useDeviceVoice} from '../read-aloud.js';
 import {Activity, MissionDone, MissionLocked} from './index.jsx';
 import {Build, Fields, Match, Order, Sort} from './touch.jsx';
+import {usePlay} from '../play-config.js';
 import './player3.css';
 
 const TOUCH = {sort: Sort, categorize_table: Sort, match: Match, order: Order, timeline: Order, rank: Order, parsons: Order, sentence_puzzle: Build, argument_puzzle: Build, equation_build: Build, pattern_build: Build, write_short: Fields, plan_builder: Fields};
@@ -17,7 +18,7 @@ const bare = t => String(t || '').replace(/[\s.!؟?،,:]+/g, ' ').trim();
 const guideOf = mission => { const world = curriculumWorlds.find(w => mission.id.startsWith(w.domain + '.')); return companions.find(c => c.id === (mission.companion || world?.companion)) || companions[0]; };
 
 /** What is still missing before the answer can be checked, or '' when it is ready. */
-function missing(activity, r, tr) {
+export function missing(activity, r, tr) {
   const p = activity.payload, type = activity.type;
   if (!r) return type === 'reflect' ? tr('اختر ما يناسبك', 'Choose what fits you') : tr('اختر إجابتك أولًا', 'Choose your answer first');
   if (type === 'true_false_why' && p.why_options?.length) { if (r.value === undefined) return tr('اختر صح أو خطأ', 'Choose true or false'); if (!r.whyId) return tr('اختر السبب', 'Choose the reason'); }
@@ -40,6 +41,11 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
   const [hint, setHint] = useState(null);
   const [hintDone, setHintDone] = useState(false);
   const [hintsTaken, setHintsTaken] = useState(0);
+  const play = usePlay();
+  const [other, setOther] = useState(null); // a second example ("explain it another way")
+  const [sure, setSure] = useState('');  // '' | 'yes' | 'some' | 'no': asked for the child, never sent and never scored
+  const [wrong, setWrong] = useState(null); // the first wrong answer of this step, for a mistake card
+  const [kept, setKept] = useState('');  // '' | 'kept' | 'full'
   const [similar, setSimilar] = useState(null); // {activity, visual, response, result}
   const [end, setEnd] = useState('');  // '' | 'done' | 'locked'
   const [restarted, setRestarted] = useState(false); // the mission was made new since the child was here
@@ -95,25 +101,28 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
     const n = tries + 1;
     const r = await api(stepUrl + '/answer', {method: 'POST', body: trial ? {response, hintsUsed: hintsTaken, attempts: n} : {response}});
     setTries(n); setResult(r); stopReading();
+    if (!r.correct && !wrong && step.activity.type !== 'reflect') setWrong(response);
     if (!r.next_hint_available) setHintDone(true);
     if (r.correct && step.activity.type === 'reflect') go(r); // nothing to explain after a feeling
   });
   const help = () => ask(async () => {
     const h = await api(trial ? (trial.base || '/trial') + '/hint' : '/hints', {method: 'POST', body: {mission_id: missionId, step: stepN, ...(trial ? {used: hintsTaken} : {})}});
+    if (h?.tryFirst) { setHint({...hint, tryFirst: true}); return; }
     if (h?.rung == null) { setHintDone(true); return; }
-    setHint(h); setHintsTaken(h.rung); say(L(h.text));
+    setOther(null); setHint(h); setHintsTaken(h.rung); say(L(h.text));
     if (h.rung >= step.activity.hints_count) setHintDone(true);
   });
+  const another = () => ask(async () => { const h = await api('/hints', {method: 'POST', body: {mission_id: missionId, step: stepN, another: true}}); if (h?.text) { setOther(h); say(L(h.text)); } else setHint({...hint, another: false}); });
+  const keep = () => ask(async () => { try { await api('/learner/mistakes', {method: 'POST', body: {missionId, step: stepN, response: wrong}}); setKept('kept'); } catch (e) { if (e.message !== 'too_many_cards') throw e; setKept('full'); } });
   const checkSimilar = () => ask(async () => { const r = await api(stepUrl + '/similar', {method: 'POST', body: {response: similar.response}}); setSimilar(s => ({...s, result: r})); });
   function go(r) {
     stopReading();
     if (r.resume === null) { setEnd('done'); return; }
-    setStepN(r.resume); setResponse(null); setResult(null); setTries(0); setHint(null); setHintDone(false); setHintsTaken(0); setSimilar(null);
+    setStepN(r.resume); setResponse(null); setResult(null); setTries(0); setHint(null); setHintDone(false); setHintsTaken(0); setSimilar(null); setOther(null); setSure(''); setWrong(null); setKept('');
   }
   const again = () => { setSimilar(null); setResult(null); setResponse(null); setRound(x => x + 1); };
 
   const {activity} = similar || step, picture = similar ? similar.visual : step.visual;
-  const Touch = TOUCH[activity.type];
   const stem = L(activity.payload.stem), line = !similar && bare(L(step.say)) !== bare(stem) ? L(step.say) : '';
   const current = similar ? similar.response : response;
   const answer = r => {
@@ -143,17 +152,22 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
       {!similar && activity.prompt && <p>{L(activity.prompt)}</p>}
       <fieldset className="mv3-answers" disabled={closed || busy} data-result={reply ? (reply.correct ? 'right' : 'again') : undefined}>
         <legend className="visually-hidden">{tr('الإجابة', 'Your answer')}</legend>
-        {Touch ? <TouchAnswer key={`${stepN}-${round}-${!!similar}`} {...{Touch, activity, lang, tr, say}} onResponse={answer}/>
-          : <Activity key={`${stepN}-${round}-${!!similar}`} activity={activity} lang={lang} tr={tr} band={mission.band} onResponse={answer}/>}
+        <AnswerArea key={`${stepN}-${round}-${!!similar}`} {...{activity, lang, tr, say}} band={mission.band} onResponse={answer}/>
       </fieldset>
+      {play.confidenceTap && !trial && !similar && !closed && !todo && activity.type !== 'reflect' && <fieldset className="mv3-sure"><legend>{tr('متأكد من إجابتك؟ (اختياري)', 'How sure are you? (you can skip this)')}</legend>
+        {[['yes', tr('متأكد', 'Sure')], ['some', tr('نصف نصف', 'Half and half')], ['no', tr('أخمّن', 'I am guessing')]].map(([k, t]) => <button type="button" key={k} aria-pressed={sure === k} onClick={() => setSure(sure === k ? '' : k)}>{t}</button>)}</fieldset>}
     </div>
     <div className="mv3-foot">
       <div role="status" className="mv3-say">
-        {hint?.text && !closed && !similar && <p className="mv3-note" data-kind="hint">{L(hint.text)}</p>}
+        {hint?.tryFirst && !closed && !similar && <p className="mv3-note" data-kind="hint">{tr('جرّب إجابة أولًا، وبعدها نشرحها معًا.', 'Try an answer first, then we explain it together.')}</p>}
+        {hint?.text && !hint.tryFirst && !closed && !similar && (hint.stage || other ? <div className="mv3-note" data-kind="hint" data-stage={other ? 'another' : hint.stage}><Example {...{hint: other || hint, L, lang, tr}}/>{hint.another && !other && <button type="button" className="mv3-link" disabled={busy} onClick={another}>{tr('اشرحها بطريقة أخرى', 'Explain it another way')}</button>}</div>
+          : <p className="mv3-note" data-kind="hint">{L(hint.text)}</p>)}
         {reply && (reply.correct
           ? <div className="mv3-note" data-kind="right"><strong><Check size={20} aria-hidden="true"/> {tr('صح!', 'That is right!')}</strong>{reply.reason && <p>{L(reply.reason)}</p>}</div>
           : <div className="mv3-note" data-kind="again"><strong><RotateCcw size={18} aria-hidden="true"/> {passedOn ? L(result.feedback) : reply.feedback_state === 'near_miss' ? tr('قرّبت. انظر إليها مرة أخرى.', 'Close. Look at it again.') : tr('ليس بعد. انظر إليها مرة أخرى.', 'Not yet. Look at it again.')}</strong>{reply.reason && <p>{L(reply.reason)}</p>}</div>)}
       </div>
+      {reply && !similar && sure && <p className="mv3-how">{reply.correct ? (sure === 'yes' ? tr('كنت متأكدًا، وكنت على حق.', 'You were sure, and you were right.') : tr('كنت تعرف أكثر مما ظننت!', 'You knew more than you thought!')) : (sure === 'yes' ? tr('كنت متأكدًا، فهذه الفكرة تستحق نظرة ثانية.', 'You were sure, so this idea is worth a second look.') : tr('شكّك كان في مكانه. هكذا يفكر المتعلم الشاطر.', 'You were right to doubt it. That is how good learners think.'))}</p>}
+      {play.mistakeCards && !trial && !similar && closed && wrong && KEEP.has(activity.type) && <p className="mv3-how">{kept === 'kept' ? tr('حفظناها. ستعود إليك بعد أيام.', 'Kept. It comes back to you in a few days.') : kept === 'full' ? tr('بطاقاتك ممتلئة. احذف بطاقة قديمة أولًا.', 'Your cards are full. Delete an old one first.') : <button type="button" className="mv3-link" disabled={busy} onClick={keep}>{tr('احتفظ بهذه الغلطة وتصحيحها', 'Keep this mistake and its fix')}</button>}</p>}
       {problem === 'network' && <p role="alert" className="mv3-note" data-kind="again">{tr('الاتصال انقطع. إجابتك ما زالت هنا.', 'The connection was lost. Your answer is still here.')}</p>}
       {problem === 'private' && <p role="alert" className="mv3-note" data-kind="again">{tr('احذف الاسم أو الرقم أو العنوان، ثم حاول مرة أخرى.', 'Take out the name, number or address, then try again.')}</p>}
       <div className="mv3-actions">
@@ -161,10 +175,22 @@ export function MissionPlayerV3({tr, lang, missionId, nav, trial, onFinished, vo
           : closed ? <button ref={next} className="btn primary mv3-main" onClick={() => go(result)}>{tr('التالي', 'Next')}</button>
             : <button className="btn primary mv3-main" aria-disabled={!!todo || busy} onClick={() => { if (!todo && !busy) (similar ? checkSimilar : check)(); }}>{todo || (problem === 'network' ? tr('حاول مرة أخرى', 'Try again') : tr('تحقق', 'Check'))}</button>}
         {!closed && !similar && step.activity.hints_count > 0 && !hintDone && <button className="btn outline" disabled={busy} onClick={help}>{tr('ساعدني', 'Help me')}</button>}
-        {!closed && !similar && result?.similar && <button className="btn outline" onClick={() => { setSimilar({...result.similar, response: null}); setHint(null); }}>{tr('جرّب سؤالًا شبهه', 'Try one like it')}</button>}
+        {!closed && !similar && (result?.similar || hint?.similar) && <button className="btn outline" onClick={() => { setSimilar({...(result?.similar || hint.similar), response: null}); setHint(null); }}>{tr('جرّب سؤالًا شبهه', 'Try one like it')}</button>}
       </div>
     </div>
   </div>;
+}
+
+// the activities a mistake card can hold (the same list is in server/routes/mistakes.mjs): no typed words
+const KEEP = new Set(['choose_one', 'odd_one_out', 'true_false_why', 'choose_many', 'choose_with_reason', 'sort', 'categorize_table', 'match', 'order', 'timeline', 'rank', 'parsons', 'sentence_puzzle', 'pattern_build', 'argument_puzzle', 'equation_build', 'estimate']);
+
+function Example({hint, L, lang, tr}) {
+  return <>{hint.stem && <><strong>{tr('مثال يشبهه', 'One like it')}</strong><p>{L(hint.stem)}</p></>}{hint.stage === 'reason' && <strong>{tr('الشرح كله', 'The whole reason')}</strong>}{hint.visual && <Visual visual={hint.visual} lang={lang}/>}<p>{L(hint.text)}</p></>;
+}
+
+export function AnswerArea({activity, lang, tr, band, onResponse, say = () => {}}) {
+  const Touch = TOUCH[activity.type];
+  return Touch ? <TouchAnswer {...{Touch, activity, lang, tr, say, onResponse}}/> : <Activity {...{activity, lang, tr, band, onResponse}}/>;
 }
 
 function TouchAnswer({Touch, activity, lang, tr, say, onResponse}) {

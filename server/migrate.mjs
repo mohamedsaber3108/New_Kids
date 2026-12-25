@@ -1017,6 +1017,29 @@ export const migrations = [
       db.exec('DROP TABLE IF EXISTS mission_content_versions');
     },
   },
+  {
+    version: 32,
+    name: 'mistake_cards',
+    // VP-16 (step 17): the mistakes a child chose to keep, and the wrong option Azouz picked in a practice item (null: an ordinary item).
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS mistake_cards(
+        id TEXT PRIMARY KEY,
+        learner_id TEXT NOT NULL REFERENCES learners(id) ON DELETE CASCADE,
+        mission_id TEXT NOT NULL,
+        step INTEGER NOT NULL,
+        given_json TEXT,
+        card_json TEXT NOT NULL,
+        due TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        UNIQUE(learner_id, mission_id, step))`);
+      db.exec('CREATE INDEX IF NOT EXISTS mistake_cards_due ON mistake_cards(learner_id, due)');
+      if (!db.prepare("SELECT 1 FROM pragma_table_info('practice_items') WHERE name='azouz'").get()) db.exec('ALTER TABLE practice_items ADD COLUMN azouz TEXT');
+    },
+    down(db) {
+      db.exec('DROP TABLE IF EXISTS mistake_cards');
+      if (db.prepare("SELECT 1 FROM pragma_table_info('practice_items') WHERE name='azouz'").get()) db.exec('ALTER TABLE practice_items DROP COLUMN azouz');
+    },
+  },
 ];
 
 function ensureMigrationsTable(db) {
