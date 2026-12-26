@@ -121,6 +121,7 @@ export function AdminControl({tr, lang, nav, path}) {
               : <span className="ctl-section is-off" aria-disabled="true">{label(x)} <small>{!x.allowed ? tr('ليس لدورك', 'not for your role') : tr('قريبًا', 'soon') + ' ' + x.soon}</small></span>}
           </li>)}
         </ol>
+        <button type="button" className="ctl-section" aria-current={path === '/admin/content/dashboard' ? 'page' : undefined} onClick={() => nav('/admin/content/dashboard')}>{tr('مهمات المحتوى','Mission catalog')}</button>
         <button type="button" className="ctl-section" aria-current={view === 'security' ? 'page' : undefined} onClick={() => nav('/admin/control/security')}>{tr('أمان حسابي', 'My account security')}</button>
       </nav>
       <section className="ctl-main">
